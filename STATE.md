@@ -231,3 +231,50 @@ record, status note of 23 Nov).
   the assumptions exclude, not what they suggest.
 - A guessed DOI resolved to another paper. Every identifier is resolved and its
   title compared before it is used.
+
+## Updates after block 1 (7 Dec 2026)
+
+The items above are the kickoff text and are left as written. Where an audit has
+since corrected or settled one, the audited note wins. Each line names the hand-in it
+rests on. Details and limits are in `notes/gates/gate-1.md`.
+
+- **E1.** Proved in `notes/t/T-04-twist-note.md` (second audit: pass). Corrections:
+  "isomorphic over $G$" means preserving the fibres; the class of $G^t$ is a torsor
+  class in one group $H^1\cong\mathbb Z_2$, for at least two vertices and a non-empty
+  edge set. The classification is in print. Local triviality follows in one line from
+  a lemma in print. For the cohomological form: no source found after the searches of
+  T-05.
+- **E2, Proposition U.** Audited (T-02, T-03): it stands for
+  $C^\omega_{\infty\omega}$, with a $(3k_0+2)$-meager hypergraph for $k_0$ variables.
+  For fixed-point logic with counting it is conditional on an inclusion not read in a
+  primary source. Step 4 as written above quotes the lemma of the arXiv preprint,
+  which differs from the journal's and does not give the step; the journal lemma does,
+  in a reading derived from its proof. The decision half is in print in substance
+  (Bodirsky and Rydval, arXiv 2002.09451v8, Prop. 4.21). Q1 and Q2 are answered.
+- **E2, the table.** Its entry for choiceless polynomial time in row 2 is not audited
+  (A-02, second audit pending).
+- **E4.** Corrected by `notes/h/H-01-statement-sheet.md` (audited): five differences,
+  among them that Theorem 1 is informal and that the gap has three entries. The
+  paper's hypercube lower bound rests on steps not all checked here (H-05, A-06).
+- **E5.** Corrections are proposed in `notes/s/S-02-schaefer-symmetric.md` on branch
+  `team/s`; the first audit confirmed seven of them; the reworked note awaits its
+  second audit.
+- **E6.** The no-selector lemma needs a hypothesis of extensionality: on raw terms a
+  selector natural under bijections exists (audit of S-01; the reworked proof awaits
+  its second audit).
+- **E8.** The status is derived, not computed: no script for it was in the
+  repository. An audit script now tests the lemma for three variables.
+- **Q4.** A procedure for the CFI query over hypercubes of dimension at least 3,
+  without an order and without counting, passed two audits (A-04). Its program is
+  written out (A-07); definability is derived, not proved; it is claimed for the
+  convention of E1 only, not for the convention of the literature (A-10 is open).
+- **Q9.** Answered in part by Theorems 5.3 to 5.6 of the twist note.
+
+Lessons paid for in block 1:
+
+- A preprint and its journal version can state different lemmas under one number.
+  Read the version that is cited, and say which.
+- A status of "computed" needs the script in the repository.
+- A bound can match the script and not the program text. Count from the text.
+- A novelty search is never complete. Three of four were failed by an auditor who
+  found a nearer source.
