@@ -58,7 +58,7 @@ Every hand-in goes to `ledger/` in the format of `ledger/README.md`.
 
 | ID | Issue | The hand-in must contain | Needs | Status |
 | --- | --- | --- | --- | --- |
-| Z-01 | Catalogue setup | The template tested on three bridges: XOR-SAT against FPC, Smale 1987, the splicing lemma | | stuck (two fails; the second on B-003 only). Template accepted. Chair's ruling `2026-12-07-Z-01-chair-2.md`: narrow third attempt handed in (run 51); third audit held for the usage window |
+| Z-01 | Catalogue setup | The template tested on three bridges: XOR-SAT against FPC, Smale 1987, the splicing lemma | | stuck (two fails; the second on B-003 only). Template accepted. Chair's ruling `2026-12-07-Z-01-chair-2.md`: narrow third attempt handed in (run 51); audited-pass on the third audit (run 89; eight minor defects, corrections owed) |
 | Z-02 | The symmetry cluster | Entries from Anderson and Dawar 2016 and Dawar and Wilsenach 2020, read in full | Z-01 | open |
 | Z-03 | The hiding cluster | Entries from Ilango 2025, Ilango ECCC TR25-190, Krajíček 2026, Krajíček arXiv 2604.04830, Rudich 1997, Ren, Wang, Zhong 2026; a search for the announced refutation of the scaled-down Rice conjecture | Z-01 | open |
 | Z-04 | The affine exception | Where linear algebra defeats a structural obstruction: FPC, bounded width, resolution, sums of squares, the overlap gap; a test of T8 (Q10) | Z-01 | open |
@@ -262,7 +262,7 @@ resumed from their saved state at 01:42.
 | 86 | S-01 | auditor, second audit | `2026-12-07-S-01-auditor-2.md` | pass, three minor defects: both major defects resolved; the no-selector lemma needs extensionality, with the example confirmed by hand and by code; the list of statements that may be ruled proved is in the hand-in; 6.4, 7.7 and 9.3(a) rest on unread sources |
 | 87 | S-02 | auditor, second audit | `2026-12-07-S-02-auditor-2.md` | running |
 | 88 | S-05 | auditor, second audit | `2026-12-07-S-05-auditor-2.md` | running |
-| 89 | Z-01 | auditor, third audit | `2026-12-07-Z-01-auditor-3.md` | running |
+| 89 | Z-01 | auditor, third audit | `2026-12-07-Z-01-auditor-3.md` | pass, eight minor defects: B-003 now correct and agrees with the source; the printed theorem fails at degrees 1 and 2, by a second argument; B-003 does not refute T3: its bound is false at degrees 1 and 2 and not established from degree 3 on (rests on Fuchs, unread: Z-08). Proposal for the owner: the refuter column of T3 should test "lives in the family" |
 | 90 | Z-07 | scout | `2026-12-07-Z-07-scout-1.md` | sourced (full text): the lemma is Cor. 5.9 with Prop. 5.11; joining them is one derived step; no off-by-one in this source; the game of B-002 is not the form the source prints; the source gives the inclusion for one-sorted fixed-point logic only, by reference. Audit running (run 95) |
 | 95 | Z-07 | auditor | `2026-12-07-Z-07-auditor-1.md` | running |
 | 91 | T-06 | auditor | `2026-12-07-T-06-auditor-1.md` | running |
