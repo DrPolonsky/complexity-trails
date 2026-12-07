@@ -31,7 +31,7 @@ Every hand-in goes to `ledger/` in the format of `ledger/README.md`.
 | ID | Issue | The hand-in must contain | Needs | Status |
 | --- | --- | --- | --- | --- |
 | A-01 | Read Dawar, Richerby, Rossman 2008 in full | The algorithm restated as a computation of the class by flip-invariant sets; where the order is used | | audited-pass; corrected in run 23; part 3 now written as proofs, their audit running (run 34) |
-| A-02 | Read Pakusa, Schalthöfer, Selman 2018 and Abu Zaid and others 2014 | What a preorder with small classes pays for; the view by dynamic programming over subsets | | audited-fail (1); rework running (run 38); defects in `2026-12-07-A-02-auditor-1.md` |
+| A-02 | Read Pakusa, Schalthöfer, Selman 2018 and Abu Zaid and others 2014 | What a preorder with small classes pays for; the view by dynamic programming over subsets | | audited-fail (1); reworked (run 38); second audit held for the usage window |
 | A-03 | Unique-solution systems without an order | A choiceless algorithm, or the reason the known methods fail (Q3) | A-02, T-02 | open |
 | A-04 | CFI over hypercubes by dynamic programming over subsets of directions | An algorithm, or an obstruction | A-01, H-01 | running |
 
@@ -102,6 +102,11 @@ The first four runs are T-01, H-01, A-01 and Z-01.
   - At a gate only the gated lines stop. The other lines keep running.
   - Lean library: package `complexity-trails`, root namespace `ComplexityTrails`.
   - Licence of the Lean library: Apache 2.0. To be applied by L-02.
+- **Pacing, 7 Dec, 02:12.** The window that began at 01:40 is, by the chair's count,
+  about three quarters committed. From here gate-path runs go out as they become
+  ready. Held until they have landed, or until the reset at about 06:40: the second
+  audits of A-02, S-01, S-02 and S-05, the statement review of L-02, the audit of
+  A-04, and Z-02 to Z-09 with S-06.
 - **Ruling on partial credit.** When an audit fails a hand-in but confirms some of
   its statements, no status changes yet. The confirmed statements take their status
   when the reworked hand-in passes.
@@ -152,7 +157,7 @@ Builder, scout, formalizer and auditor runs count. Hand-ins are in `ledger/`.
 | 35 | H-05 | builder | | running |
 | 36 | L-01 | auditor, second audit | `2026-12-07-L-01-auditor-2.md` | fail on one sentence about the source of an axiom; build, licence and eight earlier defects confirmed |
 | 37 | H-02 | auditor | | running |
-| 38 | A-02 | scout, second run | | rework after the failed audit; running |
+| 38 | A-02 | scout, second run | `2026-12-07-A-02-scout-2.md` | all defects answered; part 4 rewritten; second audit held |
 | 39 | H-03 | auditor | | running |
 | 40 | S-02 | scout, second run | | rework after the failed audit; running |
 | 41 | S-01 | builder, second run | | rework after the failed audit; running |
