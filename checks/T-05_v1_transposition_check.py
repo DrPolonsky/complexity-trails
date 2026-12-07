@@ -5,8 +5,11 @@ arXiv 2002.09451v1, p. 31, against Definition 4.8 (p. 30) of the same version.
 
 Def. 4.8: M2 is obtained from M1 by transposing the feet of segment g if domains and
 relations coincide except: a positive triple t of M1 is positive in M2 iff g is not a
-segment of t. (So over a hyperedge containing g, M2's positive triples are M1's
-negative ones.)
+segment of t. Def. 4.3 (p. 29): over each hyperedge exactly four of the eight foot
+triples are positive, and any two of them differ in an even number of places, so the
+positive triples form one of the two parity classes. M2 is a 3-multipede, so over a
+hyperedge containing g its positive triples are the other class, i.e. M1's negative
+ones. (Docstring note added in run 3; the code is unchanged.)
 
 The proof says: "every isomorphism M1 -> M2 yields a non-trivial automorphism of M1
 ... Hence M1 and M2 are non-isomorphic. But then A'x = b' cannot have a solution."
