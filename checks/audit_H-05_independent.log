@@ -1,0 +1,9 @@
+Part C: {'groups': 180, 'c0': 0, 'c1': 0, 'c2': 0, 'c3': 0, 'nontriv': 99}
+Part D: |G| = 60, |G restricted to copy 1| = 60, sets A with |A|>=5 and Alt(A) <= G: []
+(E1) binom(d,j) j^j >= d^j, 1<=j<=d<=200 (exact): True
+(E2) (d!/floor(d/2)!)^2 >= (2d/e)^d, 2<=d<=400 (exact, e bounded below): True
+(E3) case 1b(ii) chain: 1643 grid points, failures 0
+(E4) binom(m,r) >= binom(m,2) for 2<=r<=m/2, 4<=m<=300: True
+(E4) block systems with count < binom(m,2), 4<=m<=300: [(4, 2, 2, 3), (6, 3, 2, 10)]
+(E4) floor((m+1)/2)!/2 >= binom(m,2) for all m from 9 to 399
+(E5) n! >= (n/e)^n for 1<=n<=10000: True
