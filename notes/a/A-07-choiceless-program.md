@@ -83,14 +83,16 @@ numbers are those printed in the copy.
   lemmas of this note. The script counts failures; there were none. Under a full
   evaluation of every subterm, one subterm of Cls is TheUnique of $\emptyset$, and its
   value is discarded (remark after the table).
-- Modes are 15 distinct constants built from $\emptyset$. **$\mathrm{M1}=\emptyset$**
-  (added after the second audit, A3). In the initial state every dynamic function has
-  empty extent (BGS §4.3, p. 12), so `mode` $=\emptyset$ there, and the run starts in M1
-  only because M1 $=\emptyset$. The script takes the von Neumann ordinals in the order of
-  the code: M1 $=0$, M2 $=1$, …, M12 $=11$, M13a $=12$, M13b $=13$, M14 $=14$. Another
-  choice of the other 14 constants changes the number of active objects by a constant
-  only (§6). The program is one rule, a conditional on the nullary dynamic function
-  `mode`.
+- Modes are 15 distinct constants built from $\emptyset$. **The program uses the von
+  Neumann ordinals $0,\dots,14$ as its mode constants, in the order of the code:
+  M1 $=0=\emptyset$, M2 $=1$, …, M12 $=11$, M13a $=12$, M13b $=13$, M14 $=14$.**
+  (Fixed after the third audit, B5; the script uses the same constants.) M1 must be
+  $\emptyset$ (added after the second audit, A3). In the initial state every dynamic
+  function has empty extent (BGS §4.3, p. 12), so `mode` $=\emptyset$ there, and the run
+  starts in M1 only because M1 $=\emptyset$. The 15 ordinals $0,\dots,14$ are closed under
+  elements, so the mode constants and their transitive closures are 15 objects (§5.2, row
+  "constants and modes"). The program is one rule, a conditional on the nullary dynamic
+  function `mode`.
 
 ## 2. Input and range
 
@@ -432,18 +434,18 @@ those of the lemmas named.
 | $1$ | M1 $=\emptyset$ | EA := the edge atoms (Lemma 1); mode := M2 |
 | $2$ | M2 | P := $\{e^*:e\in E\}$ (Lemma 2); GV := the gadget vertices; mode := M3 |
 | $3$ | M3 | pr$(a)$ := the pair of $a$, for every edge atom $a$ (Lemma 2); mode := M4 |
-| $4$ | M4 | st$(v^X)$ := star$(v)$ (Lemma 3); mode := M5 |
-| $5$ | M5 | Vb := the stars; tau(star$(v)$) := $\tau^t_v$ (Lemma 3); mode := M6 |
-| $6$ | M6 | cl$(p)$ := cl$_0(p)$ (Lemma 4, Opp); mode := M7 |
-| $6+s$, $1\le s\le L$ | M7 | cl$(p)$ := cl$_s(p)$ |
+| $4$ | M4 | st$(v^X)$ := star$(v)$, for every gadget vertex $v^X\in$ GV (Lemma 3); mode := M5 |
+| $5$ | M5 | Vb := the stars; tau(star$(v)$) := $\tau^t_v$, for every vertex $v$ of $Q_n$ (Lemma 3); mode := M6 |
+| $6$ | M6 | cl$(p)$ := cl$_0(p)$, for $p\in P$ (Lemma 4, Opp); mode := M7 |
+| $6+s$, $1\le s\le L$ | M7 | cl$(p)$ := cl$_s(p)$, for $p\in P$ |
 | $7+L$ | M7 | Dirs := the $n$ directions (Lemma 4); PD := $\{\emptyset\}$; mode := M8 |
 | $7+L+s$, $1\le s\le n$ | M8 | PD := PD$_s$ (P5) |
 | $8+L+n$ | M8 | R4$(w,A)$ := $\{w\}$ for $w\in$ Vb, $A\in$ PD$_n$; mode := M9 |
-| $8+L+n+s$, $1\le s\le n$ | M9 | R4$(w,A)$ := $R_s(w,A)$ (P6) |
+| $8+L+n+s$, $1\le s\le n$ | M9 | R4$(w,A)$ := $R_s(w,A)$, for $w\in$ Vb, $A\in$ PD$_n$ (P6) |
 | $9+L+2n$ | M9 | SC := the $3^n$ subcubes (Lemma 5); mode := M10 |
-| $10+L+2n$ | M10 | fr$(C)$ := the free set of $C$ (Lemma 5); mode := M11 |
+| $10+L+2n$ | M10 | fr$(C)$ := the free set of $C$, for $C\in$ SC (Lemma 5); mode := M11 |
 | $11+L+2n$ | M11 | BL := the blocks $E_j(S)$ (Lemma 6, items 1, 2); mode := M12 |
-| $t_0$ | M12 | dr$(\beta)$ := $j$; ex$(\beta)$ := $D(S)$; hv$(\beta,m)$ := the two half blocks along $m$ (Lemma 6, items 3 to 7); mode := M13a |
+| $t_0$ | M12 | for $\beta=E_j(S)\in$ BL: dr$(\beta)$ := $j$, ex$(\beta)$ := $D(S)$, and hv$(\beta,m)$ := the two half blocks along $m$, for $m\in\mathrm{ex}(\beta)$ (Lemma 6, items 3 to 7); mode := M13a |
 | $t_0+1$ | M13a | for each block $\beta$ of dimension $0$: pts$(\beta)$ := $\mathrm{Pt}(\beta)$, pb$(a)$ := $\beta$ for $a\in\mathrm{Pt}(\beta)$; mode := M13b |
 | $t_0+2$ | M13b | mode := M13a |
 | $t_0+2r-1$, $2\le r\le n$ | M13a | for each block $\beta$ of dimension $r-1$: se$(\beta)$ := $\mathrm{Sp}(\beta)$, sd$(X)$ := $m$ for $X\in\mathrm{Sp}(\beta,m)$; mode := M13b |
@@ -542,8 +544,14 @@ by the table "Uses of TheUnique" below, whose reasons refer to these stored valu
 - **M9, steps $9+L+n,\dots,9+L+2n$.** In $S_{8+L+n+s}$, $0\le s\le n$, R4 $=R_s$ on
   Vb $\times$ PD$_n$. By Lemma 5 and its proof, $R_s(w,A)$ is the ball of radius $s$
   around $w$ in a subcube of diameter $|A|$, so it is stable iff $s\ge|A|$; and $|A|=n$
-  for $A=$ Dirs. So the guard fails iff $s<n$, and step $9+L+2n$ writes SC, the set of all
-  subcubes.
+  for $A=$ Dirs. Both directions (written out after the third audit, B3):
+  - if $s\ge|A|$, the ball of radius $s$ is the whole subcube, so
+    $R_{s+1}(w,A)=R_s(w,A)$;
+  - if $s<|A|$, the subcube is a copy of $Q_{|A|}$, in which $w$ has eccentricity
+    $|A|$ (as in the proof of Lemma 4). So some vertex $x$ of the subcube is at
+    distance exactly $s+1\le|A|$ from $w$, and $x\in R_{s+1}(w,A)\setminus R_s(w,A)$.
+
+  So the guard fails iff $s<n$, and step $9+L+2n$ writes SC, the set of all subcubes.
 - **M10 to M12.** Lemma 5 gives fr. Lemma 6, items 1 and 2, gives BL. Items 3 to 7 give
   dr, ex and hv; item 4 puts $K(\beta)$ in SC, where fr is stored.
 - **M13a, round $r$, step $t_0+2r-1$, $1\le r\le n$.** By (O$_{i-1}$):
@@ -552,6 +560,15 @@ by the table "Uses of TheUnique" below, whose reasons refer to these stored valu
   - for each block $\beta$ of dimension $1,\dots,r-2$: se$(\beta)=\mathrm{Sp}(\beta)$, and
     sd$(X)=m$ for $X\in\mathrm{Sp}(\beta,m)$;
   - pts, se, sd and pb are $\emptyset$ at all other locations (everywhere, if $r=1$).
+  - (O$_{i-1}$) gives the *last* scheduled write to a location. For pb and sd it is the
+    only one, because the schedule writes no location of pb or sd twice over the run
+    (citations added after the third audit, B2):
+    - an atom lies in exactly one pair (Lemma 2), so pb$(a)$ is scheduled once, at step
+      $t_0+1$, for the leaf block of that pair;
+    - a point of dimension $\ge1$ is a set and lies in $\mathrm{Pt}(\beta)$ for one block
+      $\beta$ only (Fact S(b)), so pb$(q)$ is scheduled once, for that block;
+    - a split element lies in $\mathrm{Sp}(\beta,m)$ for one pair $(\beta,m)$ only (Fact
+      S(c)), so sd$(X)$ is scheduled once, with that $m$.
   - The guard $\forall\beta\ \mathrm{pts}(\beta)\ne\emptyset$ fails: blocks of dimension
     $r-1\le n-1$ exist and have pts $=\emptyset$.
   - Exactly the blocks of dimension $r-1$ are ready. A block of dimension $\le r-2$ has
@@ -580,8 +597,10 @@ by the table "Uses of TheUnique" below, whose reasons refer to these stored valu
       point $h$ of a half block along $m$ has dimension $d-1\ge1$. It consists of one
       split element per direction of
       $\mathrm{ex}(\beta)\setminus\{m\}$, and each of them received sd at step
-      $t_0+2d-1$, in round $d$. So sp$(h,m')$ is the split element of $h$ along $m'$,
-      and Q$(X,m')$ is the quarter set of $X$ along $m'$.
+      $t_0+2d-1$, in round $d$. No other write to these locations is scheduled (Fact
+      S(c); see the M13a item; citation added after the third audit, B2). So
+      sp$(h,m')$ is the split element of $h$ along $m'$, and Q$(X,m')$ is the quarter
+      set of $X$ along $m'$.
     - By A-04 §3.2 (the quarter-set gluing, confirmed by A-04 audit 1, §3), two split
       elements along different directions have equal quarter sets iff they have the
       same parity.
@@ -603,7 +622,9 @@ by the table "Uses of TheUnique" below, whose reasons refer to these stored valu
     (Lemma 3; the leaves of A-04).
   - $k\ge2$. For $m\in\mathrm{fr}(C)$ the halves $H,H'$ have nu $=\nu_H,\nu_{H'}$. For a
     tuple $A\in\nu_H$ and a direction $D\notin\mathrm{fr}(H)$, pb of the component of $A$
-    in direction $D$ is its block, whose dr is $D$. So comp$(A,D)$ is that component.
+    in direction $D$ is its block, whose dr is $D$. This is the only write to that
+    location (Fact S(b), and Lemma 2 for atoms; see the M13a item; citation added after
+    the third audit, B2). So comp$(A,D)$ is that component.
     prod$(\mathrm{blk}(C,D),a,b)$ is $a\cdot_mb$ of A-04, unique by Lemma A. So
     $J(C,m)=\nu^{(m)}_C$. By A-04 Lemma B all $J(C,m)$ equal $\nu_C$, and the step writes
     done$(C)$ := $1$ and nu$(C)$ := $\nu_C$.
@@ -617,12 +638,11 @@ by the table "Uses of TheUnique" below, whose reasons refer to these stored valu
     variables.
   - So two updates can clash only if they are instances of one do-forall, or come from
     distinct update rules of that mode that write the same function.
-- **Distinct functions** (wording corrected after the second audit, A6). Within one
-  branch of every conditional, distinct update rules write distinct dynamic functions;
-  there are no exceptions. Two update rules for one function occur only in the two
-  branches of one conditional: `mode` in M13a (M14 or M13b) and nu in M14 (leaf or
-  join). Only one branch fires for each value of the bound variables. For `mode` one
-  more remark is needed. In M3 to M6, the then-branch of M8,
+- **Distinct functions** (wording corrected after the second audit, A6, and after the
+  third audit, B1). Two distinct update rules of one mode that write the same function
+  lie in the two branches of one conditional. This happens only for `mode` in M13a
+  (M14 or M13b) and for nu in M14 (leaf or join). Only one branch fires for each value
+  of the bound variables. For `mode` one more remark is needed. In M3 to M6, the then-branch of M8,
   M10 and M12, `mode := Mk` follows a do-forall on the same line. It is read as outside
   the do-forall, so `mode` is written once. Read inside, every instance writes the same
   value Mk over a nonempty range, so there is no clash either. The M14 rounds do not
@@ -770,7 +790,7 @@ run, the active objects are:
 | Objects | Number |
 | --- | --- |
 | atoms | $N$ |
-| constants and modes | $O(1)$ |
+| constants and modes: the ordinals $0,\dots,14$, which are M1 to M14 (§1); $0,1$ are also false, true | $15$ |
 | EA, GV, P, Vb, Dirs, SC, BL (the stored sets) | $O(1)$ |
 | pairs | $n2^{n-1}$ |
 | stars | $2^n$ |
@@ -1087,3 +1107,47 @@ changed. No script was changed or rerun. Lemma numbers are unchanged.
   paragraph", the sentence on Q4: now "it answers the E1 version of `STATE.md` Q4 …; the
   literature's version, posed for Pago's structures with the $e^0e^1$ edge, is not
   covered here or in A-07; it is the subject of A-10".
+
+## 11. Changes after the third audit
+
+Audit: `ledger/2026-12-07-A-07-auditor-3.md` (pass, defects B1 to B6). Corrected here:
+B1 to B5. B6 concerns the third builder hand-in only, which is a record and is not edited.
+Nothing else was changed: no program text, no other bound, no statement of a lemma or of
+the Theorem. No script was changed or rerun. No other note was edited.
+
+- **B5 (mode constants).**
+  - §1, bullet "Modes": the program now fixes all mode constants. The sentence reads:
+    "The program uses the von Neumann ordinals $0,\dots,14$ as its mode constants, in the
+    order of the code: M1 $=0=\emptyset$, M2 $=1$, …, M12 $=11$, M13a $=12$,
+    M13b $=13$, M14 $=14$."
+  - The sentences "The script takes the von Neumann ordinals …" and "Another choice of
+    the other 14 constants changes the number of active objects by a constant only (§6)"
+    are removed. Added in their place: "(the script uses the same constants)" and a
+    sentence saying that the 15 ordinals and their transitive closures are 15 objects.
+  - §5.2, row "constants and modes": $O(1)$ replaced by $15$, with the ordinals named.
+    The total $20n^25^n$ is unchanged.
+- **B1 (wording).** §4, Lemma 8 (b), "Distinct functions": the first sentence is now "Two
+  distinct update rules of one mode that write the same function lie in the two branches
+  of one conditional. This happens only for `mode` in M13a (M14 or M13b) and for nu in
+  M14 (leaf or join)." That is the audit's suggested fix. The sentence "Within one branch
+  of every conditional, … there are no exceptions" is removed.
+- **B2 (citations).** §4, Lemma 8 (a):
+  - item M13a: a sub-item added after the description of the state. (O$_{i-1}$) gives the
+    last scheduled write. For pb and sd it is the only one, by Lemma 2 (atoms), Fact S(b)
+    (points of dimension $\ge1$) and Fact S(c) (split elements);
+  - item M13b: "No other write to these locations is scheduled (Fact S(c) …)" added;
+  - item M14, $k\ge2$: "This is the only write to that location (Fact S(b), and Lemma 2
+    for atoms …)" added.
+- **B3 (both directions).** §4, Lemma 8 (a), item M9: two sub-items added. They prove
+  "stable iff $s\ge|A|$" in both directions. The "only if" direction uses the
+  eccentricity $|A|$ of every vertex of $Q_{|A|}$, as in the proof of Lemma 4.
+- **B4 (location ranges).** §4, schedule: the ranges are now written in rows $4$ (GV),
+  $5$ (vertices of $Q_n$), $6$ and $6+s$ ($p\in P$), $8+L+n+s$ ($w\in$ Vb,
+  $A\in$ PD$_n$), $10+L+2n$ ($C\in$ SC) and $t_0$ ($\beta\in$ BL, and
+  $m\in\mathrm{ex}(\beta)$ for hv).
+
+Left as they were, because the dispatch did not list them:
+- the third audit's observations O1 to O3;
+- the remark in Lemma 8 (b) that `mode := Mk` in M12 follows a do-forall "on the same
+  line". In the code it stands on its own line, and the audit (Evidence 5) calls both
+  readings harmless.
