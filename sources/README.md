@@ -46,3 +46,12 @@ Still not held: Dixon and Mortimer, Section 5.2 (H-02); Babai, Cameron, Pálfy 1
 (H-05); the theses of Pakusa and of Schalthöfer (A-08, T-05); Otto 1997 or another
 primary source for the inclusion of fixed-point logic with counting in
 $C^\omega_{\infty\omega}$ (T-02); the LICS 2020 text of Bodirsky, Pakusa, Rydval (T-05).
+
+### Second delivery, 7 Dec 2026, about 16:15
+
+| File in `sources/pdf/` | Work, as its first page states it | Serves |
+| --- | --- | --- |
+| `Schalthoefer-2019-PhD-thesis-choiceless-computation-and-logic-RWTH-780280.pdf` | Schalthöfer, dissertation, RWTH Aachen, examined 24 Jan 2019 | A-08 |
+| `Pakusa-2015-PhD-thesis-linear-equation-systems-RWTH-Pakusa16.pdf` | Pakusa, dissertation, RWTH Aachen, examined 7 Dec 2015 | A-08, T-05, T-07 |
+| `Dixon-Mortimer-1996-Permutation-Groups-GTM163-book-scan.pdf` | Dixon, Mortimer, Permutation Groups; a scan with a text layer | H-08 |
+| `Palfy-1982-polynomial-bound-orders-primitive-solvable-groups-JAlgebra77.pdf` | Pálfy, J. Algebra 77 (1982) 127–137. This is not Babai, Cameron, Pálfy 1982, which H-05 named | H-09 decides whether it serves |

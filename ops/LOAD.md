@@ -1,4 +1,4 @@
-profile: standard
+profile: burst
 
 # Load
 
