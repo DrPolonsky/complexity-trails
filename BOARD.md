@@ -87,7 +87,8 @@ audits of Z-01, A-01, H-01 and L-01.
 | L-05 | Read `leanprover/cslib` at the tag that matches our mathlib | What it provides; a recommendation on depending on it | L-01 | open |
 | T-07 | A primary source for the inclusion of fixed-point logic with counting in $C^\omega_{\infty\omega}$ on finite structures | The statement and its proof read in the full text; the definition of the logic used; whether it is the one T-02 needs; the sentence Proposition U may then carry | T-02 | handed-in (run 84); audit running (run 101) |
 | H-08 | Dixon and Mortimer, Section 5.2, from the owner's book scan | Theorems 5.2A and 5.2B as the book states them; what changes in H-02 | H-02 | audited-pass (run 99); the edits to H-02 are being applied (run 104) |
-| H-09 | The unread inputs of Lemma 74 of Pago 2023 | Which results the proof needs; each read in full or listed for the owner; the unstated fact proved or sourced | H-05 | handed-in (run 93); audit running (run 98) |
+| H-09 | The unread inputs of Lemma 74 of Pago 2023 | Which results the proof needs; each read in full or listed for the owner; the unstated fact proved or sourced | H-05 | audited-pass (run 98; five minor defects) |
+| H-10 | Lemma 74 of Pago 2023 written as one proof | One note with the statement and the complete proof, each outside input cited to the page read; the defects of the audit of H-09 corrected | H-05, H-09 | running (run 105) |
 | H-06 | Definition 19 of Pago 2023 on the sets that the program of A-07 activates | Which activated sets are CFI-symmetric, with what CFI-support; proof or computation | A-07 ruled proved | open; waits for the ruling on A-07 |
 | H-07 | Symmetric bases and Theorems 32 and 33 of Pago 2023 on the same sets | Whether the paper's theorems reach the scheme | H-06 | open |
 
@@ -149,6 +150,12 @@ The first four runs are T-01, H-01, A-01 and Z-01.
 - **Sources from the owner, 7 Dec, 15:45 and 16:15.** Ten files; listed in
   `sources/README.md`. The J. Algebra file is Pálfy 1982, not Babai, Cameron, Pálfy
   1982; H-09 decides whether it serves.
+- **Ruling on background, 7 Dec.** The Jordan–Hölder theorem, the isomorphism theorems
+  and Stirling's bounds count as standard background. A note names them as such and
+  needs no source read for them.
+- **Ruling on Lemma 74, 7 Dec.** The audit of H-09 found no step missing. The status
+  "proved" needs one written proof in the repository (protocol, evidence table). H-10
+  writes it in one note; its audit decides.
 - **Ruling on partial credit.** When an audit fails a hand-in but confirms some of
   its statements, no status changes yet. The confirmed statements take their status
   when the reworked hand-in passes.
@@ -274,7 +281,8 @@ resumed from their saved state at 01:42.
 | 99 | H-08 | auditor | `2026-12-07-H-08-auditor-1.md` | pass, one moderate and three minor defects: both theorems match the scan; the twelve exceptions and case (ii) confirmed by independent code; the quotations in Babai 2015 (Thm 8.4.2) and in Harman and Kalinov omit a case, each with a counterexample that meets all hypotheses; Thm 5.2B stays a statement only, the book gives no proof. Edits to H-02: fifteen of sixteen, three of them amended. Application running (run 104) |
 | 104 | H-08 | scout, second run (the edits to H-02) | `2026-12-07-H-08-scout-2.md` | running |
 | 93 | H-09 | scout | `2026-12-07-H-09-scout-1.md` | sourced and derived: the supplied Pálfy paper is not the one cited and cannot replace it; Babai, Cameron, Pálfy 1982 not read (the publisher refuses scripts); the book reports it with another hypothesis and bound than the paper's Lemma 89; replacements for every outside input written from Dixon and Mortimer, Thms 5.2A, 3.3B, 5.3A, 5.6A. Audit running (run 98) |
-| 98 | H-09 | auditor | `2026-12-07-H-09-auditor-1.md` | running |
+| 98 | H-09 | auditor | `2026-12-07-H-09-auditor-1.md` | pass, five minor defects: every quoted statement matches the page images; the replacement lemma, the corollary, the unstated fact (sharp at $m\ge9$) and the replacement for Case 3 hold; thresholds recomputed. No mathematical step of Lemma 74 is missing. Not yet proved in the protocol's sense: the proof is spread over three texts (H-10) |
+| 105 | H-10 | builder | `2026-12-07-H-10-builder-1.md` | running |
 | 94 | A-08 | scout, fourth run (the two dissertations) | `2026-12-07-A-08-scout-4.md` | sourced: in the journal paper and the two dissertations no theorem covers unordered hypercubes (the degree condition fails; the others need a preorder in the input); nearest devices named with their differences; open problem stated there for general and for cubic graphs; two items seen in a listing and not opened. Audit running (run 100) |
 | 100 | A-08 | auditor, third audit (section 10) | `2026-12-07-A-08-auditor-3.md` | running |
 
