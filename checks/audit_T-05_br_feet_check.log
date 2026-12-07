@@ -1,0 +1,2 @@
+[BR Example 4.20, s = segment 0] segments=9 hyperedges=9 (1) hom. kernel trivial: True | (2) G(A2') solvable: True, kernel dim 0, solution x_(t,a)=a: True; G(A1') solvable: False | (3) R_(3,0) = positive triples: True; A1, A2 same ternary relations: True | (4) G(A2') = Sigma+[z_(s,0)=1] after z=x+1: True; G(A1') and Sigma+[z_(s,1)=1] both unsolvable: True; agree: True
+random odd hypergraphs tested: 200; failures of (1)-(5): 0
