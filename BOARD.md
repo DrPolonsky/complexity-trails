@@ -23,7 +23,7 @@ Every hand-in goes to `ledger/` in the format of `ledger/README.md`.
 | --- | --- | --- | --- | --- |
 | H-01 | Read Pago 2023 in full | Statement sheet: Defs 6, 8, 9, 17, 19; Thms 1, 2, 31, 67, 75; the open questions with their dependencies | | audited-pass; sheet corrected in run 18 |
 | H-02 | Subgroups of small index in the symmetric and hyperoctahedral groups | Precise statements with sources; what a polynomial orbit allows over $Q_n$ | H-01 | audited-fail (1); reworked (run 53); second audit running (run 59) |
-| H-03 | Computation over small hypercubes | For $n\le 5$: orbits of vectors of the edge space, invariant subspaces, fan-in dimension of symmetric XOR-circuits; script and log in `checks/` | H-01 | audited-fail (1); reworked (run 52); second audit running (run 55) |
+| H-03 | Computation over small hypercubes | For $n\le 5$: orbits of vectors of the edge space, invariant subspaces, fan-in dimension of symmetric XOR-circuits; script and log in `checks/` | H-01 | audited-pass on the second audit: computed, confirmed by two independent codes (seven minor defects, listed in `2026-12-07-H-03-auditor-2.md`) |
 | H-04 | Rank the open questions | A proposal for gate 1 with reasons | H-01 to H-03 | open |
 
 ## Team A: algorithms
@@ -177,7 +177,7 @@ Builder, scout, formalizer and auditor runs count. Hand-ins are in `ledger/`.
 | 52 | H-03 | builder, second run | `2026-12-07-H-03-builder-2.md` | the count corrected; no audited number changed; second audit pending |
 | 53 | H-02 | scout, second run | `2026-12-07-H-02-scout-2.md` | defects answered; one claim withdrawn; disagrees with the first audit on one quotation; second audit pending |
 | 54 | T-04 | auditor, second audit | | running |
-| 55 | H-03 | auditor, second audit | | running |
+| 55 | H-03 | auditor, second audit | `2026-12-07-H-03-auditor-2.md` | pass, seven minor defects; the count recounted by a second code; no confirmed number changed |
 | 56 | T-03 | auditor (the audit of T-02) | | running |
 | 57 | T-05 | auditor, second audit | | running |
 | 59 | H-02 | auditor, second audit | | running |
