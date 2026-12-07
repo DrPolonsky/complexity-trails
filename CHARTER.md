@@ -77,7 +77,7 @@ Each names what would refute it.
 | --- | --- | --- |
 | T1 | Every proved cost-to-structure lemma restricts the code class or grants only black-box access | A proved lemma for general circuits that read the code, beyond counting and diagonalization |
 | T2 | A bridge for general code is blocked by diagonalization, one-wayness or unprovability | A barrier of a fourth kind |
-| T3 | Working obstructions for problems with witnesses are invariants of the family of instances | A bound that fails the unique-witness test and stands |
+| T3 | Working obstructions for problems with witnesses are invariants of the family of instances | A bound that stands and whose obstruction is an invariant of one instance or one solution set, not of the family of instances. Failing the unique-witness test does not refute: the test is sufficient for living in the family, not necessary |
 | T4 | Proved bounds on selectors pass through black-box access | A bound on a selector in a model that reads its input. Candidate: the proposition on unique solutions |
 | T5 | A bound for a symmetric model measures the lack of an order | A symmetric bound that survives a given order |
 | T6 | A cost-to-structure lemma is a graded map from codes to structures that respects composition | A cost measure that resists this form. Circuit size is the likely case |
