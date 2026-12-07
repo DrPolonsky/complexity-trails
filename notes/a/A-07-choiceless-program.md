@@ -51,8 +51,18 @@ numbers are those printed in the copy.
     $1$, a value of a dynamic function, or a component of a location where a dynamic
     function is not $\emptyset$.
   - It is *active* if it lies in $\mathrm{TC}$ of a critical object.
-  - A PTime program is $(\Pi,p,q)$, with $p,q$ integer polynomials. On an input of
-    size $n$ it runs for at most $p(n)$ steps and with at most $q(n)$ active objects.
+  - **PTime program (p. 17, as the source has it, in my words).**
+    - A PTime (bounded) program is a triple $\bar\Pi=(\Pi,p(n),q(n))$: a program $\Pi$
+      and two integer polynomials $p,q$.
+    - The run of $\bar\Pi$ on an input structure $I$ of size $n$ is the longest initial
+      segment $\rho$ of the run of $\Pi$ on $I$ whose length is at most $p(n)$ and in
+      which the number of active objects is at most $q(n)$.
+    - $\bar\Pi$ accepts (rejects) $I$ if this segment halts with Output true (false) in
+      its final state.
+    - So the bounds do not abort an otherwise correct run. They cut the run, and a cut
+      run that has not halted neither accepts nor rejects.
+    - For the Theorem below it suffices that the full run of $\Pi$ on every input in
+      $K_0\cup K_1$ halts within both bounds. Then the segment is the whole run.
   - A pair $(K_1,K_2)$ of disjoint classes is $\widetilde{\mathrm{CPTime}}$ separable if
     some PTime program accepts every structure in $K_1$ and rejects every structure in
     $K_2$ (p. 17).
@@ -67,8 +77,9 @@ numbers are those printed in the copy.
   $x\cap y=\{z:z\in x:z\in y\}$; $x\setminus y=\{z:z\in x:\neg z\in y\}$;
   $x\subseteq y$ is $\forall z\in x\,(z\in y)$.
 - A comprehension over two variables is $\bigcup$ of a comprehension of comprehensions.
-- **TheUnique** is applied only to sets proved to be singletons (Lemmas 1 to 8). The
-  script counts failures; there were none.
+- **TheUnique** is applied only to sets proved to be singletons. The proof for each use
+  is in the table "Uses of TheUnique" after Lemma 8 (§4). Some rest on A-04 Lemmas A and
+  B, not on the lemmas of this note. The script counts failures; there were none.
 - Modes are distinct constants built from $\emptyset$ ($0,1,\{1\},\dots$). The program
   is one rule, a conditional on the nullary dynamic function `mode`.
 
@@ -95,6 +106,12 @@ $n\ge3$, with $\sum_vt(v)=0$; $K_1$ is the same with $\sum_vt(v)=1$.
 
 ## 3. Preprocessing: definitions and proofs
 
+**Kind of definition** (wording corrected after the first audit, D7).
+- (P1), (P2), (P3) and (P7) are first-order formulas or terms over the stored data.
+- (P4), (P5) and (P6) are **iterations** over several steps: a fixed point by squaring,
+  the power set of the directions ($2^n$ new sets), and reachability.
+- All seven use no choice and no counting. P4 to P6 are not first-order.
+
 Write $N(x)=\{y:y\in\mathrm{Atoms}:R(x,y)\}$.
 
 Facts about $\mathfrak G^t$ used below, all from E1:
@@ -108,7 +125,10 @@ Facts about $\mathfrak G^t$ used below, all from E1:
 
 **(P1) Edge atoms.**
 $\mathrm{EA}=\{x\in\mathrm{Atoms}:\ \mathrm{Four}(x)\wedge\exists y,z\in N(x)\,(y\ne z\wedge N(y)\cap N(z)=\{x\})\}$.
-Here $\mathrm{Four}(x)$ says that $x$ has four pairwise distinct neighbours: an existential
+(Wording corrected after the first audit, D7: the formula is $\exists\forall$, because the
+equation $N(y)\cap N(z)=\{x\}$ contains a universal quantifier. It is first-order and uses
+no counting.) Here $\mathrm{Four}(x)$ says that $x$ has four pairwise distinct
+neighbours: an existential
 formula, not a count.
 
 *Lemma 1 ($n\ge3$).* $\mathrm{EA}$ is the set of edge atoms.
@@ -188,7 +208,11 @@ $P=\{\{x,y\}:x,y\in\mathrm{EA},\ x\ne y,\ M(x)=M(y)\}$.
   have the same direction.
 - **The Opp-graph on the $j$-edges.** It is isomorphic to $Q_{n-1}$: the edge at $x$ is
   joined to the edge at $x+e_m$, $m\ne j$. It is connected, of diameter $n-1$.
-- **Squaring.** $\mathrm{cl}_s(p)$ is the ball of radius $2^s$ in this graph. $\square$
+- **Squaring.** $\mathrm{cl}_s(p)$ is the ball of radius $2^s$ in this graph.
+- **Exact count** (added after the first audit). Every vertex of $Q_{n-1}$ has
+  eccentricity $n-1$, attained at its antipode. So a ball of radius $r<n-1$ is never the
+  whole graph, and $\mathrm{cl}_{s+1}\ne\mathrm{cl}_s$ as long as $2^s<n-1$.
+  Stability comes exactly after $\lceil\log_2(n-1)\rceil$ updates. $\square$
 
 **(P5) Subsets of directions.** $\mathrm{PD}_0=\{\emptyset\}$ and
 $\mathrm{PD}_{s+1}=\mathrm{PD}_s\cup\{A\cup\{D\}:A\in\mathrm{PD}_s,D\in\mathrm{Dirs}\}$,
@@ -234,7 +258,47 @@ $A$ has diameter $|A|$. $\square$
 - $\mathrm{blk}(C,D)=\mathrm{blk}(C+e_D,D)$. The two faces give the same block, with
   the same data.
 
-*Proof.* Coordinates in $Q_n$, using Lemmas 4 and 5. $\square$
+*Proof* (written out after the first audit, D3).
+
+*Coordinates.* By Lemmas 3, 4 and 5, identify:
+- $V_b$ with $\{0,1\}^n$, and the pairs with the edges $\{x,x+e_j\}$;
+- the direction $j$ with $\{\{x,x+e_j\}:x\in\{0,1\}^n\}$;
+- each $C\in\mathrm{SC}$ with $S(a,A)=\{x:x_i=a_i\text{ for }i\notin A\}$, where
+  $\mathrm{fr}(S(a,A))=A$;
+- $\mathrm{ends}(\{x,x+e_j\})$ with $\{x,x+e_j\}$.
+
+Let $C=S(a,A)$, $j\notin A$, $\beta=\mathrm{blk}(C,j)$, $d=|A|$.
+
+1. **$\beta=E_j(C)$.** An edge $\{y,y+e_j\}$ meets $C$ iff $y\in C$ or $y+e_j\in C$. Since
+   $j\notin A$, the two ends differ in a coordinate outside $A$, so exactly one end lies
+   in $C$. Hence $\beta=\{\{x,x+e_j\}:x\in C\}=E_j(C)$, and $|\beta|=2^d$.
+2. **$\mathrm{blk}(C+e_j,j)=\beta$.** The map $x\mapsto x+e_j$ is a bijection
+   $C\to C+e_j$, and $\{x,x+e_j\}=\{y,y+e_j\}$ with $y=x+e_j$. Everything else (dr, $K$,
+   ex, hv) is defined from $\beta$ alone. So the two faces give the same data.
+3. **$\mathrm{dr}(\beta)=j$.** We have $\beta\subseteq j$. Direction classes are disjoint
+   and $\beta\ne\emptyset$, so no other direction contains $\beta$. The set under
+   TheUnique is $\{j\}$.
+4. **$K(\beta)$.** $K(\beta)=\bigcup_{x\in C}\{x,x+e_j\}=C\cup(C+e_j)=S(a,A\cup\{j\})$,
+   a subcube. So $K(\beta)\in\mathrm{SC}$ by Lemma 5, and $\mathrm{fr}(K(\beta))=A\cup\{j\}$.
+5. **$\mathrm{ex}(\beta)=A$.** $\mathrm{ex}(\beta)=(A\cup\{j\})\setminus\{j\}=A$, since
+   $j\notin A$. This is the free set of either face, and $|\mathrm{ex}(\beta)|=d$.
+6. **$\mathrm{halves}(C',m)$ has two elements.** Take $C'=S(a',A')$ and $m\in A'$.
+   - An $H\in\mathrm{SC}$ with $\mathrm{fr}(H)=A'\setminus\{m\}$ is $S(b,A'\setminus\{m\})$.
+   - It lies in $C'$ iff $b_i=a'_i$ for $i\notin A'$.
+   - So $H$ is determined by $b_m\in\{0,1\}$:
+     $H=C'^{c}_m=\{x\in C':x_m=c\}$, $c=0,1$. These are two distinct subcubes.
+   - So $\mathrm{halves}(C',m)=\{C'^0_m,C'^1_m\}$.
+7. **$\mathrm{hv}(\beta,m)$, for $m\in\mathrm{ex}(\beta)=A$.**
+   - Apply 6 to $C'=K(\beta)$: its halves are $K^c=\{x\in K(\beta):x_m=c\}$.
+   - Since $m\ne j$, both ends of an edge $\{x,x+e_j\}$ have the same $m$-coordinate.
+     So $\{p\in\beta:\mathrm{ends}(p)\subseteq K^c\}=\{\{x,x+e_j\}:x\in C,\ x_m=c\}$.
+   - This is $E_j(C^c_m)$, the block of the $m$-half $C^c_m=S(a^c,A\setminus\{m\})$ of
+     $C$.
+   - Both are blocks in BL, namely $\mathrm{blk}(C^c_m,j)$, of dimension $d-1$.
+   - So $\mathrm{hv}(\beta,m)=\{E_j(C^0_m),E_j(C^1_m)\}$: the half blocks of A-04 along
+     $m$, two distinct sets.
+8. **Dimension zero.** For $d=0$, $\mathrm{ex}(\beta)=\emptyset$ and $\beta=\{\{x,x+e_j\}\}$
+   is a single pair. So TheUnique$(\beta)$ in M13a is that pair. $\square$
 
 ## 4. The program
 
@@ -350,7 +414,102 @@ the end of M14, $\mathrm{nu}(C)=\nu_C$ of A-04 for every subcube $C$.
     recovered by $\mathrm{dr}\circ\mathrm{pb}$, and the product point by prod, which is
     unique by Lemma A.
   - By A-04 Lemma B every $J(C,m)$ equals $\nu_C$, so TheUnique returns it.
-  - Leaves: Lemma 3. $\square$
+  - Leaves: Lemma 3.
+- **Every step fires.** The induction above assumes that each step's action is
+  performed. By BGS §4.6 an inconsistent action does nothing. Lemma 8 shows that no
+  action of the run is inconsistent. (Added after the first audit, D2.) $\square$
+
+**Fact S (supports).** For an object $x$ let $\mathrm{supp}(x)$ be the set of pairs
+$e^*$ that have an atom in $\mathrm{TC}(x)$.
+- (a) Every point of a block $\beta$ has support $\beta$, and every split element of
+  $\beta$ has support $\beta$.
+- (b) Points of distinct blocks are distinct objects. A point of dimension $\ge1$ is a
+  set, while atoms (the points of dimension 0) are not sets.
+- (c) A split element $X$ of $\beta$ along $m$ has the form $\{\{a,b\},\{\bar a,\bar b\}\}$.
+  The supports of $a$ and $b$ are the two half blocks $\mathrm{hv}(\beta,m)$. For
+  $m\ne m'$ the 2-sets $\mathrm{hv}(\beta,m)$ and $\mathrm{hv}(\beta,m')$ differ (Lemma 6,
+  item 7: the halves are cut along different coordinates). So $X$ determines $\beta$
+  (its support) and $m$ (the supports of the elements of its pairs).
+
+*Proof.*
+- (a) Induction on $d$.
+  - For $d=0$ the points are the atoms $e^0,e^1$ of the single pair $e^*=\beta$.
+  - For $d\ge1$ a split element along $m$ consists of pairs of points of the two half
+    blocks. By induction its support is the union of the two half blocks, which is
+    $\beta$ (Lemma 6, item 7). A point is a nonempty set of split elements of $\beta$.
+- (b) Distinct blocks are distinct nonempty sets of pairs. So their points have
+  distinct supports, by (a).
+- (c) By (a) applied to $a$ and $b$, and Lemma 6, item 7. $\square$
+
+**Lemma 8 (every action of the run is consistent).** For $n\ge3$ and every input in
+$K_0\cup K_1$, no step of the run contains two updates of the same location with
+different values. (Added after the first audit, D2.)
+
+*Proof.*
+- **Shape of a step.**
+  - The rule is a conditional on `mode`, so in each step exactly one mode's rule fires.
+  - Within a mode, every conditional chooses one branch for each value of the bound
+    variables.
+  - So the only possible clashes are between the instances of one do-forall, or
+    between distinct update rules of the fired mode that write the same function.
+- **Distinct functions.** Distinct update rules of one mode write distinct dynamic
+  functions, with two exceptions:
+  - `mode` is written once per step;
+  - in M13a, pts and pb are written by the leaf branch and se and sd by the other
+    branch, for disjoint sets of blocks.
+  
+  So it suffices to look at each do-forall.
+- **The instances, mode by mode.**
+  - **Nullary updates** (EA, P, GV, Vb, Dirs, PD, SC, BL, Output, Halt): one instance
+    each.
+  - **M3, pr(a); M4, st(g); M6 and M7, cl(p); M8 and M9, R4(w,A); M10, fr(C); M12, dr(β),
+    ex(β), hv(β,m); M14, done(C), nu(C).** The location's argument is the bound
+    variable (or the pair of bound variables) itself. Distinct instances write distinct
+    locations.
+  - **M5, tau(st(g)).** Two instances $g,g'$ with $\mathrm{st}(g)=\mathrm{st}(g')$ write
+    the same location. The value $\{N(g''):g''\in\mathrm{GV}:\mathrm{st}(g'')=\mathrm{st}(g)\}$
+    depends on $g$ only through $\mathrm{st}(g)$, so the values are equal.
+  - **M13a, leaf branch.** It writes pts(β) for β the bound variable, and pb(a) for the
+    two atoms $a$ of the pair $\mathrm{TheUnique}(\beta)$.
+    - The leaf blocks are the singletons $\{p\}$ (Lemma 6, item 8), so distinct leaf
+      blocks have disjoint pairs.
+    - So each atom is written by exactly one instance, with the value its own leaf
+      block.
+  - **M13a, other branch.** It writes se(β) for β the bound variable, and sd(X) := m for
+    $X\in\mathrm{SE}(\beta,m)$.
+    - By Fact S(c), $X$ determines $\beta$ and $m$.
+    - So two instances $(\beta,m,X)$ and $(\beta',m',X')$ with $X=X'$ have $\beta=\beta'$
+      and $m=m'$, and write the same value.
+    - Within one round, split elements of different blocks are distinct.
+  - **M13b.** It writes pts(β) for β the bound variable, and pb(Cls(β,X)) := β for
+    $X\in\mathrm{se}(\beta)$.
+    - By Lemma 7, Cls(β,X) is a point of β of dimension $\ge1$, a set.
+    - By Fact S(b), points of distinct blocks are distinct. So equal locations come from
+      the same β and carry the same value β.
+    - These locations are sets, never atoms, so they never coincide with the locations
+      pb(a) written by the leaf branch of M13a (which in any case fire in another step).
+- **Updates that repeat a value.** Some locations are rewritten in later steps (cl, PD,
+  R4, mode). That is not a clash: a clash is within one action (§4.6).
+- So every action is consistent, and every step fires its full action. $\square$
+
+**Computed.** The script now refuses an inconsistent action, as BGS §4.6 says, and counts
+it. The count is 0 in every run (§6).
+
+**Uses of TheUnique** (replaces the reference "Lemmas 1 to 8" of the first version, D4).
+
+| Use | Why the set is a singleton |
+| --- | --- |
+| pr(a), M3 | Lemma 2: each edge atom lies in exactly one pair |
+| dr(β), M12; inside ex(β) and the M12 range | Lemma 6, item 3 |
+| TheUnique(β), M13a, for $\mathrm{ex}(\beta)=\emptyset$ | Lemma 6, item 8 |
+| $H'$ in SE and in J | Lemma 6, items 6 and 7: two halves |
+| $\bar a,\bar b$ in SE | A-04 Lemma A: each block has exactly two points |
+| sp(h,m') in Q | A-04 Lemma A and Lemma 7: a point has exactly one split element per direction of its extent |
+| comp(T,D) in J | A-04 Lemma B: a tuple has one point in each outside block; Fact S(a) and Lemma 6, item 3: dr∘pb identifies the direction |
+| prod(β,a,b) in J | A-04 Lemma A: the pair $\{a,b\}$ lies in a split element of exactly one of the two points |
+| nu(C) := TheUnique{J(C,m)}, M14 | A-04 Lemma B: all $J(C,m)$ are equal |
+| tau(TheUnique(C)) at leaves, M14 | Lemma 5: a subcube with empty free set has one vertex |
+| top subcube, M14 | Lemma 5: exactly one subcube has free set Dirs |
 
 **Theorem (derived).** Let $n\ge3$.
 - The program of this part, run on $(U,R)\cong\mathfrak G^t$ over $Q_n$ in the convention
@@ -361,13 +520,25 @@ the end of M14, $\mathrm{nu}(C)=\nu_C$ of A-04 for every subcube $C$.
   of BGS §5.1 (p. 17) that accepts $K_0$ and rejects $K_1$.
 - Hence $(K_0,K_1)$ is $\widetilde{\mathrm{CPTime}}$ separable.
 
+*Proof.* Lemmas 1 to 6 and Fact S give the preprocessing. Lemma 7 gives the objects, and
+Lemma 8 says every step fires. A-04 Lemma B at $C=V$ gives the output. §5.1 counts the
+steps and §5.2 the active objects. The full run halts within both bounds, so the run of
+$(\Pi,p,q)$ in the sense of BGS p. 17 is the full run. $\square$
+
 **Which parts are which.**
 
 | Part | Status |
 | --- | --- |
 | Lemma A, Lemma B and the Theorem of A-04 §3.2 (the objects and accept iff even) | audited, pass, two audits; the chair may rule them proved |
-| The gluing by quarter sets | in A-04 §3.2, confirmed by audit 1, §3 |
-| Lemmas 1 to 7, the program text, the step count, the bounds of part 5, the range $n\ge3$ | added here, derived, not audited |
+| The gluing by quarter sets | in A-04 §3.2, confirmed by A-04 audit 1, §3 |
+| Lemmas 1 to 5 | added in A-07; A-07 audit 1: proofs complete, "may be ruled proved" |
+| Lemma 4, exact count | eccentricity sentence added after A-07 audit 1; derived |
+| Lemma 6 | proof written after A-07 audit 1 (D3); derived |
+| Lemma 7 | A-07 audit 1: correct given Lemmas A, B, with gap D2; the gap is closed by Lemma 8; derived |
+| Fact S, Lemma 8 | added after A-07 audit 1 (D2); derived |
+| Program text | A-07 audit 1: legal, no choice, no counting; derived |
+| Steps, active objects | A-07 audit 1: correct, recounted; derived (they rest on Lemmas 7 and 8); computed for $n=3..7$ |
+| Work under $W$ (§5.3) | rewritten after A-07 audit 1 (D1); derived; not part of the Theorem |
 
 ## 5. Bounds
 
@@ -420,71 +591,191 @@ Since $N^2\ge16^n/4$, we have $20n^25^n\le20N^2$ for $n\ge3$:
 Every active object has $|\mathrm{TC}|\le$ the number of active objects. Audit 1 gives
 the sharper bound $|\mathrm{TC}(\nu_C)|=O(2^k+k\,d\,3^d)$ for one entry.
 
-### 5.3 Work inside a step (D4 of audit 2; derived)
+### 5.3 Work inside a step (D4 of audit 2; rewritten after the first audit of A-07)
 
-Count elementary operations: membership tests, equality tests of stored objects, and
-formation of a set element. These are the "microsteps" of BGS p. 17, not part of their
-definition.
+**What the model asks.**
+- BGS bound only two things: the number of steps and the number of active objects (§5.1,
+  p. 17).
+- The cost of evaluating a term inside one step is not part of the definition of a
+  PTime program, and the Theorem of §4 does not depend on it.
+- Polynomiality of that cost is automatic. BGS §5.2, Theorem 1(2) (p. 18, read in full
+  text): for every PTime program there is a polynomial $r$ such that the number of
+  microsteps of every run on an input of size $n$ is at most $r(n)$. The proof is by
+  induction on the rule.
 
-- **The join (M14).** For a subcube of dimension $d$, each $m\in\mathrm{fr}(C)$, and
-  both orientations of the halves, it examines $|\mathrm{nu}(H)|\,|\mathrm{nu}(H')|=4^{n-d}$
-  pairs of tuples. In all,
-  $$\sum_d\binom nd2^{n-d}\cdot2d\cdot4^{n-d}=2n\,9^{n-1}\ \text{pairs (computed equal, $n=3..6$)}.$$
-  Each pair costs $O(n^2)$: $n+1$ comp lookups and $n-d$ prod lookups, each over at most
-  $2d$ split elements. Total $O(n^39^n)$. Since $9^n=(4^n)^{\log_49}\le(2N)^{1.585}$,
-  this is $O(N^{1.59}\log^3N)$.
-- **halves (M12, M14).** A scan of SC for each subcube and direction: $O(n^29^n)$.
-- **Gluing (M13b).** $(2d)^2$ pairs per block, each $O(d)$: $O(n^43^n)$.
-- **M1.** Pairs of neighbours of each atom: $O(n^28^n)$.
-- **M2.** Pairs of edge atoms: $O(n^34^n)$.
-- **M6.** Pairs of base edges: $O(n^34^n)$.
-- **M9.** Each step: locations $4^n$ times $|\bigcup A|\le n2^{n-1}$, so $O(n^28^n)$ over
-  $n$ steps.
+**The earlier bound is withdrawn.** The first version of this section stated total work
+$O(n^39^n)=O(N^{1.6})$. That is false for the program as written (A-07 audit 1, D1).
+- It was the cost of the script, which stores adjacency lists and memoizes ends and
+  halves: an evaluator that shares subterm values.
+- The program text recomputes these terms inside comprehensions.
 
-Total work $O(n^39^n)=O(N^{1.6})$, up to logarithmic factors.
+**A cost model.** $W$ counts the microsteps of a naive evaluator. It evaluates every term
+exactly as written, with every abbreviation of §1 expanded, with no sharing of values
+between evaluations and no short-circuit.
+- **Primitives.** An application of a primitive costs 1: $=$, $\in$, Pair, TheUnique, a
+  Boolean operation, the input relation $R$, or a lookup of a dynamic function.
+- **Union.** $\bigcup x$ costs $1+\sum_{z\in x}|z|$.
+- **Comprehension.** $\{t(v):v\in r:g(v)\}$ costs
+  $$W(r)+\sum_{a\in\mathrm{Val}(r)}\bigl(1+W(g(a))+[g(a)]\,W(t(a))\bigr).$$
+- **Rules.** A do-forall costs $W(r)$ plus the cost of each instance. An update costs the
+  cost of its terms plus 1. A conditional costs its guard plus the branch taken.
+- **Consequences of expanding the abbreviations.**
+  - $N(x)=\{y:y\in\mathrm{Atoms}:R(x,y)\}$ costs about $2N$.
+  - In $x\cap y$, $x\setminus y$ and $x\subseteq y$ the term $y$ is re-evaluated for each
+    element of $x$.
+
+**Count, mode by mode** (derived; upper bounds for the whole run, constants dropped).
+
+| Mode | Dominant term | Bound |
+| --- | --- | --- |
+| M1 | Four$(x)$ over edge atoms: $N(x)$ is re-evaluated at each of the four nested quantifier levels, $(1+d+d^2+d^3)$ times at cost $2N$, with $d=2^{n-1}$ | $\Theta(n2^{4n}N)=\Theta(nN^3)$ |
+| M1 | second clause: $d^2$ pairs, each $N(y)\cap N(z)$ costing $\deg(y)\cdot2N$ | $O(n^28^nN)$ |
+| M2 | $\lvert\mathrm{EA}\rvert^2$ pairs, each evaluating $M(x),M(y)$ at $\approx2^nN$ | $O(n^28^nN)$ |
+| M3 | $\lvert\bigcup P\rvert\cdot\lvert P\rvert$ | $O(n^24^n)$ |
+| M4 | $\lvert\mathrm{GV}\rvert$ evaluations of $N(g)$ | $O(4^nN)$ |
+| M5 | for each $g$: a scan of GV, and $2^{n-1}$ evaluations of $N(g')$ | $O(8^nN)$ |
+| M6 | $\lvert P\rvert^2$ evaluations of Opp, each $O(2^n)$ | $O(n^28^n)$ |
+| M7 | $O(\log n)$ steps, each $\sum_p\sum_{q\in\mathrm{cl}(p)}\lvert\mathrm{cl}(q)\rvert$ | $O(n\log n\,8^n)$ |
+| M8 | $n+1$ steps, each $O(n^22^n)$ | $O(n^32^n)$ |
+| M9 | $2n+1$ evaluations of Step at $4^n$ locations, each $\lvert\bigcup A\rvert\cdot2^{n+1}\le n4^n$ | $O(n^216^n)$ |
+| M10, M11 | fr and blk: $O(4^n)$ per subcube and direction | $O(n12^n)$ |
+| M12 | HV: halves$(K(\beta),m)$ re-evaluates $K(\beta)$ (cost $2^{n+d}$) for each vertex of each $H\in\mathrm{SC}$; $\sum_\beta\sum_m 2^{3n+d}=n(n-1)2^{5n-3}$ | $O(n^232^n)$ |
+| M13a, M13b | $O(d^3)$ per block, plus a scan of BL per round | $O(n^43^n)$ |
+| M14 | ready tests: halves$(C,m)$ at $4^n+n3^n$, for $n3^{n-1}$ pairs $(C,m)$, in $n+2$ rounds | $O(n^212^n)$ |
+| M14 | ranges of $J$: halves re-evaluated for each $(C,m,H,A)$, $\sum=2n5^{n-1}$ | $O(n20^n)$ |
+| M14 | pairs of tuples in $J$: $2n9^{n-1}$ pairs (computed equal, $n=3..7$), each recomputing blk$(C,D)$ at $\approx4^n/2$ for each of at most $n$ directions $D$ | $O(n^236^n)$ |
+
+**Total (derived).** $W=\Theta(n\,2^{4n}N)=\Theta(N^3\log N)$. The dominant term is Four in
+M1.
+- Lower bound: the edge-atom part of Four alone costs at least
+  $n2^n\cdot2^{3(n-1)}\cdot N\ge nN^3/16$, since $N^3\le64^n$.
+- Upper bound: every other row is $o(nN^3)$. Use $2^{2n-1}\le N\le4^n$ for $n\ge3$:
+  - $16^n\le4N^2$;
+  - $32^n\le\sqrt{32}\,N^{2.5}$;
+  - $36^n\le(2N)^{\log_436}$, with $\log_436<2.59$.
+- This bound concerns the program as written and $W$. A program that stores $N(x)$,
+  ends, halves and blk as dynamic functions (as the script effectively does) would cost
+  less. That version is not claimed here.
 
 ## 6. Computation
 
-`checks/A-07_bgs_program.py`, log `checks/A-07_bgs_program.log`, run with `python3 -I`.
+`checks/A-07_bgs_program.py`, logs `checks/A-07_bgs_program.log` ($n=3..6$, about 30 s)
+and `checks/A-07_bgs_program_n7.log` ($n=7$, about 10 minutes). Run with `python3 -I`.
+Rerun after the first audit.
 
-- It executes the program of part 4 as a state machine, with the update semantics of
-  §4.6: all updates of a step are computed on the old state, then fired.
+**What the script does.**
+- It executes the program of part 4 as a state machine, with the semantics of BGS §4.6.
+  All updates of a step are computed on the old state, then fired as one action.
+- An inconsistent action is refused: nothing changes, and the clash is counted. A
+  self-test checks this rule on a dummy action.
+- Modes are von Neumann ordinals and Booleans are $0=\emptyset$, $1=\{\emptyset\}$
+  (BGS §4.2), so all are HF sets.
+- Active objects are counted as in BGS §5.1:
+  - atoms, 0 and 1;
+  - every non-empty value ever stored and the arguments of its location;
+  - their transitive closures, as the union over the run.
+- Four is tested as "there are four distinct neighbours".
 - Its input is $(U,R)$ with fresh opaque atoms. It does not see coordinates or $n$.
-- Two memo tables cache the pure terms ends and halves. They change no value.
-- For each run it reports:
-  - correctness;
-  - agreement with the second auditor's independent procedure: Output, every
-    $\mathrm{nu}(C)$ and every $\mathrm{pts}(\beta)$ equal as sets;
-  - steps against $5n+\lceil\log_2(n-1)\rceil+15$;
-  - active objects against $N^2$;
-  - pairs examined by the join against $2n9^{n-1}$;
-  - TheUnique applied to a non-singleton (0 expected).
+- Two memo tables cache the pure terms ends and halves. They change no value, but they
+  make the script's work smaller than the cost $W$ of §5.3.
 
-| $n$ | $N$ | charges (both parities) | correct | agree with audit 2 | steps (= formula) | active objects | active$/N^2$ | join pairs ($=2n9^{n-1}$) | TheUnique failures |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 3 | 56 | 8 | 8 | 8 | 31 | 489 | 0.156 | 486 | 0 |
-| 4 | 192 | 4 | 4 | 4 | 37 | 2259 | 0.061 | 5832 | 0 |
-| 5 | 672 | 2 | 2 | 2 | 42 | 10103 | 0.022 | 65610 | 0 |
-| 6 | 2432 | 2 | 2 | 2 | 48 | 44413 | 0.0075 | 708588 | 0 |
-| 7 | 9088 | 2 | 2 | 2 | 53 | 190853 | 0.0023 | 7440174 | 0 |
+**What it reports, per $n$, over all runs.**
+- Correctness: the run halted, with the right output.
+- Agreement with the second A-04 auditor's procedure: Output, every $\mathrm{nu}(C)$ and
+  every $\mathrm{pts}(\beta)$ equal as sets.
+- The set of step counts, against $5n+\lceil\log_2(n-1)\rceil+15$.
+- The active objects of each run.
+- The join pairs, against $2n9^{n-1}$.
+- The totals of TheUnique failures and of clashes.
 
-(The $n=7$ row is in the separate log `checks/A-07_bgs_program_n7.log`, run with argument
-`7`, about 8 minutes.)
+| $n$ | $N$ | charges (both parities) | correct | agree with audit 2 | steps (= formula) | active objects (even, odd) | max active$/N^2$ | join pairs ($=2n9^{n-1}$) | TheUnique failures | clashes |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 3 | 56 | 8 | 8 | 8 | 31 | 480, 486 | 0.155 | 486 | 0 | 0 |
+| 4 | 192 | 4 | 4 | 4 | 37 | 2248, 2256 | 0.061 | 5832 | 0 | 0 |
+| 5 | 672 | 2 | 2 | 2 | 42 | 10090, 10100 | 0.022 | 65610 | 0 | 0 |
+| 6 | 2432 | 2 | 2 | 2 | 48 | 44398, 44410 | 0.0075 | 708588 | 0 | 0 |
+| 7 | 9088 | 2 | 2 | 2 | 53 | 190836, 190850 | 0.0023 | 7440174 | 0 | 0 |
 
-"Active objects" counts the union over the run of the transitive closures of all stored
-values and location arguments, atoms included (BGS §5.1). Mode constants are Python
-strings in the script and are counted too. Run time about 30 s.
+**Comparison with the auditor's count.** The A-07 auditor counted 482/488, 2250/2258,
+10092/10102, 44400/44412 and 190838/190852 (even/odd) for $n=3..7$. Mine are smaller by
+exactly 2 in every case. The likely cause is the HF encoding of the 15 mode constants, which differs
+between the two state machines; this was not checked. The first version of the script
+counted one more than the auditor, because it stored modes as strings and marked
+arguments of locations with value $\emptyset$.
 
 Small cases decide nothing asymptotic.
 
 ## 7. Not verified
 
-- Lemmas 1 to 7, the program text and the bounds are derived here and unaudited.
+- Lemma 6 (written proof), Fact S, Lemma 8, the exact-count sentence of Lemma 4 and the
+  cost count of §5.3 were added after the first audit and are unaudited.
 - The program is written in a readable notation, with defined abbreviations (part 1). It
   is not in the literal concrete syntax of BGS §4.4 to §4.5. The expansions are routine
   but not written.
 - The script is a state-machine reading of the program in Python. Python comprehensions
   stand for BGS terms. It was not produced from the program text mechanically.
+- The script's two memo tables make its own work smaller than $W$. The cost count of
+  §5.3 is derived by hand, not measured, except for the join pairs, which are counted.
 - The step count was checked at $n=3,\dots,7$ only. Its proof is the round argument of
   5.1.
 - Pago's convention (with the $e^0e^1$ edge) is not treated.
+
+## 8. Exact claim
+
+**What is claimed** (derived; to be decided by an audit).
+- **Structures.** $K$ is the class of finite structures $(U,R)$, with $U$ a set of atoms
+  and $R$ one symmetric binary relation, that are isomorphic to the CFI graph
+  $\mathfrak G^t$ of `STATE.md` E1:
+  - over the hypercube $Q_n$, for some $n\ge3$ and some charge $t$;
+  - uncoloured, with no edge between $e^0$ and $e^1$, and nothing else given.
+- **Classes.** $K_0\subseteq K$ holds the structures with $\sum_vt(v)=0$, and $K_1$ those
+  with $\sum_vt(v)=1$.
+- **Claim.** The program $\Pi$ of §4 is a rule of the model of BGS §4, without the
+  counting function. With $p(N)=N$ and $q(N)=20N^2$, where $N=|U|=2^n(n+2^{n-1})$, the
+  triple $(\Pi,p,q)$ accepts every structure in $K_0$ and rejects every structure in
+  $K_1$, in the sense of BGS §5.1 (p. 17). So $(K_0,K_1)$ is
+  $\widetilde{\mathrm{CPTime}}$ separable.
+- **Run.** It halts after exactly $5n+\lceil\log_2(n-1)\rceil+15$ steps. Every action is
+  consistent. At most $20n^25^n\le20N^2$ objects are active.
+- **Work.** No bound on microsteps is part of the claim. Under the naive cost $W$ of
+  §5.3 the work is $\Theta(N^3\log N)$. BGS §5.2, Theorem 1(2), gives polynomiality in
+  general.
+- **Not claimed:**
+  - $n\le2$;
+  - Pago's convention with the $e^0e^1$ edge;
+  - coloured or preordered versions;
+  - structures outside $K$.
+- **What it rests on.** A-04 Lemmas A and B and the quarter-set gluing (audited twice),
+  and Lemmas 1 to 8 and Fact S of this note.
+- Whether the result is known is for A-08.
+
+## 9. Changes after the first audit
+
+Audit: `ledger/2026-12-07-A-07-auditor-1.md`. Lemma numbers 1 to 7 are unchanged; Fact S
+and Lemma 8 are new.
+
+- **D1 (work bound).** §5.3 rewritten.
+  - The model bounds only steps and active objects (BGS p. 17), and BGS §5.2 Theorem
+    1(2) gives polynomial microsteps.
+  - The old $O(N^{1.6})$ is withdrawn.
+  - A cost model $W$ and a mode-by-mode count give $\Theta(N^3\log N)$ for the program
+    as written.
+  - The same correction is made in A-04 §3.2 Sizes and in the hand-in.
+- **D2 (consistency).** Fact S and Lemma 8 prove that every action is consistent, mode
+  by mode. Lemma 7 and the Theorem cite them. The script refuses inconsistent actions.
+- **D3 (Lemma 6).** The proof is written out in eight items.
+- **D4 (reference "Lemmas 1 to 8").** Replaced by the table "Uses of TheUnique", which
+  names A-04 Lemmas A and B where they are used.
+- **D5 (PTime program).** Restated as the source has it (p. 17): the run is the longest
+  initial segment within both bounds.
+- **D6 (script).**
+  - `fire` refuses an inconsistent action, counts it, and passes a self-test.
+  - Four is tested existentially, by four distinct neighbours.
+  - Modes and Booleans are HF sets.
+  - Only locations with a non-empty value make their arguments critical.
+  - Rerun; logs replaced.
+- **D7 ("first-order").** P1–P3 and P7 are called first-order, and the EA formula
+  $\exists\forall$. P4–P6 are called iterations. Corrected here and in A-04 §3.2 and §5.
+- **D8 (scope in A-04).** The Q4 sentence is limited to the convention of E1 and $n\ge3$.
+- **D9 (identifier).** doi 10.18154/RWTH-2023-08153, resolved and compared, is entered
+  in A-04 §4 and §6.

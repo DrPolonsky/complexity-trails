@@ -29,7 +29,10 @@ construction is argued in full in part 3.2, at the level of objects. The program
 written out in A-07 [A-07]. It computes the parity on $Q_3$ to $Q_7$ from coordinates,
 and on $Q_2$ with the gadget partition given (computed). The second auditor's procedure
 does the same on the bare input for $Q_3$ to $Q_8$. If it stands, it answers `STATE.md`
-Q4 positively. The literature search is issue A-08.
+Q4 positively **for the convention of E1 only** (uncoloured, no $e^0e^1$ edge, input the
+bare graph) and $n\ge3$. Nothing is claimed for Pago's convention with the $e^0e^1$ edge,
+which A-07 does not treat. (Scope corrected after A-07 audit 1, D8.) The literature
+search is issue A-08.
 
 ## 1. The problem, exactly
 
@@ -54,7 +57,7 @@ $Q_n$ is connected. (Sourced for the structure
 $\mathrm{Aut}(\mathfrak G)\cong\mathrm{Aut}_{\mathrm{CFI}}\rtimes\mathrm{Aut}(G)$: H-01
 sheet §1, from Pago 2023 Section 3. That no automorphism mixes gadget atoms with edge
 atoms for $n\ge3$ follows from A-07 Lemma 1: the edge atoms are first-order definable
-[A-07]. Derived.)
+($\exists\forall$) in the convention of E1 [A-07]. Derived.)
 
 **What a choiceless program may build.** A CPT program activates hereditarily finite sets
 over the atoms. The set of activated objects is closed under $\mathrm{Aut}(\mathfrak G^t)$
@@ -228,10 +231,18 @@ exact statement and hypotheses [A-07].
 - Rank $O(n)=O(\log N)$, above the DRR bound $o(\log|V|/\log\log|V|)$ (A-01 §1.7).
 - Stages: exactly $5n+\lceil\log_2(n-1)\rceil+15$ steps, preprocessing included (A-07 §5.1)
   [A-07].
-- Work of the join **[A-07]** (audit 2, D4): $2n9^{n-1}$ pairs of tuples examined, each
-  at $O(n^2)$ cost. In all $O(n^39^n)=O(N^{1.6})$ up to logarithmic factors (A-07 §5.3).
+- Work **[A-07, corrected after A-07 audit 1, D1]**.
+  - The model bounds only steps and active objects (BGS §5.1, p. 17). Microsteps are
+    polynomial for every PTime program (BGS §5.2, Theorem 1(2), p. 18).
+  - The join examines $2n9^{n-1}$ pairs of tuples.
+  - For the program text of A-07, evaluated naively as written, the total work is
+    $\Theta(N^3\log N)$, dominated by the test Four in the preprocessing (A-07 §5.3).
+  - The figure $O(N^{1.6})$ given earlier here was the cost of a memoizing script, not
+    of the program as written. It is withdrawn.
 - No counting is used: only membership, equality, pairing, comprehension, union and
-  TheUnique. The preprocessing is first-order without counting (A-07 §3) [A-07].
+  TheUnique. The preprocessing uses no choice and no counting. Its parts P1 to P3 and P7
+  are first-order; P4 to P6 are iterations over several steps, not first-order (A-07 §3)
+  [A-07, wording corrected after A-07 audit 1, D7].
 
 **Orbits (derived from equivariance, which is computed).**
 - $\nu_C$: flip orbit 2 for $C\ne V$, moved by $\rho_F$ iff $|F\cap\delta(C)|$ is odd
@@ -290,9 +301,15 @@ exact statement and hypotheses [A-07].
     outside the excluded class.
 - **Thm 32 and Thm 33** (symmetric bases, Def 56) were not checked against this scheme.
 - **Pago's dissertation** (RWTH Aachen, oral exam 12 July 2023, abstract and
-  Definition 8.2.4 read in an extracted text). **[A-07]** No DOI or other resolved
-  identifier was found; only the URL logic.rwth-aachen.de/pub/pago/diss.pdf is known
-  (audit 1, D7). Resolving it is left to A-08. The dissertation calls the algorithms of its Chapter 8
+  Definition 8.2.4 read in an extracted text).
+  - **Identifier [A-07, after A-07 audit 1, D9]:** doi 10.18154/RWTH-2023-08153.
+  - Resolved on 7 Dec 2026 through doi.org content negotiation: thesis "Limitations of
+    choiceless computation", Benedikt Thomas Pago, RWTH Aachen University, 2023,
+    contributors Grädel and Dawar.
+  - Title, author, year and referees match the title page of the copy read.
+  - The identifier was supplied by another run; I resolved it myself.
+  
+  The dissertation calls the algorithms of its Chapter 8
   "DRR-algorithms". Its abstract says these encompass all known algorithms, and that
   lifting the Chapter 9 bound "would show that no DRR-algorithm decides the CFI-query on
   unordered hypercubes". By the check above, this scheme is not CFI-symmetric. So such a
@@ -302,7 +319,9 @@ exact statement and hypotheses [A-07].
 ## 5. Preprocessing: what the program reads off the input
 
 **[A-07]** This part is replaced by A-07 §3. It fixes the convention of E1 and $n\ge3$,
-and gives first-order definitions without counting, each with a proof (Lemmas 1 to 6):
+and gives definitions without choice and without counting, each with a proof (Lemmas 1
+to 6). P1 to P3 and P7 are first-order; P4 to P6 are iterations (wording corrected after
+A-07 audit 1, D7):
 - (P1) edge atoms, without degrees;
 - (P2) pairs, defined before gadgets;
 - (P3) gadgets, through the pairs;
@@ -356,7 +375,7 @@ a dynamic programme over subcubes. Searches:
   - "hypercube" occurs only in Pago 2023 and, in another sense (hypercube sums), in
     Dawar, Dwivedi, Pago, Seppelt 2026.
   - "subcube" occurs nowhere.
-- Pago's dissertation (logic.rwth-aachen.de/pub/pago/diss.pdf, fetched 7 Dec 2026, text
+- Pago's dissertation (doi 10.18154/RWTH-2023-08153; copy logic.rwth-aachen.de/pub/pago/diss.pdf, fetched 7 Dec 2026, text
   extracted): no occurrence of "subcube". The abstract states the unordered case open.
 - Web searches: "Choiceless Polynomial Time CFI query hypercubes algorithm" and "CPT
   definable Cai-Fürer-Immerman hypercube base graph subcubes".
