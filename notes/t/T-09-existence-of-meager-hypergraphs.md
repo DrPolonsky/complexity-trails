@@ -1,17 +1,22 @@
 # T-09. Existence of odd meager hypergraphs: Gurevich and Shelah, Theorem 3.1
 
-Builder run 1 of 7 Dec 2026. Hand-in: `ledger/2026-12-07-T-09-builder-1.md`.
+Builder run 1 of 7 Dec 2026. Hand-in: `ledger/2026-12-07-T-09-builder-1.md`. Audit:
+`ledger/2026-12-07-T-09-auditor-1.md` (run 138, pass, four minor defects). Chair's
+ruling: `ledger/2026-12-07-T-02-chair-2.md`. Builder run 2 of 7 Dec 2026 corrected the
+wording after the audit; its changes are listed in Section 10 and are not audited.
 
-**Status by part.** Everything argued here is **derived** (argued in this run, not yet
-audited). The statements quoted from the paper are **sourced**, read in full text on
-page images. The computations of Section 8 are **computed**; they test nothing in
-general.
+**Status.** Theorem 3.1 of Gurevich and Shelah: **proved (audited, run 138)**, by
+Sections 3–5 (Theorem D, P1 to P4, Theorem E and the proof of Thm 3.1). The audit also
+checked Lemmas 6.1 to 6.3. The statements quoted from the paper are **sourced**, read
+in full text on page images. The computations of Section 8 are **computed**; they test
+nothing in general.
 
 ## 0. Result in brief
 
-- The printed proof (journal, pp. 554–558) goes through. Section 7 lists eleven local
-  defects: typos, constants that work only for large $n$, and one step left implicit
-  (the independence in Lemma 3.4). None of them stops the argument.
+- The printed proof (journal, pp. 554–558) goes through. Section 7 lists thirteen
+  local defects (eleven from run 1, two added in run 2 from the audit): typos,
+  constants that work only for large $n$, citations left out, and one step left
+  implicit (the mutual independence in Lemma 3.4). None of them stops the argument.
 - Oddness is not proved by a rank argument. The paper proves a deterministic theorem
   (Thm 2.3.1): four conditions on $H$ make the hypergraph left after deleting the
   "red" vertices odd and $l$-meager. Two first-moment lemmas (3.3, 3.4) give the two
@@ -23,8 +28,8 @@ general.
   $F$ is the explicit function of Section 5. $F(n)\to0$. For
   $(l,\varepsilon)=(2,1/8)$ this holds for all $n\ge 10^{33}$ (Section 8). That is
   astronomically large, but the theorem needs only existence.
-- Proposition U needs, for each $k_0$, an odd $(3k_0+2)$-meager hypergraph. Theorem
-  3.1 as stated gives it (Section 2).
+- Proposition U needs, for each $k_0\ge0$, an odd $(3k_0+2)$-meager hypergraph.
+  Theorem 3.1 as stated gives it (Section 2).
 
 ## 1. Source and read depth
 
@@ -74,9 +79,9 @@ claims, without proof, an odd $l$-meager hypergraph of cardinality exactly $N$ f
 every large $N$, and says that this is not needed. It is not proved here either.
 
 **The form U needs** (`notes/t/T-02-proposition-U.md`, 6.2, 6.3 step 1, 6.4). For each
-$k_0\ge1$ one odd $(3k_0+2)$-meager hypergraph, and for part (b) one odd
+$k_0\ge0$ one odd $(3k_0+2)$-meager hypergraph, and for part (b) one odd
 $(3k_1+5)$-meager hypergraph, i.e. $k_0=k_1+1$. The proof of U uses one hypergraph
-per $k_0$ and no bound on its size. Theorem 3.1 with $l=3k_0+2\ge5$ and any $N$ gives
+per $k_0$ and no bound on its size. Theorem 3.1 with $l=3k_0+2\ge2$ and any $N$ gives
 this. Also, $l$-meager implies $l'$-meager for $l'\le l$.
 
 ## 3. The deterministic half: Theorem 2.3.1
@@ -236,7 +241,8 @@ $C_2:=\sum_{m=4}^{2l}\binom{\binom m3}{j_m}\big/(m-1)!$.
 6. *Independence* (left implicit in the paper). The event $\neg(A_x\wedge B_x)$
    depends only on the coins of the triples $\{x,u,w\}$ with $u,w\in U\setminus X$.
    Such a triple meets $X$ exactly in $x$. So for distinct $x\in X$ these sets of
-   triples are disjoint, and the events are independent. Hence
+   triples are pairwise disjoint. The events, being functions of pairwise disjoint
+   blocks of independent coins, are mutually independent. Hence
    $\mathbf P[X\text{ violates (S)}]\le\beta^m$.
 7. By the union bound,
    $$\mathbf P[\neg\mathrm{(S)}]\le\sum_{m=1}^{n/4-1}\binom nm\beta^m\le(1+\beta)^n-1
@@ -343,6 +349,33 @@ $0$, iff the $1_h$ span $\mathbb F_2^U$. $\square$
 An odd $H$ has $|T|\ge|U|$. So an odd $H$ is not $l$-meager when $|U|\le 2l$, since
 then $U$ itself is dense (T-02, 6.6).
 
+**Lemma 6.4** (connected unions; the reduction of the T-09 audit,
+`ledger/2026-12-07-T-09-auditor-1.md`, Point 4, taken in here in builder run 2). $H$
+is $l$-meager iff no union $W=\bigcup F$ of a connected family $F\subseteq T$ with
+$|W|\le2l$ is dense. The number of hyperedges in $F$ is not bounded.
+
+*Proof* (the audit's).
+- If such a $W$ is dense, it is a dense set of size $\le2l$.
+- Conversely, let $X$ be dense with $|X|\le2l$, and let $X'\subseteq X$ be a minimal
+  dense subset, of size $s\ge4$.
+  - (a) Every $v\in X'$ lies in a hyperedge inside $X'$. Otherwise $X'\setminus\{v\}$
+    is nonempty, has the same weight, and is dense, against minimality.
+  - (b) The family $E'=\{h\in T:h\subseteq X'\}$ is connected. Otherwise split
+    $E'=E_1\sqcup E_2$, both nonempty and sharing no vertex, and put $A=\bigcup E_1$,
+    $B=\bigcup E_2$. By (a), $A\sqcup B=X'$. Every $h\subseteq A$ lies in $E_1$, so
+    $[A]=|E_1|$, $[B]=|E_2|$ and $[X']=[A]+[B]$. Then $|A|+|B|\le2[A]+2[B]$, so $A$
+    or $B$ is a dense proper subset, against minimality.
+  - Hence $X'=\bigcup E'$ is the union of a connected family, with
+    $|X'|\le|X|\le2l$. $\square$
+
+**Search M2 of the audit** (`checks/audit_T-09_verify.py`, function
+`meager_by_connected_unions`). It enumerates every connected family whose union has at
+most $2l$ vertices, growing each family by a hyperedge that meets the current union.
+Every connected family has an order whose prefixes are connected, and unions only
+grow, so the cut at $2l$ vertices loses no family. For each union $W$ it counts $[W]$
+over all of $T$ and tests density. By Lemma 6.4, M2 decides $l$-meagerness exactly.
+Unlike Lemma 6.1, it needs neither the bound $|F|\le l$ nor steps (c) and (d).
+
 ## 7. Does the printed proof go through?
 
 **7.1 Verdict.** Yes. The journal proof proves Theorem 3.1 as stated, after the local
@@ -368,11 +401,28 @@ repairs below. Each repair is a line or two. Sections 3–5 carry them out.
    $1/64$ in Lemma 3.4 for $n\ge8$ (with $\le$; the paper's "<" needs a slightly
    smaller $c$).
 8. p. 558: "$\mathbf P[\neg\sigma(x,X)\vee\neg\tau(x,Y)]$" should read $\tau(x,X)$.
-9. p. 558: "$\mathbf P[X\text{ is bad}]<(\dots)^m$" uses the independence of the events
-   for different $x\in X$. The paper does not state it. It holds (P4, step 6). This
-   is the only step a reader must supply.
+9. p. 558: "$\mathbf P[X\text{ is bad}]<(\dots)^m$" uses the mutual independence of
+   the events for the different $x\in X$. The paper does not state it. It holds (P4,
+   step 6). This is the only step a reader must supply.
 10. p. 557: "the green subgraph of $H$ is an odd $l$-meager graph" means hypergraph.
 11. p. 557: "cardinality $>N$" uses green $>3n/4\ge3N/2$. This is not spelled out.
+
+Two items of the same kinds, omitted in run 1 and reported by the T-09 audit (defect
+2). [sourced: journal pp. 554 and 557, read in full on page images in builder run 2.]
+
+12. p. 554, Lemma 2.3.2, and Lemma 2.3.3, case $X\ne X'$. The last step of each chain,
+    "$\le2[V]$", counts the hyperedges inside the two red blocks separately and adds
+    $h$ (resp. $h,h'$). This uses that the two red blocks are disjoint, which is Lemma
+    2.3.1. Lemma 2.3.1 is not cited at these two places. In this note, Lemma B, step 1,
+    and Lemma C, case $X\ne X'$, cite Lemma A for it. Of the same kind as item 3.
+13. p. 557, Lemmas 3.1 and 3.2. Each display has strict inequalities whose sides are
+    all 0 when $c=\binom Mk=0$, with $M=\binom m3$: in Lemma 3.1,
+    $q_m<\binom nm cp^k<cn^mn^{(-2+\varepsilon)k}$; in Lemma 3.2,
+    $n\binom{n-1}{m-1}cp^k<n\cdot n^{m-1}cp^k$. And $c=0$ exactly when $M<k$. Besides
+    $m=3$ in Lemma 3.1 (item 5), this happens for $m\le2$ in Lemma 3.1 and for $m\le3$
+    in Lemma 3.2. Read "$\le$". Of the same kind as item 5.
+
+None of the thirteen is a gap.
 
 **7.3 Journal against arXiv in these parts.**
 - Thm 2.3.1, condition 4: the journal adds $h_1\cap h_2=\{x\}$; arXiv (TeX ll.
@@ -392,7 +442,7 @@ repairs below. Each repair is a line or two. Sections 3–5 carry them out.
 **7.4 What the issue anticipated and what was found.** The issue allowed that oddness
 might need a rank argument for random sparse matrices. It does not. The paper's route
 is deterministic given (M), (R), (L), (S). Those four are first-moment events, and the
-only probabilistic subtlety is the independence in P4.
+only probabilistic subtlety is the mutual independence in P4.
 
 ## 8. Computation
 
@@ -444,7 +494,7 @@ Lemma 6.3.
 | --- | --- | --- | --- | --- |
 | 2 | 8 | 8 | definition (all 162 sets of size $\le4$); girth 6; generator: Lemma 6.1 | definition (all 255 sets); certificate |
 | 3 | 22 | 22 | definition (all 110055 sets of size $\le6$); girth 8; generator: Lemma 6.1 | certificate |
-| 5 | 200 | 200 | girth 12 (Lemma 6.2); generator: Lemma 6.1 | certificate |
+| 5 | 200 | 200 | girth 12 (Lemma 6.2); generator: Lemma 6.1; M2 of the T-09 audit (Lemma 6.4): 21632 connected families, none dense | certificate; rank 200 (audit) |
 
 The $l=2$ example, vertices $0,\dots,7$:
 $\{0,1,7\},\{1,4,6\},\{2,3,4\},\{0,2,6\},\{0,4,5\},\{2,5,7\},\{1,3,5\},\{3,6,7\}$.
@@ -455,20 +505,51 @@ them.
   $l=5$ at $n=100$, within the seeds tried. This says nothing about whether smaller
   examples exist. No exhaustive search was made.
 - The $l=5$ example covers $k_0=1$ of Proposition U ($l=3k_0+2=5$) in that one
-  instance. Its 5-meagerness rests on Lemma 6.2 and Lemma 6.1 (both derived here,
-  checked by two independent programs). The definition was not checked directly:
-  there are $2.4\cdot10^{16}$ sets of size at most 10.
+  instance. U does not use it. Run 1 based its 5-meagerness on Lemmas 6.2 and 6.1,
+  checked by two independent programs. The T-09 audit decided it exactly, without
+  those lemmas, by Lemma 6.4 and its search M2: 21632 connected families with union of
+  at most 10 vertices, none dense (`checks/audit_T-09_verify.py`, log
+  `checks/audit_T-09_verify.log`, "ALL OK"). The audit also checked the proofs of
+  Lemmas 6.1 to 6.3, and its girth test agrees. The definition was not checked
+  directly: there are $2.4\cdot10^{16}$ sets of size at most 10.
 
 ## 9. Not verified
 
-- No auditor has read Sections 3–7. Everything there is derived.
+- [updated in run 2] Sections 2–8 were audited (run 138, pass). The corrections of
+  run 2 (Section 10) are not audited.
 - Section 8, Part A: the thresholds $n_0$ are computed in floating point. The claim
-  "$F(n)<1$ for all $n\ge n_0$" rests on the monotonicity argument of Section 5
-  (derived) and on that floating-point value. The theorem does not depend on any
-  particular $n_0$.
-- Lemma 6.2 and the certificate method of Lemma 6.3 are derived here. Only the
-  computation uses them.
+  "$F(n)<1$ for all $n\ge n_0$" rests on the monotonicity argument of Section 5 and on
+  that value. The audit recomputed $F(n_1)$ in exact arithmetic with directed bounds
+  (`checks/audit_T-09_bound.py`) and confirmed the table. The theorem does not depend
+  on any particular $n_0$.
+- Lemmas 6.2, 6.3 and 6.4 are used only by the computation. The audit checked 6.1 to
+  6.3. Lemma 6.4 is the audit's own; run 2 restated it, and no audit has checked it.
+- Builder run 2 read journal pp. 554 and 557 on page images (170 dpi), for items 12
+  and 13 of Section 7.2. It did not rerun any script.
 - The remark after Thm 3.1 (exact cardinality $N$) is neither proved in the paper nor
   here.
 - pp. 552–553 (Section 2.2) were read, but their proofs were not checked. Nothing
   here uses them: Thm 2.2.1 is not used, as the paper itself says (p. 552).
+
+## 10. Changes in builder run 2 (7 Dec 2026)
+
+After the T-09 audit (`ledger/2026-12-07-T-09-auditor-1.md`, defects 1 to 3 and Point
+4) and the chair's ruling (`ledger/2026-12-07-T-02-chair-2.md`). No proof step was
+changed. Not audited.
+
+| # | Location | Change | Basis |
+| --- | --- | --- | --- |
+| 1 | header, status line | status set to: proved (audited, run 138); audit, ruling and this list named | audit; ruling |
+| 2 | §0, first bullet | eleven defects become thirteen; "mutual independence" | defects 2, 3 |
+| 3 | §0, last bullet; §2, "The form U needs" | $k_0\ge1$ becomes $k_0\ge0$, and $l=3k_0+2\ge5$ becomes $\ge2$ | defect 1 |
+| 4 | §4, P4 step 6 | "disjoint, and the events are independent" becomes "pairwise disjoint" and "mutually independent, being functions of pairwise disjoint blocks of independent coins" | defect 3 |
+| 5 | §6, new Lemma 6.4 and the paragraph on M2 | the audit's reduction by connected unions, with its proof, credited to the audit | audit, Point 4 |
+| 6 | §7.2, item 9; §7.4 | "independence" becomes "mutual independence" | defect 3 |
+| 7 | §7.2, new items 12 and 13 and closing line | the two omitted slips, stated neutrally, checked on pp. 554 and 557 | defect 2 |
+| 8 | §8, Part C, table row $l=5$ and the bullet on the $l=5$ example | 5-meagerness decided by the audit's M2 (Lemma 6.4), with the count; the audit's rank 200 added to the oddness cell | audit, Point 4 |
+| 9 | §9, bullets 1, 2, 3, 4 | audit status; exact recomputation of $F$; status of Lemmas 6.1 to 6.4; pages read in run 2 | audit |
+| 10 | §10 | this list | |
+
+Defect 4 of the audit concerns the run-1 hand-in, which is not edited. The fact it
+corrects (for $l=3$ the builder's verifier checks oddness by certificate only; the
+audit checked it by definition) is recorded in `ledger/2026-12-07-T-09-builder-2.md`.

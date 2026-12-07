@@ -6,6 +6,8 @@ Builder run 1 of 7 Dec 2026 (02:07 to 02:15, then 06:42 to 06:46). Audited by T-
 T-08 audit, §5 (run 122, pass; its defects 3 and 4 concern them). Corrected by T-08
 builder run 2, 7 Dec 2026, after that audit and the chair's ruling
 (`ledger/2026-12-07-T-02-chair-1.md`); the corrections are listed in §11 and are not
+audited. Corrected again by T-09 builder run 2, 7 Dec 2026, after the T-09 audit and
+the chair's second ruling (`ledger/2026-12-07-T-02-chair-2.md`); listed in §12, not
 audited.
 
 **Marks.** Every numbered statement carries one mark.
@@ -17,15 +19,23 @@ audited.
 - [not verified]: taken on trust; the reason is given.
 
 **Summary.** Proposition U, in the form of §5, for $C^\omega_{\infty\omega}$ and for
-FPC alike: **proved, conditional on Theorem 3.1 of Gurevich and Shelah and on nothing
-else.** This is the chair's ruling of 7 Dec 2026
-(`ledger/2026-12-07-T-02-chair-1.md`).
-- Item 6.2, Thm 3.1 of Gurevich and Shelah (J. Symbolic Logic 61 (1996), p. 556): the
-  condition. Sourced, statement read in the full text. Its proof was not checked here:
-  no run checked the probabilistic proof, and no run read p. 557. Issue T-09 is open
-  for it.
-- Item 6.1, journal Lemma 4.2 of the same paper, read for the segment hypergraph:
-  proved, `notes/t/T-08-lemma-4-2-proof.md`, audited (run 122, pass).
+FPC alike: **proved, with no condition.** This is the chair's second ruling of 7 Dec
+2026 (`ledger/2026-12-07-T-02-chair-2.md`, completing `ledger/2026-12-07-T-02-chair-1.md`).
+Every ingredient is written out and audited in the repository, in four notes:
+- this note: the feet-system as an interpretation, the self-reduction and both halves
+  (§§3, 4, 6); audit `ledger/2026-12-07-T-03-auditor-1.md`, pass;
+- `notes/t/T-08-lemma-4-2-proof.md`: item 6.1, journal Lemma 4.2 of Gurevich and
+  Shelah read for the segment hypergraph; audit run 122, pass;
+- `notes/t/T-09-existence-of-meager-hypergraphs.md`, §§3–5: item 6.2, Thm 3.1 of
+  Gurevich and Shelah (J. Symbolic Logic 61 (1996), p. 556), the existence of odd
+  $l$-meager hypergraphs; audit run 138, pass;
+- `notes/t/T-07-fpc-inclusion.md`, §4: item 3.4, FPC $\subseteq C^\omega_{\infty\omega}$
+  on finite structures, also sourced (Otto 1997, Cor. 4.20); audit run 101, pass. Its
+  direct proof was written by the T-07 auditor and checked in that note by the T-08
+  auditor.
+
+Partial fixed points, and fixed points whose bounds depend on the structure, are not
+covered. All audits were made by agents of one kind. No person has read the proofs.
 
 The inclusion of FPC in $C^\omega_{\infty\omega}$ (item 3.4) is no longer a condition.
 It is sourced (Otto 1997, Cor. 4.20) and proved directly (written by the T-07 auditor,
@@ -366,12 +376,13 @@ $I(M,(s,1))$ is not.
 
 ## 5. The proposition
 
-**Proposition U** [**status: proved, conditional on Theorem 3.1 of Gurevich and Shelah
-alone**, for $C^\omega_{\infty\omega}$ and for FPC. By the chair's ruling of 7 Dec 2026
-(`ledger/2026-12-07-T-02-chair-1.md`), on the audits T-03, T-07 (run 101) and T-08
-(run 122). Theorem 3.1 is item 6.2: sourced, statement read in the full text, its proof
-not checked here; issue T-09 is open for it. Item 6.1 is proved (T-08 note, audited,
-run 122). Item 3.4 is not a condition.]
+**Proposition U** [**status: proved, with no condition**, for $C^\omega_{\infty\omega}$
+and for FPC. By the chair's second ruling of 7 Dec 2026
+(`ledger/2026-12-07-T-02-chair-2.md`; first ruling `ledger/2026-12-07-T-02-chair-1.md`),
+on the audits T-03, T-07 (run 101), T-08 (run 122) and T-09 (run 138). Every
+ingredient is written out and audited in four notes: this note (§§3, 4, 6), T-08
+(item 6.1), T-09 §§3–5 (item 6.2) and T-07 §4 (item 3.4). Partial fixed points are not
+covered. No person has read the proofs.]
 
 **(a) Decision.** The statement has this order of quantifiers. For every $k_0\ge0$:
 - Let $H$ be an odd $(3k_0+2)$-meager hypergraph, let $M=M(H)$, and let $s$ be any
@@ -392,7 +403,8 @@ $(3k_1+5)$-meager hypergraph. That system has exactly one solution.
 (`ledger/2026-12-07-T-07-auditor-1.md`, Point 6). It is quoted with two changes, each
 marked [T-08]: the place of the direct proof now names the audit's Point 5 first, and
 the status of 6.1 is brought up to date. T-08 builder run 2 set that status to the
-chair's ruling; the change is marked [T-08 run 2].
+chair's ruling; the change is marked [T-08 run 2]. T-09 builder run 2 set the status of
+Thm 3.1 to the chair's second ruling; the change is marked [T-09 run 2].
 
 > Let FPC be fixed-point logic with counting as defined by Grädel and Otto (CSL 1992,
 > Def. 2.1) and Otto (*Bounded Variable Logics and Counting*, 1997, Defs 4.1–4.6). No FPC
@@ -406,7 +418,7 @@ chair's ruling; the change is marked [T-08 run 2].
 > number ranges depend only on the size of the structure, for instance IFP+C as in
 > Dawar, Richerby, Rossman. Like the $C^\omega_{\infty\omega}$ form, the statement rests
 > on T-02 6.1 (proved; T-08 note, audited, run 122 [T-08 run 2]) and on
-> Gurevich–Shelah Thm 3.1 (sourced; proof unchecked).
+> Gurevich–Shelah Thm 3.1 (proved; T-09 note, §§3–5, audited, run 138 [T-09 run 2]).
 
 Partial fixed points are not covered (item 3.4).
 
@@ -437,9 +449,14 @@ with the segment constants not used.
 - Small cases: `checks/T-08_lemma42_check.py` (T-08 §10). They cannot test the case
   $k=3k_0+2\ge5$ that 6.3 uses.
 
-**6.2 Existence** [sourced: same paper, Thm 3.1, p. 556, statement read in full text
-by the T-01 runs; the probabilistic proof was not checked by any run]. For all $l\ge2$
-and $N>0$ there is an odd $l$-meager hypergraph with more than $N$ vertices.
+**6.2 Existence** [proved: `notes/t/T-09-existence-of-meager-hypergraphs.md`, §§3–5
+(Theorem D, P1 to P4, Theorem E); audited, run 138
+(`ledger/2026-12-07-T-09-auditor-1.md`, pass); ruled proved by the chair
+(`ledger/2026-12-07-T-02-chair-2.md`). The statement is Thm 3.1 of the same paper,
+p. 556, read in full text by the T-01 runs and by T-09]. For all $l\ge2$ and $N>0$
+there is an odd $l$-meager hypergraph with more than $N$ vertices. U uses it with
+$l=3k_0+2\ge2$, for every $k_0\ge0$. The proof works from very large sizes (for $l=2$
+from $n\ge10^{33}$, T-09 §8); only existence is used.
 
 **6.3 Proof of (a).** The steps are in order.
 1. Fix $k_0$ and put $k:=3k_0+2\ge2$. By 6.2 take an odd $k$-meager $H$, and let
@@ -685,8 +702,11 @@ The cases are at most 2-meager. They cannot test the proposition (6.6).
 - 6.1 [updated in T-08 run 2]: proved. The proof is in
   `notes/t/T-08-lemma-4-2-proof.md`, audited (run 122, pass) and ruled proved by the
   chair. Reading 1.5 is a convention of the repository, not a statement of the paper.
-- 6.2: the probabilistic proof of Thm 3.1 was checked by no run. Issue T-09 is open for
-  it. Proposition U is conditional on this theorem alone.
+- 6.2 [updated in T-09 run 2]: proved in `notes/t/T-09-existence-of-meager-hypergraphs.md`,
+  §§3–5, audited (run 138). The remark after Thm 3.1 (exact size $N$) is proved
+  neither in the paper nor in T-09; U does not use it. The explicit examples of T-09
+  §8 illustrate and prove nothing in general.
+- All audits of U were made by agents of one kind. No person has read the proofs.
 - 7.2–7.4: v8 p. 4, v8 pp. 29–30, v1 pp. 29 and 32 and PRSSW p. 28 were read in the
   text layer only. v1 pp. 30–31 and v8 pp. 31–32 were also read as page images. The identifiers of 7.1 were taken from the T-05
   audit and not resolved again. The LICS 2020 and J. ACM versions were not read.
@@ -735,3 +755,21 @@ audited. Locations are section items.
 | 9 | §9, bullets 3.4, 6.1 and 6.2 | attribution of the direct proof as in item 4; 6.1 proved; 6.2: issue T-09 open, U conditional on it alone | items 2, 4, 7 |
 | 10 | §10, introduction | records that the §10 edits were audited | audit, §5 |
 | 11 | §11 | this list | |
+
+## 12. Changes in T-09 builder run 2 (7 Dec 2026)
+
+After the T-09 audit (`ledger/2026-12-07-T-09-auditor-1.md`, run 138, pass) and the
+chair's second ruling (`ledger/2026-12-07-T-02-chair-2.md`). Status lines only. No
+proof step and no statement was changed. Not audited. The rows of §§10 and 11 that say
+"conditional" record earlier states and are superseded by this section.
+
+| # | Location | Change | Basis |
+| --- | --- | --- | --- |
+| 1 | header | points here | |
+| 2 | Summary, first paragraph and list | "proved, conditional on Theorem 3.1" becomes "proved, with no condition"; the four notes with their audits named (this note, T-08, T-09, T-07); partial fixed points not covered; "No person has read the proofs" | second ruling |
+| 3 | §5, status line of Proposition U | set to the second ruling, with the four notes and the T-09 audit; partial fixed points not covered; no person has read the proofs | second ruling |
+| 4 | §5(c), introduction and quoted sentence | status of Thm 3.1 in the quoted sentence set to proved (T-09, audited, run 138); marked [T-09 run 2] | second ruling; T-09 audit, follow-ups |
+| 5 | 6.2, head | status set to proved (T-09 §§3–5, audited, run 138); U uses $l=3k_0+2\ge2$ for every $k_0\ge0$; the proof works from very large sizes | second ruling; T-09 audit, Point 1 and defect 1 |
+| 6 | §9, bullet 6.2, and a new last bullet | 6.2 proved; the remark after Thm 3.1 unused; the examples prove nothing in general; no person has read the proofs | second ruling, "Not verified" |
+| 7 | §12 | this list | |
+
