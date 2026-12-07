@@ -61,9 +61,9 @@ Every hand-in goes to `ledger/` in the format of `ledger/README.md`.
 | Z-01 | Catalogue setup | The template tested on three bridges: XOR-SAT against FPC, Smale 1987, the splicing lemma | | stuck (two fails; the second on B-003 only). Template accepted. Chair's ruling `2026-12-07-Z-01-chair-2.md`: narrow third attempt handed in (run 51); audited-pass on the third audit (run 89; eight minor defects, corrections owed) |
 | Z-02 | The symmetry cluster | Entries from Anderson and Dawar 2016 and Dawar and Wilsenach 2020, read in full | Z-01 | handed-in (run 114); audit owed |
 | Z-03 | The hiding cluster | Entries from Ilango 2025, Ilango ECCC TR25-190, Krajíček 2026, Krajíček arXiv 2604.04830, Rudich 1997, Ren, Wang, Zhong 2026; a search for the announced refutation of the scaled-down Rice conjecture | Z-01 | open |
-| Z-04 | The affine exception | Where linear algebra defeats a structural obstruction: FPC, bounded width, resolution, sums of squares, the overlap gap; a test of T8 (Q10) | Z-01 | running (run 115) |
+| Z-04 | The affine exception | Where linear algebra defeats a structural obstruction: FPC, bounded width, resolution, sums of squares, the overlap gap; a test of T8 (Q10) | Z-01 | handed-in (run 115); audit owed |
 | Z-05 | Positioning | A memo against "Structure and Power" (Abramsky 2022) and game comonads | Z-01 | open |
-| Z-06 | Bridges for unrestricted Boolean code | The table of `STATE.md` E9 verified from the sources | Z-01 | running (run 116) |
+| Z-06 | Bridges for unrestricted Boolean code | The table of `STATE.md` E9 verified from the sources | Z-01 | handed-in (run 116); audit owed |
 
 ## Follow-up issues
 
@@ -320,8 +320,8 @@ resumed from their saved state at 01:42.
 | 110 | L-06 | formalizer, proof stage, second run (the remaining 20) | `2026-12-07-L-06-formalizer-3.md` | 18 of 20 closed: 48 of 50 statements on the three standard axioms; Lemma A and Lemma B complete; the number of table tuples formally $O(5^n)$; invariance under cube automorphisms proved. Open: one statement that needs the automorphism group of the hypercube, and one that follows from it. No statement changed. Audit running (run 120) |
 | 120 | L-06 | auditor (the build, second) | `2026-12-07-L-06-auditor-3.md` | pass, three minor defects: clean build; 48 of 50 statements on the three standard axioms, replayed by the kernel checker; all reviewed declarations unchanged; the new auxiliary definitions occur in proofs only; the sizes agree with the note and with an enumeration to dimension 6. Not formal: that the listed cube automorphisms are all of them; the program of A-07; the active objects in the model |
 | 114 | Z-02 | scout | `2026-12-07-Z-02-scout-1.md` | sourced: B-005 (Anderson and Dawar: the support theorem and the translations) and B-006 (Dawar and Wilsenach: the permanent bound, the determinant upper bound), both read in full; both support T5; B-006 meets the refuter column of T3 as worded and not under the reading proposed in run 89; two slips in the sources reported, one with a computed counterexample. Audit owed (held: the window) |
-| 115 | Z-04 | scout | `2026-12-07-Z-04-scout-1.md` | running |
-| 116 | Z-06 | scout | `2026-12-07-Z-06-scout-1.md` | running |
+| 115 | Z-04 | scout | `2026-12-07-Z-04-scout-1.md` | sourced and derived: T8 confirmed so far and narrowed in four ways (logics that contain counting; decision problems only, with Rossman 2010, Thm 6.1 as the nearest refuter for function problems; the twist is in the instances, not the template; it may sit deep in the cokernel); four of five settings fail exactly on abelian equations, the overlap gap is the exception; entries B-020 to B-022; one attribution in E9 wrong. Audit owed (held: the window) |
+| 116 | Z-06 | scout | `2026-12-07-Z-06-scout-1.md` | sourced: seven of eight rows of E9 read from the sources; two verified with precisions, five corrected (rows 1, 3, 6, 7, 8); row 2 not reached, no open copy; entries B-030 to B-036; the run took about 75 minutes, over the limit. Audit owed (held: the window) |
 | 117 | S-06 | scout | `2026-12-07-S-06-scout-1.md` | sourced: the spliced circuits and the binary search are in print in Boyle, Chung, Pass (ePrint 2013/650, Thm 6.2, Lemma 6.3), for a probabilistic adversary on obfuscated circuits and with a bound on the number of differing inputs; neither statement implies the other; no source found for the deterministic form with $n+2$ calls; four sources not opened. Audit owed (held: the window) |
 
 The usage window ran out at about 16:35, without a reading at 97 percent: the chair
