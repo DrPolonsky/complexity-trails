@@ -23,7 +23,7 @@ Every hand-in goes to `ledger/` in the format of `ledger/README.md`.
 | --- | --- | --- | --- | --- |
 | H-01 | Read Pago 2023 in full | Statement sheet: Defs 6, 8, 9, 17, 19; Thms 1, 2, 31, 67, 75; the open questions with their dependencies | | audited-pass; sheet corrected in run 18 |
 | H-02 | Subgroups of small index in the symmetric and hyperoctahedral groups | Precise statements with sources; what a polynomial orbit allows over $Q_n$ | H-01 | audited-fail (1); rework running (run 53); defects in `2026-12-07-H-02-auditor-1.md` |
-| H-03 | Computation over small hypercubes | For $n\le 5$: orbits of vectors of the edge space, invariant subspaces, fan-in dimension of symmetric XOR-circuits; script and log in `checks/` | H-01 | audited-fail (1) on one mislabelled count; rework running (run 52) |
+| H-03 | Computation over small hypercubes | For $n\le 5$: orbits of vectors of the edge space, invariant subspaces, fan-in dimension of symmetric XOR-circuits; script and log in `checks/` | H-01 | audited-fail (1); reworked (run 52); second audit running (run 55) |
 | H-04 | Rank the open questions | A proposal for gate 1 with reasons | H-01 to H-03 | open |
 
 ## Team A: algorithms
@@ -174,9 +174,10 @@ Builder, scout, formalizer and auditor runs count. Hand-ins are in `ledger/`.
 | 49 | A-04 | auditor (proofs) | | running |
 | 50 | A-04 | auditor (independent implementation) | | running |
 | 51 | Z-01 | scout, third run | | narrow third attempt by the chair's ruling; running |
-| 52 | H-03 | builder, second run | | rework after the failed audit; running |
+| 52 | H-03 | builder, second run | `2026-12-07-H-03-builder-2.md` | the count corrected; no audited number changed; second audit pending |
 | 53 | H-02 | scout, second run | | rework after the failed audit; running |
 | 54 | T-04 | auditor, second audit | | running |
+| 55 | H-03 | auditor, second audit | | running |
 
 The window reset at 06:40. Runs 37, 42 to 51 were resumed from their saved state at
 06:42.
