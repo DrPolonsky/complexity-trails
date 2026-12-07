@@ -1,10 +1,27 @@
 # A-08. Novelty search for the result of A-04
 
-Scout note, 7 Dec 2026. Second run, after the failed first audit
-(`ledger/2026-12-07-A-08-auditor-1.md`). Status: **sourced** for what the opened sources
-say, with the read depth given for each. The arguments marked "derived" are mine and
-are not audited. The search is a search, not a proof of absence. Rule 6 applies: no
-sentence below says that anything is new.
+Scout note, 7 Dec 2026. Third run. It follows the failed first audit
+(`ledger/2026-12-07-A-08-auditor-1.md`) and the passed second audit
+(`ledger/2026-12-07-A-08-auditor-2.md`).
+
+**Status.** **Sourced** for what the opened sources say, with the read depth given for
+each. The arguments marked "derived" are mine and are not audited. The search is a
+search, not a proof of absence. Rule 6 applies: no sentence below says that anything is
+new.
+
+**Scope of the repository's result, by the chair's ruling.**
+- **Convention.** The result of A-04 is claimed for one convention of the CFI graph
+  only: the convention of `STATE.md` E1. The input is uncoloured, it is the bare graph,
+  there is **no edge between the two atoms $e^0,e^1$ of a pair**, and $n\ge3$. This is
+  the scope given in `notes/a/A-04-hypercube-dp.md` (working tree, lines 32–33).
+- **The literature's convention is the other one.**
+  - Pago's CFI graphs contain the edge $\{e_0,e_1\}$ for every base edge. Dissertation
+    §5.1, p. 90: "we connect $e_0$ and $e_1$ to ensure that no automorphism of $G^S$ can
+    tear apart the edge-gadgets". The same sentence is in 2302.05426, p. 8.
+  - The open question of Section 2 is posed for these structures $(H^S_n)$.
+- **Consequence.** The repository's result does not yet cover statement (s1) as the
+  literature poses it.
+- **A-10.** A separate issue will treat the other convention.
 
 **Method.** Local text was extracted page by page with Ghostscript (`txtwrite`). Pages
 are PDF pages unless "printed" is said. For the dissertation, the 2023 arXiv paper and
@@ -15,6 +32,10 @@ printed = PDF − 3.
 
 - **(s1)** The CFI query over hypercubes, as unordered structures, is definable in
   choiceless polynomial time (with or without counting).
+  - This is the literature's statement, for Pago's structures $(H^S_n)$, which have the
+    $e_0e_1$ edge.
+  - The repository's result (A-04, convention E1, no $e^0e^1$ edge) does not yet cover
+    it (see the scope paragraph above).
 - **(s2)** Its negation, or a conjecture or belief that it fails, or its statement as an
   open problem.
 - **(s3)** The construction: dynamic programming over subcubes; the boundary of a subcube
@@ -251,9 +272,10 @@ Lecture 5, "Choiceless Polynomial Time":
 
 ### 2.7 Pakusa, Schalthöfer, Selman, CSL 2016 (doi 10.4230/LIPIcs.CSL.2016.19)
 
-**Read.** Pp. 19:1–19:11 in full text. P. 19:10 was rendered as an image, because its
-text layer is empty. Section 7 (sequence-like objects) and the appendix not read. The
-TOCL 2018 version was not opened.
+**Read.** Pp. 19:1–19:11 in full text. P. 19:10 was read as a rendered image; a later
+Ghostscript extraction of that page gives its text too (6018 bytes, with Definition 12
+and Lemma 13). The first run's remark that its text layer is empty was wrong. Section 7
+(sequence-like objects) and the appendix not read. The TOCL 2018 version was not opened.
 
 - **Hypercubes.** No occurrence of "hypercube" or "cube".
 - **Abstract.** "the CFI query over general graphs remains one of the few known examples
@@ -299,6 +321,9 @@ formal proof."
 - **`README.txt` (in the zip).** Its "second part checks small presentations for a
   different result of the program (CFI over hypercubes), which the paper does not use."
 - **The script itself** (`checks/referees_0711_checks.py`, in the zip).
+  - Docstring, first line: "Claude's own spot checks of the two referee repairs (7 Nov).
+    Independent code; the referees' programs were not run."
+  - Docstring, item 1: "Tower referee, Section 8: …" (the tower record of this deposit).
   - Docstring, item 2: "Hypercube referee, Section 8.2: the small endpoint-matching CFI
     presentations (m = 0..3): even and odd parities give different uncoloured graphs for
     m <= 2, and for m = 3 configurations lie on 3 six-cycles, feet on 2."
@@ -310,24 +335,60 @@ formal proof."
     - $m=2$: $[12,12]$ against $[24]$;
     - $m=3$: $[80]$ against $[80]$, 32 six-cycles each, configuration vertices on 3 and
       "feet" on 2.
-- **Section 2.6, last open question** (read in the TeX source, line 494; the PDF page
-  was not located, because the extracted text of p. 13 is empty): "The records leave open
-  … whether CPT defines the ordinary CFI query over unordered cubic base graphs, which
-  Theorem 6 does not decide".
+- **The rerun** (`checks/rerun-2026-11-07/`, in the zip).
+  - `RERUN_LOG.txt`, lines 651–657: the script was rerun in a separate session. The
+    hypercube part of the output is printed at line 656.
+  - Line 657: "OK referees_0711_rerun_out.txt vs recorded referees_0711_out.txt",
+    sha256 `55d3100f…`.
+  - `referees_0711_rerun_out.txt` is byte-identical to `referees_0711_out.txt` (checked
+    here with `cmp`).
 
-**What the deposit says.** It names "a different result of the program (the CFI query
-over hypercubes)". The only part of that result in the deposit is the small check above
-($m\le3$), cited to a "Hypercube referee, Section 8.2".
+**A passage on cubic graphs, not on hypercubes.** Remark 2.4 (3), in Section 2.6, PDF
+p. 13 (TeX line 494): "The records leave open … whether CPT defines the ordinary CFI
+query over unordered cubic base graphs, which Theorem 6 does not decide".
+- "Cubic" means 3-regular base graphs here. The passage is not about hypercubes. It is
+  listed only because it concerns the CFI query.
+- The first and second runs placed it wrongly: a later Ghostscript extraction of p. 13
+  gives the text.
 
-**What it does not say.**
+**What the deposit shows about the standing of the hypercube result, as of its date.**
+- **A written record existed.** The deposit names "a different result of the program
+  (the CFI query over hypercubes)" (p. 33; README).
+- **A referee report on it existed by 7 Nov 2026, and it contained a repair.**
+  - The released script calls itself a spot check of "the two referee repairs (7 Nov)".
+  - Its item 2 cites "Hypercube referee, Section 8.2".
+  - So a referee report on a hypercube record, with at least a Section 8.2, existed by
+    7 Nov 2026. A repair is attached to that section, and the script checks part of it
+    for $m\le3$.
+  - The verdict of that report is not given.
+- **The kind of referee.**
+  - The deposit does not say who refereed the hypercube record.
+  - The only description of the program's referees is on p. 1, for the records of this
+    deposit: "independent AI referees, OpenAI models run in sessions separate from the
+    ones that produced the proofs".
+  - Nothing in the deposit mentions a human referee for any record. P. 1: "There has been
+    no human refereeing yet".
+- **What is released of it.** Only the small check, its recorded output and the
+  byte-identical rerun.
+- So the result is not merely planned: a written and refereed record of it existed.
+
+**What it still does not say.**
 - It does not state the result.
 - It does not say whether the result is a definability or a non-definability result.
+  The small check compares even and odd graphs for $m\le3$; it does not show a
+  direction, and none is guessed here.
 - It does not say in which logic the result is.
-- It does not say whether the result is done or planned.
-- The record and the referee report it refers to are not in the deposit. Its file list
+- It does not say whether the result is proved, or what the referee concluded.
+- It does not say whether the record will be released, or when.
+- The record and the hypercube referee report are not in the deposit. Its file list
   contains two referee reports; neither is a hypercube report, and both mention
   hypercubes only in restating Pago's preorder theorem.
-- The deposit does not say where or when that result will be released.
+- **Convention.** The check's graphs have one pair of "feet" per endpoint of each cube
+  edge (code lines 86–140). The feet with the same bit are joined across the edge, and
+  there is no edge inside a pair.
+  - This is neither Pago's convention (the $e_0e_1$ edge) nor exactly E1 (one pair per
+    edge).
+  - The deposit does not say for which convention the result itself is stated.
 
 I found no other deposit or text of that result: the Zenodo searches in 3.1 return no
 hypercube item of this author.
@@ -413,6 +474,20 @@ CFI query over hypercubes.**
   graphs. Its proof recovers the base graph through the sets $C_u$ of vertices of origin
   $u$. A-04 part 5 and the second audit of A-04 give first-order definitions of gadgets
   and pairs for $n\ge3$, derived.
+- **Not checked either: the presentation of the CFI graphs.** Lichter and Schweitzer
+  define them differently (p. 72):
+  - one pair of edge vertices $u_{(u,v),0},u_{(u,v),1}$ for every *directed* base edge;
+  - every gadget even ($\sum\bar a=0$);
+  - the twist on the edges: $u_{(u,v),i}$ is joined to $u_{(v,u),j}$ iff
+    $i+j=g(\{u,v\})$.
+
+  Pago's convention (one pair per edge, the $e_0e_1$ edge, twist on vertex gadgets) and
+  the E1 convention (one pair per edge, no $e^0e^1$ edge) are different presentations.
+  Using Corollary 64 for either needs one of two further steps, neither named nor proved
+  here:
+  - that the CFI query in that presentation reduces to theirs by a CPT-interpretation
+    (in both directions, or at least from it to theirs);
+  - or that the proofs of Lemma 63 and Corollary 64 go through for that presentation.
 - This is a result about CPT+WSC, a different logic. It says nothing about CPT.
 
 ## 3. The search
@@ -497,11 +572,17 @@ hypercube*` (5, all by Pago); `"Cai-Fürer-Immerman" AND hypercube*` (5, the sam
   metadata, web, Semantic Scholar citing lists, reference lists, local full text,
   Zenodo, OpenAlex (metadata and full text), DataCite.
   - The Liston deposit (10.5281/zenodo.24048226, p. 33) mentions "a different result of
-    the program (the CFI query over hypercubes)" without stating it.
+    the program (the CFI query over hypercubes)" without stating it. Its check script
+    shows that a refereed record of that result existed by 7 Nov 2026 (2.8(a)). Its
+    direction and logic are not stated.
   - For the stronger logic CPT+WSC: found in Lichter, Schweitzer, arXiv 2205.14003v3,
     Corollary 64, p. 74, which states that CPT+WSC defines the CFI query on every class
     of base graphs with CPT-distinguishable orbits. That hypercubes have this property is
-    derived here (2.9), not in print as far as found.
+    derived here (2.9), not in print as far as found. The transfer to the presentation of
+    Pago or of E1 is not checked (2.9, Caveats).
+  - **Scope.** The repository's own result (A-04) is claimed for the convention of E1
+    only. It does not yet cover (s1) as the literature states it, for Pago's structures
+    with the $e_0e_1$ edge (see the scope paragraph at the head of the note; A-10).
 - **(s2).** Found in:
   - Dawar, Pago, SIGLOG News 11(2) 2024, doi 10.1145/3665453.3665459, printed p. 54,
     which states: "Whether it beats CPT as a whole is unknown so far." This is a
@@ -546,7 +627,18 @@ hypercube*` (5, all by Pago); `"Cai-Fürer-Immerman" AND hypercube*` (5, the sam
     equations over 3-regular graphs, symmetric under the flip group $\Gamma$ only.
   - For a parity representation symmetric under all of $\mathrm{Aut}(Q_n)$, and for a
     CPT algorithm for the CFI query on an unordered family outside DRR 2008 and PSS
-    2016: no source found after a search under the (s4) terms of 3.1 in P1, P2, P5, P7.
+    2016: no source found. The search was under these terms:
+    - arXiv metadata (P1): `ti:"subspace-invariant"`; `ti:"symmetric formulas" OR
+      ti:"symmetric circuits"`; `abs:"symmetric" AND abs:"XOR" AND abs:circuits`;
+      `abs:Tseitin AND abs:"hypercube"`; `abs:"hereditarily finite" AND abs:parity`;
+      `abs:"Weisfeiler" AND abs:"hypercube" AND abs:CFI`; `abs:"symmetric circuits" AND
+      abs:parity`; `abs:"super-symmetric"`.
+    - Web (P2): "symmetric polynomial-size representation parity of bits indexed by
+      hypercube vertices invariant under hypercube automorphisms"; "Tseitin formulas
+      hypercube graph symmetric proof system resolution symmetry rule lower bound".
+    - Local full text (P5): "tree-like", "halv", "smooth", "super-symmetric".
+    - OpenAlex (P7): "choiceless polynomial time all decompositions parity"; full-text
+      filter `"choiceless polynomial time" "hypercube"`.
 
 ## 5. The nearest constructions, and how each differs from (s3)
 
@@ -560,8 +652,23 @@ hypercube*` (5, all by Pago); `"Cai-Fürer-Immerman" AND hypercube*` (5, the sam
   $N\uplus\{w\}=M$, and each $\mu_{N,w}$ pairs the pair of objects of $N$ with the pair of the added vertex
   ($\{\langle\mu_N,\tau_w\rangle,\langle\tilde\mu_N,\tilde\tau_w\rangle\}$).
   - A-04's block point $\mathrm{pt}_{S,j}=\{x_i:i\in D(S)\}$, with
-    $x_i=\{\{a,b\},\{\bar a,\bar b\}\}$, is this device. Halves play the role of
-    $(N,\{w\})$.
+    $x_i=\{\{a,b\},\{\bar a,\bar b\}\}$, is this device, up to the difference stated
+    next. Halves play the role of $(N,\{w\})$.
+  - **A difference within the device: which object is which.**
+    - In PSS the two objects are named by the input. The full graph contains all of
+      $v^*$, the CFI graph only $v^*_T$ (p. 19:6). So $\tau_v$ (the neighbourhoods
+      present) and $\tilde\tau_v$ (the rest) are told apart (Definition 2). By induction
+      $\mu_M$ and $\tilde\mu_M$ are told apart too, and each $\mu_{N,w}$ is formed from
+      known objects.
+    - In A-04 the two block points are not named by the input: $e^0$ and $e^1$ are
+      symmetric. A split-$i$ element is one of the two perfect matchings between the
+      point 2-sets of the halves. Which split-$i$ element goes with which split-$i'$
+      element is not given.
+    - A-04 therefore needs a gluing step: it compares the split elements through the
+      quarter blocks (A-04 part 3.2, "Choiceless construction") to group them into the
+      two points. PSS has no such step and needs none.
+    - The result per statement in §4 ((s3), "no source found" for the two point objects)
+      is unaffected.
 - Results that do not depend on the decomposition are computed through all
   decompositions at once (PSS p. 19:11). A-04's entry
   $\nu_C=\mathrm{TheUnique}\{\nu^{(i)}_C\}$ is this device, made explicit by TheUnique.
@@ -649,48 +756,66 @@ Both are symmetric under flips only. (s3) is symmetric under flips and $\mathrm{
 ### 7. Lichter, Schweitzer, Corollary 64
 
 Not a construction of (s3)'s kind. It decides the query in the stronger logic CPT+WSC
-by witnessed choice and canonisation. For hypercubes it applies if the derived argument
-of 2.9 is right.
+by witnessed choice and canonisation. It applies to hypercubes if the derived argument of
+2.9 is right, and if Lemma 63 and the change of presentation (2.9, Caveats) go through.
 
 ## 6. What an expert should be asked, if the owner decides to ask one
 
 Asked in this order.
 
-1. **Correctness.**
-   - Is the program of A-04 part 3.2 correct?
+1. **Convention, first.**
+   - The repository's result is claimed for the convention of `STATE.md` E1 only:
+     uncoloured, the bare graph, no edge between $e^0$ and $e^1$, $n\ge3$.
+   - The open question in the literature is posed for Pago's structures $(H^S_n)$, which
+     have the $e_0e_1$ edge (dissertation p. 90; 2302.05426 p. 8).
+   - Does the expert regard the two conventions as giving the same problem for CPT? If
+     so, by what reduction, and does it work over unordered hypercubes without counting?
+   - If not, which convention does the expert mean when stating the question open?
+   - (A separate issue, A-10, treats the other convention in this repository.)
+2. **Correctness.**
+   - Is the program of A-04 part 3.2 correct in the convention of E1?
    - Does it run within the step and object bounds of CPT without counting, including
      the preprocessing of part 5 on the uncoloured CFI graph?
-2. **Consistency with lower bounds.** Is there a known lower bound that it would
+3. **Consistency with lower bounds.** Is there a known lower bound that it would
    contradict?
    - For example 2302.05426, Theorems 67 and 68.
    - Or the support lower bound of DRR 2008, as used in dissertation Theorem 6.2.7.
-3. **Known or not.** Is this program, or a CPT algorithm for the CFI query over unordered
-   hypercubes, known to the expert, in print or not?
-4. **The PSS device.**
+4. **Known or not.** Is this program, or a CPT algorithm for the CFI query over unordered
+   hypercubes in either convention, known to the expert, in print or not?
+   - A Zenodo deposit of November 2026 (Liston, doi 10.5281/zenodo.24048226, p. 33 and
+     its check script) refers to "a different result of the program (the CFI query over
+     hypercubes)". It had a "Hypercube referee" report by 7 Nov 2026, but the result is
+     not public and its direction is not stated.
+   - Does the expert know that result?
+5. **The PSS device.**
    - Is the use of the set over all decompositions (PSS 2016, Definition 4 and p. 19:11)
      with subcubes, unlabelled edge blocks and an equality join a known variant?
    - Is it covered by an argument the expert knows?
-5. **The withdrawn preprint.** arXiv 2107.03778 was withdrawn on 8 Feb 2023, with the
+6. **The withdrawn preprint.** arXiv 2107.03778 was withdrawn on 8 Feb 2023, with the
    comment "replaced with a substantially improved and augmented version". Is its
    tree-circuit upper bound (v1, Theorem 5.4) still held to be correct? Where, if
    anywhere, is it stated now?
-6. **Class membership.**
+7. **Class membership.**
    - Is the A-04 program CFI-symmetric in the sense of dissertation Definition 8.2.4,
      given its "necessary" clause?
    - If it is not, does it bear on the speculation of dissertation p. 149?
    - Does it have the symmetric basis property of 2302.05426, Theorems 32 and 33?
-7. **CPT+WSC.** Do hypercubes satisfy the hypothesis of Lichter, Schweitzer,
-   Corollary 64, so that CPT+WSC already defines the query?
+8. **CPT+WSC.** Do hypercubes satisfy the hypothesis of Lichter, Schweitzer,
+   Corollary 64? Does it carry over to the presentation used (see 2.9)? If both, CPT+WSC
+   already defines the query.
 
-**Who has written on exactly this**, as authors of the cited sources:
-- Benedikt Pago: 2401.07147, 2302.05426, the withdrawn 2107.03778, the dissertation,
-  ESSLLI 2025.
-- Anuj Dawar: SIGLOG 2024; DRR 2008.
-- Wied Pakusa, Svenja Schalthöfer, Erkal Selman: CSL 2016. Pakusa is also credited with
-  proposing hypercubes (dissertation p. 29).
-- Moritz Lichter and Pascal Schweitzer: CPT+WSC.
-- Benjamin Rossman: DRR 2008.
-- Matthew Liston: the Zenodo deposit that mentions an unreleased hypercube result.
+**Authors of the cited sources, by their relation to the question.**
+- Wrote on the CFI query over hypercubes itself:
+  - Benedikt Pago: 2401.07147, 2302.05426, the withdrawn 2107.03778, the dissertation,
+    ESSLLI 2025.
+  - Anuj Dawar: SIGLOG 2024, with Pago.
+- Credited with proposing hypercubes as a hard example: Wied Pakusa (dissertation p. 29).
+- Mentions an unreleased result on it: Matthew Liston, the Zenodo deposit.
+- Wrote on the device or on the methods, not on hypercubes (no "cube" in their cited
+  works):
+  - Wied Pakusa, Svenja Schalthöfer, Erkal Selman: PSS 2016.
+  - Anuj Dawar, David Richerby, Benjamin Rossman: DRR 2008.
+  - Moritz Lichter, Pascal Schweitzer: CPT+WSC, Corollary 64.
 
 Any contact is the owner's decision.
 
@@ -709,8 +834,10 @@ Any contact is the owner's decision.
 **Not used.** Google Scholar and dblp.
 
 **Not verified.**
-- The derived argument of 2.9 (hypercubes and CPT-distinguishable orbits), and that
-  Lemma 63 applies to uncoloured hypercube CFI graphs.
+- The derived argument of 2.9 (hypercubes and CPT-distinguishable orbits). Also not
+  checked: that Lemma 63 applies to uncoloured hypercube CFI graphs, and that the
+  presentation of Lichter and Schweitzer (directed edge pairs, twist on edges) transfers
+  to Pago's or to E1.
 - The "no short argument from PSS" in 5.1 is my reading, not audited.
 - The first audit's orbit remark on subcube trees.
 - That the RWTH record 964180 serves the same file as `logic.rwth-aachen.de/pub/pago/diss.pdf`.
@@ -742,3 +869,38 @@ Any contact is the owner's decision.
 - **D10.** Zenodo, OpenAlex (metadata and full text) and DataCite searched. The Liston
   deposit and the OpenAI preprint were read and reported (2.8). The theses of Lichter and
   Schalthöfer are named with DOIs as not opened.
+
+## 9. Changes after the second audit
+
+- **D11.** 2.8(a) now quotes the script's first docstring line ("spot checks of the two
+  referee repairs (7 Nov)") and the rerun (`RERUN_LOG.txt` lines 651–657;
+  `referees_0711_rerun_out.txt`, byte-identical).
+  - It states what the deposit shows: a written record existed, and a "Hypercube
+    referee" report with a Section 8.2 and a repair existed by 7 Nov 2026. The deposit
+    names no referee for this record; its only description of the program's referees is
+    AI models (p. 1).
+  - It states what the deposit still does not say: the result, its direction, its logic,
+    whether it is proved, the verdict, and the release.
+  - The sentence "does not say whether the result is done or planned" is removed.
+- **D12.** Remark 2.4 (3) placed on PDF p. 13. It is marked as concerning 3-regular
+  ("cubic") base graphs, not hypercubes.
+- **D13.** 5.1: the difference within the device is added. PSS's two objects are named
+  by the input; A-04's block points are not, so A-04 needs the gluing step through
+  quarter blocks, which PSS lacks.
+- **D14.** 2.7: the remark that p. 19:10 has an empty text layer is withdrawn.
+- **D15.** 2.9 Caveats: the second unchecked step is named, the change of presentation.
+  Lichter and Schweitzer use directed edge pairs, even gadgets and a twist on edges.
+  Repeated in §4 (s1), §5 item 7, §6 Q8 and §7.
+- **D16.** §4 (s4): the terms and places are now listed.
+- **D17.**
+  - §6 Q4 now asks about the deposit's hypercube result.
+  - The author list is now headed "Authors of the cited sources, by their relation to
+    the question", and split by whether the cited work treats hypercubes.
+- **D18** (chair's ruling).
+  - The head of the note states the scope: the A-04 result is claimed for the convention
+    of E1 only (no $e^0e^1$ edge).
+  - The literature's question is for Pago's structures with the $e_0e_1$ edge
+    (dissertation p. 90; 2302.05426 p. 8).
+  - (s1) is kept as the literature's statement, with a note that the repository's result
+    does not yet cover it (§1, §4 (s1)).
+  - The convention is the first question for an expert (§6 Q1), and A-10 is named.
