@@ -1,0 +1,36 @@
+[example 0] l=2 n=8 hyperedges=8
+  S  structure: ok
+     degrees: min 3 max 3
+  O1 F2 rank = 8, need 8: ok
+  O2 odd by definition (all 255 nonempty sets): ok
+  O3 builder's certificates: ok
+  M1 2-meager by definition (162 sets examined of 162): ok
+  M2 2-meager by connected unions (8 connected families with union <= 4, 8 distinct unions): ok
+  M3 incidence girth = 6; Lemma 6.2 needs >= 6: ok
+  teeth (i) drop a hyperedge: rank 7 < 8: detected
+  teeth (ii) add {0,1,2} (a,d at hyperedge distance 1): M2 detected (dense [0, 1, 2, 7]); girth 4; M1 detected
+[example 1] l=3 n=22 hyperedges=22
+  S  structure: ok
+     degrees: min 2 max 4
+  O1 F2 rank = 22, need 22: ok
+  O2 odd by definition (all 4194303 nonempty sets): ok
+  O3 builder's certificates: ok
+  M1 3-meager by definition (110055 sets examined of 110055): ok
+  M2 3-meager by connected unions (89 connected families with union <= 6, 89 distinct unions): ok
+  M3 incidence girth = 8; Lemma 6.2 needs >= 8: ok
+  teeth (i) drop a hyperedge: rank 21 < 22: detected
+  teeth (ii) add {1,12,0} (a,d at hyperedge distance 2): M2 detected (dense [0, 1, 12, 19]); girth 4; M1 detected
+[example 2] l=5 n=200 hyperedges=200
+  S  structure: ok
+     degrees: min 2 max 5
+  O1 F2 rank = 200, need 200: ok
+  O2 odd by definition: not run (n > 24); O1 decides
+  O3 builder's certificates: ok
+  M1 by definition: not run (23683917463480695 sets)
+  M2 5-meager by connected unions (21632 connected families with union <= 10, 21632 distinct unions): ok
+  M3 incidence girth = 12; Lemma 6.2 needs >= 12: ok
+  teeth (i) drop a hyperedge: rank 199 < 200: detected
+  teeth (ii) add {19,4,0} (a,d at hyperedge distance 4): M2 detected (dense [0, 4, 12, 19, 51, 64, 68, 89, 133, 169]); girth 8
+[control K4^(3)] M1 says meager=False (dense (0, 1, 2, 3)); M2 says meager=False; rank 4
+[cross-validation] 1440 (hypergraph, l) pairs, n = 6..14, l = 2, 3: meager 345, not meager 1095; odd 299, not odd 421; disagreements 0
+ALL OK

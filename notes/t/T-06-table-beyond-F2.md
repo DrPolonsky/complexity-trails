@@ -2,7 +2,10 @@
 
 Builder, first run, 7 Dec 2026; reworked in the second builder run, 7 Dec 2026, after
 the first audit (`ledger/2026-12-07-T-06-auditor-1.md`, verdict fail). Answers Q6 of
-`STATE.md`. The rework is not audited. The changes are listed in §9.
+`STATE.md`. The changes of run 2 are listed in §9. The rework was audited:
+`ledger/2026-12-07-T-06-auditor-2.md` (pass, three minor defects n1 to n3). T-08
+builder run 2, 7 Dec 2026, corrected n1 to n3; those changes are listed in §10 and are
+not audited.
 
 Status claimed for the table as a whole: **conjectured**. Single cells carry their own
 mark:
@@ -22,7 +25,11 @@ Computation:
   boundary map, and its last four lines are hard-coded.
 - `checks/T-06_rework_checks.py`, log `checks/T-06_rework_checks.log` (run 2, five
   checks R0–R4, all pass). R1 supports §4.9 (D1), R2 supports §4.6 (D2), R3 computes
-  Proposition T directly, R4 supports the embedding of §4.6.
+  Proposition T directly, R4 supports the embedding of §4.6. R1 tests only groups
+  already written as products of prime-order factors: each group is given as a list of
+  primes, and the arithmetic is componentwise. So for Lemma S it is close to a
+  tautology (second audit, n3). Cyclic and other non-split presentations are tested by
+  the second audit's check Y1 (`checks/audit2_T-06_independent.py`, log beside it).
 
 The computations prove nothing about logics.
 
@@ -271,7 +278,9 @@ characterisation of polynomial time*, Dissertation, RWTH Aachen, oral examinatio
 page checked: title, author, RWTH, date). The other file,
 `...RWTH-publications-567588.pdf`, remains a bot-check page. Page numbers are the
 printed ones (PDF page = printed page + 8). Read in full text:
-- p. 13: CPT strictly extends FPC (stated, citing Blass, Gurevich, Shelah).
+- p. 13: CPT strictly extends FPC (stated, citing Blass, Gurevich, Shelah). This is a
+  survey sentence, and the cited papers were not opened. Where it is used the mark is
+  [S2] (second audit, n1).
 - p. 14 (§1.4): solvability over fields of different prime characteristic does not
   reduce in FPC; this separates rank logic from Ptime.
 - p. 36: rank decides solvability over every prime field via
@@ -396,7 +405,7 @@ matrix. Marks changed in run 2 are listed in §9.
 
 | Row | FPC | rank, own $p$ | rank, other $q$ | CPT |
 | --- | --- | --- | --- | --- |
-| 1. ker 0, coker 0 | defines the solution [S: D13 Thm 5.6(2), $\mathbb F_p$ is 1-generated local; D for $I\ne J$, §4.4] | the same | the same | the same [S: FPC $\subseteq$ CPT, Pakusa p. 13] |
+| 1. ker 0, coker 0 | defines the solution [S: D13 Thm 5.6(2), $\mathbb F_p$ is 1-generated local; D for $I\ne J$, §4.4] | the same | the same | the same [S2: FPC $\subseteq$ CPT, a survey sentence on Pakusa p. 13 citing Blass, Gurevich, Shelah; those papers not opened] |
 | 2. ker 0, coker $\ne0$ | **[C]** does not decide (conjecture $U_p$, §5) | decides [S: Holm Thm 4.12(i); Pakusa p. 36]; defines the solution [D, §4.3, $k=1$] | **[O]** | **[O]** |
 | 3. ker $\ne0$, coker $\ne0$ | does not decide [S + D: ABD Thm 9; row placement and encoding derived] | decides [S: Holm Thm 4.12(i)] | does not decide, for any set of primes $\Omega\not\ni p$ [D, §4.6, repaired in run 2; computed R2] | CES instances decided [S: AZ Thm 14]; in general **[O]** |
 | 4. ker $\ne0$, coker 0 | always solvable; no single solution definable in general [D, §4.5] | the same | the same | the same |
@@ -425,7 +434,7 @@ matrix. Marks changed in run 2 are listed in §9.
 | --- | --- | --- | --- |
 | 1 | defines the solution [D, §4.4] | the same | the same |
 | 2 | $|G|$ even: does not decide [D, §4.7, conditional on U]. $|G|$ odd: **[C]** | fixed $G$: $\mathrm{FPR}_\Omega$ with $\Omega$ the primes dividing $|G|$ decides and defines [D, §4.3] | **[O]** |
-| 3 | does not decide, for every non-trivial $G$ [S + D: ABD Thm 9; row placement and encoding derived] | Fixed $G$ of prime order: decides [S: Holm Thm 4.12(i) and Lemma 4.15; D for the group-in-structure encoding, §4.9]. **Fixed $G$ of squarefree exponent: decides [D, §4.9; computed R1]. Fixed $G$ with an element of order $p^2$: [O]; equivalent to the same cell for the cyclic factors $\mathbb Z_{p^e}$, $e\ge2$, of $G$ [D, §4.9].** The class of all cyclic 2-groups, group in the input: does not decide [S + D: L for rings in the input; the group form via D13 Thm 2.1 with the FP order of $\mathbb Z_{2^i}$; row placement not checked] | **[O]**. CPT captures Ptime on structures with Abelian colours [S: Pakusa Thm 6.13]; which systems over $G$ are such structures is not worked out |
+| 3 | does not decide, for every non-trivial $G$ [S + D: ABD Thm 9; row placement and encoding derived] | Fixed $G$ of prime order: decides [S: Holm Thm 4.12(i) and Lemma 4.15; D for the group-in-structure encoding, §4.9]. **Fixed $G$ of squarefree exponent: decides [D, §4.9; computed R1 on groups written as products, and the second audit's Y1 on non-split presentations]. Fixed $G$ with an element of order $p^2$: [O]; equivalent to the same cell for the cyclic factors $\mathbb Z_{p^e}$, $e\ge2$, of $G$ [D, §4.9].** The class of all cyclic 2-groups, group in the input: does not decide [S + D: L for rings in the input; the group form via D13 Thm 2.1 with the FP order of $\mathbb Z_{2^i}$; row placement not checked] | **[O]**. CPT captures Ptime on structures with Abelian colours [S: Pakusa Thm 6.13]; which systems over $G$ are such structures is not worked out |
 | 4 | always solvable; no single solution in general [D, §4.5] | the same | the same |
 
 Reductions between the classes (D13) [S]. Groups reduce to commutative rings
@@ -554,8 +563,18 @@ $x=y=2^{-1}$ (C5). Two statements, with their sources kept apart (audit m5):
   and $\Pi_{J,\delta}\bar x=\bar x$ for every $\delta\in\Gamma$. So a fixed solution
   exists. Counting orbits would not give this for a general $\Gamma$ of order prime to
   $p$; averaging does.
+  - *Hypothesis: the automorphisms fix $G$ pointwise.* For the automorphism group of
+    the structure, $\Pi_Ib=b$ holds when every automorphism fixes each element of $G$.
+    This is so in the fixed-ring encoding and in the fixed-group form (§2.1), where each
+    ring or group element is named by its own relation ($A_r,b_r$, or $b_g$).
+  - *Where it can fail.* In D13's encoding (i) (§2.1, third item; §4.9, form (b)), $G$
+    and its addition are part of the structure. An automorphism of the structure can
+    then move group elements, and $\Pi_Ib=b$ can fail. The argument above does not
+    cover that encoding as stated. Whether it extends to it was not checked.
+  [Hypothesis added in T-08 builder run 2; second audit, n2.]
 
-So "no single solution in general" needs automorphisms whose order shares a prime with
+So, when the automorphisms fix $G$ pointwise (fixed-ring and fixed-group encodings),
+"no single solution in general" needs automorphisms whose order shares a prime with
 $|G|$.
 
 ### 4.6 Rank over other primes, row 3 (repaired in run 2, audit D2)
@@ -707,7 +726,14 @@ and $b\colon I\to G$ as a relation.
 
 **Lemma S** [D, run 2; computed R1 on 420 systems over $\mathbb Z_2^2$, $\mathbb Z_6$,
 $\mathbb Z_3^2$, $\mathbb Z_2\times\mathbb Z_5$, $\mathbb Z_2^2\times\mathbb Z_3$,
-$\mathbb Z_{15}$; also the audit's X8]. Let $\pi=(\pi_\ell)_\ell\colon G\to\bigoplus_\ell
+$\mathbb Z_{15}$; also the audit's X8. R1 gives each of these groups already as a
+product of prime-order factors ($\mathbb Z_6$ as $\mathbb Z_2\times\mathbb Z_3$,
+$\mathbb Z_{15}$ as $\mathbb Z_3\times\mathbb Z_5$), so it does not test the
+isomorphism $\pi$. Cyclic and other non-split presentations ($\mathbb Z_6$,
+$\mathbb Z_{10}$, $\mathbb Z_{12}$, $\mathbb Z_{30}$, $\mathbb Z_2\times\mathbb Z_6$,
+$\mathbb Z_2\times\mathbb Z_4$, $\mathbb Z_3\times\mathbb Z_9$, with explicit CRT
+isomorphisms): the second audit's check Y1, 875/875, and 500/500 for the squarefree
+case (`checks/audit2_T-06_independent.log`; second audit, n3)]. Let $\pi=(\pi_\ell)_\ell\colon G\to\bigoplus_\ell
 C_\ell$ be a group isomorphism onto a direct sum of cyclic groups $C_\ell$. Then
 $Ax=b$ is solvable over $G$ iff $Ay=\pi_\ell(b)$ is solvable over $C_\ell$ for every
 $\ell$. Moreover $\ker_GA\cong\bigoplus_\ell\ker_{C_\ell}A$ and
@@ -983,7 +1009,7 @@ change made in run 2, and where it is.
 | Cell | Mark in run 1 | Mark now | Note |
 | --- | --- | --- | --- |
 | 3.1 R1 FPC | S2 + D | S (D13 Thm 5.6(2)) + D | |
-| 3.1 R1 CPT | D | S (Pakusa p. 13) | a survey statement there, citing Blass, Gurevich, Shelah |
+| 3.1 R1 CPT | D | S2 (Pakusa p. 13) | a survey statement there, citing Blass, Gurevich, Shelah, who were not opened. Run 2 set S, as the first audit recommended; set to S2 in T-08 builder run 2 (second audit, n1) |
 | 3.1 R2 FPC | C | C | m8 fixed |
 | 3.1 R2 rank own | S2; D | S (Holm Thm 4.12(i); Pakusa p. 36); D | |
 | 3.1 R2 rank other, CPT | O | O | |
@@ -1015,3 +1041,26 @@ change made in run 2, and where it is.
 five checks, all pass. R0 checks the elimination routine over $\mathbb Z_{p^k}$
 against brute force (360/360) before R1–R3 use it. `checks/T-06_table_checks.py` was not
 changed and was not rerun in run 2.
+
+## 10. Changes in T-08 builder run 2 (7 Dec 2026)
+
+The three minor defects of the second audit (`ledger/2026-12-07-T-06-auditor-2.md`).
+Marks and hypotheses only. No proof step was changed. No script was changed or rerun.
+Not audited.
+
+| # | Location | Change | Basis |
+| --- | --- | --- | --- |
+| 1 | header | records the second audit and points here | second audit |
+| 2 | table 3.1, row 1, CPT | [S] becomes [S2]: Pakusa p. 13 is a survey sentence citing Blass, Gurevich, Shelah, who were not opened | n1 |
+| 3 | §1, Pakusa, p. 13 entry | says that the sentence is a survey sentence and is used as [S2] | n1 |
+| 4 | §9.3, row 3.1 R1 CPT | "Mark now" set to S2, with the history of the mark | n1 |
+| 5 | §4.5, averaging, two new sub-bullets and the closing sentence | the hypothesis that automorphisms fix $G$ pointwise (fixed-ring and fixed-group encodings); where it can fail (D13's encoding (i), group in the structure); the closing sentence restricted to that hypothesis | n2 |
+| 6 | header, computation bullet for `checks/T-06_rework_checks.py` | R1 tests only groups already written as products of prime-order factors; non-split presentations are tested by the second audit's Y1 | n3 |
+| 7 | §4.9, mark of Lemma S | the same, with the groups and counts of Y1 | n3 |
+| 8 | table 3.4, row 3, rank logic, squarefree exponent | "computed R1" qualified as in item 6; Y1 cited | n3 |
+| 9 | §10 | this list | |
+
+Not done here, from the second audit's follow-ups: the record that the two gaps on
+Holm's number terms are closed (§§4.9, 8), and the rewrite of the dependence of 3.3 R3
+rank and 3.4 R3 (cyclic 2-groups) as in its remark R2. Both are outside this run's
+issue.

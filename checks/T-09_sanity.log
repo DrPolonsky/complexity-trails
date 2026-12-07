@@ -1,0 +1,59 @@
+T-09 sanity computation; seed 20261207
+== Part A: explicit failure bound F(n) and threshold n_0 ==
+l=2 eps=0.12500 delta=0.12500 C1=1.123e+04 C2=1; F nonincreasing from n ~ 10^25.49; F(n)=1 near n ~ 10^32.40
+   at n_1 = 10^33: terms 0.8423 0 6.46e-58; F(n_1) = 0.8423 < 1
+   F(1e6) terms: 2e+03 inf inf  (inf: exponent > 700, bound trivial)
+   F(1e12) terms: 355 inf inf  (inf: exponent > 700, bound trivial)
+   F(1e24) terms: 11.2 inf inf  (inf: exponent > 700, bound trivial)
+l=3 eps=0.10000 delta=0.10000 C1=7.985e+05 C2=15.5; F nonincreasing from n ~ 10^31.86; F(n)=1 near n ~ 10^59.02
+   at n_1 = 10^60: terms 0.7985 0 0; F(n_1) = 0.7985 < 1
+   F(1e6) terms: 2.01e+05 inf inf  (inf: exponent > 700, bound trivial)
+   F(1e12) terms: 5.04e+04 inf inf  (inf: exponent > 700, bound trivial)
+   F(1e24) terms: 3.18e+03 inf inf  (inf: exponent > 700, bound trivial)
+l=5 eps=0.07143 delta=0.07143 C1=2.833e+09 C2=1452; F nonincreasing from n ~ 10^44.61; F(n)=1 near n ~ 10^132.33
+   at n_1 = 10^133: terms 0.8959 0 0; F(n_1) = 0.8959 < 1
+   F(1e6) terms: 1.06e+09 inf inf  (inf: exponent > 700, bound trivial)
+   F(1e12) terms: 3.94e+08 inf inf  (inf: exponent > 700, bound trivial)
+   F(1e24) terms: 5.47e+07 inf inf  (inf: exponent > 700, bound trivial)
+== Part B: random H at p = n^(-2+eps) ==
+cols: l eps n trials | mean#edges mean#isolated | frac H l-meager | frac H odd | frac red<n/4 | frac mindeg>=2 | frac green odd | frac green l-meager | mean#green
+l=2 eps=1/8 n=16 trials=200 | 3.2 8.7 | 0.715 | 0.000 | 0.715 | 0.000 | 0.000 | 1.000 | 14.8
+l=2 eps=1/8 n=40 trials=200 | 9.9 18.9 | 0.585 | 0.000 | 0.980 | 0.000 | 0.000 | 1.000 | 37.9
+l=2 eps=1/8 n=100 trials=100 | 28.2 42.8 | 0.480 | 0.000 | 1.000 | 0.000 | 0.000 | 1.000 | 97.2
+l=2 eps=1/8 n=200 trials=50 | 62.8 78.4 | 0.320 | 0.000 | 1.000 | 0.000 | 0.000 | 1.000 | 195.6
+l=2 eps=1/8 n=400 trials=30 | 141.5 139.0 | 0.233 | 0.000 | 1.000 | 0.000 | 0.000 | 1.000 | 395.0
+l=2 eps=1/8 n=1000 trials=20 | 396.8 303.1 | 0.250 | 0.000 | 1.000 | 0.000 | 0.000 | 1.000 | 994.2
+l=2 eps=1/8 n=2000 trials=10 | 869.3 547.3 | 0.400 | 0.000 | 1.000 | 0.000 | 0.000 | 1.000 | 1996.0
+l=3 eps=1/10 n=16 trials=200 | 2.9 9.3 | 0.750 | 0.000 | 0.750 | 0.000 | 0.000 | 1.000 | 14.7
+l=3 eps=1/10 n=40 trials=200 | 8.6 21.2 | 0.500 | 0.000 | 0.920 | 0.000 | 0.000 | 1.000 | 36.8
+l=3 eps=1/10 n=100 trials=100 | 25.2 47.1 | 0.370 | 0.000 | 0.990 | 0.000 | 0.000 | 1.000 | 94.2
+l=3 eps=1/10 n=200 trials=50 | 55.9 87.1 | 0.140 | 0.000 | 1.000 | 0.000 | 0.000 | 1.000 | 191.3
+l=3 eps=1/10 n=400 trials=30 | 120.0 164.6 | 0.267 | 0.000 | 1.000 | 0.000 | 0.000 | 1.000 | 391.1
+l=3 eps=1/10 n=1000 trials=20 | 333.9 368.6 | 0.100 | 0.000 | 1.000 | 0.000 | 0.000 | 1.000 | 989.4
+l=3 eps=1/10 n=2000 trials=10 | 691.5 707.3 | 0.300 | 0.000 | 1.000 | 0.000 | 0.000 | 1.000 | 1990.7
+l=5 eps=1/14 n=16 trials=200 | 2.7 9.7 | 0.720 | 0.000 | 0.720 | 0.000 | 0.000 | 1.000 | 14.5
+l=5 eps=1/14 n=40 trials=200 | 7.9 22.0 | 0.570 | 0.000 | 0.885 | 0.000 | 0.000 | 1.000 | 36.8
+l=5 eps=1/14 n=100 trials=100 | 22.7 50.9 | 0.340 | 0.000 | 0.970 | 0.000 | 0.000 | 1.000 | 92.1
+l=5 eps=1/14 n=200 trials=50 | 48.5 96.4 | 0.160 | 0.000 | 1.000 | 0.000 | 0.000 | 1.000 | 186.4
+l=5 eps=1/14 n=400 trials=30 | 104.8 182.1 | 0.067 | 0.000 | 1.000 | 0.000 | 0.000 | 1.000 | 382.0
+l=5 eps=1/14 n=1000 trials=20 | 279.1 432.9 | 0.050 | 0.000 | 1.000 | 0.000 | 0.000 | 1.000 | 969.6
+== Part C: explicit odd l-meager hypergraphs (random greedy) ==
+l=2: none found at n=7 within 20 seeds
+l=2: found n=8 with 8 hyperedges (seed index 3)
+l=3: none found at n=10 within 20 seeds
+l=3: none found at n=11 within 20 seeds
+l=3: none found at n=12 within 20 seeds
+l=3: none found at n=13 within 20 seeds
+l=3: none found at n=14 within 20 seeds
+l=3: none found at n=15 within 20 seeds
+l=3: none found at n=16 within 20 seeds
+l=3: none found at n=17 within 20 seeds
+l=3: none found at n=18 within 20 seeds
+l=3: none found at n=19 within 20 seeds
+l=3: none found at n=20 within 20 seeds
+l=3: none found at n=21 within 20 seeds
+l=3: found n=22 with 22 hyperedges (seed index 2)
+l=5: none found at n=100 within 3 seeds
+l=5: found n=200 with 200 hyperedges (seed index 1)
+wrote T-09_examples.json with 3 examples
+total time 127.7s
