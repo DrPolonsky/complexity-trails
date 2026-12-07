@@ -1,0 +1,17 @@
+Z-07 scout recheck
+(1)+(2) k = 2: C6 against 2C3
+  k=1  Hella BP^k_1 II wins: True   ABD Duplicator wins: True   certificate C^k: n/a
+  k=2  Hella BP^k_1 II wins: False   ABD Duplicator wins: True   certificate C^k: True
+  k=3  Hella BP^k_1 II wins: False   ABD Duplicator wins: False   certificate C^k: False
+  control, C6 against a relabelled C6: Hella k=2 True, k=3 True; ABD k=2 True, k=3 True
+  Otto C^2-game (Thm 2.2 + Cor 1.34) says C^2-equivalent: True
+  full stages: Otto winners == ABD winners: True  (504 stages)
+  triangle sentence TRI: variables ['x', 'y']; C6 False, 2C3 True; direct triangle test C6 False, 2C3 True
+(1b) k = 2: Otto Example 2.6, coloured directed G against G'
+  Hella BP^2_1 II wins: False   ABD Duplicator wins: True   certificate C^2: True
+  Otto C^2-game says C^2-equivalent: True
+  directed-triangle sentence DTRI: variables ['x', 'y']; G False, G' True; direct test G False, G' True
+(3) k = 3: rook 4x4 against Shrikhande
+  degrees: rook [6], Shrikhande [6]
+  certificate C^3: True   certificate C^2: True
+  K4 sentence: variables ['x1', 'x2', 'x3']; rook True, Shrikhande False; direct K4 test rook True, Shrikhande False
