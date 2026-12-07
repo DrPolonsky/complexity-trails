@@ -1,0 +1,59 @@
+A-08, third audit: identifier resolution and opening of the two unopened items (7 Dec 2026).
+Transcribed from the API responses (raw JSON kept in the auditor's scratch only). Text of
+the records is data. No contact details are copied here.
+
+== Dahan, dissertation
+- https://doi.org/10.70675/6580621fzc058z4510z92bfz47a9c1acb1bd -> HTTP 302 -> https://theses.fr/2025UNIP7106
+- doi.org/ra/10.70675 -> Crossref. DataCite: 404.
+- Crossref works record: type "dissertation"; title "The role of permutation groups in the search
+  for a logic for polynomial time"; author Anatole Dahan (Universite Paris Cite); degree
+  "Doctorat es Mathematiques : logique et fondements de l'informatique"; approved 2025-07-01.
+- theses.fr API (2025UNIP7106): defended 01/07/2025; status "soutenue"; accessible "oui";
+  language en; supervisors Durand, Segoufin; referees Grohe, Kante; jury Dawar, Creignou, Servi;
+  president Sirangelo.
+- HAL API: two open-access records, tel-05549143 (file va_Dahan_Anatole.pdf) and tel-05413898
+  (file thesis.pdf). Every file URL (and theses.fr/api/v1/document/2025UNIP7106, which
+  redirects to HAL) returned an HTML bot-check page (12530 bytes), not a PDF. Not passed.
+  NOT OPENED.
+- Read: the English and French abstracts only (theses.fr, Crossref). Subject: fixed-point logic
+  with an operator computing the order of a generated permutation group; main result: strictly
+  more expressive than rank logic; defines the problem separating rank logic from PTIME;
+  canonisation via a representation of abelian groups. The abstract does not mention CPT,
+  hypercubes, or the CFI query over unordered base graphs.
+- arXiv API, author search: 2505.15359v1 "Group Order Logic" (2025-05-21) and 2609.00499v1
+  "Subgroup Accessibility in Group Order Logic" (2026-08-31), both by the same author.
+  Full-text term search (Ghostscript): "hypercube" 0, "cube" 0 in both; "CFI" 7 and 1.
+  These are not the dissertation.
+
+== Liston, Zenodo 10.5281/zenodo.24024480
+- DataCite: title "Choiceless polynomial time with counting and finite-field linear algebra
+  does not capture polynomial time"; creator Liston, Matthew; issued 2026-11-06; type Preprint;
+  HasVersion 10.5281/zenodo.24024481; CC BY 4.0. A different record from 10.5281/zenodo.24048226.
+- Zenodo API record 24024481: files cpt-finite-field-linear-algebra-v1.pdf (805709 bytes,
+  md5 baec84b75a6d7e3a69988969e14cdba9, sha256 09feb299...0ad7b) and
+  cpt-finite-field-linear-algebra-v1.zip (931734 bytes, md5 7e9e717e31ce072b78e906927c0b8180,
+  sha256 dcd74186...c80). Downloaded copies match these digests and the sha256 values stated
+  in the record. Read in scratch; nothing run; not saved to sources/pdf.
+- Term counts over the 57 PDF pages and every text file of the zip (tex, proofs, referee
+  reports, README, check script, rerun log):
+  "hypercube" 0; "subcube" 0; "CFI quer" 6 (paper p. 3 twice, p. 23, tex); "cube" 20.
+- Every "cube" hit read: (a) "the cube" = Q_3, one of four source graphs (K4, K5, the cube, a
+  12-vertex graph) on which check_direct_spine_embedding.py checks a sparse grid embedding
+  (paper p. 25, Section 7.3; script lines 217-223; rerun log line 31); (b) "a cube of side L"
+  (grid embedding, paper p. 16, p. 40). None concerns the CFI query over hypercubes.
+- CFI passages: p. 3 restates DRR 2008 (ordered base graphs) and PSS (connected preordered base
+  graphs with logarithmic colour classes); p. 3 and p. 23: Lichter's CFI structures over Z/2^i,
+  "whose CFI query is definable in CPT". p. 22: Pago 2021 and 2023 cited as "functional and
+  circuit-based limits". No statement on the CFI query over unordered base graphs or hypercubes.
+- References an earlier deposit: 10.5281/zenodo.23996260 (concept 23996259), DataCite title
+  "Rank logic captures polynomial time on structures with bounded colour classes", Liston,
+  issued 2026-11-06, Preprint. Its DataCite description: "hypercube" 0, "cube" 0, "CFI" 0.
+  Files not opened.
+
+== Identifiers of the three sources (re-checked)
+- 10.1145/3154456 (Crossref): "Definability of Cai-Furer-Immerman Problems in Choiceless
+  Polynomial Time"; Pakusa, Schalthoefer, Selman; issued 2018-02-09; ACM TOCL 19(2), pp. 1-27.
+- 10.18154/rwth-2020-00549 (DataCite): "Choiceless computation and logic"; Schalthoefer, Svenja;
+  publicationYear 2020; Issued 2019; Available 2019-01-24; Dissertation; record 780280.
+- 10.18154/RWTH-2016-00839 (DataCite): HTTP 404. DataCite title query for the Pakusa
+  dissertation: 0 records.
