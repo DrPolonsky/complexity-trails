@@ -81,7 +81,7 @@ audits of Z-01, A-01, H-01 and L-01.
 | A-06 | The gap in the proof of Thm 40 of Dawar, Richerby, Rossman 2008, found by the audit of A-01 | The gap stated exactly; a repair or a counterexample; the effect on Theorem 29 of Pago 2023, which rests on that proof | A-01, H-01 | audited-pass; corrected in run 58. The repair stays derived; one new remark of the builder on Thm 29 is not audited |
 | A-07 | The choiceless program for the scheme of A-04, written out | The program in the model of the source, with the preprocessing defined without choices, the bounds on steps and active objects, and the defects of both audits of A-04 corrected | A-04 | audited-pass on the second audit. Not yet ruled proved: two lemmas cite each other and must be restated as one induction (defect A1), and one initial condition must be stated (A3). Correction run and a check of its diff owed (held: the day's runs are spent) |
 | A-08 | Novelty search for the result of A-04 | Search terms, sources opened, what each says: is the CFI query over hypercubes known to be definable or not definable in choiceless polynomial time; is the construction in print | A-04 | audited-pass on the second audit (one moderate and seven minor defects; corrections in run 76) |
-| A-10 | The scheme of A-04 and its program in the other convention for the CFI graph, the one the literature uses, with an edge between the two atoms of a pair | The preprocessing, the program and the theorem restated for that convention, or the step that fails | A-07 | handed-in; audit running (run 80) |
+| A-10 | The scheme of A-04 and its program in the other convention for the CFI graph, the one the literature uses, with an edge between the two atoms of a pair | The preprocessing, the program and the theorem restated for that convention, or the step that fails | A-07 | audited-pass (two moderate and five minor defects); conditional on A-07; corrections owed |
 | A-09 | Which base graphs admit the scheme of A-04 | The property used, stated without hypercubes; examples and non-examples | A-07 | open |
 | L-06 | Lean statements for the scheme of A-04 | Statements of the lemmas and the theorem; then proofs | A-04 (twice audited) | statements reviewed: pass. Proof stage, first run handed in: 30 of 50 proved, among them the main theorem; 20 not reached. Audit of the build owed (held: the day's runs are spent) |
 | L-05 | Read `leanprover/cslib` at the tag that matches our mathlib | What it provides; a recommendation on depending on it | L-01 | open |
@@ -123,6 +123,10 @@ The first four runs are T-01, H-01, A-01 and Z-01.
   instruction only the gated lines stop: no new dispatch for Team T or Team H until
   the owner decides. The run on T-06 in flight finishes; its audit waits. Teams A, L,
   S and Z continue at the profile `standard`.
+- **The day's runs are spent, 7 Dec, 12:30** (profile `standard`). Checkpoint 3. Owed
+  first on the next day, in this order: the correction of A-07 (defects A1, A3) and a
+  check of its diff; the audit of the Lean build of L-06; the corrections of A-10;
+  then the held audits (A-02, S-01, S-02, S-05, the review of L-02, Z-01).
 - **Ruling on partial credit.** When an audit fails a hand-in but confirms some of
   its statements, no status changes yet. The confirmed statements take their status
   when the reworked hand-in passes.
@@ -213,7 +217,7 @@ Builder, scout, formalizer and auditor runs count. Hand-ins are in `ledger/`.
 | 77 | L-06 | formalizer, proof stage | `2026-12-07-L-06-formalizer-2.md` | 30 of 50 statements proved with no open proof beneath them: the main theorem for every dimension and charge, Lemma A, Lemma B, the join facts, equivariance under flips. Open: the statements on cube automorphisms and most of the sizes. Not audited |
 | 78 | A-07 | auditor, second audit | `2026-12-07-A-07-auditor-2.md` | pass, one moderate and seven minor defects: no error found; every construct in the model, no choice, no counting; steps and active objects recounted from the text; the auditor's own interpreter, which refuses clashing steps, agrees for dimensions 3 to 7. Two lemmas cite each other; to be written as one induction before the theorem is ruled proved |
 | 79 | A-10 | builder | `2026-12-07-A-10-builder-1.md` | derived: the literature's structures differ from E1 only by the edge inside each pair; the two define each other for dimension at least 3; one extra step; audit pending |
-| 80 | A-10 | auditor | | running |
+| 80 | A-10 | auditor | `2026-12-07-A-10-auditor-1.md` | pass: the definition is that of Pago 2023 and of the dissertation exactly; the translation stands; own generator agrees for dimensions 2 to 8. The survey's looser presentation is not covered |
 | 76 | A-08 | scout, third run | `2026-12-07-A-08-scout-3.md` | eight defects corrected; the convention stated at the head of the note |
 | 58 | A-06 | builder, second run | `2026-12-07-A-06-builder-2.md` | eight defects corrected; without the support bound only the sensitivity items of four theorems are lost |
 

@@ -102,3 +102,32 @@ Gate 1 is reached. The gate file is `notes/gates/gate-1.md`. The owner decides.
   percent at 01:02 on 7 Dec; two full five-hour windows were used after that. A
   window carries 30 to 35 runs with the chair.
 
+## Checkpoint 3: the day's runs are spent, 7 Dec 2026, about 12:30 EST
+
+Profile `standard` since 11:40. About nine runs were used since then. No agent is
+running. Gate 1 awaits the owner (`notes/gates/gate-1.md`, with an addendum).
+
+- **Runs.** 80 dispatched since kickoff.
+- **Since checkpoint 2.**
+  - A-07, second audit: pass, one moderate and seven minor defects. No error found.
+    Not yet ruled proved: two lemmas cite each other (defect A1) and one initial
+    condition is unstated (A3).
+  - A-10 handed in and audited: pass. The scheme carries over to the structures of
+    Pago 2023 and of the dissertation, for dimension at least 3; conditional on A-07.
+  - L-06, proof stage, first run: 30 of 50 statements proved, among them the main
+    theorem. The build is not audited.
+  - T-06 handed in: a conjectured table beyond the two-element field. Its audit waits
+    for the owner's decision at the gate.
+- **Saved.** `main`: the gate file with its addendum, the board, the merged work of
+  Teams T, H and A. Branches `team/l`, `team/s`, `team/z`: not merged. All pushed.
+- **Open disputes.** None between teams. The owner's decisions at gate 1 are open.
+- **Stopped at the gate.** New dispatches for Teams T and H.
+- **Next, in this order.** (1) A-07: the correction of A1 and A3 by the builder, and a
+  check of the diff; then the chair rules on "proved". (2) The audit of the Lean build
+  of L-06; then the remaining 20 proofs. (3) The corrections of A-10. (4) The held
+  audits: A-02, S-01, S-02, S-05, the review of L-02, the third audit of Z-01.
+  (5) Z-02 to Z-09, S-06, A-09, L-05.
+- **Budget.** `standard`: about 9 runs a day, 4 agents at once. Today's are spent.
+  The weekly figure was last read at 29 percent on 7 Dec at 01:02; two five-hour
+  windows and part of a third were used after that.
+
