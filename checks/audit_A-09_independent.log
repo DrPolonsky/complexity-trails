@@ -1,0 +1,118 @@
+A-09 audit 1: independent generic scheme
+== Q_3 = K_2^3 (subcubes): |V|=8 |E|=12 degrees=[3] N=56 log2N=5.81 (G0)=True
+   axioms: A0=True; A1=True; A2=True; A2 consequences=True; A3=True; halves are blocks=True; A4=True
+   regions=27 region-splits=27 blocks=27 block-splits=18 max|Pi(C)|=3 max|Pi|/log2N=0.52
+   points: two classes per block=True one element per split=True split elements distinct=True TheUnique failures in refine=0 points have parities 0,1=True
+   charges=256 correct=256/256 TheUnique over splits ok=True Lemma B ok=True join pairs (last charge)=123
+   |Aut(G)|=48 (enumerated in 0.0s); automorphisms that do not preserve: F 0, label partition 0, Sigma 0
+   [0.1s]
+== Q_4 = K_2^4 (subcubes): |V|=16 |E|=32 degrees=[4] N=192 log2N=7.58 (G0)=True
+   axioms: A0=True; A1=True; A2=True; A2 consequences=True; A3=True; halves are blocks=True; A4=True
+   regions=81 region-splits=108 blocks=108 block-splits=108 max|Pi(C)|=4 max|Pi|/log2N=0.53
+   points: two classes per block=True one element per split=True split elements distinct=True TheUnique failures in refine=0 points have parities 0,1=True
+   charges=8 correct=8/8 TheUnique over splits ok=True Lemma B ok=True join pairs (last charge)=1456
+   |Aut(G)|=384 (enumerated in 0.1s); automorphisms that do not preserve: F 0, label partition 0, Sigma 0
+   [0.1s]
+== H(2,3) = K_3 x K_3: |V|=9 |E|=18 degrees=[4] N=108 log2N=6.75 (G0)=True
+   axioms: A0=True; A1=True; A2=True; A2 consequences=True; A3=True; halves are blocks=True; A4=True
+   regions=49 region-splits=84 blocks=42 block-splits=36 max|Pi(C)|=4 max|Pi|/log2N=0.59
+   points: two classes per block=True one element per split=True split elements distinct=True TheUnique failures in refine=0 points have parities 0,1=True
+   charges=512 correct=512/512 TheUnique over splits ok=True Lemma B ok=True join pairs (last charge)=1740
+   |Aut(G)|=72 (enumerated in 0.0s); automorphisms that do not preserve: F 0, label partition 0, Sigma 0
+   [1.0s]
+== H(3,3) = K_3^3 = C_3^3: |V|=27 |E|=81 degrees=[6] N=1026 log2N=10.00 (G0)=True
+   axioms: A0=True; A1=True; A2=True; A2 consequences=True; A3=True; halves are blocks=True; A4=True
+   regions=343 region-splits=882 blocks=441 block-splits=756 max|Pi(C)|=6 max|Pi|/log2N=0.60
+   points: two classes per block=True one element per split=True split elements distinct=True TheUnique failures in refine=0 points have parities 0,1=True
+   charges=6 correct=6/6 TheUnique over splits ok=True Lemma B ok=True join pairs (last charge)=254034
+   |Aut(G)|=1296 (enumerated in 2.2s); automorphisms that do not preserve: F 0, label partition 0, Sigma 0
+   [3.9s]
+== H(2,4) = K_4 x K_4 [not run by the builder]: |V|=16 |E|=48 degrees=[6] N=608 log2N=9.25 (G0)=True
+   axioms: A0=True; A1=True; A2=True; A2 consequences=True; A3=True; halves are blocks=True; A4=True
+   regions=225 region-splits=750 blocks=180 block-splits=300 max|Pi(C)|=8 max|Pi|/log2N=0.87
+   points: two classes per block=True one element per split=True split elements distinct=True TheUnique failures in refine=0 points have parities 0,1=True
+   charges=6 correct=6/6 TheUnique over splits ok=True Lemma B ok=True join pairs (last charge)=672032
+   |Aut(G)|=1152 (enumerated in 1.4s); automorphisms that do not preserve: F 0, label partition 0, Sigma 0
+   [5.8s]
+== torus C_4 x C_4 with arcs (= Q_4 as a graph): |V|=16 |E|=32 degrees=[4] N=192 log2N=7.58 (G0)=True
+   axioms: A0=True; A1=True; A2=True; A2 consequences=True; A3=True; halves are blocks=True; A4=True
+   regions=169 region-splits=468 blocks=104 block-splits=144 max|Pi(C)|=4 max|Pi|/log2N=0.53
+   points: two classes per block=True one element per split=True split elements distinct=True TheUnique failures in refine=0 points have parities 0,1=True
+   charges=8 correct=8/8 TheUnique over splits ok=True Lemma B ok=True join pairs (last charge)=11568
+   |Aut(G)|=384 (enumerated in 0.1s); automorphisms that do not preserve: F 256, label partition 256, Sigma 256
+   [0.2s]
+== torus C_5 x C_5 with arcs: |V|=25 |E|=50 degrees=[4] N=300 log2N=8.23 (G0)=True
+   axioms: A0=True; A1=True; A2=True; A2 consequences=True; A3=True; halves are blocks=True; A4=True
+   regions=441 region-splits=1680 blocks=210 block-splits=400 max|Pi(C)|=4 max|Pi|/log2N=0.49
+   points: two classes per block=True one element per split=True split elements distinct=True TheUnique failures in refine=0 points have parities 0,1=True
+   charges=6 correct=6/6 TheUnique over splits ok=True Lemma B ok=True join pairs (last charge)=44920
+   |Aut(G)|=200 (enumerated in 0.7s); automorphisms that do not preserve: F 0, label partition 0, Sigma 0
+   [1.1s]
+== torus C_5 x C_6 with arcs [not run by the builder]: |V|=30 |E|=60 degrees=[4] N=360 log2N=8.49 (G0)=True
+   axioms: A0=True; A1=True; A2=True; A2 consequences=True; A3=True; halves are blocks=True; A4=True
+   regions=651 region-splits=2815 blocks=281 block-splits=615 max|Pi(C)|=4 max|Pi|/log2N=0.47
+   points: two classes per block=True one element per split=True split elements distinct=True TheUnique failures in refine=0 points have parities 0,1=True
+   charges=6 correct=6/6 TheUnique over splits ok=True Lemma B ok=True join pairs (last charge)=76980
+   |Aut(G)|=120 (enumerated in 0.8s); automorphisms that do not preserve: F 0, label partition 0, Sigma 0
+   [1.4s]
+== grid P_3^3 with intervals [not run by the builder]: |V|=27 |E|=54 degrees=[3, 4, 5, 6] N=364 log2N=8.51 (G0)=True
+   axioms: A0=True; A1=True; A2=True; A2 consequences=True; A3=True; halves are blocks=True; A4=True
+   regions=216 region-splits=432 blocks=216 block-splits=288 max|Pi(C)|=6 max|Pi|/log2N=0.71
+   points: two classes per block=True one element per split=True split elements distinct=True TheUnique failures in refine=0 points have parities 0,1=True
+   charges=6 correct=6/6 TheUnique over splits ok=True Lemma B ok=True join pairs (last charge)=9798
+   |Aut(G)|=48 (enumerated in 0.0s); automorphisms that do not preserve: F 0, label partition 0, Sigma 0
+   [0.1s]
+== K_3 x C_4 with arcs (C_4 = K_2 x K_2 is not prime): |V|=12 |E|=24 degrees=[4] N=144 log2N=7.17 (G0)=True
+   axioms: A0=True; A1=True; A2=True; A2 consequences=True; A3=True; halves are blocks=True; A4=True
+   regions=91 region-splits=204 blocks=67 block-splits=78 max|Pi(C)|=4 max|Pi|/log2N=0.56
+   points: two classes per block=True one element per split=True split elements distinct=True TheUnique failures in refine=0 points have parities 0,1=True
+   charges=6 correct=6/6 TheUnique over splits ok=True Lemma B ok=True join pairs (last charge)=4638
+   |Aut(G)|=48 (enumerated in 0.0s); automorphisms that do not preserve: F 0, label partition 0, Sigma 0
+   [0.1s]
+== FQ_4 = Cay(Z_2^3, e1,e2,e3,111) = K_{4,4}, coset system: |V|=8 |E|=16 degrees=[4] N=96 log2N=6.58 (G0)=True
+   axioms: A0=True; A1=True; A2=True; A2 consequences=True; A3=True; halves are blocks=True; A4=True
+   regions=37 region-splits=46 blocks=44 block-splits=36 max|Pi(C)|=4 max|Pi|/log2N=0.61
+   points: two classes per block=True one element per split=True split elements distinct=True TheUnique failures in refine=0 points have parities 0,1=True
+   charges=8 correct=8/8 TheUnique over splits ok=True Lemma B ok=True join pairs (last charge)=704
+   |Aut(G)|=1152 (enumerated in 0.0s); automorphisms that do not preserve: F 960, label partition 960, Sigma 960
+   [0.0s]
+== FQ_5 = Cay(Z_2^4, e1..e4,1111), coset system: |V|=16 |E|=40 degrees=[5] N=336 log2N=8.39 (G0)=True
+   axioms: A0=True; A1=True; A2=True; A2 consequences=True; A3=True; halves are blocks=True; A4=True
+   regions=117 region-splits=190 blocks=185 block-splits=230 max|Pi(C)|=5 max|Pi|/log2N=0.60
+   points: two classes per block=True one element per split=True split elements distinct=True TheUnique failures in refine=0 points have parities 0,1=True
+   charges=8 correct=8/8 TheUnique over splits ok=True Lemma B ok=True join pairs (last charge)=8160
+   |Aut(G)|=1920 (enumerated in 0.5s); automorphisms that do not preserve: F 0, label partition 0, Sigma 0
+   [0.6s]
+== FQ_6 = Cay(Z_2^5, e1..e5,11111), coset system [not run by the builder]: |V|=32 |E|=96 degrees=[6] N=1216 log2N=10.25 (G0)=True
+   axioms: A0=True; A1=True; A2=True; A2 consequences=True; A3=True; halves are blocks=True; A4=True
+   regions=359 region-splits=711 blocks=702 block-splits=1140 max|Pi(C)|=6 max|Pi|/log2N=0.59
+   points: two classes per block=True one element per split=True split elements distinct=True TheUnique failures in refine=0 points have parities 0,1=True
+   charges=4 correct=4/4 TheUnique over splits ok=True Lemma B ok=True join pairs (last charge)=88512
+   |Aut(G)|=23040 (enumerated in 27.7s); automorphisms that do not preserve: F 0, label partition 0, Sigma 0
+   [28.2s]
+== halved cube 1/2 Q_5, coset system: |V|=16 |E|=80 degrees=[10] N=8352 log2N=13.03 (G0)=True
+   axioms: A0=True; A1=True; A2=True; A2 consequences=True; A3=True; halves are blocks=True; A4=True
+   regions=227 region-splits=485 blocks=470 block-splits=670 max|Pi(C)|=10 max|Pi|/log2N=0.77
+   points: two classes per block=True one element per split=True split elements distinct=True TheUnique failures in refine=0 points have parities 0,1=True
+   charges=4 correct=4/4 TheUnique over splits ok=True Lemma B ok=True join pairs (last charge)=16721920
+   |Aut(G)|=1920 (enumerated in 1.4s); automorphisms that do not preserve: F 0, label partition 0, Sigma 0
+   [138.4s]
+== Johnson J(5,2) = T(5), slice family [not run by the builder]: |V|=10 |E|=30 degrees=[6] N=380 log2N=8.57 (G0)=True
+   axioms: A0=True; A1=True; A2=True; A2 consequences=True; A3=True; halves are blocks=True; A4=True
+   regions=81 region-splits=165 blocks=70 block-splits=60 max|Pi(C)|=8 max|Pi|/log2N=0.93
+   points: two classes per block=True one element per split=True split elements distinct=True TheUnique failures in refine=0 points have parities 0,1=True
+   charges=6 correct=6/6 TheUnique over splits ok=True Lemma B ok=True join pairs (last charge)=117760
+   |Aut(G)|=120 (enumerated in 0.0s); automorphisms that do not preserve: F 0, label partition 0, Sigma 0
+   [0.9s]
+== Johnson J(6,3), slice family [not run by the builder]: |V|=20 |E|=90 degrees=[9] N=5300 log2N=12.37 (G0)=True
+   axioms: A0=True; A1=True; A2=True; A2 consequences=True; A3=True; halves are blocks=True; A4=True
+   regions=303 region-splits=756 blocks=405 block-splits=600 max|Pi(C)|=12 max|Pi|/log2N=0.97
+   points: two classes per block=True one element per split=True split elements distinct=True TheUnique failures in refine=0 points have parities 0,1=True
+   charges=4 correct=4/4 TheUnique over splits ok=True Lemma B ok=True join pairs (last charge)=69918720
+   |Aut(G)|=1440 (enumerated in 1.8s); automorphisms that do not preserve: F 0, label partition 0, Sigma 0
+   [630.6s]
+== odd graph O_3 = K(5,2) (Petersen), slice regions: |V|=10 |E|=15 degrees=[3] N=70 log2N=6.13 (G0)=True
+   axioms: A0=False; A1=True; A2=True; A2 consequences=True; A3=True; halves are blocks=True; A4=True
+   regions=81 region-splits=165 blocks=15 block-splits=0 max|Pi(C)|=12 max|Pi|/log2N=1.96
+   axioms fail; scheme not run
+exit=0
