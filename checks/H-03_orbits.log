@@ -1,0 +1,119 @@
+H-03 part 1: orbits of vectors of the edge space of Q_n
+
+===== n = 2 =====
+A. |V| = 4, |E| = 4 (= n 2^(n-1) = 4), |Aut(Q_n)| = 8 (= 2^n n! = 8), dim cycle space = |E|-|V|+1 = 1, dim cut space = |V|-1 = 3, N = 2^n(n+2^(n-1)) = 16
+   log2|Aut| / log2 N = 0.750
+   distinct edge permutations: 8 (faithful: True)
+B. orbits on F_2^E: under Aut(Q_n): 6; under Sym_n: 10; 2^|E|/|Aut| = 2
+   Aut(Q_n)-orbits by weight 0..4: [1, 1, 2, 1, 1]
+   direct enumeration: 6 orbits; by weight [1, 1, 2, 1, 1]; agrees: True
+C. structured vectors: weight | orbit under Aut | |Stab_Aut| | |Stab cap Sym_n| | SP, SP_A of Stab cap Sym_n | |image of Stab in Sym_n| | SP, SP_A of the image | Sym_n-orbit
+   star at 0^n: w=2 | orbit 4 | stab 2 | 2 | SP {{12}}, SP_A {{12}} | 2 | SP {{12}}, SP_A {{12}} | 1
+   direction class E_1: w=2 | orbit 2 | stab 4 | 1 | SP {{1},{2}}, SP_A {{1},{2}} | 1 | SP {{1},{2}}, SP_A {{1},{2}} | 2
+   E_1 + E_2: w=4 | orbit 1 | stab 8 | 2 | SP {{12}}, SP_A {{12}} | 2 | SP {{12}}, SP_A {{12}} | 1
+   all edges: w=4 | orbit 1 | stab 8 | 2 | SP {{12}}, SP_A {{12}} | 2 | SP {{12}}, SP_A {{12}} | 1
+   edges of a 1-subcube: w=1 | orbit 4 | stab 2 | 1 | SP {{1},{2}}, SP_A {{1},{2}} | 1 | SP {{1},{2}}, SP_A {{1},{2}} | 2
+   edges of a 2-subcube: w=4 | orbit 1 | stab 8 | 2 | SP {{12}}, SP_A {{12}} | 2 | SP {{12}}, SP_A {{12}} | 1
+   cut of a 1-subcube (edge boundary): w=2 | orbit 2 | stab 4 | 1 | SP {{1},{2}}, SP_A {{1},{2}} | 1 | SP {{1},{2}}, SP_A {{1},{2}} | 2
+   layer edges 0-1: w=2 | orbit 4 | stab 2 | 2 | SP {{12}}, SP_A {{12}} | 2 | SP {{12}}, SP_A {{12}} | 1
+   layer edges 1-2: w=2 | orbit 4 | stab 2 | 2 | SP {{12}}, SP_A {{12}} | 2 | SP {{12}}, SP_A {{12}} | 1
+   4-cycle (face): w=4 | orbit 1 | stab 8 | 2 | SP {{12}}, SP_A {{12}} | 2 | SP {{12}}, SP_A {{12}} | 1
+   Hamiltonian cycle (reflected Gray code): w=4 | orbit 1 | stab 8 | 2 | SP {{12}}, SP_A {{12}} | 2 | SP {{12}}, SP_A {{12}} | 1
+   cut of the ball of radius 1 around 0^n: w=2 | orbit 4 | stab 2 | 2 | SP {{12}}, SP_A {{12}} | 2 | SP {{12}}, SP_A {{12}} | 1
+   matching: edge (u,i) with |u| even and i = |u| mod n: w=1 | orbit 4 | stab 2 | 1 | SP {{1},{2}}, SP_A {{1},{2}} | 1 | SP {{1},{2}}, SP_A {{1},{2}} | 2
+
+===== n = 3 =====
+A. |V| = 8, |E| = 12 (= n 2^(n-1) = 12), |Aut(Q_n)| = 48 (= 2^n n! = 48), dim cycle space = |E|-|V|+1 = 5, dim cut space = |V|-1 = 7, N = 2^n(n+2^(n-1)) = 56
+   log2|Aut| / log2 N = 0.962
+   distinct edge permutations: 48 (faithful: True)
+B. orbits on F_2^E: under Aut(Q_n): 144; under Sym_n: 752; 2^|E|/|Aut| = 85.33
+   Aut(Q_n)-orbits by weight 0..12: [1, 1, 4, 9, 18, 24, 30, 24, 18, 9, 4, 1, 1]
+   direct enumeration: 144 orbits; by weight [1, 1, 4, 9, 18, 24, 30, 24, 18, 9, 4, 1, 1]; agrees: True
+C. structured vectors: weight | orbit under Aut | |Stab_Aut| | |Stab cap Sym_n| | SP, SP_A of Stab cap Sym_n | |image of Stab in Sym_n| | SP, SP_A of the image | Sym_n-orbit
+   star at 0^n: w=3 | orbit 8 | stab 6 | 6 | SP {{123}}, SP_A {{123}} | 6 | SP {{123}}, SP_A {{123}} | 1
+   direction class E_1: w=4 | orbit 3 | stab 16 | 2 | SP {{1},{23}}, SP_A {{1},{23}} | 2 | SP {{1},{23}}, SP_A {{1},{23}} | 3
+   E_1 + E_2: w=8 | orbit 3 | stab 16 | 2 | SP {{12},{3}}, SP_A {{12},{3}} | 2 | SP {{12},{3}}, SP_A {{12},{3}} | 3
+   all edges: w=12 | orbit 1 | stab 48 | 6 | SP {{123}}, SP_A {{123}} | 6 | SP {{123}}, SP_A {{123}} | 1
+   edges of a 1-subcube: w=1 | orbit 12 | stab 4 | 2 | SP {{1},{23}}, SP_A {{1},{23}} | 2 | SP {{1},{23}}, SP_A {{1},{23}} | 3
+   edges of a 2-subcube: w=4 | orbit 6 | stab 8 | 2 | SP {{12},{3}}, SP_A {{12},{3}} | 2 | SP {{12},{3}}, SP_A {{12},{3}} | 3
+   edges of a 3-subcube: w=12 | orbit 1 | stab 48 | 6 | SP {{123}}, SP_A {{123}} | 6 | SP {{123}}, SP_A {{123}} | 1
+   cut of a 1-subcube (edge boundary): w=4 | orbit 12 | stab 4 | 2 | SP {{1},{23}}, SP_A {{1},{23}} | 2 | SP {{1},{23}}, SP_A {{1},{23}} | 3
+   cut of a 2-subcube (edge boundary): w=4 | orbit 3 | stab 16 | 2 | SP {{12},{3}}, SP_A {{12},{3}} | 2 | SP {{12},{3}}, SP_A {{12},{3}} | 3
+   layer edges 0-1: w=3 | orbit 8 | stab 6 | 6 | SP {{123}}, SP_A {{123}} | 6 | SP {{123}}, SP_A {{123}} | 1
+   layer edges 1-2: w=6 | orbit 4 | stab 12 | 6 | SP {{123}}, SP_A {{123}} | 6 | SP {{123}}, SP_A {{123}} | 1
+   layer edges 2-3: w=3 | orbit 8 | stab 6 | 6 | SP {{123}}, SP_A {{123}} | 6 | SP {{123}}, SP_A {{123}} | 1
+   4-cycle (face): w=4 | orbit 6 | stab 8 | 2 | SP {{12},{3}}, SP_A {{12},{3}} | 2 | SP {{12},{3}}, SP_A {{12},{3}} | 3
+   6-cycle, two adjacent faces (dirs 1,2,1,3,2,3): w=6 | orbit 12 | stab 4 | 2 | SP {{13},{2}}, SP_A {{13},{2}} | 2 | SP {{13},{2}}, SP_A {{13},{2}} | 3
+   6-cycle, antipodal hexagon (dirs 1,2,3,1,2,3): w=6 | orbit 4 | stab 12 | 2 | SP {{13},{2}}, SP_A {{13},{2}} | 6 | SP {{123}}, SP_A {{123}} | 3
+   8-cycle Gray code of a 3-subcube (1,2,1,3,1,2,1,3): w=8 | orbit 6 | stab 8 | 1 | SP {{1},{2},{3}}, SP_A {{1},{2},{3}} | 2 | SP {{1},{23}}, SP_A {{1},{23}} | 6
+   Hamiltonian cycle (reflected Gray code): w=8 | orbit 6 | stab 8 | 1 | SP {{1},{2},{3}}, SP_A {{1},{2},{3}} | 2 | SP {{1},{23}}, SP_A {{1},{23}} | 6
+   cut of the ball of radius 1 around 0^n: w=6 | orbit 4 | stab 12 | 6 | SP {{123}}, SP_A {{123}} | 6 | SP {{123}}, SP_A {{123}} | 1
+   matching: edge (u,i) with |u| even and i = |u| mod n: w=2 | orbit 24 | stab 2 | 1 | SP {{1},{2},{3}}, SP_A {{1},{2},{3}} | 2 | SP {{13},{2}}, SP_A {{13},{2}} | 6
+
+===== n = 4 =====
+A. |V| = 16, |E| = 32 (= n 2^(n-1) = 32), |Aut(Q_n)| = 384 (= 2^n n! = 384), dim cycle space = |E|-|V|+1 = 17, dim cut space = |V|-1 = 15, N = 2^n(n+2^(n-1)) = 192
+   log2|Aut| / log2 N = 1.132
+   distinct edge permutations: 384 (faithful: True)
+B. orbits on F_2^E: under Aut(Q_n): 11251322; under Sym_n: 179228736; 2^|E|/|Aut| = 1.118e+07
+   Aut(Q_n)-orbits by weight 0..32: [1, 1, 6, 24, 140, 604, 2596, 9143, 28261, 74232, 170273, 338717, 592438, 909291, 1234233, 1479300, 1572802, 1479300, 1234233, 909291, 592438, 338717, 170273, 74232, 28261, 9143, 2596, 604, 140, 24, 6, 1, 1]
+C. structured vectors: weight | orbit under Aut | |Stab_Aut| | |Stab cap Sym_n| | SP, SP_A of Stab cap Sym_n | |image of Stab in Sym_n| | SP, SP_A of the image | Sym_n-orbit
+   star at 0^n: w=4 | orbit 16 | stab 24 | 24 | SP {{1234}}, SP_A {{1234}} | 24 | SP {{1234}}, SP_A {{1234}} | 1
+   direction class E_1: w=8 | orbit 4 | stab 96 | 6 | SP {{1},{234}}, SP_A {{1},{234}} | 6 | SP {{1},{234}}, SP_A {{1},{234}} | 4
+   E_1 + E_2: w=16 | orbit 6 | stab 64 | 4 | SP {{12},{34}}, SP_A {{12},{34}} | 4 | SP {{12},{34}}, SP_A {{12},{34}} | 6
+   all edges: w=32 | orbit 1 | stab 384 | 24 | SP {{1234}}, SP_A {{1234}} | 24 | SP {{1234}}, SP_A {{1234}} | 1
+   edges of a 1-subcube: w=1 | orbit 32 | stab 12 | 6 | SP {{1},{234}}, SP_A {{1},{234}} | 6 | SP {{1},{234}}, SP_A {{1},{234}} | 4
+   edges of a 2-subcube: w=4 | orbit 24 | stab 16 | 4 | SP {{12},{34}}, SP_A {{12},{34}} | 4 | SP {{12},{34}}, SP_A {{12},{34}} | 6
+   edges of a 3-subcube: w=12 | orbit 8 | stab 48 | 6 | SP {{123},{4}}, SP_A {{123},{4}} | 6 | SP {{123},{4}}, SP_A {{123},{4}} | 4
+   edges of a 4-subcube: w=32 | orbit 1 | stab 384 | 24 | SP {{1234}}, SP_A {{1234}} | 24 | SP {{1234}}, SP_A {{1234}} | 1
+   cut of a 1-subcube (edge boundary): w=6 | orbit 32 | stab 12 | 6 | SP {{1},{234}}, SP_A {{1},{234}} | 6 | SP {{1},{234}}, SP_A {{1},{234}} | 4
+   cut of a 2-subcube (edge boundary): w=8 | orbit 24 | stab 16 | 4 | SP {{12},{34}}, SP_A {{12},{34}} | 4 | SP {{12},{34}}, SP_A {{12},{34}} | 6
+   cut of a 3-subcube (edge boundary): w=8 | orbit 4 | stab 96 | 6 | SP {{123},{4}}, SP_A {{123},{4}} | 6 | SP {{123},{4}}, SP_A {{123},{4}} | 4
+   layer edges 0-1: w=4 | orbit 16 | stab 24 | 24 | SP {{1234}}, SP_A {{1234}} | 24 | SP {{1234}}, SP_A {{1234}} | 1
+   layer edges 1-2: w=12 | orbit 16 | stab 24 | 24 | SP {{1234}}, SP_A {{1234}} | 24 | SP {{1234}}, SP_A {{1234}} | 1
+   layer edges 2-3: w=12 | orbit 16 | stab 24 | 24 | SP {{1234}}, SP_A {{1234}} | 24 | SP {{1234}}, SP_A {{1234}} | 1
+   layer edges 3-4: w=4 | orbit 16 | stab 24 | 24 | SP {{1234}}, SP_A {{1234}} | 24 | SP {{1234}}, SP_A {{1234}} | 1
+   4-cycle (face): w=4 | orbit 24 | stab 16 | 4 | SP {{12},{34}}, SP_A {{12},{34}} | 4 | SP {{12},{34}}, SP_A {{12},{34}} | 6
+   6-cycle, two adjacent faces (dirs 1,2,1,3,2,3): w=6 | orbit 96 | stab 4 | 2 | SP {{13},{2},{4}}, SP_A {{13},{2},{4}} | 2 | SP {{13},{2},{4}}, SP_A {{13},{2},{4}} | 12
+   6-cycle, antipodal hexagon (dirs 1,2,3,1,2,3): w=6 | orbit 32 | stab 12 | 2 | SP {{13},{2},{4}}, SP_A {{13},{2},{4}} | 6 | SP {{123},{4}}, SP_A {{123},{4}} | 12
+   8-cycle Gray code of a 3-subcube (1,2,1,3,1,2,1,3): w=8 | orbit 48 | stab 8 | 1 | SP {{1},{2},{3},{4}}, SP_A {{1},{2},{3},{4}} | 2 | SP {{1},{23},{4}}, SP_A {{1},{23},{4}} | 24
+   8-cycle (1,2,3,4,1,2,3,4): w=8 | orbit 24 | stab 16 | 2 | SP {{1},{2},{3},{4}}, SP_A {{1},{2},{3},{4}} | 8 | SP {{13},{24}}, SP_A {{13},{24}} | 12
+   8-cycle (1,2,3,1,4,3,2,4): w=8 | orbit 48 | stab 8 | 2 | SP {{14},{2},{3}}, SP_A {{14},{2},{3}} | 8 | SP {{14},{23}}, SP_A {{14},{23}} | 12
+   Hamiltonian cycle (reflected Gray code): w=16 | orbit 48 | stab 8 | 1 | SP {{1},{2},{3},{4}}, SP_A {{1},{2},{3},{4}} | 2 | SP {{1},{2},{34}}, SP_A {{1},{2},{34}} | 24
+   cut of the ball of radius 2 around 0^n: w=12 | orbit 16 | stab 24 | 24 | SP {{1234}}, SP_A {{1234}} | 24 | SP {{1234}}, SP_A {{1234}} | 1
+   matching: edge (u,i) with |u| even and i = |u| mod n: w=4 | orbit 192 | stab 2 | 2 | SP {{1},{24},{3}}, SP_A {{1},{24},{3}} | 2 | SP {{1},{24},{3}}, SP_A {{1},{24},{3}} | 12
+
+===== n = 5 =====
+A. |V| = 32, |E| = 80 (= n 2^(n-1) = 80), |Aut(Q_n)| = 3840 (= 2^n n! = 3840), dim cycle space = |E|-|V|+1 = 49, dim cut space = |V|-1 = 31, N = 2^n(n+2^(n-1)) = 672
+   log2|Aut| / log2 N = 1.268
+   distinct edge permutations: 3840 (faithful: True)
+B. orbits on F_2^E: under Aut(Q_n): 314824456456819827136; under Sym_n: 10074382205972351614976; 2^|E|/|Aut| = 3.148e+20
+   Aut(Q_n)-orbits by weight 0..80: [1, 1, 8, 50, 608, 7092, 82379, 843038, 7611823, 60601324, 429479585, 2730645204, 15695283900, 82082704164, 392789090552, 1728188988575, 7020597051193, 26430121081045, 92504739651735, 301856250833026, 920659261967600, 2630450955307093, 7054384615828982, 17789306972623777, 42249587965827701, 94639052695425657, 200197962263597398, 400395877037316909, 757892134613993512, 1358978920181653506, 2310264069111001439, 3726232254392444613, 5705793013212306007, 8299335150893235870, 11472610215132894146, 15078287568158572054, 18847859334620010456, 22413670446997972838, 25362837531743140240, 27313824978896887460, 27996670589987902014, 27313824978896887460, 25362837531743140240, 22413670446997972838, 18847859334620010456, 15078287568158572054, 11472610215132894146, 8299335150893235870, 5705793013212306007, 3726232254392444613, 2310264069111001439, 1358978920181653506, 757892134613993512, 400395877037316909, 200197962263597398, 94639052695425657, 42249587965827701, 17789306972623777, 7054384615828982, 2630450955307093, 920659261967600, 301856250833026, 92504739651735, 26430121081045, 7020597051193, 1728188988575, 392789090552, 82082704164, 15695283900, 2730645204, 429479585, 60601324, 7611823, 843038, 82379, 7092, 608, 50, 8, 1, 1]
+C. structured vectors: weight | orbit under Aut | |Stab_Aut| | |Stab cap Sym_n| | SP, SP_A of Stab cap Sym_n | |image of Stab in Sym_n| | SP, SP_A of the image | Sym_n-orbit
+   star at 0^n: w=5 | orbit 32 | stab 120 | 120 | SP {{12345}}, SP_A {{12345}} | 120 | SP {{12345}}, SP_A {{12345}} | 1
+   direction class E_1: w=16 | orbit 5 | stab 768 | 24 | SP {{1},{2345}}, SP_A {{1},{2345}} | 24 | SP {{1},{2345}}, SP_A {{1},{2345}} | 5
+   E_1 + E_2: w=32 | orbit 10 | stab 384 | 12 | SP {{12},{345}}, SP_A {{12},{345}} | 12 | SP {{12},{345}}, SP_A {{12},{345}} | 10
+   all edges: w=80 | orbit 1 | stab 3840 | 120 | SP {{12345}}, SP_A {{12345}} | 120 | SP {{12345}}, SP_A {{12345}} | 1
+   edges of a 1-subcube: w=1 | orbit 80 | stab 48 | 24 | SP {{1},{2345}}, SP_A {{1},{2345}} | 24 | SP {{1},{2345}}, SP_A {{1},{2345}} | 5
+   edges of a 2-subcube: w=4 | orbit 80 | stab 48 | 12 | SP {{12},{345}}, SP_A {{12},{345}} | 12 | SP {{12},{345}}, SP_A {{12},{345}} | 10
+   edges of a 3-subcube: w=12 | orbit 40 | stab 96 | 12 | SP {{123},{45}}, SP_A {{123},{45}} | 12 | SP {{123},{45}}, SP_A {{123},{45}} | 10
+   edges of a 4-subcube: w=32 | orbit 10 | stab 384 | 24 | SP {{1234},{5}}, SP_A {{1234},{5}} | 24 | SP {{1234},{5}}, SP_A {{1234},{5}} | 5
+   edges of a 5-subcube: w=80 | orbit 1 | stab 3840 | 120 | SP {{12345}}, SP_A {{12345}} | 120 | SP {{12345}}, SP_A {{12345}} | 1
+   cut of a 1-subcube (edge boundary): w=8 | orbit 80 | stab 48 | 24 | SP {{1},{2345}}, SP_A {{1},{2345}} | 24 | SP {{1},{2345}}, SP_A {{1},{2345}} | 5
+   cut of a 2-subcube (edge boundary): w=12 | orbit 80 | stab 48 | 12 | SP {{12},{345}}, SP_A {{12},{345}} | 12 | SP {{12},{345}}, SP_A {{12},{345}} | 10
+   cut of a 3-subcube (edge boundary): w=16 | orbit 40 | stab 96 | 12 | SP {{123},{45}}, SP_A {{123},{45}} | 12 | SP {{123},{45}}, SP_A {{123},{45}} | 10
+   cut of a 4-subcube (edge boundary): w=16 | orbit 5 | stab 768 | 24 | SP {{1234},{5}}, SP_A {{1234},{5}} | 24 | SP {{1234},{5}}, SP_A {{1234},{5}} | 5
+   layer edges 0-1: w=5 | orbit 32 | stab 120 | 120 | SP {{12345}}, SP_A {{12345}} | 120 | SP {{12345}}, SP_A {{12345}} | 1
+   layer edges 1-2: w=20 | orbit 32 | stab 120 | 120 | SP {{12345}}, SP_A {{12345}} | 120 | SP {{12345}}, SP_A {{12345}} | 1
+   layer edges 2-3: w=30 | orbit 16 | stab 240 | 120 | SP {{12345}}, SP_A {{12345}} | 120 | SP {{12345}}, SP_A {{12345}} | 1
+   layer edges 3-4: w=20 | orbit 32 | stab 120 | 120 | SP {{12345}}, SP_A {{12345}} | 120 | SP {{12345}}, SP_A {{12345}} | 1
+   layer edges 4-5: w=5 | orbit 32 | stab 120 | 120 | SP {{12345}}, SP_A {{12345}} | 120 | SP {{12345}}, SP_A {{12345}} | 1
+   4-cycle (face): w=4 | orbit 80 | stab 48 | 12 | SP {{12},{345}}, SP_A {{12},{345}} | 12 | SP {{12},{345}}, SP_A {{12},{345}} | 10
+   6-cycle, two adjacent faces (dirs 1,2,1,3,2,3): w=6 | orbit 480 | stab 8 | 4 | SP {{13},{2},{45}}, SP_A {{13},{2},{45}} | 4 | SP {{13},{2},{45}}, SP_A {{13},{2},{45}} | 30
+   6-cycle, antipodal hexagon (dirs 1,2,3,1,2,3): w=6 | orbit 160 | stab 24 | 4 | SP {{13},{2},{45}}, SP_A {{13},{2},{45}} | 12 | SP {{123},{45}}, SP_A {{123},{45}} | 30
+   8-cycle Gray code of a 3-subcube (1,2,1,3,1,2,1,3): w=8 | orbit 240 | stab 16 | 2 | SP {{1},{2},{3},{45}}, SP_A {{1},{2},{3},{45}} | 4 | SP {{1},{23},{45}}, SP_A {{1},{23},{45}} | 60
+   8-cycle (1,2,3,4,1,2,3,4): w=8 | orbit 240 | stab 16 | 2 | SP {{1},{2},{3},{4},{5}}, SP_A {{1},{2},{3},{4},{5}} | 8 | SP {{13},{24},{5}}, SP_A {{13},{24},{5}} | 60
+   8-cycle (1,2,3,1,4,3,2,4): w=8 | orbit 480 | stab 8 | 2 | SP {{14},{2},{3},{5}}, SP_A {{14},{2},{3},{5}} | 8 | SP {{14},{23},{5}}, SP_A {{14},{23},{5}} | 60
+   10-cycle (1,2,3,4,5,1,2,3,4,5): w=10 | orbit 192 | stab 20 | 2 | SP {{1},{2},{3},{4},{5}}, SP_A {{1},{2},{3},{4},{5}} | 10 | SP {{1},{2},{3},{4},{5}}, SP_A {{1},{2},{3},{4},{5}} | 60
+   Hamiltonian cycle (reflected Gray code): w=32 | orbit 480 | stab 8 | 1 | SP {{1},{2},{3},{4},{5}}, SP_A {{1},{2},{3},{4},{5}} | 2 | SP {{1},{2},{3},{45}}, SP_A {{1},{2},{3},{45}} | 120
+   cut of the ball of radius 2 around 0^n: w=30 | orbit 16 | stab 240 | 120 | SP {{12345}}, SP_A {{12345}} | 120 | SP {{12345}}, SP_A {{12345}} | 1
+   matching: edge (u,i) with |u| even and i = |u| mod n: w=8 | orbit 960 | stab 4 | 2 | SP {{1},{24},{3},{5}}, SP_A {{1},{24},{3},{5}} | 4 | SP {{15},{24},{3}}, SP_A {{15},{24},{3}} | 60
