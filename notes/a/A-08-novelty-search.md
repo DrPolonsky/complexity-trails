@@ -2,7 +2,8 @@
 
 Scout note, 7 Dec 2026. Third run. It follows the failed first audit
 (`ledger/2026-12-07-A-08-auditor-1.md`) and the passed second audit
-(`ledger/2026-12-07-A-08-auditor-2.md`).
+(`ledger/2026-12-07-A-08-auditor-2.md`). A fourth run (§10, not yet audited) adds the
+dissertations of Schalthöfer and Pakusa and the journal version of PSS.
 
 **Status.** **Sourced** for what the opened sources say, with the read depth given for
 each. The arguments marked "derived" are mine and are not audited. The search is a
@@ -19,6 +20,10 @@ new.
     §5.1, p. 90: "we connect $e_0$ and $e_1$ to ensure that no automorphism of $G^S$ can
     tear apart the edge-gadgets". The same sentence is in 2302.05426, p. 8.
   - The open question of Section 2 is posed for these structures $(H^S_n)$.
+  - (Fourth run, §10.7.) This holds for the hypercube question only. PSS (TOCL 2018, §3)
+    and Schalthöfer (dissertation, §5.1) use the convention of E1, without the edge. Their
+    theorem for unordered base graphs and their statements that the general case is open
+    are for that convention.
 - **Consequence.** The repository's result does not yet cover statement (s1) as the
   literature poses it.
 - **A-10.** A separate issue will treat the other convention.
@@ -275,7 +280,9 @@ Lecture 5, "Choiceless Polynomial Time":
 **Read.** Pp. 19:1–19:11 in full text. P. 19:10 was read as a rendered image; a later
 Ghostscript extraction of that page gives its text too (6018 bytes, with Definition 12
 and Lemma 13). The first run's remark that its text layer is empty was wrong. Section 7
-(sequence-like objects) and the appendix not read. The TOCL 2018 version was not opened.
+(sequence-like objects) and the appendix not read. The TOCL 2018 version (doi
+10.1145/3154456) was opened in the fourth run: §10.4(a). Its Theorems 5.1 and 6.1 are
+Theorems 1 and 15 here, with the same content.
 
 - **Hypercubes.** No occurrence of "hypercube" or "cube".
 - **Abstract.** "the CFI query over general graphs remains one of the few known examples
@@ -555,14 +562,23 @@ Full-text filter: `"choiceless" "subcube"` (0), `"CFI" "subcubes" "choiceless"` 
 hypercube*` (5, all by Pago); `"Cai-Fürer-Immerman" AND hypercube*` (5, the same);
 `choiceless AND subcube*` (0); `"choiceless polynomial time" AND decomposition*` (0).
 
+**P9. Full text of three further sources** (added in the fourth run, §10.3): PSS TOCL
+2018, Schalthöfer's dissertation, Pakusa's dissertation. Terms: hypercube, cube, subcube,
+Q_n, n-dimensional, unordered, CFI, Cai, degree, logarithm, linear degree, logarithmic
+degree, maximal degree, large degree, bounded degree, three-regular, cubic, open,
+conjecture, symmetric, dynamic programming, decomposition, all decompositions, all
+possible decompositions, "for some (all)", union over, treewidth, tree-width, torsor,
+halv, parallel edges; German: Würfel, Hyperwürfel, ungeordnet, offen, Vermutung,
+Zerlegung. Script and log: `checks/A-08_scout4_fulltext_search.py`, `.log`.
+
 ### 3.2 Hits not already in Section 2
 
 - OpenAlex and DataCite return the items of Section 2 and items without CPT content on
   hypercubes. Examples: Ferrarotti et al. 2018; Atserias, Fijalkow 2023; Oberwolfach
   report 2025.
 - None states (s1) or (s3).
-- Not opened, by title: Laubner's thesis (doi 10.18452/16335); Schalthöfer's thesis
-  (doi 10.18154/rwth-2020-00549).
+- Not opened, by title: Laubner's thesis (doi 10.18452/16335). Schalthöfer's thesis (doi
+  10.18154/rwth-2020-00549) was opened in the fourth run (§10).
 
 ## 4. Result per statement
 
@@ -570,7 +586,13 @@ hypercube*` (5, all by Pago); `"Cai-Fürer-Immerman" AND hypercube*` (5, the sam
   namely "choiceless polynomial time" with hypercube(s), Cai-Fürer-Immerman with
   hypercube, CFI with hypercube(s), and "CFI query" with choiceless. Places: arXiv
   metadata, web, Semantic Scholar citing lists, reference lists, local full text,
-  Zenodo, OpenAlex (metadata and full text), DataCite.
+  Zenodo, OpenAlex (metadata and full text), DataCite; and (fourth run, P9) the full text
+  of PSS TOCL 2018 and of the dissertations of Schalthöfer and Pakusa, under the P9 terms.
+  - **Fourth run (§10.5, derived).** No theorem in these three sources covers unordered
+    hypercubes. The large-degree theorem (PSS Theorem 6.1, Schalthöfer Theorem 5.15) needs
+    a vertex of degree at least $|V|/k$ for a fixed $k$; $Q_n$ meets this for finitely
+    many $n$ only. The preorder theorems (PSS and Schalthöfer Theorem 5.1; Pakusa Theorems
+    5.12, 6.13) need a preorder in the input.
   - The Liston deposit (10.5281/zenodo.24048226, p. 33) mentions "a different result of
     the program (the CFI query over hypercubes)" without stating it. Its check script
     shows that a refereed record of that result existed by 7 Nov 2026 (2.8(a)). Its
@@ -603,6 +625,14 @@ hypercube*` (5, all by Pago); `"Cai-Fürer-Immerman" AND hypercube*` (5, the sam
   - Pago, arXiv 2302.05426, Theorem 67 (p. 46) with pp. 2 and 59. These state a
     conditional circuit lower bound for super-symmetric and CFI-symmetric programs, which
     "come close" to non-definability for that class.
+  - **Fourth run (§10.4): open in general, not stated for hypercubes.** These say that
+    the CFI query over general or unordered base graphs is open; none names hypercubes.
+    - PSS, TOCL 2018 (doi 10.1145/3154456), pp. 7:1 and 7:3; p. 7:26 names bounded degree
+      and three-regular graphs as the benchmark.
+    - Schalthöfer, dissertation (doi 10.18154/rwth-2020-00549), p. 83 ("the general case
+      is still open") and p. 122.
+    - Pakusa, dissertation (RWTH 2015, no DOI found), printed p. 160: open "when we start
+      from unordered cubic graphs".
 - **(s3), the device of two parity objects built over all decompositions.** Found in:
   - Pakusa, Schalthöfer, Selman, CSL 2016, doi 10.4230/LIPIcs.CSL.2016.19,
     Definition 4 (p. 19:8). It defines $\mu_M=\{\mu_{N,w}:N\in\mathcal M,\ N\uplus\{w\}=M\}$
@@ -610,12 +640,21 @@ hypercube*` (5, all by Pago); `"Cai-Fürer-Immerman" AND hypercube*` (5, the sam
   - The same paper, Section 6, p. 19:11. It states: "Since the choice of N and v does not
     affect the resulting sets, $\mu_M$ can be computed by simultaneously using all these
     decompositions of M."
+  - (Fourth run.) The same device in the journal version, TOCL 2018, Definitions 5.4 and
+    6.4 and p. 7:12; and in Schalthöfer's dissertation, Definitions 5.5, 5.11, 5.18 and
+    p. 99 ("the unique result of all replacements with respect to any decomposition").
+  - (Fourth run.) The two-point contraction alone, along a preorder: Pakusa's
+    dissertation, hyperterm addition (printed p. 120) and Lemma 5.8 (printed p. 122);
+    see §10.6 item 3.
 - **(s3), the rest of the construction.** For the subcube index family, blocks of
   parallel edges with two point objects each, halving splits, and the equality join on
   the shared block: no source found after a search under: subcube(s), sub-cube,
   "dynamic programming" with choiceless, torsor, decompositions with choiceless or
   Cai-Fürer-Immerman, "union over all" splits, halving. Places: arXiv metadata, web,
-  local full text (41 PDFs), Zenodo, OpenAlex (metadata and full text), DataCite.
+  local full text (41 PDFs), Zenodo, OpenAlex (metadata and full text), DataCite; and
+  (fourth run, P9) the full text of PSS TOCL 2018 and of the dissertations of Schalthöfer
+  and Pakusa, under the terms subcube, cube, dynamic programming, all decompositions,
+  "for some (all)", union over, torsor, halv, parallel edges, decomposition.
 - **(s4).**
   - Found in: Rossman, arXiv 1806.04831v4 (LMCS 15(3:3) 2019), p. 3, §1, which states
     "a well-known recursive construction of depth d + 1 circuits for $\mathrm{parity}_n$"
@@ -627,7 +666,9 @@ hypercube*` (5, all by Pago); `"Cai-Fürer-Immerman" AND hypercube*` (5, the sam
     equations over 3-regular graphs, symmetric under the flip group $\Gamma$ only.
   - For a parity representation symmetric under all of $\mathrm{Aut}(Q_n)$, and for a
     CPT algorithm for the CFI query on an unordered family outside DRR 2008 and PSS
-    2016: no source found. The search was under these terms:
+    2016: no source found. (Fourth run: the dissertations of Schalthöfer and Pakusa add
+    no unordered family beyond PSS; Pakusa's printed p. 160 mentions complete graphs and
+    graphs with bounded colours, §10.4(c).) The search was under these terms:
     - arXiv metadata (P1): `ti:"subspace-invariant"`; `ti:"symmetric formulas" OR
       ti:"symmetric circuits"`; `abs:"symmetric" AND abs:"XOR" AND abs:circuits`;
       `abs:Tseitin AND abs:"hypercube"`; `abs:"hereditarily finite" AND abs:parity`;
@@ -759,6 +800,17 @@ Not a construction of (s3)'s kind. It decides the query in the stronger logic CP
 by witnessed choice and canonisation. It applies to hypercubes if the derived argument of
 2.9 is right, and if Lemma 63 and the change of presentation (2.9, Caveats) go through.
 
+### 8. Schalthöfer, dissertation 2019 (fourth run)
+
+The thesis form of the PSS device (Definitions 5.11, 5.18, p. 99). Differences from (s3)
+as in item 1. Details: §10.6 item 1.
+
+### 9. Pakusa, dissertation 2015, hyperterms (fourth run)
+
+The same two-point contraction as A-04's split element, with ordered pairs, applied along
+a linear preorder with a fixed bracketing. No union over splits, no gluing step, read-out
+by substitution along the order. Details: §10.6 item 3.
+
 ## 6. What an expert should be asked, if the owner decides to ask one
 
 Asked in this order.
@@ -772,6 +824,8 @@ Asked in this order.
      so, by what reduction, and does it work over unordered hypercubes without counting?
    - If not, which convention does the expert mean when stating the question open?
    - (A separate issue, A-10, treats the other convention in this repository.)
+   - (Fourth run, §10.7.) PSS 2018 and Schalthöfer 2019 state their results and their
+     open problem in the convention of E1, without the edge.
 2. **Correctness.**
    - Is the program of A-04 part 3.2 correct in the convention of E1?
    - Does it run within the step and object bounds of CPT without counting, including
@@ -813,7 +867,9 @@ Asked in this order.
 - Mentions an unreleased result on it: Matthew Liston, the Zenodo deposit.
 - Wrote on the device or on the methods, not on hypercubes (no "cube" in their cited
   works):
-  - Wied Pakusa, Svenja Schalthöfer, Erkal Selman: PSS 2016.
+  - Wied Pakusa, Svenja Schalthöfer, Erkal Selman: PSS 2016 and TOCL 2018; the
+    dissertations of Schalthöfer (2019) and Pakusa (2015). No "cube" in any of them
+    (§10.3).
   - Anuj Dawar, David Richerby, Benjamin Rossman: DRR 2008.
   - Moritz Lichter, Pascal Schweitzer: CPT+WSC, Corollary 64.
 
@@ -821,12 +877,16 @@ Any contact is the owner's decision.
 
 ## 7. Not opened, or not verified
 
+**Opened in the fourth run (§10).** Pakusa's thesis (RWTH 2015; no DOI found);
+Schalthöfer's thesis (doi 10.18154/rwth-2020-00549), whose Chapter 5 does contain the PSS
+results and the device of 5.1; PSS, TOCL 2018 (doi 10.1145/3154456). All three were
+supplied by the owner.
+
 **Not opened.**
-- Pakusa's thesis, RWTH 2015: the local file is a 248-byte HTML bot-check page.
-- Schalthöfer's thesis, doi 10.18154/RWTH-2020-00549: RWTH bot check. By the first
-  audit, its Chapter 5 contains the PSS results, so the device of 5.1 is likely there too.
 - Lichter's thesis, TU Darmstadt 2023, doi 10.26083/tuprints-00024244: not attempted.
-- PSS, TOCL 2018: not attempted.
+- Laubner's thesis, doi 10.18452/16335: not attempted.
+- Dahan, dissertation 2025, and Liston, Zenodo 10.5281/zenodo.24024480: seen in an
+  OpenAlex listing only (§10.8).
 - Grädel, Grohe 2015 (doi 10.1007/978-3-319-23534-9_11): not attempted.
 - The journal version of Lichter, Schweitzer (doi 10.1145/3648104): not attempted.
 - The "Hypercube referee" record cited by the Liston deposit: not in the deposit.
@@ -841,6 +901,9 @@ Any contact is the owner's decision.
 - The "no short argument from PSS" in 5.1 is my reading, not audited.
 - The first audit's orbit remark on subcube trees.
 - That the RWTH record 964180 serves the same file as `logic.rwth-aachen.de/pub/pago/diss.pdf`.
+- (Fourth run.) The answer of §10.5 and the comparisons of §10.6 are derived, not
+  audited. That the RWTH records 780280 and RWTH-2016-00839 serve the copies used.
+  Pago's Corollary 3, used in §10.5 item 2, was not re-read in that run.
 
 ## 8. Changes after the first audit
 
@@ -904,3 +967,324 @@ Any contact is the owner's decision.
   - (s1) is kept as the literature's statement, with a note that the repository's result
     does not yet cover it (§1, §4 (s1)).
   - The convention is the first question for an expert (§6 Q1), and A-10 is named.
+
+## 10. Fourth run, 7 Dec 2026: the two dissertations and the journal version of PSS
+
+The owner supplied the three files of 10.1. **Status.** Sourced for what the sources
+say, with the read depth of 10.2. The answer of 10.5 and the comparisons of 10.6 are
+**derived** (argued here, not audited).
+
+**Method.** Text was extracted page by page with Ghostscript (`txtwrite`). The term
+search is a script with its log: `checks/A-08_scout4_fulltext_search.py` and
+`checks/A-08_scout4_fulltext_search.log`. Rerun:
+`python3 -I checks/A-08_scout4_fulltext_search.py <sources/pdf> <empty scratch folder>`.
+Every passage used below was then read in context.
+
+### 10.1 Identifiers and copies
+
+- **PSS, journal version.** doi 10.1145/3154456, resolved through Crossref on 7 Dec 2026:
+  - title "Definability of Cai-Fürer-Immerman Problems in Choiceless Polynomial Time";
+  - authors Pakusa, Schalthöfer, Selman; issued 9 Feb 2018; ACM TOCL 19(2);
+  - the PDF says Article 7, 27 pages. Printed page 7:$N$ is PDF page $N$.
+  - Copy: `sources/pdf/Pakusa-Schalthoefer-Selman-2018-definability-CFI-CPT-TOCL19-published-ACM.pdf`.
+- **Schalthöfer, dissertation.** doi 10.18154/rwth-2020-00549, resolved through DataCite
+  on 7 Dec 2026:
+  - title "Choiceless computation and logic" (translated title "Auswahlfreie
+    Berechnungsmodelle und Logik"); creator Schalthöfer, Svenja; type Dissertation;
+  - publicationYear 2020, issued 2019, available 24 Jan 2019; landing page
+    `publications.rwth-aachen.de/record/780280`.
+  - Title page of the copy: the same title and author; referees Grädel and Dawar; oral
+    examination 24 Jan 2019. 182 PDF pages; printed page = PDF page.
+  - Copy: `sources/pdf/Schalthoefer-2019-PhD-thesis-choiceless-computation-and-logic-RWTH-780280.pdf`.
+- **Pakusa, dissertation.** No DOI found.
+  - DataCite has no record under the title, and returns 404 for 10.18154/RWTH-2016-00839.
+  - OpenAlex lists the work without a DOI, with the RWTH id "RWTH-2016-00839" and the
+    year 2015.
+  - Title page: Wied Pakusa, "Linear Equation Systems and the Search for a Logical
+    Characterisation of Polynomial Time", RWTH Aachen; referees Grädel, Otto, Dawar; oral
+    examination 7 Dec 2015. Schalthöfer's bibliography ([50], p. 181) cites it with the
+    year 2016.
+  - 181 PDF pages; printed page = PDF page − 8. Pages are printed below unless "PDF" is
+    said.
+  - Copy: `sources/pdf/Pakusa-2015-PhD-thesis-linear-equation-systems-RWTH-Pakusa16.pdf`.
+- Not checked: that the RWTH records serve the same files as the copies used.
+
+### 10.2 Read depth
+
+- **PSS, journal.** Pp. 7:1–7:14 and 7:24–7:26 in full text. Pp. 7:15–7:23 (the proofs of
+  Section 7) searched by term only. The conference version (CSL 2016) was re-opened only
+  to match the numbering (10.4(a)).
+- **Schalthöfer.**
+  - Full text: pp. 3, 5, 7–10, 13–16, 29, 34–39, 83–104, 121–123.
+  - In the context of the matches: pp. 12, 32, 73–74, 176.
+  - Searched by term only: pp. 105–120 (proof of the tuple lower bound) and Chapters 3, 4
+    and 6.
+  - Pp. 93, 94, 99 and 100 contain invalid UTF-8 in the extraction; they were read after
+    cleaning. PDF pp. 2, 4, 6, 18, 82, 124 have no text layer; rendered, they are blank.
+- **Pakusa.**
+  - Full text: PDF pp. 1, 3, 5, 7–8 (title, abstracts, contents); printed pp. 1–2, 14–18,
+    99–100, 113–128, 133–140, 143–145, 158–163.
+  - In the context of the matches: printed pp. 8–13.
+  - Searched by term only: the rest.
+  - Printed p. 100 (PDF 108) has no text layer. It was read as a rendered image: Figure
+    4.3 and the isomorphisms of $\mathrm{CFI}_q$ structures; no hypercube. PDF pp. 2, 4, 6,
+    28, 76, 172, 174 have no text layer; rendered, they are blank.
+
+### 10.3 Terms searched
+
+In every page of all three sources, ignoring whitespace, case and ligatures (log above):
+hypercube, cube, subcube, Q_n, n-dimensional, unordered, CFI, Cai, degree, logarithm,
+linear degree, logarithmic degree, maximal degree, large degree, bounded degree,
+three-regular, cubic, open, conjecture, symmetric, dynamic programming, decomposition,
+all decompositions, all possible decompositions, "for some (all)", union over, treewidth,
+tree-width, torsor, halv, parallel edges; German: Würfel, Hyperwürfel, ungeordnet,
+offen, Vermutung, Zerlegung.
+
+- **No hit in any of the three:** hypercube, cube, subcube, Q_n, n-dimensional, linear
+  degree, logarithmic degree, dynamic programming, halv, parallel edges, union over,
+  Würfel, Hyperwürfel, ungeordnet, Zerlegung.
+- Only the abstracts ("Zusammenfassung") are in German. "offen" and "Vermutung" occur only
+  there, on general questions.
+- "cubic" occurs once, in Pakusa, printed p. 160 (10.4(c)). "torsor" has two false hits in
+  Pakusa ("operators or", joined by the removal of spaces). Other false hits of this kind
+  exist ("cfi" inside "specific"). They cannot hide a hit, so the zero counts stand.
+- "treewidth" and "tree-width" occur only in passages on fixed-point logic with counting
+  (Schalthöfer p. 10; Pakusa printed pp. 8, 144), not on the CFI query.
+
+### 10.4 What each source proves about the CFI query
+
+#### (a) Pakusa, Schalthöfer, Selman, TOCL 2018
+
+**Convention** (§3, p. 7:6).
+- The base graph $G=(V,E)$ is connected. The full graph has a vertex gadget
+  $\{v^X:X\subseteq E(v)\}$ for each $v$, and an edge gadget $\{e^0,e^1\}$ for each $e$.
+  $v^X$ is joined to $e^1$ for $e\in X$ and to $e^0$ for the other $e\in E(v)$.
+- $G^T$ is the induced subgraph on all edge vertices and, at each $v$, the $v^X$ with
+  $|X|$ odd if $v\in T$ and even otherwise.
+- No edge joins $e^0$ and $e^1$. There are no colours unless $G$ is preordered; then the
+  preorder induces an order on the CFI graph (p. 7:7).
+- This is the convention of E1 (`STATE.md`). A-10 §1.5 already records this for PSS 2018.
+- Logic: CPT with Card, unless stated otherwise (p. 7:5).
+
+**Theorems.**
+- **Theorem 5.1** (p. 7:8). Base graphs: connected, with a total preorder in the input,
+  every colour class of size at most $\log|V|$. Then CPT defines the CFI query over this
+  class.
+- **Theorem 6.1** (p. 7:11; read also in the rendered page). Fix $k\in\mathbb N$. Base
+  graphs: $G=(V,E)$, no order, with maximal degree at least $|V|/k$. Then CPT defines the
+  CFI query over these graphs, with sets of a constant rank that does not depend on $k$.
+  - Lemma 6.8 (p. 7:13): if $G$ has a vertex of degree at least $|V|/k$, the final object
+    $\nu^T_V$ can be built in CPT from the input $G^T$.
+  - Its proof: the gadget of that vertex has $2^{|V|/k-1}$ elements, so all $2^{|V|}$
+    subsets of $V$ are polynomially many in $|G^T|$. P. 7:4 and p. 7:12 explain the method
+    the same way.
+- **Theorem 7.25** (p. 7:25). A CPT program that activates only strongly supported sets
+  cannot decide the CFI query over ordered complete graphs. Corollary 7.26: PIL without
+  congruences cannot define the CFI query over complete graphs.
+- **Numbering against CSL 2016.** CSL Theorem 1, Lemma 7, Corollary 11, Theorem 15,
+  Lemmas 16 and 17, Theorem 23 and Corollary 24 are TOCL Theorem 5.1, Lemma 5.7,
+  Corollary 5.11, Theorem 6.1, Lemmas 6.7 and 6.8, Theorem 7.25 and Corollary 7.26.
+  - The statements of Theorems 1/5.1 and 15/6.1 agree in content.
+  - CSL Theorem 23 says "over complete graphs" and fixes the bound $n^q$; TOCL Theorem 7.25
+    says "over ordered complete graphs".
+
+**Open problems.**
+- Abstract (p. 7:1): "definability of the CFI-query over general graphs remains open".
+- P. 7:3: it is open whether CPT expresses the CFI problem over general graphs. Also open
+  there: isomorphism of graphs of bounded degree, and linear systems over finite fields.
+- Conclusion (p. 7:26): a CPT procedure for arbitrary graphs "remains desirable". Since
+  graphs with vertices of linear degree are covered, graphs of bounded degree,
+  "especially the possibly simpler case of three-regular graphs", are named as the
+  benchmark.
+
+**Hypercubes, logarithmic degree.** No occurrence.
+
+#### (b) Schalthöfer, dissertation, 2019
+
+Chapter 5 is the thesis version of PSS. P. 16 says its results "were published in
+[51, 52]", the CSL and the TOCL papers.
+
+**Convention** (§5.1, p. 85). The same as PSS: "the version of the construction given in
+[23, 49]" (DRR 2008; Otto's book). No $e^0e^1$ edge. A preorder on $G$ induces a preorder
+on the CFI graph (p. 86).
+
+**Theorems.**
+- **Theorem 5.1** (p. 90; read also in the rendered page). Fix $c\in\mathbb N$. Base
+  graphs: connected and $f$-bounded with $f\colon|G|\mapsto c\log|\mathbf G|$, where
+  $\mathbf G$ is the CFI graph over $G$. Then CPT defines the CFI query over this class.
+  - "$f$-bounded" presupposes a total preorder in the input (p. 29: a preordered structure
+    is $f$-bounded if every colour class is of size $f(|A|)$).
+  - It differs from PSS Theorem 5.1 only in the bound: $c\log$ of the size of the CFI
+    graph, instead of $\log|V|$.
+- **Theorem 5.15** (p. 98) is PSS Theorem 6.1: maximal degree at least $|V|/k$, constant
+  rank not depending on $k$. Lemma 5.23 (p. 100): for every $k$ a CPT term builds the final
+  object over every CFI graph whose base graph has a vertex of degree at least $|V|/k$.
+- **Informal forms of the same hypothesis.**
+  - P. 15: "whenever the CFI graphs are sufficiently large compared to the underlying
+    graphs, CPT can define the CFI query using only sets of bounded rank".
+  - P. 84: "this is possible for any class of underlying graphs where at least one vertex
+    of sufficiently large degree is present".
+  - The formal statement of both is Theorem 5.15.
+- **Corollary 5.24** (p. 101). CPT captures PTIME on the class of CFI graphs over complete
+  graphs.
+- **Theorem 5.51** (p. 121) is PSS Theorem 7.25.
+
+**Open problems.**
+- P. 83: CFI-definability in CPT is known for some instances, "whereas the general case is
+  still open".
+- Conclusion, p. 122: "it is not obvious how—and if—these techniques can be extended to
+  prove expressibility of the CFI query over more general classes of graphs".
+- P. 176 (Chapter 6): the CFI query over ordered, and then general, graphs in CLogspace,
+  as a natural question.
+
+**Hypercubes, logarithmic degree.** No occurrence.
+
+#### (c) Pakusa, dissertation, 2015
+
+**Convention.** The thesis defines generalised CFI structures $\mathrm{CFI}_q(G,\vec d)$
+(§4.4.2, printed p. 99).
+- $G$ is ordered and connected. There is one class of $q$ copies per *directed* edge.
+- A cycle relation $C$ on each class; for $q=2$ it joins the two copies.
+- An inverse relation $I$ between the classes of $(v,w)$ and $(w,v)$; a gadget relation
+  $R$ from equation nodes; a linear preorder $\preceq$ in the vocabulary.
+- For $q=2$ this is said to give the original CFI graphs (printed p. 138).
+- It is neither the convention of E1 nor Pago's.
+
+**Theorems.**
+- **Theorem 5.12** (printed p. 126). CPT defines the solvability of cyclic linear equation
+  systems (CES).
+  - Definition 5.1 (printed p. 115): a CES has a linear preorder on its variables, and each
+    class of equivalent variables has a cyclic constraint.
+  - The CFI isomorphism problem "can be rephrased" as a CES over $\mathbb Z_2$ (printed
+    p. 113).
+  - Printed p. 134: preordered systems with classes of size 2 (no cyclic constraint)
+    already contain "the linear equation systems for CFI-graphs".
+- **Theorem 6.13** (printed p. 158). CPT captures PTIME on structures with Abelian colours.
+  - Definition 6.1 (printed p. 137): a linear preorder on the universe, and on each colour
+    class an ordered Abelian group acting transitively.
+  - $\mathrm{CFI}_q(G,\vec d)$ over ordered connected $G$ are such structures (printed
+    pp. 138–139).
+  - Corollary 6.14: CPT captures PTIME on every class with 2-bounded colours.
+  - Theorem 6.8 (printed p. 145): $f$-bounded colours with $f(n)!\in O(n^c)$, and an Abelian
+    automorphism group on each colour class, give Abelian colours.
+
+**Open problems.**
+- Printed p. 160 (§6.3): "we strongly made use of the fact that the underlying graph was
+  ordered. Actually it is open whether the CFI-query can be defined in Choiceless
+  Polynomial Time also when we start from unordered cubic graphs".
+- The same paragraph says that the CFI problem is CPT-definable over some classes, "like
+  complete graphs or graphs with bounded colours".
+- Printed p. 13 states without qualification that CPT expresses the CFI query, citing DRR.
+  Printed p. 160 gives the qualification.
+
+**Hypercubes, logarithmic degree.** No occurrence.
+
+### 10.5 Does a theorem in these sources cover the unordered hypercubes? No (derived)
+
+$Q_n$ has $|V|=2^n$ vertices, all of degree $n$. Its CFI graph (convention of E1 and PSS)
+has $2^n\cdot2^{n-1}+2\cdot n2^{n-1}=2^{2n-1}+n2^n$ vertices.
+
+1. **Large degree** (PSS Theorem 6.1; Schalthöfer Theorem 5.15 and Lemma 5.23).
+   - $Q_n$ has a vertex of degree at least $|V|/k$ iff $n\ge2^n/k$, that is $2^n\le kn$.
+     For each fixed $k$ this holds for finitely many $n$ only. So the family $\{Q_n\}$ lies
+     in none of these classes. Schalthöfer's Lemma 5.23 gives one CPT term for each $k$,
+     not one term for all $k$.
+   - The method fails too. It activates all $2^{|V|}=2^{2^n}$ subsets of $V$. The input has
+     about $2^{2n-1}$ vertices, and $2^{2^n}$ is not bounded by a polynomial in $2^{2n}$.
+   - The informal sentences of Schalthöfer pp. 15 and 84 are made precise by Theorem 5.15
+     and add nothing.
+2. **Preorder with small classes** (PSS Theorem 5.1; Schalthöfer Theorem 5.1).
+   - Both need a total preorder in the input, with classes of size at most $\log|V|=n$, or
+     at most $c\log|\mathbf G|=O(n)$.
+   - The unordered hypercube carries no preorder. Given one with classes of size $O(n)$,
+     Theorem 5.1 would apply; that is a different input.
+   - CPT cannot produce such a preorder: by Pago 2401.07147, Corollary 3 (§2.1; not re-read
+     in this run), no CPT program computes one on every hypercube.
+3. **Abelian and bounded colours, CES** (Pakusa Theorems 5.12, 6.8, 6.13, Corollary 6.14).
+   All need a linear preorder in the input, and their CFI structures are over ordered base
+   graphs. Unordered hypercube CFI graphs are not in these classes. For Corollary 6.14 and
+   Theorem 6.8 the class sizes fail as well, even with an order on the base graph: the
+   induced preorder has each gadget, of $2^{n-1}$ vertices, as a class, and
+   $(2^{n-1})!$ is not polynomial in the size.
+4. **Complete graphs** (Schalthöfer Corollary 5.24; the lower bound PSS Theorem 7.25): not
+   hypercubes.
+
+**Answer.** No theorem in the three sources covers the CFI query over unordered
+hypercubes, in any convention. None mentions hypercubes. Their statements of open problems
+concern the general unordered case. They name graphs of bounded degree, three-regular
+graphs (PSS) and unordered cubic graphs (Pakusa) as the next cases. Logarithmic degree is
+not named.
+
+### 10.6 Constructions compared with (s3)
+
+1. **Schalthöfer, the thesis form of the PSS device.**
+   - Definition 5.11 (p. 95): $\lambda_W$ is the set of the results over all decompositions
+     $W=U\uplus\{v\}$ and all gadget vertices $v^X$. Each result labels the cut through
+     $v^X$ (the map $L^{\mathrm{cut}}$, Definition 5.10, p. 94).
+   - Definition 5.18 and p. 99, for all subsets: the result is the same for every
+     decomposition, and "$\mu_W$ can be defined as the unique result of all replacements
+     with respect to any decomposition". This is the device that A-04 makes explicit with
+     TheUnique.
+   - Differences, as in 5.1: one-vertex splits; the index family is all subsets of $V$
+     (polynomial only under the large-degree hypothesis) or the sets consistent with the
+     preorder; the cut is labelled through gadget vertices; the two objects are named by
+     the input ($\tau_v$ against $\tilde\tau_v$, Definition 5.2). No subcubes, no block
+     points, no equality join.
+2. **PSS, journal.** Definitions 5.4, 5.8, 6.2, 6.4 and p. 7:12 ("Since the choice of N and
+   v does not affect the resulting sets, $\mu_M$ can be computed by simultaneously using
+   all these decompositions of M") are the journal forms of the conference passages
+   compared in 5.1. Nothing beyond 5.1.
+3. **Pakusa, hyperterms** (§5.2, printed pp. 118–125).
+   - Addition: $Q\oplus_zR=\{\langle Q^{+z_1},R^{+z_2}\rangle:z_1+z_2=z\}$ (printed p. 120).
+     For $d=2$, $z=0$ it is $\{\langle Q,R\rangle,\langle Q^{+1},R^{+1}\rangle\}$. This is
+     the same two-point contraction as A-04's split element
+     $x_i=\{\{a,b\},\{\bar a,\bar b\}\}$, except for ordered pairs.
+   - Lemma 5.8 (printed p. 122): the orbit of a hyperterm under the shift group lies in its
+     $d$ shifts. For $d=2$ these are two objects, as in A-04 Lemma A.
+   - **Order.** $\oplus$ is not associative and is applied left to right (printed p. 120).
+     Linear terms are translated block by block along the preorder (printed pp. 127–128).
+     A-04 forms a block point as a union over all split directions, with unordered pairs
+     and no order.
+   - **Gluing.** Each hyperterm is built along one bracketing, fixed by the preorder, so
+     nothing is compared across bracketings. A-04 builds the split elements for every
+     direction and needs the gluing step through quarter blocks.
+   - **Read-out.** Pakusa evaluates a constant hyperterm by substituting values block by
+     block along the preorder (Lemma 5.11, printed p. 125), and solves hyperequations by
+     Gaussian elimination along the order (§5.3). A-04 joins by an equality test on the
+     shared block and reads off $\nu_V\neq\emptyset$.
+   - **Index family.** Classes of a preordered set of variables; no cube structure.
+4. **Not found in the three sources:** an index family of subcubes; blocks of parallel
+   edges; two unlabelled point objects per block built as a union over all split
+   directions; a join by an equality test. No source found after the full-text search of
+   10.3.
+
+### 10.7 Bearing on the scope paragraph (for the chair)
+
+- PSS (journal §3, p. 7:6) and Schalthöfer (§5.1, p. 85) use the convention of E1: no
+  $e^0e^1$ edge, uncoloured over unordered bases. Their theorem for unordered base graphs
+  (6.1; 5.15) and their open-problem statements (p. 7:1, p. 7:3; p. 83) are for this
+  convention.
+- Pakusa's open-problem statement (printed p. 160) fixes no presentation. His own CFI
+  structures are a third presentation (10.4(c)).
+- The hypercube question is posed only by Pago and by Dawar and Pago (§2), for Pago's
+  convention.
+- So the head sentence "The literature's convention is the other one" holds for the
+  hypercube question. It does not hold for the CFI literature as a whole. The ruling D18 is
+  not changed here.
+
+### 10.8 Seen in a search result, not opened
+
+Both turned up in an OpenAlex title search for Pakusa's thesis. Neither identifier was
+resolved, and neither was opened.
+- A. Dahan, "The role of permutation groups in the search for a logic for polynomial time",
+  2025, doi 10.70675/6580621fzc058z4510z92bfz47a9c1acb1bd (as listed by OpenAlex).
+- M. Liston, Zenodo, doi 10.5281/zenodo.24024480, "Choiceless polynomial time with
+  counting and finite-field linear algebra does not capture polynomial …" (title truncated
+  in the listing). A different record from the deposit of 2.8(a)
+  (10.5281/zenodo.24048226).
+
+### 10.9 Changes made in this run
+
+- **D19.** §10 added.
+- **D20.** The head of the note, 2.7, 3.1 (P9), 3.2, §4, §5 (items 8 and 9), §6 Q1 and §7
+  updated to point to §10.
