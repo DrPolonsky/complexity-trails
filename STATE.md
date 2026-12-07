@@ -295,7 +295,7 @@ above.
   audit of A-02).
 - **Q4.** For hypercubes of dimension at least 3 the CFI query is decided by a
   choiceless program without counting, in $5n+\lceil\log_2(n-1)\rceil+15$ steps and
-  with at most $20N^2$ active objects: proved (`ledger/2026-12-07-A-07-chair-1.md`). It
+  with at most $20N^2$ active objects: derived, audited four times with no error found; "proved" was ruled and then suspended, because one lemma the proof cites (the gluing of quarter sets) is not written out (`ledger/2026-12-07-A-07-chair-2.md`). It
   holds for the structures of E1, of Pago 2023 and his dissertation, and of the two
   algorithm papers without their preorder (A-10, audited twice). The scheme's main
   theorem, its two lemmas and its sizes are checked in Lean (48 of 50 statements). One
