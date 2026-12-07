@@ -72,7 +72,7 @@ audits of Z-01, A-01, H-01 and L-01.
 
 | ID | Issue | The hand-in must contain | Needs | Status |
 | --- | --- | --- | --- | --- |
-| Z-07 | Read Hella 1996 in full (doi 10.1006/inco.1996.0070) | The cost-to-structure lemma of B-001 and B-002 as its source states it, with read depth | an open copy, or one from the owner | open |
+| Z-07 | Read Hella 1996 in full (doi 10.1006/inco.1996.0070) | The cost-to-structure lemma of B-001 and B-002 as its source states it, with read depth | an open copy, or one from the owner | handed-in (run 90); audit running (run 95) |
 | Z-08 | Read Fuchs 1970, the source of the relations that Smale 1987 quotes on p. 88 | The relations as stated; the cup length; what it means for the bound of B-003 | Z-01 | open |
 | Z-09 | Catalogue entry for Dawar, Richerby, Rossman 2008, Thm 23 with Thm 33 | One entry in the revised template | Z-01, A-01 | open |
 | S-06 | Novelty search for the splicing lemma | Search terms, sources opened, what each says | Z-01 | open |
@@ -262,7 +262,8 @@ resumed from their saved state at 01:42.
 | 87 | S-02 | auditor, second audit | `2026-12-07-S-02-auditor-2.md` | running |
 | 88 | S-05 | auditor, second audit | `2026-12-07-S-05-auditor-2.md` | running |
 | 89 | Z-01 | auditor, third audit | `2026-12-07-Z-01-auditor-3.md` | running |
-| 90 | Z-07 | scout | `2026-12-07-Z-07-scout-1.md` | running |
+| 90 | Z-07 | scout | `2026-12-07-Z-07-scout-1.md` | sourced (full text): the lemma is Cor. 5.9 with Prop. 5.11; joining them is one derived step; no off-by-one in this source; the game of B-002 is not the form the source prints; the source gives the inclusion for one-sorted fixed-point logic only, by reference. Audit running (run 95) |
+| 95 | Z-07 | auditor | `2026-12-07-Z-07-auditor-1.md` | running |
 | 91 | T-06 | auditor | `2026-12-07-T-06-auditor-1.md` | running |
 | 92 | H-08 | scout | `2026-12-07-H-08-scout-1.md` | running |
 | 93 | H-09 | scout | `2026-12-07-H-09-scout-1.md` | running |
