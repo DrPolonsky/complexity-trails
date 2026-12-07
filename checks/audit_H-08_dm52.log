@@ -1,0 +1,52 @@
+=== Part A: the listed exceptions ===
+5.2A(iii)(a) (S2 wr S3) cap A6: n=6 |G|=24 in Alt=True index in A_n=15 (stated 15) C(n,r)=20 C(n,r-1)=15 transitive=True primitive=False block sizes=[2] type(i)=None type(ii)=False -> OK
+5.2A(iii)(b) 5:2: n=5 |G|=10 in Alt=True index in A_n=6 (stated 6) C(n,r)=10 C(n,r-1)=5 transitive=True primitive=True block sizes=set() type(i)=None type(ii)=False -> OK
+5.2A(iii)(b) PSL2(5): n=6 |G|=60 in Alt=True index in A_n=6 (stated 6) C(n,r)=15 C(n,r-1)=6 transitive=True primitive=True block sizes=set() type(i)=None type(ii)=False -> OK
+5.2A(iii)(b) PSL3(2): n=7 |G|=168 in Alt=True index in A_n=15 (stated 15) C(n,r)=21 C(n,r-1)=7 transitive=True primitive=True block sizes=set() type(i)=None type(ii)=False -> OK
+5.2A(iii)(b) AGL3(2): n=8 |G|=1344 in Alt=True index in A_n=15 (stated 15) C(n,r)=28 C(n,r-1)=8 transitive=True primitive=True block sizes=set() type(i)=None type(ii)=False -> OK
+5.2A(iii)(b) PGammaL2(8): n=9 |G|=1512 in Alt=True index in A_n=120 (stated 120) C(n,r)=126 C(n,r-1)=84 transitive=True primitive=True block sizes=set() type(i)=None type(ii)=False -> OK
+5.2B(iii)(a) S2 wr S3: n=6 |G|=48 in Alt=False index in S_n=15 (stated 15) C(n,r)=20 C(n,r-1)=15 transitive=True primitive=False block sizes=[2] type(i)=None type(ii)=False -> OK
+5.2B(iii)(b) 5:4: n=5 |G|=20 in Alt=False index in S_n=6 (stated 6) C(n,r)=10 C(n,r-1)=5 transitive=True primitive=True block sizes=set() type(i)=None type(ii)=False -> OK
+5.2B(iii)(b) PGL2(5): n=6 |G|=120 in Alt=False index in S_n=6 (stated 6) C(n,r)=15 C(n,r-1)=6 transitive=True primitive=True block sizes=set() type(i)=None type(ii)=False -> OK
+5.2B(iii)(b) PSL2(5): n=6 |G|=60 in Alt=True index in S_n=12 (stated 12) C(n,r)=15 C(n,r-1)=6 transitive=True primitive=True block sizes=set() type(i)=None type(ii)=False -> OK
+5.2B(iii)(b) PSL3(2): n=7 |G|=168 in Alt=True index in S_n=30 (stated 30) C(n,r)=35 C(n,r-1)=21 transitive=True primitive=True block sizes=set() type(i)=None type(ii)=False -> OK
+5.2B(iii)(b) AGL3(2): n=8 |G|=1344 in Alt=True index in S_n=30 (stated 30) C(n,r)=56 C(n,r-1)=28 transitive=True primitive=True block sizes=set() type(i)=None type(ii)=False -> OK
+PGammaL2(8) in S_9: index 240 vs C(9,4)=126: hypothesis of 5.2B at r=4 fails
+Part A all OK: True
+=== Part B: case (ii) at r = n/2 - 1 ===
+n=6 r=2: |W|=72 |S:W|=10 = C(n,m)/2 (20/2), C(n,r)=15, in range=True; W has odd elements=True, |A:W cap A|=10; block size m in W: True; type(i) for W: None, for W cap A: None -> OK
+n=8 r=3: |W|=1152 |S:W|=35 = C(n,m)/2 (70/2), C(n,r)=56, in range=True; W has odd elements=True, |A:W cap A|=35; block size m in W: True; type(i) for W: None, for W cap A: None -> OK
+n=10 r=4: |W|=28800 |S:W|=126 = C(n,m)/2 (252/2), C(n,r)=210, in range=True; W has odd elements=True, |A:W cap A|=126; block size m in W: True; type(i) for W: None, for W cap A: None -> OK
+n=12 r=5: |W|=1036800 |S:W|=462 = C(n,m)/2 (924/2), C(n,r)=792, in range=True; W has odd elements=True, |A:W cap A|=462; block size m in W: True; type(i) for W: None, for W cap A: None -> OK
+even n in [6,400] with C(n,m)/2 >= C(n,m-1): []
+even n in [6,60] where case (ii) is also in range at r = m-2: [12, 14, 16, 18, 20, 22] ... first 12
+Part B all OK: True
+=== Part C: Babai 2015 Thm 8.4.2 at K = Alt_9, H = PGammaL_2(8), r = 4 ===
+|H|=1512 (1512 = 2^3 3^3 7: True); |K:H|=120; C(9,4)=126
+sympy order of H: 1512  sympy is_primitive: True
+  hypothesis A(Omega) <= K <= S(Omega): True
+  hypothesis H <= K: True
+  hypothesis 1 <= r < n/2: True
+  hypothesis n >= 9: True
+  hypothesis |K:H| < C(n,r): True
+sets T with |T| < n/2 (|T| <= 4) and Alt(Omega)_(T) <= H: [] (tested 256 sets)
+Part C: all hypotheses hold and the conclusion fails: True
+=== Part D: Harman-Kalinov Prop 2.1.1 at N = 12, r = 5, Sym_6 wr Sym_2 ===
+N=12 > 10, r=5 < N/2: True; index 462 < C(12,5)=792: True
+sets T, |T| < 5, with Alt(Omega minus T) <= W: [] (all conjugates covered, since every T is tested)
+Part D: hypotheses hold and the conclusion fails: True
+=== Part E: complete check of 5.2A and 5.2B for n = 5, 6 ===
+n=5: 156 subgroups of S_5
+  uncovered (G, r) pairs: []
+  exceptions met (group, n, index, order): minimal r = {('A', 5, 6, 10): 2, ('S', 5, 6, 20): 2}
+n=6: 1455 subgroups of S_6
+  uncovered (G, r) pairs: []
+  exceptions met (group, n, index, order): minimal r = {('A', 6, 6, 60): 2, ('A', 6, 15, 24): 3, ('S', 6, 6, 120): 2, ('S', 6, 12, 60): 2, ('S', 6, 15, 48): 3}
+Part E all covered: True  (8.8 s)
+=== Part F: numerical side claims ===
+n in [9,400], 1<=k<=n/4 with C(n,k) > C(n,floor(n/2))/2: []
+n in [9,400], 1<=k<=n/4 with 2C(n,k) > C(n,k+1) or k+1 > n/2: []
+=> for G <= Alt_Y with [Alt:G] < C(n,k): [Sym:G] < C(n,k+1), so Thm 5.2B applies at r = k+1
+Part F all OK: True
+ALL: A=True B=True C=True D=True E=True F=True
+time 9.3 s
