@@ -285,9 +285,10 @@ Each line names the ruling or hand-in it rests on. The audited notes win over th
 above.
 
 - **E2, Proposition U.** Proved for $C^\omega_{\infty\omega}$ and for fixed-point logic
-  with counting (inflationary or monotone least fixed points), conditional on one
-  sourced theorem: Gurevich and Shelah 1996, Thm 3.1, whose proof was not checked here
-  (`ledger/2026-12-07-T-02-chair-1.md`). The lemma it rests on is written out in
+  with counting (inflationary or monotone least fixed points), with no condition
+  (`ledger/2026-12-07-T-02-chair-2.md`): the existence theorem of Gurevich and Shelah
+  (their Thm 3.1) is written out and audited in
+  `notes/t/T-09-existence-of-meager-hypergraphs.md`. The lemma it rests on is written out in
   `notes/t/T-08-lemma-4-2-proof.md`. The inclusion is sourced from Otto 1997, Cor. 4.20.
 - **E2, the table, row 2, CPT.** "Definable when segments are linearly ordered" stays
   derived; it needs counting and holds for multipede systems. "Open otherwise" is
