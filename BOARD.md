@@ -10,7 +10,7 @@ Every hand-in goes to `ledger/` in the format of `ledger/README.md`.
 
 | ID | Issue | The hand-in must contain | Needs | Status |
 | --- | --- | --- | --- | --- |
-| T-01 | Audit Lemma 4.2 of Gurevich and Shelah 1996 from the full text (arXiv math/9411236) | Statement sheet for Defs 2.1.1, 2.3.1, 4.1 to 4.5, Lemmas 4.1, 4.2, 4.5, Thms 3.1, 4.1; a verdict on step 4 of Proposition U | | audited-fail (1); rework running (run 17), defects in `2026-12-07-T-01-auditor-1.md` |
+| T-01 | Audit Lemma 4.2 of Gurevich and Shelah 1996 from the full text (arXiv math/9411236) | Statement sheet for Defs 2.1.1, 2.3.1, 4.1 to 4.5, Lemmas 4.1, 4.2, 4.5, Thms 3.1, 4.1; a verdict on step 4 of Proposition U | | audited-fail (1); reworked (run 17); second audit running (run 31) |
 | T-02 | Write Proposition U in full | Definitions, the feet-system as an interpretation with its dimension and variable count, the self-reduction, the proof, the exact relation of $k$ to meagerness | T-01 | open |
 | T-03 | Audit T-02 | Verdict with reasons; a recomputation with independent code | T-02 | open |
 | T-04 | The twist note | Classification of CFI graphs and the cohomological form, both with proofs; local triviality; comparison with the 1992 paper read in full; Q9 | | handed-in |
@@ -128,7 +128,7 @@ Builder, scout, formalizer and auditor runs count. Hand-ins are in `ledger/`.
 | 14 | S-05 | builder | `2026-12-07-S-05-builder-1.md` | derived and sourced; two source copies of unknown origin; audit pending |
 | 15 | L-01 | formalizer | `2026-12-07-L-01-formalizer-1.md` | checked (build); audit pending |
 | 16 | L-01 | auditor | | stopped by the chair at 01:10 to save the window; resumed 01:42 |
-| 17 | T-01 | scout, second run | | rework after the failed audit; running |
+| 17 | T-01 | scout, second run | `2026-12-07-T-01-scout-2.md` | all eight defects answered; step 4 "yes after five changes"; second audit pending |
 | 18 | H-01 | scout, second run | `2026-12-07-H-01-scout-2.md` | all six defects corrected; audited remarks added; merged |
 | 19 | H-02 | scout | | running |
 | 20 | H-03 | builder | | running |
@@ -142,6 +142,7 @@ Builder, scout, formalizer and auditor runs count. Hand-ins are in `ledger/`.
 | 28 | T-04 | auditor | | running |
 | 29 | T-05 | auditor | | running |
 | 30 | S-05 | auditor | | running |
+| 31 | T-01 | auditor, second audit | | running |
 
 Runs 7 to 10, 12 to 14 were cut off by the five-hour usage window at about 01:12 and
 resumed from their saved state at 01:42.
