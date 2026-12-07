@@ -49,8 +49,8 @@ Every hand-in goes to `ledger/` in the format of `ledger/README.md`.
 
 | ID | Issue | The hand-in must contain | Needs | Status |
 | --- | --- | --- | --- | --- |
-| L-01 | Initialize the Lean project | Current Lean 4 and mathlib; a reading of Complexitylib's code and a decision on depending on it; a passing build | | audited-fail (1); reworked (run 32); second audit running (run 36) |
-| L-02 | The graded interface L0 | A statement file: codes with cost, semantics, the record of a bridge | L-01 | open |
+| L-01 | Initialize the Lean project | Current Lean 4 and mathlib; a reading of Complexitylib's code and a decision on depending on it; a passing build | | stuck (two fails; the second on one sentence). Chair's ruling `2026-12-07-L-01-chair-1.md`: third attempt folded into L-02 |
+| L-02 | The graded interface L0 | A statement file: codes with cost, semantics, the record of a bridge | L-01 | running |
 | L-03 | Library step L1 | Statements for the boundary map, the cycle space, the CFI graph, the classification; then proofs | L-01, T-04 | open |
 | L-04 | Library step L2 | Statements for contexts, the solution functor, the no-selector lemma; then proofs | L-01, S-01 | open |
 
@@ -150,7 +150,7 @@ Builder, scout, formalizer and auditor runs count. Hand-ins are in `ledger/`.
 | 33 | Z-01 | auditor, second audit | | running |
 | 34 | A-01 | auditor, second audit (the proofs of part 3) | | running |
 | 35 | H-05 | builder | | running |
-| 36 | L-01 | auditor, second audit | | running |
+| 36 | L-01 | auditor, second audit | `2026-12-07-L-01-auditor-2.md` | fail on one sentence about the source of an axiom; build, licence and eight earlier defects confirmed |
 | 37 | H-02 | auditor | | running |
 | 38 | A-02 | scout, second run | | rework after the failed audit; running |
 | 39 | H-03 | auditor | | running |
@@ -161,6 +161,7 @@ Builder, scout, formalizer and auditor runs count. Hand-ins are in `ledger/`.
 | 44 | S-05 | builder, second run | | rework after the failed audit; running |
 | 45 | T-04 | builder, second run | | rework after the failed audit; running |
 | 46 | T-05 | scout, second run | | rework after the failed audit; running |
+| 47 | L-02 | formalizer | | running; first step is the third attempt on L-01 |
 
 Runs 7 to 10, 12 to 14 were cut off by the five-hour usage window at about 01:12 and
 resumed from their saved state at 01:42.
