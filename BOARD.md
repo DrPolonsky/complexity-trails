@@ -92,6 +92,10 @@ audits of Z-01, A-01, H-01 and L-01.
 | H-10 | Lemma 74 of Pago 2023 written as one proof | One note with the statement and the complete proof, each outside input cited to the page read; the defects of the audit of H-09 corrected | H-05, H-09 | **proved** by the chair's ruling of 7 Dec on the audit of run 113: Lemma 74 of Pago 2023, in a uniform form with explicit thresholds, on three statements of Dixon and Mortimer read in the page image (Thm 5.3A(iii), Thm 5.6A, Cor. 3.3A), whose proofs are not checked here |
 | H-06 | Definition 19 of Pago 2023 on the sets that the program of A-07 activates | Which activated sets are CFI-symmetric, with what CFI-support; proof or computation | A-07 ruled proved | handed-in (run 123); audit owed |
 | H-07 | Symmetric bases and Theorems 32 and 33 of Pago 2023 on the same sets | Whether the paper's theorems reach the scheme | H-06 | open |
+| T-09 | The proof of Theorem 3.1 of Gurevich and Shelah (existence of odd meager hypergraphs), checked and written out | The statement; a complete proof with explicit parameters; where the printed proof goes through or not; a sanity computation with explicit examples | T-01 | running (run 131) |
+| A-11 | One self-contained write-up of the hypercube theorem for an expert | Statement, construction with an example, proofs, choicelessness, relation to known work, evidence and its limits, questions; every claim with its status | A-07 ruled | running (run 133) |
+| A-12 | A third, independent referee audit of the scheme and the program, without sight of earlier audits | Correctness, choicelessness, bounds; an own implementation on the relabelled bare graph; a referee's verdict and the places an expert would push | A-07 ruled | running (run 132) |
+| L-07 | The last two Lean statements of L-06: the automorphisms of the hypercube and of the input | Proofs with no statement changed, or the exact remaining goal | L-06 | running (run 134) |
 
 ## Calibration block
 
@@ -163,6 +167,12 @@ The first four runs are T-01, H-01, A-01 and Z-01.
   Lemma 4.2 read for the segment hypergraph, which two audits followed in the journal
   but which is not written out here. T-08 writes it out. When T-08 passes its audit the
   chair rules Proposition U proved, on one sourced theorem.
+- **The charter, 7 Dec, 17:48.** By the owner's authorization the refuter column of T3
+  is reworded: a bound refutes T3 only if its obstruction is an invariant of one instance
+  or one solution set; failing the unique-witness test does not refute.
+- **Merge, 7 Dec, 17:48.** All six team branches are merged to `main`, with every
+  hand-in of block 2. This includes six hand-ins whose audits are still owed (H-06, A-09,
+  Z-02, Z-04, Z-06, S-06); their status on the board is unchanged by the merge.
 - **Ruling on Proposition U, second part, 7 Dec, 17:39.** Proved, for
   $C^\omega_{\infty\omega}$ and for fixed-point logic with counting, conditional on
   Theorem 3.1 of Gurevich and Shelah alone: `ledger/2026-12-07-T-02-chair-1.md`.
@@ -331,3 +341,21 @@ The usage window ran out at about 16:35, without a reading at 97 percent: the ch
 cannot see the meter, and this window had begun at 11:40. Runs 84, 85, 88, 91 and 95 to
 100 were cut off and resumed from their saved state at 16:42. A fresh window began at
 16:40; the chair counts runs from there.
+
+## Run log, block 3 (burst; from 7 Dec, 17:50, after the owner's reset of the usage figures)
+
+| # | Issue | Role | Hand-in | Result |
+| --- | --- | --- | --- | --- |
+| 125 | H-06 | auditor | `2026-12-07-H-06-auditor-1.md` | running |
+| 126 | A-09 | auditor | `2026-12-07-A-09-auditor-1.md` | running |
+| 127 | Z-02 | auditor | `2026-12-07-Z-02-auditor-1.md` | running |
+| 128 | Z-04 | auditor | `2026-12-07-Z-04-auditor-1.md` | running |
+| 129 | Z-06 | auditor | `2026-12-07-Z-06-auditor-1.md` | running |
+| 130 | S-06 | auditor | `2026-12-07-S-06-auditor-1.md` | running |
+| 131 | T-09 | builder | `2026-12-07-T-09-builder-1.md` | running |
+| 132 | A-12 | auditor (referee, blind to earlier audits) | `2026-12-07-A-12-auditor-1.md` | running |
+| 133 | A-11 | builder | `2026-12-07-A-11-builder-1.md` | running |
+| 134 | L-07 | formalizer | `2026-12-07-L-07-formalizer-1.md` | running |
+| 135 | T-08, T-06 | builder (wording corrections) | `2026-12-07-T-08-builder-2.md` | running |
+| 136 | S-02, S-01, S-05 | builder (wording corrections; text proposed for E5, E6) | `2026-12-07-S-02-scout-3.md` | running |
+
