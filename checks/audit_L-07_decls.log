@@ -1,0 +1,77 @@
+# audit L-07: python3 -I audit2_L-06_decls.py <reviewed files of 619972e> <current Hypercube folder> (same script as audit 2 of L-06)
+## Cube: sha256 reviewed 17190c13bc85c113..., current a018c310b82c9451...
+  imports equal: True 
+  other top-level commands added: []
+  reviewed decls 40, current decls 74, new 34
+## Objects: sha256 reviewed b0c7d511ee948d39..., current f934aa24a767942e...
+  imports equal: True 
+  other top-level commands added: []
+  reviewed decls 20, current decls 27, new 7
+## Points: sha256 reviewed 06c6c4208ff9d6f9..., current b23d253b388a7ca5...
+  imports equal: False (['public import ComplexityTrails.CFI.Hypercube.Objects'], ['public import ComplexityTrails.CFI.Hypercube.Objects', 'public import Mathlib.Algebra.BigOperators.Group.Finset.Piecewise'])
+  other top-level commands added: []
+  reviewed decls 16, current decls 38, new 22
+    new def ComplexityTrails.CFI.Hypercube.pointSupport
+## Entries: sha256 reviewed 19b53eed1e3a3968..., current 9a525bf301174b33...
+  imports equal: False (['public import ComplexityTrails.CFI.Hypercube.Points'], ['public import ComplexityTrails.CFI.Hypercube.Points', 'public import ComplexityTrails.CFI.Hypercube.Aut'])
+  other top-level commands added: []
+  reviewed decls 22, current decls 43, new 21
+## Sizes: sha256 reviewed 134b402f9c515209..., current bfa90d82031bfe8e...
+  imports equal: True 
+  other top-level commands added: ['namespace SizesAux', 'end SizesAux']
+  reviewed decls 10, current decls 35, new 25
+    new def ComplexityTrails.CFI.Hypercube.SizesAux.word
+    new def ComplexityTrails.CFI.Hypercube.SizesAux.ofWord
+    new def ComplexityTrails.CFI.Hypercube.SizesAux.equivWord
+    new def ComplexityTrails.CFI.Hypercube.SizesAux.normal
+    new def ComplexityTrails.CFI.Hypercube.SizesAux.wt
+checked 108 reviewed declarations; 0 differences
+# reviewed copy checked against the object ids of commit 619972e:
+#   Cube.lean True
+#   Entries.lean True
+#   Objects.lean True
+#   Points.lean True
+#   Sizes.lean True
+# declarations of the new file Aut.lean:
+18:structure $\mathbb F_2^n \rtimes \mathrm{Sym}_n$ is not stated.
+79:@[expose] public section
+92:theorem zmod2_cases
+96:theorem zmod2_eq_one_of_ne_zero {a
+100:theorem zmod2_eq_add_one_of_ne {a b
+104:theorem zmod2_add_one_ne
+108:theorem unit_apply
+112:theorem ne_add_unit
+119:theorem exists_ne_ne
+127:theorem mem_star {v
+131:theorem mk_mem_star
+135:theorem mk_mem_star_add_unit
+139:theorem mem_star_low
+143:theorem mk_dir_of_mem_star {v
+149:theorem eq_add_unit_of_eq_off {x y
+166:theorem eq_add_unit_of_mem_star {x y
+172:theorem eq_of_mem_star_of_mem_star {x y
+180:theorem adj_iff {x y
+194:theorem star_injective
+207:theorem hammingNorm_add_unit {x
+224:theorem eq_unit_of_hammingNorm_eq_one {x
+240:theorem exists_two_of_two_le_hammingNorm {x
+250:theorem unit_add_unit_eq_cases {p q k₁ k₂
+266:theorem exists_perm_of_map_add_unit
+341:theorem CubeAut.vertex_add_unit
+350:theorem CubeAut.exists_vertex_eq_of_adj
+377:theorem CubeAut.exists_vertex_eq_of_iso
+382:theorem CubeAut.subcube_injective
+399:theorem CubeAut.bijective_subcube
+407:def cooccur
+410:theorem mem_input {t
+415:theorem mem_nbhd {v
+420:theorem image_fst_nbhd
+427:theorem nbhd_injective
+439:theorem exists_sum_eq_of_pos
+444:theorem exists_sum_eq
+454:theorem input_injective
+465:theorem cooccur_iff
+494:theorem cooccur_map {t
+509:theorem fst_eq_of_twin
+577:theorem fst_map_eq
+593:theorem input_aut_eq_flipAtom_comp_cubeAut

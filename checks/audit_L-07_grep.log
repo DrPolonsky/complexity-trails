@@ -1,0 +1,16 @@
+# audit L-07: occurrences in code (comments removed), six Hypercube files
+## Aut.lean
+  decide: 7 [93, 97, 101, 105, 116, 219, 336]
+  choose: 2 [(273, 'choose s hs using hunit'), (638, 'choose ψ hψ using hstar')]
+## Cube.lean
+  instance: 3 [(98, 'instance instDecidableEq : DecidableEq (Edge n) :='), (272, 'instance : Fintype (Subcube n) := Fintype.ofEquiv _ equivSubtype.symm'), (274, 'instance : DecidableEq (Subcube n) := equivSubtype.decidableEq')]
+  decide: 11 [148, 156, 164, 177, 194, 224, 243, 246, 353, 379, 437]
+## Entries.lean
+  instance: 1 [(129, 'instance (t : Charge n) : Decidable (accepts t) :=')]
+  decide: 9 [198, 203, 280, 283, 287, 296, 464, 471, 472]
+## Objects.lean
+  instance: 2 [(99, 'instance Atom.instDecidableEq : DecidableEq (Atom n) :='), (142, 'instance instDecidableEq (A : Type) [DecidableEq A] (d : ℕ) : DecidableEq (PointTy A d) :=')]
+## Points.lean
+  decide: 6 [210, 213, 298, 303, 353, 492]
+## Sizes.lean
+  decide: 4 [147, 165, 456, 492]
