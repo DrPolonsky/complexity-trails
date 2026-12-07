@@ -81,7 +81,7 @@ audits of Z-01, A-01, H-01 and L-01.
 | A-06 | The gap in the proof of Thm 40 of Dawar, Richerby, Rossman 2008, found by the audit of A-01 | The gap stated exactly; a repair or a counterexample; the effect on Theorem 29 of Pago 2023, which rests on that proof | A-01, H-01 | audited-pass; corrected in run 58. The repair stays derived; one new remark of the builder on Thm 29 is not audited |
 | A-07 | The choiceless program for the scheme of A-04, written out | The program in the model of the source, with the preprocessing defined without choices, the bounds on steps and active objects, and the defects of both audits of A-04 corrected | A-04 | audited-fail (1); reworked (run 72); second audit running (run 78) |
 | A-08 | Novelty search for the result of A-04 | Search terms, sources opened, what each says: is the CFI query over hypercubes known to be definable or not definable in choiceless polynomial time; is the construction in print | A-04 | audited-pass on the second audit (one moderate and seven minor defects; corrections in run 76) |
-| A-10 | The scheme of A-04 and its program in the other convention for the CFI graph, the one the literature uses, with an edge between the two atoms of a pair | The preprocessing, the program and the theorem restated for that convention, or the step that fails | A-07 | running (run 79) |
+| A-10 | The scheme of A-04 and its program in the other convention for the CFI graph, the one the literature uses, with an edge between the two atoms of a pair | The preprocessing, the program and the theorem restated for that convention, or the step that fails | A-07 | handed-in; audit running (run 80) |
 | A-09 | Which base graphs admit the scheme of A-04 | The property used, stated without hypercubes; examples and non-examples | A-07 | open |
 | L-06 | Lean statements for the scheme of A-04 | Statements of the lemmas and the theorem; then proofs | A-04 (twice audited) | statements reviewed: pass (nine minor defects). Proofs running (run 77) |
 | L-05 | Read `leanprover/cslib` at the tag that matches our mathlib | What it provides; a recommendation on depending on it | L-01 | open |
@@ -212,7 +212,8 @@ Builder, scout, formalizer and auditor runs count. Hand-ins are in `ledger/`.
 | 75 | H-04 | auditor, second audit | `2026-12-07-H-04-auditor-2.md` | pass, twelve minor defects: no status raised; the recommendation is sound if the program runs on the paper's structures |
 | 77 | L-06 | formalizer, proof stage | | running |
 | 78 | A-07 | auditor, second audit | | running |
-| 79 | A-10 | builder | | running |
+| 79 | A-10 | builder | `2026-12-07-A-10-builder-1.md` | derived: the literature's structures differ from E1 only by the edge inside each pair; the two define each other for dimension at least 3; one extra step; audit pending |
+| 80 | A-10 | auditor | | running |
 | 76 | A-08 | scout, third run | `2026-12-07-A-08-scout-3.md` | eight defects corrected; the convention stated at the head of the note |
 | 58 | A-06 | builder, second run | `2026-12-07-A-06-builder-2.md` | eight defects corrected; without the support bound only the sensitivity items of four theorems are lost |
 
