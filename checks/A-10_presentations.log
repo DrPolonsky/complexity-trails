@@ -1,0 +1,34 @@
+A-10 builder 2: DRR 2008 / PSS 2018 presentation (unordered reduct) over Q_n
+P1 (G^T built as an induced subgraph of G* equals E1 for t = 1_T) and P2 (translation T of note A-10 on G^T: EA0 = edge atoms, phi = input relation)
+  n=2: N=16  degrees [('edge atom', 2), ('gadget', 2)]  P1 4/4  P2 0/4  (n=2: EA0 is empty, so P2 is expected to fail)  time 0.0s
+  n=3: N=56  degrees [('edge atom', 4), ('gadget', 3)]  P1 4/4  P2 4/4  time 0.0s
+  n=4: N=192  degrees [('edge atom', 8), ('gadget', 4)]  P1 4/4  P2 4/4  time 0.0s
+  n=5: N=672  degrees [('edge atom', 16), ('gadget', 5)]  P1 2/2  P2 2/2  time 0.0s
+  n=6: N=2432  degrees [('edge atom', 32), ('gadget', 6)]  P1 2/2  P2 2/2  time 0.1s
+  n=7: N=9088  degrees [('edge atom', 64), ('gadget', 7)]  P1 2/2  P2 2/2  time 1.1s
+  n=8: N=34816  degrees [('edge atom', 128), ('gadget', 8)]  P1 2/2  P2 2/2  time 11.7s
+P3 (Pi_lit = A-07 with M0 and N substituted, on G^T, against A-07 on G^T) and P4 (route (b) on G^T)
+  n=3: N=56  inputs 8 (both parities)  P3 right, objects equal, steps = A-07 + 1, active equal: 8/8; steps (A-07, Pi_lit) [(31, 32)] (A-07 formula 31); active (A-07, Pi_lit) [(480, 480), (486, 486), (480, 480), (486, 486), (480, 480), (486, 486), (480, 480), (486, 486)]; TheUnique failures 0; clashes 0; time 0.1s
+     P4 route (b): EA = edge atoms: True; |P| = 0 (pairs: 12); then halted: True; |T| even, Output True, right: True; TheUnique failures 0  [4 of 8]
+     P4 route (b): EA = edge atoms: True; |P| = 0 (pairs: 12); then halted: True; |T| odd, Output True, right: False; TheUnique failures 0  [4 of 8]
+  n=4: N=192  inputs 4 (both parities)  P3 right, objects equal, steps = A-07 + 1, active equal: 4/4; steps (A-07, Pi_lit) [(37, 38)] (A-07 formula 37); active (A-07, Pi_lit) [(2248, 2248), (2256, 2256), (2248, 2248), (2256, 2256)]; TheUnique failures 0; clashes 0; time 0.4s
+     P4 route (b): EA = edge atoms: True; |P| = 0 (pairs: 32); then halted: True; |T| even, Output True, right: True; TheUnique failures 0  [2 of 4]
+     P4 route (b): EA = edge atoms: True; |P| = 0 (pairs: 32); then halted: True; |T| odd, Output True, right: False; TheUnique failures 0  [2 of 4]
+  n=5: N=672  inputs 2 (both parities)  P3 right, objects equal, steps = A-07 + 1, active equal: 2/2; steps (A-07, Pi_lit) [(42, 43)] (A-07 formula 42); active (A-07, Pi_lit) [(10090, 10090), (10100, 10100)]; TheUnique failures 0; clashes 0; time 3.1s
+     P4 route (b): EA = edge atoms: True; |P| = 0 (pairs: 80); then halted: True; |T| even, Output True, right: True; TheUnique failures 0  [1 of 2]
+     P4 route (b): EA = edge atoms: True; |P| = 0 (pairs: 80); then halted: True; |T| odd, Output True, right: False; TheUnique failures 0  [1 of 2]
+  n=6: N=2432  inputs 2 (both parities)  P3 right, objects equal, steps = A-07 + 1, active equal: 2/2; steps (A-07, Pi_lit) [(48, 49)] (A-07 formula 48); active (A-07, Pi_lit) [(44398, 44398), (44410, 44410)]; TheUnique failures 0; clashes 0; time 56.1s
+     P4 route (b): EA = edge atoms: True; |P| = 0 (pairs: 192); then halted: True; |T| even, Output True, right: True; TheUnique failures 0  [1 of 2]
+     P4 route (b): EA = edge atoms: True; |P| = 0 (pairs: 192); then halted: True; |T| odd, Output True, right: False; TheUnique failures 0  [1 of 2]
+P5 (n = 2, E1 graph, all 16 charge sets t = 1_T)
+  |T| even: cycle lengths [8, 8], 2-regular, closed, edge atoms and gadget vertices alternate: True  [8 charge sets]
+  |T| odd: cycle lengths [16], 2-regular, closed, edge atoms and gadget vertices alternate: True  [8 charge sets]
+  rotation by one step of every cycle is an automorphism mapping every edge atom to a gadget vertex and back: 16/16
+P6 (sizes: survey CFI[Q_n, 2, lambda] universe 2^n * 2^(n-1), against N)
+  n=3: survey universe 32, E1/Pago universe N = 56, edge atoms 24
+  n=4: survey universe 128, E1/Pago universe N = 192, edge atoms 64
+  n=5: survey universe 512, E1/Pago universe N = 672, edge atoms 160
+  n=6: survey universe 2048, E1/Pago universe N = 2432, edge atoms 384
+  n=7: survey universe 8192, E1/Pago universe N = 9088, edge atoms 896
+  n=8: survey universe 32768, E1/Pago universe N = 34816, edge atoms 2048
+python3 -I checks/A-10_presentations.py 3 4 5 6  72.28s user 0.37s system 99% cpu 1:12.75 total
