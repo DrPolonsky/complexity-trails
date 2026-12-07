@@ -11,3 +11,8 @@ public import ComplexityTrails.Bridge.Code
 public import ComplexityTrails.Bridge.StructureClass
 public import ComplexityTrails.Bridge.Record
 public import ComplexityTrails.Bridge.Examples.Junta
+public import ComplexityTrails.CFI.Hypercube.Cube
+public import ComplexityTrails.CFI.Hypercube.Objects
+public import ComplexityTrails.CFI.Hypercube.Points
+public import ComplexityTrails.CFI.Hypercube.Entries
+public import ComplexityTrails.CFI.Hypercube.Sizes

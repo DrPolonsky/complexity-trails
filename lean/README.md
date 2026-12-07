@@ -73,6 +73,12 @@ lean/
       Flip.lean                    flips: G^t is isomorphic to G^(t + boundary F)
       Classification.lean          isomorphism types and the total charge
       Cohomology.lean              the gadget cover, H^0 and H^1 (after T-04)
+      Hypercube/                   L-06: the scheme of note A-04 over Q_n (ComplexityTrails.CFI.Hypercube)
+        Cube.lean                    Q_n, edges, directions, subcubes, halves, blocks, charges, cube automorphisms
+        Objects.lean                 atoms, the input, flips, lifts; the graded sets PointTy; TheUnique
+        Points.lean                  the point objects of a block; Lemma A; the facts the join uses
+        Entries.lean                 the join, the entries, the read-out; Lemma B; the Theorem; invariance
+        Sizes.lean                   the counts of the note that concern the objects
     Contexts/                    L2, contexts and solution sets (ComplexityTrails.Contexts)
       Context.lean                 contexts and their maps
       SolutionFunctor.lean         the solution functor
@@ -85,6 +91,15 @@ Issue L-02 merged the planned `Bridge/Semantics.lean` into `Bridge/Code.lean`, b
 the denotation is one field of a code class, and added `Bridge/StructureClass.lean` for
 the family $S_b$. An instance of the interface that belongs to a later step moves to that
 step's folder when the folder exists.
+
+Issue L-06 put the scheme of note A-04 under `CFI/Hypercube/`: it is a statement about CFI
+graphs over one family of base graphs, and the general construction (`CFI/Graph.lean`,
+`CFI/Flip.lean`) is planned beside it. The files there do not yet import a general CFI
+graph; the input over $Q_n$ is defined directly (gadget neighbourhoods). When `CFI/Graph.lean`
+exists, a lemma should identify the two. The model of choiceless computation, when it comes,
+goes to `Choiceless/`; the objects of `CFI/Hypercube/` live in graded `Finset` types
+(`PointTy`), and an equivariant embedding into mathlib's `Finsets` (ZFA without infinity,
+`Mathlib.SetTheory.Lists`) is where that model would attach.
 
 Later steps get their own folders when they start: `Circuits/` (L3), `Choiceless/`
 (L4), `Polymorphisms/` (L5), `CountingLogic/` (L6), `Calculus/` (L7).
