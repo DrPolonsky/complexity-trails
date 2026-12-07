@@ -1,0 +1,58 @@
+A-10 audit 2: independent checks
+Q1 DRR (preorder dropped) == PSS == E1(t = 1_T); Pago == E1 + pair edges (labelled)
+  n=2: charge sets 16 (all): equal 16/16; DRR preorder classes = gadgets v^T and e*: {True}; 0.0s
+  n=3: charge sets 256 (all): equal 256/256; DRR preorder classes = gadgets v^T and e*: {True}; 0.1s
+  n=4: charge sets 64 (random): equal 64/64; DRR preorder classes = gadgets v^T and e*: {True}; 0.1s
+  n=5: charge sets 8 (random): equal 8/8; DRR preorder classes = gadgets v^T and e*: {True}; 0.1s
+  n=6: charge sets 3 (random): equal 3/3; DRR preorder classes = gadgets v^T and e*: {True}; 0.2s
+  n=7: charge sets 1 (random): equal 1/1; DRR preorder classes = gadgets v^T and e*: {True}; 0.7s
+Q2 Lemma L6 on E1 (opaque atoms): EA' = edge atoms, phi = R; counts used in the proof
+  n=2: EA' empty: 16/16; degrees [('atom', 2), ('gadget', 2)]; |N(y) cap N(z)| for gadget x, y != z in N(x): - (2^(n-3) = -); 0.0s
+  n=3: EA' = atoms and phi = R: 256/256; degrees [('atom', 4), ('gadget', 3)]; |N(y) cap N(z)| for gadget x, y != z in N(x): [1] (2^(n-3) = 1); 0.0s
+  n=4: EA' = atoms and phi = R: 16/16; degrees [('atom', 8), ('gadget', 4)]; |N(y) cap N(z)| for gadget x, y != z in N(x): [2] (2^(n-3) = 2); 0.0s
+  n=5: EA' = atoms and phi = R: 4/4; degrees [('atom', 16), ('gadget', 5)]; |N(y) cap N(z)| for gadget x, y != z in N(x): [4] (2^(n-3) = 4); 0.0s
+  n=6: EA' = atoms and phi = R: 2/2; degrees [('atom', 32), ('gadget', 6)]; |N(y) cap N(z)| for gadget x, y != z in N(x): [8] (2^(n-3) = 8); 0.1s
+  n=7: EA' = atoms and phi = R: 2/2; degrees [('atom', 64), ('gadget', 7)]; |N(y) cap N(z)| for gadget x, y != z in N(x): [16] (2^(n-3) = 16); 1.5s
+Q3/Q4 machines (interpreter of A-07 audit 2; Pi_lit and route (b) are my subclasses)
+  columns: input n parity | Pi: steps out | Pi_lit: steps out trace=M0+Pi same_nu_pts uf clashes | active Pi/Pi_lit/diff/new (vn) | active Pi/Pi_lit/diff/new (chain) | route(b): EA=atoms |P| steps out right uf
+  E1 n=3 par=0 | 31 True | 32 True True True 0 0 | 480/481/1/z15 | 480/481/1/z15 | EA=atoms True |P|=0 15 out=True right=True uf=0 clash=None same_as_Pi=- | 0.0s
+  E1 n=3 par=0 | 31 True | 32 True True True 0 0 | 480/481/1/z15 | 480/481/1/z15 | EA=atoms True |P|=0 15 out=True right=True uf=0 clash=None same_as_Pi=- | 0.0s
+  E1 n=3 par=0 | 31 True | 32 True True True 0 0 | 480/481/1/z15 | 480/481/1/z15 | EA=atoms True |P|=0 15 out=True right=True uf=0 clash=None same_as_Pi=- | 0.0s
+  E1 n=3 par=1 | 31 True | 32 True True True 0 0 | 486/487/1/z15 | 486/487/1/z15 | EA=atoms True |P|=0 15 out=True right=False uf=0 clash=None same_as_Pi=- | 0.0s
+  E1 n=3 par=1 | 31 True | 32 True True True 0 0 | 486/487/1/z15 | 486/487/1/z15 | EA=atoms True |P|=0 15 out=True right=False uf=0 clash=None same_as_Pi=- | 0.0s
+  E1 n=3 par=1 | 31 True | 32 True True True 0 0 | 486/487/1/z15 | 486/487/1/z15 | EA=atoms True |P|=0 15 out=True right=False uf=0 clash=None same_as_Pi=- | 0.0s
+  Pago n=3 par=0 | 31 True | 32 True True True 0 0 | 480/481/1/z15 | 480/481/1/z15 | EA=atoms True |P|=12 31 out=True right=True uf=0 clash=None same_as_Pi=True | 0.0s
+  Pago n=3 par=0 | 31 True | 32 True True True 0 0 | 480/481/1/z15 | 480/481/1/z15 | EA=atoms True |P|=12 31 out=True right=True uf=0 clash=None same_as_Pi=True | 0.0s
+  Pago n=3 par=0 | 31 True | 32 True True True 0 0 | 480/481/1/z15 | 480/481/1/z15 | EA=atoms True |P|=12 31 out=True right=True uf=0 clash=None same_as_Pi=True | 0.0s
+  Pago n=3 par=1 | 31 True | 32 True True True 0 0 | 486/487/1/z15 | 486/487/1/z15 | EA=atoms True |P|=12 31 out=False right=True uf=0 clash=None same_as_Pi=True | 0.0s
+  Pago n=3 par=1 | 31 True | 32 True True True 0 0 | 486/487/1/z15 | 486/487/1/z15 | EA=atoms True |P|=12 31 out=False right=True uf=0 clash=None same_as_Pi=True | 0.0s
+  Pago n=3 par=1 | 31 True | 32 True True True 0 0 | 486/487/1/z15 | 486/487/1/z15 | EA=atoms True |P|=12 31 out=False right=True uf=0 clash=None same_as_Pi=True | 0.0s
+  E1 n=4 par=0 | 37 True | 38 True True True 0 0 | 2248/2249/1/z15 | 2248/2249/1/z15 | EA=atoms True |P|=0 15 out=True right=True uf=0 clash=None same_as_Pi=- | 0.2s
+  E1 n=4 par=0 | 37 True | 38 True True True 0 0 | 2248/2249/1/z15 | 2248/2249/1/z15 | EA=atoms True |P|=0 15 out=True right=True uf=0 clash=None same_as_Pi=- | 0.2s
+  E1 n=4 par=1 | 37 True | 38 True True True 0 0 | 2256/2257/1/z15 | 2256/2257/1/z15 | EA=atoms True |P|=0 15 out=True right=False uf=0 clash=None same_as_Pi=- | 0.2s
+  E1 n=4 par=1 | 37 True | 38 True True True 0 0 | 2256/2257/1/z15 | 2256/2257/1/z15 | EA=atoms True |P|=0 15 out=True right=False uf=0 clash=None same_as_Pi=- | 0.2s
+  Pago n=4 par=0 | 37 True | 38 True True True 0 0 | 2248/2249/1/z15 | 2248/2249/1/z15 | EA=atoms True |P|=32 37 out=True right=True uf=0 clash=None same_as_Pi=True | 0.3s
+  Pago n=4 par=0 | 37 True | 38 True True True 0 0 | 2248/2249/1/z15 | 2248/2249/1/z15 | EA=atoms True |P|=32 37 out=True right=True uf=0 clash=None same_as_Pi=True | 0.3s
+  Pago n=4 par=1 | 37 True | 38 True True True 0 0 | 2256/2257/1/z15 | 2256/2257/1/z15 | EA=atoms True |P|=32 37 out=False right=True uf=0 clash=None same_as_Pi=True | 0.3s
+  Pago n=4 par=1 | 37 True | 38 True True True 0 0 | 2256/2257/1/z15 | 2256/2257/1/z15 | EA=atoms True |P|=32 37 out=False right=True uf=0 clash=None same_as_Pi=True | 0.3s
+  E1 n=5 par=0 | 42 True | 43 True True True 0 0 | 10090/10091/1/z15 | EA=atoms True |P|=0 15 out=True right=True uf=0 clash=None same_as_Pi=- | 1.8s
+  E1 n=5 par=1 | 42 True | 43 True True True 0 0 | 10100/10101/1/z15 | EA=atoms True |P|=0 15 out=True right=False uf=0 clash=None same_as_Pi=- | 1.7s
+  Pago n=5 par=0 | 42 True | 43 True True True 0 0 | 10090/10091/1/z15 | EA=atoms True |P|=80 42 out=True right=True uf=0 clash=None same_as_Pi=True | 2.5s
+  Pago n=5 par=1 | 42 True | 43 True True True 0 0 | 10100/10101/1/z15 | EA=atoms True |P|=80 42 out=False right=True uf=0 clash=None same_as_Pi=True | 2.8s
+  E1 n=6 par=0 | 48 True | 49 True True True 0 0 | 44398/44399/1/z15 | EA=atoms True |P|=0 15 out=True right=True uf=0 clash=None same_as_Pi=- | 25.9s
+  E1 n=6 par=1 | 48 True | 49 True True True 0 0 | 44410/44411/1/z15 | EA=atoms True |P|=0 15 out=True right=False uf=0 clash=None same_as_Pi=- | 26.3s
+  Pago n=6 par=0 | 48 True | 49 True True True 0 0 | 44398/44399/1/z15 | EA=atoms True |P|=192 48 out=True right=True uf=0 clash=None same_as_Pi=True | 36.3s
+  Pago n=6 par=1 | 48 True | 49 True True True 0 0 | 44410/44411/1/z15 | EA=atoms True |P|=192 48 out=False right=True uf=0 clash=None same_as_Pi=True | 34.6s
+Q5 n = 2, all 16 charge sets
+  parity 0: cycle lengths [8, 8], 2-regular and closed True: 8 charge sets
+  parity 1: cycle lengths [16], 2-regular and closed True: 8 charge sets
+  rotation by one step of every cycle: automorphism swapping atoms and gadgets 16/16
+  Pago at n=2: degrees (kind, degree) [('e', 3), ('v', 2)]; EA' empty 16/16
+Q6 survey universe (zero-sum vectors over the neighbours) against |U| of E1
+  n=3: |B| = 32 (2^(2n-1) = 32), E1 |U| = 56, difference 24 (n 2^n = 24)
+  n=4: |B| = 128 (2^(2n-1) = 128), E1 |U| = 192, difference 64 (n 2^n = 64)
+  n=5: |B| = 512 (2^(2n-1) = 512), E1 |U| = 672, difference 160 (n 2^n = 160)
+  n=6: |B| = 2048 (2^(2n-1) = 2048), E1 |U| = 2432, difference 384 (n 2^n = 384)
+  n=7: |B| = 8192 (2^(2n-1) = 8192), E1 |U| = 9088, difference 896 (n 2^n = 896)
+  n=8: |B| = 32768 (2^(2n-1) = 32768), E1 |U| = 34816, difference 2048 (n 2^n = 2048)
+python3 -I checks/audit2_A-10_independent.py 3 4 5 6  136.36s user 0.67s system 99% cpu 2:17.34 total
