@@ -254,7 +254,8 @@ resumed from their saved state at 01:42.
 | # | Issue | Role | Hand-in | Result |
 | --- | --- | --- | --- | --- |
 | 81 | A-07 | builder, third run (defects A1, A3) | `2026-12-07-A-07-builder-3.md` | running |
-| 82 | A-10 | builder, second run (corrections; three presentations) | `2026-12-07-A-10-builder-2.md` | running |
+| 82 | A-10 | builder, second run (corrections; three presentations) | `2026-12-07-A-10-builder-2.md` | derived: seven defects corrected; the structures of the two algorithm papers, without their preorder, are those of E1 and are covered for dimension at least 3; the 2024 survey fixes no presentation for unordered base graphs; Theorem B holds for Pago's convention only. Audit running (run 96) |
+| 96 | A-10 | auditor, second audit (the changes) | `2026-12-07-A-10-auditor-2.md` | running |
 | 83 | L-06 | auditor (the Lean build) | `2026-12-07-L-06-auditor-2.md` | pass, three minor defects: clean build; 30 of 50 statements free of `sorryAx`; the main theorem, for every dimension and charge, rests on the three standard axioms only; statements unchanged since the review. Not covered: the program of A-07, cube automorphisms, the sizes |
 | 84 | T-07 | scout | `2026-12-07-T-07-scout-1.md` | running |
 | 85 | A-02 | auditor, second audit | `2026-12-07-A-02-auditor-2.md` | running |
