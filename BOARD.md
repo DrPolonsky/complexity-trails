@@ -43,7 +43,7 @@ Every hand-in goes to `ledger/` in the format of `ledger/README.md`.
 | S-02 | Schaefer's classes under symmetric solvers | Statements with proofs or with sources read in full | | audited-fail (1); reworked (run 40); second audit held for the usage window |
 | S-03 | The symmetric Rice question | A query model for FPC analysts, examples, then a proof or a counterexample (Q7) | S-02 | open |
 | S-04 | Operations in place of selectors | Polymorphisms and the adjoint triple; Börner and others 2009 read in full | S-01 | open |
-| S-05 | Name-parametric terms | A calculus sketch with names and finite sets, the free theorem, a comparison with CPT (Q8); Beeri, Milo, Ta-Shma 1996; Bojańczyk and others 2013; Buneman and others 1995 | | audited-fail (1); rework running (run 44); defects in `2026-12-07-S-05-auditor-1.md` |
+| S-05 | Name-parametric terms | A calculus sketch with names and finite sets, the free theorem, a comparison with CPT (Q8); Beeri, Milo, Ta-Shma 1996; Bojańczyk and others 2013; Buneman and others 1995 | | audited-fail (1); reworked (run 44); second audit held for the usage window |
 
 ## Team L: Lean
 
@@ -166,7 +166,7 @@ Builder, scout, formalizer and auditor runs count. Hand-ins are in `ledger/`.
 | 41 | S-01 | builder, second run | `2026-12-07-S-01-builder-2.md` | both major defects answered; E6 shown to need extensionality, with an example; second audit held |
 | 42 | A-06 | auditor | | running |
 | 43 | T-02 | builder | | running |
-| 44 | S-05 | builder, second run | | rework after the failed audit; running |
+| 44 | S-05 | builder, second run | `2026-12-07-S-05-builder-2.md` | all thirteen defects answered; the hypothesis on names stated; second audit held |
 | 45 | T-04 | builder, second run | | rework after the failed audit; running |
 | 46 | T-05 | scout, second run | | rework after the failed audit; running |
 | 47 | L-02 | formalizer | | running; first step is the third attempt on L-01 |
