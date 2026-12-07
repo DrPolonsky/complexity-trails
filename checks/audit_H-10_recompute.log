@@ -1,0 +1,66 @@
+A. Item M: f1', f2' decreasing on [17, oo); closed forms checked against numeric derivatives
+A closed forms of f1', f2' agree with numeric derivatives: True
+A e^sqrt(8) = 16.918829 < 17: True;  e^2 < 17: True
+A sampled: f1'(x) > f1'(x+1) and f2'(x) > f2'(x+1) on 17..2000 step 7 and 10^4..10^39: True
+
+B. Lemma 89': least real r with (r-1) ln 6 - f_i(r) > 0 and positive derivative beyond
+B root of gA = 81503.4427265223  -> least integer 81504; gA'(root) = 0.57900462
+B root of gB (largest) = 51248.7757397375 -> least integer 51249; gB'(root) = 1.2960981
+B gA(81503) = -0.2563401988, gA(81504) = 0.3226647205; gB(81504) = 41913.13123
+B C0 = 81504 confirmed: True
+B r! <= r^(r-1) for 1 <= r <= 400 (exact): True
+
+C. Lemma F: (1/2) binom(2h,h) >= binom(2h,2) (exact integers)
+C failures for 1 <= h <= 5000: [2, 3]
+C 4^h > (2h+1)(2h)(2h-1) for 5 <= h <= 5000: True; at h=4: False
+C binom(2h,h) >= 4^h/(2h+1) for 1 <= h <= 2000: True
+C (9,4,120): 120 >= binom(9,2) = 36: True
+
+D. Case 2ab: d!/((a!)^b b!) >= (b/e^2)^b, a >= 2, b >= 9, d = ab; each link of the chain
+D failures of the final inequality, 2<=a<=40, 9<=b<=300: []; failures of some link (tolerance 1e-40; links 3 and 4 are equalities when a = 2): []
+
+E. Thresholds for c = 1/(e 2^k)
+E k=1: c=0.1839397206, floor(1/c)=5, L=2 (k+1=2: True)
+E k=1: (H3) least n via roots: 107776 (holds there with positive derivatives: True; fails at n-1: True); exact ln(ceil(cn)!/2) variant: holds from 107764 (last failure 107763)
+E k=1: (H1) n >= 49; (H2) n >= 65; Cor 90-U n >= 443102
+E k=1: (Fin) x* = 329.442865341702 (> e^(1+K2) = 117.724: True); n_fin = 1792; boundary exact: True
+E k=1: n0 = 443102; equals builder's value: True
+E k=1: all conditions at n0: {'H1': True, 'H2': True, 'H3': True, 'C90': True, 'Fin': True}; at n0*f+j (f in 1,2,10,1e6; j in 0,1,7): True
+E k=1: conditions at n0-1 (information): {'H1': True, 'H2': True, 'H3': True, 'C90': False, 'Fin': True}
+
+E k=2: c=0.09196986029, floor(1/c)=10, L=3 (k+1=3: True)
+E k=2: (H3) least n via roots: 602790 (holds there with positive derivatives: True; fails at n-1: True); exact ln(ceil(cn)!/2) variant: holds from 602763 (last failure 602762)
+E k=2: (H1) n >= 98; (H2) n >= 248; Cor 90-U n >= 886204
+E k=2: (Fin) x* = 25993493.7987907 (> e^(1+K2) = 9.56246e+6: True); n_fin = 282630568; boundary exact: True
+E k=2: n0 = 282630568; equals builder's value: True
+E k=2: all conditions at n0: {'H1': True, 'H2': True, 'H3': True, 'C90': True, 'Fin': True}; at n0*f+j (f in 1,2,10,1e6; j in 0,1,7): True
+E k=2: conditions at n0-1 (information): {'H1': True, 'H2': True, 'H3': True, 'C90': True, 'Fin': False}
+
+E k=3: c=0.04598493015, floor(1/c)=21, L=4 (k+1=4: True)
+E k=3: (H3) least n via roots: 3206765 (holds there with positive derivatives: True; fails at n-1: True); exact ln(ceil(cn)!/2) variant: holds from 3206725 (last failure 3206724)
+E k=3: (H1) n >= 196; (H2) n >= 968; Cor 90-U n >= 1772407
+E k=3: (Fin) x* = 3.21672380214005e+20 (> e^(1+K2) = 1.18337e+20: True); n_fin = 6995169486823194497306; boundary exact: True
+E k=3: n0 = 6995169486823194497306; equals builder's value: True
+E k=3: all conditions at n0: {'H1': True, 'H2': True, 'H3': True, 'C90': True, 'Fin': True}; at n0*f+j (f in 1,2,10,1e6; j in 0,1,7): True
+E k=3: conditions at n0-1 (information): {'H1': True, 'H2': True, 'H3': True, 'C90': True, 'Fin': False}
+
+E k=4: c=0.02299246507, floor(1/c)=43, L=5 (k+1=5: True)
+E k=4: (H3) least n via roots: 16447158 (holds there with positive derivatives: True; fails at n-1: True); exact ln(ceil(cn)!/2) variant: holds from 16447084 (last failure 16447083)
+E k=4: (H1) n >= 392; (H2) n >= 3827; Cor 90-U n >= 3544814
+E k=4: (Fin) x* = 1.73295966291917e+53 (> e^(1+K2) = 6.3752e+52: True); n_fin = 7537076417865101130549172414112251962915694960411226248; boundary exact: True
+E k=4: n0 = 7537076417865101130549172414112251962915694960411226248; equals builder's value: True
+E k=4: all conditions at n0: {'H1': True, 'H2': True, 'H3': True, 'C90': True, 'Fin': True}; at n0*f+j (f in 1,2,10,1e6; j in 0,1,7): True
+E k=4: conditions at n0-1 (information): {'H1': True, 'H2': True, 'H3': True, 'C90': True, 'Fin': False}
+
+E k=5: c=0.01149623254, floor(1/c)=86, L=6 (k+1=6: True)
+E k=5: (H3) least n via roots: 82027911 (holds there with positive derivatives: True; fails at n-1: True); exact ln(ceil(cn)!/2) variant: holds from 82027743 (last failure 82027742)
+E k=5: (H1) n >= 783; (H2) n >= 15220; Cor 90-U n >= 7089627
+E k=5: (Fin) x* = 6.22425947836173e+131 (> e^(1+K2) = 2.28978e+131: True); n_fin = 54141732594062975597143051938496702644624420682816956312685995214653443737864307845172170417817235484229532693015924559481179999636870; boundary exact: True
+E k=5: n0 = 54141732594062975597143051938496702644624420682816956312685995214653443737864307845172170417817235484229532693015924559481179999636870; equals builder's value: True
+E k=5: all conditions at n0: {'H1': True, 'H2': True, 'H3': True, 'C90': True, 'Fin': True}; at n0*f+j (f in 1,2,10,1e6; j in 0,1,7): True
+E k=5: conditions at n0-1 (information): {'H1': True, 'H2': True, 'H3': True, 'C90': True, 'Fin': False}
+
+F. Is (Fin) the binding threshold for k >= 2?  n_fin > e^(1+K2)/c always (phi<0 on (0,e^(1+K2)]).
+F For each k check that (H3), (H1), (H2), Cor 90-U all hold at X = e^(1+K2)/c (hence their least
+F thresholds are <= X < n_fin), for 2 <= k <= 60.
+F result for 2 <= k <= 60: True.  For k = 1: n_fin = 1792 < Cor 90-U threshold 443102 (binding: Cor 90-U).
