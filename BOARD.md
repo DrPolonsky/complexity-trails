@@ -58,12 +58,27 @@ Every hand-in goes to `ledger/` in the format of `ledger/README.md`.
 
 | ID | Issue | The hand-in must contain | Needs | Status |
 | --- | --- | --- | --- | --- |
-| Z-01 | Catalogue setup | The template tested on three bridges: XOR-SAT against FPC, Smale 1987, the splicing lemma | | handed-in |
+| Z-01 | Catalogue setup | The template tested on three bridges: XOR-SAT against FPC, Smale 1987, the splicing lemma | | audited-fail (1); rework running (run 22); defects in `2026-12-07-Z-01-auditor-1.md`, ruling in `2026-12-07-Z-01-chair-1.md` |
 | Z-02 | The symmetry cluster | Entries from Anderson and Dawar 2016 and Dawar and Wilsenach 2020, read in full | Z-01 | open |
 | Z-03 | The hiding cluster | Entries from Ilango 2025, Ilango ECCC TR25-190, Krajíček 2026, Krajíček arXiv 2604.04830, Rudich 1997, Ren, Wang, Zhong 2026; a search for the announced refutation of the scaled-down Rice conjecture | Z-01 | open |
 | Z-04 | The affine exception | Where linear algebra defeats a structural obstruction: FPC, bounded width, resolution, sums of squares, the overlap gap; a test of T8 (Q10) | Z-01 | open |
 | Z-05 | Positioning | A memo against "Structure and Power" (Abramsky 2022) and game comonads | Z-01 | open |
 | Z-06 | Bridges for unrestricted Boolean code | The table of `STATE.md` E9 verified from the sources | Z-01 | open |
+
+## Follow-up issues
+
+Proposed by hand-ins and added by the chair. Sources of the proposals: the hand-ins and
+audits of Z-01, A-01, H-01 and L-01.
+
+| ID | Issue | The hand-in must contain | Needs | Status |
+| --- | --- | --- | --- | --- |
+| Z-07 | Read Hella 1996 in full (doi 10.1006/inco.1996.0070) | The cost-to-structure lemma of B-001 and B-002 as its source states it, with read depth | an open copy, or one from the owner | open |
+| Z-08 | Read Fuchs 1970, the source of the relations that Smale 1987 quotes on p. 88 | The relations as stated; the cup length; what it means for the bound of B-003 | Z-01 | open |
+| Z-09 | Catalogue entry for Dawar, Richerby, Rossman 2008, Thm 23 with Thm 33 | One entry in the revised template | Z-01, A-01 | open |
+| S-06 | Novelty search for the splicing lemma | Search terms, sources opened, what each says | Z-01 | open |
+| A-05 | Compare the restatement of A-01 with the preorder algorithm of A-02 | One note: what the two share and where they part | A-01, A-02 | open |
+| H-05 | The strong form of Theorem 75 of Pago 2023 | Whether the form that Lemma 80 needs follows; the proof of Lemma 74 and its appendix read in full | H-01 | open |
+| L-05 | Read `leanprover/cslib` at the tag that matches our mathlib | What it provides; a recommendation on depending on it | L-01 | open |
 
 ## Calibration block
 
@@ -100,7 +115,7 @@ Builder, scout, formalizer and auditor runs count. Hand-ins are in `ledger/`.
 | 5 | T-01 | auditor | `2026-12-07-T-01-auditor-1.md` | fail: a hypothesis of Thm 1.1 dropped; "$k$-meager 2-multipede" not defined in the paper, a fifth change to step 4 needed |
 | 6 | H-01 | auditor | `2026-12-07-H-01-auditor-1.md` | pass, six minor defects |
 | 7 | A-01 | auditor | | running |
-| 8 | Z-01 | auditor | | running |
+| 8 | Z-01 | auditor | `2026-12-07-Z-01-auditor-1.md` | fail: B-002 pass, B-003 and B-004 fail |
 | 9 | T-04 | builder | | running |
 | 10 | T-05 | scout | | running |
 | 11 | A-02 | scout | `2026-12-07-A-02-scout-1.md` | sourced (conference version and an authors' copy), part 4 derived; audit pending |
@@ -114,6 +129,7 @@ Builder, scout, formalizer and auditor runs count. Hand-ins are in `ledger/`.
 | 19 | H-02 | scout | | running |
 | 20 | H-03 | builder | | running |
 | 21 | A-02 | auditor | | running |
+| 22 | Z-01 | scout, second run | | rework after the failed audit, with the template revision; running |
 
 Runs 7 to 10, 12 to 14 were cut off by the five-hour usage window at about 01:12 and
 resumed from their saved state at 01:42.
