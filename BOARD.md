@@ -24,7 +24,7 @@ Every hand-in goes to `ledger/` in the format of `ledger/README.md`.
 | H-01 | Read Pago 2023 in full | Statement sheet: Defs 6, 8, 9, 17, 19; Thms 1, 2, 31, 67, 75; the open questions with their dependencies | | audited-pass; sheet corrected in run 18 |
 | H-02 | Subgroups of small index in the symmetric and hyperoctahedral groups | Precise statements with sources; what a polynomial orbit allows over $Q_n$ | H-01 | audited-pass on the second audit: parts 1 and 2 sourced, part 3 stays derived (eight minor defects, listed in `2026-12-07-H-02-auditor-2.md`) |
 | H-03 | Computation over small hypercubes | For $n\le 5$: orbits of vectors of the edge space, invariant subspaces, fan-in dimension of symmetric XOR-circuits; script and log in `checks/` | H-01 | audited-pass on the second audit: computed, confirmed by two independent codes (seven minor defects, listed in `2026-12-07-H-03-auditor-2.md`) |
-| H-04 | Rank the open questions | A proposal for gate 1 with reasons | H-01 to H-03 | audited-fail (1); the rework waits for the audit of A-07, on which the ranking turns; defects in `2026-12-07-H-04-auditor-1.md` |
+| H-04 | Rank the open questions | A proposal for gate 1 with reasons | H-01 to H-03 | audited-fail (1); rework running (run 73), now with the audit of A-07 in hand |
 
 ## Team A: algorithms
 
@@ -79,7 +79,7 @@ audits of Z-01, A-01, H-01 and L-01.
 | A-05 | Compare the restatement of A-01 with the preorder algorithm of A-02 | One note: what the two share and where they part | A-01, A-02 | open |
 | H-05 | The strong form of Theorem 75 of Pago 2023 | Whether the form that Lemma 80 needs follows; the proof of Lemma 74 and its appendix read in full | H-01 | audited-pass (five minor defects, listed in `2026-12-07-H-05-auditor-1.md`) |
 | A-06 | The gap in the proof of Thm 40 of Dawar, Richerby, Rossman 2008, found by the audit of A-01 | The gap stated exactly; a repair or a counterexample; the effect on Theorem 29 of Pago 2023, which rests on that proof | A-01, H-01 | audited-pass; corrected in run 58. The repair stays derived; one new remark of the builder on Thm 29 is not audited |
-| A-07 | The choiceless program for the scheme of A-04, written out | The program in the model of the source, with the preprocessing defined without choices, the bounds on steps and active objects, and the defects of both audits of A-04 corrected | A-04 | handed-in; audit running (run 68) |
+| A-07 | The choiceless program for the scheme of A-04, written out | The program in the model of the source, with the preprocessing defined without choices, the bounds on steps and active objects, and the defects of both audits of A-04 corrected | A-04 | audited-fail (1) on a bound on the work that the model does not ask for; no error found in the definability claim; rework running (run 72) |
 | A-08 | Novelty search for the result of A-04 | Search terms, sources opened, what each says: is the CFI query over hypercubes known to be definable or not definable in choiceless polynomial time; is the construction in print | A-04 | audited-fail (1); reworked (run 69); second audit running (run 71) |
 | A-09 | Which base graphs admit the scheme of A-04 | The property used, stated without hypercubes; examples and non-examples | A-07 | open |
 | L-06 | Lean statements for the scheme of A-04 | Statements of the lemmas and the theorem; then proofs | A-04 (twice audited) | statements handed in (50, building; 46 proofs open); statement review running (run 70) |
@@ -193,10 +193,12 @@ Builder, scout, formalizer and auditor runs count. Hand-ins are in `ledger/`.
 | 65 | A-08 | auditor | `2026-12-07-A-08-auditor-1.md` | fail: the question is open in the literature and conjectured hard without restriction; the key device (a set over all decompositions) is in print for vertex sets with labelled cuts; the note's nearest source is a withdrawn preprint; a 2026 deposit mentions an unreleased result on the same query |
 | 66 | L-06 | formalizer | `2026-12-07-L-06-formalizer-1.md` | partial by design: definitions complete, 50 statements building, the definitions evaluated for dimension at most 2; statement review pending |
 | 67 | H-04 | auditor | `2026-12-07-H-04-auditor-1.md` | fail: the standing of A-04 overstated; one claimed equivalence holds in one direction only; one statement contradicts the audit of A-06. The restated questions, the gap table and several remarks are supported |
-| 68 | A-07 | auditor | | running |
+| 68 | A-07 | auditor | `2026-12-07-A-07-auditor-1.md` | fail on one false bound on the work; every construct is in the model, no choice, no counting; the bounds on steps and active objects hold; the auditor's own run of the program text agrees for dimensions 3 to 7. Two proofs to complete |
 | 69 | A-08 | scout, second run | `2026-12-07-A-08-scout-2.md` | the question is stated as open and conjectured hard; the device is in print for another index family; no source found for the table over subcubes, the blocks and the equality join; a 2026 deposit names a result on the same query without stating it; second audit pending |
 | 70 | L-06 | auditor (statement review) | | running |
 | 71 | A-08 | auditor, second audit | | running |
+| 72 | A-07 | builder, second run | | rework after the failed audit; running |
+| 73 | H-04 | builder, second run | | rework after the failed audit; running |
 | 58 | A-06 | builder, second run | `2026-12-07-A-06-builder-2.md` | eight defects corrected; without the support bound only the sensitivity items of four theorems are lost |
 
 The window reset at 06:40. Runs 37, 42 to 51 were resumed from their saved state at
