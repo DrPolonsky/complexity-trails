@@ -1,0 +1,33 @@
+A-07 audit 3: schedule of note section 4 against actual runs
+part 1: schedule rows tile 1..T, T=5n+L+15=t0+3n+3, section 5.1 counts, L exact, n=3..400: pass
+n L t0 T parity runner steps schedule_match(mode,locations,values,state O_i,Halt) TheUnique_fail clashes output_ok first_problem omitted_noop_updates secs
+(audit2: exact match of every action required; builder: scheduled updates that rewrite an unchanged value may be omitted, and are counted)
+negative controls (mode, missing sd, wrong nu, wrong pb) rejected: pass
+3 1 19 31 0 audit2 31 True 0 0 True - - 0.0
+3 1 19 31 0 builder 31 True 0 0 True - {'R4': 96} 0.0
+3 1 19 31 0 audit2 31 True 0 0 True - - 0.0
+3 1 19 31 0 builder 31 True 0 0 True - {'R4': 96} 0.0
+3 1 19 31 0 audit2 31 True 0 0 True - - 0.0
+3 1 19 31 0 builder 31 True 0 0 True - {'R4': 96} 0.0
+3 1 19 31 1 audit2 31 True 0 0 True - - 0.0
+3 1 19 31 1 builder 31 True 0 0 True - {'R4': 96} 0.0
+3 1 19 31 1 audit2 31 True 0 0 True - - 0.0
+3 1 19 31 1 builder 31 True 0 0 True - {'R4': 96} 0.0
+3 1 19 31 1 audit2 31 True 0 0 True - - 0.0
+3 1 19 31 1 builder 31 True 0 0 True - {'R4': 96} 0.0
+4 2 22 37 0 audit2 37 True 0 0 True - - 0.1
+4 2 22 37 0 builder 37 True 0 0 True - {'R4': 512} 0.1
+4 2 22 37 0 audit2 37 True 0 0 True - - 0.1
+4 2 22 37 0 builder 37 True 0 0 True - {'R4': 512} 0.1
+4 2 22 37 1 audit2 37 True 0 0 True - - 0.1
+4 2 22 37 1 builder 37 True 0 0 True - {'R4': 512} 0.1
+4 2 22 37 1 audit2 37 True 0 0 True - - 0.1
+4 2 22 37 1 builder 37 True 0 0 True - {'R4': 512} 0.1
+5 2 24 42 0 audit2 42 True 0 0 True - - 0.9
+5 2 24 42 0 builder 42 True 0 0 True - {'R4': 2560} 1.0
+5 2 24 42 1 audit2 42 True 0 0 True - - 0.9
+5 2 24 42 1 builder 42 True 0 0 True - {'R4': 2560} 1.0
+6 3 27 48 0 audit2 48 True 0 0 True - - 14.4
+6 3 27 48 0 builder 48 True 0 0 True - {'R4': 12288} 17.0
+6 3 27 48 1 audit2 48 True 0 0 True - - 14.6
+6 3 27 48 1 builder 48 True 0 0 True - {'R4': 12288} 18.4
