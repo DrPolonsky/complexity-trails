@@ -13,15 +13,15 @@ Every hand-in goes to `ledger/` in the format of `ledger/README.md`.
 | T-01 | Audit Lemma 4.2 of Gurevich and Shelah 1996 from the full text (arXiv math/9411236) | Statement sheet for Defs 2.1.1, 2.3.1, 4.1 to 4.5, Lemmas 4.1, 4.2, 4.5, Thms 3.1, 4.1; a verdict on step 4 of Proposition U | | audited-fail (1); rework running (run 17), defects in `2026-12-07-T-01-auditor-1.md` |
 | T-02 | Write Proposition U in full | Definitions, the feet-system as an interpretation with its dimension and variable count, the self-reduction, the proof, the exact relation of $k$ to meagerness | T-01 | open |
 | T-03 | Audit T-02 | Verdict with reasons; a recomputation with independent code | T-02 | open |
-| T-04 | The twist note | Classification of CFI graphs and the cohomological form, both with proofs; local triviality; comparison with the 1992 paper read in full; Q9 | | running |
-| T-05 | Novelty search for E1 and Proposition U | Search terms, sources opened, what each says; Holm's thesis, Grädel and Pakusa 2019, Dawar and others 2013 | | running |
+| T-04 | The twist note | Classification of CFI graphs and the cohomological form, both with proofs; local triviality; comparison with the 1992 paper read in full; Q9 | | handed-in |
+| T-05 | Novelty search for E1 and Proposition U | Search terms, sources opened, what each says; Holm's thesis, Grädel and Pakusa 2019, Dawar and others 2013 | | handed-in |
 | T-06 | The kernel and cokernel table beyond the two-element field | A conjectured table for $\mathbb{Z}_p$, $\mathbb{Z}_{p^k}$, finite abelian groups, with evidence; the place of Lichter 2023 | T-04 | open |
 
 ## Team H: hypercubes
 
 | ID | Issue | The hand-in must contain | Needs | Status |
 | --- | --- | --- | --- | --- |
-| H-01 | Read Pago 2023 in full | Statement sheet: Defs 6, 8, 9, 17, 19; Thms 1, 2, 31, 67, 75; the open questions with their dependencies | | audited-pass (six minor defects; corrections in run 18) |
+| H-01 | Read Pago 2023 in full | Statement sheet: Defs 6, 8, 9, 17, 19; Thms 1, 2, 31, 67, 75; the open questions with their dependencies | | audited-pass; sheet corrected in run 18 |
 | H-02 | Subgroups of small index in the symmetric and hyperoctahedral groups | Precise statements with sources; what a polynomial orbit allows over $Q_n$ | H-01 | running |
 | H-03 | Computation over small hypercubes | For $n\le 5$: orbits of vectors of the edge space, invariant subspaces, fan-in dimension of symmetric XOR-circuits; script and log in `checks/` | H-01 | running |
 | H-04 | Rank the open questions | A proposal for gate 1 with reasons | H-01 to H-03 | open |
@@ -43,7 +43,7 @@ Every hand-in goes to `ledger/` in the format of `ledger/README.md`.
 | S-02 | Schaefer's classes under symmetric solvers | Statements with proofs or with sources read in full | | handed-in |
 | S-03 | The symmetric Rice question | A query model for FPC analysts, examples, then a proof or a counterexample (Q7) | S-02 | open |
 | S-04 | Operations in place of selectors | Polymorphisms and the adjoint triple; Börner and others 2009 read in full | S-01 | open |
-| S-05 | Name-parametric terms | A calculus sketch with names and finite sets, the free theorem, a comparison with CPT (Q8); Beeri, Milo, Ta-Shma 1996; Bojańczyk and others 2013; Buneman and others 1995 | | running |
+| S-05 | Name-parametric terms | A calculus sketch with names and finite sets, the free theorem, a comparison with CPT (Q8); Beeri, Milo, Ta-Shma 1996; Bojańczyk and others 2013; Buneman and others 1995 | | handed-in |
 
 ## Team L: Lean
 
@@ -102,6 +102,9 @@ The first four runs are T-01, H-01, A-01 and Z-01.
   - At a gate only the gated lines stop. The other lines keep running.
   - Lean library: package `complexity-trails`, root namespace `ComplexityTrails`.
   - Licence of the Lean library: Apache 2.0. To be applied by L-02.
+- **Ruling on the `Run` line of hand-ins.** `ledger/README.md` asks for the model
+  family; `CLAUDE.md` rule 10 bans model names in documents. A hand-in points to its
+  role file ("as set in `.claude/agents/<role>.md`") and names nothing more.
 
 ## Run log, block 1 (burst; 60 runs planned, not a hard limit by the owner's word of 7 Dec)
 
@@ -117,16 +120,16 @@ Builder, scout, formalizer and auditor runs count. Hand-ins are in `ledger/`.
 | 6 | H-01 | auditor | `2026-12-07-H-01-auditor-1.md` | pass, six minor defects |
 | 7 | A-01 | auditor | `2026-12-07-A-01-auditor-1.md` | pass, minor defects; part 3 a correct sketch; gap found in the proof of Thm 40 of the source |
 | 8 | Z-01 | auditor | `2026-12-07-Z-01-auditor-1.md` | fail: B-002 pass, B-003 and B-004 fail |
-| 9 | T-04 | builder | | running |
-| 10 | T-05 | scout | | running |
+| 9 | T-04 | builder | `2026-12-07-T-04-builder-1.md` | derived, sourced, computed; three corrections to E1; audit pending |
+| 10 | T-05 | scout | `2026-12-07-T-05-scout-1.md` | sourced; the decision half of Proposition U found in substance in Bodirsky and Rydval; audit pending |
 | 11 | A-02 | scout | `2026-12-07-A-02-scout-1.md` | sourced (conference version and an authors' copy), part 4 derived; audit pending |
 | 12 | S-01 | builder | `2026-12-07-S-01-builder-1.md` | derived; four corrections to the record; audit pending |
 | 13 | S-02 | scout | `2026-12-07-S-02-scout-1.md` | derived on sourced statements; five corrections to E5; audit pending |
-| 14 | S-05 | builder | | running |
+| 14 | S-05 | builder | `2026-12-07-S-05-builder-1.md` | derived and sourced; two source copies of unknown origin; audit pending |
 | 15 | L-01 | formalizer | `2026-12-07-L-01-formalizer-1.md` | checked (build); audit pending |
 | 16 | L-01 | auditor | | stopped by the chair at 01:10 to save the window; resumed 01:42 |
 | 17 | T-01 | scout, second run | | rework after the failed audit; running |
-| 18 | H-01 | scout, second run | | corrections after the passed audit; running |
+| 18 | H-01 | scout, second run | `2026-12-07-H-01-scout-2.md` | all six defects corrected; audited remarks added; merged |
 | 19 | H-02 | scout | | running |
 | 20 | H-03 | builder | | running |
 | 21 | A-02 | auditor | | running |
@@ -136,6 +139,9 @@ Builder, scout, formalizer and auditor runs count. Hand-ins are in `ledger/`.
 | 25 | S-01 | auditor | | running |
 | 26 | S-02 | auditor | | running |
 | 27 | A-06 | builder | | running |
+| 28 | T-04 | auditor | | running |
+| 29 | T-05 | auditor | | running |
+| 30 | S-05 | auditor | | running |
 
 Runs 7 to 10, 12 to 14 were cut off by the five-hour usage window at about 01:12 and
 resumed from their saved state at 01:42.
