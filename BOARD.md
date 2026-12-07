@@ -31,7 +31,7 @@ Every hand-in goes to `ledger/` in the format of `ledger/README.md`.
 | ID | Issue | The hand-in must contain | Needs | Status |
 | --- | --- | --- | --- | --- |
 | A-01 | Read Dawar, Richerby, Rossman 2008 in full | The algorithm restated as a computation of the class by flip-invariant sets; where the order is used | | audited-pass; corrected in run 23; part 3 now written as proofs, their audit running (run 34) |
-| A-02 | Read Pakusa, Schalthöfer, Selman 2018 and Abu Zaid and others 2014 | What a preorder with small classes pays for; the view by dynamic programming over subsets | | handed-in |
+| A-02 | Read Pakusa, Schalthöfer, Selman 2018 and Abu Zaid and others 2014 | What a preorder with small classes pays for; the view by dynamic programming over subsets | | audited-fail (1); rework running (run 38); defects in `2026-12-07-A-02-auditor-1.md` |
 | A-03 | Unique-solution systems without an order | A choiceless algorithm, or the reason the known methods fail (Q3) | A-02, T-02 | open |
 | A-04 | CFI over hypercubes by dynamic programming over subsets of directions | An algorithm, or an obstruction | A-01, H-01 | running |
 
@@ -132,7 +132,7 @@ Builder, scout, formalizer and auditor runs count. Hand-ins are in `ledger/`.
 | 18 | H-01 | scout, second run | `2026-12-07-H-01-scout-2.md` | all six defects corrected; audited remarks added; merged |
 | 19 | H-02 | scout | `2026-12-07-H-02-scout-1.md` | sourced (parts 1, 2), derived (part 3); audit pending |
 | 20 | H-03 | builder | | running |
-| 21 | A-02 | auditor | | running |
+| 21 | A-02 | auditor | `2026-12-07-A-02-auditor-1.md` | fail: statements transcribed correctly; a count off by one, an entry bound false, part 4 fails, part 5 unclear |
 | 22 | Z-01 | scout, second run | `2026-12-07-Z-01-scout-2.md` | entries reworked, template revised, B-001 in the revised form; second audit pending |
 | 23 | A-01 | scout, second run | `2026-12-07-A-01-scout-2.md` | defects corrected; part 3 written as proofs; agrees that Thm 40 has a gap |
 | 24 | A-04 | builder | | running |
@@ -149,6 +149,7 @@ Builder, scout, formalizer and auditor runs count. Hand-ins are in `ledger/`.
 | 35 | H-05 | builder | | running |
 | 36 | L-01 | auditor, second audit | | running |
 | 37 | H-02 | auditor | | running |
+| 38 | A-02 | scout, second run | | rework after the failed audit; running |
 
 Runs 7 to 10, 12 to 14 were cut off by the five-hour usage window at about 01:12 and
 resumed from their saved state at 01:42.
