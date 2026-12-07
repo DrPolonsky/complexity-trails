@@ -1,0 +1,615 @@
+== PSS  Pakusa-Schalthoefer-Selman-2018-definability-CFI-CPT-TOCL19-published-ACM.pdf  (27 pages)
+  [hypercube] 0 hit(s)
+  [cube] 0 hit(s)
+  [subcube] 0 hit(s)
+  [n-cube] 0 hit(s)
+  [Hamming] 0 hit(s)
+  [vertex-transitive] 0 hit(s)
+  [vertex transitive] 0 hit(s)
+  [Cayley] 0 hit(s)
+  [grid] 0 hit(s)
+  [torus] 0 hit(s)
+  [product graph] 0 hit(s)
+  [logarithmic degree] 0 hit(s)
+  [degree log] 0 hit(s)
+  [log |V|] 2 hit(s)
+     p6: . A graph has colour classes of logarithmic size if |Ci|≤log|V| for all colour classesCi. In the remainder of this sec
+     p8: ) such that the size of each colour class is bounded by log |V |. The CFI-query over K is definable in Choiceless Polynomial
+  [logarithmic size] 7 hit(s)
+     p1: of the CFI- query derived from graphs with colour classes of logarithmic size, instead of colour class size one. Second, weconsider the CFI
+     p4: an from linearly orderedgraphstographswithcolourclassesoflogarithmicsize,thatisgraphswithabuilt-intotal preorder  on the univers
+     p6: r that  induces on the colour classes. A graph has colour classes of logarithmic size if |Ci|≤log|V| for all colour classesCi.
+     p7: v computed. 5 GRAPHSWITHCOLOURCLASSESOFLOGARITHMICSIZE ThealgorithmfromDawaretal.(2008)processestheCFI-graphacc
+     p11: ysetsand |Ci| many vertices for some colour class Ci of logarithmic size. Furthermore, there are also at most 2|Ci| many new
+     p11: E The techniques used for graphs with colour classes of logarithmic size can be further refined for classes of graphs that do no
+     p26: ry in Choiceless Polynomial Time to graphswithcolourclassesoflogarithmicsizeandgraphclasseswherethemaximaldegreeislinear. In the latter c
+  [polylog] 0 hit(s)
+  [sufficiently large] 0 hit(s)
+  [exponential size] 1 hit(s)
+     p4: mplete isomorphism class of a given CFI-graph—a class of exponential size—as a sufociently small hereditarily finite set over the
+  [large enough] 2 hit(s)
+     p12: W.Pakusaetal. the CFI-graphs are large enough to permit considering all subsets of V, because for the vertex v
+     p26: ase, CPT over sets of bounded rank sufoces, which illustrates that on large enough input structures, the full power of CPT is not exhausted eve
+  [padding] 3 hit(s)
+     p3: alsodefinableinCPT. —Onstructureswithsufocientlylargepadding,CPTcapturesPtime(Blassetal.2002;Laubner 2011). Th
+     p4: n be expressed in CPT if the graphs come with a suitable padding, which makes it possible to define all linear orders on the input
+     p4: estion whether CPT can also define the CFI-query without padding. Byusingaveryelegantconstruction, Dawar et al. (2008)
+  [linear maximal degree] 2 hit(s)
+     p1: cts can decide the CFI-query over complete graphs, which have linear maximal degree. From a broader perspective, this generalises a result by Bla
+     p11: the proof of Theorem 5.1. 6 CLASSESOFUNORDEREDGRAPHSWITHLINEARMAXIMALDEGREE The techniques used for graphs with colour classes of l
+  [maximal degree] 8 hit(s)
+     p1: Second, weconsider the CFI-query over graph classes where the maximal degree is linear in the size of the graphs. For the latter, we estab
+     p1: decide the CFI-query over complete graphs, which have linear maximal degree. From a broader perspective, this generalises a result by Bla
+     p4: the CFI-query over classes of unordered graphs where the maximal degree is linear is CPT-definable using only sets of constant r
+     p11: oof of Theorem 5.1. 6 CLASSESOFUNORDEREDGRAPHSWITHLINEARMAXIMALDEGREE The techniques used for graphs with colour classes of l
+     p11: classes of graphs that do not possess any order, but where the maximal degree is linear in the size of the graph. Note that this impl
+     p11: em 6.1. For every k ∈ N, the CFI-query over the graphs G = (V,E) with maximal degree ≥ |V| is definable in CPT using only sets of constant r
+     p12: idering all subsets of V, because for the vertex v with maximal degree, eachvX corresponds to a subset ofv’s ≥ |V| many neighbours.
+     p26: graphswithcolourclassesoflogarithmicsizeandgraphclasseswherethemaximaldegreeislinear. In the latter case, CPT over sets of bounded rank s
+  [large degree] 0 hit(s)
+  [vertex of degree] 2 hit(s)
+     p4: If the underlying graph over n vertices has at least one vertex of degree n, then the associated n
+     p13: he parity of |x| can be extracted. Lemma6.8. IfG hasavertexofdegree ≥ |V|,thenνT canbeconstructedinChoicelessPolynomial
+  [colour classes of] 8 hit(s)
+     p1: man to the variant of the CFI- query derived from graphs with colour classes of logarithmic size, instead of colour class size one. Second, w
+     p3: counting, if the CFI- graphs are preordered with colour classes of size two (Dawar et al. 2008). —CPTcapturesPtimeonstr
+     p4: erby, and Rossman from linearly orderedgraphstographswithcolourclassesoflogarithmicsize,thatisgraphswithabuilt-intotal preorder 
+     p4: f linearly ordered graphs appears as the special case of colour classes of size one. Our procedure is based on the insight that it
+     p6: linear order that  induces on the colour classes. A graph has colour classes of logarithmic size if |Ci|≤log|V| for all colour classesCi
+     p7: an be v computed. 5 GRAPHSWITHCOLOURCLASSESOFLOGARITHMICSIZE ThealgorithmfromDawaretal.(2008)processes
+     p11: LINEARMAXIMALDEGREE The techniques used for graphs with colour classes of logarithmic size can be further refined for classes of
+     p26: for the CFI-query in Choiceless Polynomial Time to graphswithcolourclassesoflogarithmicsizeandgraphclasseswherethemaximaldegreeislinear.
+  [unordered] 5 hit(s)
+     p4: plete graphs and show that the CFI-query over classes of unordered graphs where the maximal degree is linear is CPT-definable
+     p11: completes the proof of Theorem 5.1. 6 CLASSESOFUNORDEREDGRAPHSWITHLINEARMAXIMALDEGREE The techniques used for gr
+     p11: ing the preorder. The set of these subsets can be defined in CPT. For unordered graphs, CPTcannotdistinguishbetweenanytwoequallysizedsu
+     p14: press the CFI-query over ordered complete graphs (the same result for unordered complete graphs follows immediately). Our p
+     p26: Y. Gurevich, and S. Shelah. 2002. On polynomial time computation over unordered structures. J. Symb. Logic 67, 3 (2002), 1093–1125.
+  [general graphs] 2 hit(s)
+     p1: I-query is CPT-definable. However, definability of the CFI-query over general graphs remains open. Our first contribution generalises the result
+     p3: Mostimportantly,itisopenwhethertheCai-Fürer-Immermanproblemovergeneralgraphscan be expressed in Choiceless Polynomial Time. Since the
+  [arbitrary graphs] 1 hit(s)
+     p26: ur classes. Clearly, a CPT procedure for the CFI-query over arbitrary graphs remains desirable. Especially since graphclasseswithvertices
+  [remains open] 1 hit(s)
+     p1: e. However, definability of the CFI-query over general graphs remains open. Our first contribution generalises the result by Dawar, Ric
+  [is open] 2 hit(s)
+     p3: itnessaseparationfrompolynomialtime. Mostimportantly,itisopenwhethertheCai-Fürer-Immermanproblemovergeneralgraphscan b
+     p3: expressed in Choiceless Poly- nomialTime.Inparticular,itisopenwhetherCPTcandefinetheisomorphismproblemforgraphs of boun
+  [still open] 1 hit(s)
+     p2: ch extension is Rank Logic, proposed by Dawar etal.(2009).ItisstillopenwhethercertainvariantsofRankLogic(GrädelandPakusa2015)capture
+  [open question] 1 hit(s)
+     p4: tion of CPT and FP+C. However, it remained a challenging open question whether CPT can also define the CFI-query without paddin
+  [open problem] 0 hit(s)
+  [three-regular] 3 hit(s)
+     p3: articularly when applying their construction to ordered, three-regular graphs. The effect is that the resulting CFI-graphs are also three-re
+     p3: -regular graphs. The effect is that the resulting CFI-graphs are also three-regular andhavecolourclasssizefour(dependingontheexactconstructi
+     p26: swithbounded degree, especially the possibly simpler case of three-regular graphs, appear to be an important benchmarkforthegeneral cas
+  [cubic] 0 hit(s)
+  [bounded degree] 3 hit(s)
+     p3: openwhetherCPTcandefinetheisomorphismproblemforgraphs of bounded degree or solve linear equation systems over finite fields. For both of thes
+     p3: othatitcannotdecidetheisomorphismproblem for graphs with bounded degree and bounded colour class size, though there are efocient isomor-
+     p26: phclasseswithverticesoflarge(linear)degreearealreadycovered,graphswithbounded degree, especially the possibly simpler case of three-regular graphs, appear
+  [halving] 0 hit(s)
+  [halves] 0 hit(s)
+  [parallel] 2 hit(s)
+     p2: an arbitrary vertex” are not possible. Instead, CPT performs parallel computations on possibly nested, logically definable sets ove
+     p7: uldrequirecomputingalltheassignmentsoflabels e0 ande1 in parallel and hence involve exponentially many sets, violating the polynomial r
+  [torsor] 0 hit(s)
+  [union over] 0 hit(s)
+  [all splits] 0 hit(s)
+  [all decompositions] 0 hit(s)
+  [all possible decompositions] 0 hit(s)
+  [any decomposition] 0 hit(s)
+  [for some (all)] 1 hit(s)
+     p12: ˜T andνM =Bw,N(ν(N,w)) andνM = Bw,N(ν(N,w)) for some (all) N ⊆ V,w ∈ V such that N {w} = M. So,
+  [dynamic programming] 0 hit(s)
+  [subsets of V] 3 hit(s)
+     p12: the CFI-graphs are large enough to permit considering all subsets of V, because for the vertex v with maximal degree, eachvX c
+     p12: v v of τ are encoded. With access to all subsets of V, these sequences can be replaced by all sets of v
+     p12: ˜ τ andτ containing an even number ofτ . Working with subsets ofV allows to circumvent the v v
+
+== SCH  Schalthoefer-2019-PhD-thesis-choiceless-computation-and-logic-RWTH-780280.pdf  (182 pages)
+  [hypercube] 0 hit(s)
+  [cube] 0 hit(s)
+  [subcube] 0 hit(s)
+  [n-cube] 0 hit(s)
+  [Hamming] 0 hit(s)
+  [vertex-transitive] 0 hit(s)
+  [vertex transitive] 0 hit(s)
+  [Cayley] 0 hit(s)
+  [grid] 0 hit(s)
+  [torus] 1 hit(s)
+     p163: 0 r can be translated to r using t . The new guard t for s and ϕ should include
+  [product graph] 0 hit(s)
+  [logarithmic degree] 0 hit(s)
+  [degree log] 0 hit(s)
+  [log |V|] 0 hit(s)
+  [logarithmic size] 27 hit(s)
+     p3: nability result to preordered graphs with colour classes of logarithmic size, as well as graph classes where the CFI construction yields
+     p8: 88 5.3 Graphs with colour classes of logarithmic size . . . . . . . . . . 90 5.4 CFI ove
+     p13: technique to a capturing result on substructures of logarithmic size. Nevertheless, the method itself is based on a tech
+     p35: o the case where the underlying structure is of polylogarithmic size. In Section 4.1.1, we elaborate on the connection b
+     p66: ructure where the underlying structure is of polylogarithmic size. This connects the open questions about capturing on
+     p90: rategies in that way. 5.3 Graphs with colour classes of logarithmic size Ourfirst definability result generalises the result fro
+     p91: 5.3 Graphs with colour classes of logarithmic size the first colour class C , and obtain sets µ an
+     p93: 5.3 Graphs with colour classes of logarithmic size Our aim is to assign labels to certai
+     p95: 5.3 Graphs with colour classes of logarithmic size Definition 5.11. Let U,W ∈ W, v ∈ V \W, T ⊆ V and |
+     p97: W+v |Ci| many vertices for some colour class Ci of logarithmic size. Furthermore, there |C |
+     p97: The techniques used for graphs with colour classes of logarithmic size can be further refined for classes of graphs that
+     p97: ty as the special case of a single colour class of logarithmic size. However, we can modify the construction in a w
+     p98: ordered graphs, and hence not for colour classes of logarithmic size. Moreover, this result further characterises the
+     p122: ver preordered graphs with colour classes of logarithmic size, as well as over graph classes with vertices of
+     p126: discard the time bound and allow sets with a transitive closure of logarithmic size. The problem is that the size of the transitive closure is
+     p126: d actually have to represent logarithmically many numbers of logarithmic size. Unless Logspace = NC2, this should not be possible.
+     p126: The central question is thus what it means that a set is of logarithmic size. Even though choiceless computation is supposed to be invari
+     p126: constantly many atoms at once. With this reasoning, a set of logarithmic size is actually a set whose transitive closure is bounded by a c
+     p126: ements of the input structure. The assumption that a set of logarithmic size can only contain constantly many atoms does not take into ac
+     p127: eans iteration and recursion over hereditarily finite sets of logarithmic size, where the size of each atom is derived from its representati
+     p129: gorithms can represent constantly many objects of logarithmic size. So it allows to define sets with a constant bound
+     p142: t can be represented in logarithmic space corresponds to a set with a logarithmic size annotation. Counting In CPT, the value of a term Card
+     p152: t the stages of iteration terms have to be sets of logarithmic size. Accordingly, Trippe’s construction only covers the case where
+     p152: every element of the interpreted structure satisfies a logarithmic size bound. Proof. We proceed by induction on the DTC-f
+     p154: y finite objects in mind. To show that values with a logarithmic size annotation only need logarithmic space on a Turing m
+     p174: ted structure is a set whose elements are not necessarily of logarithmic size, so they can in general not occur as the stages of an iteration
+     p175: .5 Conclusion equivalence classes of tuples should be sets of logarithmic size. A starting point may be to allow STC-formulae as guards in t
+  [polylog] 2 hit(s)
+     p35: ce to the case where the underlying structure is of polylogarithmic size. In Section 4.1.1, we elaborate on the
+     p66: d structure where the underlying structure is of polylogarithmic size. This connects the open questions about capturing on
+  [sufficiently large] 7 hit(s)
+     p15: Secondly, we show that, whenever the CFIgraphs are sufficiently large compared to the underlying graphs, CPT can define t
+     p16: ngths of CPT: CLogspace captures Logspace on structures with sufficiently large padding. We conclude that our formalism is a reasonable notion of
+     p34: es Ptime on that class. But for structures with sufficiently large padding (i.e. u! < n), already CPT− can define
+     p39: proof technique, see Section 5.2. Since, for sufficiently large structures over the empty signature, the structures
+     p69: Without the number sort, one-dimensional PIL would have to create a sufficiently large linear order. But, since it cannot create new elements, it would have
+     p84: sible for any class of underlying graphs where at least one vertex of sufficiently large degree is present. Both the procedure for linea
+     p106: d ∈ F and d ∈/ F for every d 6= d ∈ D. D is a sufficiently large set of edges that are flipped by exactly one of the
+  [exponential size] 5 hit(s)
+     p34: necessary. Later they could also prove that padding of exponential size suffices to define the Cai-Furer-Immerman¨
+     p34: The result about the Cai-Furer-Imme¨ rman query with padding of exponential size makes use of the particular structure of the qu
+     p34: a more general capturing result for padded structures with padding of exponential size: For every c ∈ N, CPT captures Ptime on the class of padded structure
+     p83: Shelah [14], concerns the CFI query with padding of exponential size. For the case without padding, Dawar, Richerby and
+     p84: argued above, this is possible for CFI graphs of exponential size. All in all, we show in Section 5.4 that for every
+  [large enough] 1 hit(s)
+     p26: steps in fixed-point iterations. If that padding is large enough, it can be possible to define the set of all linear orders on the org
+  [padding] 30 hit(s)
+     p12: f the input structure. This can be exploited by padding structures with irrelevant elements. More precisely,
+     p13: Logics in the classical sense, such as FP C, do not benefit from padding. This is the case because the additional elements o
+     p13: . Accordingly, Blass, Gurevich and Shelah [14] used padding arguments of that kind to show the first separation of
+     p13: With a more complex construction, Laubner [47] extended the padding technique to a capturing result on substructures of
+     p16: pace captures Logspace on structures with sufficiently large padding. We conclude that our formalism is a reasonable notion of Ch
+     p26: t structure can influence evaluation of formulae. So padding a structure with irrelevant elements can, for instan
+     p26: stance, allow more iteration steps in fixed-point iterations. If that padding is large enough, it can be possible to define the se
+     p34: Ptime on that class. But for structures with sufficiently large padding (i.e. u! < n), already CPT− can define all line
+     p34: eed necessary. Later they could also prove that padding of exponential size suffices to define the Cai-
+     p34: + padding results can separate CPT from FP C is that the pebble games used to
+     p34: show lower bounds for FP C are not affected by padding. Note that the separation from whilenewPtime [
+     p34: The result about the Cai-Furer-Imme¨ rman query with padding of exponential size makes use of the particular
+     p34: a more general capturing result for padded structures with padding of exponential size: For every c ∈ N, CPT captu
+     p35: ince that algorithm runs in time 2O(n), exponential padding suffices. The question whether the same is possible
+     p35: ohe [26] raise the question whether the size of the padding can be improved further, for instance to the case w
+     p36: + separation of CPT from FP C without padding. For 3-multipedes, the question whether the i
+     p37: [14] requires padded structures. The version without padding was studied by Dawar, Richerby and Rossman [23], wh
+     p37: lt constitutes another separation from FP C without padding. Moreover, their techniques provide new insight into the strengths of
+     p38: Lower bounds As can be inferred from the existence of padding arguments, as well as the more elaborate definab
+     p73: Moreover, to see that the inclusion is strict we apply a standard padding argument. It is easy to see that also in the absen
+     p83: revich and Shelah [14], concerns the CFI query with padding of exponential size. For the case without padding,
+     p83: the CFI query with padding of exponential size. For the case without padding, Dawar, Richerby and Rossman [23] proved that CPT c
+     p122: incomparable. Similarly to padding constructions, our results depend on the size of the input
+     p133: reful analysis of the proof shows that it survives in the presence of padding, so the query is not purple -definable on padded struc
+     p148: 6 Choiceless Logarithmic Space padding argument, which demonstrates that CLogspace has a similar advantage
+     p166: Asignificant strength of CPT is that it benefits from padding of the input structure. More precisely, CPT capt
+     p166: pturing result for structures with (even larger) padding for CLogspace. In particular, this result separa
+     p171: Though this already illustrates that CLogspace benefits from padding whereas BDTCdoes not, this particular separation c
+     p172: + from padding, i.e. the proof that the Cai-Furer-Immerman¨ query is no
+     p172: not FP C- definable survives in the presence of padding. But the CFI query is computable 172
+  [linear maximal degree] 6 hit(s)
+     p8: . . 90 5.4 CFI over graph classes with linear maximal degree . . . . . . . . 97 5.5 CPTover tu
+     p97: 5.4 CFI over graph classes with linear maximal degree
+     p97: of of Theorem 5.1. 5.4 CFI over graph classes with linear maximal degree The techniques used for graphs with colour classes
+     p99: 5.4 CFI over graph classes with linear maximal degree according to all vertices vX ∈ v∗ in parallel agai
+     p101: 5.4 CFI over graph classes with linear maximal degree All in all we have established that, over all gra
+     p101: All in all we have established that, over all graph classes with linear maximal degree, the CFI query is definable in CPT using only sets of bounded rank. W
+  [maximal degree] 8 hit(s)
+     p8: 90 5.4 CFI over graph classes with linear maximal degree . . . . . . . . 97 5.5 CPTover tu
+     p97: 5.4 CFI over graph classes with linear maximal degree
+     p97: heorem 5.1. 5.4 CFI over graph classes with linear maximal degree The techniques used for graphs with colour classes
+     p97: ed for classes of graphs that do not possess any order, but where the maximal degree is bounded from below by a linear function. Aga
+     p98: CFI query over the class of graphs G = (V,E) with maximal degree ≥ |V| is definable in CPT activating only sets of constant rank
+     p99: 5.4 CFI over graph classes with linear maximal degree according to all vertices vX ∈ v∗ in parallel agai
+     p101: 5.4 CFI over graph classes with linear maximal degree All in all we have established that, over all gra
+     p101: l in all we have established that, over all graph classes with linear maximal degree, the CFI query is definable in CPT using only sets of bounded rank. W
+  [large degree] 8 hit(s)
+     p84: graphs where at least one vertex of sufficiently large degree is present. Both the procedure for linearly ord
+     p84: for every class of graphs possessing a vertex of large degree, CPT can define the CFI query using only sets of
+     p84: aim is to show that the CFI query over graphs of large degree, which is definable in CPTwith bounded rank, cann
+     p85: our property to show that, even over graphs of large degree, the CFI query cannot be defined in CPT
+     p97: never the underlying graph possesses a vertex v of large degree (say |V| for some constant k),
+     p103: inition, let us come back to CFI graphs over graphs of large degree. For simplicity, we consider complete graphs now. So l
+     p122: well as over graph classes with vertices of large degree, we established CPT-definability. In the latter case, the CFI query i
+     p122: cannot define the CFI query over graphs with large degree. Recall that, as shown in Chapter 4, congrue
+  [vertex of degree] 1 hit(s)
+     p100: |V | graph G where G has a vertex of degree ≥ k . e
+  [colour classes of] 9 hit(s)
+     p3: eralise their definability result to preordered graphs with colour classes of logarithmic size, as well as graph classes where the CFI co
+     p8: . . . . . . . . 88 5.3 Graphs with colour classes of logarithmic size . . . . . . . . . . 90
+     p90: ferring winning strategies in that way. 5.3 Graphs with colour classes of logarithmic size Ourfirst definability result generalis
+     p91: 5.3 Graphs with colour classes of logarithmic size the first colour class C , and ob
+     p93: 5.3 Graphs with colour classes of logarithmic size Our aim is to assign
+     p95: 5.3 Graphs with colour classes of logarithmic size Definition 5.11. Let U,W ∈ W, v ∈
+     p97: degree The techniques used for graphs with colour classes of logarithmic size can be further refined for classe
+     p98: Polynomial Time ordered graphs, and hence not for colour classes of logarithmic size. Moreover, this result further c
+     p122: . For CFI graphs over preordered graphs with colour classes of logarithmic size, as well as over graph classes with vertices of
+  [unordered] 10 hit(s)
+     p10: s all Ptime- properties of unordered structures: It cannot define whether a structure is of
+     p36: structures. The encodings considered in [14] use the elements of an unordered set to index the rows and columns of a matrix
+     p36: goal of analysing the expressive power of CPT on unordered structures. It is shown that for matrices
+     p84: Asimilar idea justifies the side note in [23] that the CFI query over unordered complete graphs is CPT-definable as well. For eve
+     p90: now need to define objects representing the parity of subsets of the unordered colour classes. So, instead of the sets µ , µe describe
+     p104: over ordered complete graphs (the same result for unordered complete graphs follows immediately). Our proof
+     p129: Both DTC and STC, however, fail to define Even on unordered structures. In the variant with counting (which is defined
+     p129: logics are necessary to capture Logspace on classes of unordered structures. 6.1.2 Choiceless computation over bou
+     p178: “On polynomial time computations over unordered structures”, 2005. [13] Andreas Blass, Yuri
+     p178: h. On polynomial time computation over unordered structures. The Journal of Symbolic Logic, 67(3),
+  [general graphs] 2 hit(s)
+     p35: The question whether the query is still definable on general graphs was answered positively by Anderson, Dawar and Holm
+     p176: over linearly ordered graphs, and finally over general graphs, is CLogspace-definable as well. The known CPT-algorithm for the
+  [arbitrary graphs] 0 hit(s)
+  [remains open] 5 hit(s)
+     p14: proved that BDTC does not capture Logspace. So it remains open how choiceless computation can be used to constru
+     p61: ormal forms can be characterised syntactically, it remains open whether there are more natural syntactic criteria
+     p61: y proofs. The question if such a definition exists remains open. Exploration of different characterisations of C
+     p67: equivalent to the full PIL-program. It remains open whether the inclusion is strict, that is, whether the restriction
+     p175: recursion by the number of free variables in “Atoms.ϕ”-terms. But it remains open whetherthis intuition can be turned into a formal argument. I
+  [is open] 4 hit(s)
+     p35: whether the same is possible for general structures is open. Gr¨adel and Grohe [26] raise the question whether
+     p122: two fragments of CPTover general structures is open. In particular, it is still possible that they are
+     p174: permitting formulae from the previous stage in any term “Atoms.ϕ”. It is open whether these extensions lead to greater expressive power, o
+     p175: Reingold algorithm (see [58]) is based on the recursion operator. It is open whether this step, or even the whole algorithm, can be simula
+  [still open] 3 hit(s)
+     p33: P and FP C (shown by Anderson and Dawar [5]), it is still open whether there is a circuit model equivalent to CPT.
+     p83: to be definable in CPT, whereas the general case is still open. To make that statement precise, we start with so
+     p173: sical sense, in particular LREC. It is, however, still open whether CLogspace is closed under interpretations, a
+  [open question] 8 hit(s)
+     p3: Choiceless computation emerged as an approach to the fundamental open question in descriptive complexity theory: Is there a logic capturin
+     p9: Choiceless computation emerged as an approach to the fundamental open question in descriptive complexity: Is there a logic capturing Ptime?
+     p16: luated in logarithmic space. So, analogously to CPT, the big open question is whether CLogspace can express all queries in Logspace. As
+     p35: 1, we elaborate on the connection between these two open questions. +
+     p66: re is of polylogarithmic size. This connects the open questions about capturing on padded structures by Laubner
+     p165: e natural way to express it uses recursion formulae. It is an open question whether this is possible using only iteration terms. Note fu
+     p174: our definition of interpretations. Hence our first open question is whether CLogspace is closed under interpretations (with r
+     p175: Logspace may still be subject to modifications is the central open question about this logic: Can it express all queries computable
+  [open problem] 1 hit(s)
+     p178: [12] Andreas Blass and Yuri Gurevich. A quick update on the open problems in Blass-Gurevich-Shelah’s article “O
+  [three-regular] 0 hit(s)
+  [cubic] 0 hit(s)
+  [bounded degree] 2 hit(s)
+     p10: isomorphism problem is feasible on graph classes of bounded degree and of bounded
+     p165: laborate reduction to symmetric reachability over graphs with bounded degree and logarithmic diameter. These properties guarantee that eve
+  [halving] 0 hit(s)
+  [halves] 0 hit(s)
+  [parallel] 22 hit(s)
+     p11: rithms to process whole sets of indistinguishable elements in parallel. In other words, sets serve as the data structures of choicel
+     p11: via choiceless computation. This is where the limitations of parallel computation become apparent. Whenever a classical algorithm c
+     p11: nt. A sequence of such choices can quickly lead to exponentially many parallel computations. So a choiceless computation model for Ptime has
+     p11: ess computation model for Ptime has to restrict the amount of parallelism permitted. But then it is not clear whether the remaining
+     p12: a logic, isomorphism-invariance is maintained. Parallel computations are carried out by applying operations to
+     p12: all elements of a definable set at once. So the amount of parallelism is measured in terms of the complexity of th
+     p37: this makes it possible to perform a large number of parallel computations on these sets without violating the po
+     p37: property that multiple operations can be applied in parallel within the polynomial bound. It is easy to see t
+     p40: s assigning sets to variables, and, most importantly, parallel execution of a program for all members of a set as we
+     p40: for all members of a set as well as iteration of programs. Parallel execution aims to cure the syntactic deficiency of ch
+     p40: of them at once. Later versions of CPT can simulate parallel computation by recursive manipu- lations of a single
+     p40: manipu- lations of a single set. Still, the amount of parallelism, or equivalently the size of the sets defined, has
+     p84: class is small enough to treat all of its subsets in parallel. This is possible whenever the size of every colo
+     p87: approach to CPT-formulae of replacing arbitrary choice by parallel “computation”. Ontheother hand, the CFI query can also
+     p94: W W decompositions U ]{v} and all vX ∈ v∗ in parallel. 94
+     p99: aximal degree according to all vertices vX ∈ v∗ in parallel again has the same result as the “correct”, but no
+     p127: llow for evaluating an iteration term for different initial values in parallel. Summing up, Choiceless Logspace in our sense means iteratio
+     p144: rations for polynomially many values in parallel. Definition 6.29 (Syntax of iteration t
+     p160: riginal CLogspace-term on all elements of that set in parallel. But this is only possible in CPT if the set of possible values of
+     p165: ugh the DAG induced by recursion formulae—can be evaluated in parallel. But this means that the stages of the iteration can contain
+     p166: set starts from all two-element linear orders in parallel, the resulting term defines all linear orders on
+     p179: Bibliography [20] Laszlo Csanky. Fast parallel matrix inversion algorithms. In 16th Annual
+  [torsor] 0 hit(s)
+  [union over] 0 hit(s)
+  [all splits] 0 hit(s)
+  [all decompositions] 1 hit(s)
+     p94: U+v U v U v for all decompositions of W as U ] {v}. It follows that P(y) = 0 for all y ∈ µW, so
+  [all possible decompositions] 0 hit(s)
+  [any decomposition] 1 hit(s)
+     p99: defined as the unique result of all replacements with respect to any decomposition of W as U ]{v}. Definition 5.18
+  [for some (all)] 1 hit(s)
+     p99: and λ =LX (λ ) and λ =LX (λ ) for some (all) U ⊆ V,v ∈ V such W v ,U U+v W
+  [dynamic programming] 0 hit(s)
+  [subsets of V] 4 hit(s)
+     p84: the CFI graph contains a gadget consisting of half the subsets of v’s neighbourhood.
+     p98: v ∈ T. We combine the τ and τe to define the parity of all subsets of V. v v
+     p98: v with an even number of τe . With access to all subsets of V , these sequences can be
+     p98: v v number of τe is even. Working with subsets of V allows to circumvent the nesting v
+
+== PAK  Pakusa-2015-PhD-thesis-linear-equation-systems-RWTH-Pakusa16.pdf  (181 pages)
+  [hypercube] 0 hit(s)
+  [cube] 0 hit(s)
+  [subcube] 0 hit(s)
+  [n-cube] 0 hit(s)
+  [Hamming] 0 hit(s)
+  [vertex-transitive] 0 hit(s)
+  [vertex transitive] 0 hit(s)
+  [Cayley] 0 hit(s)
+  [grid] 0 hit(s)
+  [torus] 0 hit(s)
+  [product graph] 0 hit(s)
+  [logarithmic degree] 0 hit(s)
+  [degree log] 0 hit(s)
+  [log |V|] 0 hit(s)
+  [logarithmic size] 0 hit(s)
+  [polylog] 0 hit(s)
+  [sufficiently large] 0 hit(s)
+  [exponential size] 3 hit(s)
+     p25: However, since these classes of equivalent terms are of exponential size, the crucial step is to find succinct representations wh
+     p119: ime (observe that the generated permutation group can be of exponential size), see [36, 60, 85]. The crucial step for deciding whether “σ ∈ Γ”
+     p159: witnessing isomorphisms Cs ⊆ O(A), which might be of exponential size, during our iterative construction of <
+  [large enough] 0 hit(s)
+  [padding] 0 hit(s)
+  [linear maximal degree] 0 hit(s)
+  [maximal degree] 0 hit(s)
+  [large degree] 0 hit(s)
+  [vertex of degree] 0 hit(s)
+  [colour classes of] 3 hit(s)
+     p26: up to sets Ai ⊆ A of ⪯-equivalent elements, which we call the colour classes of A. Moreover, for every such colour class A the stru
+     p145: eans that the auxiliary atoms a ∈ A belong to colour classes of size one (and on colour γ Φ
+     p151: all i ∈ [n]. As before, the classes Ai are called the colour classes of (A,⪯). Again one may think of the linear preor
+  [unordered] 20 hit(s)
+     p3: s, and modules, and also for certain interesting classes of unordered commutative rings, we obtain a reduction to cyclic groups.
+     p12: or, in other words, how can we reasonably identify the unordered structure A with an ordered structure (A,<)?
+     p12: obtain a unique string encoding enc(A) also for every (unordered) structure A (for example, one could just take the lexi
+     p15: Unfortunately it turns out that over general, that means unordered, structures, the fragment of polynomial time which is ca
+     p19: red by natural logical operators and methods over unordered structures. The solvability problem for linear eq
+     p20: ulas which are evaluated on abstract, and in particular unordered, structures is that algorithms can make arbitrary choic
+     p20: ibleineverylogical formalism which operates directly on unordered relational input structures in an isomorphism-invariant
+     p23: be ordered). Secondly, for the case of linear systems over unordered Abelian groups, rings, and modules, we obtain a transformation
+     p31: btain such partial capturing results also for classes of unordered structures. To see this, let us assume that L is a log
+     p41: ure. To stress this fact, we sometimes speak of unordered matrices. In contrast, we also consider matrice
+     p41: n respectively. Addition and multiplication of (unordered) matrices is defined as usual. Moreover, for an
+     p45: vability problem (under FP-reductions). For the unordered case, however, our reduction to cyclic group fails. Still, we
+     p45: m above. First of all, we can show that, in the unordered setting, the class of commutative rings and the
+     p45: mplete for the solvability problem, and for the unordered case we identify modules and commutative rings
+     p62: However, our reduction can obviously be applied also for such unordered commutative rings for which can defin
+     p91: thus has to express properties over S(∅) in pure unordered sets (which have a maximal amount of symmetries)
+     p118: In its very general form, it asks whether given an (unordered) set of permutations π1,...,πk ∈ Sym(Ω) over an (unordered) set
+     p118: (unordered) set of permutations π1,...,πk ∈ Sym(Ω) over an (unordered) set
+     p168: Choiceless Polynomial Time also when we start from unordered cubic graphs (and we think it would be a nice resul
+     p176: h, and S. Shelah. On polynomial time computation over unordered structures. Journal of Symbolic Logic, 67(3):1093–1125,
+  [general graphs] 0 hit(s)
+  [arbitrary graphs] 0 hit(s)
+  [remains open] 1 hit(s)
+     p170: ∗ that this is the case, and, in particular, it remains open whether FPR can express the solvability problem for
+  [is open] 9 hit(s)
+     p22: roduction fixed-point logic with counting and it is open whether it suffices to express all polynomial-ti
+     p23: r equation systems over all cyclic groups, but for which it is open whether it can also solve linear equation systems over all
+     p37: S-machines to polynomial resources (“time” and “space”). It is open whether Choiceless Polynomial Time captures polynomial time, that
+     p74: definability in fixed-point logic with (counting, rank) is open. We think that understanding this particular case seems
+     p78: nto FPR (as rank operators can solve linear equation systems), but it is open whether solvability logic is a strict fragment of r
+     p79: ns the relationship of FPS and FPR. Recall that it is open whether solvability logic is a strict fragment of rank logic, that is
+     p117: r Z4? In fact, a much simpler instance of this question is open as well: can ∗ FPR distinguish betwee
+     p119: games we can determine the winner in polynomial time (this is open for the variant for rank operators)? As a first step, it wo
+     p168: that the underlying graph was ordered. Actually it is open whether the CFI-query can be defined in Choiceless Polynomial Time
+  [still open] 2 hit(s)
+     p22: linear equation system over all finite fields [59], but it is still open whether rank logic can express the solvability o
+     p120: positive directions to explore. For example, it is still open whether rank logic (in its revised version) can exp
+  [open question] 19 hit(s)
+     p3: rate FPC from polynomial time. Our result further solves an open question of Blass, Gurevich, and Shelah: the isomorphism problem for
+     p15: other words, the Immerman-Vardi Theorem solves the main open question of descriptive complexity theory on the class of ordered
+     p22: fixed-point logic with counting). This solves an open question of Dawar and Holm and it also separates rank log
+     p22: truction. Our capturing result further solves an open question of Blass, Gurevich, and Shelah: the isomorphism problem
+     p22: As a consequence, our investigations are intimately linked to several open questions about these logics. For instance, we know that rank logic can solve
+     p24: stems reduces to the matrix rank problem), it is an open question whether a reduction in the other direction is possi
+     p30: this thesis, we want to give a precise definition for the main open question of descriptive complexity theory, that i
+     p58: not definable in a logic. Thus, it remains an interesting open question whether a logical reduction, from modules
+     p101: tors over different prime fields. This solves an open question by Dawar and Holm who asked whether for distinct
+     p122: Besides that, our result is a first step towards the significant open question of whether Choiceless Polynomial Time can expres
+     p141: ial-time queries. In these regards, the main open question is whether Choiceless Polynomial Time can expres
+     p143: Polynomial Time. In particular, our canonisation procedure solves an open question posed by Blass, Gurevich, and Shelah in [16, Question (5.12)]: the
+     p166: over the preceding corollary solves an open question of Blass, Gurevich, and Shelah [16, Qu
+     p167: class size. Hence, we think that the most interesting open question in this context is: Does CPT capture Ptime on classes
+     p169: mmarise our main contributions together with some important open questions, which can serve as subjects for (ongoing and) future rese
+     p170: stems over finite fields. Our main result solves an open question of Dawar and Holm by showing that these operators o
+     p170: s in the absence of counting. Of course, the main open question is whether the revised version of rank logic FPR∗ s
+     p170: less Polynomial Time. Of course, the most important open question is, whether Choiceless Polynomial Time can express
+     p171: structures with colour class size two. This also solved an open question of Blass, Gurevich, and Shelah: the isomorphism problem for
+  [open problem] 2 hit(s)
+     p26: of multipedes, our canonisation procedure solves an open problem posed by Blass, Gurevich, and Shelah in [16, Questi
+     p73: cal components. The two immediate open problems are as follows. First of all, it remains
+  [three-regular] 0 hit(s)
+  [cubic] 1 hit(s)
+     p168: s Polynomial Time also when we start from unordered cubic graphs (and we think it would be a nice result to p
+  [bounded degree] 5 hit(s)
+     p18: certain classes of structures, like on graphs with bounded degree, bounded colour class size, and so on, see [68]. Indeed, the
+     p19: not define the isomorphism problem on graphs with bounded degree and bounded colour class size, whereas the isomor
+     p119: ms for classes of graphs with bounded colour class size and bounded degree. Hence, if we make progress in understanding the logical me
+     p152: udes, for example, classes of graphs with bounded degree [37, 75] or classes with slowly growing treewidth [31, 74].
+     p168: Most importantly, this is the case for graphs with bounded degree. In general, a good benchmark for these classes is
+  [halving] 0 hit(s)
+  [halves] 0 hit(s)
+  [parallel] 12 hit(s)
+     p9: uch as time, space or the number of processors used in a parallel computation). Ideally, one tries to establish a precise
+     p21: es can manipulate higher-order states which model parallel executions. The rough idea is as follows: although
+     p21: ld proceed by considering all possible choices in parallel. Indeed, with unlimited resources, BGS-machin
+     p37: choice functions by using higher-order objects which model parallel computa- tions. The reasoning is as follows: although it is
+     p37: is possible to consider all choices for such elements x in parallel. Of course, in the end, the amount of parallelism has to be
+     p37: such elements x in parallel. Of course, in the end, the amount of parallelism has to be restricted in order to maintain polynomial-tim
+     p105: of the specific linear order and can thus be performed in parallel for each such order). Using this linear order on
+     p126: the set of variables V can be obtained by the parallel choice of a variable v ∈ V
+     p133: Hence, if we would make the substitution v ↦ α(v) in parallel for all α ∈ L, then we would obtain a single hyp
+     p133: Still, the set L is too large to make this substitution in parallel for all α ∈ L. Instead we use the decomposition
+     p133: i+1 by α(v) for α ∈ L(Ci+1) in parallel. With the same reasoning as above it follows tha
+     p180: ngs. M. Dekker, 1984. [78] P. McKenzie and S. Cook. The parallel complexity of abelian permutation group problems. SIA
+  [torsor] 2 hit(s)
+     p3: systems be captured by logical mechanisms (such as operators or quantifiers)? (II) Are there interesting classes of struct
+     p118: ion of rank logic like the (non-)uniformity of operators or the seemingly strong dependence on the kind of unde
+  [union over] 0 hit(s)
+  [all splits] 0 hit(s)
+  [all decompositions] 0 hit(s)
+  [all possible decompositions] 0 hit(s)
+  [any decomposition] 0 hit(s)
+  [for some (all)] 0 hit(s)
+  [dynamic programming] 0 hit(s)
+  [subsets of V] 0 hit(s)
+
+== PAGO21  Pago-2024-choiceless-computation-symmetry-limitations-arXiv2401.07147.pdf  (26 pages)
+  [hypercube] 31 hit(s)
+     p1: t compute a preorder with colour classes of logarithmic size in every hypercube. The reason is that such preorders have super-polyn
+     p1: unordered inputs. In other words, CFI on unordered hypercubes is a PTIME-problem which provably cannot be tackled with the
+     p2: a preorder with colour classes of logarithmic size in every hypercube. This can be seen – potentially – as a first s
+     p2: construction to any family of connected graphs, in particular also to hypercubes. Since CPT cannot define a sufÏciently fine p
+     p2: Since CPT cannot define a sufÏciently fine preorder in all hypercubes, and the CFI construc- tion preserves the hyp
+     p2: ubes, and the CFI construc- tion preserves the hypercube-structure, the algorithmic technique from [15] which heavily
+     p2: identify further hereditarily finite sets over hypercubes which are not CPT-definable. Technically,
+     p2: ze of certain hereditarily finite objects over hypercubes: For every n ∈ N, fix a h.f. object representing a
+     p2: t representing a preorder in the n-dimensional hypercube. If the colour classes of each preorder are of logar-
+     p2: preorder are of logar- ithmic size w.r.t. the hypercube, then the orbit size (w.r.t. the hypercube-automorphisms)
+     p2: ithmic size w.r.t. the hypercube, then the orbit size (w.r.t. the hypercube-automorphisms) of these h.f. objects grows sup
+     p2: in 2n, which is the size of the n-dimensional hypercube.
+     p3: the symmetries of hereditarily finite objects over hypercubes demonstrates its versatility and usefulness for the study of
+     p4: logarithmic size in the family of n-dimensional hypercubes has super-polynomial orbit size. From t
+     p4: From this it follows that such preorders are not CPT-definable in the hypercubes, regardless of how they are represented
+     p4: ▶Theorem 2. Let (H ) be the family of n-dimensional hypercubes. For each n ∈ N, fix
+     p4: ▶Corollary 3. There is no CPT-program that computes in every hypercube H a (h.f. set
+     p5: to a family of connected graphs, for example, to hypercubes. These are referred to as the underlying graphs. The construction
+     p5: can be checked that Theorem 2 not only holds for hypercubes but also for the CFI graphs obtained from them;
+     p5: of such preorders is much easier to show than on hypercubes. For instance, on complete graphs, it is
+     p6: hard CFI instances. In contrast, CFI on hypercubes is well-suited as a benchmark for CPT because
+     p6: Our lower bound is a first piece of evidence that the CFI problem on hypercubes is hard (and maybe even unsolvable) for
+     p6: that no sufÏciently large h.f. object over hypercubes has a polynomial orbit, then this could
+     p6: 4 Analysing orbits of hereditarily finite objects over hypercubes Let H =(V ,E ) be the n-dimensional hyp
+     p6: ubes Let H =(V ,E ) be the n-dimensional hypercube, i.e. V = {0,1}n, n n n
+     p6: ordered partitions of the n-dimensional hypercubes, (P ) . We aim for a lower bound on the orbit size of
+     p9: logarithmic size (compared to the size of the hypercube) and is also required in Theorem 13. The third
+     p25: st colour class size for which our super-polynomial orbit theorem for hypercubes still holds?
+     p25: Determining the finest preorder that is in principle CPT-definable in hypercubes would potentially allow to better judge
+     p25: d be helpful to identify further h.f. objects that are undefinable in hypercubes for symmetry reasons.
+     p26: . 12 FrankHarary. Theautomorphismgroupofahypercube. J. Univers. Comput. Sci., 6(1):136–138,
+  [cube] 31 hit(s)
+     p1: pute a preorder with colour classes of logarithmic size in every hypercube. The reason is that such preorders have super-polyn
+     p1: dered inputs. In other words, CFI on unordered hypercubes is a PTIME-problem which provably cannot be tackled with the
+     p2: a preorder with colour classes of logarithmic size in every hypercube. This can be seen – potentially – as a first s
+     p2: ruction to any family of connected graphs, in particular also to hypercubes. Since CPT cannot define a sufÏciently fine p
+     p2: Since CPT cannot define a sufÏciently fine preorder in all hypercubes, and the CFI construc- tion preserves the hyp
+     p2: and the CFI construc- tion preserves the hypercube-structure, the algorithmic technique from [15] which heavily
+     p2: ify further hereditarily finite sets over hypercubes which are not CPT-definable. Technically,
+     p2: certain hereditarily finite objects over hypercubes: For every n ∈ N, fix a h.f. object representing a
+     p2: resenting a preorder in the n-dimensional hypercube. If the colour classes of each preorder are of logar-
+     p2: rder are of logar- ithmic size w.r.t. the hypercube, then the orbit size (w.r.t. the hypercube-automorphisms)
+     p2: thmic size w.r.t. the hypercube, then the orbit size (w.r.t. the hypercube-automorphisms) of these h.f. objects grows sup
+     p2: n, which is the size of the n-dimensional hypercube.
+     p3: symmetries of hereditarily finite objects over hypercubes demonstrates its versatility and usefulness for the study of
+     p4: logarithmic size in the family of n-dimensional hypercubes has super-polynomial orbit size. From t
+     p4: this it follows that such preorders are not CPT-definable in the hypercubes, regardless of how they are represented
+     p4: ▶Theorem 2. Let (H ) be the family of n-dimensional hypercubes. For each n ∈ N, fix
+     p4: ▶Corollary 3. There is no CPT-program that computes in every hypercube H a (h.f. set
+     p5: family of connected graphs, for example, to hypercubes. These are referred to as the underlying graphs. The construction
+     p5: can be checked that Theorem 2 not only holds for hypercubes but also for the CFI graphs obtained from them;
+     p5: ch preorders is much easier to show than on hypercubes. For instance, on complete graphs, it is
+     p6: CFI instances. In contrast, CFI on hypercubes is well-suited as a benchmark for CPT because
+     p6: lower bound is a first piece of evidence that the CFI problem on hypercubes is hard (and maybe even unsolvable) for
+     p6: that no sufÏciently large h.f. object over hypercubes has a polynomial orbit, then this could
+     p6: 4 Analysing orbits of hereditarily finite objects over hypercubes Let H =(V ,E ) be the n-dimensional hyp
+     p6: Let H =(V ,E ) be the n-dimensional hypercube, i.e. V = {0,1}n, n n n
+     p6: red partitions of the n-dimensional hypercubes, (P ) . We aim for a lower bound on the orbit size of
+     p9: rithmic size (compared to the size of the hypercube) and is also required in Theorem 13. The third
+     p25: lour class size for which our super-polynomial orbit theorem for hypercubes still holds?
+     p25: mining the finest preorder that is in principle CPT-definable in hypercubes would potentially allow to better judge
+     p25: helpful to identify further h.f. objects that are undefinable in hypercubes for symmetry reasons.
+     p26: 12 FrankHarary. Theautomorphismgroupofahypercube. J. Univers. Comput. Sci., 6(1):136–138,
+  [subcube] 0 hit(s)
+  [n-cube] 0 hit(s)
+  [Hamming] 3 hit(s)
+     p6: E ={{u,v}∈V2|d(u,v)=1}, where d(u,v) is the Hamming-distance. n n
+     p20: g a ∈ A (and a and p(a) must have the same Hamming-weight). In order to map p(a) to a, the ones and zeros
+     p25: s to the partition of {0,1} according to Hamming-weight. This is precisely the orbit-partition of the vertex-set (w.r.
+  [vertex-transitive] 0 hit(s)
+  [vertex transitive] 0 hit(s)
+  [Cayley] 0 hit(s)
+  [grid] 0 hit(s)
+  [torus] 0 hit(s)
+  [product graph] 0 hit(s)
+  [logarithmic degree] 0 hit(s)
+  [degree log] 0 hit(s)
+  [log |V|] 1 hit(s)
+     p5: here the size of each colour class is bounded by log|V |. The CFI problem on underlying graphs in Kcan be
+  [logarithmic size] 5 hit(s)
+     p1: me cannot compute a preorder with colour classes of logarithmic size in every hypercube. The reason is that such preorde
+     p2: representing a preorder with colour classes of logarithmic size in every hypercube. This can be seen – potenti
+     p2: the CFI query if a preorder with colour classes of logarithmic size is available [15]. This is the strongest known
+     p4: ordered partition with colour classes of logarithmic size in the family of n-dimensional hypercubes has super-polynomial orbit
+     p9: he second condition says that the colour classes of the preorder have logarithmic size (compared to the size of the hypercube) and is
+  [polylog] 0 hit(s)
+  [sufficiently large] 0 hit(s)
+  [exponential size] 0 hit(s)
+  [large enough] 11 hit(s)
+     p11: a18. Let c be a constant such that for every colour class C ∈ Pn, for large enough
+     p11: occurs in at least one C ∈ P . Then, for all large enough n: n
+     p12: Pn ▶Lemma19. Let f(n)∈o(n) such that (for large enough n) for all colour classes C ∈ P ,
+     p12: |SP(C)| ≤ f(n). For large enough n, there exists a subset J ⊆ P of colour classes with the following t
+     p16: (n) for all n. We can conclude that for large enough n,  n(n−8loglogn)/n
+     p17: Θ(n), i.e. there exists a constant 0 < c ≤ 1, such that for all large enough n, |SP(Bn)| ≥ c·n. Then, for all large enough n
+     p17: l large enough n, |SP(Bn)| ≥ c·n. Then, for all large enough n, the following bound holds: |Stab(SP(B ))
+     p17: rsinthisboundcanbeupper-bounded by some 1 (for large enough n) because f(n) ∈ o(n). Then set d := 1 . ◀
+     p24: ▶Lemma 34. Let c be a constant such that |B | ≤ c·n (for large enough n). Then, for
+     p24: n large enough n, it holds:
+     p25: s |Sn| ≥ δs · n (for large enough n). Then for any k ∈ N, the limit
+  [padding] 0 hit(s)
+  [linear maximal degree] 1 hit(s)
+     p6: olynomial resources of CPT sufÏce to solve CFI on unordered graphs of linear maximal degree (this is another result from [15]). Hence, complete graphs do not yie
+  [maximal degree] 2 hit(s)
+     p6: However, the size of any CFI graph G is exponential in the maximal degree of G. Therefore,
+     p6: al resources of CPT sufÏce to solve CFI on unordered graphs of linear maximal degree (this is another result from [15]). Hence, complete graphs do not yie
+  [large degree] 0 hit(s)
+  [vertex of degree] 0 hit(s)
+  [colour classes of] 9 hit(s)
+     p1: less Polynomial Time cannot compute a preorder with colour classes of logarithmic size in every hypercube. The reason is
+     p2: tarily finite set representing a preorder with colour classes of logarithmic size in every hypercube. This can be seen –
+     p2: PT can define the CFI query if a preorder with colour classes of logarithmic size is available [15]. This is th
+     p2: preorder in the n-dimensional hypercube. If the colour classes of each preorder are of logar- ithmic size w.r.t.
+     p4: echnical contribution is to show that any such ordered partition with colour classes of logarithmic size in the family of n-dime
+     p4: representation of a) total preorder with colour classes of size O(n) = O(log|H |).
+     p9: r classes. The second condition says that the colour classes of the preorder have logarithmic size (compared t
+     p10: the i∈[m] colour classes of P ). We refer back to Definition 12 for the definition of ⊓, the inte
+     p25: ch that it also goes through if we allow colour classes of size o(n2). If the size is in Θ(n2), though, the bound in Lemma 34
+  [unordered] 10 hit(s)
+     p1: Our result implies that this approach cannot be generalised to unordered inputs. In other words, CFI on unordered hypercubes
+     p1: ralised to unordered inputs. In other words, CFI on unordered hypercubes is a PTIME-problem which provably cannot be tackled with t
+     p2: lt cannot be generalised to the CFI problem on unordered input structures: Instances of CFI can be obtained by applying the Ca
+     p2: relies on such preorders cannot be applied to all unordered CFI structures. Therefore, if CFI on unordered
+     p2: unordered CFI structures. Therefore, if CFI on unordered structures is solvable in CPT, entirely new choiceless al-
+     p5: on the input, and is therefore not definable in unordered inputs according to our Theorem 2: It can be che
+     p5: i cannot be generalised to the CFI problem on unordered graphs. In fact, any CPT algorithm that is to so
+     p5: In fact, any CPT algorithm that is to solve the unordered CFI problem must avoid the construction of a h.f. object whose
+     p6: the polynomial resources of CPT sufÏce to solve CFI on unordered graphs of linear maximal degree (this is
+     p25: [15] can at all be a candidate for a solution of the unordered CFI problem. Moreover, it would be helpf
+  [general graphs] 0 hit(s)
+  [arbitrary graphs] 0 hit(s)
+  [remains open] 1 hit(s)
+     p25: marks and future research Aquestion that remains open is what exactly is the threshold of “fineness” of a preorder
+  [is open] 0 hit(s)
+  [still open] 0 hit(s)
+  [open question] 1 hit(s)
+     p1: duction arXiv:2401.07147v1 [cs.LO] 13 Jan 2024One of the big open questions in descriptive complexity theory is whether there exists a logic
+  [open problem] 1 hit(s)
+     p1: The search for a logic capturing PTIME is a long standing open problem in finite model theory. One of the most promising c
+  [three-regular] 0 hit(s)
+  [cubic] 0 hit(s)
+  [bounded degree] 0 hit(s)
+  [halving] 0 hit(s)
+  [halves] 0 hit(s)
+  [parallel] 0 hit(s)
+  [torsor] 0 hit(s)
+  [union over] 0 hit(s)
+  [all splits] 0 hit(s)
+  [all decompositions] 0 hit(s)
+  [all possible decompositions] 0 hit(s)
+  [any decomposition] 0 hit(s)
+  [for some (all)] 0 hit(s)
+  [dynamic programming] 0 hit(s)
+  [subsets of V] 0 hit(s)
+

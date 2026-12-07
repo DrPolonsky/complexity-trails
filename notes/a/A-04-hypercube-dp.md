@@ -28,11 +28,12 @@ contraction across the cut is an equality test. I find no step that fails. The
 construction is argued in full in part 3.2, at the level of objects. The program is
 written out in A-07 [A-07]. It computes the parity on $Q_3$ to $Q_7$ from coordinates,
 and on $Q_2$ with the gadget partition given (computed). The second auditor's procedure
-does the same on the bare input for $Q_3$ to $Q_8$. If it stands, it answers `STATE.md`
-Q4 positively **for the convention of E1 only** (uncoloured, no $e^0e^1$ edge, input the
-bare graph) and $n\ge3$. Nothing is claimed for Pago's convention with the $e^0e^1$ edge,
-which A-07 does not treat. (Scope corrected after A-07 audit 1, D8.) The literature
-search is issue A-08.
+does the same on the bare input for $Q_3$ to $Q_8$. If it stands, it answers **the E1
+version** of `STATE.md` Q4 (uncoloured, no $e^0e^1$ edge, input the bare graph, $n\ge3$).
+The literature's version, posed for Pago's structures with the $e^0e^1$ edge (A-08, scope
+paragraph), is not covered here or in A-07; it is the subject of A-10. (Scope corrected
+after A-07 audit 1, D8; wording corrected after A-07 audit 2, A8.) The literature search
+is issue A-08.
 
 ## 1. The problem, exactly
 

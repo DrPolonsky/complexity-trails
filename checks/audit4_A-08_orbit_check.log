@@ -1,0 +1,35 @@
+(a) automorphisms of Q_n fixing every edge setwise
+   n=2  |Aut|=8  edge-fixing automorphisms=1
+   n=3  |Aut|=48  edge-fixing automorphisms=1
+   n=4  |Aut|=384  edge-fixing automorphisms=1
+   n=5  |Aut|=3840  edge-fixing automorphisms=1
+(b) Sym_n-stabiliser of 'smallest free direction' choice on subcubes through 0
+   n=2  stabiliser order=1  orbit=2
+   n=3  stabiliser order=1  orbit=6
+   n=4  stabiliser order=1  orbit=24
+   n=5  stabiliser order=1  orbit=120
+   n=6  stabiliser order=1  orbit=720
+   n=7  stabiliser order=1  orbit=5040
+(c) Sym_n-stabiliser of a preorder of directions with classes of size <= q
+   n=4 q=1  stabiliser=1  product of class factorials=1
+   n=4 q=2  stabiliser=4  product of class factorials=4
+   n=4 q=3  stabiliser=6  product of class factorials=6
+   n=5 q=1  stabiliser=1  product of class factorials=1
+   n=5 q=2  stabiliser=4  product of class factorials=4
+   n=5 q=3  stabiliser=12  product of class factorials=12
+   n=6 q=1  stabiliser=1  product of class factorials=1
+   n=6 q=2  stabiliser=8  product of class factorials=8
+   n=6 q=3  stabiliser=36  product of class factorials=36
+   n=7 q=1  stabiliser=1  product of class factorials=1
+   n=7 q=2  stabiliser=8  product of class factorials=8
+   n=7 q=3  stabiliser=36  product of class factorials=36
+   n=8 q=1  stabiliser=1  product of class factorials=1
+   n=8 q=2  stabiliser=16  product of class factorials=16
+   n=8 q=3  stabiliser=72  product of class factorials=72
+(d) growth against N^c, log2 scale
+   n=  8  log2 n!=    15.3  log2 (n/2e)^n=     4.5  log2 N=  15.1  ratio log2 n!/log2 N=1.01
+   n= 16  log2 n!=    44.3  log2 (n/2e)^n=    24.9  log2 N=  31.0  ratio log2 n!/log2 N=1.43
+   n= 32  log2 n!=   117.7  log2 (n/2e)^n=    81.8  log2 N=  63.0  ratio log2 n!/log2 N=1.87
+   n= 64  log2 n!=   296.0  log2 (n/2e)^n=   227.7  log2 N= 127.0  ratio log2 n!/log2 N=2.33
+   n=128  log2 n!=   716.2  log2 (n/2e)^n=   583.3  log2 N= 255.0  ratio log2 n!/log2 N=2.81
+   n=256  log2 n!=  1684.0  log2 (n/2e)^n=  1422.7  log2 N= 511.0  ratio log2 n!/log2 N=3.30
