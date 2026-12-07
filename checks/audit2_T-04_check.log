@@ -1,0 +1,94 @@
+== Part 1. Proposition 1.11 by enumeration of all plain isomorphisms ==
+K2: cycle=False; pairs (t,t') 8; fibre-partition-preserving 8, over some sigma 8; vertex/edge swap seen (Sigma t=0,1) -; plain isos across total charges 0; defects []  [0.0s]
+P3: cycle=False; pairs (t,t') 16; fibre-partition-preserving 16, over some sigma 16; vertex/edge swap seen (Sigma t=0,1) -; plain isos across total charges 0; defects []  [0.0s]
+P4: cycle=False; pairs (t,t') 32; fibre-partition-preserving 32, over some sigma 32; vertex/edge swap seen (Sigma t=0,1) -; plain isos across total charges 0; defects []  [0.0s]
+K13: cycle=False; pairs (t,t') 32; fibre-partition-preserving 96, over some sigma 96; vertex/edge swap seen (Sigma t=0,1) -; plain isos across total charges 0; defects []  [0.0s]
+spider: cycle=False; pairs (t,t') 64; fibre-partition-preserving 64, over some sigma 64; vertex/edge swap seen (Sigma t=0,1) -; plain isos across total charges 0; defects []  [0.0s]
+C3: cycle=True; pairs (t,t') 16; fibre-partition-preserving 192, over some sigma 96; vertex/edge swap seen (Sigma t=0,1) {0: True, 1: True}; plain isos across total charges 0; defects []  [0.0s]
+C4: cycle=True; pairs (t,t') 32; fibre-partition-preserving 512, over some sigma 256; vertex/edge swap seen (Sigma t=0,1) {0: True, 1: True}; plain isos across total charges 0; defects []  [0.0s]
+C5: cycle=True; pairs (t,t') 64; fibre-partition-preserving 1280, over some sigma 640; vertex/edge swap seen (Sigma t=0,1) {0: True, 1: True}; plain isos across total charges 0; defects []  [0.2s]
+C6: cycle=True; pairs (t,t') 128; fibre-partition-preserving 3072, over some sigma 1536; vertex/edge swap seen (Sigma t=0,1) {0: True, 1: True}; plain isos across total charges 0; defects []  [0.8s]
+paw: cycle=False; pairs (t,t') 32; fibre-partition-preserving 64, over some sigma 64; vertex/edge swap seen (Sigma t=0,1) -; plain isos across total charges 0; defects []  [0.0s]
+diamond: cycle=False; pairs (t,t') 32; fibre-partition-preserving 256, over some sigma 256; vertex/edge swap seen (Sigma t=0,1) -; plain isos across total charges 0; defects []  [0.1s]
+K4: cycle=False; pairs (t,t') 32; fibre-partition-preserving 3072, over some sigma 3072; vertex/edge swap seen (Sigma t=0,1) -; plain isos across total charges 0; defects []  [1.8s]
+K23: cycle=False; pairs (t,t') 64; fibre-partition-preserving 1536, over some sigma 1536; vertex/edge swap seen (Sigma t=0,1) -; plain isos across total charges 0; defects []  [0.1s]
+C4+pendant: cycle=False; pairs (t,t') 64; fibre-partition-preserving 128, over some sigma 128; vertex/edge swap seen (Sigma t=0,1) -; plain isos across total charges 0; defects []  [0.0s]
+Part 1: Proposition 1.11 (a), (b), (c) and the count of Proposition 1.9 hold on all graphs: True
+
+== Part 2. Corollary 5.7: single sections, Z_2-extendable iff genuinely extendable ==
+K2 cover=all<=2 t=[0, 0] (Sigma 0): sets 11, variables 14, sections 14, Z_2-extendable 11, agree 14  [0.0s]
+K2 cover=all<=2 t=[1, 0] (Sigma 1): sets 11, variables 14, sections 14, Z_2-extendable 0, agree 14  [0.0s]
+K2 cover=all<=2 t=[1, 1] (Sigma 0): sets 11, variables 14, sections 14, Z_2-extendable 11, agree 14  [0.0s]
+K2 cover=minimal t=[0, 0] (Sigma 0): sets 9, variables 11, sections 11, Z_2-extendable 9, agree 11  [0.0s]
+K2 cover=minimal t=[1, 0] (Sigma 1): sets 9, variables 11, sections 11, Z_2-extendable 0, agree 11  [0.0s]
+K2 cover=minimal t=[1, 1] (Sigma 0): sets 9, variables 11, sections 11, Z_2-extendable 9, agree 11  [0.0s]
+P3 cover=all<=2 t=[0, 0, 0] (Sigma 0): sets 37, variables 74, sections 74, Z_2-extendable 37, agree 74  [0.0s]
+P3 cover=all<=2 t=[1, 0, 0] (Sigma 1): sets 37, variables 74, sections 74, Z_2-extendable 0, agree 74  [0.0s]
+P3 cover=all<=2 t=[1, 1, 0] (Sigma 0): sets 37, variables 74, sections 74, Z_2-extendable 37, agree 74  [0.0s]
+P3 cover=minimal t=[0, 0, 0] (Sigma 0): sets 21, variables 35, sections 35, Z_2-extendable 21, agree 35  [0.0s]
+P3 cover=minimal t=[1, 0, 0] (Sigma 1): sets 21, variables 35, sections 35, Z_2-extendable 0, agree 35  [0.0s]
+P3 cover=minimal t=[1, 1, 0] (Sigma 0): sets 21, variables 35, sections 35, Z_2-extendable 21, agree 35  [0.0s]
+P4 cover=all<=2 t=[0, 0, 0, 0] (Sigma 0): sets 79, variables 198, sections 198, Z_2-extendable 79, agree 198  [0.0s]
+P4 cover=all<=2 t=[1, 0, 0, 0] (Sigma 1): sets 79, variables 198, sections 198, Z_2-extendable 0, agree 198  [0.0s]
+P4 cover=all<=2 t=[1, 1, 0, 0] (Sigma 0): sets 79, variables 198, sections 198, Z_2-extendable 79, agree 198  [0.0s]
+P4 cover=minimal t=[0, 0, 0, 0] (Sigma 0): sets 33, variables 59, sections 59, Z_2-extendable 33, agree 59  [0.0s]
+P4 cover=minimal t=[1, 0, 0, 0] (Sigma 1): sets 33, variables 59, sections 59, Z_2-extendable 0, agree 59  [0.0s]
+P4 cover=minimal t=[1, 1, 0, 0] (Sigma 0): sets 33, variables 59, sections 59, Z_2-extendable 33, agree 59  [0.0s]
+K13 cover=all<=2 t=[0, 0, 0, 0] (Sigma 0): sets 92, variables 335, sections 335, Z_2-extendable 92, agree 335  [0.0s]
+K13 cover=all<=2 t=[1, 0, 0, 0] (Sigma 1): sets 92, variables 335, sections 335, Z_2-extendable 0, agree 335  [0.0s]
+K13 cover=all<=2 t=[1, 1, 0, 0] (Sigma 0): sets 92, variables 335, sections 335, Z_2-extendable 92, agree 335  [0.0s]
+K13 cover=minimal t=[0, 0, 0, 0] (Sigma 0): sets 44, variables 134, sections 134, Z_2-extendable 44, agree 134  [0.0s]
+K13 cover=minimal t=[1, 0, 0, 0] (Sigma 1): sets 44, variables 134, sections 134, Z_2-extendable 0, agree 134  [0.0s]
+K13 cover=minimal t=[1, 1, 0, 0] (Sigma 0): sets 44, variables 134, sections 134, Z_2-extendable 44, agree 134  [0.0s]
+C3 cover=all<=2 t=[0, 0, 0] (Sigma 0): sets 79, variables 229, sections 229, Z_2-extendable 157, agree 229  [0.0s]
+C3 cover=all<=2 t=[1, 0, 0] (Sigma 1): sets 79, variables 229, sections 229, Z_2-extendable 0, agree 229  [0.0s]
+C3 cover=all<=2 t=[1, 1, 0] (Sigma 0): sets 79, variables 229, sections 229, Z_2-extendable 157, agree 229  [0.0s]
+C3 cover=minimal t=[0, 0, 0] (Sigma 0): sets 37, variables 73, sections 73, Z_2-extendable 73, agree 73  [0.0s]
+C3 cover=minimal t=[1, 0, 0] (Sigma 1): sets 37, variables 73, sections 73, Z_2-extendable 0, agree 73  [0.0s]
+C3 cover=minimal t=[1, 1, 0] (Sigma 0): sets 37, variables 73, sections 73, Z_2-extendable 73, agree 73  [0.0s]
+C4 cover=all<=2 t=[0, 0, 0, 0] (Sigma 0): sets 137, variables 433, sections 433, Z_2-extendable 273, agree 433  [0.0s]
+C4 cover=all<=2 t=[1, 0, 0, 0] (Sigma 1): sets 137, variables 433, sections 433, Z_2-extendable 0, agree 433  [0.0s]
+C4 cover=all<=2 t=[1, 1, 0, 0] (Sigma 0): sets 137, variables 433, sections 433, Z_2-extendable 273, agree 433  [0.0s]
+C4 cover=minimal t=[0, 0, 0, 0] (Sigma 0): sets 49, variables 97, sections 97, Z_2-extendable 97, agree 97  [0.0s]
+C4 cover=minimal t=[1, 0, 0, 0] (Sigma 1): sets 49, variables 97, sections 97, Z_2-extendable 0, agree 97  [0.0s]
+C4 cover=minimal t=[1, 1, 0, 0] (Sigma 0): sets 49, variables 97, sections 97, Z_2-extendable 97, agree 97  [0.0s]
+C5 cover=all<=2 t=[0, 0, 0, 0, 0] (Sigma 0): sets 211, variables 701, sections 701, Z_2-extendable 421, agree 701  [0.0s]
+C5 cover=all<=2 t=[1, 0, 0, 0, 0] (Sigma 1): sets 211, variables 701, sections 701, Z_2-extendable 0, agree 701  [0.0s]
+C5 cover=all<=2 t=[1, 1, 0, 0, 0] (Sigma 0): sets 211, variables 701, sections 701, Z_2-extendable 421, agree 701  [0.0s]
+C5 cover=minimal t=[0, 0, 0, 0, 0] (Sigma 0): sets 61, variables 121, sections 121, Z_2-extendable 121, agree 121  [0.0s]
+C5 cover=minimal t=[1, 0, 0, 0, 0] (Sigma 1): sets 61, variables 121, sections 121, Z_2-extendable 0, agree 121  [0.0s]
+C5 cover=minimal t=[1, 1, 0, 0, 0] (Sigma 0): sets 61, variables 121, sections 121, Z_2-extendable 121, agree 121  [0.0s]
+paw cover=all<=2 t=[0, 0, 0, 0] (Sigma 0): sets 154, variables 660, sections 660, Z_2-extendable 301, agree 660  [0.0s]
+paw cover=all<=2 t=[1, 0, 0, 0] (Sigma 1): sets 154, variables 660, sections 660, Z_2-extendable 0, agree 660  [0.0s]
+paw cover=all<=2 t=[1, 1, 0, 0] (Sigma 0): sets 154, variables 660, sections 660, Z_2-extendable 301, agree 660  [0.0s]
+paw cover=minimal t=[0, 0, 0, 0] (Sigma 0): sets 60, variables 172, sections 172, Z_2-extendable 114, agree 172  [0.0s]
+paw cover=minimal t=[1, 0, 0, 0] (Sigma 1): sets 60, variables 172, sections 172, Z_2-extendable 0, agree 172  [0.0s]
+paw cover=minimal t=[1, 1, 0, 0] (Sigma 0): sets 60, variables 172, sections 172, Z_2-extendable 114, agree 172  [0.0s]
+diamond cover=all<=2 t=[0, 0, 0, 0] (Sigma 0): sets 254, variables 1483, sections 1483, Z_2-extendable 923, agree 1483  [0.1s]
+diamond cover=all<=2 t=[1, 0, 0, 0] (Sigma 1): sets 254, variables 1483, sections 1483, Z_2-extendable 0, agree 1483  [0.0s]
+diamond cover=all<=2 t=[1, 1, 0, 0] (Sigma 0): sets 254, variables 1483, sections 1483, Z_2-extendable 923, agree 1483  [0.1s]
+diamond cover=minimal t=[0, 0, 0, 0] (Sigma 0): sets 87, variables 285, sections 285, Z_2-extendable 285, agree 285  [0.0s]
+diamond cover=minimal t=[1, 0, 0, 0] (Sigma 1): sets 87, variables 285, sections 285, Z_2-extendable 0, agree 285  [0.0s]
+diamond cover=minimal t=[1, 1, 0, 0] (Sigma 0): sets 87, variables 285, sections 285, Z_2-extendable 285, agree 285  [0.0s]
+Part 2: Corollary 5.7 holds in all cases: True
+
+== Part 3. Degenerate cases ==
+|V|=1: |G^0|=1, |G^1|=0; isos 0->0: 1, 1->1: 1, 0->1: 0 (Theorem 1.7 and Corollary 1.8 hold; P_v(1) is empty, so the torsor of Section 2 is not defined): True
+K1+K1: Theorem 2.5(a) (A_v = even subsets of E(v); |H^0| = |ker d|) for all 4 charges: True
+K2+K1: Theorem 2.5(a) (A_v = even subsets of E(v); |H^0| = |ker d|) for all 8 charges: True
+K2+K2: Theorem 2.5(a) (A_v = even subsets of E(v); |H^0| = |ker d|) for all 16 charges: True
+C3+K1: Theorem 2.5(a) (A_v = even subsets of E(v); |H^0| = |ker d|) for all 16 charges: True
+P3+C3: Theorem 2.5(a) (A_v = even subsets of E(v); |H^0| = |ker d|) for all 64 charges: True
+Part 3: all degenerate checks as predicted: True
+
+== Part 4. Section 4 item 3: colour-preserving isomorphisms of the 1992 graphs are over some sigma ==
+C3: |T|=0,|T'|=0: 12 isos, over sigma 12, expected 12; |T|=0,|T'|=1: 0 isos, over sigma 0, expected 0; |T|=1,|T'|=0: 0 isos, over sigma 0, expected 0; |T|=1,|T'|=1: 12 isos, over sigma 12, expected 12; |T|=2,|T'|=0: 12 isos, over sigma 12, expected 12; |T|=2,|T'|=1: 0 isos, over sigma 0, expected 0  [0.0s]
+C4: |T|=0,|T'|=0: 16 isos, over sigma 16, expected 16; |T|=0,|T'|=1: 0 isos, over sigma 0, expected 0; |T|=1,|T'|=0: 0 isos, over sigma 0, expected 0; |T|=1,|T'|=1: 16 isos, over sigma 16, expected 16; |T|=2,|T'|=0: 16 isos, over sigma 16, expected 16; |T|=2,|T'|=1: 0 isos, over sigma 0, expected 0  [0.0s]
+C5: |T|=0,|T'|=0: 20 isos, over sigma 20, expected 20; |T|=0,|T'|=1: 0 isos, over sigma 0, expected 0; |T|=1,|T'|=0: 0 isos, over sigma 0, expected 0; |T|=1,|T'|=1: 20 isos, over sigma 20, expected 20; |T|=2,|T'|=0: 20 isos, over sigma 20, expected 20; |T|=2,|T'|=1: 0 isos, over sigma 0, expected 0  [0.0s]
+diamond: |T|=0,|T'|=0: 16 isos, over sigma 16, expected 16; |T|=0,|T'|=1: 0 isos, over sigma 0, expected 0; |T|=1,|T'|=0: 0 isos, over sigma 0, expected 0; |T|=1,|T'|=1: 16 isos, over sigma 16, expected 16; |T|=2,|T'|=0: 16 isos, over sigma 16, expected 16; |T|=2,|T'|=1: 0 isos, over sigma 0, expected 0  [0.0s]
+K4: |T|=0,|T'|=0: 192 isos, over sigma 192, expected 192; |T|=0,|T'|=1: 0 isos, over sigma 0, expected 0; |T|=1,|T'|=0: 0 isos, over sigma 0, expected 0; |T|=1,|T'|=1: 192 isos, over sigma 192, expected 192; |T|=2,|T'|=0: 192 isos, over sigma 192, expected 192; |T|=2,|T'|=1: 0 isos, over sigma 0, expected 0  [0.3s]
+K23: |T|=0,|T'|=0: 48 isos, over sigma 48, expected 48; |T|=0,|T'|=1: 0 isos, over sigma 0, expected 0; |T|=1,|T'|=0: 0 isos, over sigma 0, expected 0; |T|=1,|T'|=1: 48 isos, over sigma 48, expected 48; |T|=2,|T'|=0: 48 isos, over sigma 48, expected 48; |T|=2,|T'|=1: 0 isos, over sigma 0, expected 0  [0.0s]
+C4 without mates c(v,w): 128 colour-preserving automorphisms, of which 16 map every pair onto a pair (the premise 'pairs go to pairs' needs the mates or pair colours)
+Part 4: all colour-preserving isomorphisms (with mates) are over some sigma, counts as predicted: True
+
+ALL PARTS OK: True   total 4s
