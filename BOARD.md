@@ -85,6 +85,11 @@ audits of Z-01, A-01, H-01 and L-01.
 | A-09 | Which base graphs admit the scheme of A-04 | The property used, stated without hypercubes; examples and non-examples | A-07 | open |
 | L-06 | Lean statements for the scheme of A-04 | Statements of the lemmas and the theorem; then proofs | A-04 (twice audited) | statements reviewed: pass. Proof stage, first run handed in: 30 of 50 proved, among them the main theorem; 20 not reached. Audit of the build owed (held: the day's runs are spent) |
 | L-05 | Read `leanprover/cslib` at the tag that matches our mathlib | What it provides; a recommendation on depending on it | L-01 | open |
+| T-07 | A primary source for the inclusion of fixed-point logic with counting in $C^\omega_{\infty\omega}$ on finite structures | The statement and its proof read in the full text; the definition of the logic used; whether it is the one T-02 needs; the sentence Proposition U may then carry | T-02 | running (run 84) |
+| H-08 | Dixon and Mortimer, Section 5.2, from the owner's book scan | Theorems 5.2A and 5.2B as the book states them; what changes in H-02 | H-02 | running (run 92) |
+| H-09 | The unread inputs of Lemma 74 of Pago 2023 | Which results the proof needs; each read in full or listed for the owner; the unstated fact proved or sourced | H-05 | running (run 93) |
+| H-06 | Definition 19 of Pago 2023 on the sets that the program of A-07 activates | Which activated sets are CFI-symmetric, with what CFI-support; proof or computation | A-07 ruled proved | open; waits for the ruling on A-07 |
+| H-07 | Symmetric bases and Theorems 32 and 33 of Pago 2023 on the same sets | Whether the paper's theorems reach the scheme | H-06 | open |
 
 ## Calibration block
 
@@ -127,6 +132,23 @@ The first four runs are T-01, H-01, A-01 and Z-01.
   first on the next day, in this order: the correction of A-07 (defects A1, A3) and a
   check of its diff; the audit of the Lean build of L-06; the corrections of A-10;
   then the held audits (A-02, S-01, S-02, S-05, the review of L-02, Z-01).
+- **Gate 1 decided, 7 Dec, about 16:17** (the owner, in conversation: proceed with the
+  chair's plan).
+  - Proposition U is accepted as audited. The one open point is the primary source for
+    the inclusion of fixed-point logic with counting (T-07).
+  - Team H takes Case A of `notes/h/H-04-ranking.md`: H-06 and H-07, once A-07 is ruled
+    proved. Meanwhile the two repairs: H-08 and H-09.
+  - The expert: held until the correction of A-07 is checked and the Lean build is
+    audited. The owner reads the core of `notes/a/A-04-hypercube-dp.md` first.
+  - Team T and Team H are released. The audit of T-06 goes out.
+- **Profile burst from 7 Dec, about 16:15** (the owner's edit of `ops/LOAD.md`, and in
+  conversation): runs are not limited; the chair throttles at 97 to 98 percent of the
+  usage window so that checkpoints land in good order. The chair cannot read the meter.
+  It counts runs since the session began at about 15:50 and asks the owner for a
+  reading from about 25 runs on.
+- **Sources from the owner, 7 Dec, 15:45 and 16:15.** Ten files; listed in
+  `sources/README.md`. The J. Algebra file is Pálfy 1982, not Babai, Cameron, Pálfy
+  1982; H-09 decides whether it serves.
 - **Ruling on partial credit.** When an audit fails a hand-in but confirms some of
   its statements, no status changes yet. The confirmed statements take their status
   when the reworked hand-in passes.
@@ -226,3 +248,22 @@ The window reset at 06:40. Runs 37, 42 to 51 were resumed from their saved state
 
 Runs 7 to 10, 12 to 14 were cut off by the five-hour usage window at about 01:12 and
 resumed from their saved state at 01:42.
+
+## Run log, block 2 (burst; from 7 Dec, 16:20)
+
+| # | Issue | Role | Hand-in | Result |
+| --- | --- | --- | --- | --- |
+| 81 | A-07 | builder, third run (defects A1, A3) | `2026-12-07-A-07-builder-3.md` | running |
+| 82 | A-10 | builder, second run (corrections; three presentations) | `2026-12-07-A-10-builder-2.md` | running |
+| 83 | L-06 | auditor (the Lean build) | `2026-12-07-L-06-auditor-2.md` | running |
+| 84 | T-07 | scout | `2026-12-07-T-07-scout-1.md` | running |
+| 85 | A-02 | auditor, second audit | `2026-12-07-A-02-auditor-2.md` | running |
+| 86 | S-01 | auditor, second audit | `2026-12-07-S-01-auditor-2.md` | running |
+| 87 | S-02 | auditor, second audit | `2026-12-07-S-02-auditor-2.md` | running |
+| 88 | S-05 | auditor, second audit | `2026-12-07-S-05-auditor-2.md` | running |
+| 89 | Z-01 | auditor, third audit | `2026-12-07-Z-01-auditor-3.md` | running |
+| 90 | Z-07 | scout | `2026-12-07-Z-07-scout-1.md` | running |
+| 91 | T-06 | auditor | `2026-12-07-T-06-auditor-1.md` | running |
+| 92 | H-08 | scout | `2026-12-07-H-08-scout-1.md` | running |
+| 93 | H-09 | scout | `2026-12-07-H-09-scout-1.md` | running |
+| 94 | A-08 | scout, fourth run (the two dissertations) | `2026-12-07-A-08-scout-4.md` | running |
