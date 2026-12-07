@@ -1,0 +1,9 @@
+polymorphisms of {Z, O, <=}: {'AND': True, 'OR': True, 'majority': True, 'const0': False, 'const1': False}
+n=2: solutions=1 unique u=1,v=0: True; balls of radius r < n/2 around u_mid and v_mid isomorphic: True
+n=3: solutions=1 unique u=1,v=0: True; balls of radius r < n/2 around u_mid and v_mid isomorphic: True
+n=4: solutions=1 unique u=1,v=0: True; balls of radius r < n/2 around u_mid and v_mid isomorphic: True
+n=5: solutions=1 unique u=1,v=0: True; balls of radius r < n/2 around u_mid and v_mid isomorphic: True
+n=6: solutions=1 unique u=1,v=0: True; balls of radius r < n/2 around u_mid and v_mid isomorphic: True
+n=7: solutions=1 unique u=1,v=0: True; balls of radius r < n/2 around u_mid and v_mid isomorphic: True
+n=8: solutions=1 unique u=1,v=0: True; balls of radius r < n/2 around u_mid and v_mid isomorphic: True
+RESULT: counterexample confirmed
