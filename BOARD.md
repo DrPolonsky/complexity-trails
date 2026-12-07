@@ -13,7 +13,7 @@ Every hand-in goes to `ledger/` in the format of `ledger/README.md`.
 | T-01 | Audit Lemma 4.2 of Gurevich and Shelah 1996 from the full text (arXiv math/9411236) | Statement sheet for Defs 2.1.1, 2.3.1, 4.1 to 4.5, Lemmas 4.1, 4.2, 4.5, Thms 3.1, 4.1; a verdict on step 4 of Proposition U | | audited-pass on the second audit (five minor defects, listed in `2026-12-07-T-01-auditor-2.md`) |
 | T-02 | Write Proposition U in full | Definitions, the feet-system as an interpretation with its dimension and variable count, the self-reduction, the proof, the exact relation of $k$ to meagerness | T-01 | running |
 | T-03 | Audit T-02 | Verdict with reasons; a recomputation with independent code | T-02 | open |
-| T-04 | The twist note | Classification of CFI graphs and the cohomological form, both with proofs; local triviality; comparison with the 1992 paper read in full; Q9 | | audited-fail (1); rework running (run 45); defects in `2026-12-07-T-04-auditor-1.md` |
+| T-04 | The twist note | Classification of CFI graphs and the cohomological form, both with proofs; local triviality; comparison with the 1992 paper read in full; Q9 | | audited-fail (1); reworked (run 45); second audit running (run 54) |
 | T-05 | Novelty search for E1 and Proposition U | Search terms, sources opened, what each says; Holm's thesis, Grädel and Pakusa 2019, Dawar and others 2013 | | audited-fail (1); rework running (run 46); defects in `2026-12-07-T-05-auditor-1.md` |
 | T-06 | The kernel and cokernel table beyond the two-element field | A conjectured table for $\mathbb{Z}_p$, $\mathbb{Z}_{p^k}$, finite abelian groups, with evidence; the place of Lichter 2023 | T-04 | open |
 
@@ -167,7 +167,7 @@ Builder, scout, formalizer and auditor runs count. Hand-ins are in `ledger/`.
 | 42 | A-06 | auditor | | running |
 | 43 | T-02 | builder | | running |
 | 44 | S-05 | builder, second run | `2026-12-07-S-05-builder-2.md` | all thirteen defects answered; the hypothesis on names stated; second audit held |
-| 45 | T-04 | builder, second run | | rework after the failed audit; running |
+| 45 | T-04 | builder, second run | `2026-12-07-T-04-builder-2.md` | all eight defects answered; a new proposition and a new corollary with proofs; the 1992 paper read in full; second audit pending |
 | 46 | T-05 | scout, second run | | rework after the failed audit; running |
 | 47 | L-02 | formalizer | | running; first step is the third attempt on L-01 |
 | 48 | H-05 | auditor | | running |
@@ -176,6 +176,7 @@ Builder, scout, formalizer and auditor runs count. Hand-ins are in `ledger/`.
 | 51 | Z-01 | scout, third run | | narrow third attempt by the chair's ruling; running |
 | 52 | H-03 | builder, second run | | rework after the failed audit; running |
 | 53 | H-02 | scout, second run | | rework after the failed audit; running |
+| 54 | T-04 | auditor, second audit | | running |
 
 The window reset at 06:40. Runs 37, 42 to 51 were resumed from their saved state at
 06:42.
