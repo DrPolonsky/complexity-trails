@@ -30,7 +30,7 @@ Every hand-in goes to `ledger/` in the format of `ledger/README.md`.
 
 | ID | Issue | The hand-in must contain | Needs | Status |
 | --- | --- | --- | --- | --- |
-| A-01 | Read Dawar, Richerby, Rossman 2008 in full | The algorithm restated as a computation of the class by flip-invariant sets; where the order is used | | audited-pass (minor defects; part 3 stays derived; corrections in run 23) |
+| A-01 | Read Dawar, Richerby, Rossman 2008 in full | The algorithm restated as a computation of the class by flip-invariant sets; where the order is used | | audited-pass; corrected in run 23; part 3 now written as proofs, their audit running (run 34) |
 | A-02 | Read Pakusa, Schalthöfer, Selman 2018 and Abu Zaid and others 2014 | What a preorder with small classes pays for; the view by dynamic programming over subsets | | handed-in |
 | A-03 | Unique-solution systems without an order | A choiceless algorithm, or the reason the known methods fail (Q3) | A-02, T-02 | open |
 | A-04 | CFI over hypercubes by dynamic programming over subsets of directions | An algorithm, or an obstruction | A-01, H-01 | running |
@@ -77,7 +77,7 @@ audits of Z-01, A-01, H-01 and L-01.
 | Z-09 | Catalogue entry for Dawar, Richerby, Rossman 2008, Thm 23 with Thm 33 | One entry in the revised template | Z-01, A-01 | open |
 | S-06 | Novelty search for the splicing lemma | Search terms, sources opened, what each says | Z-01 | open |
 | A-05 | Compare the restatement of A-01 with the preorder algorithm of A-02 | One note: what the two share and where they part | A-01, A-02 | open |
-| H-05 | The strong form of Theorem 75 of Pago 2023 | Whether the form that Lemma 80 needs follows; the proof of Lemma 74 and its appendix read in full | H-01 | open |
+| H-05 | The strong form of Theorem 75 of Pago 2023 | Whether the form that Lemma 80 needs follows; the proof of Lemma 74 and its appendix read in full | H-01 | running |
 | A-06 | The gap in the proof of Thm 40 of Dawar, Richerby, Rossman 2008, found by the audit of A-01 | The gap stated exactly; a repair or a counterexample; the effect on Theorem 29 of Pago 2023, which rests on that proof | A-01, H-01 | running |
 | L-05 | Read `leanprover/cslib` at the tag that matches our mathlib | What it provides; a recommendation on depending on it | L-01 | open |
 
@@ -134,7 +134,7 @@ Builder, scout, formalizer and auditor runs count. Hand-ins are in `ledger/`.
 | 20 | H-03 | builder | | running |
 | 21 | A-02 | auditor | | running |
 | 22 | Z-01 | scout, second run | `2026-12-07-Z-01-scout-2.md` | entries reworked, template revised, B-001 in the revised form; second audit pending |
-| 23 | A-01 | scout, second run | | corrections after the passed audit; running |
+| 23 | A-01 | scout, second run | `2026-12-07-A-01-scout-2.md` | defects corrected; part 3 written as proofs; agrees that Thm 40 has a gap |
 | 24 | A-04 | builder | | running |
 | 25 | S-01 | auditor | | running |
 | 26 | S-02 | auditor | | running |
@@ -145,6 +145,8 @@ Builder, scout, formalizer and auditor runs count. Hand-ins are in `ledger/`.
 | 31 | T-01 | auditor, second audit | | running |
 | 32 | L-01 | formalizer, second run | | rework after the failed audit; applies names and licence; running |
 | 33 | Z-01 | auditor, second audit | | running |
+| 34 | A-01 | auditor, second audit (the proofs of part 3) | | running |
+| 35 | H-05 | builder | | running |
 
 Runs 7 to 10, 12 to 14 were cut off by the five-hour usage window at about 01:12 and
 resumed from their saved state at 01:42.
