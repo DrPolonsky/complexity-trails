@@ -33,7 +33,7 @@ Every hand-in goes to `ledger/` in the format of `ledger/README.md`.
 | A-01 | Read Dawar, Richerby, Rossman 2008 in full | The algorithm restated as a computation of the class by flip-invariant sets; where the order is used | | audited-pass twice; the propositions of part 3 are proved (audit of run 34; eight minor defects listed there) |
 | A-02 | Read Pakusa, Schalthöfer, Selman 2018 and Abu Zaid and others 2014 | What a preorder with small classes pays for; the view by dynamic programming over subsets | | audited-fail (1); reworked (run 38); second audit held for the usage window |
 | A-03 | Unique-solution systems without an order | A choiceless algorithm, or the reason the known methods fail (Q3) | A-02, T-02 | open |
-| A-04 | CFI over hypercubes by dynamic programming over subsets of directions | An algorithm, or an obstruction | A-01, H-01 | handed-in: claims an algorithm. No status before two independent audits (runs 49, 50) |
+| A-04 | CFI over hypercubes by dynamic programming over subsets of directions | An algorithm, or an obstruction | A-01, H-01 | audited-pass twice. The lemmas and the theorem are proved; the size is polynomial; holds for dimension at least 3. "Definable in choiceless polynomial time" stays derived until the program is written out (A-07) |
 
 ## Team S: solvers
 
@@ -79,6 +79,10 @@ audits of Z-01, A-01, H-01 and L-01.
 | A-05 | Compare the restatement of A-01 with the preorder algorithm of A-02 | One note: what the two share and where they part | A-01, A-02 | open |
 | H-05 | The strong form of Theorem 75 of Pago 2023 | Whether the form that Lemma 80 needs follows; the proof of Lemma 74 and its appendix read in full | H-01 | audited-pass (five minor defects, listed in `2026-12-07-H-05-auditor-1.md`) |
 | A-06 | The gap in the proof of Thm 40 of Dawar, Richerby, Rossman 2008, found by the audit of A-01 | The gap stated exactly; a repair or a counterexample; the effect on Theorem 29 of Pago 2023, which rests on that proof | A-01, H-01 | audited-pass; corrected in run 58. The repair stays derived; one new remark of the builder on Thm 29 is not audited |
+| A-07 | The choiceless program for the scheme of A-04, written out | The program in the model of the source, with the preprocessing defined without choices, the bounds on steps and active objects, and the defects of both audits of A-04 corrected | A-04 | running |
+| A-08 | Novelty search for the result of A-04 | Search terms, sources opened, what each says: is the CFI query over hypercubes known to be definable or not definable in choiceless polynomial time; is the construction in print | A-04 | running |
+| A-09 | Which base graphs admit the scheme of A-04 | The property used, stated without hypercubes; examples and non-examples | A-07 | open |
+| L-06 | Lean statements for the scheme of A-04 | Statements of the lemmas and the theorem; then proofs | A-07, L-02 | open |
 | L-05 | Read `leanprover/cslib` at the tag that matches our mathlib | What it provides; a recommendation on depending on it | L-01 | open |
 
 ## Calibration block
@@ -172,7 +176,7 @@ Builder, scout, formalizer and auditor runs count. Hand-ins are in `ledger/`.
 | 47 | L-02 | formalizer | `2026-12-07-L-02-formalizer-1.md` | partial by design: statements written and building; step 0 done; statement review held |
 | 48 | H-05 | auditor | `2026-12-07-H-05-auditor-1.md` | pass, five minor defects: the implication from Lemma 74 to the form Lemma 80 needs is proved; Lemma 74's own proof stays derived, resting on two results not read |
 | 49 | A-04 | auditor (proofs) | `2026-12-07-A-04-auditor-1.md` | pass, seven minor defects: no error found; both lemmas and the theorem hold step by step; own implementation from the bare graph correct for dimensions 2 to 7; size polynomial. The choiceless program is not written out |
-| 50 | A-04 | auditor (independent implementation) | | running |
+| 50 | A-04 | auditor (independent implementation) | `2026-12-07-A-04-auditor-2.md` | pass for dimension at least 3: implemented from the note alone on the renamed unordered graph without choices; correct up to dimension 8; closed under automorphisms; growth as claimed. Five defects |
 | 51 | Z-01 | scout, third run | `2026-12-07-Z-01-scout-3.md` | B-003 corrected and listed as a candidate refuter of T3; minor defects answered; third audit held |
 | 52 | H-03 | builder, second run | `2026-12-07-H-03-builder-2.md` | the count corrected; no audited number changed; second audit pending |
 | 53 | H-02 | scout, second run | `2026-12-07-H-02-scout-2.md` | defects answered; one claim withdrawn; disagrees with the first audit on one quotation; second audit pending |
@@ -181,6 +185,8 @@ Builder, scout, formalizer and auditor runs count. Hand-ins are in `ledger/`.
 | 56 | T-03 | auditor (the audit of T-02) | | running |
 | 57 | T-05 | auditor, second audit | | running |
 | 59 | H-02 | auditor, second audit | | running |
+| 60 | A-07 | builder | | running |
+| 61 | A-08 | scout | | running |
 | 58 | A-06 | builder, second run | `2026-12-07-A-06-builder-2.md` | eight defects corrected; without the support bound only the sensitivity items of four theorems are lost |
 
 The window reset at 06:40. Runs 37, 42 to 51 were resumed from their saved state at
