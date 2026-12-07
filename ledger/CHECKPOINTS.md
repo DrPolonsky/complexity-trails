@@ -172,3 +172,7 @@ at 16:40.
   owed audits. H-07. Z-03, Z-05, L-05, A-03, S-03, S-04.
 - **Budget.** About 2.5 percent of a five-hour window per run, the chair included. The
   window resets at 21:39. Week, all models: 81 percent at 17:14.
+
+**Addendum, 17:45.** H-06 and A-09 finished before the cut-off and are committed on
+their team branches. Nothing is in flight. Audits owed: H-06, A-09, Z-02, Z-04, Z-06,
+S-06. All six team worktrees are clean.
