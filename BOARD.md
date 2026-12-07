@@ -72,7 +72,7 @@ audits of Z-01, A-01, H-01 and L-01.
 
 | ID | Issue | The hand-in must contain | Needs | Status |
 | --- | --- | --- | --- | --- |
-| Z-07 | Read Hella 1996 in full (doi 10.1006/inco.1996.0070) | The cost-to-structure lemma of B-001 and B-002 as its source states it, with read depth | an open copy, or one from the owner | handed-in (run 90); audit running (run 95) |
+| Z-07 | Read Hella 1996 in full (doi 10.1006/inco.1996.0070) | The cost-to-structure lemma of B-001 and B-002 as its source states it, with read depth | an open copy, or one from the owner | audited-fail (1) (run 95); rework running (run 103) |
 | Z-08 | Read Fuchs 1970, the source of the relations that Smale 1987 quotes on p. 88 | The relations as stated; the cup length; what it means for the bound of B-003 | Z-01 | open |
 | Z-09 | Catalogue entry for Dawar, Richerby, Rossman 2008, Thm 23 with Thm 33 | One entry in the revised template | Z-01, A-01 | open |
 | S-06 | Novelty search for the splicing lemma | Search terms, sources opened, what each says | Z-01 | open |
@@ -266,7 +266,8 @@ resumed from their saved state at 01:42.
 | 88 | S-05 | auditor, second audit | `2026-12-07-S-05-auditor-2.md` | pass, six minor and two trivial defects: all thirteen earlier defects resolved; the free theorem holds under the hypothesis that names are atoms apart from all other values, and the hypothesis is needed for the clocked form; the published text of Beeri, Milo, Ta-Shma matches the preprint. On Q8 nothing is proved |
 | 89 | Z-01 | auditor, third audit | `2026-12-07-Z-01-auditor-3.md` | pass, eight minor defects: B-003 now correct and agrees with the source; the printed theorem fails at degrees 1 and 2, by a second argument; B-003 does not refute T3: its bound is false at degrees 1 and 2 and not established from degree 3 on (rests on Fuchs, unread: Z-08). Proposal for the owner: the refuter column of T3 should test "lives in the family" |
 | 90 | Z-07 | scout | `2026-12-07-Z-07-scout-1.md` | sourced (full text): the lemma is Cor. 5.9 with Prop. 5.11; joining them is one derived step; no off-by-one in this source; the game of B-002 is not the form the source prints; the source gives the inclusion for one-sorted fixed-point logic only, by reference. Audit running (run 95) |
-| 95 | Z-07 | auditor | `2026-12-07-Z-07-auditor-1.md` | running |
+| 95 | Z-07 | auditor | `2026-12-07-Z-07-auditor-1.md` | fail: the sheet reports the source accurately, but the derived step is false at two variables (the 6-cycle against two triangles, computed); the game the source prints is strictly harder for the second player than the game of B-002; the auditor finds Prop. 5.11 of the source false as printed for 2 and 3 variables, which needs a second check before it is recorded as a finding. Rework running (run 103) |
+| 103 | Z-07 | scout, second run | `2026-12-07-Z-07-scout-2.md` | running |
 | 91 | T-06 | auditor | `2026-12-07-T-06-auditor-1.md` | fail on two cells: rank logic decides systems over a fixed group of squarefree exponent, so that cell is not open; one argument for a rank-logic cell fails at a step, though its conclusion holds by computation. The lemmas, propositions, finite claims and all quoted statements check. Eleven minor defects. Rework running (run 102) |
 | 102 | T-06 | builder, second run | `2026-12-07-T-06-builder-2.md` | running |
 | 92 | H-08 | scout | `2026-12-07-H-08-scout-1.md` | sourced (Section 5.2 in full, from page images): Thms 5.2A and 5.2B with all cases; case (ii) is in the book for every $r\le n/2$, so the omission is in two quotations; the book proves 5.2A and leaves 5.2B as an exercise; sixteen edits proposed for H-02. Audit running (run 99) |
