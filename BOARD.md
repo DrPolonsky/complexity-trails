@@ -75,7 +75,7 @@ audits of Z-01, A-01, H-01 and L-01.
 | Z-07 | Read Hella 1996 in full (doi 10.1006/inco.1996.0070) | The cost-to-structure lemma of B-001 and B-002 as its source states it, with read depth | an open copy, or one from the owner | audited-pass on the second audit (run 111; seven minor defects). B-001 and B-002 rest on Otto 1997 and one step proved here |
 | Z-08 | Read Fuchs 1970, the source of the relations that Smale 1987 quotes on p. 88 | The relations as stated; the cup length; what it means for the bound of B-003 | Z-01 | open |
 | Z-09 | Catalogue entry for Dawar, Richerby, Rossman 2008, Thm 23 with Thm 33 | One entry in the revised template | Z-01, A-01 | open |
-| S-06 | Novelty search for the splicing lemma | Search terms, sources opened, what each says | Z-01 | running (run 117) |
+| S-06 | Novelty search for the splicing lemma | Search terms, sources opened, what each says | Z-01 | handed-in (run 117); audit owed |
 | A-05 | Compare the restatement of A-01 with the preorder algorithm of A-02 | One note: what the two share and where they part | A-01, A-02 | open |
 | H-05 | The strong form of Theorem 75 of Pago 2023 | Whether the form that Lemma 80 needs follows; the proof of Lemma 74 and its appendix read in full | H-01 | audited-pass (five minor defects, listed in `2026-12-07-H-05-auditor-1.md`) |
 | A-06 | The gap in the proof of Thm 40 of Dawar, Richerby, Rossman 2008, found by the audit of A-01 | The gap stated exactly; a repair or a counterexample; the effect on Theorem 29 of Pago 2023, which rests on that proof | A-01, H-01 | audited-pass; corrected in run 58. The repair stays derived; one new remark of the builder on Thm 29 is not audited |
@@ -316,7 +316,7 @@ resumed from their saved state at 01:42.
 | 114 | Z-02 | scout | `2026-12-07-Z-02-scout-1.md` | running |
 | 115 | Z-04 | scout | `2026-12-07-Z-04-scout-1.md` | running |
 | 116 | Z-06 | scout | `2026-12-07-Z-06-scout-1.md` | running |
-| 117 | S-06 | scout | `2026-12-07-S-06-scout-1.md` | running |
+| 117 | S-06 | scout | `2026-12-07-S-06-scout-1.md` | sourced: the spliced circuits and the binary search are in print in Boyle, Chung, Pass (ePrint 2013/650, Thm 6.2, Lemma 6.3), for a probabilistic adversary on obfuscated circuits and with a bound on the number of differing inputs; neither statement implies the other; no source found for the deterministic form with $n+2$ calls; four sources not opened. Audit owed (held: the window) |
 
 The usage window ran out at about 16:35, without a reading at 97 percent: the chair
 cannot see the meter, and this window had begun at 11:40. Runs 84, 85, 88, 91 and 95 to
