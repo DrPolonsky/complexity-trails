@@ -1,0 +1,39 @@
+connected graphs per n (2..5): {2: 1, 3: 2, 4: 6, 5: 21}
+
+== 1. Isomorphisms over G between E1 graphs G^t -> G^t' (no refinement, plain backtracking) ==
+pairs tested 2576; mismatches 0; 61.6s
+
+== 2. The 1992 construction X_T(G) and the dictionary of note Section 4 ==
+base graphs with min degree >= 2: 12; pairs (T,T') 192, mismatches 0; dictionary pairs (t,T) 144, mismatches 0; 1.5s
+
+== 3. Ranks over GF(2): H^0, H^1 of the local automorphism system; local triviality ==
+graphs 35: (dim H^0, dim H^1) = (cycle rank, 1) failures 0
+proper subsets U: Prop 3.1 tests 2193 failures 0; Prop 3.3 tests 2193 failures 0
+degenerate: one vertex, no edges -> H^1 = 0 (note Theorem 2.5 requires E nonempty)
+degenerate: disconnected K2+K2 -> (dim H^0, dim H^1) = (0, 2) (one Z_2 per component)
+
+== 4. Corollary 3.2: G^t[X_U] isomorphic over G to G^t'[X_U] for proper U ==
+(G, t = delta_v, U proper) tested 376; not isomorphic 0; 0.0s
+
+== 5. Gap after Proposition 1.9: fibre-partition-preserving automorphisms over no automorphism of G ==
+C3 t=[0, 0, 0]: plain automorphisms 288, preserving the fibre partition 24, over some sigma in Aut(G) 12 (expected |ker d|*|Aut G| = 12), over none 12
+C3 t=[1, 0, 0]: plain automorphisms 24, preserving the fibre partition 24, over some sigma in Aut(G) 12 (expected |ker d|*|Aut G| = 12), over none 12
+C4 t=[0, 0, 0, 0]: plain automorphisms 512, preserving the fibre partition 32, over some sigma in Aut(G) 16 (expected |ker d|*|Aut G| = 16), over none 16
+C4 t=[1, 0, 0, 0]: plain automorphisms 32, preserving the fibre partition 32, over some sigma in Aut(G) 16 (expected |ker d|*|Aut G| = 16), over none 16
+K4-minus-edge (min deg 2, not a cycle) t=[0, 0, 0, 0]: plain automorphisms 16, preserving the fibre partition 16, over some sigma in Aut(G) 16 (expected |ker d|*|Aut G| = 16), over none 0
+K4-minus-edge (min deg 2, not a cycle) t=[1, 0, 0, 0]: plain automorphisms 16, preserving the fibre partition 16, over some sigma in Aut(G) 16 (expected |ker d|*|Aut G| = 16), over none 0
+
+== 6. Single sections on the cover V(G^0)^{<=2}: Z_2-extendable  vs  extends to an isomorphism over G ==
+P3 (path, tree) total charge 0: sections on sets of size <= 2: 74; Z_2-extendable 37; agree with genuine 74; Z_2-ext but not genuine 0; genuine but not Z_2-ext 0
+P3 (path, tree) total charge 1: sections on sets of size <= 2: 74; Z_2-extendable 0; agree with genuine 74; Z_2-ext but not genuine 0; genuine but not Z_2-ext 0
+K13 (star) total charge 0: sections on sets of size <= 2: 335; Z_2-extendable 92; agree with genuine 335; Z_2-ext but not genuine 0; genuine but not Z_2-ext 0
+K13 (star) total charge 1: sections on sets of size <= 2: 335; Z_2-extendable 0; agree with genuine 335; Z_2-ext but not genuine 0; genuine but not Z_2-ext 0
+C3 total charge 0: sections on sets of size <= 2: 229; Z_2-extendable 157; agree with genuine 229; Z_2-ext but not genuine 0; genuine but not Z_2-ext 0
+C3 total charge 1: sections on sets of size <= 2: 229; Z_2-extendable 0; agree with genuine 229; Z_2-ext but not genuine 0; genuine but not Z_2-ext 0
+C4 total charge 0: sections on sets of size <= 2: 433; Z_2-extendable 273; agree with genuine 433; Z_2-ext but not genuine 0; genuine but not Z_2-ext 0
+C4 total charge 1: sections on sets of size <= 2: 433; Z_2-extendable 0; agree with genuine 433; Z_2-ext but not genuine 0; genuine but not Z_2-ext 0
+paw total charge 0: sections on sets of size <= 2: 660; Z_2-extendable 301; agree with genuine 660; Z_2-ext but not genuine 0; genuine but not Z_2-ext 0
+paw total charge 1: sections on sets of size <= 2: 660; Z_2-extendable 0; agree with genuine 660; Z_2-ext but not genuine 0; genuine but not Z_2-ext 0
+K4 total charge 0: sections on sets of size <= 2: 3317; Z_2-extendable 2357; agree with genuine 3317; Z_2-ext but not genuine 0; genuine but not Z_2-ext 0
+K4 total charge 1: sections on sets of size <= 2: 3317; Z_2-extendable 0; agree with genuine 3317; Z_2-ext but not genuine 0; genuine but not Z_2-ext 0
+part 6 time 0.2s
