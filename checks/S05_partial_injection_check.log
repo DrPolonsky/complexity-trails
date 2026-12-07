@@ -1,0 +1,8 @@
+relations checked: 689
+check 1 (eq preserved iff partial injection): failures = 0
+check 2 (emptiness always preserved; card preserved by partial injections): failures = 0
+check 2b: relations that are not partial injections: 599 ; of these, card not preserved: 599
+check 3 (lifting of a partial injection is the graph of the induced partial injection): failures = 0
+check 4: names ['x', 'y'] ; swap is automorphism: True ; models: [['x'], ['y']] ; models fixed by swap: 0
+check 4: names ['x', 'y', 'z'] ; swap is automorphism: True ; models: [['x'], ['x', 'z'], ['y'], ['y', 'z']] ; models fixed by swap: 0
+ALL CHECKS PASS
