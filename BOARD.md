@@ -85,7 +85,8 @@ audits of Z-01, A-01, H-01 and L-01.
 | A-09 | Which base graphs admit the scheme of A-04 | The property used, stated without hypercubes; examples and non-examples | A-07 | open |
 | L-06 | Lean statements for the scheme of A-04 | Statements of the lemmas and the theorem; then proofs | A-04 (twice audited) | statements reviewed: pass. Proof stage: 30 of 50 checked, among them the main theorem (build audited, run 83: pass); 20 open: cube automorphisms, one clause of Lemma A, the count of Lemma B, most sizes |
 | L-05 | Read `leanprover/cslib` at the tag that matches our mathlib | What it provides; a recommendation on depending on it | L-01 | open |
-| T-07 | A primary source for the inclusion of fixed-point logic with counting in $C^\omega_{\infty\omega}$ on finite structures | The statement and its proof read in the full text; the definition of the logic used; whether it is the one T-02 needs; the sentence Proposition U may then carry | T-02 | handed-in (run 84); audit running (run 101) |
+| T-07 | A primary source for the inclusion of fixed-point logic with counting in $C^\omega_{\infty\omega}$ on finite structures | The statement and its proof read in the full text; the definition of the logic used; whether it is the one T-02 needs; the sentence Proposition U may then carry | T-02 | audited-pass (run 101); the inclusion is sourced and proved for inflationary and least fixed points; corrections to the note running (run 107) |
+| T-08 | Lemma 4.2 of Gurevich and Shelah, in the form Proposition U uses (item 6.1 of T-02), written as a proof in the repository; and the sentence for fixed-point logic with counting entered in T-02 | The statement for the segment hypergraph with its parameters; a complete proof following the journal's, every cited lemma of the paper stated with page; T-02 items 3.4, 5 and 9 updated | T-01, T-02, T-07 | running (run 108) |
 | H-08 | Dixon and Mortimer, Section 5.2, from the owner's book scan | Theorems 5.2A and 5.2B as the book states them; what changes in H-02 | H-02 | audited-pass (run 99); edits applied to H-02 (run 104) |
 | H-09 | The unread inputs of Lemma 74 of Pago 2023 | Which results the proof needs; each read in full or listed for the owner; the unstated fact proved or sourced | H-05 | audited-pass (run 98; five minor defects) |
 | H-10 | Lemma 74 of Pago 2023 written as one proof | One note with the statement and the complete proof, each outside input cited to the page read; the defects of the audit of H-09 corrected | H-05, H-09 | running (run 105) |
@@ -150,6 +151,14 @@ The first four runs are T-01, H-01, A-01 and Z-01.
 - **Sources from the owner, 7 Dec, 15:45 and 16:15.** Ten files; listed in
   `sources/README.md`. The J. Algebra file is Pálfy 1982, not Babai, Cameron, Pálfy
   1982; H-09 decides whether it serves.
+- **Ruling on Proposition U, 7 Dec, about 17:25.** After the audit of T-07 the
+  proposition holds for fixed-point logic with counting (inflationary or monotone least
+  fixed points, number ranges fixed by the size) on the same footing as for
+  $C^\omega_{\infty\omega}$. Both forms rest on two things only: Theorem 3.1 of Gurevich
+  and Shelah (sourced; its proof not checked here) and item 6.1 of T-02, the journal's
+  Lemma 4.2 read for the segment hypergraph, which two audits followed in the journal
+  but which is not written out here. T-08 writes it out. When T-08 passes its audit the
+  chair rules Proposition U proved, on one sourced theorem.
 - **Ruling on background, 7 Dec.** The Jordan–Hölder theorem, the isomorphism theorems
   and Stirling's bounds count as standard background. A note names them as such and
   needs no source read for them.
@@ -266,7 +275,9 @@ resumed from their saved state at 01:42.
 | 96 | A-10 | auditor, second audit (the changes) | `2026-12-07-A-10-auditor-2.md` | pass, four minor defects: no error found; without their preorder the graphs of the two algorithm papers are the E1 graph exactly; Theorem A covers Pago's graphs and the E1 graphs for dimension at least 3; Theorem B covers Pago's graphs only, from dimension 2; not covered: the survey's presentation (ordered only) and the 1992-style presentation. All conditional on the A-07 Theorem |
 | 83 | L-06 | auditor (the Lean build) | `2026-12-07-L-06-auditor-2.md` | pass, three minor defects: clean build; 30 of 50 statements free of `sorryAx`; the main theorem, for every dimension and charge, rests on the three standard axioms only; statements unchanged since the review. Not covered: the program of A-07, cube automorphisms, the sizes |
 | 84 | T-07 | scout | `2026-12-07-T-07-scout-1.md` | sourced: Otto 1997, Cor. 4.20 (p. 108), with its proof chain read in an author's copy; a sketch in Grädel and Otto 1993, Lemma 3.2; a sketch in Cai, Fürer, Immerman 1992, Remark 7.2; the definition is the one T-02 points to; a bridge to the other definitions derived. Audit running (run 101) |
-| 101 | T-07 | auditor | `2026-12-07-T-07-auditor-1.md` | running |
+| 101 | T-07 | auditor | `2026-12-07-T-07-auditor-1.md` | pass: Cor. 4.20 of Otto 1997 is stated correctly and T-02's use is within its hypothesis; a direct proof of the inclusion for inflationary and for monotone least fixed points is written out in the hand-in. One major defect confined to the note's bridge lemma: it fails for partial fixed points (a counterexample on two elements); T-02 does not use that case. Six minor defects. The inclusion is no longer a condition on Proposition U |
+| 107 | T-07 | scout, second run (corrections) | `2026-12-07-T-07-scout-2.md` | running |
+| 108 | T-08 | builder | `2026-12-07-T-08-builder-1.md` | running |
 | 85 | A-02 | auditor, second audit | `2026-12-07-A-02-auditor-2.md` | pass, nine minor defects: all twelve earlier defects resolved; the journal version agrees with the conference version in every statement used and keeps one misprint, shown by test; the owner's copy of Abu Zaid and others is the authors' copy again. The entry of E2, row 2, for choiceless polynomial time stays derived: it needs counting, holds for multipede systems only, and no source read supports "open otherwise" |
 | 86 | S-01 | auditor, second audit | `2026-12-07-S-01-auditor-2.md` | pass, three minor defects: both major defects resolved; the no-selector lemma needs extensionality, with the example confirmed by hand and by code; the list of statements that may be ruled proved is in the hand-in; 6.4, 7.7 and 9.3(a) rest on unread sources |
 | 87 | S-02 | auditor, second audit | `2026-12-07-S-02-auditor-2.md` | pass, one moderate defect (three selector cells need "and in no class above") and minor ones: all eight earlier defects resolved; the lemma and proposition on selectors hold, by independent code; Thm 22 and Cor. 23 of Atserias, Bulatov, Dawar lack the core hypothesis as printed, with a counterexample; the bounded-width theorem for cores is now sourced from Barto and Kozik; the corrections to E5 stand |
