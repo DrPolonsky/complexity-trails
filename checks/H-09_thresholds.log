@@ -1,0 +1,11 @@
+T1 last failing n = 81503; n1 = 81504; g'(n1) = 0.5790 > 0: True; h'(n1) = 1.4529 > 0: True; checked up to 3000000
+T1 C0 = max(6, n1) = 81504
+T2 n in [5,3000] where (1/2)floor((n+1)/2)! > binom(n,floor(n/2)) FAILS: [5, 6, 7, 8, 9, 10, 11, 12, 14]
+T3 m in [2,3000] where (1/2)binom(2m,m) >= binom(2m,2) FAILS: [2, 3]
+T4 k=1, c=1/(e*2^k)=0.18394: last failing n (grid then linear) = 107763; n2 ~ 107764
+T4 k=2, c=1/(e*2^k)=0.09197: last failing n (grid then linear) = 602762; n2 ~ 602763
+T4 k=3, c=1/(e*2^k)=0.04598: last failing n (grid then linear) = 3206724; n2 ~ 3206725
+T5 k=1: Cor 90 via Lemma 89' holds for n > C0*e*2^k = 443102
+T5 k=2: Cor 90 via Lemma 89' holds for n > C0*e*2^k = 886203
+T5 k=3: Cor 90 via Lemma 89' holds for n > C0*e*2^k = 1772407
+T6 d in [4,40] with |PSL_d(2)| = m!/2 for some m: [(4, 8)]
