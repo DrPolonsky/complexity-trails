@@ -1,0 +1,19 @@
+A: non-self-dual operations of arity 1..4 = 65534; <f> lacks const/AND/OR for 0 of them []
+A sanity: self-dual operations of arity 1..3 = 22; <f> wrongly contains const/AND/OR for 0
+B: languages meeting the hypothesis = 149; square instance satisfiable with no swap-invariant solution = 149; all polymorphisms of arity <= 3 self-dual = 149; failures = 0; by kind = {'single': 46, 'pair': 18, 'random': 85}
+B2: single relations (arity <= 3) and pairs (arity <= 2) meeting the hypothesis = 64; pp-definition of != with <= 3 atoms found = 64; two-copy instance: automorphism, satisfiable, no invariant solution = 64; not found = 0
+C1: arity 1: |Pol| = 2, |linear maps| = 2, equal = True
+C1: arity 2: |Pol| = 4, |linear maps| = 4, equal = True
+C1: arity 3: |Pol| = 8, |linear maps| = 8, equal = True
+C1: arity 4: |Pol| = 16, |linear maps| = 16, equal = True
+C2: arity 1: term condition (1 centralizes 1 mod 0) holds for all linear terms = True
+C2: arity 2: term condition (1 centralizes 1 mod 0) holds for all linear terms = True
+C2: arity 3: term condition (1 centralizes 1 mod 0) holds for all linear terms = True
+C2: arity 4: term condition (1 centralizes 1 mod 0) holds for all linear terms = True
+C2: arity 5: term condition (1 centralizes 1 mod 0) holds for all linear terms = True
+C2 sanity: term condition fails for AND = True, for majority = True
+C3: endomorphisms of B = ['const 0', 'identity']; B is a core = False
+C4: the all-zero map solves 200 random instances of CSP(B) = True
+C5: E_(Z2,3) has unsatisfiable instances with p+1 points for p = 1..7: True
+D: relations of arity 1..3 (with the empty one) = 276; agreements Horn/AND = 276, dual Horn/OR = 276, 2-CNF/majority = 276, affine/minority = 276
+RESULT: all checks pass {'A': True, 'B': True, 'B2': True, 'C': True, 'D': True}
