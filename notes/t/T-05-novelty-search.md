@@ -68,10 +68,16 @@ Run 2, for (a3):
 4. `Tseitin OR "Cai-Fürer-Immerman" sheaf OR torsor OR "Čech cohomology" twist class "H^1" graph gadgets local automorphisms`
 
 Run 2, for (a4), under three names (local isomorphism, minimal unsatisfiability,
-deletion of a vertex):
-5. `CFI graphs "locally isomorphic" OR "local indistinguishability" twisted untwisted remove vertex isomorphic proper subset of vertices`
-6. `Tseitin formula connected graph "minimally unsatisfiable" removing any vertex constraint satisfiable lemma`
-7. `CFI graph twisted untwisted "isomorphic" after deleting a gadget OR "vertex-deleted" OR "proper subgraph" base graph connected twist removed`
+deletion of a vertex), each in the general web search engine, standard mode, once:
+5. `CFI graphs "locally isomorphic" OR "local indistinguishability" twisted untwisted remove vertex isomorphic proper subset of vertices` (general web search engine, standard mode)
+6. `Tseitin formula connected graph "minimally unsatisfiable" removing any vertex constraint satisfiable lemma` (general web search engine, standard mode)
+7. `CFI graph twisted untwisted "isomorphic" after deleting a gadget OR "vertex-deleted" OR "proper subgraph" base graph connected twist removed` (general web search engine, standard mode)
+
+Query 6 did not return the SAT 2022 paper of Itsykson, Riazanov, Smirnov. Its results
+were other Tseitin papers, among them one with the same first author
+(`logic.pdmi.ras.ru/~dmitrits/papers/SAT_vs_UNSAT_Tseitin.pdf`), which run 2 did not
+open. The second audit found the SAT 2022 paper under "minimally unsatisfiable". Run 3
+reads it (Section 3.4).
 
 In the PDFs: `cohomolog`, `cokernel`, `torsor`, `H^1`, `first cohomology`, `twist`,
 `isomorphic if and only if`, `mod 2`, `locally`, `satisfiable`.
@@ -214,15 +220,18 @@ fixed-point logic*.** arXiv 2002.09451**v1** (abs page checked in run 2: this ti
 authors Bodirsky, Pakusa, Rydval, 21 Feb 2020). Conference version: LICS 2020,
 pp. 237–251, doi 10.1145/3373718.3394750 (Crossref: title, the three authors, 8 Jul
 2020). File `Bodirsky-Pakusa-Rydval-2020-temporal-CSP-fixed-point-logic-arXiv2002.09451v1.pdf`
-(saved by the first auditor). Read: pp. 30–32, from Definition 4.4 to the proof of
-Corollary 4.12, full text in a text extraction. The LICS text was not opened: the ACM
+(saved by the first auditor). Read: pp. 29–32, from Definition 4.3 to the proof of
+Corollary 4.12, full text in a text extraction; p. 31 also on a Ghostscript rendering
+(run 3). The LICS text was not opened: the ACM
 PDF answers a script with HTTP 403, and the Crossref licence is the ACM copyright
 policy, so open status is not established. Whether the LICS text equals v1 is not
 known.
 
-- Definition 4.4 (p. 30): odd and $k$-meager 3-multipedes (segments linearly
-  ordered). Proposition 4.5 (cf. Blass, Gurevich, Shelah, Prop. 17): odd 3-multipedes
-  are rigid. Proposition 4.6: odd $k$-meager 3-multipedes exist.
+- Definition 4.3 (p. 29): a 3-multipede has linearly ordered segments, two feet per
+  segment, and over each hyperedge exactly four of the eight foot triples are
+  positive, any two of them differing in an even number of places. Definition 4.4
+  (p. 30): odd and $k$-meager 3-multipedes. Proposition 4.5 (cf. Blass, Gurevich,
+  Shelah, Prop. 17): odd 3-multipedes are rigid. Proposition 4.6: odd $k$-meager 3-multipedes exist.
 - Definition 4.8 (p. 30, "cf. [29], p. 12", the arXiv text of Gurevich and Shelah):
   $M_2$ is obtained from $M_1$ by transposing the feet of a segment $s$ if both have
   the same domain and relations except that a positive triple $t$ of $M_1$ is positive
@@ -233,8 +242,10 @@ known.
   $b,c\ne0$ and a Boolean matrix $A$ with 3 non-zero entries per row such that (1)
   $Ax=0$ only admits the trivial solution; (2) $Ax=c$ has a solution and $Ax=b$ has
   none; (3) $\mathbb I_{A,b}\equiv_{C^{2k}}\mathbb I_{A,c}$, where $\mathbb I_{A,b}$ is
-  the system as a structure. (The index reads $C^{2k}$ in my extraction; the first
-  audit reports $C^k$. Either way the statement is for every $k$.)
+  the system as a structure. The index is $C^{2k}$: so it reads in my extraction, on
+  my Ghostscript rendering of p. 31 (run 3), and on the rendered page read by the
+  second audit. The first audit's $C^k$ was a misreading. Lemma 4.9 on the same page
+  has $\equiv_{C^k_{\infty\omega}}$.
 - Observation 4.11 (cf. Blass, Gurevich, Shelah, proof of Thm 23): for an
   order-preserving bijection $f$ and a set $X$ of segments, $f_X$ is an isomorphism
   $M_1\to M_2$ iff the indicator $t_X$ solves $A'x=b'$, where $A'$ is the
@@ -249,14 +260,19 @@ known.
   $\mathbb I_{A,b}\equiv\mathbb I_{A,z}\equiv\mathbb I_{A,c}$. Corollary 4.12 (p. 32)
   is a homogeneous form used for $\mathrm{CSP}(\mathbb Q;X)$.
 - **[derived here; computed] One step of the v1 proof fails as written.** By
-  Definition 4.8, the map $\sigma_g$ that swaps the two feet of $g$ and fixes all else
+  Definition 4.3, the positive triples over a hyperedge form one of the two classes of
+  four triples with pairwise even differences. Definition 4.8 removes $M_1$'s class
+  over each hyperedge through $g$, so $M_2$, being a 3-multipede, has the other class
+  there. Hence the map $\sigma_g$ that swaps the two feet of $g$ and fixes all else
   is an isomorphism $M_1\to M_2$; it fixes every segment, so it respects the order and
   constants for segments. So $M_1\cong M_2$, and for $f=\mathrm{id}$ the indicator of
   $\{g\}$ solves $A'x=b'$. The sentence "Hence $M_1$ and $M_2$ are non-isomorphic. But
   then $A'x=b'$ cannot have a solution" does not hold. Check:
   `checks/T-05_v1_transposition_check.py` and its log (Example 4.7, all nine $g$, and
-  50 random hypergraphs: no exception). This is the same point as the arXiv form of
-  Lemma 4.2 of Gurevich and Shelah. The later version (ii) replaces this step by the
+  50 random hypergraphs: no exception; the second audit confirmed it with
+  `checks/audit2_T-05_v1_gap_check.py`). The same point for the arXiv form of Lemma 4.2
+  of Gurevich and Shelah is recorded in `ledger/2026-12-07-T-01-auditor-1.md`, item 1
+  of its checks (an in-repo audit, not a published source). The later version (ii) replaces this step by the
   two expansions with a constant on either foot of one segment, which are not
   isomorphic by rigidity. **[derived here]** The statement of Proposition 4.10 follows
   from Proposition 4.21 of (ii), except "3 non-zero entries per row" (see below).
@@ -478,7 +494,8 @@ single-edge flips. No cokernel or cohomology.
 **Neuen, *Homomorphism-distinguishing closedness for graphs of bounded tree-width*,**
 arXiv 2304.07011 (title, author, 14 Apr 2023, checked); file
 `Neuen-2023-homomorphism-distinguishing-closedness-arXiv2304.07011.pdf`. Read:
-Lemma 3.2 and the definition before it (PDF p. 3). Lemma 3.2, "well-known": for
+the definition and the lead-in sentence (PDF p. 3) and Lemma 3.2 (top of PDF p. 4,
+checked on a rendering in run 3). Lemma 3.2, "well-known": for
 connected $G$ and $U,U'\subseteq V(G)$, $\mathrm{CFI}(G,U)\cong\mathrm{CFI}(G,U')$ iff
 $|U|\equiv|U'|\pmod 2$. Same vertex-charge model as Roberson. This is (a1) in E1's
 charge form, as a parity statement.
@@ -526,6 +543,51 @@ connected. This is $\operatorname{im}\partial=$ the even-sum vectors, i.e.
 $\operatorname{coker}\partial\cong\mathbb Z_2$ for connected $G$, and (a4) follows:
 contract $V\setminus U$ to one unconstrained vertex.
 
+**Itsykson, Riazanov, Smirnov, *Tight bounds for Tseitin formulas*,** SAT 2022,
+LIPIcs 236, doi 10.4230/LIPIcs.SAT.2022.6 (DataCite, checked in run 3: title, the
+three authors, 2022; the DOI is printed on p. 6:1 of the copy). File
+`Itsykson-Riazanov-Smirnov-2022-tight-bounds-Tseitin-SAT2022-LIPIcs.pdf` (Dagstuhl,
+open; saved by the second auditor). Read in run 3: the definitions of Tseitin
+formulas and Lemmas 2.12 to 2.18 (pp. 6:7–6:8), full text in a text extraction, and
+the proof of Theorem 3.1 that uses Lemma 2.17 (p. 6:8).
+- Setting (p. 6:7): $G=(V,E)$ a graph, $c\colon V\to\{0,1\}$ a charge; $T(G,c)$ has a
+  variable $x_e$ per edge and, for each vertex $v$, the parity condition
+  $P_v\colon\sum_{e\in E(v)}x_e\equiv c(v)\pmod 2$, written in CNF in the canonical
+  way. $T(G,c)$ is the conjunction of all $P_v$.
+- **Lemma 2.12** (p. 6:7, "Folklore, see, e.g., [31]", [31] = Urquhart 1987): $T(G,c)$
+  is satisfiable iff for every connected component $C$ of $G$ the charges in $C$ sum to
+  $0$ mod 2.
+- **Lemma 2.18** (p. 6:8, "Folklore, see, e.g., [18, Lemma 5.2]", [18] = Glinskih and
+  Itsykson, Theory Comput. Syst. 65(3) (2021) 613–633, doi 10.1007/s00224-020-10007-8):
+  let $G$ be a **2-connected** graph and $T(G,c)$ unsatisfiable; then $T(G,c)$ is
+  minimally unsatisfiable, i.e. removing any of its clauses makes it satisfiable.
+- Context (p. 6:7): Lemma 2.17 ([18, Lemma 5.5]): for connected $G$ and a connected
+  subgraph $G'$ with at least one edge, obtained by deleting vertices and edges, every
+  unsatisfiable $T(G,c)$ has an assignment to the variables of $E\setminus E'$ that
+  falsifies no clause. Lemma 2.18 is invoked again on p. 6:9 for a 2-connected graph
+  (seen by term search only).
+
+**How it relates to (a4)** **[derived here]**. Statement (a4) is: for connected $G$
+and every proper $U\subsetneq V$, every $\tau\in\mathbb Z_2^U$ is
+$(\partial x)|_U$ for some $x\in\mathbb Z_2^E$. Equivalently, for connected $G$: for
+every charge $c$ with odd sum and every vertex $v$, the system $T(G,c)$ with the whole
+parity condition $P_v$ removed is satisfiable ("vertex-level" minimal
+unsatisfiability). Proof of the equivalence: given $\tau$ and $v\notin U$, put
+$c=\tau$ on $U$, $0$ on $V\setminus(U\cup\{v\})$, and $c(v)$ so that the sum is odd;
+a solution of $T(G,c)$ without $P_v$ has $(\partial x)|_U=\tau$. Conversely take
+$U=V\setminus\{v\}$.
+- Lemma 2.18 is the **clause-level** statement under the **stronger hypothesis**
+  "2-connected". Removing one clause of $P_v$ and getting a satisfiable formula implies
+  that removing all of $P_v$ does. So for 2-connected bases (a4) is a **consequence** of
+  Lemma 2.18, in one line; it is weaker than Lemma 2.18, not the same, and not a special
+  case of it.
+- For bases that are connected but not 2-connected, which E1 allows, Lemma 2.18 does
+  not apply. There (a4) is a consequence, in one line, of Lemma 2.12 of the same paper:
+  for connected $G$ the image of $\partial$ is the set of even-sum vectors, and the
+  restriction of that set to a proper $U$ is all of $\mathbb Z_2^U$.
+- Neither lemma states (a4) in the form of E1 (surjectivity onto $\mathbb Z_2^U$, or
+  "twisted and untwisted graphs agree locally").
+
 Term search only: Grohe, Lichter, Neuen, Schweitzer, arXiv 2308.11970, p. 5:
 "$\mathrm{CFI}(G,f)$ and $\mathrm{CFI}(G,g)$ are isomorphic if and only if modulo 2 we
 have $\sum f=\sum g$" (edge labels). Chen, Flum, Liu, arXiv 2507.01459: the
@@ -554,14 +616,18 @@ pointing to Corollary 6.3 ($X^e(G)\cong X^{e'}(G)$ for edges $e,e'$).
   arXiv 2308.05693; Dawar, Jakl, Reggio, arXiv 2105.03274): found by search, not
   opened; the snippets mention neither multipedes nor unique-solution systems.
 - The source of the Tseitin satisfiability criterion for disconnected graphs ("[28]"
-  in a snippet of Itsykson and others): not opened.
+  in a snippet of Itsykson and others): not opened. The criterion itself is Lemma 2.12
+  of Itsykson, Riazanov, Smirnov 2022 (read, Section 3.4).
+- Glinskih and Itsykson 2021, doi 10.1007/s00224-020-10007-8, Lemma 5.2 (the source
+  that Lemma 2.18 of Itsykson, Riazanov, Smirnov cites): not opened; an arXiv title
+  query found no copy, and the DOI was not resolved.
 
 ## 5. Result per statement
 
 - **(a1)** Found in: Cai, Fürer, Immerman 1992, doi 10.1007/BF01305232, Lemma 6.2
   (author copy, PDF p. 17), which states the classification by the parity of twisted
   edges for connected $G$ with degrees $\ge2$; Neuen, arXiv 2304.07011, Lemma 3.2
-  (p. 3), which states $\mathrm{CFI}(G,U)\cong\mathrm{CFI}(G,U')$ iff
+  (p. 4), which states $\mathrm{CFI}(G,U)\cong\mathrm{CFI}(G,U')$ iff
   $|U|\equiv|U'|\pmod2$ for connected $G$, in E1's vertex-charge form, as well-known;
   Roberson, arXiv 2206.10321, Lemma 3.2 (p. 9), whose proof is the single-edge flip
   $U\mapsto U\triangle\{u,v\}$; Grädel and Pakusa, arXiv 1503.05423v1, Lemmas 10–11
@@ -578,13 +644,21 @@ pointing to Corollary 6.3 ($X^e(G)\cong X^{e'}(G)$ for edges $e,e'$).
   cokernel classes for another boundary map; Ó Conghaile, arXiv 2206.15253, Theorem 12
   (p. 12), Čech cohomology of the presheaf of local isomorphisms; Abramsky and others,
   arXiv 1502.03097, Theorem 21 (p. 15).
-- **(a4)** No source found after a search under: E1 queries 5–7 of Section 2 (local
-  isomorphism or local indistinguishability, minimal unsatisfiability of Tseitin
-  formulas, deletion of a vertex or gadget) and the in-text terms `locally`,
-  `satisfiable`. Nearest: Pago, ESSLLI 2025 lecture 3, the Tseitin lemma
-  ($T(G,\lambda)$ satisfiable iff $\sum\lambda=0$), from which (a4) follows in one
-  line [derived here]; Chen, Flum, Liu, arXiv 2507.01459, "locally indistinguishable"
-  (term search only).
+- **(a4)** Found in substance, for 2-connected bases, in: Itsykson, Riazanov,
+  Smirnov, SAT 2022, doi 10.4230/LIPIcs.SAT.2022.6, Lemma 2.18 (p. 6:8), marked
+  folklore with a pointer to Glinskih and Itsykson 2021, Lemma 5.2, which states that
+  for 2-connected $G$ an unsatisfiable Tseitin formula $T(G,c)$ becomes satisfiable
+  when any one clause is removed. (a4) for 2-connected bases is a consequence of it in
+  one line, and is weaker (Section 3.4) [derived here]. For connected bases that are not
+  2-connected, (a4) is a consequence in one line of Lemma 2.12 (p. 6:7) of the same
+  paper, the folklore criterion "$T(G,c)$ is satisfiable iff every connected component
+  has even charge sum" [derived here]. A source stating (a4) itself for connected bases,
+  as surjectivity onto $\mathbb Z_2^U$: none found after a search under E1 queries 5–7
+  of Section 2 (local isomorphism or local indistinguishability, minimal
+  unsatisfiability of Tseitin formulas, deletion of a vertex or gadget) and the in-text
+  terms `locally`, `satisfiable`. Also near: Pago, ESSLLI 2025 lecture 3 (the
+  criterion for connected $G$); Chen, Flum, Liu, arXiv 2507.01459, "locally
+  indistinguishable" (term search only).
 - **(b0)** Found in: Bodirsky and Rydval, arXiv 2002.09451v8, Proposition 4.21 (p. 31),
   which states that for every $k\ge3$ there are mod-2 systems with at most three
   variables per equation, with the same homogeneous companion having only the trivial
@@ -670,3 +744,20 @@ One line per defect of `ledger/2026-12-07-T-05-auditor-1.md`.
 12. Gkantzounis: Lemma 7 (pp. 14–15) read and reported; read range updated.
 - Also added in run 2: conference version of Grädel–Pakusa (CSL 2015, same passage,
   p. 391); Neuen 2023 Lemma 3.2 and Roberson 2022 Lemma 3.2 for (a1).
+
+## 8. Changes after the second audit
+
+One line per defect of `ledger/2026-12-07-T-05-auditor-2.md` (run 3).
+
+1. (a4): Itsykson, Riazanov, Smirnov 2022, Lemmas 2.12 and 2.18, read and placed
+   against (a4) (Section 3.4); result in Section 5 restated.
+2. Neuen, Lemma 3.2: page corrected to p. 4 (definition on p. 3).
+3. Gap argument in 3.2(i): Definition 4.3 (p. 29) now cited and read; read range now
+   from Definition 4.3; script docstring updated.
+4. The cross-reference on Lemma 4.2 of Gurevich and Shelah now points to
+   `ledger/2026-12-07-T-01-auditor-1.md`, item 1 of its checks.
+5. The run-2 hand-in sentence "(b0) and (b0') are in print in substance" is withdrawn
+   in the run-3 hand-in; (b0') is stated in no source found and follows in one line.
+6. Places given per query for the (a4) queries 5–7 (Section 2).
+- Also (point 3 of the chair's brief): Proposition 4.10(3) of v1 reads $C^{2k}$ on a
+  rendering of p. 31; recorded in 3.2(i).
