@@ -1,8 +1,12 @@
 # A-02. Preorders with small classes: Pakusa, Schalthöfer, Selman; Abu Zaid, Grädel, Grohe, Pakusa
 
-Scout note, 7 Dec 2026. Not audited. Parts 1, 2, 3 and 5 report what the sources say
-(status asked: sourced). Part 4 is my own reading (status: derived). Remarks of my own
-inside parts 1 to 3 and 5 are marked **[derived]**.
+Scout note, 7 Dec 2026. Second run, after the first audit
+(`ledger/2026-12-07-A-02-auditor-1.md`, verdict fail); see "Changes after the first
+audit" at the end. Not yet re-audited. Parts 1, 2, 3 and 5 report what the sources say,
+with status sourced **for the versions read, named by their own identifiers in part 0**,
+not for the cited versions. Part 4 is my own reading (status: derived). Remarks of my own
+inside parts 1 to 3 and 5 are marked **[derived]**; where a computation supports one, the
+script is named.
 
 Abbreviations: **[PSS]** for Pakusa, Schalthöfer, Selman; **[AGGP]** for Abu Zaid,
 Grädel, Grohe, Pakusa; **[DRR]** for Dawar, Richerby, Rossman 2008.
@@ -12,18 +16,35 @@ Grädel, Grohe, Pakusa; **[DRR]** for Dawar, Richerby, Rossman 2008.
 | | Cited | Resolved | Version read | Read depth |
 | --- | --- | --- | --- | --- |
 | [PSS] | doi 10.1145/3154456, ACM TOCL 19(2), 2018, pp. 1–27 | Crossref: "Definability of Cai-Fürer-Immerman Problems in Choiceless Polynomial Time", Pakusa, Schalthöfer, Selman, 2018. Matches | **Not the cited version.** The conference version, CSL 2016, LIPIcs 62, 19:1–19:17, doi 10.4230/LIPIcs.CSL.2016.19 (resolved at doi.org: same title, same three authors, 2016), CC-BY | Full text, 17 pages. Sections 4 to 6 followed step by step, formulas checked on page images of pp. 19:7–19:11. Section 7 read; proofs of Lemmas 20, 21 followed in outline only |
-| [AGGP] | doi 10.1007/978-3-662-44522-8_5, MFCS 2014, LNCS 8634, pp. 50–62 | Crossref: "Choiceless Polynomial Time on Structures with Small Abelian Colour Classes", Abu Zaid, Grädel, Grohe, Pakusa, 2014. Matches | **Not the published version.** An authors' copy, 12 pages, no date, no publisher pagination, from the RWTH logic group server, same title and authors | Full text of the copy. The copy states almost every lemma without proof (Lemmas 3, 7, 10–13, 17; Theorems 14, 16). Statements read; proofs not available in this copy |
+| [AGGP] | doi 10.1007/978-3-662-44522-8_5, MFCS 2014, LNCS, pp. 50–62 (volume 8634 per reference 1 of [PSS]; the Crossref record has no volume number) | Crossref: "Choiceless Polynomial Time on Structures with Small Abelian Colour Classes", Abu Zaid, Grädel, Grohe, Pakusa, 2014. Matches | **Not the published version.** An authors' copy, 12 pages, no date, no publisher pagination, from the RWTH logic group server, same title and authors | Full text of the copy. The copy states almost every lemma without proof (Lemmas 3, 7, 10–13, 17; Theorems 14, 16). Statements read; proofs not available in this copy |
 
 Files (shared, git-ignored folder `sources/pdf/`):
 - `Pakusa-Schalthoefer-Selman-2016-CFI-CPT-CSL-LIPIcs.CSL.2016.19.pdf`
   (from drops.dagstuhl.de; sha256 `8351b9a3…f03808298`).
 - `AbuZaid-Graedel-Grohe-Pakusa-2014-CPT-small-abelian-colour-classes-MFCS-authorcopy-RWTH.pdf`
   (from `https://logic.rwth-aachen.de/pub/pakusa/cptcan.pdf`; sha256 `74ccbadd…7b275c5`).
+- Read for part 5 only, second run:
+  `Blass-Gurevich-Shelah-2002-polytime-unordered-structures-arXiv-math0102059.pdf`
+  (arXiv math/0102059), Section 5.
+
+Second run: Defs 3, 4, 6, the prose of p. 19:8, Lemma 10 and the prose of p. 19:9, and
+p. 19:11 (Theorem 15) were re-read on page images before the corrections.
 
 Not opened: the TOCL 2018 version (dl.acm.org answered 403 to a scripted request; no
 arXiv copy found under author "Pakusa" in the arXiv API, five entries, none this paper);
 the Springer MFCS version. The journal version of [PSS] is 27 pages against 17; what it
 adds or changes is unknown to me. Everything below about [PSS] is from the 2016 version.
+
+**What "sourced" means here.** For [PSS]: sourced for the CSL 2016 text, doi
+10.4230/LIPIcs.CSL.2016.19, with its numbering and pages. Not for doi 10.1145/3154456:
+the journal version may renumber, and may correct the two misprints recorded in part 2.1
+(Def 6 and Lemma 10(3)). For [AGGP]: sourced for "the authors' copy, RWTH, undated,
+`https://logic.rwth-aachen.de/pub/pakusa/cptcan.pdf`, sha256 `74ccbadd…7b275c5`". That copy
+has no DOI or arXiv identifier of its own. Its tie to doi 10.1007/978-3-662-44522-8_5
+rests on title and authors only, and its page numbers may differ from LNCS pp. 50–62.
+Theorems 14 and 16 and Lemmas 10–13 and 17 have no proof in it. So "sourced" there
+records that the statement is printed, not that a proof was seen. Any board or `STATE.md`
+entry built on this note must cite these two versions this way.
 
 ## 1. Statement sheet
 
@@ -53,8 +74,9 @@ unless marked.
 | --- | --- | --- |
 | Thm 1 (p. 19:7) | Let $\mathcal K$ be the class of connected preordered graphs $G=(V,E,\prec)$ with every colour class of size at most $\log|V|$. The CFI query over $\mathcal K$ (given $G^T$ with the induced preorder, decide the parity of $|T|$) is CPT-definable | statement and proof, full |
 | Lemma 5 (p. 19:8) | $\mu^T_M=\mu^S_M \iff \tilde\mu^T_M=\tilde\mu^S_M \iff |S\cap M|\equiv|T\cap M| \pmod 2$; and $\mu^T_M=\tilde\mu^S_M$ iff the parities differ | statement; proof is "an easy induction", not given |
+| Def 6 (p. 19:8) | For $v^X\in\hat V$, $M\subseteq V$, a set $z$ and $i\in\{0,1\}$: $B_{v^X,M}(\langle z,i\rangle)=\langle z\setminus\widehat{(M,\{v\})},\,j\rangle$ with, **as printed**, $j=i+|\widehat{(M,\{v\})}\cap N(v^X)|\bmod 2$; elementwise on other sets. **Misprint flagged:** $z$ does not occur in the printed count, and $N(v^X)$ meets every edge gadget at $v$ in one vertex, so the printed $j$ is $i+|(M,\{v\})|$ for every $X$ and $z$, and no label is read. See part 2.1, item 4 | statement full; re-read on a page image in the second run |
 | Lemma 7 (p. 19:9) | If $z\in\mathrm{HF}(\hat E)$ is fixed by $\rho_e$ for every $e$ in the cut $(M,\{v\})$, then $B_{v^X,M}(z)=B_{v^Y,M}(z)$ for all $X,Y\subseteq E(v)$, and the result is fixed by the same flips | statement and proof, full |
-| Lemma 10 (p. 19:9) | For $N\uplus\{v\}=M$, both in $\mathcal M$: (1) $\nu_{N,v}$ characterises $|T\cap M|\bmod 2$ as in Lemma 5; (2) $\nu_{N,v},\tilde\nu_{N,v}$ are fixed by $\rho_e$ for $e\in(N,\{v\})$; (3) $\nu_M=B_{E[M]}(\tilde\mu_M)$ and $\tilde\nu_M=B_{E[M]}(\mu_M)$ (as printed); (4) $\nu_M$ characterises the parity as in Lemma 5 | statement; proof is one line ("simultaneously by induction on $|M|$") |
+| Lemma 10 (p. 19:9) | For $N\uplus\{v\}=M$, both in $\mathcal M$: (1) $\nu_{N,v}$ characterises $|T\cap M|\bmod 2$ as in Lemma 5; (2) $\nu_{N,v},\tilde\nu_{N,v}$ are fixed by $\rho_e$ for $e\in(N,\{v\})$; (3) as printed, $\nu_M=B_{E[M]}(\tilde\mu_M)$ and $\tilde\nu_M=B_{E[M]}(\mu_M)$; **this is a misprint**, the intended form is $\nu_M=B_{E[M]}(\mu_M)$, $\tilde\nu_M=B_{E[M]}(\tilde\mu_M)$ (part 2.1, item 5); (4) $\nu_M$ characterises the parity as in Lemma 5 | statement; proof is one line ("simultaneously by induction on $|M|$") |
 | Cor 11 | $\nu_M$ is well defined for all $M\in\mathcal M$ | statement |
 | Lemma 13 (p. 19:10) | $p(\nu^T_V)=0$ iff $|T|$ is even | statement and proof sketch |
 | Lemma 14 (p. 19:10) | $|\mathrm{tc}(\mu^T_M)|$ is polynomial in $|G^T|$ for $M,T\subseteq V$ | statement and proof, full (the proof is four lines) |
@@ -107,15 +129,39 @@ Objects, in order of construction:
    $\tilde\mu_{M,v}=\{\langle\mu_M,\tilde\tau_v\rangle,\langle\tilde\mu_M,\tau_v\rangle\}$;
    for $|M|>1$, $\mu_M=\{\mu_{N,w}: N\in\mathcal M,\ N\uplus\{w\}=M\}$ and likewise
    $\tilde\mu_M$. Lemma 5: they carry $|T\cap M|\bmod 2$.
-4. **Edge labelling** (Def 6, Lemma 7). $B_{v^X,M}(\langle z,i\rangle)=\langle z\setminus
-   \widehat{(M,\{v\})},\,j\rangle$ with $j=i+|\widehat{(M,\{v\})}\cap N(v^X)|\bmod 2$,
-   applied elementwise to sets. It deletes the edge-gadget vertices of the cut and
-   folds their labels into the check bit. Lemma 7: on suitably flip-invariant input the
-   result does not depend on $X$; this is how a choice of labels is avoided.
+4. **Edge labelling** (Def 6, Lemma 7). As printed (p. 19:8):
+   $B_{v^X,M}(\langle z,i\rangle)=\langle z\setminus\widehat{(M,\{v\})},\,j\rangle$ with
+   $j=i+|\widehat{(M,\{v\})}\cap N(v^X)|\bmod 2$, applied elementwise to sets.
+   **Misprint.** The printed count does not involve the argument $z$. Since $N(v^X)$ has
+   exactly one vertex in each edge gadget at $v$, it gives $j=i+|(M,\{v\})|\bmod 2$
+   whatever $X$ and $z$ are, so no label is read. The paper's prose on the same page says
+   what the map should do: "Each $v^X$ defines through its neighbourhood a unique vertex
+   from each adjacent edge gadget. This allows to define, for each pair $v^X,M$, a mapping
+   labelling edge vertices with binary values and aggregating these values in the parity
+   check bit." The proof of Lemma 7 (p. 19:9) uses
+   $B_{v^X,M}(\rho_{X'\triangle Y'}(z))=B_{v^Y,M}(z)$, which needs the count to read
+   $z$. With the printed formula, $B_{v^X,M}$ would not depend on $X$ at all. Def 9's
+   $B_e$ reads $z$ ("$j=1$ if and only if $e^1\in z$"). **Reading used in this
+   repository:**
+   $$j=i+\bigl|z\cap\widehat{(M,\{v\})}\cap N(v^X)\bigr|\bmod 2 .$$
+   The audit's script `checks/audit_A-02_pss_objects.py` (log
+   `checks/audit_A-02_pss_objects.log`) built the objects on CFI graphs over 60 random base
+   graphs in both readings. With this reading, Lemmas 5, 7, 10(1), 10(2), 10(4) and 13
+   showed no failure. With the printed formula, Lemma 10(4) failed in 68928 of 99456
+   tests and Lemma 13 in 393 of 832. So the reading is the repository's, supported by that
+   computation; the paper does not state it. Lemma 7: on suitably flip-invariant input
+   the result does not depend on $X$; this is how a choice of labels is avoided.
 5. **Labelled parity objects** (Def 8). $\nu_M=\{B_{v,N}(\nu_{N,v}):N\uplus\{v\}=M,
    N\in\mathcal M\}$, likewise $\tilde\nu_M$; $\nu_{N,v}$ defined from $\nu_N$ as
-   $\mu_{N,v}$ from $\mu_N$. By Lemma 10, $\nu_M$ is $\mu_M$ with all edges of $E[M]$
-   labelled and removed.
+   $\mu_{N,v}$ from $\mu_N$. The edges of the cut $(N,\{v\})$ are labelled at the moment
+   $v$ is added, so all edges of $E[M]$ are labelled once $\nu_M$ is built.
+   **Lemma 10(3) misprint.** As printed, $\nu_M=B_{E[M]}(\tilde\mu_M)$. The prose on
+   p. 19:9, re-read in the second run, says: "we show that $\nu_M$ (resp. $\tilde\nu_M$)
+   arises from $\mu_M$ (resp. $\tilde\mu_M$) by labelling and removing all edges in
+   $E[M]$", and the proof of Lemma 13 uses $\nu^T_V=B_E(\mu^T_V)$. The audit's computation,
+   with the repository's reading of Def 6, agrees: $\nu_M=B_{E[M]}(\mu_M)$ held in 5000
+   of 5000 tests, the printed form failed in 5000 of 5000. So the tilde in Lemma 10(3)
+   is a misprint of the CSL version, by the paper's own prose and by the computation.
 6. **Read-off** (Def 12, Lemma 13). $p(\langle N(v^X),i\rangle)=i$;
    $p(\langle x_1,x_2\rangle)=p(x_1)+p(x_2)\bmod 2$ for $x_2\notin\{0,1\}$;
    $p(x)=\prod_{y\in x}p(y)$ for a set. $p(\nu^T_V)=0$ iff $|T|$ is even.
@@ -128,16 +174,68 @@ occurrence, a typo for $2^{|C_i|}$.) Then $|\mathrm{tc}(\nu_M)|\le|\mathrm{tc}(\
 by Lemma 10. This is the only place in Section 5 where $|C_i|\le\log|V|$ is used; the
 definitions and Lemmas 5–13 make no use of it (as read).
 
-**[derived]** Exact count: $|\mathcal M|=\sum_i(2^{|C_i|}-1)$, and an entry $\mu_M$ with
-$M\in\mathcal M_i$ has at most $|C_i|$ elements. With $|C_i|\le\log|V|$ this is at most
-$|V|^2$ entries.
+**[derived] Two different numbers: the family and the objects built.** The paper states
+no exact count; Lemma 14 gives only "at most $2^{|C_i|}$" new sets per level. My counts,
+with $c_i=|C_i|$ (classes nonempty):
+
+- *Size of the family.* $\emptyset\in\mathcal M_1$ by Def 3, so
+  $|\mathcal M|=1+\sum_i(2^{c_i}-1)$. The nonempty members number
+  $m=\sum_i(2^{c_i}-1)$. Only nonempty $M$ carry objects $\mu_M,\tilde\mu_M$ (Def 4).
+- *Decompositions used by Def 4.* A pair $(N,w)$ with $N\ne\emptyset$, $N\in\mathcal M$,
+  $N\uplus\{w\}\in\mathcal M$. For $M=\bigcup_{j<i}C_j\cup S$ with
+  $\emptyset\ne S\subseteq C_i$ and $|M|>1$, the admissible $w$ are exactly the elements
+  of $S$. Hence $D=\sum_i c_i2^{c_i-1}-c_1$; the $c_1$ singletons $\{v\}$, $v\in C_1$,
+  have none.
+- *Objects built by Def 4 above the level of the $\tau_v$.* Two sets $\mu_M,\tilde\mu_M$
+  for each nonempty $M$ with $|M|>1$. For each decomposition, the two sets
+  $\mu_{N,w},\tilde\mu_{N,w}$ and four pairs. A pair counts as one object; its
+  Kuratowski coding adds a constant factor. Total $2(m-c_1)+6D$. The singletons reuse
+  $\tau_v,\tilde\tau_v$.
+- With $c_i\le\log|V|$: $m\le|V|^2$ and $D\le|V|^2\log|V|$.
+
+These counts are mine. They were computed over 80 random connected base graphs with 3 to
+7 vertices (degree at most 4) and random total preorders, with $\tau_v,\tilde\tau_v$ built
+from the neighbourhoods of the full CFI graph by Def 2: `checks/A-02_pss_counts.py`, log
+`checks/A-02_pss_counts.log`, 0 failures for each of the three formulas. The audit's
+script found the same family size (60 of 60).
+
+**[derived] Size of one entry.** Let $|V|\ge 3$ (connected base graph) and let $t(M)$ be
+the last class that meets $M$.
+- For $|M|>1$: $|\mu_M|=|M\cap C_{t(M)}|$. Proof: by Def 4 the elements of $\mu_M$ are
+  the $\mu_{M\setminus\{w\},w}$ for the admissible $w$, which are the elements of
+  $M\cap C_{t(M)}$. They are pairwise distinct because $\tau_w\notin\{\tau_{w'},
+  \tilde\tau_{w'}\}$ for $w\ne w'$, as the neighbourhoods in $\tau_w$ cover $E(w)\ne
+  E(w')$.
+- For a singleton: $\mu_{\{v\}}=\tau_v$ has $2^{\deg v-1}$ elements.
+- Consequence: $|\mu_M|\le\max_i c_i$ for $|M|>1$. The first run's bound,
+  "$|\mu_M|\le|C_i|$ for every $M\in\mathcal M_i$", is **false**. It fails for the
+  full prefix $M=C_1\cup\dots\cup C_{i-1}$, which lies in $\mathcal M_{i-1}\cap\mathcal
+  M_i$ and has $|\mu_M|=c_{i-1}$, larger than $c_i$ when $c_{i-1}>c_i$. It also fails
+  for singletons.
+- Exception $|V|=2$: with one edge $\{0,1\}$, one finds $\tau_0=\tau_1$ or
+  $\tau_0=\tilde\tau_1$, and then $|\mu_{\{0,1\}}|=1$.
+- What is proved and what is computed: the formula is proved here from Def 4 (derived,
+  not audited). It was computed in `checks/A-02_pss_counts.log`: 648 entries with
+  $|M|>1$, 195 of them full prefixes, 0 failures; 189 singletons, 0 failures; the false
+  bound failed in 65 entries; the $|V|=2$ exception is shown. The audit's log confirms
+  the non-prefix case (333 of 333) and the failure of the old bound (35 cases).
+- For the labelled objects, $|\nu_M|\le|\mu_M|$, since $\nu_M$ is indexed by the same
+  decompositions; images may coincide. The paper states $|\mathrm{tc}(\nu_M)|\le
+  |\mathrm{tc}(\mu_M)|$ "by Lemma 10".
 
 ### 2.2 [PSS] Theorem 15 (Section 6)
 
-Same $\tau_v$. For **every** $M\subseteq V$, $\mu_M$ is the set of all sets that contain,
-for each $v\in M$, one of $\tau_v,\tilde\tau_v$, with an even number of $\tilde\tau$
-($\tilde\mu_M$: odd). Built by enlarging $M=N\uplus\{v\}$ one vertex at a time, over all
-decompositions at once, because the labelling map $B_{v,N}$ needs a fixed last vertex.
+Same $\tau_v$. For **every** $M\subseteq V$ (no family like $\mathcal M$), the paper
+replaces the sequences of [DRR] "by all sets of $\tau_v$ and $\tilde\tau_v$ containing an
+even number of $\tilde\tau_v$" (p. 19:11). So $\mu_M$ is a set of flat sets, each holding
+one of $\tau_v,\tilde\tau_v$ for every $v\in M$ (the "one for every $v\in M$" is my
+reading of "for $M\subseteq V$"); $\tilde\mu_M$ holds the odd ones. No pairs are nested.
+Built by enlarging $M=N\uplus\{v\}$ one vertex at a time: a set in $\mu_M$ arises "by
+adding $\tau_v$ to a set in $\mu_N$, or $\tilde\tau_v$ to a set in" $\tilde\mu_N$. This is
+done over all decompositions at once, because the labelling map $B_{v,N}$ needs a fixed
+last vertex. (As printed, the first occurrence reads $\tilde\mu_M$, and the next paragraph
+has "$\tilde\tau_V$" and $\tilde\mu_N$. I read both as misprints for $\tilde\tau_v$ and
+$\tilde\mu_N$.)
 Parity is computed without ordinals by Lemma 16 (all subsets of a logarithmic set, by
 size). New read-off: product of the check bits in each $\tau_v$, then the sum mod 2 over
 each set in $\nu_V$.
@@ -182,12 +280,16 @@ $\oplus$ (Lemma 11); an adapted Gaussian elimination brings the coefficient matr
 Hermite normal form, "expressible in CPT"; solvability reduces to atomic hyperequations,
 whose values Lemmas 12–13 compute.
 
-**Sizes.** The copy gives no size count. **[derived]** Each $\oplus$ creates $d$ new sets
-of $d$ pairs, about $d^2$ new objects, and shares the families $\{Q^{+z}\}$,
-$\{R^{+z}\}$; the number of $\oplus$ steps is bounded by the row operations times $d$. So
-the hyperterm part is polynomial in $d$ and in the size of the system. The bound $q$
-enters elsewhere: in the explicit sets $\mathcal O(H_i)$ (of size $q_i!$), in Lemma 17
-($|B|\le q$), and in step (iii) by name ("bounded by a constant").
+**Sizes.** The copy gives no size count. **[derived, partial]** One $\oplus$ creates the
+$d$ shifted sets $(Q\oplus R)^{+y}$, each of $d$ pairs, so about $d^2$ new objects, and it
+shares the families $\{Q^{+z}\}$ and $\{R^{+z}\}$. The elimination phase uses at most
+(number of row operations) $\times\,(d-1)$ applications of $\oplus$. That part is
+polynomial in $d$ and in the size of the system. **Not counted:** the $\oplus$ steps that
+build the initial hyperterms $T_1,\dots,T_m$ from the equations, and Lemma 13 (atomic
+hyperterm to constant hyperterm). The copy says only that these are definable "using the
+preorder" and gives no construction. So the total size is **not determined** from the
+copy. The bound $q$ enters elsewhere: in the explicit sets $\mathcal O(H_i)$ (of size
+$q_i!$), in Lemma 17 ($|B|\le q$), and in step (iii) by name ("bounded by a constant").
 
 ## 3. What a preorder with small classes pays for
 
@@ -201,28 +303,38 @@ graphs: "we cannot access all $n!$ different linear orderings of the underlying 
 any resource bound polynomial in $2^n$"; sets "as abstractions of the linear orderings"
 are "vital".
 
-**The trade.** The objects built are indexed by $\mathcal M$, with
-$$|\mathcal M|=\sum_i\bigl(2^{|C_i|}-1\bigr),\qquad |\mu_M|\le|C_i|\ \ (M\in\mathcal M_i).$$
-The order between classes turns the product $\prod_i 2^{|C_i|}=2^{|V|}$ (all subsets, as
-in Theorem 15) into the sum $\sum_i 2^{|C_i|}$. Classes of size 1 give $|V|$ entries, the
-chain of [DRR]. One class of size $|V|$ gives $2^{|V|}$ entries, affordable only when
-$G^T$ is itself exponential in $|V|$ (Theorem 15). Theorem 1 needs
-$\max_i 2^{|C_i|}$ polynomial in the input, and gets it from $|C_i|\le\log|V|$.
+**The trade.** What the paper states: Lemma 14 counts at most $2^{|C_i|}$ new sets
+$\mu_M$ per class, with $|C_i|$ vertices each, for classes of logarithmic size.
+**[derived]** In exact form (part 2.1, computed in `checks/A-02_pss_counts.log`), with
+$c_i=|C_i|$:
+$$|\mathcal M|=1+\sum_i(2^{c_i}-1),\qquad
+m=\sum_i(2^{c_i}-1)\ \text{nonempty members},\qquad
+D=\sum_i c_i2^{c_i-1}-c_1\ \text{decompositions},$$
+$$|\mu_M|=|M\cap C_{t(M)}|\le\max_i c_i\quad(|M|>1,\ |V|\ge 3).$$
+The order between classes turns the product $\prod_i 2^{c_i}=2^{|V|}$ (all subsets, as in
+Theorem 15) into the sum $\sum_i 2^{c_i}$. Classes of size 1 give $|V|$ nonempty members,
+the chain of [DRR]. One class of size $|V|$ gives $2^{|V|}-1$, affordable only when $G^T$
+is itself exponential in $|V|$ (Theorem 15). Theorem 1 needs $\max_i 2^{c_i}$ polynomial
+in the input, and gets it from $c_i\le\log|V|$.
 
-**[derived] Subsets, not orders.** Inside one class of size $c$ the construction pays
-$2^c$ (the subsets of the class), not $c!$ (its orders). For $c=\log|V|$, $c!$ is
-$|V|^{\Theta(\log\log|V|)}$, superpolynomial, while $2^c=|V|$. So Theorem 1 also depends
-on sets as abstractions of orders, not only Theorem 15; the paper says this explicitly
-only for complete graphs.
+**Subsets, not orders.** The paper ties Theorem 1 itself to this point (p. 19:4): all
+linear orders consistent with the preorder are represented with polynomial resources "if
+we iteratively join orderings defined over the same set of elements". **[derived]** My
+only addition is the arithmetic. Inside one class of size $c$ the construction pays $2^c$
+(the subsets of the class), not $c!$ (its orders). For $c=\log|V|$, $c!$ is
+$|V|^{\Theta(\log\log|V|)}$, superpolynomial, while $2^c=|V|$.
 
 **Where it stops.** The paper gives no construction for larger classes and proves no lower
-bound for them. **[derived]** As defined, $\mathrm{tc}(\mu_V)$ contains every $\mu_M$,
-$M\in\mathcal M$, and these are pairwise distinct (each $\mu_M$ mentions exactly the
-$\tau_v$, $v\in M$). So one class of size $c$ forces at least $2^c-1$ objects, and the
-construction leaves polynomial bounds as soon as $2^c$ is superpolynomial in $|G^T|$. The
-proof of Lemma 14 uses only that $2^{|C_i|}$ is polynomial in $|G^T|$, so
-$|C_i|\le O(\log|G^T|)$ would do; for bounded degree $\log|G^T|=\Theta(\log|V|)$, so this
-gains nothing there.
+bound for them. **[derived]** As defined, $\mathrm{tc}(\mu_V)$ contains every $\mu_M$
+with $M\in\mathcal M$ nonempty, and these are pairwise distinct when $|V|\ge3$: each
+$\mu_M$ with $|M|>1$ mentions exactly the $\tau_v$, $v\in M$. The audit's log confirms
+both facts on 60 instances. So one class of size $c$ forces at least $2^c-1$ objects, and
+the construction leaves polynomial bounds as soon as $2^c$ is superpolynomial in $|G^T|$.
+The proof of Lemma 14 uses only that $2^{|C_i|}$ is polynomial in $|G^T|$, so
+$|C_i|\le O(\log|G^T|)$ would do. The paper's introduction (p. 19:4) in fact states the
+bound as logarithmic "in the size of the input structure", while Theorem 1 states
+$\log|V|$.
+For bounded degree, $\log|G^T|=\Theta(\log|V|)$, so this gains nothing there.
 
 ### 3.2 [AGGP]: three separate payments
 
@@ -276,64 +388,108 @@ superpolynomial orbit.
 
 ## 4. The view by dynamic programming over subsets (derived)
 
-Status: **derived**. My reading. Not audited. Steps I did not verify are marked
-**(unverified)**.
+Status: **derived**. My reading, rewritten after the first audit (defects D5 to D7). Not
+re-audited. Each algorithm is first described as the source has it, then as a table.
+Steps I did not verify are marked **(unverified)**.
 
-### 4.1 One pattern
+### 4.1 Three algorithms, three different tables
 
-In all three algorithms ([DRR], [PSS] Thm 1, [PSS] Thm 15) a table is filled over a
-family $\mathcal F$ of vertex sets:
+**[DRR], as [PSS] Section 4 (p. 19:7) describes it.** This is [PSS]'s account. I did not
+reread [DRR] in this run; A-01 has [DRR] itself and is unaudited.
+- *Construction.* Along the linear order: $\mu_1=\tau_{v_1}$, $\tilde\mu_1=\tilde\tau_{v_1}$,
+  $\mu_{i+1}=\{\langle\mu_i,\tau_{v_{i+1}}\rangle,\langle\tilde\mu_i,\tilde\tau_{v_{i+1}}
+  \rangle\}$, $\tilde\mu_{i+1}=\{\langle\mu_i,\tilde\tau_{v_{i+1}}\rangle,\langle\tilde\mu_i,
+  \tau_{v_{i+1}}\rangle\}$. No edge is labelled during the construction.
+- *Labelling, afterwards.* Super-symmetry of $\mu_{|V|}$ means that labelling a fixed
+  edge gadget $e^*$ with $\{0,1\}$ in both possible ways gives one result. "These
+  assignments can be computed sequentially using the linear order": edge gadget after
+  edge gadget, on the finished $\mu_{|V|}$.
+- *Table.* Index: the prefixes $\{v_1,\dots,v_i\}$, $|V|$ of them. Entry: the pair
+  $\{\mu_i,\tilde\mu_i\}$. Each entry is built from one predecessor.
 
-- **Index.** $M\in\mathcal F$.
-- **Entry.** The two-element set $\{\nu_M,\tilde\nu_M\}$. It does not depend on $T$ as a
-  set; which element equals $\nu^T_M$ records $|T\cap M|\bmod 2$ (Lemmas 5, 10). In the
-  vocabulary of A-01 (unaudited), it is a $\mathbb Z_2$-torsor for the parity on $M$, with
-  the edges inside $M$ already labelled.
-- **Combination.** For each $v\in M$ with $M\setminus\{v\}\in\mathcal F$, take the
-  contracted product of the entry of $M\setminus\{v\}$ with the local torsor
-  $\{\tau_v,\tilde\tau_v\}$:
-  $\{\langle\nu_N,\tau_v\rangle,\langle\tilde\nu_N,\tilde\tau_v\rangle\}$. Then label the
-  cut $(N,\{v\})$ with $B_{v,N}$. Collect the results over all such $v$ into one set.
-- **Answer.** Read $p$ off the entry for $V$.
+**[PSS] Theorem 1 (Section 5).**
+- *Index.* The nonempty $M\in\mathcal M$, $m=\sum_i(2^{c_i}-1)$ of them. **[derived]**
+  $M\in\mathcal M$ iff $M$ is an initial segment of some linear order that refines
+  $\prec$; the audit computed this in 60 of 60 instances.
+- *Entry.* The two-element set $\{\nu_M,\tilde\nu_M\}$. As a set it does not depend on
+  $T$: by Lemma 10(4), $\nu^S_M\in\{\nu^T_M,\tilde\nu^T_M\}$ for all $S,T$. Which element
+  is $\nu^T_M$ records $|T\cap M|\bmod 2$. The edges of $E[M]$ are already labelled
+  (Lemma 10(3), corrected form). In the vocabulary of A-01 (unaudited), it is a
+  $\mathbb Z_2$-torsor for the parity on $M$.
+- *Combination (Def 8).* $\nu_M=\{B_{v,N}(\{\langle\nu_N,\tau_v\rangle,
+  \langle\tilde\nu_N,\tilde\tau_v\rangle\}): N\uplus\{v\}=M,\ N\in\mathcal M\}$. The
+  edges of the cut $(N,\{v\})$ are labelled **at this step**, when $v$ is added, by
+  $B_{v^X,N}$ for all $v^X\in v^*$ at once. The results coincide by Lemma 7, given
+  Lemma 10(2), so one object is defined. Collect over all admissible last vertices $v$.
+- *Answer.* $p(\nu_V)$ (Def 12, Lemma 13).
+- *Count.* $m$ entries; $|\nu_M|\le|\mu_M|=|M\cap C_{t(M)}|$ for $|M|>1$, $|V|\ge3$; $D$
+  decompositions in all (part 2.1).
 
-| Algorithm | $\mathcal F$ | Number of entries | Elements per entry |
-| --- | --- | --- | --- |
-| [DRR], order | prefixes $\{v_1,\dots,v_i\}$ | $\lvert V\rvert$ | one decomposition (a pair of pairs) |
-| [PSS] Thm 1, classes $C_i$ | $\mathcal M$ | $\sum_i(2^{\lvert C_i\rvert}-1)$ | $\le\lvert C_i\rvert$ |
-| [PSS] Thm 15, no order | all of $2^V$ | $2^{\lvert V\rvert}$ | flat sets, up to $2^{\lvert M\rvert-1}$ |
+**[PSS] Theorem 15 (Section 6).**
+- *Index.* Every $M\subseteq V$, $2^{|V|}$ of them. No preorder.
+- *Entry.* $\mu_M$ is a set of **flat sets**: each holds one of $\tau_v,\tilde\tau_v$ for
+  every $v\in M$, with an even number of $\tilde\tau$; $\tilde\mu_M$ holds the odd ones.
+  No pairs are nested. That keeps the rank constant. **[derived]** Before labelling,
+  $|\mu_M|=2^{|M|-1}$; the paper says "$\le2^{|M|}$" (Lemma 17).
+- *Combination.* From $N=M\setminus\{v\}$: add $\tau_v$ to each set of $\mu_N$, or
+  $\tilde\tau_v$ to each set of $\tilde\mu_N$. Process the edges of the cut $(N,\{v\})$.
+  Do this over all decompositions at once. There is no pair product
+  $\{\langle\nu_N,\tau_v\rangle,\langle\tilde\nu_N,\tilde\tau_v\rangle\}$.
+- *Answer.* A different aggregation: multiply the check bits in each $\tau_v$, then take
+  the sum mod 2 over each set in $\nu_V$.
+- *Count.* $2^{|V|}$ entries. Parity sums use Lemma 16 instead of ordinals.
 
-**[derived] What $\mathcal M$ is.** $M\in\mathcal M$ iff $M$ is an initial segment of
-some linear order that refines $\prec$. So the table of Theorem 1 runs over the initial
-segments of all linear extensions at once. Each entry is the join of all orders of $M$
-that are consistent with $\prec$. The entry stores which last vertex was added (up to
-$|C_i|$ choices), not the whole order.
+| Algorithm | Index | Entries | Entry holds | When edges are labelled |
+| --- | --- | --- | --- | --- |
+| [DRR], order (as in [PSS] §4) | prefixes | $\lvert V\rvert$ | nested pairs, one predecessor | after the construction, one edge gadget at a time, in the order |
+| [PSS] Thm 1, preorder | nonempty $M\in\mathcal M$ | $\sum_i(2^{c_i}-1)$ | a set of $\lvert M\cap C_{t(M)}\rvert$ nested pair-sets ($\lvert M\rvert>1$) | at each step, the cut $(N,\{v\})$, for all $v^X$ at once |
+| [PSS] Thm 15, no order | all $M\subseteq V$ | $2^{\lvert V\rvert}$ | flat sets of $\tau_v/\tilde\tau_v$, $2^{\lvert M\rvert-1}$ of them | at each step, the cut $(N,\{v\})$ |
 
-### 4.2 Why each entry is invariant
+The single pattern of the first run (pair product and labelling at each step) fits
+[PSS] Theorem 1 only. The audit's computation confirms it there.
 
-1. *No choice in the index.* $\mathcal F$ is defined from $\prec$ alone (or is $2^V$).
-   An automorphism of the input preserves $\prec$, so it permutes $\mathcal F$, and each
-   CPT term maps entries to entries. This is the general invariance of CPT terms.
-2. *No choice in the combination.* The entry is a **set** over all last vertices. In
-   [DRR] the order picks the one last vertex. Here no vertex of the current class is
-   picked. This is the one place where the preorder replaces the order.
-3. *No choice in the labelling.* $B_{v,N}$ is applied simultaneously for all $v^X\in v^*$.
-   It gives one result because $\nu_{N,v}$ is fixed by the flips on the cut (Lemma 10(2),
-   Lemma 7).
-4. *Same parity information in every element.* Every element of $\nu_M$ carries the same
-   parity of $|T\cap M|$, whatever the last vertex (Lemma 10(1)). So an automorphism of
-   $\mathfrak G$ that maps $G^T$ to $G^S$ with $|S\cap M|\equiv|T\cap M|$ fixes $\nu_M$.
+### 4.2 Where the preorder replaces the order, and what invariance holds
 
-**(unverified)** Lemma 10 is proved in the paper in one line. I did not redo the
-induction for $\nu$. For $\mu$ (Lemma 5) I ran an informal check, outside the repository
-and not evidence for any status. It took abstract local torsors
-$\tau_v=(v,[v\in T])$, $\tilde\tau_v=(v,1-[v\in T])$ and 40 random preorders with up to 4
-classes of size up to 4, and 24 sets $T$ each. Lemma 5 never failed, and $|\mathcal M|$
-equalled $\sum_i(2^{|C_i|}-1)$ in every case. A real check would need the full CFI graph
-and the maps $B$.
+**Two places, both stated by the paper.** The first run said there was one; that was
+wrong.
+- (a) *The last vertex.* $\mu_M$ is a set over all decompositions: "for each subset
+  $M\subseteq V$ for which $\mu_M$ and $\tilde\mu_M$ are constructed, all ways to
+  decompose $M$ as $M=N\uplus\{v\}$ for some $v$ in the current colour class are
+  considered" (p. 19:8).
+- (b) *The labelling.* "To replace the $e^i$ with their labels from $\{0,1\}$, the
+  algorithm in [10] also uses the linear order on the vertices. Because this is not
+  possible with only a preorder, we already assign labels to the edge gadgets during the
+  construction" (p. 19:8). The order-driven pass over the edge gadgets of [DRR] becomes
+  the maps $B_{v,N}$, applied for all $v^X\in v^*$ at once.
 
-**(unverified)** Lemma 10(3) as printed says $\nu_M=B_{E[M]}(\tilde\mu_M)$, but the proof
-of Lemma 13 uses $\nu^T_V=B_E(\mu^T_V)$. The tilde is on different sides. This may be a
-typo, or a convention about the check bit; the journal version may settle it.
+**Invariance, map by map.** Write $\pi$ for the permutation of $V$ that an automorphism
+of the full graph $\mathfrak G$ induces on the gadgets.
+
+1. *Isomorphisms of the input, in general.* CPT terms commute with isomorphisms of the
+   input. [AGGP] p. 2 says the set of states in a run is closed under automorphisms;
+   both papers rest on this. **[derived]** Consequence: an isomorphism
+   $\varphi:(G^T,\prec)\to(G^S,\prec)$ maps the table of $G^T$ onto the table of $G^S$,
+   the entry of $M$ to the entry of $\pi(M)$. **(unverified)** The construction must be
+   a CPT term of the input for this. The $\tilde\tau_v$ use the neighbourhoods of inner
+   vertices that are not in $G^T$; these are sets of edge vertices, and I take them to be
+   definable from $G^T$. The paper does not discuss this.
+2. *Flips $\rho_F$, $F\subseteq E$.* $\rho_F$ fixes every $v^*$, so $\pi=\mathrm{id}$ and
+   every $M$ is fixed. It maps $G^T$ to $G^S$, where $S$ is $T$ with the vertices $v$ of
+   odd $|F\cap E(v)|$ toggled. Statement: $\rho_F(\nu^T_M)=\nu^T_M$ iff
+   $|S\cap M|\equiv|T\cap M|\pmod 2$. Grounds: $\rho_F(\nu^T_M)=\nu^S_M$ (item 1 with
+   $\pi=\mathrm{id}$; this needs $\rho_F$ to commute with every step, the maps $B_{v,N}$
+   included), then Lemma 10(4), not Lemma 10(1). **Computed:** the audit's log, test
+   "4.2(4)", flips only, 7992 tests, 0 failures, with the repository's reading of Def 6.
+3. *Automorphisms that move $M$.* If $\varphi$ is induced by a $\prec$-preserving
+   automorphism of $G$ with $\pi(M)\ne M$, it maps $\nu_M$ to $\nu_{\pi(M)}$. The entry
+   is **not** fixed; only the table as a whole is mapped to itself. This was the error of
+   the first run's item 4.
+4. *Automorphisms with $\pi(M)=M$, $\pi\ne\mathrm{id}$, possibly composed with flips.*
+   By item 1 and Lemma 10(4), the entry is fixed iff the parity condition of item 2
+   holds. **Not shown:** argued here only. The paper does not state it, and the audit's
+   script tested flips only.
+5. Lemma 10(4) itself is proved in the paper only by "induction". It is computed by the
+   audit, with the repository's reading of Def 6.
 
 ### 4.3 [AGGP] in the same language
 
@@ -347,45 +503,93 @@ stored as a linear system. **(unverified)** How the copy makes the choice of
 $\tau\Delta\in D$ definable is not spelled out. I assume the linear orders of Def 15 order
 $D$.
 
-**Hyperterms are the [DRR]/[PSS] pair objects over $\mathbb Z_d$.** Over $\mathbb Z_2$,
-take $Q=\mu_M$, $Q^{+1}=\tilde\mu_M$, $R=\tau_v$, $R^{+1}=\tilde\tau_v$. Then
+**Hyperterms and the unlabelled pair objects.** Over $\mathbb Z_2$, take $Q=\mu_M$,
+$Q^{+1}=\tilde\mu_M$, $R=\tau_v$, $R^{+1}=\tilde\tau_v$. Then
 $$Q\oplus R=\{\langle Q,R\rangle,\langle Q^{+1},R^{+1}\rangle\}=\mu_{M,v},\qquad
 (Q\oplus R)^{+1}=\{\langle Q,R^{+1}\rangle,\langle Q^{+1},R\rangle\}=\tilde\mu_{M,v}.$$
-So the chain of [DRR] is the hyperterm of the formal sum $v_1+\dots+v_i$, bracketed by
-the order. Lemma 10 of [AGGP] is the invariance statement: shifting block $i$ by $z$ moves
-the family $\{T^{+y}\}$ by $c(V_i,T)\,z$.
+So the unlabelled chain of [DRR] (as [PSS] §4 gives it) is the hyperterm of the formal sum
+$v_1+\dots+v_i$, bracketed by the order. Lemma 10 of [AGGP] is the invariance statement for
+shifts: shifting block $i$ by $z$ moves the family $\{T^{+y}\}$ by $c(V_i,T)\,z$. The
+shifts play the part of the flips. CES variables carry no edge gadgets, so the labelling
+maps $B$ have no counterpart in [AGGP].
 
-In this language, [PSS] Theorem 1 builds a hyperterm for $\sum_{v\in M}v$ with no
-bracketing fixed inside a class: it unions over the last summand. [AGGP] needs the order
-on blocks because Gaussian elimination fixes a bracketing and pivots in order.
-**(unverified)** That the general hyperterm over $\mathbb Z_d$ admits the same union over
-last summands, with the right invariance, is my conjecture, not a statement of either
-paper.
+In this language the unlabelled $\mu_M$ of [PSS] Theorem 1 is a hyperterm for
+$\sum_{v\in M}v$ with no bracketing fixed inside a class; it unions over the last summand.
+[AGGP] needs the order on blocks because Gaussian elimination fixes a bracketing and
+pivots in order. **(unverified)** That the general hyperterm over $\mathbb Z_d$ admits the
+same union over last summands, with the right invariance, is my conjecture. Neither paper
+states it.
 
 ## 5. Unique solutions, multipedes, hypercubes
 
 **Multipedes.** [AGGP], p. 3: the isomorphism problem of multipedes is CPT-definable,
-because multipedes are 2-bounded structures. This answers Question 24 of Blass, Gurevich,
-Shelah 2002. Corollary 19 makes every PTIME query on 2-bounded structures CPT-definable.
-The copy does not define multipedes.
+because multipedes are 2-bounded structures. This answers "Question 24 in [5]", [5] being
+Blass, Gurevich, Shelah 2002. Corollary 19 makes every PTIME query on 2-bounded
+structures CPT-definable. The copy does not define multipedes.
 
-**[derived]** Which multipedes? In Gurevich and Shelah 1996 (arXiv math/9411236, TeX
-source in `sources/pdf/`, lines 709–871), a 2-multipede has no order on segments, and a
-*3-multipede* is a 2-multipede with a linear order on segments. A preorder of width 2 with
-the feet of each segment as a class needs that order. So the claim of [AGGP] concerns
-multipedes with linearly ordered segments. Blass, Gurevich, Shelah 2002 was not read.
+**Which multipedes: Question 24 of Blass, Gurevich, Shelah 2002 (read in the second
+run).** Source: "On polynomial time computation over unordered structures", J. Symb.
+Logic 67(3), 2002, arXiv math/0102059. Copy:
+`sources/pdf/Blass-Gurevich-Shelah-2002-polytime-unordered-structures-arXiv-math0102059.pdf`.
+Read depth: Section 5 in full, in a text extraction (pp. 26–32 of the copy); the rest
+not read. Its statements:
+- Def 13: a 2-multipede is a two-sorted structure of segments and feet. A map $S$ sends
+  feet to segments, with exactly two feet per segment. Hyperedges are 3-sets of segments
+  and positive triples are 3-sets of feet. Over each hyperedge exactly four of the eight
+  triples are positive, forming one class under even symmetric difference.
+- Def 14: a 3-multipede is a 2-multipede with a linear ordering of the segments.
+- Def 15: a 4-multipede adds a sort representing every set of segments.
+- Def 16: oddness.
+- Def 20: a multipede with a shoe has a distinguished foot. For 3- and 4-multipedes, the
+  shoe's segment is the first in the order.
+- Thm 21: isomorphism of 4-multipedes with shoes is in CPT (the paper's tilde version),
+  because the sort of sets pads the input.
+- Thm 22: it is not in $C^\omega_{\infty\omega}$, hence not in FP+Card.
+- Thm 23: isomorphism of 3-multipedes with shoes is in PTIME. The proof uses an extra
+  linear order on the universe to name a left and a right foot. It reduces the question
+  to solvability of $A\vec x=\vec v$ over $\mathbb Z/2$, with $A$ the hyperedge–segment
+  incidence matrix.
+- **Question 24:** "Is isomorphism of 3-multipedes with shoes computable in"
+  CPT+Card or in CPT (tilde versions)?
 
-**[derived] Bearing on E2, row 2, and Q3.** Take a multipede with linearly ordered
-segments. Its feet-system $\Sigma(M)$ of `STATE.md` E2 is a CES over $\mathbb Z_2$ in the
-sense of [AGGP] Def 6:
-- blocks: the pairs of feet $\{f,f'\}$, ordered by the segment order;
-- cyclic constraint: $z_{f'}-z_f=1$;
-- the triple equations are further equations.
+So the multipedes of [AGGP] p. 3 are 3-multipedes with shoes, whose segments are linearly
+ordered. This confirms the first run's inference from Gurevich and Shelah 1996 (TeX
+source lines 870–871: a 3-multipede is a 2-multipede with a linear order on the
+segments). [AGGP] does not spell out how Corollary 19 applies to a pair of 3-multipedes
+with shoes.
 
-So [AGGP] Theorem 14 decides its solvability in CPT, and Corollary 19 covers every PTIME
-query on such multipedes. This supports the E2 entry "definable when segments are
-linearly ordered". Neither paper says anything about multipedes without an order on
-segments. Q3 stays open as far as these two sources go.
+**Bearing on `STATE.md` E2, row 2 (CPT column), and Q3: what is established.**
+- *Sourced (statement level, versions as in part 0).* [AGGP] Cor 19 (p. 11): CPT
+  captures PTIME on 2-bounded structures. [AGGP] p. 3: multipede isomorphism is
+  CPT-definable. BGS 2002, Question 24 (Section 5): the multipedes meant are 3-multipedes
+  with shoes.
+- *Derived (my argument; the audit confirmed this step).* For a multipede with linearly
+  ordered segments, the feet-system $\Sigma(M)$ of E2 meets [AGGP] Def 6 (p. 7). The
+  blocks are the foot pairs $\{f,f'\}$, ordered by the segment order, and the preorder
+  has exactly these blocks. Each block carries the consistent cyclic constraint
+  $z_f+z_{f'}=1$, which over $\mathbb Z_2$ gives the equation for both ordered pairs.
+  $|V_i|=2=d$. Def 6 puts no condition on the other equations, the triple equations.
+
+**Three things missing before any change to `STATE.md`.**
+- (a) *Input convention.* The copy does not say how a CES is given as an input
+  structure. The paper applies Theorem 14 only to CESs it builds itself as objects in
+  $\mathrm{HF}$.
+- (b) *Definability and composition.* That $M\mapsto(\Sigma(M),\preceq)$ is
+  CPT-definable from a 3-multipede, and that CPT composes with it. E2's claim that
+  $\Sigma(M)$ is first-order interpretable is itself derived. For the route through
+  Cor 19 instead, one needs a total preorder of width 2 on the whole universe,
+  first-order definable from the segment order. My sketch: all segments first, in their
+  order, then the foot pairs in segment order. Not checked.
+- (c) *Proofs.* Theorem 14 rests on Lemmas 11–13 and a Hermite-normal-form step that the
+  copy states without proof. Cor 19 rests on Theorem 16, also without proof. The published
+  MFCS text, or another full source, must be checked.
+
+Until (a) to (c) are written and audited, the E2 entry "definable when segments are
+linearly ordered" stays **derived** in the CPT column. It may cite [AGGP] Cor 19
+(authors' copy, statement only) with BGS 2002 Q24. The trivial kernel of row 2 plays no
+role in this argument: the property used is the width-2 preorder with cyclic
+constraints. Q3, systems without an order on the segments, is not touched by either
+paper.
 
 **Systems with at most one solution.** Neither paper discusses them.
 
@@ -397,12 +601,59 @@ linear systems over finite fields) and as future work (Section 8).
 ## 6. Not verified
 
 - The TOCL 2018 version of [PSS] and the Springer version of [AGGP] were not opened.
-  Statements, numbering and pages are those of the versions named in part 0.
+  Statements, numbering and pages are those of the versions named in part 0, and
+  "sourced" holds for those versions only.
 - [AGGP] proofs: absent in the copy. Every [AGGP] item is read at statement level, except
   the procedure and Theorem 18's three-point sketch.
-- [PSS] Lemma 5 and Lemma 10: proofs not given in the paper beyond "induction". Lemma
-  10(3) conflicts with the proof of Lemma 13 (part 4.2).
-- [PSS] Theorem 15: construction given in prose only; I did not reconstruct definitions.
+- [PSS] Lemmas 5 and 10: no proof in the paper beyond "induction". They are computed by
+  the audit, with the repository's reading of Def 6 (part 2.1, item 4). That reading is
+  not the printed text.
+- [PSS] Def 6 and Lemma 10(3): misprints in the CSL version (part 2.1, items 4 and 5).
+  Whether the journal version corrects them is unknown.
+- [PSS] Theorem 15: construction given in prose only; I did not rebuild it or compute it.
+  Two further misprints on p. 19:11 are read as such (part 2.2).
 - The induced preorder on $G^T$ in [PSS] Theorem 1 is "obvious" in the paper and not
   defined.
+- Invariance under automorphisms that fix $M$ but move vertices (part 4.2, item 4): argued
+  only, not computed.
+- The size count for [AGGP] hyperterms is partial (part 2.3); the total is not determined.
+- Part 5, items (a) to (c).
 - All **[derived]** remarks, and all of part 4.
+
+## Changes after the first audit
+
+Audit: `ledger/2026-12-07-A-02-auditor-1.md`, script `checks/audit_A-02_pss_objects.py`.
+New check of this run: `checks/A-02_pss_counts.py`, log `checks/A-02_pss_counts.log`.
+
+- **D1.** Part 2.1 now gives the family size $1+\sum_i(2^{c_i}-1)$ ($\emptyset$
+  included), the nonempty members $m$, the decompositions $D$ and the objects built,
+  $2(m-c_1)+6D$, as separate numbers, all marked [derived] and computed. Parts 3.1 and 4.1
+  follow.
+- **D2.** The bound $|\mu_M|\le|C_i|$ is withdrawn as false. Replaced by
+  $|\mu_M|=|M\cap C_{t(M)}|$ for $|M|>1$ and $|V|\ge3$, with the exceptions of
+  singletons ($2^{\deg v-1}$) and $|V|=2$. It is proved here from Def 4 and computed
+  (part 2.1).
+- **D3.** Def 6 is flagged as a misprint in parts 1.1 and 2.1. The reading
+  $j=i+|z\cap\widehat{(M,\{v\})}\cap N(v^X)|$ is stated as the repository's, supported by
+  the audit's computation.
+- **D4.** Lemma 10(3) is recorded as a misprint, by the prose on p. 19:9 (re-read) and by
+  the computation (parts 1.1, 2.1).
+- **D5.** Part 4.1 is rewritten. [DRR] labels after the construction, in the order;
+  [PSS] Thm 1 labels at each step; [PSS] Thm 15 uses flat sets over all $M\subseteq V$.
+  The single pattern is restricted to Thm 1.
+- **D6.** Part 4.2 now names two places where the preorder replaces the order: the last
+  vertex and the labelling, both quoted from p. 19:8.
+- **D7.** Part 4.2 states the invariance map by map. It is computed for flips; moving
+  automorphisms move the entry; automorphisms fixing $M$ are argued only. It cites Lemma
+  10(4), not 10(1).
+- **D8.** Part 5 separates what is sourced, what is derived, and the three missing items
+  (a) to (c).
+- **D9.** BGS 2002, Section 5, read; Question 24 cited with its number; the inference is
+  now sourced.
+- **D10.** Part 0 and the header restrict "sourced" to the CSL 2016 text (doi
+  10.4230/LIPIcs.CSL.2016.19) and to the undated authors' copy of [AGGP]. "LNCS 8634" is
+  now attributed to reference 1 of [PSS].
+- **D11.** The hyperterm count in part 2.3 is marked partial. The initial hyperterms and
+  Lemma 13 are not counted, and the total is not determined.
+- **D12.** The remark in part 3.1 is corrected. The paper ties Theorem 1 to joining
+  orderings (p. 19:4); only the $c!$ against $2^c$ arithmetic is mine.
