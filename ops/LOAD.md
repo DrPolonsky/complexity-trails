@@ -52,8 +52,17 @@ number here.
 - A second reading gives the figure per run: the difference of the weekly figures,
   divided by the runs finished in between.
 - **Run budget of the block: unchanged at 60**, until a second reading. The limit
-  that binds on this night is the five-hour window, not the weekly allowance. The
-  chair holds new dispatches until the window resets and paces waves around it.
+  that binds on this night is the five-hour window, not the weekly allowance.
+
+### Owner's override of 7 Dec 2026, about 01:05 EST (said to the chair)
+
+- Full throttle for the next 72 hours, that is until about 10 Dec, 01:00 EST. The
+  owner holds three resets of the usage window that expire within days.
+- The figure of 60 runs is not a hard limit. The chair may go over it if needed.
+- The chair's model and effort stay as set in the session.
+- Consequence: the chair does not hold dispatches for a window reset. If a window
+  runs out, finished hand-ins are on disk, and interrupted runs are resumed or rerun
+  when work can continue.
 
 ## Teams with their own chair
 
