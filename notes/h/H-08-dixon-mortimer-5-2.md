@@ -1,9 +1,12 @@
 # H-08. Dixon and Mortimer, Section 5.2: the theorems as the book states them
 
-Scout run 1 of 7 Dec 2026. Status claimed: **sourced** for Sections 1 and 2 (statements read in
-the full text of the owner's scan, read depth below). Items marked **[derived, H-08]** are
-short arguments of mine, unaudited. Section 4 lists edits proposed for H-02; the H-02 note
-itself was not changed.
+Scout runs 1 and 2 of 7 Dec 2026. Status claimed: **sourced** for Sections 1 and 2
+(statements read in the full text of the owner's scan, read depth below). Items marked
+**[derived, H-08]** are short arguments of mine. Run 1 was audited
+(`ledger/2026-12-07-H-08-auditor-1.md`, pass, defects D1 to D4); the audit checked the derived
+items and computed them for small $n$. Theorem 5.2B remains a statement of the book without a
+proof in the book. Section 4 lists the edits for H-02; in run 2 they were applied as the audit
+allowed. Section 6 lists the changes made in run 2.
 
 ## 0. Source
 
@@ -196,7 +199,7 @@ exercise. Exercise 5.2.7 (p. 151) asks the reader to complete it from those rema
 | Quotation | Cited as | Against the book | Verdict |
 | --- | --- | --- | --- |
 | Q1 DW18 Thm 4.4, p. 16 | "[10], Theorem 5.2B" | $G\le\mathrm{Sym}_Y$, $n>8$, $1\le k\le n/4$: case (i) of 5.2B with $r=k$, by C1 (last item). Drops the upper bound $G\le S_{\{X\}}$ | **accurate** (weaker than the book) |
-| Q2 DW21 Thm 4.10, p. 14 | "[13], Theorem 5.2B" | $G\le\mathrm{Alt}_Y$, index in $\mathrm{Alt}_Y$: this is the setting of **5.2A**, and it follows from 5.2A by C1. Theorem 5.2B with $r=k$ does not apply directly: for $G\le\mathrm{Alt}_Y$, $[\mathrm{Sym}_Y:G]=2[\mathrm{Alt}_Y:G]$ | **accurate in content; the theorem number should be 5.2A** |
+| Q2 DW21 Thm 4.10, p. 14 | "[13], Theorem 5.2B" | $G\le\mathrm{Alt}_Y$, index in $\mathrm{Alt}_Y$: directly Thm 5.2A at $r=k$, by C1. It also follows from Thm 5.2B at $r=k+1$ (argument of the H-08 audit, D1): $[\mathrm{Sym}_Y:G]<2\binom nk\le\binom n{k+1}$ with $k+1\le n/2$; case (ii) is impossible because the case-(ii) group contains odd permutations; case (iii) needs $n\le8$; so $A_{(X)}\le G\le S_{\{X\}}$ with $|X|\le k$, and $G\le A_{\{X\}}$ gives $\binom n{|X|}<\binom nk$, so $|X|<k$. The citation of 5.2B is not a slip | **accurate** (run 1 said "the number should be 5.2A"; withdrawn after D1) |
 | Q3 DDPS26 Thm A.1 and proof, p. 27 | "cf. [DM96, Theorem 5.2B]" | The full form quoted in the proof has the book's three cases. It omits $G\le S_{\{\Delta\}}$ in (i) and "imprimitive with two blocks of size $m$" in (ii), and summarises (iii) as "six exceptional cases with $n\le8$", which is right for 5.2B. Thm A.1 follows: the cap excludes (ii), $n\ge9$ excludes (iii) | **accurate** |
 | Q4 HS11 (3.9) to (3.10), p. 15 | "[DM96, Thm. 5.2B]" | 5.2B with $r=n-m$ ($m\ge n/2$; for $m\ge n$ the hypothesis is void). HS11's $\Delta$ is the complement of the book's. The setwise bound $H\le\mathrm{Sym}(n)_{[n]\setminus\Delta}$ is in the book's (i) | **accurate** |
 | Q5 Babai15 Thm 8.4.2, p. 64 | "[DiM, Thm. 5.2A,B]"; attribution "[DiM, p. 176]" | The page reference is right: the notes on p. 176 name Liebeck and Jordan (1870) pp. 68 to 75. The statement ($1\le r<n/2$, $n\ge9$, no exception) omits case (ii) of both theorems. For $K=\mathrm{Alt}(\Omega)$ it also omits case (iii)(b) $(9,4,120,P\Gamma L_2(8))$ of 5.2A. Uniqueness of $T$ is Babai's addition (his Obs 8.4.1), not the book's | **inaccurate as printed** |
@@ -239,8 +242,10 @@ $r<n/2$.
 
 ## 4. Edits proposed for `notes/h/H-02-small-index-subgroups.md`
 
-I did not edit H-02. Each item gives the place, the text now there, and the proposed text. A
-status change needs an audit first (CLAUDE.md rule 4).
+Run 1 did not edit H-02. Each item gives the place, the text then there, and the proposed
+text. In run 2, after the audit, items 1, 2, 5, 6, 8 to 14 and 16 were applied as proposed,
+items 3, 4 and 7 with the amendments below (D1 to D3), and item 15 was not applied (D4). A
+status change on the board is the chair's decision (CLAUDE.md rule 4).
 
 1. **Section 0, row DM96.** Now: "| DM96 | doi 10.1007/978-1-4612-0731-3 | "Permutation
    Groups", Dixon and Mortimer, 1996, GTM 163 | none | **Not read.** No open copy. Thm 5.2B
@@ -264,12 +269,13 @@ status change needs an audit first (CLAUDE.md rule 4).
    $\frac12\binom nm$; or (iii) one of six listed cases, all with $n\le8$. Thm 5.2A: the same for
    $G\le\mathrm{Alt}(\Omega)$ and the index in $\mathrm{Alt}(\Omega)$, with
    $G\le\mathrm{Alt}_{\{\Delta\}}$ in (i) and six listed cases with $n\le9$, among them
-   $(n,r,|A:G|,G)=(9,4,120,P\Gamma L_2(8))$. The book proves 5.2A and leaves 5.2B as Exercise
-   5.2.7. Six open texts quote these theorems. Each quotation is reported as printed, with
+   $(n,r,|A:G|,G)=(9,4,120,P\Gamma L_2(8))$. The book gives a proof of 5.2A that leaves the
+   small degrees to exercises (5.2.3 to 5.2.6, and one mis-cited) and to its Table 2.1; 5.2B
+   has no proof (Exercise 5.2.7). Six open texts quote these theorems. Each quotation is reported as printed, with
    its range, and then compared with the book (H-08, Section 3)."
 4. **Section 1.1, one line after each of Q1 to Q5.** Add: Q1 "Against the book: accurate;
-   case (i) of 5.2B." Q2 "Against the book: accurate in content, but this is Thm 5.2A (the
-   group is in $\mathrm{Alt}_Y$); the number 5.2B is a slip." Q3 "Against the book:
+   case (i) of 5.2B." Q2 "Against the book: accurate; directly Thm 5.2A at $r=k$; also
+   follows from Thm 5.2B at $r=k+1$ with the setwise bound (H-08 audit, D1)." Q3 "Against the book:
    accurate." Q4 "Against the book: accurate; the setwise bound is in the book's (i)." Q5
    "Against the book: inaccurate; omits case (ii) of 5.2A and 5.2B, and for
    $K=\mathrm{Alt}(\Omega)$ the case $(9,4,120,P\Gamma L_2(8))$ of 5.2A."
@@ -295,8 +301,8 @@ status change needs an audit first (CLAUDE.md rule 4).
    the cap excludes (ii), $n\ge9$ excludes (iii)); also Q3, Q4. Uniqueness of $T$: Babai15 Obs
    8.4.1, not in DM96. In powers of $N$: every orbit $N^c$ with $c<\frac12$ fixed, for large $n$.
    - Index from $\frac12\binom n{\lfloor n/2\rfloor}$ up to $\binom n{\lfloor n/2\rfloor}$,
-   $n\ge9$: DM96 Thm 5.2B gives case (i), or, for even $n$, the two-halves group
-   $\mathrm{Sym}_{n/2}\wr\mathrm{Sym}_2$ (case (ii)). For odd $n$, case (i) only.
+   $n\ge9$: DM96 Thm 5.2B gives case (i), or, for even $n$, case (ii), which is the two-halves
+   group $\mathrm{Sym}_{n/2}\wr\mathrm{Sym}_2$ [H-08 C1]. For odd $n$, case (i) only.
    - Index from $\binom n{\lfloor n/2\rfloor}\approx N^{1/2}$ to $2^{kn}$: DM96 Section 5.2 says
    nothing. Only Pago23 Lemma 74 and Thm 75 (Section 1.3)."
    This also answers the second audit's E1.
@@ -338,8 +344,10 @@ status change needs an audit first (CLAUDE.md rule 4).
     $<\binom n{\lfloor n/4\rfloor}$; Q3, Q4 range $<\frac12\binom n{\lfloor n/2\rfloor}$; Q5 with
     the caveat of 1.1". Proposed: "DM96 Thms 5.2A, 5.2B (read): range
     $<\binom n{\lfloor n/2\rfloor}$ with cases (ii), (iii); quotations Q1 to Q6 compared in 1.1".
-15. **Section 2.3, places searched (d).** Add the DM96 scan and Harman–Kalinov to the files
-    searched, if the chair wants the search record complete.
+15. **Withdrawn (audit D4).** Run 1 proposed adding the DM96 scan and Harman–Kalinov to H-02
+    Section 2.3 (d). That list records files that were full-text searched for named strings.
+    No such search of these two files was run, so the edit would record a search that was not
+    made. It may be applied only after that search is run and logged.
 16. **New Section 6, "Changes after H-08"**, listing items 1 to 14 in one line each.
 
 **Statements of H-02 that may move from "known only through quotation" to "sourced"**
@@ -358,3 +366,29 @@ counterexample stays derived and computed as before; its relation to the book is
   not read or checked.
 - Which Liebeck 1983 paper the notes mean (Section 2, last item).
 - Whether a later printing changed Section 5.2.
+
+## 6. Changes in run 2 (after `ledger/2026-12-07-H-08-auditor-1.md`)
+
+In this note:
+- Header: runs 1 and 2; audit verdict; 5.2B stays a statement without proof in the book.
+- C2, row Q2 (D1): verdict changed to "accurate"; the claim "the number should be 5.2A" is
+  withdrawn; the audit's derivation from 5.2B at $r=k+1$ added.
+- Section 4, opening paragraph: records which items were applied in run 2.
+- Section 4, item 3 (D2): "The book proves 5.2A" replaced by the audit's wording (a proof that
+  leaves small degrees to exercises, one of them mis-cited, and to Table 2.1).
+- Section 4, item 4, Q2 line (D1): replaced by the audit's wording.
+- Section 4, item 7, third bullet (D3): the identification of case (ii) with
+  $\mathrm{Sym}_{n/2}\wr\mathrm{Sym}_2$ marked "[H-08 C1]".
+- Section 4, item 15 (D4): withdrawn.
+- This section added.
+
+In `notes/h/H-02-small-index-subgroups.md` (its new Section 6 lists the places): items 1, 2, 5,
+6, 8 to 14 and 16 applied as proposed; 3, 4, 7 applied with D2, D1, D3; 15 not applied. Three
+small differences from the text proposed in Section 4:
+- Item 6 cites the audit's computation (log Part C), as the audit allowed.
+- Item 7, first bullet: the tag reads "[H-08 C1, audited]" instead of "[derived, H-08 C1]".
+- A closing bullet in H-02 1.1 states that Thm 5.2B has no proof in the book, and a header
+  line points to the new Section 6.
+
+The hand-in of run 1 (`ledger/2026-12-07-H-08-scout-1.md`) is left as filed. Its Summary line
+"Q2 should cite 5.2A" is superseded by D1.

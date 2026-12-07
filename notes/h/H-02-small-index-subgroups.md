@@ -3,7 +3,8 @@
 Scout runs 1 and 2 of 7 Dec 2026. Status claimed: **sourced** for Parts 1, 2.1 and 2.3
 (read depth per item), **derived** for Parts 2.2 and 3 and for every item marked "scout's
 remark". Run 1 was audited (`ledger/2026-12-07-H-02-auditor-1.md`, fail); run 2 is not yet
-audited. Section 5 lists the changes made after the audit.
+audited. Section 5 lists the changes made after the audit. Section 6 lists the changes made
+in run H-08 (Dixon and Mortimer read in the owner's scan; `ledger/2026-12-07-H-08-auditor-1.md`, pass).
 
 Notation. $[n]=\{1,\dots,n\}$. For $T\subseteq[n]$, $\mathrm{Sym}_{(T)}$ and
 $\mathrm{Alt}_{(T)}$ are the pointwise stabilisers of $T$ in $\mathrm{Sym}_n$ and
@@ -49,25 +50,37 @@ arxiv.org/abs (title, first author, date checked). DOIs were resolved by doi.org
 | Jackson03 | arXiv math/0309388 v2 | "The strong symmetric genus of the hyperoctahedral groups", Jackson, 2003 | `Jackson-2003-strong-symmetric-genus-hyperoctahedral-arXiv-math0309388v2.pdf` | Run 2: Theorem 1 and the subgroup analysis up to Proposition 3, extracted text (pages not recorded) |
 | CSS20 | arXiv 2005.11200 v2 | "Strong Gelfand subgroups of $F\wr S_n$", Can, 2020 | `Can-She-Speyer-2020-strong-Gelfand-subgroups-wreath-arXiv2005.11200.pdf` | Run 2: introduction and outline only |
 | Rossman10 | author page math.utoronto.ca/rossman/yg70.pdf (dated 6 Jun 2010); published in "Fields of Logic and Computation", Springer 2010, pp. 565–580 per PagoDiss ref. [95]; no identifier resolved | "Choiceless Computation and Symmetry", Rossman | `Rossman-2010-choiceless-computation-symmetry-author-page-yg70.pdf` | Run 2: Definition 4.1 (supports, $(k,r)$-constructible, $(k,r)$-support property), Lemma 4.2, Prop 5.2 and the remark after it, Prop 6.2 (statements), extracted text |
-| DM96 | doi 10.1007/978-1-4612-0731-3 | "Permutation Groups", Dixon and Mortimer, 1996, GTM 163 | none | **Not read.** No open copy. Thm 5.2B known only as quoted by DW18, DW21, DDPS26, HS11, Babai15 (Q1 to Q5 in 1.1) |
+| DM96 | doi 10.1007/978-1-4612-0731-3 (resolved on doi.org: title, J. D. Dixon, 1996 match) | "Permutation Groups", Dixon and Mortimer, 1996, GTM 163 | `Dixon-Mortimer-1996-Permutation-Groups-GTM163-book-scan.pdf` (owner's scan; printing not identified) | Section 5.2, pp. 147 to 151, read in full from rendered images (run H-08, audited): Thms 5.2A, 5.2B, Lemma 5.2A, Cor 5.2A, Remarks, Exercises 5.2.1 to 5.2.9. Proofs of Lemma 5.2A and Thm 5.2A read, not checked line by line. Thm 5.2B has no proof in the book (Exercise 5.2.7). Notation p. 13; notes p. 176. See `notes/h/H-08-dixon-mortimer-5-2.md` |
 | BCP82 | doi 10.1016/0021-8693(82)90323-4 | "On the orders of primitive groups with restricted nonabelian composition factors", Babai, J. Algebra 1982 | none | **Not read.** Lemma 2.2 known only as quoted by Pago23 (Lemma 89) |
 | Harary00 | doi 10.3217/jucs-006-01-0136 | "The Automorphism Group of a Hypercube", J.UCS 6(1), 2000 (author field empty in the DOI record) | none | **Not read.** Cited by Pago23 p. 43 for $\mathrm{Aut}(Q_n)=\mathbb F_2^n\rtimes\mathrm{Sym}_n$ |
 
 ## 1. Statement sheet: subgroups of $\mathrm{Sym}_n$ of small index
 
-### 1.1 The classical bound: Dixon and Mortimer, Theorem 5.2B (not read)
+### 1.1 The classical bound: Dixon and Mortimer, Theorems 5.2A and 5.2B
 
-DM96 itself was not read (no open copy). Five open texts quote it. Each quotation is
-reported as printed, with its range of the index.
+**The book (DM96 pp. 147, 150 to 151; read in run H-08).** Let $n=|\Omega|\ge5$ and
+$1\le r\le n/2$. Thm 5.2B: if $G\le\mathrm{Sym}(\Omega)$ has index $<\binom nr$, then (i)
+$\mathrm{Alt}_{(\Delta)}\le G\le\mathrm{Sym}_{\{\Delta\}}$ for some $\Delta$ with $|\Delta|<r$;
+or (ii) $n=2m$, $G$ is transitive with two blocks of size $m$, and the index is
+$\frac12\binom nm$; or (iii) one of six listed cases, all with $n\le8$. Thm 5.2A: the same for
+$G\le\mathrm{Alt}(\Omega)$ and the index in $\mathrm{Alt}(\Omega)$, with
+$G\le\mathrm{Alt}_{\{\Delta\}}$ in (i) and six listed cases with $n\le9$, among them
+$(n,r,|A:G|,G)=(9,4,120,P\Gamma L_2(8))$. The book gives a proof of 5.2A that leaves the small
+degrees to exercises (5.2.3 to 5.2.6, and one mis-cited) and to its Table 2.1; 5.2B has no
+proof (Exercise 5.2.7). Six open texts quote these theorems. Each quotation is reported as
+printed, with its range, and then compared with the book (H-08, Section 3).
 
 **Q1. DW18 Thm 4.4, p. 16 ("[10], Theorem 5.2B"; rendered page read).** Let $Y$ be a set with
 $n:=|Y|>8$ and $k$ an integer with $1\le k\le n/4$. If $G\le\mathrm{Sym}_Y$ and
 $[\mathrm{Sym}_Y:G]<\binom nk$, then for some $X\subseteq Y$ with $|X|<k$,
 $\mathrm{Stab}_{\mathrm{Alt}_Y}(X)\le G$. Range: index below $\binom n{\lfloor n/4\rfloor}$.
+Against the book (H-08): accurate; case (i) of 5.2B.
 
 **Q2. DW21 Thm 4.10, p. 14 ("[13], Theorem 5.2B"; rendered page read).** The same with
 $G\le\mathrm{Alt}_Y$, index $[\mathrm{Alt}_Y:G]<\binom nk$, $1\le k\le n/4$, $n>8$, and
 $X\subset Y$. Range: index below $\binom n{\lfloor n/4\rfloor}$.
+Against the book (H-08): accurate; directly Thm 5.2A at $r=k$; also follows from Thm 5.2B at
+$r=k+1$ with the setwise bound (H-08 audit, D1).
 
 **Q3. DDPS26 Thm A.1 and its proof, p. 27 ("cf. [DM96, Theorem 5.2B]"; rendered page read).**
 Statement: $n\ge9$, $1\le r\le n/2$; if $H\le\mathrm{Sym}_n$ has index less than
@@ -77,6 +90,7 @@ index $<\binom nr$, one of (i) $\mathrm{Alt}_{(T)}\le H$ with $|T|<r$; (ii) $n=2
 and $H$ has index $\frac12\binom nm$; (iii) one of six exceptional cases with $n\le8$.
 Range: index below $\frac12\binom n{\lfloor n/2\rfloor}$. The margin marks Thm A.1 as
 formalised in Lean; not checked.
+Against the book (H-08): accurate.
 
 **Q4. HS11 (3.9) to (3.10), p. 15 (extracted text).** Attributed to Liebeck 1983 Lemma 1.1
 "in a somewhat strengthened version [DM96, Thm. 5.2B]": if $H\le\mathrm{Sym}(n)$, $n\ge9$,
@@ -85,6 +99,7 @@ $m\ge n/2$, then there is $\Delta\subset[n]$, $|\Delta|>m$, with
 $\mathrm{Alt}(n)_{([n]\setminus\Delta)}\le H\le\mathrm{Sym}(n)_{[n]\setminus\Delta}$
 (pointwise, setwise). Range: index below $\frac12\binom n{\lfloor n/2\rfloor}$. (Here
 $\binom nm=\binom n{n-m}$, so this is Q3 with $r=n-m$, plus the setwise upper bound.)
+Against the book (H-08): accurate; the setwise bound is in the book's (i).
 
 **Q5. Babai15 Thm 8.4.2 ("Jordan–Liebeck"), p. 64; attribution p. 63 (rendered p. 64 read).**
 Babai says the result goes back to Jordan (1870), with a modern treatment by Liebeck
@@ -94,6 +109,8 @@ $[K:H]<\binom nr$. Then there is a unique $T\subset\Omega$ with $|T|<n/2$ and
 $\mathrm{Alt}(\Omega)_{(T)}\le H\le\mathrm{Sym}(\Omega)_T$, and this $T$ has $|T|<r$.
 Uniqueness comes from Obs 8.4.1 (p. 63). Printed range: index below
 $\binom n{\lceil n/2\rceil-1}$, with no exception.
+Against the book (H-08): inaccurate; omits case (ii) of 5.2A and 5.2B, and for
+$K=\mathrm{Alt}(\Omega)$ the case $(9,4,120,P\Gamma L_2(8))$ of 5.2A.
 
 Scout's remark on Q5 [derived, checked by hand only]. As printed, Q5 omits the case (ii)
 that Q3 and Q4 keep, and it fails there. Take $n=10$, $r=4<n/2$,
@@ -105,22 +122,42 @@ $(a\,a'\,b)$ lies in $\mathrm{Alt}(S)$ and maps the half containing $a,a'$ onto 
 neither $A$ nor $B$. So Q5 is not an independent confirmation of the range up to
 $\binom n{\lceil n/2\rceil-1}$; with the cap $\frac12\binom n{\lfloor n/2\rfloor}$ of Q3 and
 Q4 it agrees with them, and it adds uniqueness of $T$ and the setwise upper bound.
+The omitted case is in the book: case (ii) of Thms 5.2A and 5.2B (DM96 pp. 147, 150), with no
+restriction on $r$ beyond $1\le r\le n/2$. A second failure of Q5 as printed, for
+$K=\mathrm{Alt}(\Omega)$: $n=9$, $r=4$, $H=P\Gamma L_2(8)$, index $120<126$, listed by the book
+as exception (iii)(b) of 5.2A; $5\nmid|H|=1512$, so $H$ contains no $\mathrm{Alt}_{(T)}$ with
+$|T|<4$ [derived, H-08; computed in the H-08 audit, `checks/audit_H-08_dm52.log` Part C].
 
-**What is known, by range (restated after the audit).**
-- Index $<\binom n{\lfloor n/4\rfloor}\approx2^{0.811n}=N^{0.41}$: all five quotations.
+**Q6. Harman and Kalinov, arXiv 1901.05080 (resolved: "Classification of simple algebras in
+Deligne category $Rep(S_t)$", Harman, 15 Jan 2019), Section 2.1, p. 9 (extracted text).**
+Cited as "Theorem 5.2 in [DM96]". Prop 2.1.1: $N>10$, $r<N/2$, $G\le S_N$ of index
+$<\binom Nr$; then up to conjugation $G$ contains $A_{N-j}$ with $j<r$. No exception. Fails for
+$\mathrm{Sym}_6\wr\mathrm{Sym}_2$, $N=12$, $r=5$ (second audit, log Part D). Against the book
+(H-08): inaccurate; omits case (ii).
+
+**What is known, by range (restated after the audit; rewritten in run H-08).**
+- Index $<\binom nk$, $1\le k\le n/4$, $n>8$: case (i) of DM96 Thm 5.2B (for
+  $G\le\mathrm{Alt}_n$: Thm 5.2A); (ii) and (iii) cannot occur [H-08 C1, audited]. All six
+  quotations apply here (Q6 for $N>10$).
 - Index $<\min\{\frac12\binom n{\lfloor n/2\rfloor},\binom nr\}$, $r\le n/2$, $n\ge9$:
-  $\mathrm{Alt}_{(T)}\le H\le\mathrm{Sym}_{\{T\}}$ for a unique $T$ with $|T|<r$. Sources: Q3,
-  Q4 (two quotations; DM96 not read), and Q5 within this cap. In powers of $N$: every orbit
-  $N^c$ with $c<\frac12$ fixed, for large $n$.
-- Index between $\frac12\binom n{\lfloor n/2\rfloor}\approx N^{1/2}$ and $2^{kn}$: none of the
-  quotations applies. Only Pago23 Lemma 74 and Thm 75 (Section 1.3).
+  $\mathrm{Alt}_{(T)}\le H\le\mathrm{Sym}_{\{T\}}$ with $|T|<r$. Source: DM96 Thm 5.2B (read;
+  the cap excludes (ii), $n\ge9$ excludes (iii)); also Q3, Q4. Uniqueness of $T$: Babai15 Obs
+  8.4.1, not in DM96. In powers of $N$: every orbit $N^c$ with $c<\frac12$ fixed, for large $n$.
+- Index from $\frac12\binom n{\lfloor n/2\rfloor}$ up to $\binom n{\lfloor n/2\rfloor}$,
+  $n\ge9$: DM96 Thm 5.2B gives case (i), or, for even $n$, case (ii), which is the two-halves
+  group $\mathrm{Sym}_{n/2}\wr\mathrm{Sym}_2$ [H-08 C1]. For odd $n$, case (i) only.
+- Index from $\binom n{\lfloor n/2\rfloor}\approx N^{1/2}$ to $2^{kn}$: DM96 Section 5.2 says
+  nothing. Only Pago23 Lemma 74 and Thm 75 (Section 1.3).
+- Throughout: Thm 5.2B is a statement of the book without a proof in the book (Exercise
+  5.2.7).
 
 Scout's remark on Pago23. Pago23 p. 51 says Lemma 74 "works similarly as Theorem 5.2 B"
-of DM96, "whereas in [DM96] the bound is much smaller, namely only $n^k$". By Q3 and Q4,
-5.2B reaches $\frac12\binom n{\lfloor n/2\rfloor}\approx2^n/\sqrt n$, not only $n^k$ (Q1
-and Q2 state less, $\binom n{\lfloor n/4\rfloor}$). PagoDiss Section 4.3 states the range as
+of DM96, "whereas in [DM96] the bound is much smaller, namely only $n^k$". By DM96 Thm 5.2B
+(read), the index bound is $\binom nr$ for every $r\le n/2$. So the theorem reaches
+$\binom n{\lfloor n/2\rfloor}\approx2^n/\sqrt n$, with the two-halves case (ii), not only $n^k$
+($n^k$ is the case of fixed $r=k$). PagoDiss Section 4.3 states the range as
 $\binom nr$, cites "Theorem 5.2A", and says that $\mathrm{poly}(2^n)$ exceeds $\binom nr$
-for every $r$. So, on Q3 and Q4, Lemma 74 is needed for indices from about $2^n/\sqrt n$ up
+for every $r$. So Lemma 74 is needed for indices from about $2^n/\sqrt n$ up
 to $2^{kn}$.
 
 ### 1.2 Supports and supporting partitions (Anderson and Dawar)
@@ -253,7 +290,8 @@ this repair (its Evidence point 4) and found it works. This is the same pattern 
 H-01 auditor's point 3 on Thm 75.
 
 **Pago23 cites, on permutation groups:** AD (journal) Lemmas 1, 3, 4; DM96 Thm 5.2B and its
-notation; Babai15 Thm 3.2.1; BCP82 Lemma 2.2; Rose 2009 (Jordan–Hölder, textbook chapter,
+notation (the notation: $G_{(\Delta)}$ pointwise and $G_{\{\Delta\}}$ setwise stabiliser, DM96
+p. 13); Babai15 Thm 3.2.1; BCP82 Lemma 2.2; Rose 2009 (Jordan–Hölder, textbook chapter,
 doi 10.1007/978-1-84882-889-6_9, not resolved or read). Nothing else.
 
 **PagoDiss.** Thm 4.3.1, Lemma 4.3.8, Cor 4.3.7, Lemma 4.3.6 have the same statements as
@@ -266,9 +304,9 @@ thesis also notes that Thm 4.3.1 could shorten a case of Pago21 (its Chapter 7).
 
 | Range of $s$ | What is known | Source |
 | --- | --- | --- |
-| $s<\binom nk$, $k\le n/4$, $n>8$ | $\mathrm{Alt}_{(X)}\le G$, $|X|<k$ | DM96 5.2B as quoted in Q1 (DW18 Thm 4.4), Q2 (DW21 Thm 4.10) |
-| $s<\min\{\frac12\binom n{\lfloor n/2\rfloor},\binom nr\}$, $r\le n/2$, $n\ge9$ | $\mathrm{Alt}_{(T)}\le G\le\mathrm{Sym}_{\{T\}}$, $|T|<r$, $T$ unique | DM96 5.2B as quoted in Q3 (DDPS26 Thm A.1), Q4 (HS11 (3.10)); Q5 (Babai15 Thm 8.4.2) within this cap |
-| $s<\binom nr$, $r\le n/2$, $n\ge5$ | as above, or $n=2m$ and index $\frac12\binom nm$, or six cases with $n\le8$ | DM96 5.2B as quoted in the proof in Q3 only |
+| $s<\binom nk$, $k\le n/4$, $n>8$ | $\mathrm{Alt}_{(X)}\le G\le\mathrm{Sym}_{\{X\}}$, $|X|<k$ | DM96 Thm 5.2B (for $\mathrm{Alt}_n$: Thm 5.2A), read; exclusion of (ii), (iii) derived in H-08; also Q1, Q2 |
+| $s<\min\{\frac12\binom n{\lfloor n/2\rfloor},\binom nr\}$, $r\le n/2$, $n\ge9$ | $\mathrm{Alt}_{(T)}\le G\le\mathrm{Sym}_{\{T\}}$, $|T|<r$, $T$ unique | DM96 Thm 5.2B, read (uniqueness of $T$: Babai15 Obs 8.4.1); also Q3 (DDPS26 Thm A.1), Q4 (HS11 (3.10)); Q5 within this cap |
+| $s<\binom nr$, $1\le r\le n/2$, $n\ge5$ | (i) $\mathrm{Alt}_{(T)}\le G\le\mathrm{Sym}_{\{T\}}$, $|T|<r$; or (ii) $n=2m$, $G$ transitive with two blocks of size $m$, index $\frac12\binom nm$ (so $G=\mathrm{Sym}_m\wr\mathrm{Sym}_2$, derived); or (iii) six listed cases with $n\le8$ | DM96 Thm 5.2B, pp. 150 to 151, read; statement only (proof is Exercise 5.2.7). Uniqueness of $T$ is not in DM96 |
 | $s\le(1/d)^n$, $\frac12<d<1$, $n$ large in $d$ | an orbit of length $\ge dn$ | HS11 Lemma 3.13 (p. 14); inside the previous range |
 | $s\le2^{n^{1-\varepsilon}}$, gate stabilisers of rigid symmetric circuits | support $O(\log s/(\varepsilon\log n))$ | AD14 Thm 21 ($\varepsilon\ge2/3$); ADO19 (all $\varepsilon>0$, not read) |
 | $s=2^{o(n)}$ | support $o(n)$ | DW20 Thm 15, DW21 Thm 4.11 |
@@ -426,8 +464,8 @@ the auditor's point 4 for H-01.)
    $\mathrm{SP}_A(G_x)$ has a part of linear size. Thm 75: no linear set of singletons, in
    the weak form.
 2. $c<\frac12$ fixed: for large $n$, $N^c<\frac12\binom n{\lfloor n/2\rfloor}$ (since
-   $N^c\le2^{2cn}$ and $\frac12\binom n{\lfloor n/2\rfloor}=2^{n-O(\log n)}$). DM96 5.2B in the
-   form Q3 (DDPS26 Thm A.1) then gives $\mathrm{Alt}_{(T)}\le G_x$ with $|T|<r$,
+   $N^c\le2^{2cn}$ and $\frac12\binom n{\lfloor n/2\rfloor}=2^{n-O(\log n)}$). DM96 Thm 5.2B (read; the
+   capped form is also DDPS26 Thm A.1) then gives $\mathrm{Alt}_{(T)}\le G_x$ with $|T|<r$,
    $r=\min\{r:\binom nr>N^c\}\approx H^{-1}(2c)\,n<n/2$. The two-halves group does not occur:
    its index is $N^{1/2-o(1)}>N^c$. So $\mathrm{SP}_A(G_x)$ has a part of size $>n-r$, and all
    other parts lie in a set of fewer than $r$ points. Those other parts may still be linear
@@ -520,8 +558,8 @@ somewhere, which forces an even orbit, hence an even number of paths.
   root is at least the number of partitions of its shape, at least about
   $\binom n{\beta n}\approx N^{H(\beta)/2}$. On this heuristic, and only on it
   [unverified], a circuit of Thm 67 that escapes the method needs a root orbit of at least
-  $N^{1/2-o(1)}$, attained by the two-halves stabiliser (the exceptional case (ii) of DM96
-  5.2B as quoted in Q3).
+  $N^{1/2-o(1)}$, attained by the two-halves stabiliser (case (ii) of DM96
+  Thm 5.2B, p. 150).
 - Supports, and Pago's belief B (rewritten in run 2). Pago23 p. 61 (TeX line 2755): support
   theorems "usually state that any gate in a highly symmetric circuit is supported by a
   constant number of elements of the permutation domain. For poly-size circuits with
@@ -563,7 +601,7 @@ somewhere, which forces an even orbit, hence an even number of paths.
   with $\mathrm{Alt}_n$, which suggests it may.
 
 **3.4 What remains between Parts 1 and 3.** For fixed $c<\frac12$ and large $n$, DM96
-5.2B in the form Q3 (DDPS26 Thm A.1) forces, at every origin, one part of size $>n-r$ with
+Thm 5.2B (read; capped form DDPS26 Thm A.1) forces, at every origin, one part of size $>n-r$ with
 $r\approx H^{-1}(2c)n<n/2$, so $\beta(H)<H^{-1}(2c)$. The two-halves group is not a
 possibility here: its index $\frac12\binom n{n/2}=N^{1/2-o(1)}$ exceeds $N^c$. So for
 $c<\frac12$ the root's second part is bounded away from $n/2$, but it may still be linear:
@@ -577,7 +615,7 @@ source found that classifies the subgroups of index $2^{kn}$ beyond Lemma 74 and
 
 | Statement | P1 | P2 | P3 | P4 | P5 | P6 | P7 | B |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| DM96 5.2B (quoted): Q1, Q2 range $<\binom n{\lfloor n/4\rfloor}$; Q3, Q4 range $<\frac12\binom n{\lfloor n/2\rfloor}$; Q5 with the caveat of 1.1 | x | | | | x | x | | x |
+| DM96 Thms 5.2A, 5.2B (read): range $<\binom n{\lfloor n/2\rfloor}$ with cases (ii), (iii); quotations Q1 to Q6 compared in 1.1 | x | | | | x | x | | x |
 | HS11 Lemma 3.13; Babai15 Thm 8.5.1 | | | | | x | | | |
 | PagoDiss 4.4.1, Rossman10 (support property; open for $\mathrm{Aut}(Q_n)$) | x | | | | | | | x |
 | ABO24 Section 3, Jackson03 (subgroups of $\mathbb Z_2\wr S_n$ projecting onto $S_n$) | x | | | | x | | | |
@@ -631,3 +669,33 @@ material was added inside existing sections, and Section 5 is new.
   cube graph; the translated example made explicit.
 - D11: the heuristic flagged in 3.2, 3.3, 3.4 and the Section 4 table; the root-part slip
   ("one part" for $m\ge3$ equal blocks) corrected to "at most one".
+
+## 6. Changes after H-08
+
+Source: `notes/h/H-08-dixon-mortimer-5-2.md` (Section 4, edits numbered there) and its audit
+`ledger/2026-12-07-H-08-auditor-1.md` (pass, defects D1 to D4). DM96 Section 5.2 was read in
+the owner's scan. Theorem 5.2B is a statement of the book without a proof in the book
+(Exercise 5.2.7); no status here rests on more than that statement.
+
+- Header: pointer to this section (added).
+- Section 0, row DM96 (edit 1): file, resolution of the DOI, read depth; "Not read" removed.
+- 1.1 heading (edit 2): "Theorems 5.2A and 5.2B"; "(not read)" removed.
+- 1.1 first paragraph (edit 3, amended by D2): the book's statements of 5.2A and 5.2B; what the
+  book proves and what it leaves to exercises.
+- 1.1, one line after each of Q1 to Q5 (edit 4, Q2 line amended by D1): verdict against the
+  book.
+- 1.1, scout's remark on Q5 (edit 6): the omitted case is in the book; the second failure
+  ($A_9$, $P\Gamma L_2(8)$), computed in the H-08 audit, log Part C.
+- 1.1, new Q6, Harman and Kalinov (edit 5; the second audit's E4 for 1.1).
+- 1.1, "What is known, by range" (edit 7, third bullet amended by D3): four bullets rewritten
+  on the book (the second audit's E1); a closing bullet added on 5.2B being statement only.
+- 1.1, scout's remark on Pago23 (edit 8): the range is read from the book, not from Q3, Q4.
+- 1.3, "Pago23 cites" (edit 9): the book's notation, p. 13.
+- 1.4, rows 1 to 3 (edit 10): sources now DM96 read; the setwise bound is in the book's (i)
+  (half of the second audit's E2); uniqueness of $T$ stays with Babai15 Obs 8.4.1; the
+  wreath-product identification marked derived.
+- 3.1 item 2 (edit 11), 3.3 heuristic bullet (edit 12), 3.4 (edit 13): source pointers changed
+  from "as quoted in Q3" to DM96 Thm 5.2B. The derived content of these items is unchanged.
+- Section 4 table, first row (edit 14): DM96 read; Q1 to Q6.
+- Not applied: edit 15 (Section 2.3 (d)), by the H-08 audit's D4: no full-text string search of
+  the DM96 scan or of Harman–Kalinov was run, so the search record is not extended.
