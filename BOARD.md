@@ -83,7 +83,7 @@ audits of Z-01, A-01, H-01 and L-01.
 | A-08 | Novelty search for the result of A-04 | Search terms, sources opened, what each says: is the CFI query over hypercubes known to be definable or not definable in choiceless polynomial time; is the construction in print | A-04 | audited-pass on the second audit (one moderate and seven minor defects; corrections in run 76) |
 | A-10 | The scheme of A-04 and its program in the other convention for the CFI graph, the one the literature uses, with an edge between the two atoms of a pair | The preprocessing, the program and the theorem restated for that convention, or the step that fails | A-07 | handed-in; audit running (run 80) |
 | A-09 | Which base graphs admit the scheme of A-04 | The property used, stated without hypercubes; examples and non-examples | A-07 | open |
-| L-06 | Lean statements for the scheme of A-04 | Statements of the lemmas and the theorem; then proofs | A-04 (twice audited) | statements reviewed: pass (nine minor defects). Proofs running (run 77) |
+| L-06 | Lean statements for the scheme of A-04 | Statements of the lemmas and the theorem; then proofs | A-04 (twice audited) | statements reviewed: pass. Proof stage, first run handed in: 30 of 50 proved, among them the main theorem; 20 not reached. Audit of the build owed (held: the day's runs are spent) |
 | L-05 | Read `leanprover/cslib` at the tag that matches our mathlib | What it provides; a recommendation on depending on it | L-01 | open |
 
 ## Calibration block
@@ -210,7 +210,7 @@ Builder, scout, formalizer and auditor runs count. Hand-ins are in `ledger/`.
 | 73 | H-04 | builder, second run | `2026-12-07-H-04-builder-2.md` | all defects answered; statuses of A-04 and A-07 as the record gives them; recommends testing the paper's definitions on the sets the program activates; second audit pending |
 | 74 | T-06 | builder | `2026-12-07-T-06-builder-1.md` | conjectured as a whole: some cells sourced, some derived with gaps named, some open; audit held at the gate |
 | 75 | H-04 | auditor, second audit | `2026-12-07-H-04-auditor-2.md` | pass, twelve minor defects: no status raised; the recommendation is sound if the program runs on the paper's structures |
-| 77 | L-06 | formalizer, proof stage | | running |
+| 77 | L-06 | formalizer, proof stage | `2026-12-07-L-06-formalizer-2.md` | 30 of 50 statements proved with no open proof beneath them: the main theorem for every dimension and charge, Lemma A, Lemma B, the join facts, equivariance under flips. Open: the statements on cube automorphisms and most of the sizes. Not audited |
 | 78 | A-07 | auditor, second audit | | running |
 | 79 | A-10 | builder | `2026-12-07-A-10-builder-1.md` | derived: the literature's structures differ from E1 only by the edge inside each pair; the two define each other for dimension at least 3; one extra step; audit pending |
 | 80 | A-10 | auditor | | running |
