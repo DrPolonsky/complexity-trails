@@ -1,0 +1,13 @@
+Def. 4.3: admissible positive sets over one hyperedge: 2 ; equal to the two parity classes: True
+Example 4.7: hyperedges 9 odd: True
+Example 4.7, random parity classes, g = 0 {'isos M1->M2': 1, 'iso is sigma_g': True, 'autos of M1': 1, "A'x=b' uniquely solvable for every order-preserving f": True, 'isos (M1,(g,0)) -> (M1,(g,1))': 0, 'isos (M1,(g,0)) -> (M2,(g,0))': 0}
+Example 4.7, random parity classes, g = 1 {'isos M1->M2': 1, 'iso is sigma_g': True, 'autos of M1': 1, "A'x=b' uniquely solvable for every order-preserving f": True, 'isos (M1,(g,0)) -> (M1,(g,1))': 0, 'isos (M1,(g,0)) -> (M2,(g,0))': 0}
+Example 4.7, random parity classes, g = 2 {'isos M1->M2': 1, 'iso is sigma_g': True, 'autos of M1': 1, "A'x=b' uniquely solvable for every order-preserving f": True, 'isos (M1,(g,0)) -> (M1,(g,1))': 0, 'isos (M1,(g,0)) -> (M2,(g,0))': 0}
+Example 4.7, random parity classes, g = 3 {'isos M1->M2': 1, 'iso is sigma_g': True, 'autos of M1': 1, "A'x=b' uniquely solvable for every order-preserving f": True, 'isos (M1,(g,0)) -> (M1,(g,1))': 0, 'isos (M1,(g,0)) -> (M2,(g,0))': 0}
+Example 4.7, random parity classes, g = 4 {'isos M1->M2': 1, 'iso is sigma_g': True, 'autos of M1': 1, "A'x=b' uniquely solvable for every order-preserving f": True, 'isos (M1,(g,0)) -> (M1,(g,1))': 0, 'isos (M1,(g,0)) -> (M2,(g,0))': 0}
+Example 4.7, random parity classes, g = 5 {'isos M1->M2': 1, 'iso is sigma_g': True, 'autos of M1': 1, "A'x=b' uniquely solvable for every order-preserving f": True, 'isos (M1,(g,0)) -> (M1,(g,1))': 0, 'isos (M1,(g,0)) -> (M2,(g,0))': 0}
+Example 4.7, random parity classes, g = 6 {'isos M1->M2': 1, 'iso is sigma_g': True, 'autos of M1': 1, "A'x=b' uniquely solvable for every order-preserving f": True, 'isos (M1,(g,0)) -> (M1,(g,1))': 0, 'isos (M1,(g,0)) -> (M2,(g,0))': 0}
+Example 4.7, random parity classes, g = 7 {'isos M1->M2': 1, 'iso is sigma_g': True, 'autos of M1': 1, "A'x=b' uniquely solvable for every order-preserving f": True, 'isos (M1,(g,0)) -> (M1,(g,1))': 0, 'isos (M1,(g,0)) -> (M2,(g,0))': 0}
+Example 4.7, random parity classes, g = 8 {'isos M1->M2': 1, 'iso is sigma_g': True, 'autos of M1': 1, "A'x=b' uniquely solvable for every order-preserving f": True, 'isos (M1,(g,0)) -> (M1,(g,1))': 0, 'isos (M1,(g,0)) -> (M2,(g,0))': 0}
+random odd hypergraphs (general multipedes): 60 ; exceptions: 0
+Literal-deletion reading (no positive triples left over hyperedges with g=0): M2 satisfies Def. 4.3: False ; isos M1->M2: 0
