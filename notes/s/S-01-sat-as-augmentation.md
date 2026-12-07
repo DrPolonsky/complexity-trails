@@ -1,7 +1,8 @@
 # S-01. SAT as augmentation, written out
 
-Issue S-01, Team S, builder run 1, 7 Dec 2026. Status of the whole note: **derived**
-(argued here, not audited).
+Issue S-01, Team S, builder runs 1 and 2, 7 Dec 2026. Status of the whole note:
+**derived**. Run 1 was audited (fail, two major defects); run 2 repairs it (Section 13)
+and is not yet audited.
 
 **Source.** The extended abstract "Extended abstract: satisfiability as an
 augmentation" of the analysis record, Round 19, section 3
@@ -17,7 +18,7 @@ to the numbered items 1 to 13 of the abstract.
 
 - **[P]** proved here, with a complete proof.
 - **[C]** computed: checked by brute force in `checks/S-01_identities_check.py`, log
-  `checks/S-01_identities_check.log` (all 37 checks pass). A computation only covers
+  `checks/S-01_identities_check.log` (all 53 checks pass; 37 in the first run, 16 added after the first audit). A computation only covers
   small sizes; it supports a [P] and never replaces it.
 - **[D]** derived with a named gap.
 - **[K]** a known theorem used without proof here; the source and the read depth are
@@ -60,6 +61,11 @@ A **context** is a finite set of variable names. Four choices of maps occur.
    $u\colon[m]\to\{\bot\}\star[n]$, where $\{\bot\}\star[n]$ is $[n]$ with a new least
    element $\bot$, read as the constant $0$. Composition as in item 3.
    $\Delta_+$ is the wide subcategory of maps that never take the value $\bot$.
+5. $\mathbf{Sub}_0$ (added after the first audit; used in 7.8 and 7.9): objects finite
+   sets; a map $u\colon X\rightsquigarrow Y$ is a function $u\colon X\to Y\sqcup\{0\}$,
+   composed as in item 3. It is the subcategory of $\mathbf{Sub}$ of maps that never
+   take the value $1$. $\mathbf K$ is the subcategory of $\mathbf{Sub}_0$ on the $[n]$
+   whose maps are monotone into $\{\bot\}\star[n]$ (with $\bot=0$).
 
 For $\sigma\colon X\rightsquigarrow Y$ in $\mathbf{Sub}$ define the map on assignments
 $$\sigma^\sharp\colon\mathbf 2^Y\to\mathbf 2^X,\qquad
@@ -225,7 +231,7 @@ $$\exists_g\dashv g^{-1}\dashv\forall_g .$$
 - Triangle identities. In a poset each hom-set has at most one element, so the two
   triangle composites $\exists_g\Rightarrow\exists_g g^{-1}\exists_g\Rightarrow\exists_g$
   and $g^{-1}\Rightarrow g^{-1}\exists_g g^{-1}\Rightarrow g^{-1}$ are identities as
-  soon as the units and counits exist. Their content is the pair of equalities
+  soon as the units and counits exist. Their content is the four equalities
   $$\exists_g g^{-1}\exists_g=\exists_g,\qquad g^{-1}\exists_g g^{-1}=g^{-1},\qquad
   g^{-1}\forall_g g^{-1}=g^{-1},\qquad \forall_g g^{-1}\forall_g=\forall_g .$$
 
@@ -257,7 +263,9 @@ definitions. $\square$
 **Proposition 4.3 [P] (Shannon, R19.6).** Let $\partial_i^\epsilon\colon\mathbf 2^{n-1}\to\mathbf 2^n$
 insert $\epsilon$ at place $i$. Then
 $d_i S=(\partial_i^0)^{-1}S\cup(\partial_i^1)^{-1}S$. On formulas,
-$\mathrm{Sat}(\exists x_i\varphi)$ with $\exists x_i\varphi:=\varphi[x_i:=0]\vee\varphi[x_i:=1]$.
+$\mathrm{Sat}(\exists x_i\varphi)=d_i\,\mathrm{Sat}(\varphi)$, where
+$\exists x_i\varphi:=\varphi[x_i:=0]\vee\varphi[x_i:=1]$ (this is 6.2.1; it follows
+from the first sentence and 3.4).
 
 *Proof.* $b\in d_iS$ iff $\partial_i^0b\in S$ or $\partial_i^1 b\in S$, since these are
 the two preimages of $b$ under $p_i$. $\square$ [C, $n\le 3$]
@@ -361,9 +369,15 @@ $\delta_i\circ!_{[n-1]}=!_{[n]}$. $\square$ [C]
   $2^n$; SAT acts on formulas. The statement is true of every formula class and every
   size, so it passes no complexity information (R19, status line: "Nothing here is a
   complexity result").
-- It does not say SAT is natural in any sense beyond the commutation
-  $\varepsilon_{n-1}d_i=\varepsilon_n$, which is the statement that projecting a
-  solution set does not change its emptiness.
+- The naturality it carries is this (wording widened after the first audit): $\varepsilon$
+  is a natural transformation from $B_\exists$ to the constant presheaf on $B_0$, over
+  every category of contexts of Definition 1.1, $\mathbf{Sub}$ included. That is,
+  $\varepsilon_m\circ B_\exists(u)=\varepsilon_n$ for every $u\colon[m]\rightsquigarrow[n]$
+  (and likewise over $\mathbf{Fin}$): every face, every degeneracy, the extra
+  degeneracy, and every substitution of variables and constants keep a solution set
+  empty or nonempty. *Proof [P]:* $\varepsilon_m B_\exists(u)=B_\exists(u\circ!_{[m]})$
+  and $u\circ!_{[m]}=!_{[n]}$, the unique map out of $[0]=\varnothing$. Beyond this
+  naturality it says nothing.
 - The identification $B_0\cong\{0,1\}$ with $\varnothing\mapsto 0$ is a convention.
   Under complement (Proposition 5.5) the same structure yields TAUT.
 
@@ -464,15 +478,54 @@ $t_n=\exists_{\partial_1^0}$, the left adjoint of the cubical face "restrict $x_
 E1 for $n=0$ says $\varepsilon_1t_0=\mathrm{id}_{B_0}$, and E2 for $n=1$, $j=1$ says
 $d_2t_1=t_0\varepsilon_1$. These are the conditions on the augmentation.
 
-*Proof.* Proposition 7.1 reduces each to the map identity, read with Kleisli
-composition. E1: $\delta_1(k)=k+1\mapsto k$. E2: both sides are maps
-$[n]\rightsquigarrow[n-1]$: on $k=1$ both give $\bot$;
-on $2\le k\le j$ both give $k-1$; on $k>j$ both give $k-2$. E3: maps
-$[n+2]\rightsquigarrow[n]$; $k=1\mapsto\bot$; $2\le k\le j+1\mapsto k-1$;
-$k>j+1\mapsto k-2$. E4: maps $[n+2]\rightsquigarrow[n]$ with $1,2\mapsto\bot$ and
-$k\mapsto k-2$ for $k\ge 3$ (on the left $\sigma_1$ sends $1,2\mapsto 1$, then
-$\tau_n(1)=\bot$; on the right $\tau_{n+1}$ sends $1\mapsto\bot$, $2\mapsto 1$, then
-$\tau_n(1)=\bot$). $\square$ [C, all $S\in B_n$, $n\le 2$]
+Ranges: E1 for $n\ge 0$; E2 and E3 for $n\ge 1$ and $1\le j\le n$; E4 for $n\ge 0$.
+In the right column, $fg$ means $f\circ g$ (first $g$, then $f$) in $\mathbf K$, with
+Kleisli composition: a map of $\Delta_+$ is extended by $\bot\mapsto\bot$.
+
+*Proof (rewritten after the first audit).* Since $B_\exists$ is contravariant (7.1),
+$B_\exists(f)\circ B_\exists(g)=B_\exists(g\circ f)$. So each identity on $B$ follows
+from the map identity in the right column. We check each map identity pointwise, with
+$\delta_i(k)=k$ for $k<i$ and $k+1$ for $k\ge i$; $\sigma_j(k)=k$ for $k\le j$ and
+$k-1$ for $k>j$; $\tau_n(1)=\bot$ and $\tau_n(k)=k-1$ for $k\ge 2$.
+
+- E1. $d_1t_n=B_\exists(\tau_n\circ\delta_1)$ with $\delta_1\colon[n]\to[n+1]$, so
+  $\tau_n\circ\delta_1\colon[n]\rightsquigarrow[n]$. For every $k\in[n]$:
+  $\delta_1(k)=k+1\ge 2$ and $\tau_n(k+1)=k$. So it is the identity.
+- E2. Domains: $t_n\colon B_n\to B_{n+1}$ and $d_{j+1}\colon B_{n+1}\to B_n$, so
+  $d_{j+1}t_n\colon B_n\to B_n$; also $d_j\colon B_n\to B_{n-1}$ and
+  $t_{n-1}\colon B_{n-1}\to B_n$. The maps are $\tau_n\circ\delta_{j+1}$ with
+  $\delta_{j+1}\colon[n]\to[n+1]$, $\tau_n\colon[n+1]\rightsquigarrow[n]$, and
+  $\delta_j\circ\tau_{n-1}$ with $\tau_{n-1}\colon[n]\rightsquigarrow[n-1]$,
+  $\delta_j\colon[n-1]\to[n]$. Both are maps $[n]\rightsquigarrow[n]$. For $k\in[n]$:
+  - $k=1$: $\delta_{j+1}(1)=1$ (as $j+1\ge 2$), $\tau_n(1)=\bot$. And
+    $\tau_{n-1}(1)=\bot$, $\delta_j(\bot)=\bot$. Both give $\bot$.
+  - $2\le k\le j$: $\delta_{j+1}(k)=k$ (as $k<j+1$), $\tau_n(k)=k-1$. And
+    $\tau_{n-1}(k)=k-1$, $\delta_j(k-1)=k-1$ (as $k-1<j$). Both give $k-1$.
+  - $j<k\le n$: $\delta_{j+1}(k)=k+1$ (as $k\ge j+1$), $\tau_n(k+1)=k$. And
+    $\tau_{n-1}(k)=k-1$, $\delta_j(k-1)=k$ (as $k-1\ge j$). Both give $k$.
+
+  So both sides are the map $1\mapsto\bot$, $k\mapsto k-1$ for $2\le k\le j$, and
+  $k\mapsto k$ for $k>j$. Example: $n=4$, $j=2$ gives $(\bot,1,3,4)$.
+- E3. $s_{j+1}t_n=B_\exists(\tau_n\circ\sigma_{j+1})$ and
+  $t_{n+1}s_j=B_\exists(\sigma_j\circ\tau_{n+1})$, both maps
+  $[n+2]\rightsquigarrow[n]$, both sides of $B_n\to B_{n+2}$. For $k=1$ both give
+  $\bot$. For $2\le k\le j+1$: $\sigma_{j+1}(k)=k$, $\tau_n(k)=k-1$; and
+  $\tau_{n+1}(k)=k-1\le j$, $\sigma_j(k-1)=k-1$. For $k\ge j+2$:
+  $\sigma_{j+1}(k)=k-1$, $\tau_n(k-1)=k-2$; and $\tau_{n+1}(k)=k-1>j$,
+  $\sigma_j(k-1)=k-2$.
+- E4. $s_1t_n=B_\exists(\tau_n\circ\sigma_1)$ and $t_{n+1}t_n=B_\exists(\tau_n\circ\tau_{n+1})$,
+  both maps $[n+2]\rightsquigarrow[n]$. Left: $\sigma_1(1)=\sigma_1(2)=1$, then
+  $\tau_n(1)=\bot$; for $k\ge 3$, $\sigma_1(k)=k-1$, $\tau_n(k-1)=k-2$. Right:
+  $\tau_{n+1}(1)=\bot\mapsto\bot$; $\tau_{n+1}(2)=1$, $\tau_n(1)=\bot$; for $k\ge 3$,
+  $\tau_{n+1}(k)=k-1$, $\tau_n(k-1)=k-2$. $\square$
+
+[C: the map identities for $n\le 6$; the identities on every $S\in B_n$ for $n\le 3$]
+
+**Remark 7.3a [P] (not unique).** Fixing the new first variable to $1$ instead also
+gives an extra degeneracy $t'_n(S)=\{(1,a):a\in S\}$. Proof: coordinatewise complement
+$\kappa(S)=\{\neg a:a\in S\}$ commutes with every $B_\exists(r)$ for plain functions
+$r$, since $(\neg a)\circ r=\neg(a\circ r)$; so $t'=\kappa t\kappa$ satisfies E1 to E4.
+The record's choice of $0$ is a choice.
 
 **Match with the formal definition.** In mathlib, `SimplicialObject.Augmented.ExtraDegeneracy`
 has fields `s'`, `s n`, `s'_comp_ε`, `s₀_comp_δ₁`, `s_comp_δ₀`, `s_comp_δ`,
@@ -529,6 +582,10 @@ identity of $X^{\ne\varnothing}$ to the constant map at the vertex $\{0\}\in B_1
 (c) Restrict $H$; the edge $t_1(S)$ joins the vertex $\{0\}$ to $S$ (E1, E2). (d)
 from (a) to (c). $\square$ [C: $\pi_0$ of the 1-skeleton computed]
 
+*Re-check after the repair of 7.3.* The proof uses E1 at $n=1$ and E2 at $n=1$, $j=1$.
+In that case only $k=1$ occurs, and the old and the new case analysis agree. The
+proof stands unchanged. Part (c) also follows from 7.4 alone, which does not use E2.
+
 **Corollary 7.6 [P] (homology).** On the augmented chain complex
 $\mathbb Z[B_n]\to\mathbb Z[B_{n-1}]\to\dots\to\mathbb Z[B_0]$ with
 $\partial=\sum_{i=1}^n(-1)^{i-1}d_i$, the maps $t$ form a contracting homotopy:
@@ -540,6 +597,14 @@ $H_k(X;\mathbb Z)=0$ for $k>0$.
 $\partial t=d_1t+\sum_{i\ge 1}(-1)^{i}d_{i+1}t=\mathrm{id}-\sum_{i\ge1}(-1)^{i-1}t\,d_i=\mathrm{id}-t\partial$.
 $\square$ [C, $n\le 3$]
 
+*Re-check after the repair of 7.3.* Written out on $\mathbb Z[B_n]$, $n\ge 1$: the
+boundary of $\mathbb Z[B_{n+1}]$ is $\sum_{i=1}^{n+1}(-1)^{i-1}d_i$, so
+$\partial t_n=d_1t_n+\sum_{j=1}^{n}(-1)^{j}d_{j+1}t_n$. E1 gives
+$d_1t_n=\mathrm{id}$. E2, now proved for all $n\ge1$ and $1\le j\le n$, gives
+$d_{j+1}t_n=t_{n-1}d_j$. So $\partial t_n=\mathrm{id}-t_{n-1}\partial$. For $n=0$,
+$\partial t_0=d_1t_0=\mathrm{id}$ and $t\partial=0$. The proof stands, with E2 as
+repaired.
+
 **Remark 7.7 [K, not read] (realization).** R19.9 says the realization of $B$ has two
 contractible components. This follows from 7.4 and 7.5 given the standard fact that
 geometric realization takes $\Delta^1\times X$ to $|\Delta^1|\times|X|$ (in compactly
@@ -550,13 +615,41 @@ the augmentation followed by the section is homotopic to the identity; statement
 in the docstring, line 41 to 43, proof not read). The module docstring attributes the
 definition to Goerss and Jardine, *Simplicial Homotopy Theory*, p. 190 (not read).
 
-**Remark 7.8 [P] (no order is used).** The formula for $H$ makes sense for any
-$\alpha\colon X\to\{0,1\}$ on any finite set $X$ of variables, and for
-$u\colon X\to Y\sqcup\{0\}$ in place of $\mathbf K$. The same proof shows: the
-symmetric version of $B$ (a presheaf on $\mathbf{Fin}$) contracts onto
-$\{\varnothing\}\sqcup\{\{0^X\}\}$ by a homotopy natural in all functions of contexts,
-in particular all bijections. What the contraction needs is the constant $0$, that is
-a chosen point of $\mathbf 2$. The point $0^X$ is fixed by every bijection of $X$.
+**Remark 7.8 [P] (no order is used; restated with definitions after the first audit).**
+
+*Setting.* Let $\mathbf{Fin}_{\ne\varnothing}$ be the nonempty finite sets with all
+functions. $P:=B_\exists$ restricted to it is a presheaf (3.3); write
+$r^\exists=B_\exists(r)$. The **interval** is the representable
+$J=\mathbf{Fin}_{\ne\varnothing}(-,\{0,1\})$: $J(X)$ is the set of functions
+$\alpha\colon X\to\{0,1\}$, with $J(r)(\alpha)=\alpha\circ r$. Its two global points
+are the constant functions $\underline 0,\underline 1$; they are natural since
+$\underline c\circ r=\underline c$. A **homotopy** from $f$ to $g\colon P\to P$ is a
+map of presheaves $H\colon J\times P\to P$ with $H(\underline 0,-)=f$ and
+$H(\underline 1,-)=g$.
+
+*Statement.* (a) $H_X(\alpha,S)=\{a^\alpha:a\in S\}$, with $a^\alpha(x)=a(x)$ if
+$\alpha(x)=1$ and $0$ otherwise, is a homotopy on $\mathbf{Fin}_{\ne\varnothing}$
+from $\iota\varepsilon$ ($S\mapsto\{0^X\}$ or $\varnothing$) to $\mathrm{id}_P$,
+constant on $\{\varnothing\}$ and $\{\{0^X\}\}$. In particular it is natural under all
+bijections. (b) For a map $u\colon Y\rightsquigarrow X$ of $\mathbf{Sub}_0$ and either
+$c\in\{0,1\}$, with $\hat\alpha$ the extension of $\alpha$ by $\hat\alpha(0)=c$:
+$H_Y(\hat\alpha\circ u,\,u^\exists S)=u^\exists H_X(\alpha,S)$.
+
+*Proof.* (a) For $r\colon Y\to X$ and $y\in Y$:
+$(a\circ r)^{\alpha\circ r}(y)=a(r(y))$ if $\alpha(r(y))=1$ and $0$ otherwise, which is
+$a^\alpha(r(y))$. So $H_Y(\alpha\circ r,r^\exists S)=\{(a\circ r)^{\alpha r}:a\in S\}
+=\{a^\alpha\circ r:a\in S\}=r^\exists H_X(\alpha,S)$. Monotonicity of $\alpha$ or $r$
+is not used. Ends and constancy: as in 7.4. (b) For $y$ with $u(y)=0$ both sides have
+the value $0$ at $y$, whatever $\hat\alpha(0)$ is, since $(u^\sharp a)(y)=0$. For $y$
+with $u(y)=x\in X$ the computation of (a) applies. $\square$ [C: (a) for all functions
+up to size 3; (b) both values of $c$]
+
+*Caution.* In (b), $J$ extended to $\mathbf{Sub}_0$ by $\hat\alpha(0)=c$ is a presheaf
+(the Kleisli composite is respected), but only the endpoint $\underline c$ stays
+natural: $\underline{1-c}\circ u$ takes the value $c$ where $u$ hits $0$. So (b) is
+an identity of maps, not a homotopy of presheaves on $\mathbf{Sub}_0$ in the sense
+above. What the contraction needs is the constant $0$, a chosen point of
+$\mathbf 2$, and not the order. The point $0^X$ is fixed by every bijection of $X$.
 
 ### Relation to the no-selector lemma (STATE E6)
 
@@ -566,37 +659,51 @@ the projection. A selector is a function $s$ with $\pi\circ s=\mathrm{id}$.
 
 **Proposition 7.9 [P].**
 
-1. $E$ is a presheaf on $\mathbf K$ (and on $\mathbf{Fin}$, $\mathbf{Sub}_0$), and
-   $E([0])$ is one point. By the proof of 7.4, $E$ contracts onto one point. So $\pi$
-   is a map between simplicial sets each of whose components contracts by a
-   simplicial homotopy.
-2. (STATE E6, re-proved.) There is no selector natural under all bijections of
-   contexts: for $S=\mathrm{Sat}(x\oplus y)=\{01,10\}$ the swap fixes $S$, so it must
-   fix $s(S)$, and it fixes neither solution.
+1. $E$ is a presheaf on $\mathbf K$ (and on $\mathbf{Fin}$ and $\mathbf{Sub}_0$,
+   Definition 1.1.5), and $E([0])$ is one point. By the proof of 7.4, $E$ contracts
+   onto one point. So $\pi$ is a map between simplicial sets each of whose components
+   contracts by a simplicial homotopy.
+2. (The extensional form of STATE E6; label corrected after the first audit.) There is
+   no selector **on solution sets**, $s\colon B^{\ne\varnothing}(X)\to\mathbf 2^X$ with
+   $s(S)\in S$, natural under all bijections of contexts: for
+   $S=\{01,10\}=\mathrm{Sat}(x\oplus y)$ the swap fixes $S$, so it must fix $s(S)$,
+   and it fixes neither solution. For selectors on formulas this needs a hypothesis;
+   see Lemma 7.10 and Example 7.11.
 3. (Round 20, 3.3, the monodromy lemma.) There is no selector, defined on $B_1$ and
    $B_2$, with $s(d_iS)=d_i\,s(S)$ for $i=1,2$: for $S=\{01,10\}$, $d_1S=d_2S=\{0,1\}$;
    if $s(S)=01$ then $s\{0,1\}$ must be both $1$ and $0$; likewise for $10$. [C:
    both choices of $s\{0,1\}$ fail]
-4. $\pi$ is not a Kan fibration (uses the standard fact that fibres of a Kan
+4. (a) [P] $\pi$ is not a covering, in the sense that a lift of a vertex does not
+   determine the lift of an edge: the edge $S=\{00,01\}\in B_2$ has $d_2S=\{0\}$,
+   $d_1S=\{0,1\}$, and both $(S,00)$ and $(S,01)$ have $d_2$-face $(\{0\},0)$.
+   (b) [D] $\pi$ is not a Kan fibration. Its fibre over the vertex $\{0\}$ is
+   $\Delta^0$ (the only simplices over the degeneracies of $\{0\}$ are
+   $(\{0^n\},0^n)$); its fibre over $\{0,1\}$ is two points (the degeneracies of
+   $\{0,1\}$ are $\{0^n,1^n\}$); both vertices lie in the connected
+   $X^{\ne\varnothing}$. Gap: this uses the standard fact that fibres of a Kan
    fibration over two vertices in one component are homotopy equivalent; [K], not
-   read in this run). Its fibre over the vertex $\{0\}$ is $\Delta^0$
-   (the only simplices over the degeneracies of $\{0\}$ are $(\{0^n\},0^n)$); its fibre
-   over $\{0,1\}$ is two points (the degeneracies of $\{0,1\}$ are $\{0^n,1^n\}$);
-   both vertices lie in the connected $X^{\ne\varnothing}$.
+   read.
+5. [P] (added after the first audit, from the auditor's observation F8.) The constant
+   section $c(S)=(\{0^n\},0^n)$ is a map of presheaves on $\mathbf K$ (and
+   $\mathbf{Fin}$) from $X^{\ne\varnothing}$ to $E$, and $\pi\circ c=H(\underline 0,-)$
+   on $X^{\ne\varnothing}$. So $\pi\circ c$ is simplicially homotopic to the identity,
+   by $H$ (7.4). This needs no realization (Remark 7.7 is not used).
 
 *Proof.* 1: the definition of $E_\exists$ is functorial since $u\mapsto u^\sharp$ is;
 the formula for $H$ with $(S,a)\mapsto(\{b^\alpha:b\in S\},a^\alpha)$ is a homotopy
-by the same computation. 2 and 3: as stated. 4: fibres of a Kan fibration over two
-vertices of one component are homotopy equivalent; a point and two points are not.
+by the same computation. 2 and 3: as stated. 4(a): computed in the statement.
+4(b): fibres of a Kan fibration over two vertices of one component are homotopy
+equivalent; a point and two points are not. 5: $u^\sharp(0^n)=0^m$ for every map of
+$\mathbf K$ or $\mathbf{Fin}$, and $H(\underline 0,S)=\{0^n\}$ for $S\ne\varnothing$.
 $\square$
 
 **What this says.** The extra degeneracy makes every component of $B$ and of $E$
-contractible, by homotopies natural in every map of contexts, the bijections included
-(7.8). Yet no selector is natural under bijections (E6) or under faces (monodromy). So
-the obstruction to natural selection is not homotopy-invariant: at the level of
-homotopy types (through Remark 7.7, not verified), $\pi$ is a map between
-contractible pieces and has a section up to homotopy, while it has no strict natural
-section. This is the precise form of R19's
+contractible, by homotopies natural in every map of $\mathbf K$ and of $\mathbf{Fin}$,
+the bijections included (7.4, 7.8, 7.9.1). Yet no selector on solution sets is natural
+under bijections (7.9.2) or under faces (monodromy, 7.9.3). So the obstruction to
+natural selection is not homotopy-invariant: $\pi$ has a natural section up to
+simplicial homotopy (7.9.5), while it has no strict natural section. This is the
+precise form of R19's
 "no obstruction theory is available at this level", and it agrees with E6's verdict
 that the no-selector lemma excludes the object and bounds nothing.
 
@@ -604,9 +711,131 @@ Round 20, 3.3 says "over this loop the solutions form the connected double cover
 the bundle of solutions over the satisfiable component has no section". Corrected
 reading: over the 1-dimensional subcomplex generated by the loop $S=\{01,10\}$, $E$
 is a connected double cover, and this has no section. But the loop is null-homotopic
-in the contractible $X^{\ne\varnothing}$ (7.5), and $\pi$ is not a covering or a Kan
-fibration over the satisfiable component (7.9.4). The non-existence of a section is a
-strict, combinatorial fact, not a monodromy in the homotopy-theoretic sense.
+in the contractible $X^{\ne\varnothing}$ (7.5), and $\pi$ is not a covering over the
+satisfiable component (7.9.4(a), proved). It is not a Kan fibration either
+(7.9.4(b)), but that rests on an unread standard fact. The non-existence of a section
+is a strict, combinatorial fact, not a monodromy in the homotopy-theoretic sense.
+
+### Selectors on formulas: the hypothesis E6 needs (added after the first audit)
+
+A **selector on formulas** is a family $s_X$ that sends each satisfiable
+$\varphi\in F(X)$ to some $s_X(\varphi)\in\mathrm{Sat}_X(\varphi)$. It is **natural
+under bijections** if $s_Y(\pi_!\varphi)=s_X(\varphi)\circ\pi^{-1}$ for every
+bijection $\pi\colon X\to Y$. It is **extensional** if
+$\mathrm{Sat}_X\varphi=\mathrm{Sat}_X\psi$ implies $s_X(\varphi)=s_X(\psi)$. For a
+bijection $\pi$ of $X$ and $S\subseteq\mathbf 2^X$ write
+$\pi\cdot S=\{a\circ\pi^{-1}:a\in S\}$. By 3.4,
+$\mathrm{Sat}(\pi_!\varphi)=\pi\cdot\mathrm{Sat}(\varphi)$.
+
+**Lemma 7.10 [P] (E6 with its hypotheses).** Let $s$ be a selector on formulas,
+natural under bijections.
+
+1. $s_X(\varphi)$ is fixed by every bijection $\pi$ of $X$ with $\pi_!\varphi=\varphi$
+   (that is, $s_X(\varphi)\circ\pi^{-1}=s_X(\varphi)$).
+2. If $s$ is also extensional, $s_X(\varphi)$ is fixed by every bijection $\pi$ of $X$
+   with $\pi\cdot\mathrm{Sat}(\varphi)=\mathrm{Sat}(\varphi)$. Hence no selector is
+   both natural under bijections and extensional: take $X=\{x,y\}$ and any $\varphi$
+   with $\mathrm{Sat}(\varphi)=\{01,10\}$, for instance
+   $(x\vee y)\wedge\neg(x\wedge y)$; the swap preserves $\{01,10\}$ and fixes neither
+   element.
+3. Without extensionality, 1 gives the same contradiction in any syntax where some
+   formula for $x\oplus y$ is fixed by the swap. Example: CNF given as a set of
+   clauses, each a set of literals, $\{\{x,y\},\{\neg x,\neg y\}\}$; or the
+   structure with universe $\{x,y,C_1,C_2\}$ and relations
+   $P=\{(x,C_1),(y,C_1)\}$, $N=\{(x,C_2),(y,C_2)\}$, where the swap of $x,y$ fixing
+   $C_1,C_2$ is an automorphism.
+4. On raw terms (Definition 2.1) $\pi_!\varphi=\varphi$ holds iff $\pi$ fixes every
+   variable that occurs in $\varphi$. So 1 gives no contradiction there.
+
+*Proof.* 1: $s_X(\varphi)=s_X(\pi_!\varphi)=s_X(\varphi)\circ\pi^{-1}$. 2: extensionality
+and $\mathrm{Sat}(\pi_!\varphi)=\pi\cdot\mathrm{Sat}(\varphi)=\mathrm{Sat}(\varphi)$
+give $s(\pi_!\varphi)=s(\varphi)$; naturality gives $s(\pi_!\varphi)=s(\varphi)\circ\pi^{-1}$.
+The two fixed assignments of the swap are $00,11\notin\{01,10\}$. 3: the set of
+clauses and the structure are mapped to themselves by the swap, as written; then 1
+applies with the same two fixed assignments. 4: if $\pi$ moves a variable $v$ that
+occurs in $\varphi$, then at a leaf labelled $v$ the term $\pi_!\varphi$ carries the
+label $\pi(v)\ne v$, at the same position; so $\pi_!\varphi\ne\varphi$. The converse
+is clear. $\square$
+
+**Example 7.11 [P] (a symmetric selector on raw terms).** For satisfiable
+$\varphi\in F(X)$ let $v_1,\dots,v_k$ be the distinct variables of $\varphi$ in the
+order of their first occurrence (leaves read left to right). Let
+$s^{\mathrm{fo}}_X(\varphi)$ be the assignment that is $0$ on variables not occurring
+in $\varphi$ and whose tuple $(a(v_1),\dots,a(v_k))$ is the lex-least of the set
+$\{(b(v_1),\dots,b(v_k)):b\in\mathrm{Sat}_X\varphi\}$. Then $s^{\mathrm{fo}}$ is a
+selector on formulas, natural under all bijections, and not extensional.
+
+*Proof.* Selector: $[\![\varphi]\!](a)$ depends only on $a$ at the occurring
+variables (induction on $\varphi$), so changing the other variables to $0$ stays in
+$\mathrm{Sat}_X\varphi$. Natural: $\pi_!\varphi$ has the same tree with leaves renamed,
+so its first-occurrence order is $\pi(v_1),\dots,\pi(v_k)$. Its solutions are
+$c=b\circ\pi^{-1}$, $b\in\mathrm{Sat}\varphi$, and
+$(c(\pi v_1),\dots,c(\pi v_k))=(b(v_1),\dots,b(v_k))$: the same set of tuples, the
+same lex-least tuple $(t_1,\dots,t_k)$. So $s^{\mathrm{fo}}_Y(\pi_!\varphi)$ sends
+$\pi(v_i)\mapsto t_i$ and the rest to $0$; this is $s^{\mathrm{fo}}_X(\varphi)\circ\pi^{-1}$.
+Not extensional: $\varphi=(x\vee y)\wedge\neg(x\wedge y)$ and
+$\psi=(y\vee x)\wedge\neg(y\wedge x)$ have the same solutions. For $\varphi$ the order
+is $(x,y)$ and $s$ gives $x=0,y=1$; for $\psi$ the order is $(y,x)$ and $s$ gives
+$y=0,x=1$. $\square$ [C: naturality on random terms and bijections; the example]
+
+**What `STATE.md` E6 should read (proposal for the chair).** "Proved for selectors on
+solution sets (S-01, 7.9.2 and Lemma 7.10). A selector that is natural under
+bijections of the variables and extensional, that is, depends on a formula only
+through its solution set, must pick a solution fixed by every bijection that preserves
+the solution set; $x\oplus y$ has none. So no extensional symmetric selector exists at
+any cost. The hypothesis is needed: on formulas as raw terms, the lex-least solution in
+the order of first occurrence is natural under all bijections (S-01, Example 7.11).
+Extensionality can be replaced by a syntax in which a formula for $x\oplus y$ is fixed
+by the swap, such as CNF as a set of sets of literals, or a formula given as a
+structure. This excludes the object and bounds nothing (test 4)." The conjectural
+paragraph of E6 is not affected. The plan's paragraph "No selector at any cost" needs
+the same hypothesis.
+
+### The least solution (added after the first audit; replaces the old correction 11)
+
+Order $\mathbf 2^n$ lexicographically with $x_1$ most significant, and let $\ell(S)$ be
+the least element of a nonempty $S\subseteq\mathbf 2^n$.
+
+**Proposition 7.12 [P].**
+
+1. For monotone $r\colon[m]\to[n]$: $\ell(r^\exists S)=\ell(S)\circ r$ for every
+   nonempty $S\subseteq\mathbf 2^n$ if and only if the image of $r$ is an initial
+   segment $[k]$ of $[n]$ ($0\le k\le n$).
+2. So $\ell$ commutes with every degeneracy $s_j$, with the last face $d_n$, and with
+   their composites; it commutes with no face $d_i$, $i<n$.
+3. For a monotone injection $r\colon[m]\to[n]$ (adding the dummy variables
+   $[n]\setminus\mathrm{im}\,r$) and nonempty $S\subseteq\mathbf 2^m$, let
+   $T=(r^\sharp)^{-1}S$. Then $\ell(T)$ is $\ell(S)$ placed on $\mathrm{im}\,r$, with $0$
+   elsewhere. In particular $\ell(T)\circ r=\ell(S)$.
+
+*Proof.* 1, "if". Let $\mathrm{im}\,r=[k]$ and $r'\colon[m]\to[k]$ the corestriction,
+a monotone surjection. $a\circ r$ depends only on the prefix $a|_{[k]}$, and
+$\phi\colon\mathbf 2^k\to\mathbf 2^m$, $p\mapsto p\circ r'$, is strictly increasing for
+the lex orders: if $p<q$ first differ at $c$, with $p_c=0$, $q_c=1$, then the indices
+$i$ with $r'(i)<c$ come first and give equal values, and the first $i$ with $r'(i)=c$
+exists (surjectivity) and gives $0<1$. The lex order on $\mathbf 2^n$ compares prefixes
+first, so the prefix of $\ell(S)$ is the least element of
+$P=\{b|_{[k]}:b\in S\}$. Then
+$\ell(r^\exists S)=\ell(\phi(P))=\phi(\min P)=\ell(S)\circ r$.
+"Only if". If $\mathrm{im}\,r$ is not an initial segment there are $c<c'$ with
+$c\notin\mathrm{im}\,r$, $c'\in\mathrm{im}\,r$. Let $a$ have $a_c=0$, $a_{c'}=1$,
+$b$ have $b_c=1$, $b_{c'}=0$, both $0$ elsewhere, and $S=\{a,b\}$. They first differ at
+$c$, so $\ell(S)=a$. But $b\circ r=0^m$ (the only $1$ of $b$ is at $c\notin\mathrm{im}\,r$)
+and $a\circ r\ne 0^m$ (as $c'\in\mathrm{im}\,r$). So $\ell(r^\exists S)=b\circ r\ne a\circ r$.
+2. $\sigma_j$ is onto $[n]$; $\delta_n$ has image $[n-1]$; $\delta_i$ for $i<n$ misses
+$i$ and hits $n$. Composites of maps with initial-segment images have
+initial-segment images.
+3. Let $z$ be $\ell(S)$ on $\mathrm{im}\,r$ and $0$ elsewhere; $z\in T$. Suppose
+$a\in T$ and $a<z$, first differing at $c$ with $a_c=0$, $z_c=1$. Then
+$c\in\mathrm{im}\,r$, say $c=r(i)$. The assignments $a\circ r$ and $z\circ r=\ell(S)$
+agree at all $i'<i$ (since $r(i')<c$) and differ at $i$ with $0<1$. So
+$a\circ r<\ell(S)$ with $a\circ r\in S$, a contradiction. $\square$ [C: 1 for all
+monotone $r$, $m,n\le 4$, and all $S$; 3 for all monotone injections, $m<n\le 4$]
+
+So in the plan's table, the least solution is a natural selector for ordered
+contexts in this precise sense: under degeneracies, deletion of the last variable,
+and addition of variables, but not under deletion of any other variable. By the
+monodromy lemma (7.9.3) no selector commutes with all faces.
 
 ---
 
@@ -666,14 +895,26 @@ is closed under: (i) $B^*(\sigma)$ for every constant-free substitution $\sigma$
 $\cap$ of relations of the same arity, (iii) $\exists x_i$. (This is closure under
 primitive positive definitions; that equivalence is standard and not proved here.)
 
-- *Correction.* The record lists "closed under $\cap$, $\exists$ and the renaming and
-  identification of variables, and containing equality". If renaming and
-  identification are read as direct images (simplicial degeneracies and
-  permutations), the list is too weak: $\Gamma=\{\mathrm{Eq}_n:n\ge1\}\cup\{\{()\}\}$
-  with $\mathrm{Eq}_n=\{0^n,1^n\}$ contains equality and is closed under these
-  operations, but not under adding a dummy variable ($\mathbf 2^2=p^{-1}\mathrm{Eq}_1\notin\Gamma$).
-  [P; C for arities $\le 4$] With (i) as above, products $R\times R'$ are
-  $p^{-1}R\cap p'^{-1}R'$, and the list is the usual one.
+- *Caution on reading (reframed after the first audit).* The record lists "closed
+  under $\cap$, $\exists$ and the renaming and identification of variables, and
+  containing equality". The reading that decides is that of $\cap$.
+  - If $\cap$ means conjunction of constraints on possibly shared variables, as in
+    $R(x,y)\wedge R'(y,z)$, then conjunction on disjoint variables gives products, and
+    the record's list is the standard one. The record is right under this reading.
+  - If $\cap$ means intersection of two relations of the same arity on the same
+    variables (the reading of this note's (ii)), the list is too weak, whatever
+    reading of identification is taken.
+    $\Gamma=\{\mathrm{Eq}_n:n\ge1\}\cup\{\{()\}\}$ with $\mathrm{Eq}_n=\{0^n,1^n\}$
+    contains equality and is closed under same-arity $\cap$, $\exists$, permutations,
+    identification as direct image (duplicating a variable) and identification as
+    inverse image along a diagonal ($R(x,x,y)$; this sends $\mathrm{Eq}_n$ to
+    $\mathrm{Eq}_{n-1}$). It is not closed under adding a dummy variable:
+    $\mathbf 2^2=p^{-1}\mathrm{Eq}_1\notin\Gamma$. [P; C for arities $\le 4$] With
+    (i) as above, products $R\times R'$ are $p^{-1}R\cap p'^{-1}R'$, and the list is
+    again the usual one.
+
+  So this is a caution about an ambiguous reading, not a correction of a false
+  statement.
 - [K, not read] Co-clones correspond to clones of polymorphisms: Geiger 1968,
   DOI 10.2140/pjm.1968.27.95 (resolved, title "Closed systems of functions and
   predicates"; not read); Bodnarchuk and others 1969 (no identifier resolved; not
@@ -723,17 +964,27 @@ $F^{\le s}$ was not examined.
    general fact about extra degeneracies; it uses the extension to $\mathbf K$. The
    contraction uses the constant $0$ and not the order (7.8).
 8. R19.10: "contractible" is made precise as 8.2; "0-coskeleton" is proved (8.1).
-9. R19.12: the closure conditions for a co-clone must include adding dummy variables
-   (inverse image along projections); counterexample in 9.2.
+9. R19.12: correct if $\cap$ is read as conjunction of constraints, which gives
+   products. If $\cap$ is read as same-arity intersection, adding dummy variables must
+   be added to the list; the counterexample is in 9.2.
 10. Round 20, 3.3: the "bundle of solutions" over the satisfiable component is not a
-    covering or a Kan fibration, and the loop $\{01,10\}$ is null-homotopic; the
-    monodromy lemma is a strict, not a homotopical, obstruction (7.9).
-11. Project plan, table "The choice of contexts": "natural selector: the least
-    solution" for finite linear orders. By the monodromy lemma no selector commutes
-    with all faces of $\Delta_+$; the least solution commutes with deleting the last
-    variable and not the first ($\{01,10\}$ again). So the plan's claim holds only for
-    naturality under isomorphisms of ordered contexts, which are identities. The chair
-    may want the plan's wording fixed.
+    covering (7.9.4(a), proved), and the loop $\{01,10\}$ is null-homotopic; the
+    monodromy lemma is a strict, not a homotopical, obstruction (7.9). That it is not a
+    Kan fibration either (7.9.4(b)) rests on a standard fact not read.
+11. (Replaced after the first audit; the first version was false and is withdrawn.)
+    Project plan, table "The choice of contexts": "natural selector: the least
+    solution" for finite linear orders. True statement (7.12): the lex-least solution
+    commutes with $B_\exists(r)$, $r$ monotone, exactly when the image of $r$ is an
+    initial segment. That covers all degeneracies, the last face and their composites.
+    It also commutes with adding dummy variables along any monotone injection. It
+    commutes with no face $d_i$, $i<n$. No selector commutes with all faces
+    (monodromy, 7.9.3). Suggested wording for the plan: "The least solution: natural
+    under degeneracies, under deleting the last variable and under adding variables;
+    not under deleting any other variable."
+12. (Added after the first audit.) `STATE.md` E6 and the plan's "No selector at any
+    cost" need the hypothesis of extensionality, or a syntax in which a formula for
+    $x\oplus y$ is fixed by the swap. On raw terms the lemma fails (Lemma 7.10,
+    Example 7.11). Proposed text for E6 is at the end of Section 7.
 
 **Claims of the record not proved here.**
 
@@ -745,6 +996,8 @@ $F^{\le s}$ was not examined.
   standard fact not read here. The simplicial statements 7.4 to 7.6 are proved.
 - That (i) to (v) of Section 4 is Lawvere's definition (terminology, not read).
 - That co-clones in the sense of 9.2 are exactly the pp-closed families (standard).
+- That $\pi$ is not a Kan fibration (7.9.4(b)): rests on the standard fact that fibres
+  of a Kan fibration over one component are homotopy equivalent, not read.
 - The "Open" items of R19.
 
 ---
@@ -764,20 +1017,76 @@ fetched file (Section 7) or from memory where marked.
 - Adjoint triple: `Set.image f ⊣ Set.preimage f` as a `GaloisConnection`
   (`Set.image_subset_iff`, memory) and `Set.preimage f ⊣ Set.kernImage f`
   (memory; check the name).
-- Extra degeneracy: the six fields as in Section 7, with `s' = t 0`, `s n = t (n+1)`,
+- Extra degeneracy: the seven fields of the structure (two data, `s'` and `s`, and
+  five properties) as in Section 7, with `s' = t 0`, `s n = t (n+1)`,
   `t n S = Set.image (Fin.cons false) S` (memory for `Fin.cons`).
 - Contraction: `ExtraDegeneracy.homotopy` gives the general homotopy; Proposition 7.4
   gives the explicit one.
 - No-selector: Proposition 7.9.2 and 7.9.3 are finite statements about
-  `Set (Fin 2 → Bool)`; both are decidable and small.
+  `Set (Fin 2 → Bool)`; both are decidable and small. Lemma 7.10 needs selectors on
+  formulas with the extensionality hypothesis stated; Example 7.11 shows that the
+  statement without it is false on raw terms.
+- Least solution: Proposition 7.12 is a statement about `Fin m →o Fin n` and the
+  lexicographic order on `Fin n → Bool`.
 
 ## 12. Checks
 
 `checks/S-01_identities_check.py`, log `checks/S-01_identities_check.log`. Pure Python,
-fixed seed, about one second. It covers: S1 to S5 for $B_\exists$ and $B_\forall$ on all
-$S\in B_n$, $n\le3$; functoriality on all monotone maps up to level 3; augmentation,
-TAUT, complement; the Galois connections, units, counits and Frobenius for all cube
-maps with $m,n\le2$; Shannon; Beck–Chevalley on sampled pullbacks; E1 to E4; the
-homotopy $H$; the chain contraction; $\pi_0$; the monodromy lemma; the E6 example;
-naturality of $\mathrm{Sat}$; Proposition 6.1 under three choice rules; Proposition
-6.2; Davis–Putnam; the co-clone counterexample; the coskeleton description.
+fixed seed, about five seconds, run as `python3 -I checks/S-01_identities_check.py`.
+It covers: S1 to S5 for $B_\exists$ and $B_\forall$ on all $S\in B_n$, $n\le3$;
+functoriality on all monotone maps up to level 3; augmentation, TAUT, complement; the
+Galois connections, units, counits and Frobenius for all cube maps with $m,n\le2$;
+Shannon; Beck–Chevalley on sampled pullbacks; E1 to E4 on all $S\in B_n$, $n\le 3$
+(the first run had $n\le 2$); the homotopy $H$ (levels 1 to 3); the chain
+contraction ($n\le 3$); $\pi_0$; the monodromy lemma; the E6 example; naturality of
+$\mathrm{Sat}$; Proposition 6.1 under three choice rules; Proposition 6.2;
+Davis–Putnam; the co-clone counterexample; the coskeleton description.
+
+Added after the first audit: E1 to E4 as map identities in $\mathbf K$ for $n\le 6$,
+and the explicit E2 map; Remark 7.3a; 7.8(a) for all functions of sizes 1 to 3 and
+7.8(b) for all $\mathbf{Sub}_0$ maps of sizes 1 to 3 and both $c$; 7.9.4(a); 7.9.5;
+Lemma 7.10.3 and 7.10.4 and Example 7.11 (on 337 random satisfiable terms with random
+bijections, plus the explicit pair); Proposition 7.12.1 for all monotone $r$ with
+$m,n\le 4$ and all nonempty $S$; 7.12.2 for $n\le 5$; 7.12.3 for all monotone
+injections with $m<n\le 4$ and all $S$.
+
+## 13. Changes after the first audit
+
+The audit is `ledger/2026-12-07-S-01-auditor-1.md`. Proposition numbers are unchanged;
+new items are 1.1.5, 7.3a, 7.9.5, 7.10, 7.11, 7.12, and Section 10 item 12.
+
+- Defect 1 (proof of E2 in 7.3): accepted. The proof is rewritten with domains
+  ($[n]\rightsquigarrow[n]$) and the three cases; for $k>j$ both sides give $k$. E1, E3,
+  E4 proofs rewritten with domains as well (their content was right). 7.5 re-checked:
+  stands unchanged (uses E2 only at $n=1$). 7.6 re-checked: stands, now on the
+  repaired E2. 7.4, 7.8, 7.9 do not use E2.
+- Defect 2 (Section 10 item 11): accepted; the old statement was false and is
+  withdrawn. Replaced by Proposition 7.12 (proved, and computed for $m,n\le 4$) and a
+  new item 11.
+- m1 (4.3 incomplete sentence): fixed.
+- m2 (4.1 "pair" of four equalities): fixed.
+- m3 (7.8 and $\mathbf{Sub}_0$ undefined): $\mathbf{Sub}_0$ defined as Definition
+  1.1.5; Remark 7.8 now defines the interval $J$ and the homotopy on
+  $\mathbf{Fin}_{\ne\varnothing}$ and has a written proof; the $\mathbf{Sub}_0$ part is
+  stated as an identity of maps, with the caution that only one endpoint stays natural.
+- m4 (label "STATE E6, re-proved"): accepted and checked. 7.9.2 now says "selectors on
+  solution sets". Lemma 7.10 states the hypothesis (extensionality, or a syntax in which
+  $x\oplus y$ has a swap-fixed formula); Example 7.11 proves the auditor's raw-term
+  selector natural and not extensional. Proposed text for E6 at the end of Section 7.
+- m5 (unread fact in Section 10 item 10): fixed; 7.9.4 split into (a) not a covering,
+  proved, and (b) not a Kan fibration, derived with the gap named.
+- m6 (framing of the co-clone correction): accepted. Reframed in 9.2 and Section 10
+  item 9: the reading of $\cap$ decides; under "conjunction of constraints" the record
+  is right; the counterexample covers both readings of identification.
+- m7 (narrow wording on naturality of $\varepsilon$): fixed in Section 5, with a proof
+  that $\varepsilon$ is natural over every category of contexts here.
+- m8 (range of the E1 to E4 check): the script now checks $n\le 3$, as the first
+  hand-in claimed.
+- m9 ("six fields"): fixed to seven (two data, five properties).
+- m10 (source copy in the shared folder): no change, on the chair's ruling.
+- Miscounts (m2, m9): both fixed, as above. The check count in the header is updated
+  to 53.
+- Auditor's observation F8 (natural section up to homotopy without realization):
+  adopted as 7.9.5; the "What this says" paragraph no longer relies on Remark 7.7.
+- Auditor's observation B4 (extra degeneracy not unique): adopted as Remark 7.3a, with
+  a proof.

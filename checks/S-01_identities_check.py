@@ -283,7 +283,7 @@ check("(g o h)^* = h^* o g^* on cube maps (sampled)", ok)
 # ---------- 3. extra degeneracy ---------------------------------------------
 ok = True
 bad = ""
-for n in range(0, 3):
+for n in range(0, 4):  # extended to n <= 3 after the first audit
     for S in B[n]:
         tS = t(n, S)
         if d(1, n + 1, tS) != S:
@@ -295,7 +295,7 @@ for n in range(0, 3):
                 ok, bad = False, f"s(j+1) t n={n} j={j}"
         if s(1, n + 1, tS) != t(n + 1, tS):
             ok, bad = False, f"s1 t = t t n={n}"
-check("extra degeneracy identities d1 t = id, d_{j+1} t = t d_j, s_{j+1} t = t s_j, s1 t = t t (n<=2)", ok, bad)
+check("extra degeneracy identities d1 t = id, d_{j+1} t = t d_j, s_{j+1} t = t s_j, s1 t = t t, all S in B_n, n<=3", ok, bad)
 
 # the contraction H(alpha, S) = exists along u_alpha, u_alpha(j) = bot if alpha(j)=0 else j
 def H(alpha, n, S):
@@ -611,6 +611,255 @@ for m in range(0, 3):
                 if pre != inv(g, m, S):
                     ok = False
 check("cubical action on B is precomposition chi_S o g (B = cosk_0(2) levelwise)", ok)
+
+# =====================================================================
+# Added after the first audit (S-01 builder run 2)
+# =====================================================================
+print()
+print("--- added after the first audit ---")
+
+
+def kcomp(f, g):
+    """Kleisli composite f o g of maps with None = bottom (constant 0); 0-based lists."""
+    return [None if x is None else f[x] for x in g]
+
+
+def tau(n):
+    """tau_n : [n+1] ~> [n], 1 -> bot, k+1 -> k (0-based list of length n+1)."""
+    return [None] + list(range(n))
+
+
+# 7.3: map identities in K for n <= 6
+ok = True
+for n in range(0, 7):
+    if kcomp(tau(n), delta(1, n + 1)) != list(range(n)):
+        ok = False
+    for j in range(1, n + 1):
+        if kcomp(tau(n), delta(j + 1, n + 1)) != kcomp(delta(j, n), tau(n - 1)):
+            ok = False
+        if kcomp(tau(n), sigma(j + 1, n + 1)) != kcomp(sigma(j, n), tau(n + 1)):
+            ok = False
+    if kcomp(tau(n), sigma(1, n + 1)) != kcomp(tau(n), tau(n + 1)):
+        ok = False
+check("7.3 map identities E1-E4 in K, n<=6", ok)
+e2 = kcomp(tau(4), delta(3, 5))
+expl = [None if k == 1 else (k - 1 if k <= 2 else k) for k in range(1, 5)]  # 1-based values
+expl0 = [None if v is None else v - 1 for v in expl]
+check("7.3 E2 map for n=4, j=2 is (bot,1,3,4) (1-based): [n]~>[n], k->k for k>j", e2 == expl0, str(e2))
+ok = True
+for n in range(1, 7):
+    for j in range(1, n + 1):
+        m = kcomp(tau(n), delta(j + 1, n + 1))
+        want = [None] + [k - 2 for k in range(2, j + 1)] + [k - 1 for k in range(j + 1, n + 1)]
+        if m != want:
+            ok = False
+check("7.3 E2 map is 1->bot, k->k-1 (2<=k<=j), k->k (k>j) (1-based), n<=6", ok)
+
+# Remark 7.3a: constant 1 gives a second extra degeneracy
+def t1(n, S):
+    return frozenset((1,) + a for a in S)
+
+
+ok = True
+for n in range(0, 4):
+    for S in B[n]:
+        tS = t1(n, S)
+        if d(1, n + 1, tS) != S:
+            ok = False
+        for j in range(1, n + 1):
+            if d(j + 1, n + 1, tS) != t1(n - 1, d(j, n, S)):
+                ok = False
+            if s(j + 1, n + 1, tS) != t1(n + 1, s(j, n, S)):
+                ok = False
+        if s(1, n + 1, tS) != t1(n + 1, tS):
+            ok = False
+check("7.3a 'first variable fixed to 1' satisfies E1-E4, n<=3", ok)
+
+
+# 7.8 (a): H natural under all functions r: [m] -> [n], 1<=m,n<=3, all alpha: [n] -> 2
+def Hgen(alpha, S):
+    return frozenset(tuple(a[k] if alpha[k] == 1 else 0 for k in range(len(alpha))) for a in S)
+
+
+ok = True
+for n in range(1, 4):
+    for m in range(1, 4):
+        for r in itertools.product(range(n), repeat=m):
+            r = list(r)
+            for alpha in itertools.product((0, 1), repeat=n):
+                for S in B[n]:
+                    if Hgen([alpha[x] for x in r], ex(r, n, S)) != ex(r, n, Hgen(alpha, S)):
+                        ok = False
+check("7.8(a) H natural under all functions of contexts, sizes 1..3, all alpha", ok)
+
+# 7.8 (b): Sub_0 maps u: [m] ~> [n] (entries None or 0..n-1), both values c of alpha(0)
+ok = True
+for n in range(1, 4):
+    for m in range(1, 4):
+        for u in itertools.product([None] + list(range(n)), repeat=m):
+            u = list(u)
+            for c in (0, 1):
+                for alpha in itertools.product((0, 1), repeat=n):
+                    ah = [c if x is None else alpha[x] for x in u]
+                    for S in B[n]:
+                        if Hgen(ah, ex(u, n, S)) != ex(u, n, Hgen(alpha, S)):
+                            ok = False
+check("7.8(b) H_Y(alpha^ o u, u^ex S) = u^ex H_X(alpha,S) for all Sub_0 maps, sizes 1..3, c=0,1", ok)
+
+# 7.9.4(a): edge {00,01} has two lifts at the vertex ({0},0)
+Sedge = frozenset({(0, 0), (0, 1)})
+lifts = [(Sedge, a) for a in Sedge if (d(2, 2, Sedge), (a[0],)) == (frozenset({(0,)}), (0,))]
+check("7.9.4(a) edge {00,01}: d2 = {0}, d1 = {0,1}; two lifts with d2-face ({0},0)",
+      d(2, 2, Sedge) == frozenset({(0,)}) and d(1, 2, Sedge) == frozenset({(0,), (1,)}) and len(lifts) == 2)
+
+# 7.9.5: constant section natural under K and Fin maps; pi o c = H(0,-) on nonempty sets
+ok = True
+for n in range(1, 4):
+    for m in range(1, 4):
+        maps = [list(u) for u in itertools.product([None] + list(range(n)), repeat=m)]
+        for u in maps:
+            if apply_cube(sharp(u, n), (0,) * n) != (0,) * m:
+                ok = False
+    for S in B[n]:
+        if S and H([0] * n, n, S) != frozenset({(0,) * n}):
+            ok = False
+check("7.9.5 constant section ({0^n},0^n) natural (u^# 0^n = 0^m) and pi c = H(0,-)", ok)
+
+
+# 7.10 / 7.11: selectors on raw terms
+def first_occ(f, acc):
+    k = f[0]
+    if k == 'var':
+        if f[1] not in acc:
+            acc.append(f[1])
+    elif k == 'not':
+        first_occ(f[1], acc)
+    elif k in ('and', 'or'):
+        first_occ(f[1], acc)
+        first_occ(f[2], acc)
+    return acc
+
+
+def s_fo(f, n):
+    vs = first_occ(f, [])
+    sols = Sat(f, n)
+    if not sols:
+        return None
+    best = min(tuple(a[v] for v in vs) for a in sols)
+    out = [0] * n
+    for v, b in zip(vs, best):
+        out[v] = b
+    return tuple(out)
+
+
+def rename(f, pi):
+    return subst(f, [('v', pi[j]) for j in range(len(pi))])
+
+
+ok_nat, ok_stab, ok_sel = True, True, True
+trials = 0
+for _ in range(400):
+    n = random.randrange(1, 5)
+    f = rand_formula(n, 4)
+    if not Sat(f, n):
+        continue
+    trials += 1
+    sf = s_fo(f, n)
+    if sf not in Sat(f, n):
+        ok_sel = False
+    pi = list(range(n))
+    random.shuffle(pi)  # bijection j -> pi[j]
+    g = rename(f, pi)
+    sg = s_fo(g, n)
+    # s(pi_! f) = s(f) o pi^{-1}: value at pi[j] equals s(f)[j]
+    want = [None] * n
+    for j in range(n):
+        want[pi[j]] = sf[j]
+    if sg != tuple(want):
+        ok_nat = False
+    occ = set(first_occ(f, []))
+    fixes_occ = all(pi[v] == v for v in occ)
+    if (g == f) != fixes_occ:
+        ok_stab = False
+check("7.11 first-occurrence lex-least is a selector on random satisfiable terms", ok_sel, f"{trials} terms")
+check("7.11 first-occurrence lex-least is natural under random bijections", ok_nat, f"{trials} terms")
+check("7.10.4 on raw terms pi_! phi = phi iff pi fixes every occurring variable", ok_stab, f"{trials} terms")
+X, Y = ('var', 0), ('var', 1)
+phi = ('and', ('or', X, Y), ('not', ('and', X, Y)))
+psi = ('and', ('or', Y, X), ('not', ('and', Y, X)))
+check("7.11 not extensional: Sat(phi) = Sat(psi) = {01,10}, s(phi) = 01, s(psi) = 10",
+      Sat(phi, 2) == Sat(psi, 2) == frozenset({(0, 1), (1, 0)}) and s_fo(phi, 2) == (0, 1) and s_fo(psi, 2) == (1, 0))
+cnf = frozenset({frozenset({('x', True), ('y', True)}), frozenset({('x', False), ('y', False)})})
+sw = {'x': 'y', 'y': 'x'}
+cnf_sw = frozenset(frozenset((sw[v], p) for v, p in c) for c in cnf)
+cnf_sols = [a for a in cube(2) if all(any((a[0] if v == 'x' else a[1]) == (1 if p else 0) for v, p in c) for c in cnf)]
+check("7.10.3 CNF {{x,y},{-x,-y}} as a set of sets is fixed by the swap; its solutions 01,10 are not",
+      cnf_sw == cnf and sorted(cnf_sols) == [(0, 1), (1, 0)] and all((a[1], a[0]) != a for a in cnf_sols))
+
+
+# 7.12: lex-least. Points of 2^n are tuples; Python tuple order is lex with x_1 most significant.
+def lexmin(S):
+    return min(S)
+
+
+ok1 = True
+count_maps = 0
+for n in range(0, 5):
+    Bn = B[n] if n <= 3 else None
+    pts = cube(n)
+    for m in range(0, 5):
+        for r in monotone(m, n):
+            count_maps += 1
+            img = sorted(set(r))
+            initial = img == list(range(len(img)))
+            fmap = {p: tuple(p[x] for x in r) for p in pts}
+            commutes = True
+            if n <= 3:
+                sets = [S for S in Bn if S]
+                for S in sets:
+                    if lexmin(frozenset(fmap[p] for p in S)) != fmap[lexmin(S)]:
+                        commutes = False
+                        break
+            else:
+                # n = 4: all 65535 nonempty subsets, as bitmasks over the 16 points in lex order
+                img_pts = [fmap[p] for p in pts]
+                for mask in range(1, 1 << 16):
+                    low = (mask & -mask).bit_length() - 1
+                    mn = None
+                    mm = mask
+                    while mm:
+                        b = (mm & -mm).bit_length() - 1
+                        v = img_pts[b]
+                        if mn is None or v < mn:
+                            mn = v
+                        mm &= mm - 1
+                    if mn != img_pts[low]:
+                        commutes = False
+                        break
+            if commutes != initial:
+                ok1 = False
+check("7.12.1 lex-least commutes with B_ex(r) iff im(r) is an initial segment; all monotone r, m,n<=4, all S",
+      ok1, f"{count_maps} maps")
+ok2 = all(sorted(set(sigma(j, n))) == list(range(n)) for n in range(1, 6) for j in range(1, n + 1)) and \
+    all((sorted(set(delta(i, n))) == list(range(len(set(delta(i, n)))))) == (i == n) for n in range(1, 6) for i in range(1, n + 1))
+check("7.12.2 degeneracies and the last face have initial-segment images; faces d_i, i<n, do not (n<=5)", ok2)
+ok3 = True
+for n in range(1, 5):
+    for m in range(0, min(n, 3) + 1):  # B_m is tabulated for m <= 3; m = n = 4 is the identity
+        for r in itertools.combinations(range(n), m):
+            r = list(r)
+            g = [('v', x) for x in r]  # r^#: 2^n -> 2^m
+            for S in B[m]:
+                if not S:
+                    continue
+                T = inv(g, n, S)
+                z = [0] * n
+                l = lexmin(S)
+                for i, x in enumerate(r):
+                    z[x] = l[i]
+                if lexmin(T) != tuple(z):
+                    ok3 = False
+check("7.12.3 adding dummy variables along monotone injections: l(T) = l(S) on im r, 0 elsewhere; n<=4, m<=min(n,3), all S", ok3)
 
 print()
 print("FAILURES:", FAIL if FAIL else "none")
