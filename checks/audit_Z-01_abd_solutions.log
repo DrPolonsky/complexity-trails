@@ -1,0 +1,17 @@
+K4                     |V|= 4 |E|= 6 connected=True  G=Z2     #sol(E_0)=8 claimed |G|^(|E|-|V|+1)=8 match=True E_a solvable for some a!=0: False
+K4                     |V|= 4 |E|= 6 connected=True  G=Z3     #sol(E_0)=27 claimed |G|^(|E|-|V|+1)=27 match=True E_a solvable for some a!=0: False
+K4                     |V|= 4 |E|= 6 connected=True  G=Z4     #sol(E_0)=64 claimed |G|^(|E|-|V|+1)=64 match=True E_a solvable for some a!=0: False
+K4                     |V|= 4 |E|= 6 connected=True  G=Z2xZ2  #sol(E_0)=64 claimed |G|^(|E|-|V|+1)=64 match=True E_a solvable for some a!=0: False
+K4                     |V|= 4 |E|= 6 connected=True  G=Z5     #sol(E_0)=125 claimed |G|^(|E|-|V|+1)=125 match=True E_a solvable for some a!=0: False
+K33                    |V|= 6 |E|= 9 connected=True  G=Z2     #sol(E_0)=16 claimed |G|^(|E|-|V|+1)=16 match=True E_a solvable for some a!=0: False
+K33                    |V|= 6 |E|= 9 connected=True  G=Z3     #sol(E_0)=81 claimed |G|^(|E|-|V|+1)=81 match=True E_a solvable for some a!=0: False
+K33                    |V|= 6 |E|= 9 connected=True  G=Z4     #sol(E_0)=256 claimed |G|^(|E|-|V|+1)=256 match=True E_a solvable for some a!=0: False
+K33                    |V|= 6 |E|= 9 connected=True  G=Z2xZ2  #sol(E_0)=256 claimed |G|^(|E|-|V|+1)=256 match=True E_a solvable for some a!=0: False
+K33                    |V|= 6 |E|= 9 connected=True  G=Z5     #sol(E_0)=625 claimed |G|^(|E|-|V|+1)=625 match=True E_a solvable for some a!=0: False
+prism                  |V|= 6 |E|= 9 connected=True  G=Z2     #sol(E_0)=16 claimed |G|^(|E|-|V|+1)=16 match=True E_a solvable for some a!=0: False
+prism                  |V|= 6 |E|= 9 connected=True  G=Z3     #sol(E_0)=81 claimed |G|^(|E|-|V|+1)=81 match=True E_a solvable for some a!=0: False
+prism                  |V|= 6 |E|= 9 connected=True  G=Z4     #sol(E_0)=256 claimed |G|^(|E|-|V|+1)=256 match=True E_a solvable for some a!=0: False
+prism                  |V|= 6 |E|= 9 connected=True  G=Z2xZ2  #sol(E_0)=256 claimed |G|^(|E|-|V|+1)=256 match=True E_a solvable for some a!=0: False
+prism                  |V|= 6 |E|= 9 connected=True  G=Z5     #sol(E_0)=625 claimed |G|^(|E|-|V|+1)=625 match=True E_a solvable for some a!=0: False
+two K4 (disconnected)  |V|= 8 |E|=12 connected=False G=Z2     #sol(E_0)=64 claimed |G|^(|E|-|V|+1)=32 match=False E_a solvable for some a!=0: False
+two K4 (disconnected)  |V|= 8 |E|=12 connected=False G=Z3     #sol(E_0)=729 claimed |G|^(|E|-|V|+1)=243 match=False E_a solvable for some a!=0: False

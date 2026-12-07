@@ -1,0 +1,16 @@
+n = 3 ; functions: 256 ; ordered pairs of distinct functions: 65280
+splice overhead |S_t| - |C| - |C'| over t = 0..2^n: [5, 11, 13, 15, 17] (n = 3 )
+pairs with [S_0] != [C] or [S_2^n] != [C']: 0
+extensional 'SAT': separated pairs 510, point of difference found 510, failures 0, calls [5]
+extensional 'parity of ones': separated pairs 32768, point of difference found 32768, failures 0, calls [5]
+extensional 'number of ones': separated pairs 52666, point of difference found 52666, failures 0, calls [5]
+extensional 'majority': separated pairs 30318, point of difference found 30318, failures 0, calls [5]
+extensional 'value at 0': separated pairs 32768, point of difference found 32768, failures 0, calls [5]
+extensional 'truth table': separated pairs 65280, point of difference found 65280, failures 0, calls [5]
+extensional 'ones mod 3': separated pairs 43690, point of difference found 43690, failures 0, calls [5]
+extensional 'least satisfying input': separated pairs 43690, point of difference found 43690, failures 0, calls [5]
+extensional 'monotone': separated pairs 9440, point of difference found 9440, failures 0, calls [5]
+extensional 'essential variables': separated pairs 17072, point of difference found 17072, failures 0, calls [5]
+non-extensional 'gate count mod 2': {'difference point': 0, 'neighbours same function': 0, 'other': 0, 'ends equal': 195840}
+non-extensional 'SAT, or gate count mod 3 == 0': {'difference point': 1238, 'neighbours same function': 292, 'other': 0, 'ends equal': 194310}
+promise functional (unique satisfying input): pairs inside the promise 72, searches that call A outside the promise 28
