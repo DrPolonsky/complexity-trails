@@ -383,9 +383,13 @@ def main():
             # bijection on invariant subspaces, since the dot product is invariant)
             perp_closed = all(canon(perp(from_canon(c), m)) in found for c in found)
             print(f"   found set closed under perp: {perp_closed}")
-            # minimal nonzero submodules (candidates of dim <= 12 suffice: checked below)
+            # minimal nonzero submodules, sought among candidates of dim <= 12; the
+            # check below confirms that nothing was missed: every nonzero submodule found
+            # contains one of them, so no minimal submodule has dim > 12
             small = [c for c in order if 0 < len(c) <= 12]
             minimal = [c for c in small if not any(0 < len(d) < len(c) and sub(d, c) for d in small)]
+            covers_all = all(any(sub(d, c) for d in minimal) for c in order if len(c) > 0)
+            print(f"   every nonzero submodule contains one of the minimal ones listed: {covers_all}")
             print(f"   minimal nonzero submodules: " +
                   ", ".join(f"dim {len(c)} ({names.get(c, 'unnamed')})" for c in minimal))
             maximal = [canon(perp(from_canon(c), m)) for c in minimal]

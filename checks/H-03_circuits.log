@@ -6,100 +6,100 @@ H-03 part 3: symmetric XOR-circuits over Q_n
       sensitivity 4 of 4 (Lemma 77 parity check True); balance min(ones,zeros) of sensitive edges -> count: {0: 4}
       max fan-in 4, max fan-out 1, fan-in dim (max over gates) 4, restricted fan-in dim 1, root fan-in dim 4
       children per orbit 2, parents per orbit 1; root SP {{12}}, SP_A {{12}}; SP_A shapes over gates {(2,): 1}
-      P2 test: gates with a child orbit larger than their fan-in dim: 0; child orbits with distinct nonzero X all independent: True
+      P2 test: pairs (gate, child orbit) with the orbit larger than the gate's fan-in dim: 0; gates with at least one such child orbit: 0; child orbits with distinct nonzero X all independent: True
   [Aut(Q_n)] gates 1, leaves 4, depth 1, child sets distinct True, |Gamma| 8, extending 8, orbit of C 1
       sensitivity 4 of 4 (Lemma 77 parity check True); balance min(ones,zeros) of sensitive edges -> count: {0: 4}
       max fan-in 4, max fan-out 1, fan-in dim (max over gates) 4, restricted fan-in dim 1, root fan-in dim 4
       children per orbit 4, parents per orbit 1; root SP {{12}}, SP_A {{12}}; SP_A shapes over gates {(2,): 1}
-      P2 test: gates with a child orbit larger than their fan-in dim: 0; child orbits with distinct nonzero X all independent: True
+      P2 test: pairs (gate, child orbit) with the orbit larger than the gate's fan-in dim: 0; gates with at least one such child orbit: 0; child orbits with distinct nonzero X all independent: True
  F2 directions: root -> D_i -> edges of direction i
   [Sym_n] gates 3, leaves 4, depth 2, child sets distinct True, |Gamma| 2, extending 2, orbit of C 1
       sensitivity 4 of 4 (Lemma 77 parity check True); balance min(ones,zeros) of sensitive edges -> count: {0: 4}
       max fan-in 2, max fan-out 1, fan-in dim (max over gates) 2, restricted fan-in dim 1, root fan-in dim 2
       children per orbit 2, parents per orbit 1; root SP {{12}}, SP_A {{12}}; SP_A shapes over gates {(1, 1): 2, (2,): 1}
-      P2 test: gates with a child orbit larger than their fan-in dim: 0; child orbits with distinct nonzero X all independent: True
+      P2 test: pairs (gate, child orbit) with the orbit larger than the gate's fan-in dim: 0; gates with at least one such child orbit: 0; child orbits with distinct nonzero X all independent: True
   [Aut(Q_n)] gates 3, leaves 4, depth 2, child sets distinct True, |Gamma| 8, extending 8, orbit of C 1
       sensitivity 4 of 4 (Lemma 77 parity check True); balance min(ones,zeros) of sensitive edges -> count: {0: 4}
       max fan-in 2, max fan-out 1, fan-in dim (max over gates) 2, restricted fan-in dim 1, root fan-in dim 2
       children per orbit 2, parents per orbit 1; root SP {{12}}, SP_A {{12}}; SP_A shapes over gates {(1, 1): 2, (2,): 1}
-      P2 test: gates with a child orbit larger than their fan-in dim: 0; child orbits with distinct nonzero X all independent: True
+      P2 test: pairs (gate, child orbit) with the orbit larger than the gate's fan-in dim: 0; gates with at least one such child orbit: 0; child orbits with distinct nonzero X all independent: True
  F3 subcube DAG: k-subcube -> its 2k facets; 2-subcube -> its 4 edges
   [Sym_n] gates 1, leaves 4, depth 1, child sets distinct True, |Gamma| 2, extending 2, orbit of C 1
       sensitivity 4 of 4 (Lemma 77 parity check True); balance min(ones,zeros) of sensitive edges -> count: {0: 4}
       max fan-in 4, max fan-out 1, fan-in dim (max over gates) 4, restricted fan-in dim 1, root fan-in dim 4
       children per orbit 2, parents per orbit 1; root SP {{12}}, SP_A {{12}}; SP_A shapes over gates {(2,): 1}
-      P2 test: gates with a child orbit larger than their fan-in dim: 0; child orbits with distinct nonzero X all independent: True
+      P2 test: pairs (gate, child orbit) with the orbit larger than the gate's fan-in dim: 0; gates with at least one such child orbit: 0; child orbits with distinct nonzero X all independent: True
   [Aut(Q_n)] gates 1, leaves 4, depth 1, child sets distinct True, |Gamma| 8, extending 8, orbit of C 1
       sensitivity 4 of 4 (Lemma 77 parity check True); balance min(ones,zeros) of sensitive edges -> count: {0: 4}
       max fan-in 4, max fan-out 1, fan-in dim (max over gates) 4, restricted fan-in dim 1, root fan-in dim 4
       children per orbit 4, parents per orbit 1; root SP {{12}}, SP_A {{12}}; SP_A shapes over gates {(2,): 1}
-      P2 test: gates with a child orbit larger than their fan-in dim: 0; child orbits with distinct nonzero X all independent: True
+      P2 test: pairs (gate, child orbit) with the orbit larger than the gate's fan-in dim: 0; gates with at least one such child orbit: 0; child orbits with distinct nonzero X all independent: True
  F4a halved hypercube (edge version a): vertices of weight <= m-1 = 0; children = up-neighbours, at weight m-1 the up-edges
   [Sym_n] gates 1, leaves 2, depth 1, child sets distinct True, |Gamma| 2, extending 2, orbit of C 1
       sensitivity 2 of 4 (Lemma 77 parity check True); balance min(ones,zeros) of sensitive edges -> count: {0: 2}
       max fan-in 2, max fan-out 1, fan-in dim (max over gates) 2, restricted fan-in dim 1, root fan-in dim 2
       children per orbit 2, parents per orbit 1; root SP {{12}}, SP_A {{12}}; SP_A shapes over gates {(2,): 1}
-      P2 test: gates with a child orbit larger than their fan-in dim: 0; child orbits with distinct nonzero X all independent: True
+      P2 test: pairs (gate, child orbit) with the orbit larger than the gate's fan-in dim: 0; gates with at least one such child orbit: 0; child orbits with distinct nonzero X all independent: True
   [Aut(Q_n)] gates 1, leaves 2, depth 1, child sets distinct True, |Gamma| 8, extending 2, orbit of C 4
       sensitivity 2 of 4 (Lemma 77 parity check True); balance min(ones,zeros) of sensitive edges -> count: {0: 2}
       max fan-in 2, max fan-out 1, fan-in dim (max over gates) 2, restricted fan-in dim 1, root fan-in dim 2
       children per orbit 2, parents per orbit 1; root SP {{12}}, SP_A {{12}}; SP_A shapes over gates {(2,): 1}
-      P2 test: gates with a child orbit larger than their fan-in dim: 0; child orbits with distinct nonzero X all independent: True
+      P2 test: pairs (gate, child orbit) with the orbit larger than the gate's fan-in dim: 0; gates with at least one such child orbit: 0; child orbits with distinct nonzero X all independent: True
  F4b halved hypercube (edge version b): vertices of weight <= m = 1; children = up-neighbours, at weight m the down-edges
   [Sym_n] gates 3, leaves 2, depth 2, child sets distinct True, |Gamma| 2, extending 2, orbit of C 1
       sensitivity 2 of 4 (Lemma 77 parity check True); balance min(ones,zeros) of sensitive edges -> count: {0: 2}
       max fan-in 2, max fan-out 1, fan-in dim (max over gates) 2, restricted fan-in dim 1, root fan-in dim 2
       children per orbit 2, parents per orbit 1; root SP {{12}}, SP_A {{12}}; SP_A shapes over gates {(1, 1): 2, (2,): 1}
-      P2 test: gates with a child orbit larger than their fan-in dim: 0; child orbits with distinct nonzero X all independent: True
+      P2 test: pairs (gate, child orbit) with the orbit larger than the gate's fan-in dim: 0; gates with at least one such child orbit: 0; child orbits with distinct nonzero X all independent: True
   [Aut(Q_n)] gates 3, leaves 2, depth 2, child sets distinct True, |Gamma| 8, extending 2, orbit of C 4
       sensitivity 2 of 4 (Lemma 77 parity check True); balance min(ones,zeros) of sensitive edges -> count: {0: 2}
       max fan-in 2, max fan-out 1, fan-in dim (max over gates) 2, restricted fan-in dim 1, root fan-in dim 2
       children per orbit 2, parents per orbit 1; root SP {{12}}, SP_A {{12}}; SP_A shapes over gates {(1, 1): 2, (2,): 1}
-      P2 test: gates with a child orbit larger than their fan-in dim: 0; child orbits with distinct nonzero X all independent: True
+      P2 test: pairs (gate, child orbit) with the orbit larger than the gate's fan-in dim: 0; gates with at least one such child orbit: 0; child orbits with distinct nonzero X all independent: True
  F5 layer cut: root -> vertices of weight k = 0 -> their up-edges
   [Sym_n] gates 2, leaves 2, depth 2, child sets distinct True, |Gamma| 2, extending 2, orbit of C 1
       sensitivity 2 of 4 (Lemma 77 parity check True); balance min(ones,zeros) of sensitive edges -> count: {0: 2}
       max fan-in 2, max fan-out 1, fan-in dim (max over gates) 2, restricted fan-in dim 1, root fan-in dim 1
       children per orbit 2, parents per orbit 1; root SP {{12}}, SP_A {{12}}; SP_A shapes over gates {(2,): 2}
-      P2 test: gates with a child orbit larger than their fan-in dim: 0; child orbits with distinct nonzero X all independent: True
+      P2 test: pairs (gate, child orbit) with the orbit larger than the gate's fan-in dim: 0; gates with at least one such child orbit: 0; child orbits with distinct nonzero X all independent: True
   [Aut(Q_n)] gates 2, leaves 2, depth 2, child sets distinct True, |Gamma| 8, extending 2, orbit of C 4
       sensitivity 2 of 4 (Lemma 77 parity check True); balance min(ones,zeros) of sensitive edges -> count: {0: 2}
       max fan-in 2, max fan-out 1, fan-in dim (max over gates) 2, restricted fan-in dim 1, root fan-in dim 1
       children per orbit 2, parents per orbit 1; root SP {{12}}, SP_A {{12}}; SP_A shapes over gates {(2,): 2}
-      P2 test: gates with a child orbit larger than their fan-in dim: 0; child orbits with distinct nonzero X all independent: True
+      P2 test: pairs (gate, child orbit) with the orbit larger than the gate's fan-in dim: 0; gates with at least one such child orbit: 0; child orbits with distinct nonzero X all independent: True
  F6 even stars: root -> stars of the even-weight vertices -> their edges
   [Sym_n] gates 3, leaves 4, depth 2, child sets distinct True, |Gamma| 2, extending 2, orbit of C 1
       sensitivity 4 of 4 (Lemma 77 parity check True); balance min(ones,zeros) of sensitive edges -> count: {0: 4}
       max fan-in 2, max fan-out 1, fan-in dim (max over gates) 2, restricted fan-in dim 1, root fan-in dim 2
       children per orbit 2, parents per orbit 1; root SP {{12}}, SP_A {{12}}; SP_A shapes over gates {(2,): 3}
-      P2 test: gates with a child orbit larger than their fan-in dim: 0; child orbits with distinct nonzero X all independent: True
+      P2 test: pairs (gate, child orbit) with the orbit larger than the gate's fan-in dim: 0; gates with at least one such child orbit: 0; child orbits with distinct nonzero X all independent: True
   [Aut(Q_n)] gates 3, leaves 4, depth 2, child sets distinct True, |Gamma| 8, extending 4, orbit of C 2
       sensitivity 4 of 4 (Lemma 77 parity check True); balance min(ones,zeros) of sensitive edges -> count: {0: 4}
       max fan-in 2, max fan-out 1, fan-in dim (max over gates) 2, restricted fan-in dim 1, root fan-in dim 2
       children per orbit 2, parents per orbit 1; root SP {{12}}, SP_A {{12}}; SP_A shapes over gates {(2,): 3}
-      P2 test: gates with a child orbit larger than their fan-in dim: 0; child orbits with distinct nonzero X all independent: True
+      P2 test: pairs (gate, child orbit) with the orbit larger than the gate's fan-in dim: 0; gates with at least one such child orbit: 0; child orbits with distinct nonzero X all independent: True
  F7 ordered binary tree (coordinate order fixed; tree, fan-in <= 3)
   [Sym_n] gates 2, leaves 4, depth 2, child sets distinct True, |Gamma| 2, extending 1, orbit of C 2
       sensitivity 4 of 4 (Lemma 77 parity check True); balance min(ones,zeros) of sensitive edges -> count: {0: 4}
       max fan-in 3, max fan-out 1, fan-in dim (max over gates) 3, restricted fan-in dim 1, root fan-in dim 3
       children per orbit 1, parents per orbit 1; root SP {{1},{2}}, SP_A {{1},{2}}; SP_A shapes over gates {(1, 1): 2}
-      P2 test: gates with a child orbit larger than their fan-in dim: 0; child orbits with distinct nonzero X all independent: True
+      P2 test: pairs (gate, child orbit) with the orbit larger than the gate's fan-in dim: 0; gates with at least one such child orbit: 0; child orbits with distinct nonzero X all independent: True
   [Aut(Q_n)] gates 2, leaves 4, depth 2, child sets distinct True, |Gamma| 8, extending 4, orbit of C 2
       sensitivity 4 of 4 (Lemma 77 parity check True); balance min(ones,zeros) of sensitive edges -> count: {0: 4}
       max fan-in 3, max fan-out 1, fan-in dim (max over gates) 3, restricted fan-in dim 1, root fan-in dim 3
       children per orbit 2, parents per orbit 1; root SP {{1},{2}}, SP_A {{1},{2}}; SP_A shapes over gates {(1, 1): 2}
-      P2 test: gates with a child orbit larger than their fan-in dim: 0; child orbits with distinct nonzero X all independent: True
+      P2 test: pairs (gate, child orbit) with the orbit larger than the gate's fan-in dim: 0; gates with at least one such child orbit: 0; child orbits with distinct nonzero X all independent: True
  F8 F4a padded: root also -> all 3-subcube gates (-> faces -> edges)
   [Sym_n] gates 1, leaves 2, depth 1, child sets distinct True, |Gamma| 2, extending 2, orbit of C 1
       sensitivity 2 of 4 (Lemma 77 parity check True); balance min(ones,zeros) of sensitive edges -> count: {0: 2}
       max fan-in 2, max fan-out 1, fan-in dim (max over gates) 2, restricted fan-in dim 1, root fan-in dim 2
       children per orbit 2, parents per orbit 1; root SP {{12}}, SP_A {{12}}; SP_A shapes over gates {(2,): 1}
-      P2 test: gates with a child orbit larger than their fan-in dim: 0; child orbits with distinct nonzero X all independent: True
+      P2 test: pairs (gate, child orbit) with the orbit larger than the gate's fan-in dim: 0; gates with at least one such child orbit: 0; child orbits with distinct nonzero X all independent: True
   [Aut(Q_n)] gates 1, leaves 2, depth 1, child sets distinct True, |Gamma| 8, extending 2, orbit of C 4
       sensitivity 2 of 4 (Lemma 77 parity check True); balance min(ones,zeros) of sensitive edges -> count: {0: 2}
       max fan-in 2, max fan-out 1, fan-in dim (max over gates) 2, restricted fan-in dim 1, root fan-in dim 2
       children per orbit 2, parents per orbit 1; root SP {{12}}, SP_A {{12}}; SP_A shapes over gates {(2,): 1}
-      P2 test: gates with a child orbit larger than their fan-in dim: 0; child orbits with distinct nonzero X all independent: True
+      P2 test: pairs (gate, child orbit) with the orbit larger than the gate's fan-in dim: 0; gates with at least one such child orbit: 0; child orbits with distinct nonzero X all independent: True
 
 ===== n = 3: |E| = 12, 2^n/n^1.5 = 1.54 =====
  F1 flat: root -> all edges
@@ -107,100 +107,100 @@ H-03 part 3: symmetric XOR-circuits over Q_n
       sensitivity 12 of 12 (Lemma 77 parity check True); balance min(ones,zeros) of sensitive edges -> count: {0: 6, 1: 6}
       max fan-in 12, max fan-out 1, fan-in dim (max over gates) 12, restricted fan-in dim 5, root fan-in dim 12
       children per orbit 6, parents per orbit 1; root SP {{123}}, SP_A {{123}}; SP_A shapes over gates {(3,): 1}
-      P2 test: gates with a child orbit larger than their fan-in dim: 0; child orbits with distinct nonzero X all independent: True
+      P2 test: pairs (gate, child orbit) with the orbit larger than the gate's fan-in dim: 0; gates with at least one such child orbit: 0; child orbits with distinct nonzero X all independent: True
   [Aut(Q_n)] gates 1, leaves 12, depth 1, child sets distinct True, |Gamma| 48, extending 48, orbit of C 1
       sensitivity 12 of 12 (Lemma 77 parity check True); balance min(ones,zeros) of sensitive edges -> count: {0: 6, 1: 6}
       max fan-in 12, max fan-out 1, fan-in dim (max over gates) 12, restricted fan-in dim 5, root fan-in dim 12
       children per orbit 12, parents per orbit 1; root SP {{123}}, SP_A {{123}}; SP_A shapes over gates {(3,): 1}
-      P2 test: gates with a child orbit larger than their fan-in dim: 0; child orbits with distinct nonzero X all independent: True
+      P2 test: pairs (gate, child orbit) with the orbit larger than the gate's fan-in dim: 0; gates with at least one such child orbit: 0; child orbits with distinct nonzero X all independent: True
  F2 directions: root -> D_i -> edges of direction i
   [Sym_n] gates 4, leaves 12, depth 2, child sets distinct True, |Gamma| 6, extending 6, orbit of C 1
       sensitivity 12 of 12 (Lemma 77 parity check True); balance min(ones,zeros) of sensitive edges -> count: {0: 6, 1: 6}
       max fan-in 4, max fan-out 1, fan-in dim (max over gates) 4, restricted fan-in dim 3, root fan-in dim 3
       children per orbit 3, parents per orbit 1; root SP {{123}}, SP_A {{123}}; SP_A shapes over gates {(2, 1): 3, (3,): 1}
-      P2 test: gates with a child orbit larger than their fan-in dim: 0; child orbits with distinct nonzero X all independent: True
+      P2 test: pairs (gate, child orbit) with the orbit larger than the gate's fan-in dim: 0; gates with at least one such child orbit: 0; child orbits with distinct nonzero X all independent: True
   [Aut(Q_n)] gates 4, leaves 12, depth 2, child sets distinct True, |Gamma| 48, extending 48, orbit of C 1
       sensitivity 12 of 12 (Lemma 77 parity check True); balance min(ones,zeros) of sensitive edges -> count: {0: 6, 1: 6}
       max fan-in 4, max fan-out 1, fan-in dim (max over gates) 4, restricted fan-in dim 3, root fan-in dim 3
       children per orbit 4, parents per orbit 1; root SP {{123}}, SP_A {{123}}; SP_A shapes over gates {(2, 1): 3, (3,): 1}
-      P2 test: gates with a child orbit larger than their fan-in dim: 0; child orbits with distinct nonzero X all independent: True
+      P2 test: pairs (gate, child orbit) with the orbit larger than the gate's fan-in dim: 0; gates with at least one such child orbit: 0; child orbits with distinct nonzero X all independent: True
  F3 subcube DAG: k-subcube -> its 2k facets; 2-subcube -> its 4 edges
   [Sym_n] gates 7, leaves 12, depth 2, child sets distinct True, |Gamma| 6, extending 6, orbit of C 1
       sensitivity 0 of 12 (Lemma 77 parity check True); balance min(ones,zeros) of sensitive edges -> count: {}
       max fan-in 6, max fan-out 2, fan-in dim (max over gates) 5, restricted fan-in dim 4, root fan-in dim 5
       children per orbit 3, parents per orbit 2; root SP {{123}}, SP_A {{123}}; SP_A shapes over gates {(2, 1): 6, (3,): 1}
-      P2 test: gates with a child orbit larger than their fan-in dim: 0; child orbits with distinct nonzero X all independent: True
+      P2 test: pairs (gate, child orbit) with the orbit larger than the gate's fan-in dim: 0; gates with at least one such child orbit: 0; child orbits with distinct nonzero X all independent: True
   [Aut(Q_n)] gates 7, leaves 12, depth 2, child sets distinct True, |Gamma| 48, extending 48, orbit of C 1
       sensitivity 0 of 12 (Lemma 77 parity check True); balance min(ones,zeros) of sensitive edges -> count: {}
       max fan-in 6, max fan-out 2, fan-in dim (max over gates) 5, restricted fan-in dim 4, root fan-in dim 5
       children per orbit 6, parents per orbit 2; root SP {{123}}, SP_A {{123}}; SP_A shapes over gates {(2, 1): 6, (3,): 1}
-      P2 test: gates with a child orbit larger than their fan-in dim: 1 [kinds: all X empty 0, distinct but dependent 1, other 0; largest orbit/fan-in dim among them (6, 5)] (e.g. orbit 6 > fan-in dim 5; distinct X 6, rank 5); child orbits with distinct nonzero X all independent: False
+      P2 test: pairs (gate, child orbit) with the orbit larger than the gate's fan-in dim: 1; gates with at least one such child orbit: 1 [kinds: all X empty 0, distinct but dependent 1, other 0; (kinds counted over pairs); largest orbit/fan-in dim among them (6, 5)] (e.g. orbit 6 > fan-in dim 5; distinct X 6, rank 5); child orbits with distinct nonzero X all independent: False
  F4a halved hypercube (edge version a): vertices of weight <= m-1 = 0; children = up-neighbours, at weight m-1 the up-edges
   [Sym_n] gates 1, leaves 3, depth 1, child sets distinct True, |Gamma| 6, extending 6, orbit of C 1
       sensitivity 3 of 12 (Lemma 77 parity check True); balance min(ones,zeros) of sensitive edges -> count: {0: 3}
       max fan-in 3, max fan-out 1, fan-in dim (max over gates) 3, restricted fan-in dim 2, root fan-in dim 3
       children per orbit 3, parents per orbit 1; root SP {{123}}, SP_A {{123}}; SP_A shapes over gates {(3,): 1}
-      P2 test: gates with a child orbit larger than their fan-in dim: 0; child orbits with distinct nonzero X all independent: True
+      P2 test: pairs (gate, child orbit) with the orbit larger than the gate's fan-in dim: 0; gates with at least one such child orbit: 0; child orbits with distinct nonzero X all independent: True
   [Aut(Q_n)] gates 1, leaves 3, depth 1, child sets distinct True, |Gamma| 48, extending 6, orbit of C 8
       sensitivity 3 of 12 (Lemma 77 parity check True); balance min(ones,zeros) of sensitive edges -> count: {0: 3}
       max fan-in 3, max fan-out 1, fan-in dim (max over gates) 3, restricted fan-in dim 2, root fan-in dim 3
       children per orbit 3, parents per orbit 1; root SP {{123}}, SP_A {{123}}; SP_A shapes over gates {(3,): 1}
-      P2 test: gates with a child orbit larger than their fan-in dim: 0; child orbits with distinct nonzero X all independent: True
+      P2 test: pairs (gate, child orbit) with the orbit larger than the gate's fan-in dim: 0; gates with at least one such child orbit: 0; child orbits with distinct nonzero X all independent: True
  F4b halved hypercube (edge version b): vertices of weight <= m = 1; children = up-neighbours, at weight m the down-edges
   [Sym_n] gates 4, leaves 3, depth 2, child sets distinct True, |Gamma| 6, extending 6, orbit of C 1
       sensitivity 3 of 12 (Lemma 77 parity check True); balance min(ones,zeros) of sensitive edges -> count: {0: 3}
       max fan-in 3, max fan-out 1, fan-in dim (max over gates) 3, restricted fan-in dim 2, root fan-in dim 3
       children per orbit 3, parents per orbit 1; root SP {{123}}, SP_A {{123}}; SP_A shapes over gates {(2, 1): 3, (3,): 1}
-      P2 test: gates with a child orbit larger than their fan-in dim: 0; child orbits with distinct nonzero X all independent: True
+      P2 test: pairs (gate, child orbit) with the orbit larger than the gate's fan-in dim: 0; gates with at least one such child orbit: 0; child orbits with distinct nonzero X all independent: True
   [Aut(Q_n)] gates 4, leaves 3, depth 2, child sets distinct True, |Gamma| 48, extending 6, orbit of C 8
       sensitivity 3 of 12 (Lemma 77 parity check True); balance min(ones,zeros) of sensitive edges -> count: {0: 3}
       max fan-in 3, max fan-out 1, fan-in dim (max over gates) 3, restricted fan-in dim 2, root fan-in dim 3
       children per orbit 3, parents per orbit 1; root SP {{123}}, SP_A {{123}}; SP_A shapes over gates {(2, 1): 3, (3,): 1}
-      P2 test: gates with a child orbit larger than their fan-in dim: 0; child orbits with distinct nonzero X all independent: True
+      P2 test: pairs (gate, child orbit) with the orbit larger than the gate's fan-in dim: 0; gates with at least one such child orbit: 0; child orbits with distinct nonzero X all independent: True
  F5 layer cut: root -> vertices of weight k = 1 -> their up-edges
   [Sym_n] gates 4, leaves 6, depth 2, child sets distinct True, |Gamma| 6, extending 6, orbit of C 1
       sensitivity 6 of 12 (Lemma 77 parity check True); balance min(ones,zeros) of sensitive edges -> count: {1: 6}
       max fan-in 3, max fan-out 1, fan-in dim (max over gates) 3, restricted fan-in dim 2, root fan-in dim 3
       children per orbit 3, parents per orbit 1; root SP {{123}}, SP_A {{123}}; SP_A shapes over gates {(2, 1): 3, (3,): 1}
-      P2 test: gates with a child orbit larger than their fan-in dim: 0; child orbits with distinct nonzero X all independent: True
+      P2 test: pairs (gate, child orbit) with the orbit larger than the gate's fan-in dim: 0; gates with at least one such child orbit: 0; child orbits with distinct nonzero X all independent: True
   [Aut(Q_n)] gates 4, leaves 6, depth 2, child sets distinct True, |Gamma| 48, extending 6, orbit of C 8
       sensitivity 6 of 12 (Lemma 77 parity check True); balance min(ones,zeros) of sensitive edges -> count: {1: 6}
       max fan-in 3, max fan-out 1, fan-in dim (max over gates) 3, restricted fan-in dim 2, root fan-in dim 3
       children per orbit 3, parents per orbit 1; root SP {{123}}, SP_A {{123}}; SP_A shapes over gates {(2, 1): 3, (3,): 1}
-      P2 test: gates with a child orbit larger than their fan-in dim: 0; child orbits with distinct nonzero X all independent: True
+      P2 test: pairs (gate, child orbit) with the orbit larger than the gate's fan-in dim: 0; gates with at least one such child orbit: 0; child orbits with distinct nonzero X all independent: True
  F6 even stars: root -> stars of the even-weight vertices -> their edges
   [Sym_n] gates 5, leaves 12, depth 2, child sets distinct True, |Gamma| 6, extending 6, orbit of C 1
       sensitivity 12 of 12 (Lemma 77 parity check True); balance min(ones,zeros) of sensitive edges -> count: {0: 6, 1: 6}
       max fan-in 4, max fan-out 1, fan-in dim (max over gates) 4, restricted fan-in dim 2, root fan-in dim 4
       children per orbit 3, parents per orbit 1; root SP {{123}}, SP_A {{123}}; SP_A shapes over gates {(2, 1): 3, (3,): 2}
-      P2 test: gates with a child orbit larger than their fan-in dim: 0; child orbits with distinct nonzero X all independent: True
+      P2 test: pairs (gate, child orbit) with the orbit larger than the gate's fan-in dim: 0; gates with at least one such child orbit: 0; child orbits with distinct nonzero X all independent: True
   [Aut(Q_n)] gates 5, leaves 12, depth 2, child sets distinct True, |Gamma| 48, extending 24, orbit of C 2
       sensitivity 12 of 12 (Lemma 77 parity check True); balance min(ones,zeros) of sensitive edges -> count: {0: 6, 1: 6}
       max fan-in 4, max fan-out 1, fan-in dim (max over gates) 4, restricted fan-in dim 2, root fan-in dim 4
       children per orbit 4, parents per orbit 1; root SP {{123}}, SP_A {{123}}; SP_A shapes over gates {(2, 1): 3, (3,): 2}
-      P2 test: gates with a child orbit larger than their fan-in dim: 0; child orbits with distinct nonzero X all independent: True
+      P2 test: pairs (gate, child orbit) with the orbit larger than the gate's fan-in dim: 0; gates with at least one such child orbit: 0; child orbits with distinct nonzero X all independent: True
  F7 ordered binary tree (coordinate order fixed; tree, fan-in <= 3)
   [Sym_n] gates 8, leaves 12, depth 3, child sets distinct True, |Gamma| 6, extending 1, orbit of C 6
       sensitivity 12 of 12 (Lemma 77 parity check True); balance min(ones,zeros) of sensitive edges -> count: {0: 6, 1: 6}
       max fan-in 3, max fan-out 1, fan-in dim (max over gates) 3, restricted fan-in dim 3, root fan-in dim 3
       children per orbit 1, parents per orbit 1; root SP {{1},{2},{3}}, SP_A {{1},{2},{3}}; SP_A shapes over gates {(1, 1, 1): 8}
-      P2 test: gates with a child orbit larger than their fan-in dim: 0; child orbits with distinct nonzero X all independent: True
+      P2 test: pairs (gate, child orbit) with the orbit larger than the gate's fan-in dim: 0; gates with at least one such child orbit: 0; child orbits with distinct nonzero X all independent: True
   [Aut(Q_n)] gates 8, leaves 12, depth 3, child sets distinct True, |Gamma| 48, extending 8, orbit of C 6
       sensitivity 12 of 12 (Lemma 77 parity check True); balance min(ones,zeros) of sensitive edges -> count: {0: 6, 1: 6}
       max fan-in 3, max fan-out 1, fan-in dim (max over gates) 3, restricted fan-in dim 3, root fan-in dim 3
       children per orbit 2, parents per orbit 1; root SP {{1},{2},{3}}, SP_A {{1},{2},{3}}; SP_A shapes over gates {(1, 1, 1): 8}
-      P2 test: gates with a child orbit larger than their fan-in dim: 0; child orbits with distinct nonzero X all independent: True
+      P2 test: pairs (gate, child orbit) with the orbit larger than the gate's fan-in dim: 0; gates with at least one such child orbit: 0; child orbits with distinct nonzero X all independent: True
  F8 F4a padded: root also -> all 3-subcube gates (-> faces -> edges)
   [Sym_n] gates 8, leaves 12, depth 3, child sets distinct True, |Gamma| 6, extending 6, orbit of C 1
       sensitivity 3 of 12 (Lemma 77 parity check True); balance min(ones,zeros) of sensitive edges -> count: {0: 3}
       max fan-in 6, max fan-out 3, fan-in dim (max over gates) 5, restricted fan-in dim 4, root fan-in dim 3
       children per orbit 3, parents per orbit 2; root SP {{123}}, SP_A {{123}}; SP_A shapes over gates {(2, 1): 6, (3,): 2}
-      P2 test: gates with a child orbit larger than their fan-in dim: 0; child orbits with distinct nonzero X all independent: True
+      P2 test: pairs (gate, child orbit) with the orbit larger than the gate's fan-in dim: 0; gates with at least one such child orbit: 0; child orbits with distinct nonzero X all independent: True
   [Aut(Q_n)] gates 8, leaves 12, depth 3, child sets distinct True, |Gamma| 48, extending 6, orbit of C 8
       sensitivity 3 of 12 (Lemma 77 parity check True); balance min(ones,zeros) of sensitive edges -> count: {0: 3}
       max fan-in 6, max fan-out 3, fan-in dim (max over gates) 5, restricted fan-in dim 4, root fan-in dim 3
       children per orbit 3, parents per orbit 2; root SP {{123}}, SP_A {{123}}; SP_A shapes over gates {(2, 1): 6, (3,): 2}
-      P2 test: gates with a child orbit larger than their fan-in dim: 0; child orbits with distinct nonzero X all independent: True
+      P2 test: pairs (gate, child orbit) with the orbit larger than the gate's fan-in dim: 0; gates with at least one such child orbit: 0; child orbits with distinct nonzero X all independent: True
 
 ===== n = 4: |E| = 32, 2^n/n^1.5 = 2.00 =====
  F1 flat: root -> all edges
@@ -208,100 +208,100 @@ H-03 part 3: symmetric XOR-circuits over Q_n
       sensitivity 32 of 32 (Lemma 77 parity check True); balance min(ones,zeros) of sensitive edges -> count: {0: 8, 1: 24}
       max fan-in 32, max fan-out 1, fan-in dim (max over gates) 32, restricted fan-in dim 17, root fan-in dim 32
       children per orbit 12, parents per orbit 1; root SP {{1234}}, SP_A {{1234}}; SP_A shapes over gates {(4,): 1}
-      P2 test: gates with a child orbit larger than their fan-in dim: 0; child orbits with distinct nonzero X all independent: True
+      P2 test: pairs (gate, child orbit) with the orbit larger than the gate's fan-in dim: 0; gates with at least one such child orbit: 0; child orbits with distinct nonzero X all independent: True
   [Aut(Q_n)] gates 1, leaves 32, depth 1, child sets distinct True, |Gamma| 384, extending 384, orbit of C 1
       sensitivity 32 of 32 (Lemma 77 parity check True); balance min(ones,zeros) of sensitive edges -> count: {0: 8, 1: 24}
       max fan-in 32, max fan-out 1, fan-in dim (max over gates) 32, restricted fan-in dim 17, root fan-in dim 32
       children per orbit 32, parents per orbit 1; root SP {{1234}}, SP_A {{1234}}; SP_A shapes over gates {(4,): 1}
-      P2 test: gates with a child orbit larger than their fan-in dim: 0; child orbits with distinct nonzero X all independent: True
+      P2 test: pairs (gate, child orbit) with the orbit larger than the gate's fan-in dim: 0; gates with at least one such child orbit: 0; child orbits with distinct nonzero X all independent: True
  F2 directions: root -> D_i -> edges of direction i
   [Sym_n] gates 5, leaves 32, depth 2, child sets distinct True, |Gamma| 24, extending 24, orbit of C 1
       sensitivity 32 of 32 (Lemma 77 parity check True); balance min(ones,zeros) of sensitive edges -> count: {0: 8, 1: 24}
       max fan-in 8, max fan-out 1, fan-in dim (max over gates) 8, restricted fan-in dim 7, root fan-in dim 4
       children per orbit 4, parents per orbit 1; root SP {{1234}}, SP_A {{1234}}; SP_A shapes over gates {(3, 1): 4, (4,): 1}
-      P2 test: gates with a child orbit larger than their fan-in dim: 0; child orbits with distinct nonzero X all independent: True
+      P2 test: pairs (gate, child orbit) with the orbit larger than the gate's fan-in dim: 0; gates with at least one such child orbit: 0; child orbits with distinct nonzero X all independent: True
   [Aut(Q_n)] gates 5, leaves 32, depth 2, child sets distinct True, |Gamma| 384, extending 384, orbit of C 1
       sensitivity 32 of 32 (Lemma 77 parity check True); balance min(ones,zeros) of sensitive edges -> count: {0: 8, 1: 24}
       max fan-in 8, max fan-out 1, fan-in dim (max over gates) 8, restricted fan-in dim 7, root fan-in dim 4
       children per orbit 8, parents per orbit 1; root SP {{1234}}, SP_A {{1234}}; SP_A shapes over gates {(3, 1): 4, (4,): 1}
-      P2 test: gates with a child orbit larger than their fan-in dim: 0; child orbits with distinct nonzero X all independent: True
+      P2 test: pairs (gate, child orbit) with the orbit larger than the gate's fan-in dim: 0; gates with at least one such child orbit: 0; child orbits with distinct nonzero X all independent: True
  F3 subcube DAG: k-subcube -> its 2k facets; 2-subcube -> its 4 edges
   [Sym_n] gates 33, leaves 32, depth 3, child sets distinct True, |Gamma| 24, extending 24, orbit of C 1
       sensitivity 0 of 32 (Lemma 77 parity check True); balance min(ones,zeros) of sensitive edges -> count: {}
       max fan-in 8, max fan-out 3, fan-in dim (max over gates) 5, restricted fan-in dim 5, root fan-in dim 0
       children per orbit 4, parents per orbit 3; root SP {{1234}}, SP_A {{1234}}; SP_A shapes over gates {(2, 1, 1): 12, (2, 2): 12, (3, 1): 8, (4,): 1}
-      P2 test: gates with a child orbit larger than their fan-in dim: 2 [kinds: all X empty 2, distinct but dependent 0, other 0; largest orbit/fan-in dim among them (4, 0)] (e.g. orbit 4 > fan-in dim 0; distinct X 1, rank 0); child orbits with distinct nonzero X all independent: True
+      P2 test: pairs (gate, child orbit) with the orbit larger than the gate's fan-in dim: 2; gates with at least one such child orbit: 1 [kinds: all X empty 2, distinct but dependent 0, other 0; (kinds counted over pairs); largest orbit/fan-in dim among them (4, 0)] (e.g. orbit 4 > fan-in dim 0; distinct X 1, rank 0); child orbits with distinct nonzero X all independent: True
   [Aut(Q_n)] gates 33, leaves 32, depth 3, child sets distinct True, |Gamma| 384, extending 384, orbit of C 1
       sensitivity 0 of 32 (Lemma 77 parity check True); balance min(ones,zeros) of sensitive edges -> count: {}
       max fan-in 8, max fan-out 3, fan-in dim (max over gates) 5, restricted fan-in dim 5, root fan-in dim 0
       children per orbit 8, parents per orbit 3; root SP {{1234}}, SP_A {{1234}}; SP_A shapes over gates {(2, 1, 1): 12, (2, 2): 12, (3, 1): 8, (4,): 1}
-      P2 test: gates with a child orbit larger than their fan-in dim: 9 [kinds: all X empty 1, distinct but dependent 8, other 0; largest orbit/fan-in dim among them (8, 0)] (e.g. orbit 6 > fan-in dim 5; distinct X 6, rank 5); child orbits with distinct nonzero X all independent: False
+      P2 test: pairs (gate, child orbit) with the orbit larger than the gate's fan-in dim: 9; gates with at least one such child orbit: 9 [kinds: all X empty 1, distinct but dependent 8, other 0; (kinds counted over pairs); largest orbit/fan-in dim among them (8, 0)] (e.g. orbit 6 > fan-in dim 5; distinct X 6, rank 5); child orbits with distinct nonzero X all independent: False
  F4a halved hypercube (edge version a): vertices of weight <= m-1 = 1; children = up-neighbours, at weight m-1 the up-edges
   [Sym_n] gates 5, leaves 12, depth 2, child sets distinct True, |Gamma| 24, extending 24, orbit of C 1
       sensitivity 12 of 32 (Lemma 77 parity check True); balance min(ones,zeros) of sensitive edges -> count: {1: 12}
       max fan-in 4, max fan-out 1, fan-in dim (max over gates) 4, restricted fan-in dim 3, root fan-in dim 4
       children per orbit 4, parents per orbit 1; root SP {{1234}}, SP_A {{1234}}; SP_A shapes over gates {(3, 1): 4, (4,): 1}
-      P2 test: gates with a child orbit larger than their fan-in dim: 0; child orbits with distinct nonzero X all independent: True
+      P2 test: pairs (gate, child orbit) with the orbit larger than the gate's fan-in dim: 0; gates with at least one such child orbit: 0; child orbits with distinct nonzero X all independent: True
   [Aut(Q_n)] gates 5, leaves 12, depth 2, child sets distinct True, |Gamma| 384, extending 24, orbit of C 16
       sensitivity 12 of 32 (Lemma 77 parity check True); balance min(ones,zeros) of sensitive edges -> count: {1: 12}
       max fan-in 4, max fan-out 1, fan-in dim (max over gates) 4, restricted fan-in dim 3, root fan-in dim 4
       children per orbit 4, parents per orbit 1; root SP {{1234}}, SP_A {{1234}}; SP_A shapes over gates {(3, 1): 4, (4,): 1}
-      P2 test: gates with a child orbit larger than their fan-in dim: 0; child orbits with distinct nonzero X all independent: True
+      P2 test: pairs (gate, child orbit) with the orbit larger than the gate's fan-in dim: 0; gates with at least one such child orbit: 0; child orbits with distinct nonzero X all independent: True
  F4b halved hypercube (edge version b): vertices of weight <= m = 2; children = up-neighbours, at weight m the down-edges
   [Sym_n] gates 11, leaves 12, depth 3, child sets distinct True, |Gamma| 24, extending 24, orbit of C 1
       sensitivity 0 of 32 (Lemma 77 parity check True); balance min(ones,zeros) of sensitive edges -> count: {}
       max fan-in 4, max fan-out 2, fan-in dim (max over gates) 3, restricted fan-in dim 3, root fan-in dim 3
       children per orbit 4, parents per orbit 2; root SP {{1234}}, SP_A {{1234}}; SP_A shapes over gates {(2, 2): 6, (3, 1): 4, (4,): 1}
-      P2 test: gates with a child orbit larger than their fan-in dim: 1 [kinds: all X empty 0, distinct but dependent 1, other 0; largest orbit/fan-in dim among them (4, 3)] (e.g. orbit 4 > fan-in dim 3; distinct X 4, rank 3); child orbits with distinct nonzero X all independent: False
+      P2 test: pairs (gate, child orbit) with the orbit larger than the gate's fan-in dim: 1; gates with at least one such child orbit: 1 [kinds: all X empty 0, distinct but dependent 1, other 0; (kinds counted over pairs); largest orbit/fan-in dim among them (4, 3)] (e.g. orbit 4 > fan-in dim 3; distinct X 4, rank 3); child orbits with distinct nonzero X all independent: False
   [Aut(Q_n)] gates 11, leaves 12, depth 3, child sets distinct True, |Gamma| 384, extending 24, orbit of C 16
       sensitivity 0 of 32 (Lemma 77 parity check True); balance min(ones,zeros) of sensitive edges -> count: {}
       max fan-in 4, max fan-out 2, fan-in dim (max over gates) 3, restricted fan-in dim 3, root fan-in dim 3
       children per orbit 4, parents per orbit 2; root SP {{1234}}, SP_A {{1234}}; SP_A shapes over gates {(2, 2): 6, (3, 1): 4, (4,): 1}
-      P2 test: gates with a child orbit larger than their fan-in dim: 1 [kinds: all X empty 0, distinct but dependent 1, other 0; largest orbit/fan-in dim among them (4, 3)] (e.g. orbit 4 > fan-in dim 3; distinct X 4, rank 3); child orbits with distinct nonzero X all independent: False
+      P2 test: pairs (gate, child orbit) with the orbit larger than the gate's fan-in dim: 1; gates with at least one such child orbit: 1 [kinds: all X empty 0, distinct but dependent 1, other 0; (kinds counted over pairs); largest orbit/fan-in dim among them (4, 3)] (e.g. orbit 4 > fan-in dim 3; distinct X 4, rank 3); child orbits with distinct nonzero X all independent: False
  F5 layer cut: root -> vertices of weight k = 1 -> their up-edges
   [Sym_n] gates 5, leaves 12, depth 2, child sets distinct True, |Gamma| 24, extending 24, orbit of C 1
       sensitivity 12 of 32 (Lemma 77 parity check True); balance min(ones,zeros) of sensitive edges -> count: {1: 12}
       max fan-in 4, max fan-out 1, fan-in dim (max over gates) 4, restricted fan-in dim 3, root fan-in dim 4
       children per orbit 4, parents per orbit 1; root SP {{1234}}, SP_A {{1234}}; SP_A shapes over gates {(3, 1): 4, (4,): 1}
-      P2 test: gates with a child orbit larger than their fan-in dim: 0; child orbits with distinct nonzero X all independent: True
+      P2 test: pairs (gate, child orbit) with the orbit larger than the gate's fan-in dim: 0; gates with at least one such child orbit: 0; child orbits with distinct nonzero X all independent: True
   [Aut(Q_n)] gates 5, leaves 12, depth 2, child sets distinct True, |Gamma| 384, extending 24, orbit of C 16
       sensitivity 12 of 32 (Lemma 77 parity check True); balance min(ones,zeros) of sensitive edges -> count: {1: 12}
       max fan-in 4, max fan-out 1, fan-in dim (max over gates) 4, restricted fan-in dim 3, root fan-in dim 4
       children per orbit 4, parents per orbit 1; root SP {{1234}}, SP_A {{1234}}; SP_A shapes over gates {(3, 1): 4, (4,): 1}
-      P2 test: gates with a child orbit larger than their fan-in dim: 0; child orbits with distinct nonzero X all independent: True
+      P2 test: pairs (gate, child orbit) with the orbit larger than the gate's fan-in dim: 0; gates with at least one such child orbit: 0; child orbits with distinct nonzero X all independent: True
  F6 even stars: root -> stars of the even-weight vertices -> their edges
   [Sym_n] gates 9, leaves 32, depth 2, child sets distinct True, |Gamma| 24, extending 24, orbit of C 1
       sensitivity 32 of 32 (Lemma 77 parity check True); balance min(ones,zeros) of sensitive edges -> count: {0: 8, 1: 24}
       max fan-in 8, max fan-out 1, fan-in dim (max over gates) 8, restricted fan-in dim 3, root fan-in dim 8
       children per orbit 6, parents per orbit 1; root SP {{1234}}, SP_A {{1234}}; SP_A shapes over gates {(2, 2): 6, (4,): 3}
-      P2 test: gates with a child orbit larger than their fan-in dim: 0; child orbits with distinct nonzero X all independent: True
+      P2 test: pairs (gate, child orbit) with the orbit larger than the gate's fan-in dim: 0; gates with at least one such child orbit: 0; child orbits with distinct nonzero X all independent: True
   [Aut(Q_n)] gates 9, leaves 32, depth 2, child sets distinct True, |Gamma| 384, extending 192, orbit of C 2
       sensitivity 32 of 32 (Lemma 77 parity check True); balance min(ones,zeros) of sensitive edges -> count: {0: 8, 1: 24}
       max fan-in 8, max fan-out 1, fan-in dim (max over gates) 8, restricted fan-in dim 3, root fan-in dim 8
       children per orbit 8, parents per orbit 1; root SP {{1234}}, SP_A {{1234}}; SP_A shapes over gates {(2, 2): 6, (4,): 3}
-      P2 test: gates with a child orbit larger than their fan-in dim: 0; child orbits with distinct nonzero X all independent: True
+      P2 test: pairs (gate, child orbit) with the orbit larger than the gate's fan-in dim: 0; gates with at least one such child orbit: 0; child orbits with distinct nonzero X all independent: True
  F7 ordered binary tree (coordinate order fixed; tree, fan-in <= 3)
   [Sym_n] gates 24, leaves 32, depth 4, child sets distinct True, |Gamma| 24, extending 1, orbit of C 24
       sensitivity 32 of 32 (Lemma 77 parity check True); balance min(ones,zeros) of sensitive edges -> count: {0: 8, 1: 24}
       max fan-in 3, max fan-out 1, fan-in dim (max over gates) 3, restricted fan-in dim 3, root fan-in dim 3
       children per orbit 1, parents per orbit 1; root SP {{1},{2},{3},{4}}, SP_A {{1},{2},{3},{4}}; SP_A shapes over gates {(1, 1, 1, 1): 24}
-      P2 test: gates with a child orbit larger than their fan-in dim: 0; child orbits with distinct nonzero X all independent: True
+      P2 test: pairs (gate, child orbit) with the orbit larger than the gate's fan-in dim: 0; gates with at least one such child orbit: 0; child orbits with distinct nonzero X all independent: True
   [Aut(Q_n)] gates 24, leaves 32, depth 4, child sets distinct True, |Gamma| 384, extending 16, orbit of C 24
       sensitivity 32 of 32 (Lemma 77 parity check True); balance min(ones,zeros) of sensitive edges -> count: {0: 8, 1: 24}
       max fan-in 3, max fan-out 1, fan-in dim (max over gates) 3, restricted fan-in dim 3, root fan-in dim 3
       children per orbit 2, parents per orbit 1; root SP {{1},{2},{3},{4}}, SP_A {{1},{2},{3},{4}}; SP_A shapes over gates {(1, 1, 1, 1): 24}
-      P2 test: gates with a child orbit larger than their fan-in dim: 0; child orbits with distinct nonzero X all independent: True
+      P2 test: pairs (gate, child orbit) with the orbit larger than the gate's fan-in dim: 0; gates with at least one such child orbit: 0; child orbits with distinct nonzero X all independent: True
  F8 F4a padded: root also -> all 3-subcube gates (-> faces -> edges)
   [Sym_n] gates 37, leaves 32, depth 3, child sets distinct True, |Gamma| 24, extending 24, orbit of C 1
       sensitivity 12 of 32 (Lemma 77 parity check True); balance min(ones,zeros) of sensitive edges -> count: {1: 12}
       max fan-in 12, max fan-out 4, fan-in dim (max over gates) 5, restricted fan-in dim 5, root fan-in dim 4
       children per orbit 4, parents per orbit 3; root SP {{1234}}, SP_A {{1234}}; SP_A shapes over gates {(2, 1, 1): 12, (2, 2): 12, (3, 1): 12, (4,): 1}
-      P2 test: gates with a child orbit larger than their fan-in dim: 0; child orbits with distinct nonzero X all independent: True
+      P2 test: pairs (gate, child orbit) with the orbit larger than the gate's fan-in dim: 0; gates with at least one such child orbit: 0; child orbits with distinct nonzero X all independent: True
   [Aut(Q_n)] gates 37, leaves 32, depth 3, child sets distinct True, |Gamma| 384, extending 24, orbit of C 16
       sensitivity 12 of 32 (Lemma 77 parity check True); balance min(ones,zeros) of sensitive edges -> count: {1: 12}
       max fan-in 12, max fan-out 4, fan-in dim (max over gates) 5, restricted fan-in dim 5, root fan-in dim 4
       children per orbit 4, parents per orbit 3; root SP {{1234}}, SP_A {{1234}}; SP_A shapes over gates {(2, 1, 1): 12, (2, 2): 12, (3, 1): 12, (4,): 1}
-      P2 test: gates with a child orbit larger than their fan-in dim: 0; child orbits with distinct nonzero X all independent: True
+      P2 test: pairs (gate, child orbit) with the orbit larger than the gate's fan-in dim: 0; gates with at least one such child orbit: 0; child orbits with distinct nonzero X all independent: True
 
 ===== n = 5: |E| = 80, 2^n/n^1.5 = 2.86 =====
  F1 flat: root -> all edges
@@ -309,100 +309,100 @@ H-03 part 3: symmetric XOR-circuits over Q_n
       sensitivity 80 of 80 (Lemma 77 parity check True); balance min(ones,zeros) of sensitive edges -> count: {0: 10, 1: 40, 2: 30}
       max fan-in 80, max fan-out 1, fan-in dim (max over gates) 80, restricted fan-in dim 49, root fan-in dim 80
       children per orbit 30, parents per orbit 1; root SP {{12345}}, SP_A {{12345}}; SP_A shapes over gates {(5,): 1}
-      P2 test: gates with a child orbit larger than their fan-in dim: 0; child orbits with distinct nonzero X all independent: True
+      P2 test: pairs (gate, child orbit) with the orbit larger than the gate's fan-in dim: 0; gates with at least one such child orbit: 0; child orbits with distinct nonzero X all independent: True
   [Aut(Q_n)] gates 1, leaves 80, depth 1, child sets distinct True, |Gamma| 3840, extending 3840, orbit of C 1
       sensitivity 80 of 80 (Lemma 77 parity check True); balance min(ones,zeros) of sensitive edges -> count: {0: 10, 1: 40, 2: 30}
       max fan-in 80, max fan-out 1, fan-in dim (max over gates) 80, restricted fan-in dim 49, root fan-in dim 80
       children per orbit 80, parents per orbit 1; root SP {{12345}}, SP_A {{12345}}; SP_A shapes over gates {(5,): 1}
-      P2 test: gates with a child orbit larger than their fan-in dim: 0; child orbits with distinct nonzero X all independent: True
+      P2 test: pairs (gate, child orbit) with the orbit larger than the gate's fan-in dim: 0; gates with at least one such child orbit: 0; child orbits with distinct nonzero X all independent: True
  F2 directions: root -> D_i -> edges of direction i
   [Sym_n] gates 6, leaves 80, depth 2, child sets distinct True, |Gamma| 120, extending 120, orbit of C 1
       sensitivity 80 of 80 (Lemma 77 parity check True); balance min(ones,zeros) of sensitive edges -> count: {0: 10, 1: 40, 2: 30}
       max fan-in 16, max fan-out 1, fan-in dim (max over gates) 16, restricted fan-in dim 15, root fan-in dim 5
       children per orbit 6, parents per orbit 1; root SP {{12345}}, SP_A {{12345}}; SP_A shapes over gates {(4, 1): 5, (5,): 1}
-      P2 test: gates with a child orbit larger than their fan-in dim: 0; child orbits with distinct nonzero X all independent: True
+      P2 test: pairs (gate, child orbit) with the orbit larger than the gate's fan-in dim: 0; gates with at least one such child orbit: 0; child orbits with distinct nonzero X all independent: True
   [Aut(Q_n)] gates 6, leaves 80, depth 2, child sets distinct True, |Gamma| 3840, extending 3840, orbit of C 1
       sensitivity 80 of 80 (Lemma 77 parity check True); balance min(ones,zeros) of sensitive edges -> count: {0: 10, 1: 40, 2: 30}
       max fan-in 16, max fan-out 1, fan-in dim (max over gates) 16, restricted fan-in dim 15, root fan-in dim 5
       children per orbit 16, parents per orbit 1; root SP {{12345}}, SP_A {{12345}}; SP_A shapes over gates {(4, 1): 5, (5,): 1}
-      P2 test: gates with a child orbit larger than their fan-in dim: 0; child orbits with distinct nonzero X all independent: True
+      P2 test: pairs (gate, child orbit) with the orbit larger than the gate's fan-in dim: 0; gates with at least one such child orbit: 0; child orbits with distinct nonzero X all independent: True
  F3 subcube DAG: k-subcube -> its 2k facets; 2-subcube -> its 4 edges
   [Sym_n] gates 131, leaves 80, depth 4, child sets distinct True, |Gamma| 120, extending 120, orbit of C 1
       sensitivity 0 of 80 (Lemma 77 parity check True); balance min(ones,zeros) of sensitive edges -> count: {}
       max fan-in 10, max fan-out 4, fan-in dim (max over gates) 5, restricted fan-in dim 5, root fan-in dim 0
       children per orbit 5, parents per orbit 4; root SP {{12345}}, SP_A {{12345}}; SP_A shapes over gates {(2, 2, 1): 60, (3, 1, 1): 20, (3, 2): 40, (4, 1): 10, (5,): 1}
-      P2 test: gates with a child orbit larger than their fan-in dim: 22 [kinds: all X empty 22, distinct but dependent 0, other 0; largest orbit/fan-in dim among them (5, 0)] (e.g. orbit 4 > fan-in dim 0; distinct X 1, rank 0); child orbits with distinct nonzero X all independent: True
+      P2 test: pairs (gate, child orbit) with the orbit larger than the gate's fan-in dim: 22; gates with at least one such child orbit: 11 [kinds: all X empty 22, distinct but dependent 0, other 0; (kinds counted over pairs); largest orbit/fan-in dim among them (5, 0)] (e.g. orbit 4 > fan-in dim 0; distinct X 1, rank 0); child orbits with distinct nonzero X all independent: True
   [Aut(Q_n)] gates 131, leaves 80, depth 4, child sets distinct True, |Gamma| 3840, extending 3840, orbit of C 1
       sensitivity 0 of 80 (Lemma 77 parity check True); balance min(ones,zeros) of sensitive edges -> count: {}
       max fan-in 10, max fan-out 4, fan-in dim (max over gates) 5, restricted fan-in dim 5, root fan-in dim 0
       children per orbit 10, parents per orbit 4; root SP {{12345}}, SP_A {{12345}}; SP_A shapes over gates {(2, 2, 1): 60, (3, 1, 1): 20, (3, 2): 40, (4, 1): 10, (5,): 1}
-      P2 test: gates with a child orbit larger than their fan-in dim: 51 [kinds: all X empty 11, distinct but dependent 40, other 0; largest orbit/fan-in dim among them (10, 0)] (e.g. orbit 6 > fan-in dim 5; distinct X 6, rank 5); child orbits with distinct nonzero X all independent: False
+      P2 test: pairs (gate, child orbit) with the orbit larger than the gate's fan-in dim: 51; gates with at least one such child orbit: 51 [kinds: all X empty 11, distinct but dependent 40, other 0; (kinds counted over pairs); largest orbit/fan-in dim among them (10, 0)] (e.g. orbit 6 > fan-in dim 5; distinct X 6, rank 5); child orbits with distinct nonzero X all independent: False
  F4a halved hypercube (edge version a): vertices of weight <= m-1 = 1; children = up-neighbours, at weight m-1 the up-edges
   [Sym_n] gates 6, leaves 20, depth 2, child sets distinct True, |Gamma| 120, extending 120, orbit of C 1
       sensitivity 20 of 80 (Lemma 77 parity check True); balance min(ones,zeros) of sensitive edges -> count: {1: 20}
       max fan-in 5, max fan-out 1, fan-in dim (max over gates) 5, restricted fan-in dim 4, root fan-in dim 5
       children per orbit 5, parents per orbit 1; root SP {{12345}}, SP_A {{12345}}; SP_A shapes over gates {(4, 1): 5, (5,): 1}
-      P2 test: gates with a child orbit larger than their fan-in dim: 0; child orbits with distinct nonzero X all independent: True
+      P2 test: pairs (gate, child orbit) with the orbit larger than the gate's fan-in dim: 0; gates with at least one such child orbit: 0; child orbits with distinct nonzero X all independent: True
   [Aut(Q_n)] gates 6, leaves 20, depth 2, child sets distinct True, |Gamma| 3840, extending 120, orbit of C 32
       sensitivity 20 of 80 (Lemma 77 parity check True); balance min(ones,zeros) of sensitive edges -> count: {1: 20}
       max fan-in 5, max fan-out 1, fan-in dim (max over gates) 5, restricted fan-in dim 4, root fan-in dim 5
       children per orbit 5, parents per orbit 1; root SP {{12345}}, SP_A {{12345}}; SP_A shapes over gates {(4, 1): 5, (5,): 1}
-      P2 test: gates with a child orbit larger than their fan-in dim: 0; child orbits with distinct nonzero X all independent: True
+      P2 test: pairs (gate, child orbit) with the orbit larger than the gate's fan-in dim: 0; gates with at least one such child orbit: 0; child orbits with distinct nonzero X all independent: True
  F4b halved hypercube (edge version b): vertices of weight <= m = 2; children = up-neighbours, at weight m the down-edges
   [Sym_n] gates 16, leaves 20, depth 3, child sets distinct True, |Gamma| 120, extending 120, orbit of C 1
       sensitivity 0 of 80 (Lemma 77 parity check True); balance min(ones,zeros) of sensitive edges -> count: {}
       max fan-in 5, max fan-out 2, fan-in dim (max over gates) 4, restricted fan-in dim 4, root fan-in dim 4
       children per orbit 5, parents per orbit 2; root SP {{12345}}, SP_A {{12345}}; SP_A shapes over gates {(3, 2): 10, (4, 1): 5, (5,): 1}
-      P2 test: gates with a child orbit larger than their fan-in dim: 1 [kinds: all X empty 0, distinct but dependent 1, other 0; largest orbit/fan-in dim among them (5, 4)] (e.g. orbit 5 > fan-in dim 4; distinct X 5, rank 4); child orbits with distinct nonzero X all independent: False
+      P2 test: pairs (gate, child orbit) with the orbit larger than the gate's fan-in dim: 1; gates with at least one such child orbit: 1 [kinds: all X empty 0, distinct but dependent 1, other 0; (kinds counted over pairs); largest orbit/fan-in dim among them (5, 4)] (e.g. orbit 5 > fan-in dim 4; distinct X 5, rank 4); child orbits with distinct nonzero X all independent: False
   [Aut(Q_n)] gates 16, leaves 20, depth 3, child sets distinct True, |Gamma| 3840, extending 120, orbit of C 32
       sensitivity 0 of 80 (Lemma 77 parity check True); balance min(ones,zeros) of sensitive edges -> count: {}
       max fan-in 5, max fan-out 2, fan-in dim (max over gates) 4, restricted fan-in dim 4, root fan-in dim 4
       children per orbit 5, parents per orbit 2; root SP {{12345}}, SP_A {{12345}}; SP_A shapes over gates {(3, 2): 10, (4, 1): 5, (5,): 1}
-      P2 test: gates with a child orbit larger than their fan-in dim: 1 [kinds: all X empty 0, distinct but dependent 1, other 0; largest orbit/fan-in dim among them (5, 4)] (e.g. orbit 5 > fan-in dim 4; distinct X 5, rank 4); child orbits with distinct nonzero X all independent: False
+      P2 test: pairs (gate, child orbit) with the orbit larger than the gate's fan-in dim: 1; gates with at least one such child orbit: 1 [kinds: all X empty 0, distinct but dependent 1, other 0; (kinds counted over pairs); largest orbit/fan-in dim among them (5, 4)] (e.g. orbit 5 > fan-in dim 4; distinct X 5, rank 4); child orbits with distinct nonzero X all independent: False
  F5 layer cut: root -> vertices of weight k = 2 -> their up-edges
   [Sym_n] gates 11, leaves 30, depth 2, child sets distinct True, |Gamma| 120, extending 120, orbit of C 1
       sensitivity 30 of 80 (Lemma 77 parity check True); balance min(ones,zeros) of sensitive edges -> count: {2: 30}
       max fan-in 10, max fan-out 1, fan-in dim (max over gates) 10, restricted fan-in dim 9, root fan-in dim 10
       children per orbit 10, parents per orbit 1; root SP {{12345}}, SP_A {{12345}}; SP_A shapes over gates {(3, 2): 10, (5,): 1}
-      P2 test: gates with a child orbit larger than their fan-in dim: 0; child orbits with distinct nonzero X all independent: True
+      P2 test: pairs (gate, child orbit) with the orbit larger than the gate's fan-in dim: 0; gates with at least one such child orbit: 0; child orbits with distinct nonzero X all independent: True
   [Aut(Q_n)] gates 11, leaves 30, depth 2, child sets distinct True, |Gamma| 3840, extending 120, orbit of C 32
       sensitivity 30 of 80 (Lemma 77 parity check True); balance min(ones,zeros) of sensitive edges -> count: {2: 30}
       max fan-in 10, max fan-out 1, fan-in dim (max over gates) 10, restricted fan-in dim 9, root fan-in dim 10
       children per orbit 10, parents per orbit 1; root SP {{12345}}, SP_A {{12345}}; SP_A shapes over gates {(3, 2): 10, (5,): 1}
-      P2 test: gates with a child orbit larger than their fan-in dim: 0; child orbits with distinct nonzero X all independent: True
+      P2 test: pairs (gate, child orbit) with the orbit larger than the gate's fan-in dim: 0; gates with at least one such child orbit: 0; child orbits with distinct nonzero X all independent: True
  F6 even stars: root -> stars of the even-weight vertices -> their edges
   [Sym_n] gates 17, leaves 80, depth 2, child sets distinct True, |Gamma| 120, extending 120, orbit of C 1
       sensitivity 80 of 80 (Lemma 77 parity check True); balance min(ones,zeros) of sensitive edges -> count: {0: 10, 1: 40, 2: 30}
       max fan-in 16, max fan-out 1, fan-in dim (max over gates) 16, restricted fan-in dim 4, root fan-in dim 16
       children per orbit 10, parents per orbit 1; root SP {{12345}}, SP_A {{12345}}; SP_A shapes over gates {(3, 2): 10, (4, 1): 5, (5,): 2}
-      P2 test: gates with a child orbit larger than their fan-in dim: 0; child orbits with distinct nonzero X all independent: True
+      P2 test: pairs (gate, child orbit) with the orbit larger than the gate's fan-in dim: 0; gates with at least one such child orbit: 0; child orbits with distinct nonzero X all independent: True
   [Aut(Q_n)] gates 17, leaves 80, depth 2, child sets distinct True, |Gamma| 3840, extending 1920, orbit of C 2
       sensitivity 80 of 80 (Lemma 77 parity check True); balance min(ones,zeros) of sensitive edges -> count: {0: 10, 1: 40, 2: 30}
       max fan-in 16, max fan-out 1, fan-in dim (max over gates) 16, restricted fan-in dim 4, root fan-in dim 16
       children per orbit 16, parents per orbit 1; root SP {{12345}}, SP_A {{12345}}; SP_A shapes over gates {(3, 2): 10, (4, 1): 5, (5,): 2}
-      P2 test: gates with a child orbit larger than their fan-in dim: 0; child orbits with distinct nonzero X all independent: True
+      P2 test: pairs (gate, child orbit) with the orbit larger than the gate's fan-in dim: 0; gates with at least one such child orbit: 0; child orbits with distinct nonzero X all independent: True
  F7 ordered binary tree (coordinate order fixed; tree, fan-in <= 3)
   [Sym_n] gates 64, leaves 80, depth 5, child sets distinct True, |Gamma| 120, extending 1, orbit of C 120
       sensitivity 80 of 80 (Lemma 77 parity check True); balance min(ones,zeros) of sensitive edges -> count: {0: 10, 1: 40, 2: 30}
       max fan-in 3, max fan-out 1, fan-in dim (max over gates) 3, restricted fan-in dim 3, root fan-in dim 3
       children per orbit 1, parents per orbit 1; root SP {{1},{2},{3},{4},{5}}, SP_A {{1},{2},{3},{4},{5}}; SP_A shapes over gates {(1, 1, 1, 1, 1): 64}
-      P2 test: gates with a child orbit larger than their fan-in dim: 0; child orbits with distinct nonzero X all independent: True
+      P2 test: pairs (gate, child orbit) with the orbit larger than the gate's fan-in dim: 0; gates with at least one such child orbit: 0; child orbits with distinct nonzero X all independent: True
   [Aut(Q_n)] gates 64, leaves 80, depth 5, child sets distinct True, |Gamma| 3840, extending 32, orbit of C 120
       sensitivity 80 of 80 (Lemma 77 parity check True); balance min(ones,zeros) of sensitive edges -> count: {0: 10, 1: 40, 2: 30}
       max fan-in 3, max fan-out 1, fan-in dim (max over gates) 3, restricted fan-in dim 3, root fan-in dim 3
       children per orbit 2, parents per orbit 1; root SP {{1},{2},{3},{4},{5}}, SP_A {{1},{2},{3},{4},{5}}; SP_A shapes over gates {(1, 1, 1, 1, 1): 64}
-      P2 test: gates with a child orbit larger than their fan-in dim: 0; child orbits with distinct nonzero X all independent: True
+      P2 test: pairs (gate, child orbit) with the orbit larger than the gate's fan-in dim: 0; gates with at least one such child orbit: 0; child orbits with distinct nonzero X all independent: True
  F8 F4a padded: root also -> all 3-subcube gates (-> faces -> edges)
   [Sym_n] gates 126, leaves 80, depth 3, child sets distinct True, |Gamma| 120, extending 120, orbit of C 1
       sensitivity 20 of 80 (Lemma 77 parity check True); balance min(ones,zeros) of sensitive edges -> count: {1: 20}
       max fan-in 45, max fan-out 5, fan-in dim (max over gates) 5, restricted fan-in dim 5, root fan-in dim 5
       children per orbit 20, parents per orbit 4; root SP {{12345}}, SP_A {{12345}}; SP_A shapes over gates {(2, 2, 1): 60, (3, 1, 1): 20, (3, 2): 40, (4, 1): 5, (5,): 1}
-      P2 test: gates with a child orbit larger than their fan-in dim: 3 [kinds: all X empty 3, distinct but dependent 0, other 0; largest orbit/fan-in dim among them (20, 5)] (e.g. orbit 10 > fan-in dim 5; distinct X 1, rank 0); child orbits with distinct nonzero X all independent: True
+      P2 test: pairs (gate, child orbit) with the orbit larger than the gate's fan-in dim: 3; gates with at least one such child orbit: 1 [kinds: all X empty 3, distinct but dependent 0, other 0; (kinds counted over pairs); largest orbit/fan-in dim among them (20, 5)] (e.g. orbit 10 > fan-in dim 5; distinct X 1, rank 0); child orbits with distinct nonzero X all independent: True
   [Aut(Q_n)] gates 126, leaves 80, depth 3, child sets distinct True, |Gamma| 3840, extending 120, orbit of C 32
       sensitivity 20 of 80 (Lemma 77 parity check True); balance min(ones,zeros) of sensitive edges -> count: {1: 20}
       max fan-in 45, max fan-out 5, fan-in dim (max over gates) 5, restricted fan-in dim 5, root fan-in dim 5
       children per orbit 20, parents per orbit 4; root SP {{12345}}, SP_A {{12345}}; SP_A shapes over gates {(2, 2, 1): 60, (3, 1, 1): 20, (3, 2): 40, (4, 1): 5, (5,): 1}
-      P2 test: gates with a child orbit larger than their fan-in dim: 3 [kinds: all X empty 3, distinct but dependent 0, other 0; largest orbit/fan-in dim among them (20, 5)] (e.g. orbit 10 > fan-in dim 5; distinct X 1, rank 0); child orbits with distinct nonzero X all independent: True
+      P2 test: pairs (gate, child orbit) with the orbit larger than the gate's fan-in dim: 3; gates with at least one such child orbit: 1 [kinds: all X empty 3, distinct but dependent 0, other 0; (kinds counted over pairs); largest orbit/fan-in dim among them (20, 5)] (e.g. orbit 10 > fan-in dim 5; distinct X 1, rank 0); child orbits with distinct nonzero X all independent: True
 
 ===== sensitivity and fan-in dimension without the group, n = 6..8 =====
   n=6 F3: gates 473, sensitivity 0 of 192, fan-in dim 5, max fan-in 12
@@ -419,40 +419,41 @@ H-03 part 3: symmetric XOR-circuits over Q_n
   n=8 F5: gates 57, sensitivity 280 of 1024, fan-in dim 56, max fan-in 56
 
 ===== summary table =====
-n | family | gates | orbit Sym_n | orbit Aut | sensitivity | fan-in dim | restricted | children/orbit Sym_n | parents/orbit Sym_n | children/orbit Aut | parents/orbit Aut | P2 exceptions (Sym_n)
-2 | F1 | 1 | 1 | 1 | 4 | 4 | 1 | 2 | 1 | 4 | 1 | 0
-2 | F2 | 3 | 1 | 1 | 4 | 2 | 1 | 2 | 1 | 2 | 1 | 0
-2 | F3 | 1 | 1 | 1 | 4 | 4 | 1 | 2 | 1 | 4 | 1 | 0
-2 | F4a | 1 | 1 | 4 | 2 | 2 | 1 | 2 | 1 | 2 | 1 | 0
-2 | F4b | 3 | 1 | 4 | 2 | 2 | 1 | 2 | 1 | 2 | 1 | 0
-2 | F5 | 2 | 1 | 4 | 2 | 2 | 1 | 2 | 1 | 2 | 1 | 0
-2 | F6 | 3 | 1 | 2 | 4 | 2 | 1 | 2 | 1 | 2 | 1 | 0
-2 | F7 | 2 | 2 | 2 | 4 | 3 | 1 | 1 | 1 | 2 | 1 | 0
-2 | F8 | 1 | 1 | 4 | 2 | 2 | 1 | 2 | 1 | 2 | 1 | 0
-3 | F1 | 1 | 1 | 1 | 12 | 12 | 5 | 6 | 1 | 12 | 1 | 0
-3 | F2 | 4 | 1 | 1 | 12 | 4 | 3 | 3 | 1 | 4 | 1 | 0
-3 | F3 | 7 | 1 | 1 | 0 | 5 | 4 | 3 | 2 | 6 | 2 | 0
-3 | F4a | 1 | 1 | 8 | 3 | 3 | 2 | 3 | 1 | 3 | 1 | 0
-3 | F4b | 4 | 1 | 8 | 3 | 3 | 2 | 3 | 1 | 3 | 1 | 0
-3 | F5 | 4 | 1 | 8 | 6 | 3 | 2 | 3 | 1 | 3 | 1 | 0
-3 | F6 | 5 | 1 | 2 | 12 | 4 | 2 | 3 | 1 | 4 | 1 | 0
-3 | F7 | 8 | 6 | 6 | 12 | 3 | 3 | 1 | 1 | 2 | 1 | 0
-3 | F8 | 8 | 1 | 8 | 3 | 5 | 4 | 3 | 2 | 3 | 2 | 0
-4 | F1 | 1 | 1 | 1 | 32 | 32 | 17 | 12 | 1 | 32 | 1 | 0
-4 | F2 | 5 | 1 | 1 | 32 | 8 | 7 | 4 | 1 | 8 | 1 | 0
-4 | F3 | 33 | 1 | 1 | 0 | 5 | 5 | 4 | 3 | 8 | 3 | 2
-4 | F4a | 5 | 1 | 16 | 12 | 4 | 3 | 4 | 1 | 4 | 1 | 0
-4 | F4b | 11 | 1 | 16 | 0 | 3 | 3 | 4 | 2 | 4 | 2 | 1
-4 | F5 | 5 | 1 | 16 | 12 | 4 | 3 | 4 | 1 | 4 | 1 | 0
-4 | F6 | 9 | 1 | 2 | 32 | 8 | 3 | 6 | 1 | 8 | 1 | 0
-4 | F7 | 24 | 24 | 24 | 32 | 3 | 3 | 1 | 1 | 2 | 1 | 0
-4 | F8 | 37 | 1 | 16 | 12 | 5 | 5 | 4 | 3 | 4 | 3 | 0
-5 | F1 | 1 | 1 | 1 | 80 | 80 | 49 | 30 | 1 | 80 | 1 | 0
-5 | F2 | 6 | 1 | 1 | 80 | 16 | 15 | 6 | 1 | 16 | 1 | 0
-5 | F3 | 131 | 1 | 1 | 0 | 5 | 5 | 5 | 4 | 10 | 4 | 22
-5 | F4a | 6 | 1 | 32 | 20 | 5 | 4 | 5 | 1 | 5 | 1 | 0
-5 | F4b | 16 | 1 | 32 | 0 | 4 | 4 | 5 | 2 | 5 | 2 | 1
-5 | F5 | 11 | 1 | 32 | 30 | 10 | 9 | 10 | 1 | 10 | 1 | 0
-5 | F6 | 17 | 1 | 2 | 80 | 16 | 4 | 10 | 1 | 16 | 1 | 0
-5 | F7 | 64 | 120 | 120 | 80 | 3 | 3 | 1 | 1 | 2 | 1 | 0
-5 | F8 | 126 | 1 | 32 | 20 | 5 | 5 | 20 | 4 | 20 | 4 | 3
+n | family | gates | orbit Sym_n | orbit Aut | sensitivity | fan-in dim | restricted | children/orbit Sym_n | parents/orbit Sym_n | children/orbit Aut | parents/orbit Aut | P2 pairs Sym_n | P2 gates Sym_n | P2 pairs Aut | P2 gates Aut
+(P2 pairs: pairs (gate h, child orbit O of h) with |O| > fan-in dim of h; P2 gates: gates h with at least one such O)
+2 | F1 | 1 | 1 | 1 | 4 | 4 | 1 | 2 | 1 | 4 | 1 | 0 | 0 | 0 | 0
+2 | F2 | 3 | 1 | 1 | 4 | 2 | 1 | 2 | 1 | 2 | 1 | 0 | 0 | 0 | 0
+2 | F3 | 1 | 1 | 1 | 4 | 4 | 1 | 2 | 1 | 4 | 1 | 0 | 0 | 0 | 0
+2 | F4a | 1 | 1 | 4 | 2 | 2 | 1 | 2 | 1 | 2 | 1 | 0 | 0 | 0 | 0
+2 | F4b | 3 | 1 | 4 | 2 | 2 | 1 | 2 | 1 | 2 | 1 | 0 | 0 | 0 | 0
+2 | F5 | 2 | 1 | 4 | 2 | 2 | 1 | 2 | 1 | 2 | 1 | 0 | 0 | 0 | 0
+2 | F6 | 3 | 1 | 2 | 4 | 2 | 1 | 2 | 1 | 2 | 1 | 0 | 0 | 0 | 0
+2 | F7 | 2 | 2 | 2 | 4 | 3 | 1 | 1 | 1 | 2 | 1 | 0 | 0 | 0 | 0
+2 | F8 | 1 | 1 | 4 | 2 | 2 | 1 | 2 | 1 | 2 | 1 | 0 | 0 | 0 | 0
+3 | F1 | 1 | 1 | 1 | 12 | 12 | 5 | 6 | 1 | 12 | 1 | 0 | 0 | 0 | 0
+3 | F2 | 4 | 1 | 1 | 12 | 4 | 3 | 3 | 1 | 4 | 1 | 0 | 0 | 0 | 0
+3 | F3 | 7 | 1 | 1 | 0 | 5 | 4 | 3 | 2 | 6 | 2 | 0 | 0 | 1 | 1
+3 | F4a | 1 | 1 | 8 | 3 | 3 | 2 | 3 | 1 | 3 | 1 | 0 | 0 | 0 | 0
+3 | F4b | 4 | 1 | 8 | 3 | 3 | 2 | 3 | 1 | 3 | 1 | 0 | 0 | 0 | 0
+3 | F5 | 4 | 1 | 8 | 6 | 3 | 2 | 3 | 1 | 3 | 1 | 0 | 0 | 0 | 0
+3 | F6 | 5 | 1 | 2 | 12 | 4 | 2 | 3 | 1 | 4 | 1 | 0 | 0 | 0 | 0
+3 | F7 | 8 | 6 | 6 | 12 | 3 | 3 | 1 | 1 | 2 | 1 | 0 | 0 | 0 | 0
+3 | F8 | 8 | 1 | 8 | 3 | 5 | 4 | 3 | 2 | 3 | 2 | 0 | 0 | 0 | 0
+4 | F1 | 1 | 1 | 1 | 32 | 32 | 17 | 12 | 1 | 32 | 1 | 0 | 0 | 0 | 0
+4 | F2 | 5 | 1 | 1 | 32 | 8 | 7 | 4 | 1 | 8 | 1 | 0 | 0 | 0 | 0
+4 | F3 | 33 | 1 | 1 | 0 | 5 | 5 | 4 | 3 | 8 | 3 | 2 | 1 | 9 | 9
+4 | F4a | 5 | 1 | 16 | 12 | 4 | 3 | 4 | 1 | 4 | 1 | 0 | 0 | 0 | 0
+4 | F4b | 11 | 1 | 16 | 0 | 3 | 3 | 4 | 2 | 4 | 2 | 1 | 1 | 1 | 1
+4 | F5 | 5 | 1 | 16 | 12 | 4 | 3 | 4 | 1 | 4 | 1 | 0 | 0 | 0 | 0
+4 | F6 | 9 | 1 | 2 | 32 | 8 | 3 | 6 | 1 | 8 | 1 | 0 | 0 | 0 | 0
+4 | F7 | 24 | 24 | 24 | 32 | 3 | 3 | 1 | 1 | 2 | 1 | 0 | 0 | 0 | 0
+4 | F8 | 37 | 1 | 16 | 12 | 5 | 5 | 4 | 3 | 4 | 3 | 0 | 0 | 0 | 0
+5 | F1 | 1 | 1 | 1 | 80 | 80 | 49 | 30 | 1 | 80 | 1 | 0 | 0 | 0 | 0
+5 | F2 | 6 | 1 | 1 | 80 | 16 | 15 | 6 | 1 | 16 | 1 | 0 | 0 | 0 | 0
+5 | F3 | 131 | 1 | 1 | 0 | 5 | 5 | 5 | 4 | 10 | 4 | 22 | 11 | 51 | 51
+5 | F4a | 6 | 1 | 32 | 20 | 5 | 4 | 5 | 1 | 5 | 1 | 0 | 0 | 0 | 0
+5 | F4b | 16 | 1 | 32 | 0 | 4 | 4 | 5 | 2 | 5 | 2 | 1 | 1 | 1 | 1
+5 | F5 | 11 | 1 | 32 | 30 | 10 | 9 | 10 | 1 | 10 | 1 | 0 | 0 | 0 | 0
+5 | F6 | 17 | 1 | 2 | 80 | 16 | 4 | 10 | 1 | 16 | 1 | 0 | 0 | 0 | 0
+5 | F7 | 64 | 120 | 120 | 80 | 3 | 3 | 1 | 1 | 2 | 1 | 0 | 0 | 0 | 0
+5 | F8 | 126 | 1 | 32 | 20 | 5 | 5 | 20 | 4 | 20 | 4 | 3 | 1 | 3 | 1

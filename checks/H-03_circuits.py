@@ -449,7 +449,7 @@ def analyse(C, n, edges, G, Bpiv, gname, out):
     # per-gate stabilizers, child and parent orbits
     max_child_orb = 0
     max_par_orb = 0
-    p2_viol = []        # gates h with a child orbit larger than fan-in dim of h
+    p2_viol = []        # one entry per pair (gate h, child orbit of h) with the orbit larger than fan-in dim of h
     p2_indep_ok = True  # in every child orbit with distinct X's, are they independent?
     sp_profile = {}
     root_sp = None
@@ -505,15 +505,17 @@ def analyse(C, n, edges, G, Bpiv, gname, out):
         f"      children per orbit {max_child_orb}, parents per orbit {max_par_orb};"
         f" root SP {fmt(root_sp[0])}, SP_A {fmt(root_sp[1])};"
         f" SP_A shapes over gates {dict(sorted(sp_profile.items()))}\n"
-        f"      P2 test: gates with a child orbit larger than their fan-in dim: {len(p2_viol)}"
+        f"      P2 test: pairs (gate, child orbit) with the orbit larger than the gate's fan-in dim: {len(p2_viol)};"
+        f" gates with at least one such child orbit: {len(set(v[0] for v in p2_viol))}"
         + (f" [kinds: all X empty {sum(1 for v in p2_viol if v[3] == 1 and v[4] == 0)},"
            f" distinct but dependent {sum(1 for v in p2_viol if v[3] == v[1] and v[4] < v[1])},"
            f" other {sum(1 for v in p2_viol if not (v[3] == 1 and v[4] == 0) and not (v[3] == v[1] and v[4] < v[1]))};"
-           f" largest orbit/fan-in dim among them {max((v[1], v[2]) for v in p2_viol)}]" if p2_viol else "")
+           f" (kinds counted over pairs); largest orbit/fan-in dim among them {max((v[1], v[2]) for v in p2_viol)}]" if p2_viol else "")
         + (f" (e.g. orbit {p2_viol[0][1]} > fan-in dim {p2_viol[0][2]}; distinct X {p2_viol[0][3]}, rank {p2_viol[0][4]})" if p2_viol else "")
         + f"; child orbits with distinct nonzero X all independent: {p2_indep_ok}")
     return dict(gates=len(gates), orbit=orbit, sens=sens, fdim=max(fdim.values()), rdim=max(rdim.values()),
-                cpo=max_child_orb, ppo=max_par_orb, distinct=distinct, lemma77=lemma77, p2=len(p2_viol))
+                cpo=max_child_orb, ppo=max_par_orb, distinct=distinct, lemma77=lemma77, p2=len(p2_viol),
+                p2g=len(set(v[0] for v in p2_viol)))
 
 
 def main():
@@ -573,10 +575,12 @@ def main():
                   f" fan-in dim {fd}, max fan-in {max(len(c) for c in C.children)}")
     print("\n===== summary table =====")
     print("n | family | gates | orbit Sym_n | orbit Aut | sensitivity | fan-in dim | restricted |"
-          " children/orbit Sym_n | parents/orbit Sym_n | children/orbit Aut | parents/orbit Aut | P2 exceptions (Sym_n)")
+          " children/orbit Sym_n | parents/orbit Sym_n | children/orbit Aut | parents/orbit Aut |"
+          " P2 pairs Sym_n | P2 gates Sym_n | P2 pairs Aut | P2 gates Aut")
+    print("(P2 pairs: pairs (gate h, child orbit O of h) with |O| > fan-in dim of h; P2 gates: gates h with at least one such O)")
     for n, f, rs, ra in summary:
         print(f"{n} | {f} | {rs['gates']} | {rs['orbit']} | {ra['orbit']} | {rs['sens']} | {rs['fdim']} | {rs['rdim']} |"
-              f" {rs['cpo']} | {rs['ppo']} | {ra['cpo']} | {ra['ppo']} | {rs['p2']}")
+              f" {rs['cpo']} | {rs['ppo']} | {ra['cpo']} | {ra['ppo']} | {rs['p2']} | {rs['p2g']} | {ra['p2']} | {ra['p2g']}")
 
 
 if __name__ == "__main__":

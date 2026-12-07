@@ -22,6 +22,7 @@ B. lattice search: 5 invariant subspaces found; complete: True; max dim of (F/M)
    number by dimension: {0: 1, 1: 1, 2: 1, 3: 1, 4: 1}
    named subspaces found by the search: 5 of 5
    found set closed under perp: True
+   every nonzero submodule contains one of the minimal ones listed: True
    minimal nonzero submodules: dim 1 (D0)
    maximal proper submodules (perps of the minimal ones): dim 3 (W=J^perp)
    socle (sum of minimal submodules): dim 1 (D0)
@@ -68,6 +69,7 @@ B. lattice search: 31 invariant subspaces found; complete: True; max dim of (F/M
    number by dimension: {0: 1, 1: 1, 2: 1, 3: 3, 4: 2, 5: 6, 6: 3, 7: 6, 8: 2, 9: 3, 10: 1, 11: 1, 12: 1}
    named subspaces found by the search: 16 of 16
    found set closed under perp: True
+   every nonzero submodule contains one of the minimal ones listed: True
    minimal nonzero submodules: dim 1 (J), dim 2 (D0)
    maximal proper submodules (perps of the minimal ones): dim 11 (W=J^perp), dim 10 ((D0)^perp)
    socle (sum of minimal submodules): dim 3 (D)
@@ -141,6 +143,7 @@ B. lattice search: 373 invariant subspaces found; complete: True; max dim of (F/
    number by dimension: {0: 1, 1: 1, 3: 1, 4: 1, 5: 2, 6: 3, 7: 14, 8: 16, 9: 20, 10: 16, 11: 19, 12: 16, 13: 17, 14: 22, 15: 22, 16: 31, 17: 22, 18: 22, 19: 17, 20: 16, 21: 19, 22: 16, 23: 20, 24: 16, 25: 14, 26: 3, 27: 2, 28: 1, 29: 1, 31: 1, 32: 1}
    named subspaces found by the search: 16 of 16
    found set closed under perp: True
+   every nonzero submodule contains one of the minimal ones listed: True
    minimal nonzero submodules: dim 1 (J)
    maximal proper submodules (perps of the minimal ones): dim 31 (W=J^perp)
    socle (sum of minimal submodules): dim 1 (J)
@@ -180,10 +183,11 @@ B. lattice search: 3151 invariant subspaces found; complete: True; max dim of (F
    number by dimension: {0: 1, 1: 1, 4: 1, 5: 3, 6: 1, 8: 1, 9: 6, 10: 6, 11: 4, 12: 1, 13: 2, 14: 10, 15: 23, 16: 18, 17: 4, 18: 3, 19: 22, 20: 43, 21: 35, 22: 7, 23: 6, 24: 39, 25: 101, 26: 71, 27: 13, 28: 16, 29: 98, 30: 171, 31: 97, 32: 16, 33: 27, 34: 119, 35: 186, 36: 112, 37: 32, 38: 37, 39: 136, 40: 213, 41: 136, 42: 37, 43: 32, 44: 112, 45: 186, 46: 119, 47: 27, 48: 16, 49: 97, 50: 171, 51: 98, 52: 16, 53: 13, 54: 71, 55: 101, 56: 39, 57: 6, 58: 7, 59: 35, 60: 43, 61: 22, 62: 3, 63: 4, 64: 18, 65: 23, 66: 10, 67: 2, 68: 1, 69: 4, 70: 6, 71: 6, 72: 1, 74: 1, 75: 3, 76: 1, 79: 1, 80: 1}
    named subspaces found by the search: 16 of 16
    found set closed under perp: True
+   every nonzero submodule contains one of the minimal ones listed: True
    minimal nonzero submodules: dim 1 (J), dim 4 (D0)
    maximal proper submodules (perps of the minimal ones): dim 79 (W=J^perp), dim 76 ((D0)^perp)
    socle (sum of minimal submodules): dim 5 (D)
    a maximal chain has dims [0, 1, 5, 6, 10, 14, 15, 16, 20, 21, 25, 26, 30, 31, 35, 36, 40, 41, 45, 46, 47, 51, 52, 53, 57, 61, 65, 66, 70, 71, 75, 76, 80]
    composition length 32; composition factor dims along it [1, 4, 1, 4, 4, 1, 1, 4, 1, 4, 1, 4, 1, 4, 1, 4, 1, 4, 1, 1, 4, 1, 1, 4, 4, 4, 1, 4, 1, 4, 1, 4]
    number of composition factors by dimension: {1: 16, 4: 16}
-   time 11.3s
+   time 11.5s

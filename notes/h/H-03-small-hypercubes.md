@@ -1,14 +1,15 @@
 # H-03. Computation over small hypercubes
 
-Builder run of 7 Dec 2026. Status claimed: **computed** for every number below, each
-with its script and log. Remarks marked **derived** are arguments made here and are not
+Builder run of 7 Dec 2026, revised after the first audit
+(`ledger/2026-12-07-H-03-auditor-1.md`; changes listed at the end). Status claimed:
+**computed** for every number below, each with its script and log. Remarks marked **derived** are arguments made here and are not
 audited. Small cases decide nothing asymptotic (STATE.md E3); every asymptotic remark
 below is derived, never computed.
 
 Definitions come from `notes/h/H-01-statement-sheet.md` (Sections 1, 3, 6, 7) with the
 corrections of `ledger/2026-12-07-H-01-auditor-1.md`. Source: Pago 2023, arXiv
 2302.05426 v1. The only passage of the source read for this run is the description of the
-halved hypercube, TeX lines 2167 to 2214 (arXiv p. 46 to 47), read in full.
+halved hypercube, TeX lines 2167 to 2214 (arXiv pp. 47 to 48), read in full.
 
 ## 0. Scripts and logs
 
@@ -92,7 +93,7 @@ $n=5$ (the full tables for $n=2,3,4$ are in [O]):
 | 8-cycle, directions $1234\,1234$ | 8 | 240 | 16 | 2 | all singletons | 8 | $\{13\},\{24\},\{5\}$ |
 | 10-cycle, directions $12345\,12345$ | 10 | 192 | 20 | 2 | all singletons | 10 | all singletons |
 | Hamiltonian cycle (reflected Gray code) | 32 | 480 | 8 | 1 | all singletons | 2 | $\{1\},\{2\},\{3\},\{45\}$ |
-| a matching (edge $(u,i)$, $\lvert u\rvert$ even, $i\equiv\lvert u\rvert$) | 8 | 960 | 4 | 2 | $\{1\},\{24\},\{3\},\{5\}$ | 4 | $\{15\},\{24\},\{3\}$ |
+| a matching (edge $(u,i)$, $\lvert u\rvert$ even, $i=(\lvert u\rvert\bmod n)+1$) | 8 | 960 | 4 | 2 | $\{1\},\{24\},\{3\},\{5\}$ | 4 | $\{15\},\{24\},\{3\}$ |
 
 Findings, all computed for $n\le5$:
 
@@ -163,6 +164,10 @@ cross-checks above are on the fixed version.
 | 5 | 3151 | $J$, $D_0$ | $D$ | $W$, $D_0^\perp$ | 32 | $1^{16}\,4^{16}$ |
 
 The lattice is complete for $n\le5$, by the argument above and the cross-checks. The
+script seeks the minimal nonzero subspaces among those of dimension at most 12, and then
+checks that every nonzero subspace found contains one of them ([S], "every nonzero
+submodule contains one of the minimal ones listed: True" for each $n$). So no minimal
+subspace was missed. The
 number of subspaces by dimension is in [S]. The list of all subspaces, with names where
 the closure of Section 3.1 gives one, is printed only for $n=2,3$. At $n=2$ the log names
 $J$ as $D_0$ (they are equal).
@@ -173,10 +178,21 @@ trivially on every simple module. Hence every minimal invariant subspace lies in
 $F^T=D$, and is a simple submodule of $D$. As a $\mathrm{Sym}_n$-module, $D$ is the
 permutation module $\mathbb F_2^n$. For $n$ even, $J\subseteq D_0$ and $J$ is the only simple
 submodule; then every nonzero invariant subspace of the edge space contains the all-ones
-vector, and $W$ is the only maximal one. For $n$ odd, $D=J\oplus D_0$, with $D_0$ simple
-(a standard fact about the permutation module, not sourced here). This matches the table
-for $n\le5$. Also derived: for an invariant subspace $U$, $U\cap D$ is one of $0$, $J$,
-$D_0$, $D$, so no invariant subspace singles out a proper set of directions.
+vector, and $W$ is the only maximal one. For $n$ odd, $D=J\oplus D_0$, with $D_0$ simple.
+This matches the table for $n\le5$. Also derived: for an invariant subspace $U$,
+$U\cap D$ is one of $0$, $J$, $D_0$, $D$, so no invariant subspace singles out a proper
+set of directions.
+
+The submodules of $D$, for every $n\ge2$ (derived; the argument is the one the first audit
+gives, Evidence 5). Let $U\le D\cong\mathbb F_2^n$ be $\mathrm{Sym}_n$-invariant. If $U$ holds a
+non-constant $x$, say $x_i\ne x_j$, then $x+(i\,j)x=e_i+e_j\in U$. $\mathrm{Sym}_n$ is
+transitive on pairs, so every $e_k+e_l$ lies in $U$, and $U\supseteq D_0$. Otherwise
+$U\subseteq\{0,j\}$, where $j=e_1+\dots+e_n$ spans $J$. Since $D_0$ has codimension 1, the
+invariant subspaces of $D$ are exactly $0$, $J$, $D_0$, $D$. Now $j\in D_0$ iff $n$ is even.
+For $n$ even they form the chain $0<J\le D_0<D$ ($J=D_0$ at $n=2$), so $J$ is the only
+simple submodule. For $n$ odd, $J\cap D_0=0$, $D=J\oplus D_0$, and $D_0$ is simple. This
+covers both parities. For any invariant $U$ of the edge space, $U\cap D$ is invariant,
+hence one of the four.
 
 ## 4. Symmetric XOR-circuits
 
@@ -187,7 +203,9 @@ sensitivity $\lvert\mathcal X(r)\rvert$; fan-in dimension (Def 20, maximum over 
 restricted fan-in dimension; children per orbit ($\max\lvert\mathrm{Orbit}_{(h)}(g)\rvert$);
 parents per orbit ($\max\lvert\mathrm{Orbit}_{(g)}(h)\rvert$); $\mathrm{SP}$ and $\mathrm{SP}_A$ of
 $\mathrm{Stab}_n(g)$ for every gate. Sensitivity was checked against Lemma 77 (odd number
-of root-to-leaf paths) in all 72 cases; no disagreement.
+of root-to-leaf paths) for all 36 circuits (nine families, $n=2,\dots,5$); no
+disagreement. The script runs the check once under each group (72 runs), but sensitivity
+does not depend on the group.
 
 ### 4.1 The families
 
@@ -196,7 +214,7 @@ of root-to-leaf paths) in all 72 cases; no disagreement.
 - **F3 subcube DAG** (recursion over subcubes). A gate for each subcube of dimension
   $k\ge2$ (a word in $\{0,1,*\}^n$ with $k$ stars). Its children are its $2k$ facets; a
   2-subcube has its 4 edges. Root: $*^n$.
-- **F4a, F4b halved hypercube.** The paper (p. 46 to 47) labels the inputs by vertices of
+- **F4a, F4b halved hypercube.** The paper (pp. 47 to 48) labels the inputs by vertices of
   weight $n/2$. Leaves here must be edges, so two edge versions, $m=\lfloor n/2\rfloor$.
   F4a: gates are the vertices of weight $\le m-1$; children are the up-neighbours; a
   vertex of weight $m-1$ has its up-edges as leaves. F4b: gates are the vertices of
@@ -261,9 +279,9 @@ only to edges of balance 2; F1, F2, F6, F7 to all edges.
 
 What Thm 67 delivers (if a super- and CFI-symmetric program exists): gates
 $\mathrm{poly}(2^n)$, orbit $\mathrm{poly}(2^n)$, sensitivity $\Omega(2^n/n^{1.5})$, fan-in
-dimension $O(n)$. What Thm 68 excludes: $\mathrm{Sym}_n$-orbit 1 with children and parents
-per orbit at most $f(n)\in O(n)$, together with sensitivity to an $\epsilon$-balanced edge
-for large $n$. These are asymptotic. At a fixed $n\le5$ no row can satisfy or violate
+dimension $O(n)$. What Thm 68 excludes: polynomially many gates (in $2^n$),
+$\mathrm{Sym}_n$-orbit 1, and children and parents per orbit at most $f(n)\in O(n)$, together
+with sensitivity to an $\epsilon$-balanced edge for large $n$. These are asymptotic. At a fixed $n\le5$ no row can satisfy or violate
 them. The column "behaviour for all $n$" is **derived** from the construction, not
 computed beyond the $n$ stated.
 
@@ -271,7 +289,7 @@ computed beyond the $n$ stated.
 | --- | --- | --- | --- | --- |
 | F1 | fd $=\lvert E\rvert$ | fd $=n2^{n-1}$ | fails item 4 | children per orbit superlinear: outside |
 | F2 | fd $=2^{n-1}$ | same | fails item 4 | outside |
-| F3 | sensitivity 0 for $n\ge3$ (to $n=8$); fd $\le5$; children/orbit $n$ ($\mathrm{Sym}_n$), $2n$ (Aut); parents/orbit $n-1$ | a $k$-subcube reaches each of its edges by $(k-1)!$ paths, so $\mathcal X=\emptyset$ for $k\ge3$; gates $3^n$ | fails item 3 | inside; consistent with Thm 68 (no sensitivity at all) |
+| F3 | sensitivity 0 for $n\ge3$ (to $n=8$); fd $\le5$; children/orbit $n$ ($\mathrm{Sym}_n$), $2n$ (Aut); parents/orbit $n-1$ | a $k$-subcube reaches each of its edges by $(k-1)!$ paths, so $\mathcal X=\emptyset$ for $k\ge3$; gates $3^n-2^n-n2^{n-1}=\Theta(3^n)$, polynomial in $2^n$ | fails item 3 | inside; consistent with Thm 68 (no sensitivity at all) |
 | F4a | sensitive at $n\le5$, 0 for $n=6,7,8$ | $(m-1)!$ paths per leaf: even for $m\ge3$, i.e. $n\ge6$ | fails item 3 for $n\ge6$ | inside; consistent |
 | F4b | 0 for $n\ge4$ | $m!$ paths per leaf | fails item 3 | inside; consistent |
 | F5 | fd $=\binom nk$ | fd and children/orbit $\binom{n}{\lfloor(n-1)/2\rfloor}$ | fails item 4 | outside |
@@ -280,7 +298,7 @@ computed beyond the $n$ stated.
 | F8 | children/orbit 20 at $n=5$, fd 5 | see Section 5 | as F4a | outside for large $n$ |
 
 Two remarks, derived. (i) F7 fails only the orbit condition. The paper says the same of
-trees (p. 46: a tree "would satisfy all properties except (maybe) the orbit-size"). (ii)
+trees (p. 47: a tree "would satisfy all properties except (maybe) the orbit-size"). (ii)
 F4a at $n=4,5$ has $\mathrm{Sym}_n$-orbit 1, degrees at most $n$, and is sensitive. Thm 68
 is not contradicted: its conclusion is for large $n$, and the sensitive edges are
 unbalanced (balance 1). This is the small-case artefact E3 warns about: $(m-1)!=1$ for
@@ -302,9 +320,12 @@ $O(n)$.
 Computed ([C], "P2 test", and the table above):
 
 - Gates with a child orbit larger than their fan-in dimension occur only in F3, F4b
-  and F8. Under $\mathrm{Sym}_n$: F3 has 2 such gates at $n=4$ and 22 at $n=5$; F4b has 1
-  at $n=4$ and 1 at $n=5$; F8 has 3 at $n=5$. Under $\mathrm{Aut}(Q_n)$ also F3 at $n=3$
-  (1 gate). Every such orbit is of one of two kinds ([C], "kinds"): all its sets
+  and F8. [C] gives two counts: gates, and pairs (gate, child orbit). Under
+  $\mathrm{Sym}_n$, F3 has 1 such gate at $n=4$ (2 pairs) and 11 at $n=5$ (22 pairs). F4b has
+  1 gate (1 pair) at $n=4$ and at $n=5$. F8 has 1 gate at $n=5$, the root, with 3 such
+  child orbits. Under $\mathrm{Aut}(Q_n)$: F3 has 1, 9, 51 gates at $n=3,4,5$ (as many
+  pairs), F4b 1 gate at $n=4,5$, and F8 1 gate (3 pairs) at $n=5$. Every such orbit is of
+  one of two kinds ([C], "kinds", counted over pairs): all its sets
   $\mathcal X(g')$ are $\emptyset$, or they are distinct but linearly dependent. No other kind
   occurs. Examples: in F3 at $n=5$ a gate with fan-in dimension 0 has 5 children in one
   $\mathrm{Sym}_5$-orbit, all computing $\emptyset$; in F4b at $n=5$ the root's 5 children have
@@ -318,14 +339,27 @@ Computed ([C], "P2 test", and the table above):
 **Derived (not audited): the question needs a restriction to be meaningful.** Take any
 circuit over $Q_n$ and add to its root, as extra children, all 3-subcube gates of F3
 with their face gates. Each 3-subcube gate computes $\emptyset$, since each edge of a
-3-cube lies in exactly two of its faces. The root's $\mathcal X$ and its fan-in dimension do
-not change. The added part is invariant under $\mathrm{Aut}(Q_n)$ and its gates have
-distinct child sets, so the circuit stabiliser does not shrink. The gate count grows by
-$\binom n32^{n-3}+\binom n22^{n-2}$, which is polynomial in $2^n$. But the root gets a
-child orbit at least as large as the largest $\mathrm{Stab}(r)$-orbit of 3-subcubes; when
-$\mathrm{Stab}(r)\ge\mathrm{Sym}_n$ fixes $0^n$, that orbit has $\binom{n}{3,a,b}$ elements,
-which is superlinear in $n$. So fan-in dimension $O(n)$ does not imply children per
-orbit $O(n)$ for arbitrary circuits. A meaningful form of P2 must exclude gates that
+3-cube lies in exactly two of its faces. The added gates are new nodes, one leaf per
+edge is shared. Then:
+(a) The root's $\mathcal X$ and the root's fan-in dimension do not change, so the
+sensitivity does not change. The circuit's fan-in dimension becomes the maximum of the
+old one and 5 (a 3-subcube gate has rank 5, a face gate rank 4). This stays $O(n)$.
+(b) The circuit stabiliser does not shrink. If $\pi$ extends to the old circuit by
+$\sigma$, extend $\sigma$ to the added gates by the action of $\pi$ on subcubes. The added
+part is invariant under $\mathrm{Aut}(Q_n)$ and the root is fixed, so this is an
+automorphism of the new circuit over $\pi$. Twin-freeness plays no role here. (If the
+old circuit already has face gates, as F3 does, the new circuit has twins, and the
+script's computation of $\mathrm{Aut}(C)$ is then no longer exact; the inclusion of
+stabilisers still holds.)
+(c) The gate count grows by $\binom n32^{n-3}+\binom n22^{n-2}$, which is polynomial in
+$2^n$.
+(d) Suppose every $\pi\in\mathrm{Sym}_n$ extends to the old circuit. By (b) every
+$\pi\in\mathrm{Sym}_n$ extends to the new one, and every circuit automorphism fixes the root.
+So the root's children contain the $\mathrm{Sym}_n$-orbit of each 3-subcube gate. The
+3-subcube with $a$ coordinates fixed to 0 and $b$ to 1 ($a+b=n-3$) has an orbit of
+$n!/(3!\,a!\,b!)\ge\binom n3$ elements, which is superlinear in $n$.
+So fan-in dimension $O(n)$ does not imply children per orbit $O(n)$ for arbitrary
+circuits. A meaningful form of P2 must exclude gates that
 compute $\emptyset$ or children whose sets are dependent, or restrict to circuits of the
 form $C(\mu)$ of Thm 21. This was checked only at $n=5$ (F8), where the effect is
 20 against 5. Whether circuits $C(\mu)$ can contain such gates was not examined.
@@ -376,10 +410,28 @@ at $n\le5$ or a derived argument.
   hereditarily finite sets over $Q_n$, out of reach in this run.
 - The lattice of invariant subspaces was not attempted at $n=6$. The composition
   factors were not identified up to isomorphism.
-- The fact that a $p$-group fixes a nonzero vector of a nonzero $\mathbb F_p$-module, and the
-  simplicity of $D_0$ for odd $n$, are used without a source.
+- The fact that a $p$-group fixes a nonzero vector of a nonzero $\mathbb F_p$-module is used
+  without a source. The simplicity of $D_0$ for odd $n$ is now argued in Section 3.2
+  (derived).
 - All statements about "all $n$" in Sections 3, 4.3 and 5 are derived and unaudited.
 - No family satisfies all four properties of Thm 67. That is expected and says nothing
   about the open question.
 
 Novelty: no search was made; nothing here is claimed to be absent from the literature.
+
+## Changes after the first audit
+
+- D1: Section 5 gave pair counts (gate, child orbit) as gate counts. Now both counts are
+  given; [C] prints both, per circuit and in the summary table, under both groups.
+- M1: pages corrected: the halved hypercube is on pp. 47 to 48, the tree sentence on p. 47.
+- M2: `checks/H-03_submodules.py` now performs the check its comment promised (every
+  nonzero subspace contains a listed minimal one); it holds for every $n$; Section 3.2
+  says so.
+- M3: Section 3.2 now argues the submodules of $D$ for both parities.
+- M4: the padding argument in Section 5 is restated in steps (a) to (d): fan-in dimension
+  of the circuit, the reason the stabiliser does not shrink, and the hypothesis that
+  $\mathrm{Sym}_n$ extends.
+- M5: Section 4.3 now lists the gate-count hypothesis of Thm 68, and the exact gate count
+  of F3.
+- M6: the matching in Section 2.2 now gives its direction index unambiguously.
+- M7: Section 4 now says 36 circuits, each checked under two groups.
