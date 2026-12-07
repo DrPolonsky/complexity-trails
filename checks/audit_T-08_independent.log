@@ -1,0 +1,118 @@
+Audit T-08: independent checks, seed 7120 python 3.15.2
+
+== Sanity of the refinement: graph C6 + C3 + C3 (one structure) ==
+  k=2: C6-vertex vs C3-vertex separated: False (expected False); rounds 1, classes 3
+  k=3: C6-vertex vs C3-vertex separated: True (expected True); rounds 3, classes 52
+
+== Part A: hypergraph lemmas by brute force ==
+  k=3: 48 random hypergraphs with meagerness >= k: violations in 0; 15190 (X,z0,chain) tests on non-k-meager ones, 2400 fail p<k or uniqueness; of these, on the 12 hypergraphs of meagerness exactly k-1: 15190 tests, 2400 failures
+  k=4: 7 random hypergraphs with meagerness >= k: violations in 0; 176140 (X,z0,chain) tests on non-k-meager ones, 17954 fail p<k or uniqueness; of these, on the 19 hypergraphs of meagerness exactly k-1: 109710 tests, 6408 failures
+
+== Cases ==
+  K4-sub: 8 segments, 5 hyperedges, graph girth 3, meagerness 2 (least dense set size 6), |Aut H| 4, rigid segments [7], row-space rigid [7]
+     generic automorphism search agrees with (pi,x): True (undecided 0)
+  prism-sub: 11 segments, 7 hyperedges, graph girth 3, meagerness 2 (least dense set size 6), |Aut H| 2, rigid segments [10], row-space rigid [10]
+     generic automorphism search agrees with (pi,x): True (undecided 0)
+  K33-sub: 11 segments, 7 hyperedges, graph girth 4, meagerness 3 (least dense set size 8), |Aut H| 8, rigid segments [10], row-space rigid [10]
+     generic automorphism search agrees with (pi,x): True (undecided 0)
+  cube-sub: 14 segments, 9 hyperedges, graph girth 4, meagerness 3 (least dense set size 8), |Aut H| 4, rigid segments [13], row-space rigid [13]
+  Petersen-sub: 17 segments, 11 hyperedges, graph girth 5, meagerness 4 (least dense set size 10), |Aut H| 8, rigid segments [16], row-space rigid [16]
+  cube-sub+1random#1: 14 segments, 10 hyperedges, graph girth None, meagerness 3 (least dense set size 8), |Aut H| 4, rigid segments [13], row-space rigid [13]
+  K4^(3): 4 segments, 4 hyperedges, graph girth None, meagerness 1 (least dense set size 4), |Aut H| 24, rigid segments [0, 1, 2, 3], row-space rigid [0, 1, 2, 3]
+     generic automorphism search agrees with (pi,x): True (undecided 0)
+  random-odd n=7 m=8: 7 segments, 8 hyperedges, graph girth None, meagerness 1 (least dense set size 4), |Aut H| 1, rigid segments [0, 1, 2, 3, 4, 5, 6], row-space rigid [0, 1, 2, 3, 4, 5, 6]
+     generic automorphism search agrees with (pi,x): True (undecided 0)
+  random-odd n=6 m=6: 6 segments, 6 hyperedges, graph girth None, meagerness 1 (least dense set size 4), |Aut H| 2, rigid segments [0, 1, 2, 3, 4, 5], row-space rigid [0, 1, 2, 3, 4, 5]
+     generic automorphism search agrees with (pi,x): True (undecided 0)
+  random-odd n=6 m=7: 6 segments, 7 hyperedges, graph girth None, meagerness 1 (least dense set size 4), |Aut H| 1, rigid segments [0, 1, 2, 3, 4, 5], row-space rigid [0, 1, 2, 3, 4, 5]
+     generic automorphism search agrees with (pi,x): True (undecided 0)
+  random-odd n=6 m=7: 6 segments, 7 hyperedges, graph girth None, meagerness 1 (least dense set size 4), |Aut H| 1, rigid segments [0, 1, 2, 3, 4, 5], row-space rigid [0, 1, 2, 3, 4, 5]
+     generic automorphism search agrees with (pi,x): True (undecided 0)
+
+== Part C: exact C^k on the feet ==
+  K4-sub [standard] k=3 OUTSIDE (meagerness 2 < k): rigid [7]; feet separated for []; rounds 4, classes 1325, 0.0s
+  K4-sub [twist] k=3 OUTSIDE (meagerness 2 < k): rigid [7]; feet separated for []; rounds 4, classes 1325, 0.0s
+  K4-sub [standard] k=4 OUTSIDE (meagerness 2 < k): rigid [7]; feet separated for []; rounds 4, classes 21674, 0.4s
+  K4-sub [twist] k=4 OUTSIDE (meagerness 2 < k): rigid [7]; feet separated for []; rounds 4, classes 21674, 0.4s
+  prism-sub [standard] k=3 OUTSIDE (meagerness 2 < k): rigid [10]; feet separated for []; rounds 5, classes 5843, 0.0s
+  prism-sub [twist] k=3 OUTSIDE (meagerness 2 < k): rigid [10]; feet separated for []; rounds 5, classes 5843, 0.0s
+  prism-sub [standard] k=4 OUTSIDE (meagerness 2 < k): rigid [10]; feet separated for []; rounds 5, classes 136101, 1.9s
+  prism-sub [twist] k=4 OUTSIDE (meagerness 2 < k): rigid [10]; feet separated for []; rounds 5, classes 136101, 1.9s
+  K33-sub [standard] k=3 WITHIN hypothesis: rigid [10]; feet separated for []; rounds 4, classes 1799, 0.0s
+  K33-sub [twist] k=3 WITHIN hypothesis: rigid [10]; feet separated for []; rounds 4, classes 1799, 0.0s
+  K33-sub [standard] k=4 OUTSIDE (meagerness 3 < k): rigid [10]; feet separated for []; rounds 4, classes 37931, 1.6s
+  K33-sub [twist] k=4 OUTSIDE (meagerness 3 < k): rigid [10]; feet separated for []; rounds 4, classes 37931, 1.6s
+  cube-sub [standard] k=3 WITHIN hypothesis: rigid [13]; feet separated for []; rounds 5, classes 6123, 0.1s
+  cube-sub [twist] k=3 WITHIN hypothesis: rigid [13]; feet separated for []; rounds 5, classes 6123, 0.1s
+  cube-sub [standard] k=4 OUTSIDE (meagerness 3 < k): rigid [13]; feet separated for []; rounds 5, classes 174778, 4.9s
+  cube-sub [twist] k=4 OUTSIDE (meagerness 3 < k): rigid [13]; feet separated for []; rounds 5, classes 174778, 5.0s
+  Petersen-sub [standard] k=3 WITHIN hypothesis: rigid [16]; feet separated for []; rounds 5, classes 5620, 0.2s
+  Petersen-sub [twist] k=3 WITHIN hypothesis: rigid [16]; feet separated for []; rounds 5, classes 5620, 0.2s
+  Petersen-sub [standard] k=4 WITHIN hypothesis: rigid [16]; feet separated for []; rounds 5, classes 188558, 10.8s
+  cube-sub+1random#1 [standard] k=3 WITHIN hypothesis: rigid [13]; feet separated for []; rounds 5, classes 6126, 0.1s
+  cube-sub+1random#1 [twist] k=3 WITHIN hypothesis: rigid [13]; feet separated for []; rounds 5, classes 6126, 0.1s
+  cube-sub+1random#1 [standard] k=4 OUTSIDE (meagerness 3 < k): rigid [13]; feet separated for []; rounds 5, classes 174994, 5.0s
+  cube-sub+1random#1 [twist] k=4 OUTSIDE (meagerness 3 < k): rigid [13]; feet separated for []; rounds 5, classes 174994, 5.0s
+  K4^(3) [standard] k=3 OUTSIDE (meagerness 1 < k): rigid [0, 1, 2, 3]; feet separated for []; rounds 2, classes 53, 0.0s
+  K4^(3) [twist] k=3 OUTSIDE (meagerness 1 < k): rigid [0, 1, 2, 3]; feet separated for []; rounds 2, classes 53, 0.0s
+  K4^(3) [standard] k=4 OUTSIDE (meagerness 1 < k): rigid [0, 1, 2, 3]; feet separated for [0, 1, 2, 3]; rounds 4, classes 1215, 0.0s
+  K4^(3) [twist] k=4 OUTSIDE (meagerness 1 < k): rigid [0, 1, 2, 3]; feet separated for [0, 1, 2, 3]; rounds 4, classes 1215, 0.0s
+  random-odd n=7 m=8 [standard] k=3 OUTSIDE (meagerness 1 < k): rigid [0, 1, 2, 3, 4, 5, 6]; feet separated for []; rounds 4, classes 3086, 0.0s
+  random-odd n=7 m=8 [twist] k=3 OUTSIDE (meagerness 1 < k): rigid [0, 1, 2, 3, 4, 5, 6]; feet separated for []; rounds 4, classes 3086, 0.0s
+  random-odd n=7 m=8 [standard] k=4 OUTSIDE (meagerness 1 < k): rigid [0, 1, 2, 3, 4, 5, 6]; feet separated for [0, 1, 2, 3, 4, 5, 6]; rounds 5, classes 194481, 0.3s
+  random-odd n=7 m=8 [twist] k=4 OUTSIDE (meagerness 1 < k): rigid [0, 1, 2, 3, 4, 5, 6]; feet separated for [0, 1, 2, 3, 4, 5, 6]; rounds 5, classes 194481, 0.3s
+  random-odd n=6 m=6 [standard] k=3 OUTSIDE (meagerness 1 < k): rigid [0, 1, 2, 3, 4, 5]; feet separated for []; rounds 3, classes 1300, 0.0s
+  random-odd n=6 m=6 [twist] k=3 OUTSIDE (meagerness 1 < k): rigid [0, 1, 2, 3, 4, 5]; feet separated for []; rounds 3, classes 1300, 0.0s
+  random-odd n=6 m=6 [standard] k=4 OUTSIDE (meagerness 1 < k): rigid [0, 1, 2, 3, 4, 5]; feet separated for [0, 1, 2, 3, 4, 5]; rounds 5, classes 62856, 0.2s
+  random-odd n=6 m=6 [twist] k=4 OUTSIDE (meagerness 1 < k): rigid [0, 1, 2, 3, 4, 5]; feet separated for [0, 1, 2, 3, 4, 5]; rounds 5, classes 62856, 0.2s
+  random-odd n=6 m=7 [standard] k=3 OUTSIDE (meagerness 1 < k): rigid [0, 1, 2, 3, 4, 5]; feet separated for []; rounds 4, classes 1986, 0.0s
+  random-odd n=6 m=7 [twist] k=3 OUTSIDE (meagerness 1 < k): rigid [0, 1, 2, 3, 4, 5]; feet separated for []; rounds 4, classes 1986, 0.0s
+  random-odd n=6 m=7 [standard] k=4 OUTSIDE (meagerness 1 < k): rigid [0, 1, 2, 3, 4, 5]; feet separated for [0, 1, 2, 3, 4, 5]; rounds 5, classes 104976, 0.2s
+  random-odd n=6 m=7 [twist] k=4 OUTSIDE (meagerness 1 < k): rigid [0, 1, 2, 3, 4, 5]; feet separated for [0, 1, 2, 3, 4, 5]; rounds 5, classes 104976, 0.2s
+  random-odd n=6 m=7 [standard] k=3 OUTSIDE (meagerness 1 < k): rigid [0, 1, 2, 3, 4, 5]; feet separated for []; rounds 4, classes 1986, 0.0s
+  random-odd n=6 m=7 [twist] k=3 OUTSIDE (meagerness 1 < k): rigid [0, 1, 2, 3, 4, 5]; feet separated for []; rounds 4, classes 1986, 0.0s
+  random-odd n=6 m=7 [standard] k=4 OUTSIDE (meagerness 1 < k): rigid [0, 1, 2, 3, 4, 5]; feet separated for [0, 1, 2, 3, 4, 5]; rounds 5, classes 104976, 0.2s
+  random-odd n=6 m=7 [twist] k=4 OUTSIDE (meagerness 1 < k): rigid [0, 1, 2, 3, 4, 5]; feet separated for [0, 1, 2, 3, 4, 5]; rounds 5, classes 104976, 0.2s
+
+== Part B: Lemma 5.1 with literal safety ==
+  K33-sub [standard] k=3 WITHIN, maps with 1..2 elements (all): 1518 regular maps, 1496 safe, 0 with a failure {}; 2.6s
+  K33-sub [twist] k=3 WITHIN, maps with 1..2 elements (all): 1518 regular maps, 1496 safe, 0 with a failure {}; 2.7s
+  cube-sub [standard] k=3 WITHIN, maps with 1..2 elements (sample 600): 600 regular maps, 596 safe, 0 with a failure {}; 0.9s
+  cube-sub [twist] k=3 WITHIN, maps with 1..2 elements (sample 600): 600 regular maps, 599 safe, 0 with a failure {}; 0.9s
+  Petersen-sub [standard] k=3 WITHIN, maps with 1..2 elements (sample 600): 600 regular maps, 597 safe, 0 with a failure {}; 1.1s
+  Petersen-sub [twist] k=3 WITHIN, maps with 1..2 elements (sample 600): 600 regular maps, 600 safe, 0 with a failure {}; 1.1s
+  Petersen-sub [standard] k=4 WITHIN, maps with 1..3 elements (sample 250): 249 regular maps, 248 safe, 0 with a failure {}; 1.5s
+  Petersen-sub [twist] k=4 WITHIN, maps with 1..3 elements (sample 250): 249 regular maps, 249 safe, 0 with a failure {}; 1.5s
+  K4-sub [standard] k=3 OUTSIDE (meagerness 2), maps with 1..2 elements (all): 804 regular maps, 788 safe, 0 with a failure {}; 4.8s
+  K4-sub [twist] k=3 OUTSIDE (meagerness 2), maps with 1..2 elements (all): 804 regular maps, 788 safe, 0 with a failure {}; 4.8s
+  prism-sub [standard] k=3 OUTSIDE (meagerness 2), maps with 1..2 elements (all): 1518 regular maps, 1496 safe, 0 with a failure {}; 2.8s
+  prism-sub [twist] k=3 OUTSIDE (meagerness 2), maps with 1..2 elements (all): 1518 regular maps, 1496 safe, 0 with a failure {}; 2.8s
+  K4^(3) [standard] k=3 OUTSIDE (meagerness 1), maps with 1..2 elements (all): 202 regular maps, 98 safe, 20 with a failure {'unsafe': 180}; 0.0s
+  K4^(3) [twist] k=3 OUTSIDE (meagerness 1), maps with 1..2 elements (all): 202 regular maps, 98 safe, 20 with a failure {'unsafe': 180}; 0.0s
+
+== Part D: further probes ==
+  Petersen-sub [twist] k=4 WITHIN: 17 segments, rigid [16]; rigid feet separated []; rounds 5, classes 188558, 11.1s
+  Heawood-sub: 23 segments, 15 hyperedges, girth 6, dense set of size <= 8: None
+  Heawood-sub [standard] k=4 WITHIN (no dense set of size <= 8): 23 segments, rigid [22]; rigid feet separated []; rounds 5, classes 314922, 40.9s
+  random-3-meager#0 [standard] k=3 WITHIN: 13 segments, rigid [0]; rigid feet separated []; rounds 5, classes 18644, 0.1s
+  random-3-meager#1 [twist] k=3 WITHIN: 13 segments, rigid [9]; rigid feet separated []; rounds 4, classes 1696, 0.1s
+  random-3-meager#2 [standard] k=3 WITHIN: 13 segments, rigid [11]; rigid feet separated []; rounds 4, classes 4801, 0.1s
+  random-3-meager#3 [twist] k=3 WITHIN: 12 segments, rigid [3]; rigid feet separated []; rounds 5, classes 7675, 0.1s
+  random-3-meager#4 [standard] k=3 WITHIN: 13 segments, rigid [2]; rigid feet separated []; rounds 5, classes 18644, 0.1s
+  random-3-meager#5 [twist] k=3 WITHIN: 12 segments, rigid [5]; rigid feet separated []; rounds 5, classes 7675, 0.1s
+  random-3-meager#6 [standard] k=3 WITHIN: 13 segments, rigid [6]; rigid feet separated []; rounds 5, classes 9903, 0.1s
+  random-3-meager#7 [twist] k=3 WITHIN: 13 segments, rigid [2]; rigid feet separated []; rounds 5, classes 18644, 0.1s
+  random-3-meager#8 [standard] k=3 WITHIN: 13 segments, rigid [0]; rigid feet separated []; rounds 5, classes 18644, 0.1s
+  random-3-meager#9 [twist] k=3 WITHIN: 12 segments, rigid [4]; rigid feet separated []; rounds 5, classes 7675, 0.1s
+  random-3-meager#10 [standard] k=3 WITHIN: 13 segments, rigid [7]; rigid feet separated []; rounds 5, classes 18644, 0.1s
+  random-3-meager#11 [twist] k=3 WITHIN: 13 segments, rigid [10]; rigid feet separated []; rounds 5, classes 18644, 0.1s
+  C^3 on 37 random small twisted multipedes with rigid segments (meagerness 1 or 2): rigid feet separated in 0
+  linear-odd n=9 m=10 [standard] k=3 OUTSIDE (meagerness 2 < k): 9 segments, rigid [0, 1, 2, 3, 4, 5, 6, 7, 8]; rigid feet separated []; rounds 5, classes 1201, 0.0s
+  linear-odd n=9 m=10 [standard] k=4 OUTSIDE (meagerness 2 < k): 9 segments, rigid [0, 1, 2, 3, 4, 5, 6, 7, 8]; rigid feet separated []; rounds 5, classes 22224, 0.9s
+  linear-odd n=9 m=10 [standard] k=3 OUTSIDE (meagerness 2 < k): 9 segments, rigid [0, 1, 2, 3, 4, 5, 6, 7, 8]; rigid feet separated []; rounds 5, classes 1201, 0.0s
+  linear-odd n=9 m=10 [standard] k=4 OUTSIDE (meagerness 2 < k): 9 segments, rigid [0, 1, 2, 3, 4, 5, 6, 7, 8]; rigid feet separated []; rounds 5, classes 22224, 0.9s
+  K4-sub [standard] k=5 OUTSIDE (meagerness 2 < k): 8 segments, rigid [7]; rigid feet separated [7]; rounds 7, classes 525384, 24.8s
+  K4^(3) [standard] k=5 OUTSIDE (meagerness 1 < k): 4 segments, rigid [0, 1, 2, 3]; rigid feet separated [0, 1, 2, 3]; rounds 4, classes 12393, 0.5s
+
+FAILURES where the lemma or a sanity check applies (expected 0): 0
+elapsed 178.5s

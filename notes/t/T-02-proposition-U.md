@@ -1,7 +1,8 @@
 # T-02. Proposition U in full
 
-Builder run 1 of 7 Dec 2026 (02:07 to 02:15, then 06:42 to 06:46). Not audited. Nothing
-here may be built on before the audit T-03.
+Builder run 1 of 7 Dec 2026 (02:07 to 02:15, then 06:42 to 06:46). Audited by T-03
+(pass, nine minor defects). Edited by the T-08 builder run of 7 Dec 2026: items 1.9,
+3.4, 5, 6.1, 9 and the summary; the edits are listed in §10 and are not yet audited.
 
 **Marks.** Every numbered statement carries one mark.
 - [proved here]: a complete proof is in this note.
@@ -11,11 +12,17 @@ here may be built on before the audit T-03.
 - [convention]: a choice of this repository, not of any source.
 - [not verified]: taken on trust; the reason is given.
 
-**Summary.** Proposition U holds in the following form, conditional on two items: the
-inclusion of FPC in $C^\omega_{\infty\omega}$ (sourced only as a statement in secondary
-sources, item 3.4) and journal Lemma 4.2 of Gurevich and Shelah read for the segment
-hypergraph (derived from the journal proof, item 6.1). The composition lemma is
-proved here (items 3.1 to 3.3). A formula with $k_0$ variables on systems becomes a
+**Summary.** Proposition U holds in the form of §5, for $C^\omega_{\infty\omega}$ and
+for FPC alike. Both forms rest on the same two items and on nothing else:
+- item 6.1, journal Lemma 4.2 of Gurevich and Shelah read for the segment hypergraph:
+  derived; proof written out in `notes/t/T-08-lemma-4-2-proof.md`, audit pending;
+- item 6.2, Thm 3.1 of the same paper: sourced, statement read in full; its
+  probabilistic proof checked by no run.
+
+The inclusion of FPC in $C^\omega_{\infty\omega}$ (item 3.4) is no longer a condition.
+It is sourced (Otto 1997, Cor. 4.20) and proved directly (audit of T-07, Point 5), for
+inflationary fixed points and least fixed points of monotone operators. The
+composition lemma is proved here (items 3.1 to 3.3). A formula with $k_0$ variables on systems becomes a
 formula with at most $3k_0+2$ variables on multipedes, so an odd $(3k_0+2)$-meager
 hypergraph suffices. The decision half is, in substance, a corollary of Bodirsky and
 Rydval, arXiv 2002.09451v8, Prop. 4.21, for their encoding of systems. The proof of
@@ -108,8 +115,13 @@ doi 10.1016/j.tcs.2008.12.049, preprint NI07002, p. 3, full paragraph read].
 - $C^\omega_{\infty\omega}=\bigcup_k C^k_{\infty\omega}$.
 - $\exists^{=m}x\,\varphi$ abbreviates $\exists^{\ge m}x\,\varphi\wedge\neg\exists^{\ge
   m+1}x\,\varphi$.
-- FPC is fixed-point logic with counting, written LFP+C in that source and IFP+C in
-  Dawar, Richerby, Rossman (item 3.4).
+- FPC is fixed-point logic with counting as defined by Grädel and Otto (CSL 1992,
+  Def. 2.1; doi 10.1007/3-540-56992-8_15) and Otto (*Bounded Variable Logics and
+  Counting*, 1997, Defs 4.1–4.6; doi 10.1007/978-3-662-21676-7): two sorts, element and
+  number, counting terms over element variables, inflationary fixed points. [sourced:
+  through `notes/t/T-07-fpc-inclusion.md` §2.1 and its audit, Point 1; not re-read in
+  the T-08 run.] ABD write LFP+C, and Dawar, Richerby, Rossman write IFP+C; the variants
+  covered are named in item 3.4.
 
 The proof uses FPC only through item 3.4, so its syntax is not repeated here.
 $S\equiv_{C^k_{\infty\omega}}S'$ means that no sentence of $C^k_{\infty\omega}$ is true
@@ -254,8 +266,31 @@ is result (a) of the issue, for dimension 3, one parameter and no quotient. No q
 is needed, because repeated equations are allowed (1.8). No source for a general
 composition lemma was opened; the case used is proved here.
 
-**3.4 FPC $\subseteq C^\omega_{\infty\omega}$ on finite structures** [sourced as a
-statement only; proof not read; not proved here]. Two places state it.
+**3.4 FPC $\subseteq C^\omega_{\infty\omega}$ on finite structures** [sourced: Otto
+1997, Cor. 4.20, p. 108, read depth sections, by T-07 and its audit; proved: direct
+translation in `ledger/2026-12-07-T-07-auditor-1.md`, Point 5, copied in
+`notes/t/T-07-fpc-inclusion.md` 4.4; both audited by the T-07 audit (pass). Updated in
+the T-08 run.]
+
+*Statement.* Every FPC formula (item 1.9) whose free variables are element variables
+is equivalent, on finite structures, to a formula of $C^\omega_{\infty\omega}$.
+
+*Scope.* The direct proof covers:
+- inflationary fixed points (FP+C of Otto and of Grädel and Otto);
+- least fixed points of monotone operators, with the same syntax;
+- every variant with such fixed points whose number ranges depend only on the size of
+  the structure, for instance IFP+C of Dawar, Richerby, Rossman.
+
+It does not cover partial fixed points: parameter elimination fails for them (T-07
+audit, defect 1). Nor does it cover number bounds that depend on the structure or on
+element variables (defect 2). Proposition U uses none of these.
+
+*Uses in this note.* A sentence (6.3, step 7) and a formula $\chi(x)$ with one free
+element variable (6.4). Both are in Otto's standard part, over the finite relational
+vocabulary $\tau$ (T-07 audit, Point 2).
+
+*Earlier record, kept for reference.* Before T-07 only secondary statements without
+proof were known. Two places state it.
 - Atserias, Bulatov, Dawar, doi 10.1016/j.tcs.2008.12.049. Copy: Newton Institute
   preprint NI07002, `sources/pdf/Atserias-Bulatov-Dawar-2007-affine-systems-Newton-preprint-NI07002.pdf`,
   p. 3, paragraph read in full in the text layer: "any formula of Datalog or LFP, and
@@ -268,9 +303,9 @@ statement only; proof not read; not proved here]. Two places state it.
   Its identifier was not resolved in this run, so it is not relied on.
 
 The primary source with a proof, Otto, *Bounded Variable Logics and Counting* (Lecture
-Notes in Logic 9, 1997), has no open copy known to this run. It is listed for the
-owner. **Result (b) remains unproved here.** It is sourced only through statements in
-secondary sources.
+Notes in Logic 9, 1997), was later opened by T-07 (author's copy). **Result (b) is now
+sourced and proved**, as stated at the head of this item. It is not proved in this
+note; the proof is the T-07 audit's.
 
 **3.5 Remark** [proved here]. The proof of U never composes an FPC formula with $I$. It
 first passes from FPC to $C^\omega_{\infty\omega}$ on systems (3.4) and then composes
@@ -320,7 +355,11 @@ $I(M,(s,1))$ is not.
 
 ## 5. The proposition
 
-**Proposition U** [derived, conditional on 3.4 and 6.1].
+**Proposition U** [status as ruled by the audits; the chair records it: proved for
+$C^\omega_{\infty\omega}$ (T-03 audit) and for FPC (T-07 audit), in both cases
+conditional on 6.1 and on 6.2. Item 6.1 is derived; its proof is written out in
+`notes/t/T-08-lemma-4-2-proof.md`, audit pending. Item 6.2 is sourced, statement read
+in full; its proof was checked by no run. Item 3.4 is no longer a condition.]
 
 **(a) Decision.** The statement has this order of quantifiers. For every $k_0\ge0$:
 - Let $H$ be an odd $(3k_0+2)$-meager hypergraph, let $M=M(H)$, and let $s$ be any
@@ -337,22 +376,49 @@ of FPC, defines the solution on $K_{=1}$. If $\chi\in C^{k_1}_{\infty\omega}$, t
 $\chi$ fails on the system $S_+$ built in (a) for $k_0=k_1+1$, that is over an odd
 $(3k_1+5)$-meager hypergraph. That system has exactly one solution.
 
+**(c) The sentence for FPC.** This is the sentence allowed by the T-07 audit
+(`ledger/2026-12-07-T-07-auditor-1.md`, Point 6). It is quoted with two changes, each
+marked [T-08]: the place of the direct proof now names the audit's Point 5 first, and
+the status of 6.1 is brought up to date.
+
+> Let FPC be fixed-point logic with counting as defined by Grädel and Otto (CSL 1992,
+> Def. 2.1) and Otto (*Bounded Variable Logics and Counting*, 1997, Defs 4.1–4.6). No FPC
+> sentence decides solvability on $K_{\le1}$, and no FPC formula $\chi(x)$ defines the
+> solution on $K_{=1}$. This follows from the $C^\omega_{\infty\omega}$ forms of U(a) and
+> U(b), because every FPC formula whose free variables are element variables is
+> equivalent on finite structures to a formula of $C^\omega_{\infty\omega}$ (Otto 1997,
+> Cor. 4.20, p. 108; proved directly in the T-07 audit, Point 5, and in T-07, Lemma 4.3,
+> ifp and lfp case [T-08: place of the direct proof]). The same holds for every variant
+> with inflationary fixed points, or least fixed points of monotone operators, whose
+> number ranges depend only on the size of the structure, for instance IFP+C as in
+> Dawar, Richerby, Rossman. Like the $C^\omega_{\infty\omega}$ form, the statement rests
+> on T-02 6.1 (derived; proof written out in T-08, audit pending [T-08]) and on
+> Gurevich–Shelah Thm 3.1 (sourced; proof unchecked).
+
+Partial fixed points are not covered (item 3.4).
+
 ## 6. Proof
 
-**6.1 Lemma 4.2, as used** [derived]. Let $M$ be a 2-multipede whose segment
-hypergraph is $k$-meager. Then no formula $\varphi(v)$ of $C^k_{\infty\omega}$ over
-$\{E,T\}$ distinguishes the two feet of any segment.
+**6.1 Lemma 4.2, as used** [derived; proof written out in T-08, audit pending]. Let
+$k\ge1$ and let $M$ be a 2-multipede whose segment hypergraph is $k$-meager. Then no
+formula $\varphi(v)$ of $C^k_{\infty\omega}$ over $\{E,T\}$ distinguishes the two feet
+of any segment. Here $C^k_{\infty\omega}$ has at most $k$ variables, $v$ counted, and
+all counting quantifiers; there are no constants; oddness is not assumed.
 
 This is journal Lemma 4.2 (J. Symbolic Logic 61 (1996), p. 559) under reading 1.5,
-with the segment constants not used. A formula over $\{E,T\}$ is a formula over
-$\Upsilon$.
-- Status. Derived from the journal proof (pp. 559–560), which uses only the segment
-  hypergraph: closures of segment sets, Lemma 2.4.2, Thm 2.4.1.
-- The second T-01 audit followed that proof step by step and found no gap
-  (`ledger/2026-12-07-T-01-auditor-2.md`, Evidence and defect 3).
-- This run did not re-read the proof [not verified].
-- The parameters are taken from the journal version: $k$ variables, counting $v$, and
+with the segment constants not used.
+- Proof: `notes/t/T-08-lemma-4-2-proof.md`, Lemma A, §§3–6. It follows the journal
+  proof (pp. 559–560) and proves every auxiliary statement it uses (Lemmas 2.4.1,
+  2.4.2, Thm 2.4.1, Claims 4.1, 4.2). The journal's Theorem 1.1 is replaced by a direct
+  induction (T-08, Proposition 6.1). Nothing is taken from the paper but definitions.
+- Meagerness is used only in Claim 4.2, for at most $k-1$ pebbled segments; every
+  dense set refuted has at most $2k$ segments (T-08 §7).
+- The second T-01 audit and the T-03 audit had followed the journal proof and found no
+  gap. T-08 §8 lists nine slips or omissions of the print; none is a gap.
+- The parameters are those of the journal version: $k$ variables, counting $v$, and
   $k$-meager. The arXiv text states a different and trivially true lemma (sheet §4).
+- Small cases: `checks/T-08_lemma42_check.py` (T-08 §10). They cannot test the case
+  $k=3k_0+2\ge5$ that 6.3 uses.
 
 **6.2 Existence** [sourced: same paper, Thm 3.1, p. 556, statement read in full text
 by the T-01 runs; the probabilistic proof was not checked by any run]. For all $l\ge2$
@@ -592,13 +658,38 @@ The cases are at most 2-meager. They cannot test the proposition (6.6).
 
 ## 9. Not verified
 
-- 3.4: FPC $\subseteq C^\omega_{\infty\omega}$ is stated in two secondary sources. No
-  proof was read, and the primary source (Otto 1997) has no open copy known to this run.
-- 6.1: journal Lemma 4.2 under reading 1.5 was not re-read in this run. It rests on the
-  second T-01 audit. It is derived, not sourced.
+- 3.4 [updated in T-08]: no longer open. Sourced (Otto 1997, Cor. 4.20, read depth
+  sections; its proof is a two-line corollary of sketched lemmas) and proved directly
+  by the T-07 audit, Point 5, for inflationary and monotone least fixed points with
+  number ranges fixed by the size of the structure. Not covered: partial fixed points,
+  structure-dependent bounds. The T-08 run did not re-read Otto or the direct proof; it
+  relies on the T-07 audit [not verified in T-08].
+- 6.1 [updated in T-08]: derived. The proof is written out in
+  `notes/t/T-08-lemma-4-2-proof.md` and is not yet audited. Reading 1.5 is a
+  convention of the repository, not a statement of the paper.
 - 6.2: the probabilistic proof of Thm 3.1 was checked by no run.
 - 7.2–7.4: v8 p. 4, v8 pp. 29–30, v1 pp. 29 and 32 and PRSSW p. 28 were read in the
   text layer only. v1 pp. 30–31 and v8 pp. 31–32 were also read as page images. The identifiers of 7.1 were taken from the T-05
   audit and not resolved again. The LICS 2020 and J. ACM versions were not read.
 - 7.3: v8 Lemmas 4.17 and 4.22 were not compared with their sources.
 - 7.5: taken from a note that failed its audit.
+
+## 10. Changes in the T-08 run (7 Dec 2026)
+
+Not yet audited. Locations are section items; line numbers are those after the edit.
+
+| # | Location | Change | Basis |
+| --- | --- | --- | --- |
+| 1 | header, ll. 3–5 | records the T-03 audit and points to this section | T-03 audit |
+| 2 | Summary, ll. 15–25 | status line rewritten: both forms rest on 6.1 and 6.2 only; 3.4 is no longer a condition | T-03 audit, defect 9; T-07 audit, Point 6 |
+| 3 | 1.9, FPC bullet | FPC defined by reference: Grädel–Otto Def. 2.1, Otto Defs 4.1–4.6, with DOIs | T-03 audit, defect 4; T-07 audit, follow-up |
+| 4 | 3.4, head and last paragraph | status now sourced (Otto 1997, Cor. 4.20) and proved (T-07 audit, Point 5); statement, scope (inflationary and monotone least fixed points; not partial fixed points, not structure-dependent bounds), uses; the old record kept below as "earlier record" | T-07 audit, Points 1, 3, 5, defects 1, 2 |
+| 5 | §5, status line of Proposition U | proved for $C^\omega_{\infty\omega}$ and FPC, conditional on 6.1 and 6.2, as ruled by the T-03 and T-07 audits; 6.1 derived with its proof in T-08, audit pending | T-03 audit, status table; T-07 audit, status table |
+| 6 | §5, new item (c) | the FPC sentence of the T-07 audit, Point 6, quoted with two marked updates: the place of the direct proof, and the status of 6.1 | T-07 audit, Point 6 |
+| 7 | 6.1 | statement with exact parameters; status "derived; proof written out in T-08, audit pending"; pointers to T-08 §§3–8 and to the check | this run |
+| 8 | §9, bullets 3.4 and 6.1 | brought up to date | items 4 and 7 |
+| 9 | §10 | this list | |
+
+Items 6.3 (step 7) and 6.4 still cite 3.4. They are unchanged, since 3.4 now carries the
+inclusion they need. The other minor defects of the T-03 audit (1–3, 5–8) were outside
+this issue and were not touched.

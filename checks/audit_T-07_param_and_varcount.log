@@ -1,0 +1,13 @@
+A1 slice-wise pfp: {0: [], 1: [0, 1]}
+A1 combined pfp slices: {0: [], 1: []}
+PASS A1 pfp parameter elimination fails on ({0,1},E={(0,0)}), z=1
+PASS A1 control: ifp slices agree
+A2 2000 random cases: ifp mismatches 0, lfp mismatches 0, pfp mismatches 550
+PASS A2 ifp slice-wise always
+PASS A2 lfp (monotone) slice-wise always
+PASS A2 pfp slice-wise fails in some cases
+B C6 vs 2C3: C2-equivalent True; sigma on C6 True, on 2C3 False
+PASS B sigma (2 variables) separates two C2-equivalent graphs of size 6
+PASS B control: refinement separates P3 from C3
+PASS B mutation: C6 vs C6 gives no separation
+TOTAL FAILURES 0

@@ -1,0 +1,49 @@
+T-08 check of Lemma 4.2 (segment-hypergraph reading), seed 20261207
+python 3.15.2
+
+== Part R/S, positive cases: hypergraphs with meagerness >= k ==
+
+-- graph-built m=7 #0: 11 segments, 7 hyperedges, meagerness 3, odd False, rigid segments [10]
+   standard, R k=3: 1799 classes of 3-tuples after 4 rounds; feet C^3-equivalent for 11 of 11 segments; distinguished: []; rigid segments covered: 1 (0.2s)
+   standard, S k=3: 1496 regular maps tried, 1496 safe, Claim 4.1 non-unique 0, invariant failures 0 (14.4s)
+   random twist, R k=3: 1799 classes of 3-tuples after 4 rounds; feet C^3-equivalent for 11 of 11 segments; distinguished: []; rigid segments covered: 1 (0.1s)
+   random twist, S k=3: 1496 regular maps tried, 1496 safe, Claim 4.1 non-unique 0, invariant failures 0 (12.2s)
+
+-- graph-built m=7 #1: 11 segments, 7 hyperedges, meagerness 3, odd False, rigid segments [10]
+   standard, R k=3: 1799 classes of 3-tuples after 4 rounds; feet C^3-equivalent for 11 of 11 segments; distinguished: []; rigid segments covered: 1 (0.1s)
+   standard, S k=3: 1496 regular maps tried, 1496 safe, Claim 4.1 non-unique 0, invariant failures 0 (13.0s)
+   random twist, R k=3: 1799 classes of 3-tuples after 4 rounds; feet C^3-equivalent for 11 of 11 segments; distinguished: []; rigid segments covered: 1 (0.2s)
+   random twist, S k=3: 1496 regular maps tried, 1496 safe, Claim 4.1 non-unique 0, invariant failures 0 (14.1s)
+
+-- graph-built m=9 #0: 14 segments, 9 hyperedges, meagerness 3, odd False, rigid segments [13]
+   standard, R k=3: 6123 classes of 3-tuples after 5 rounds; feet C^3-equivalent for 14 of 14 segments; distinguished: []; rigid segments covered: 1 (0.6s)
+   standard, S k=3: 2429 regular maps tried, 2429 safe, Claim 4.1 non-unique 0, invariant failures 0 (25.6s)
+   random twist, R k=3: 6123 classes of 3-tuples after 5 rounds; feet C^3-equivalent for 14 of 14 segments; distinguished: []; rigid segments covered: 1 (0.4s)
+
+-- graph-built m=9 #1: 14 segments, 9 hyperedges, meagerness 3, odd False, rigid segments [13]
+   standard, R k=3: 6123 classes of 3-tuples after 5 rounds; feet C^3-equivalent for 14 of 14 segments; distinguished: []; rigid segments covered: 1 (0.4s)
+   standard, S k=3: 2429 regular maps tried, 2429 safe, Claim 4.1 non-unique 0, invariant failures 0 (23.5s)
+   random twist, R k=3: 6123 classes of 3-tuples after 5 rounds; feet C^3-equivalent for 14 of 14 segments; distinguished: []; rigid segments covered: 1 (0.3s)
+
+-- graph-built m=11 girth>=5: 17 segments, 11 hyperedges, meagerness 4, odd False, rigid segments [16]
+   standard, R k=3: 5620 classes of 3-tuples after 5 rounds; feet C^3-equivalent for 17 of 17 segments; distinguished: []; rigid segments covered: 1 (0.6s)
+   standard, S k=3: 3587 regular maps tried, 3587 safe, Claim 4.1 non-unique 0, invariant failures 0 (37.3s)
+   k=4 refinement skipped (size 51)
+   standard, S k=4: 400 regular maps tried, 398 safe, Claim 4.1 non-unique 0, invariant failures 0 (13.9s)
+   random twist, R k=3: 5620 classes of 3-tuples after 5 rounds; feet C^3-equivalent for 17 of 17 segments; distinguished: []; rigid segments covered: 1 (0.6s)
+
+== Part M, non-meager cases (the tests must be able to fail) ==
+-- K_4^(3): meagerness 1, odd True; C^3 distinguishes the feet of 0 of 4 segments; C^4 distinguishes the feet of 4 of 4 segments; S k=3: 98 safe maps, invariant failures 20
+-- random odd n=5 m=6: meagerness 1, odd True; C^3 distinguishes the feet of 0 of 5 segments; C^4 distinguishes the feet of 5 of 5 segments; S k=3: 161 safe maps, invariant failures 41
+-- random odd n=6 m=7: meagerness 1, odd True; C^3 distinguishes the feet of 0 of 6 segments; C^4 distinguishes the feet of 6 of 6 segments; S k=3: 233 safe maps, invariant failures 62
+-- random odd n=6 m=8: meagerness 1, odd True; C^3 distinguishes the feet of 0 of 6 segments; C^4 distinguishes the feet of 6 of 6 segments; S k=3: 233 safe maps, invariant failures 62
+-- random odd n=7 m=8: meagerness 1, odd True; C^3 distinguishes the feet of 0 of 7 segments; C^4 distinguishes the feet of 7 of 7 segments; S k=3: 346 safe maps, invariant failures 115
+
+== Part M2, the positive cases one level up ==
+-- graph-built m=7 #0 (meagerness 3): C^4 distinguishes the feet of 0 of 11 segments []; S k=4 (sample of 400 maps): 398 safe, invariant failures 0 (31.9s)
+-- graph-built m=7 #1 (meagerness 3): C^4 distinguishes the feet of 0 of 11 segments []; S k=4 (sample of 400 maps): 395 safe, invariant failures 0 (39.6s)
+
+Lemma 4.3 filter: 2000 rejected flip sets checked literally; literal mismatches 0
+
+FAILURES in the positive cases (expected 0): 0
+elapsed 239.4s
