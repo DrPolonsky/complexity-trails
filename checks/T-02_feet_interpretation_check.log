@@ -1,0 +1,16 @@
+== C1-C4 on 40 odd hypergraphs (first: Z_9 example of arXiv 2002.09451v1, Ex. 4.7) ==
+Z_9 example odd: True ; segments per case: [4, 5, 6, 7, 8, 9]
+C1 multipede axioms (Defs 4.1-4.3) failures: 0
+C2 variable tuples = feet failures: 0
+C3 solutions of I_0(M) = orientations = {standard} failures: 0
+C4 self-reduction, feet tested: 458 failures: 0
+== C5: I_0(M) has at most one solution iff H odd (random, odd and non-odd) ==
+C5 cases 150, odd among them 69 agreements 150 failures 0
+== C6: BPR v1 Def 4.8 / Prop 4.10 proof: transposition is an isomorphism, A'x=b' solvable ==
+C6 (hypergraph, segment) pairs: 229 failures: 0
+== C7: BR v8 proof of Prop 4.21: G(A_i') vs I(M,(s,0)), I(M,(s,1)) under z = x+1 ==
+C7 cases: 40 failures: 0
+== M: mutation of Occ (third slot of a slave tuple forgotten) ==
+M mutated runs: 10, runs where C3 fails (expected > 0): 10
+== Meagerness of the cases (Section 6.6) ==
+largest l with H l-meager, per case: max 2 ; counts {1: 39, 2: 1}
