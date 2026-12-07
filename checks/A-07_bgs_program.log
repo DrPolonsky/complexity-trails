@@ -1,0 +1,6 @@
+A-07 BGS-program run (E1 convention, input (U,R) only)
+n  N  charges  correct  agree_with_auditor2  steps  5n+ceil(log2(n-1))+15  active  active/N^2  join_pairs  join_formula  TheUnique_fail
+3  56  8  8/8  8/8  31  31  489  0.1559  486  486  0
+4  192  4  4/4  4/4  37  37  2259  0.0613  5832  5832  0
+5  672  2  2/2  2/2  42  42  10103  0.0224  65610  65610  0
+6  2432  2  2/2  2/2  48  48  44413  0.0075  708588  708588  0
