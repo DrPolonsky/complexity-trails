@@ -14,7 +14,7 @@ Every hand-in goes to `ledger/` in the format of `ledger/README.md`.
 | T-02 | Write Proposition U in full | Definitions, the feet-system as an interpretation with its dimension and variable count, the self-reduction, the proof, the exact relation of $k$ to meagerness | T-01 | audited-pass by T-03 (nine minor defects) |
 | T-03 | Audit T-02 | Verdict with reasons; a recomputation with independent code | T-02 | handed-in: pass. By the chair's note, not audited again |
 | T-04 | The twist note | Classification of CFI graphs and the cohomological form, both with proofs; local triviality; comparison with the 1992 paper read in full; Q9 | | audited-pass on the second audit: its theorems are proved (six minor defects, listed in `2026-12-07-T-04-auditor-2.md`) |
-| T-05 | Novelty search for E1 and Proposition U | Search terms, sources opened, what each says; Holm's thesis, Grädel and Pakusa 2019, Dawar and others 2013 | | stuck (two fails; each time an auditor found a nearer source). Chair's ruling `2026-12-07-T-05-chair-1.md`: the note with its two audits is the evidence; narrow third attempt (run 62) |
+| T-05 | Novelty search for E1 and Proposition U | Search terms, sources opened, what each says; Holm's thesis, Grädel and Pakusa 2019, Dawar and others 2013 | | stuck (two fails; each time an auditor found a nearer source). Chair's ruling `2026-12-07-T-05-chair-1.md`: the note with its two audits is the evidence; narrow third attempt handed in (run 62); third audit of the diff running (run 63) |
 | T-06 | The kernel and cokernel table beyond the two-element field | A conjectured table for $\mathbb{Z}_p$, $\mathbb{Z}_{p^k}$, finite abelian groups, with evidence; the place of Lichter 2023 | T-04 | open |
 
 ## Team H: hypercubes
@@ -187,7 +187,8 @@ Builder, scout, formalizer and auditor runs count. Hand-ins are in `ledger/`.
 | 59 | H-02 | auditor, second audit | | running |
 | 60 | A-07 | builder | | running |
 | 61 | A-08 | scout | | running |
-| 62 | T-05 | scout, third run | | narrow third attempt by the chair's ruling; running |
+| 62 | T-05 | scout, third run | `2026-12-07-T-05-scout-3.md` | the folklore lemma placed: local triviality follows from it in one line; six minor defects corrected |
+| 63 | T-05 | auditor, third audit (the diff only) | | running |
 | 58 | A-06 | builder, second run | `2026-12-07-A-06-builder-2.md` | eight defects corrected; without the support bound only the sensitivity items of four theorems are lost |
 
 The window reset at 06:40. Runs 37, 42 to 51 were resumed from their saved state at
