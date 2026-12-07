@@ -63,7 +63,7 @@ Every hand-in goes to `ledger/` in the format of `ledger/README.md`.
 | Z-03 | The hiding cluster | Entries from Ilango 2025, Ilango ECCC TR25-190, Krajíček 2026, Krajíček arXiv 2604.04830, Rudich 1997, Ren, Wang, Zhong 2026; a search for the announced refutation of the scaled-down Rice conjecture | Z-01 | open |
 | Z-04 | The affine exception | Where linear algebra defeats a structural obstruction: FPC, bounded width, resolution, sums of squares, the overlap gap; a test of T8 (Q10) | Z-01 | audited-fail (1) (run 128); reworked (run 142); second audit running (run 150) |
 | Z-05 | Positioning | A memo against "Structure and Power" (Abramsky 2022) and game comonads | Z-01 | open |
-| Z-06 | Bridges for unrestricted Boolean code | The table of `STATE.md` E9 verified from the sources | Z-01 | audited-fail (1) (run 129); rework running (run 145) |
+| Z-06 | Bridges for unrestricted Boolean code | The table of `STATE.md` E9 verified from the sources | Z-01 | audited-fail (1) (run 129); reworked (run 145); second audit running (run 152) |
 
 ## Follow-up issues
 
@@ -367,7 +367,8 @@ cannot see the meter, and this window had begun at 11:40. Runs 84, 85, 88, 91 an
 | 142 | Z-04 | scout, second run | `2026-12-07-Z-04-scout-2.md` | reworked: T8 confirmed so far with one narrowing (decision problems only) and is in print in substance (Bodirsky and Rydval v8, p. 2; Pakusa's dissertation, pp. 69, 73); the unrefereed claims of 2026 added as claims, each hard pair a twist over an abelian group; the overlap gap stated in one direction. Second audit running (run 150) |
 | 150 | Z-04 | auditor, second audit | `2026-12-07-Z-04-auditor-2.md` | running |
 | 129 | Z-06 | auditor | `2026-12-07-Z-06-auditor-1.md` | fail on five major defects: three of the scout's corrections to row 1 are themselves wrong (the lemma allows linear dimension; the limit is stated in the source; the cited limit covers gadget compositions only); row 8 misses that amortized size vanishes with fan-out; one oracle test is answered in a held source. The corrections to rows 3 and 4 stand. Row 2 partly verified from the 1982 journal text. Two of the audit's own points rest on unaudited derivations. Rework running (run 145) |
-| 145 | Z-06 | scout, second run | `2026-12-07-Z-06-scout-2.md` | running |
+| 145 | Z-06 | scout, second run | `2026-12-07-Z-06-scout-2.md` | reworked: all thirteen defects accepted; the auditor's two derivations checked step by step and agreed; a new entry B-037 from Karp and Lipton 1982, Thm 6.1; the proposed table of E9 now matches the auditor's in substance. Second audit running (run 152) |
+| 152 | Z-06 | auditor, second audit | `2026-12-07-Z-06-auditor-2.md` | running |
 | 130 | S-06 | auditor | `2026-12-07-S-06-auditor-1.md` | fail: no nearer source, but the comparison is wrong: with the identity as obfuscator and a deterministic extensional functional, the argument of Boyle, Chung, Pass, section 6.1, gives the lemma in a few lines with $n+2$ calls. **The splicing lemma is in print in substance.** An older use of the same search in another setting: Rivest and Schapire 1993, section 4.5. Rework running (run 140) |
 | 140 | S-06 | scout, second run | `2026-12-07-S-06-scout-2.md` | reworked: the specialization written out in nine steps and confirmed by an own script; the deterministic form adds only the absence of a bound on differing inputs and an exact call count; the same search read in Rivest and Schapire 1993; texts proposed for E8 and B-004. Second audit running (run 146) |
 | 146 | S-06 | auditor, second audit | `2026-12-07-S-06-auditor-2.md` | running |
