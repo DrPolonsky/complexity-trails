@@ -1,0 +1,5 @@
+
+Brute-force automorphism count of the bare input, n=3
+ parity 0: |Aut| = 1536, expected 2^(|E|-|V|+1) * 2^n n! = 1536
+ parity 1: |Aut| = 1536, expected 2^(|E|-|V|+1) * 2^n n! = 1536
+python3 -I audit_A-12_independent.py aut3  3.19s user 0.06s system 94% cpu 3.434 total
