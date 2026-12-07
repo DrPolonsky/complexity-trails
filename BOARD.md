@@ -49,7 +49,7 @@ Every hand-in goes to `ledger/` in the format of `ledger/README.md`.
 
 | ID | Issue | The hand-in must contain | Needs | Status |
 | --- | --- | --- | --- | --- |
-| L-01 | Initialize the Lean project | Current Lean 4 and mathlib; a reading of Complexitylib's code and a decision on depending on it; a passing build | | audited-fail (1): two wrong statements, the build itself confirmed; rework running (run 32) |
+| L-01 | Initialize the Lean project | Current Lean 4 and mathlib; a reading of Complexitylib's code and a decision on depending on it; a passing build | | audited-fail (1); reworked (run 32); second audit running (run 36) |
 | L-02 | The graded interface L0 | A statement file: codes with cost, semantics, the record of a bridge | L-01 | open |
 | L-03 | Library step L1 | Statements for the boundary map, the cycle space, the CFI graph, the classification; then proofs | L-01, T-04 | open |
 | L-04 | Library step L2 | Statements for contexts, the solution functor, the no-selector lemma; then proofs | L-01, S-01 | open |
@@ -143,10 +143,11 @@ Builder, scout, formalizer and auditor runs count. Hand-ins are in `ledger/`.
 | 29 | T-05 | auditor | | running |
 | 30 | S-05 | auditor | | running |
 | 31 | T-01 | auditor, second audit | | running |
-| 32 | L-01 | formalizer, second run | | rework after the failed audit; applies names and licence; running |
+| 32 | L-01 | formalizer, second run | `2026-12-07-L-01-formalizer-2.md` | nine defects corrected; names and licence applied; clean build; second audit pending |
 | 33 | Z-01 | auditor, second audit | | running |
 | 34 | A-01 | auditor, second audit (the proofs of part 3) | | running |
 | 35 | H-05 | builder | | running |
+| 36 | L-01 | auditor, second audit | | running |
 
 Runs 7 to 10, 12 to 14 were cut off by the five-hour usage window at about 01:12 and
 resumed from their saved state at 01:42.
