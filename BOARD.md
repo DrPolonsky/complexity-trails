@@ -271,4 +271,5 @@ resumed from their saved state at 01:42.
 | 99 | H-08 | auditor | `2026-12-07-H-08-auditor-1.md` | running |
 | 93 | H-09 | scout | `2026-12-07-H-09-scout-1.md` | sourced and derived: the supplied Pálfy paper is not the one cited and cannot replace it; Babai, Cameron, Pálfy 1982 not read (the publisher refuses scripts); the book reports it with another hypothesis and bound than the paper's Lemma 89; replacements for every outside input written from Dixon and Mortimer, Thms 5.2A, 3.3B, 5.3A, 5.6A. Audit running (run 98) |
 | 98 | H-09 | auditor | `2026-12-07-H-09-auditor-1.md` | running |
-| 94 | A-08 | scout, fourth run (the two dissertations) | `2026-12-07-A-08-scout-4.md` | running |
+| 94 | A-08 | scout, fourth run (the two dissertations) | `2026-12-07-A-08-scout-4.md` | sourced: in the journal paper and the two dissertations no theorem covers unordered hypercubes (the degree condition fails; the others need a preorder in the input); nearest devices named with their differences; open problem stated there for general and for cubic graphs; two items seen in a listing and not opened. Audit running (run 100) |
+| 100 | A-08 | auditor, third audit (section 10) | `2026-12-07-A-08-auditor-3.md` | running |
