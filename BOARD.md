@@ -61,7 +61,7 @@ Every hand-in goes to `ledger/` in the format of `ledger/README.md`.
 | Z-01 | Catalogue setup | The template tested on three bridges: XOR-SAT against FPC, Smale 1987, the splicing lemma | | stuck (two fails; the second on B-003 only). Template accepted. Chair's ruling `2026-12-07-Z-01-chair-2.md`: narrow third attempt handed in (run 51); audited-pass on the third audit (run 89; eight minor defects, corrections owed) |
 | Z-02 | The symmetry cluster | Entries from Anderson and Dawar 2016 and Dawar and Wilsenach 2020, read in full | Z-01 | audited-pass (run 127); corrected (run 143) |
 | Z-03 | The hiding cluster | Entries from Ilango 2025, Ilango ECCC TR25-190, Krajíček 2026, Krajíček arXiv 2604.04830, Rudich 1997, Ren, Wang, Zhong 2026; a search for the announced refutation of the scaled-down Rice conjecture | Z-01 | open |
-| Z-04 | The affine exception | Where linear algebra defeats a structural obstruction: FPC, bounded width, resolution, sums of squares, the overlap gap; a test of T8 (Q10) | Z-01 | audited-fail (1) (run 128); rework running (run 142) |
+| Z-04 | The affine exception | Where linear algebra defeats a structural obstruction: FPC, bounded width, resolution, sums of squares, the overlap gap; a test of T8 (Q10) | Z-01 | audited-fail (1) (run 128); reworked (run 142); second audit running (run 150) |
 | Z-05 | Positioning | A memo against "Structure and Power" (Abramsky 2022) and game comonads | Z-01 | open |
 | Z-06 | Bridges for unrestricted Boolean code | The table of `STATE.md` E9 verified from the sources | Z-01 | audited-fail (1) (run 129); rework running (run 145) |
 
@@ -168,6 +168,11 @@ The first four runs are T-01, H-01, A-01 and Z-01.
   Lemma 4.2 read for the segment hypergraph, which two audits followed in the journal
   but which is not written out here. T-08 writes it out. When T-08 passes its audit the
   chair rules Proposition U proved, on one sourced theorem.
+- **Ruling on unrefereed claims, 7 Dec.** A text that is not refereed by people and not
+  checked here is recorded as a claim, with its standing as the source gives it. It is
+  not a proved bound for the purposes of the hypotheses T1 to T8 and changes no status.
+  This holds for the two preprints of September 2026 on choiceless polynomial time and
+  for the Zenodo deposits of 2026.
 - **Second ruling on A-07, 7 Dec.** "Proved" is suspended until the gluing lemma is
   written out and audited: `ledger/2026-12-07-A-07-chair-2.md`. No error was found. A
   ruling of "proved" must name, for every lemma the proof cites, where it is proved.
@@ -358,7 +363,8 @@ cannot see the meter, and this window had begun at 11:40. Runs 84, 85, 88, 91 an
 | 143 | Z-02 | scout, second run (corrections) | `2026-12-07-Z-02-scout-2.md` | all twelve defects corrected; under the reworded T3 neither entry is a refuter; four slips in the two sources recorded with the audit's computations. Not audited again (corrections after a pass) |
 | 128 | Z-04 | auditor | `2026-12-07-Z-04-auditor-1.md` | fail on three major defects; every sourced statement matches its source and no refuter of T8 was found. Defects: unrefereed preprints of September 2026 that claim a problem in polynomial time not definable in choiceless polynomial time with counting are missed, though one is recorded in `notes/a/A-08-novelty-search.md` 2.8, so three sentences of the note are false as of today; the printed form of T8 (Bodirsky and Rydval; Pakusa's dissertation) is not cited; "fails exactly when" is overstated for the overlap gap. Rework running (run 142) |
 | 141 | A-13 | scout | `2026-12-07-A-13-scout-1.md` | running |
-| 142 | Z-04 | scout, second run | `2026-12-07-Z-04-scout-2.md` | running |
+| 142 | Z-04 | scout, second run | `2026-12-07-Z-04-scout-2.md` | reworked: T8 confirmed so far with one narrowing (decision problems only) and is in print in substance (Bodirsky and Rydval v8, p. 2; Pakusa's dissertation, pp. 69, 73); the unrefereed claims of 2026 added as claims, each hard pair a twist over an abelian group; the overlap gap stated in one direction. Second audit running (run 150) |
+| 150 | Z-04 | auditor, second audit | `2026-12-07-Z-04-auditor-2.md` | running |
 | 129 | Z-06 | auditor | `2026-12-07-Z-06-auditor-1.md` | fail on five major defects: three of the scout's corrections to row 1 are themselves wrong (the lemma allows linear dimension; the limit is stated in the source; the cited limit covers gadget compositions only); row 8 misses that amortized size vanishes with fan-out; one oracle test is answered in a held source. The corrections to rows 3 and 4 stand. Row 2 partly verified from the 1982 journal text. Two of the audit's own points rest on unaudited derivations. Rework running (run 145) |
 | 145 | Z-06 | scout, second run | `2026-12-07-Z-06-scout-2.md` | running |
 | 130 | S-06 | auditor | `2026-12-07-S-06-auditor-1.md` | fail: no nearer source, but the comparison is wrong: with the identity as obfuscator and a deterministic extensional functional, the argument of Boyle, Chung, Pass, section 6.1, gives the lemma in a few lines with $n+2$ calls. **The splicing lemma is in print in substance.** An older use of the same search in another setting: Rivest and Schapire 1993, section 4.5. Rework running (run 140) |
