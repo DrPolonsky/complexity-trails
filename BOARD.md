@@ -22,9 +22,9 @@ Every hand-in goes to `ledger/` in the format of `ledger/README.md`.
 | ID | Issue | The hand-in must contain | Needs | Status |
 | --- | --- | --- | --- | --- |
 | H-01 | Read Pago 2023 in full | Statement sheet: Defs 6, 8, 9, 17, 19; Thms 1, 2, 31, 67, 75; the open questions with their dependencies | | audited-pass; sheet corrected in run 18 |
-| H-02 | Subgroups of small index in the symmetric and hyperoctahedral groups | Precise statements with sources; what a polynomial orbit allows over $Q_n$ | H-01 | audited-fail (1); reworked (run 53); second audit running (run 59) |
+| H-02 | Subgroups of small index in the symmetric and hyperoctahedral groups | Precise statements with sources; what a polynomial orbit allows over $Q_n$ | H-01 | audited-pass on the second audit: parts 1 and 2 sourced, part 3 stays derived (eight minor defects, listed in `2026-12-07-H-02-auditor-2.md`) |
 | H-03 | Computation over small hypercubes | For $n\le 5$: orbits of vectors of the edge space, invariant subspaces, fan-in dimension of symmetric XOR-circuits; script and log in `checks/` | H-01 | audited-pass on the second audit: computed, confirmed by two independent codes (seven minor defects, listed in `2026-12-07-H-03-auditor-2.md`) |
-| H-04 | Rank the open questions | A proposal for gate 1 with reasons | H-01 to H-03 | open |
+| H-04 | Rank the open questions | A proposal for gate 1 with reasons | H-01 to H-03 | running |
 
 ## Team A: algorithms
 
@@ -184,11 +184,12 @@ Builder, scout, formalizer and auditor runs count. Hand-ins are in `ledger/`.
 | 55 | H-03 | auditor, second audit | `2026-12-07-H-03-auditor-2.md` | pass, seven minor defects; the count recounted by a second code; no confirmed number changed |
 | 56 | T-03 | auditor (the audit of T-02) | `2026-12-07-T-03-auditor-1.md` | pass, nine minor defects: Proposition U stands for $C^\omega_{\infty\omega}$; the form for fixed-point logic with counting is conditional on an inclusion not read in a primary source; independent code confirms the interpretation and the count $3k_0+2$ |
 | 57 | T-05 | auditor, second audit | `2026-12-07-T-05-auditor-2.md` | fail: local triviality is in print as folklore for 2-connected graphs, missed by the note; the part on Proposition U matches the sources; the gap in the first version's proof is real |
-| 59 | H-02 | auditor, second audit | | running |
+| 59 | H-02 | auditor, second audit | `2026-12-07-H-02-auditor-2.md` | pass, eight minor defects: the classical theorem reaches about $N^{1/2}$; above it only Pago's Lemma 74 and Thm 75 apply; one quotation in the literature omits an exception, shown by enumeration |
 | 60 | A-07 | builder | | running |
 | 61 | A-08 | scout | | running |
 | 62 | T-05 | scout, third run | `2026-12-07-T-05-scout-3.md` | the folklore lemma placed: local triviality follows from it in one line; six minor defects corrected |
 | 63 | T-05 | auditor, third audit (the diff only) | | running |
+| 64 | H-04 | builder | | running |
 | 58 | A-06 | builder, second run | `2026-12-07-A-06-builder-2.md` | eight defects corrected; without the support bound only the sensitivity items of four theorems are lost |
 
 The window reset at 06:40. Runs 37, 42 to 51 were resumed from their saved state at
