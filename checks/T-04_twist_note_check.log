@@ -1,0 +1,19 @@
+connected base graphs with 2..5 vertices, up to isomorphism: 30
+
+== A. Isomorphisms over G (colour = fibre of pi): count against 2^(|E|-|V|+1) or 0 ==
+pairs (G, t, t') tested: 1576; all counts equal 2^(cycle rank) or 0 as predicted: True; largest count 64
+
+== B. Uncoloured graphs: is G^0 isomorphic to G^(delta_v) as a plain graph? ==
+budget exceeded: 5 [(0, 1), (0, 2), (0, 3), (0, 4), (1, 2), (1, 3), (1, 4), (2, 3), (2, 4), (3, 4)] twist at 0
+budget exceeded: 5 [(0, 1), (0, 2), (0, 3), (0, 4), (1, 2), (1, 3), (1, 4), (2, 3), (2, 4), (3, 4)] twist at 1
+budget exceeded: 5 [(0, 1), (0, 2), (0, 3), (0, 4), (1, 2), (1, 3), (1, 4), (2, 3), (2, 4), (3, 4)] twist at 2
+budget exceeded: 5 [(0, 1), (0, 2), (0, 3), (0, 4), (1, 2), (1, 3), (1, 4), (2, 3), (2, 4), (3, 4)] twist at 3
+budget exceeded: 5 [(0, 1), (0, 2), (0, 3), (0, 4), (1, 2), (1, 3), (1, 4), (2, 3), (2, 4), (3, 4)] twist at 4
+(G, v) pairs: plain-isomorphic 0, not isomorphic 132, undecided 5
+
+== C. Q9: Z_2-extendability of local sections on the cover {X_v} ==
+base graphs: 34 (all connected graphs on 2..5 vertices, and K4, K33, Q3, Petersen)
+twisted (sum t = 1): local sections tested 548; Z_2-extendable 0  (Theorem 5.3 predicts 0)
+untwisted (sum t = 0): local sections tested 548; Z_2-extendable iff genuinely extendable: 548/548
+   Z_2-extendable but not genuinely: 0;  genuinely but not Z_2-extendable: 0
+   restricted to base graphs of minimum degree >= 2: agreement 390/390
