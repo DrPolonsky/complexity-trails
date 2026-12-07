@@ -24,7 +24,7 @@ Every hand-in goes to `ledger/` in the format of `ledger/README.md`.
 | H-01 | Read Pago 2023 in full | Statement sheet: Defs 6, 8, 9, 17, 19; Thms 1, 2, 31, 67, 75; the open questions with their dependencies | | audited-pass; sheet corrected in run 18 |
 | H-02 | Subgroups of small index in the symmetric and hyperoctahedral groups | Precise statements with sources; what a polynomial orbit allows over $Q_n$ | H-01 | audited-pass on the second audit: parts 1 and 2 sourced, part 3 stays derived (eight minor defects, listed in `2026-12-07-H-02-auditor-2.md`) |
 | H-03 | Computation over small hypercubes | For $n\le 5$: orbits of vectors of the edge space, invariant subspaces, fan-in dimension of symmetric XOR-circuits; script and log in `checks/` | H-01 | audited-pass on the second audit: computed, confirmed by two independent codes (seven minor defects, listed in `2026-12-07-H-03-auditor-2.md`) |
-| H-04 | Rank the open questions | A proposal for gate 1 with reasons | H-01 to H-03 | running |
+| H-04 | Rank the open questions | A proposal for gate 1 with reasons | H-01 to H-03 | handed-in; audit running (run 67) |
 
 ## Team A: algorithms
 
@@ -189,9 +189,10 @@ Builder, scout, formalizer and auditor runs count. Hand-ins are in `ledger/`.
 | 61 | A-08 | scout | `2026-12-07-A-08-scout-1.md` | sourced: the literature states the question as open and gives beliefs that it is hard; no source found for the result or the construction after the listed searches; audit pending |
 | 62 | T-05 | scout, third run | `2026-12-07-T-05-scout-3.md` | the folklore lemma placed: local triviality follows from it in one line; six minor defects corrected |
 | 63 | T-05 | auditor, third audit (the diff only) | `2026-12-07-T-05-auditor-3.md` | pass, seven minor defects: the lemma reported correctly; both one-line derivations of local triviality hold |
-| 64 | H-04 | builder | | running |
+| 64 | H-04 | builder | `2026-12-07-H-04-builder-1.md` | derived: a ranking in two cases; recommends the question on symmetric bases, tested first on the objects of A-04; audit pending |
 | 65 | A-08 | auditor | | running |
 | 66 | L-06 | formalizer | | running: statements |
+| 67 | H-04 | auditor | | running |
 | 58 | A-06 | builder, second run | `2026-12-07-A-06-builder-2.md` | eight defects corrected; without the support bound only the sensitivity items of four theorems are lost |
 
 The window reset at 06:40. Runs 37, 42 to 51 were resumed from their saved state at
