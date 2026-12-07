@@ -14,7 +14,7 @@ Every hand-in goes to `ledger/` in the format of `ledger/README.md`.
 | T-02 | Write Proposition U in full | Definitions, the feet-system as an interpretation with its dimension and variable count, the self-reduction, the proof, the exact relation of $k$ to meagerness | T-01 | handed-in; its audit is T-03 |
 | T-03 | Audit T-02 | Verdict with reasons; a recomputation with independent code | T-02 | running |
 | T-04 | The twist note | Classification of CFI graphs and the cohomological form, both with proofs; local triviality; comparison with the 1992 paper read in full; Q9 | | audited-fail (1); reworked (run 45); second audit running (run 54) |
-| T-05 | Novelty search for E1 and Proposition U | Search terms, sources opened, what each says; Holm's thesis, Grädel and Pakusa 2019, Dawar and others 2013 | | audited-fail (1); rework running (run 46); defects in `2026-12-07-T-05-auditor-1.md` |
+| T-05 | Novelty search for E1 and Proposition U | Search terms, sources opened, what each says; Holm's thesis, Grädel and Pakusa 2019, Dawar and others 2013 | | audited-fail (1); reworked (run 46); second audit running (run 57) |
 | T-06 | The kernel and cokernel table beyond the two-element field | A conjectured table for $\mathbb{Z}_p$, $\mathbb{Z}_{p^k}$, finite abelian groups, with evidence; the place of Lichter 2023 | T-04 | open |
 
 ## Team H: hypercubes
@@ -50,7 +50,7 @@ Every hand-in goes to `ledger/` in the format of `ledger/README.md`.
 | ID | Issue | The hand-in must contain | Needs | Status |
 | --- | --- | --- | --- | --- |
 | L-01 | Initialize the Lean project | Current Lean 4 and mathlib; a reading of Complexitylib's code and a decision on depending on it; a passing build | | stuck (two fails; the second on one sentence). Chair's ruling `2026-12-07-L-01-chair-1.md`: third attempt folded into L-02 |
-| L-02 | The graded interface L0 | A statement file: codes with cost, semantics, the record of a bridge | L-01 | running |
+| L-02 | The graded interface L0 | A statement file: codes with cost, semantics, the record of a bridge | L-01 | handed-in: statements build, five proofs open; statement review held for the usage window |
 | L-03 | Library step L1 | Statements for the boundary map, the cycle space, the CFI graph, the classification; then proofs | L-01, T-04 | open |
 | L-04 | Library step L2 | Statements for contexts, the solution functor, the no-selector lemma; then proofs | L-01, S-01 | open |
 
@@ -168,8 +168,8 @@ Builder, scout, formalizer and auditor runs count. Hand-ins are in `ledger/`.
 | 43 | T-02 | builder | `2026-12-07-T-02-builder-1.md` | derived: both halves with proofs; a formula with $k_0$ variables needs a $(3k_0+2)$-meager hypergraph; the decision half is a corollary of a proposition in print; one inclusion sourced only at second hand |
 | 44 | S-05 | builder, second run | `2026-12-07-S-05-builder-2.md` | all thirteen defects answered; the hypothesis on names stated; second audit held |
 | 45 | T-04 | builder, second run | `2026-12-07-T-04-builder-2.md` | all eight defects answered; a new proposition and a new corollary with proofs; the 1992 paper read in full; second audit pending |
-| 46 | T-05 | scout, second run | | rework after the failed audit; running |
-| 47 | L-02 | formalizer | | running; first step is the third attempt on L-01 |
+| 46 | T-05 | scout, second run | `2026-12-07-T-05-scout-2.md` | the decision half of Proposition U is in print (later version of the paper); the first version's proof has a gap; no source found for the cohomological form of E1; second audit pending |
+| 47 | L-02 | formalizer | `2026-12-07-L-02-formalizer-1.md` | partial by design: statements written and building; step 0 done; statement review held |
 | 48 | H-05 | auditor | | running |
 | 49 | A-04 | auditor (proofs) | | running |
 | 50 | A-04 | auditor (independent implementation) | | running |
@@ -179,6 +179,7 @@ Builder, scout, formalizer and auditor runs count. Hand-ins are in `ledger/`.
 | 54 | T-04 | auditor, second audit | | running |
 | 55 | H-03 | auditor, second audit | | running |
 | 56 | T-03 | auditor (the audit of T-02) | | running |
+| 57 | T-05 | auditor, second audit | | running |
 
 The window reset at 06:40. Runs 37, 42 to 51 were resumed from their saved state at
 06:42.
