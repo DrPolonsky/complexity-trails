@@ -1,0 +1,33 @@
+# python3 -I checks/T-03_v1_prop410_check.py   (2026-12-07 06:56)
+Z9 example: odd=True, 2-meager (unordered count)=True, 2-meager (v1 Def 4.4 literal, ordered count)=False
+mutation: False
+hypergraphs: 31 (1 Z9 + 30 random odd, 4..8 segments); pairs (M1, g): 183
+def43                failures: 0
+def48                failures: 0
+sigma_iso            failures: 0
+id_not_iso           failures: 0
+iso_count            failures: 0
+obs411               failures: 0
+bprime_eq_Aeg        failures: 0
+Aprime_solvable      failures: 0
+A_doubled_solvable   failures: 0
+A0_trivial_kernel    failures: 0
+any_f_solvable       failures: 0
+total failures: 0
+
+# python3 -I checks/T-03_v1_prop410_check.py --mutate   (M2 wrong on one hyperedge not through g; the check must fail)
+Z9 example: odd=True, 2-meager (unordered count)=True, 2-meager (v1 Def 4.4 literal, ordered count)=False
+mutation: True
+hypergraphs: 31 (1 Z9 + 30 random odd, 4..8 segments); pairs (M1, g): 183
+def43                failures: 0
+def48                failures: 183
+sigma_iso            failures: 183
+id_not_iso           failures: 0
+iso_count            failures: 183
+obs411               failures: 0
+bprime_eq_Aeg        failures: 183
+Aprime_solvable      failures: 111
+A_doubled_solvable   failures: 111
+A0_trivial_kernel    failures: 0
+any_f_solvable       failures: 111
+total failures: 1065

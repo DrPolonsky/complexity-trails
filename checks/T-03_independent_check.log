@@ -1,0 +1,14 @@
+cases: 30 odd hypergraphs, segments [4, 5, 6, 7, 8, 9]
+A  multipede axioms (standard and random non-standard): failures 0
+B  interpreted structure == direct system: 16 cases (n<=6), 176 parameters (all elements for n<=5), failures 0
+C  solutions of Sigma(M) = orientations, exactly one when odd; converse on 60 non-odd: failures 0
+D  every foot (standard + 60 non-standard multipedes, 35 of them without orientation): feet 1140, failures 0
+E  tuple counting Cnt_m vs count: 570 trials, failures 0
+F  composition: 165 (sentence, parameter) pairs, max variable names {1: 5, 2: 8} (bound 3k0+2), failures 0
+G  largest l with H l-meager over the cases: max 2, distribution {1: 29, 2: 1}
+M  mutation (third slave slot dropped in Occ): B mismatches 15 of 15 (expect > 0)
+M  mutation (claim solvable iff foot NOT in orientation): D mismatches 10 of 10 (expect > 0)
+M  mutation (no relativisation to delta in the translation): F mismatches 1 of 3 probes (expect > 0)
+M  mutation (Cnt built with threshold m+1): E mismatches 1 of 5 (expect > 0)
+TOTAL failures: 0
+timeout 900 python3 -I -u checks/T-03_independent_check.py  29.22s user 0.15s system 99% cpu 29.482 total
