@@ -1,0 +1,28 @@
+C1: ker over Z_{p^k} trivial iff ker of (A mod p) over F_p trivial
+   agreement 450/450
+C2: |ker| * m^|I| == |coker| * m^|J| for A: Z_m^J -> Z_m^I
+   identity holds 360/360
+C3: Hensel solver = brute force on systems with trivial kernel over Z_{p^k}
+   agreement 480/480 (310 solvable)
+C4: F_2 system  ->  Z_{2^k} system {2 x_j = 0, A x = 2^{k-1} b}
+   solution sets correspond 200/200
+C5: row 4 symmetry examples
+   x_1+...+x_2 = 1 over Z_2: constant solutions []; number of solutions 2
+   x_1+...+x_2 = 1 over Z_4: constant solutions []; number of solutions 4
+   x_1+...+x_3 = 1 over Z_3: constant solutions []; number of solutions 9
+   x_1+...+x_3 = 1 over Z_9: constant solutions []; number of solutions 81
+   x_1+...+x_5 = 1 over Z_5: constant solutions []; number of solutions 625
+   x+y = 1 over Z_3: symmetric solution x=y=2: True
+   x+y = 1 over Z_5: symmetric solution x=y=3: True
+   x+y = 1 over Z_7: symmetric solution x=y=4: True
+C6: oriented boundary map of connected graphs over Z_m
+   K4: |V|=4 |E|=6 invariant factors over Z all 1: True; zero rows 1; so coker over Z_m = Z_m, |ker| = m^3
+   C5: |V|=5 |E|=5 invariant factors over Z all 1: True; zero rows 1; so coker over Z_m = Z_m, |ker| = m^1
+   K33: |V|=6 |E|=9 invariant factors over Z all 1: True; zero rows 1; so coker over Z_m = Z_m, |ker| = m^4
+   Q3: |V|=8 |E|=12 invariant factors over Z all 1: True; zero rows 1; so coker over Z_m = Z_m, |ker| = m^5
+   C5 over Z_4 by brute force: |ker| = 4, |coker| = 4
+   q=1: class 2^(q-1)=1 in Z_2; lies in 2*Z_2: False; order 2
+   q=2: class 2^(q-1)=2 in Z_4; lies in 2*Z_4: True; order 2
+   q=3: class 2^(q-1)=4 in Z_8; lies in 2*Z_8: True; order 2
+   q=4: class 2^(q-1)=8 in Z_16; lies in 2*Z_16: True; order 2
+SUMMARY {'c1': True, 'c2': True, 'c3': True, 'c4': True, 'c5': True, 'c6': True} ALL PASS

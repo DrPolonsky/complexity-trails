@@ -1,0 +1,40 @@
+X1: Lemma A, Lemma B, and ker ~ coker for square matrices
+   cyclic rings: Lemma A agrees 19431/19431; Lemma B holds 19431/19431; square: ker ~ coker as groups 803/803
+   non-cyclic G (Z2xZ2, Z2xZ4, Z6, Z3xZ9), integer A: Lemma A agrees 5496/5496
+X2: Proposition R2 (digit lifting) against brute force
+   agreement 480/480 (284 solvable) over Z_4,Z_8,Z_16,Z_9,Z_27,Z_25
+   remark check, A=[[2,0],[0,1]], b=(2,1) over Z_4: stage-0 solutions [(0, 1), (1, 1)]; liftable {(0, 1): False, (1, 1): True}
+   an instance where the stage-0 choice matters: ([[0, 0], [0, 2]], (0, 0), [(0, 0), (0, 1), (1, 0), (1, 1)], [True, False, True, False])
+X3: Proposition T2 (embedding F_2 -> Z_{2^k} and -> G with an element of order 2)
+   fixed ring Z_4, Z_8: solution sets and kernels correspond 1192/1192
+   groups Z2xZ2, Z2xZ4, Z6 with 0/1 helper encoding: solvability and |ker| = |ker_F2|^r correspond 228/228
+X4: Proposition T, H^1 = Z_m^E / <zero-sum vectors on stars>, computed directly
+   path P3 over Z_4: |H^1| = 4; sum map kills span: True; pair differences span all: True; |ker delta| = 1 = m^0: True
+   path P3 over Z_8: |H^1| = 8; sum map kills span: True; pair differences span all: True; |ker delta| = 1 = m^0: True
+   K3 over Z_4: |H^1| = 4; sum map kills span: True; pair differences span all: True; |ker delta| = 4 = m^1: True
+   K3 over Z_8: |H^1| = 8; sum map kills span: True; pair differences span all: True; |ker delta| = 8 = m^1: True
+   C4 over Z_4: |H^1| = 4; sum map kills span: True; pair differences span all: True; |ker delta| = 4 = m^1: True
+   C4 over Z_8: |H^1| = 8; sum map kills span: True; pair differences span all: True; |ker delta| = 8 = m^1: True
+   K4 over Z_4: |H^1| = 4; sum map kills span: True; pair differences span all: True; |ker delta| = 64 = m^3: True
+   K4 over Z_8: |H^1| = 8; sum map kills span: True; pair differences span all: True; |ker delta| = 512 = m^3: True
+   K1,3 over Z_4: |H^1| = 4; sum map kills span: True; pair differences span all: True; |ker delta| = 1 = m^0: True
+   K1,3 over Z_8: |H^1| = 8; sum map kills span: True; pair differences span all: True; |ker delta| = 1 = m^0: True
+X5: Lichter's CFI over Z_{2^q}: brute-force isomorphism classes
+   K3, Z_4: 64 twists, iso to the representative of the same sum: 64/64; representatives of different sums non-isomorphic (pairs tested): True
+   K3, Z_8: 40 twists, iso to the representative of the same sum: 40/40; representatives of different sums non-isomorphic (pairs tested): True
+   C4, Z_4: 40 twists, iso to the representative of the same sum: 40/40; representatives of different sums non-isomorphic (pairs tested): True
+   K4, Z_4: 12 twists, iso to the representative of the same sum: 12/12; representatives of different sums non-isomorphic (pairs tested): True
+   negative control (wrong sign convention a(y)-b(x)=c), K3, Z_4: pairs of different sums that become isomorphic: [(0, 2), (1, 3)] (expected non-empty: the test detects a sign error)
+X6: GP Lemma 18 / Pakusa Lemma 4.36 system: kernel and solvability
+   K3, F_3: nvars 21, rank 18, dim ker = 3 (|E| = 3); coker non-zero: True; solvable iff z = sum d: True
+   K3, F_5: nvars 33, rank 30, dim ker = 3 (|E| = 3); coker non-zero: True; solvable iff z = sum d: True
+   K4, F_3: nvars 40, rank 34, dim ker = 6 (|E| = 6); coker non-zero: True; solvable iff z = sum d: True
+X7: row 4 examples over groups: x_1+...+x_p = g, g not in pG
+   G=(2, 4), p=2, g=(0, 1): g in pG False; coker trivial True; |ker| 8; constant solutions []
+   G=(6,), p=2, g=(1,): g in pG False; coker trivial True; |ker| 6; constant solutions []
+   G=(6,), p=3, g=(1,): g in pG False; coker trivial True; |ker| 36; constant solutions []
+   G=(9,), p=3, g=(1,): g in pG False; coker trivial True; |ker| 81; constant solutions []
+   G=(3, 3), p=3, g=(1, 0): g in pG False; coker trivial True; |ker| 81; constant solutions []
+X8: fixed G of squarefree exponent: solvability over G = solvability of prime-field projections
+   Z2xZ2, Z6, Z3xZ3, Z2xZ2xZ3: agreement 1200/1200
+SUMMARY {'x1': True, 'x2': True, 'x3': True, 'x4': True, 'x5': True, 'x6': True, 'x7': True, 'x8': True} ALL PASS
