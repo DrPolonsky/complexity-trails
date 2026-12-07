@@ -1,4 +1,6 @@
-# Proposed text for STATE.md, items E5 and E6
+# Final text, after the check of 7 Dec (run 137)
+
+Proposed text for STATE.md, items E5 and E6.
 
 Scout, issue S-02, third run, 7 Dec 2026. For the chair to enter into `STATE.md`; this
 file does not edit `STATE.md`. Each status below is the one that the named audit
@@ -42,10 +44,12 @@ and the cells say so where it matters.
 
 Each line with its support. "Note" is `notes/s/S-02-schaefer-symmetric.md`.
 
-- **Row 0-valid, 1-valid** (missing in the old table). Every instance is satisfied by
-  the constant assignment; $\mathrm{CSP}$ is defined by $\top$; the selector $y\ne y$
-  defines a solution. Proved (Note 2.1, Proposition T) [S02], [S02-A2]. "All others"
-  excludes this row.
+- **Row 0-valid, 1-valid** (missing in the old table). If no
+  relation of $\Gamma$ is empty, every instance is satisfied by the constant assignment
+  and $\mathrm{CSP}$ is defined by $\top$. In general an instance is satisfiable iff no
+  atom of an empty relation occurs, a first-order condition. The selector $y\ne y$ (for
+  1-valid, $y=y$) defines a solution. Proved (Note 2.1, Proposition T) [S02], [S02-A2].
+  "All others" excludes this row.
 - **Horn, dual Horn, 2-SAT: polynomial time.** Sourced: Chen 2006 (arXiv cs/0611018),
   Thm 3.20, p. 12, statement [S02-A2].
 - **Horn, dual Horn: FPC, definable solution.** Complement in monadic Datalog, class
@@ -54,11 +58,14 @@ Each line with its support. "Note" is `notes/s/S-02-schaefer-symmetric.md`.
   needs the dictionary direction "$\wedge$ a polymorphism implies Horn CNF", not read
   (computed for arity $\le3$ by [S02-A2], part D).
 - **2-SAT: FPC.** Complement in Datalog, class in LFP without counting. Derived,
-  conditional on the criterion of Aspvall, Plass, Tarjan 1979, not read (Note 2.3,
-  Proposition B) [S02], [S02-A2].
+  conditional on the criterion of Aspvall, Plass, Tarjan 1979, not
+  read (Note 2.3, Proposition B) [S02], [S02-A2]. For the polymorphism form it also
+  needs the dictionary direction "majority a polymorphism implies 2-CNF", not read
+  (computed for arity $\le3$ by [S02-A2], part D).
 - **First three rows: CPT.** LFP is contained in CPT without counting: sourced, Dawar,
   Richerby, Rossman 2008 (doi 10.1016/j.apal.2007.11.011), Thm 22, p. 43 [S02-A2].
-- **Bijunctive and affine, definable solution.** For every $\Gamma$ with none of
+  The CPT cells carry the conditions of the FPC lines above.
+- **Bijunctive, affine and all others: definable solution.** For every $\Gamma$ with none of
   constant 0, constant 1, $\wedge$, $\vee$ as a polymorphism there is a satisfiable
   instance with an automorphism that fixes no solution; so no isomorphism-invariant
   selector exists (Note 2.7, Lemma Q, Proposition S). Proved; computed (Lemma Q for
@@ -91,8 +98,8 @@ Each line with its support. "Note" is `notes/s/S-02-schaefer-symmetric.md`.
   the audit). A CPT(Card) lower bound for $E_{\mathbb Z_2,3}$ would transfer to every
   NP-complete Boolean language **if** CPT(Card) is closed under Datalog-reductions:
   derived, conditional on that closure, which has no source [S02], [S02-A2].
-- **A caveat on a source.** ABD Thm 22 and Cor. 23 (p. 1682), ICALP 2007 Cor. 16 and
-  the Newton preprint NI07002 Cor. 27 (p. 19) carry no core hypothesis as printed. The
+- **A caveat on a source.** ABD Thm 22 and Cor. 23 (p. 1682), ICALP 2007 Thm 15 and
+  Cor. 16, and NI07002 Cor. 27 (p. 19) carry no core hypothesis as printed. The
   structure $(\{0,1\};x+y+z=0)$ refutes them: its CSP is defined by $\top$, and its
   algebra admits type 1 or 2. Proved, conditional on Hobby and McKenzie Thm 7.2 as
   quoted by ABD (Note 2.1) [S02], [S02-A2]; the corollaries named in [S02-A2], E2.
@@ -106,9 +113,11 @@ Each line with its support. "Note" is `notes/s/S-02-schaefer-symmetric.md`.
   survey's (Barto, Krokhin, Willard 2017, doi 10.4230/DFU.Vol7.15301.1, Thm 67,
   p. 31), not Barto and Kozik's.
 - **Read depths.** ABD 2009, journal text, sections: pp. 1666 to 1672 in full; p. 1675;
-  Thm 14 with proof (p. 1677); Thm 18, Lemma 19 (pp. 1679 to 1680); Section 6
+  Thm 14 with proof (p. 1677); Thm 18 with proof; Lemma 19, statement and part of its
+  proof (pp. 1679 to 1680); Section 6
   (pp. 1681 to 1682). Chen 2006: Section 5 in full, and the statements used. DRR 2008:
-  Section 4.4, Thm 22, Section 9. Pago 2023 and Bodirsky, Moorhead 2025: Section 1.
+  Section 4.4, Thm 22 (statement), Section 9. Pago 2023 and Bodirsky, Moorhead 2025:
+  Section 1. Barto, Krokhin, Willard 2017: Section 5.5 with Thm 67 (pp. 30 to 31).
   Barto and Kozik 2014 (doi 10.1145/2556646), sections: pp. 3:1 to 3:8 ([S02-A2]),
   statements on pp. 3:6, 3:7, 3:10 ([S02-3]); proofs of Sections 6 to 8 not read; not
   needed for the table. Not read: Aspvall, Plass, Tarjan 1979; Hobby, McKenzie 1988;
@@ -152,10 +161,12 @@ but one line) is derived and conditional. This excludes the object and bounds no
 - **The free theorem, under a hypothesis on names.** Hypothesis (H): names are atoms,
   distinct from numbers, booleans, the unit value, formal pairs and sets. Under (H),
   in the first-order calculus $\mathcal N$ of `notes/s/S-05-name-parametric-terms.md`
-  (a type of names with an equality test only, finite sets with big union, products,
-  booleans, numbers, a cardinality primitive, a while loop, an explicit polynomial
-  clock), every program commutes with every injective partial map of names, with the
-  same cost (S-05 note, Lemmas 1, 2 and the theorem of 3.3). Consequences:
+  (a type of names, reached only by an equality test and,
+  through finite sets, by a cardinality primitive and a singleton test; finite sets with
+  big union, products, booleans, numbers, a while loop, an explicit polynomial clock),
+  every program commutes with every injective partial map of names that is defined on
+  the names of its input, with the same cost (S-05 note, Lemmas 1, 2 and the theorem of
+  3.3). Consequences:
   equivariance, no invented names, genericity. Proved; computed on random terms
   [S05], [S05-A2].
 - **Why partial injections, and why (H).** Partial injections are the largest class of

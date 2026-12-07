@@ -28,7 +28,9 @@ Status by cell: Section 3. The affine "no" is **sourced** for $E_{\mathbb{Z}_2,3
 of rows 3 to 5 rest on Lemma Q and Proposition S, written in the second run; the
 second audit confirmed every step (status: the chair's ruling). They hold only under
 the convention above: a bijunctive or affine language that also lies in an earlier
-class has a first-order selector (Section 3). The bijunctive cell rests on the
+class has a definable selector (first-order if 0-valid or 1-valid, in LFP if Horn or
+dual Horn; for Horn and dual Horn in the polymorphism reading this needs the unread
+dictionary direction, 2.7 Scope) (Section 3). The bijunctive cell rests on the
 Aspvall, Plass, Tarjan criterion (not read).
 
 ## 1. Definitions
