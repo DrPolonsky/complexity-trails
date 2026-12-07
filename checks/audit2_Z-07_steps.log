@@ -1,0 +1,10 @@
+S1/S23 on 74 (structure pair, k) cases, k in {1,2}, sizes 4-5, graphs/digraphs/coloured digraphs, one pair of different sizes
+  S1: Otto full-stage winners == ABD full-stage winners in 74 of 74
+  cases where the winning set is a nonempty proper subset of atomically equivalent stages: 12
+  ABD Duplicator wins from empty position in 42 cases; S23 implication holds in 74 of 74
+  S1 at k = 3 (4 elements): 6 of 6 equal
+R on 24 random pairs of size 5:
+  HELLA BP^1_1 != ABD(1): 0
+  ABD(3) won but HELLA BP^2_1 lost: 0
+  HELLA BP^2_1 won but ABD(2) lost: 0
+C6 vs 2C3: ABD(2) True  HELLA BP^2_1 False  ABD(3) False
