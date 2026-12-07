@@ -15,7 +15,7 @@ Every hand-in goes to `ledger/` in the format of `ledger/README.md`.
 | T-03 | Audit T-02 | Verdict with reasons; a recomputation with independent code | T-02 | handed-in: pass. By the chair's note, not audited again |
 | T-04 | The twist note | Classification of CFI graphs and the cohomological form, both with proofs; local triviality; comparison with the 1992 paper read in full; Q9 | | audited-pass on the second audit: its theorems are proved (six minor defects, listed in `2026-12-07-T-04-auditor-2.md`) |
 | T-05 | Novelty search for E1 and Proposition U | Search terms, sources opened, what each says; Holm's thesis, Grädel and Pakusa 2019, Dawar and others 2013 | | stuck (two fails; each time an auditor found a nearer source). Chair's ruling `2026-12-07-T-05-chair-1.md`: audited-pass on the third audit (the diff). The note with its three audits is the evidence |
-| T-06 | The kernel and cokernel table beyond the two-element field | A conjectured table for $\mathbb{Z}_p$, $\mathbb{Z}_{p^k}$, finite abelian groups, with evidence; the place of Lichter 2023 | T-04 | running |
+| T-06 | The kernel and cokernel table beyond the two-element field | A conjectured table for $\mathbb{Z}_p$, $\mathbb{Z}_{p^k}$, finite abelian groups, with evidence; the place of Lichter 2023 | T-04 | handed-in; its audit waits for the owner's decision at gate 1 |
 
 ## Team H: hypercubes
 
@@ -83,7 +83,7 @@ audits of Z-01, A-01, H-01 and L-01.
 | A-08 | Novelty search for the result of A-04 | Search terms, sources opened, what each says: is the CFI query over hypercubes known to be definable or not definable in choiceless polynomial time; is the construction in print | A-04 | audited-pass on the second audit (one moderate and seven minor defects; corrections in run 76) |
 | A-10 | The scheme of A-04 and its program in the other convention for the CFI graph, the one the literature uses, with an edge between the two atoms of a pair | The preprocessing, the program and the theorem restated for that convention, or the step that fails | A-07 | open |
 | A-09 | Which base graphs admit the scheme of A-04 | The property used, stated without hypercubes; examples and non-examples | A-07 | open |
-| L-06 | Lean statements for the scheme of A-04 | Statements of the lemmas and the theorem; then proofs | A-04 (twice audited) | statements reviewed: pass (nine minor defects). Proofs may start; held until Team L is in rotation |
+| L-06 | Lean statements for the scheme of A-04 | Statements of the lemmas and the theorem; then proofs | A-04 (twice audited) | statements reviewed: pass (nine minor defects). Proofs running (run 77) |
 | L-05 | Read `leanprover/cslib` at the tag that matches our mathlib | What it provides; a recommendation on depending on it | L-01 | open |
 
 ## Calibration block
@@ -208,8 +208,9 @@ Builder, scout, formalizer and auditor runs count. Hand-ins are in `ledger/`.
 | 71 | A-08 | auditor, second audit | `2026-12-07-A-08-auditor-2.md` | pass: the question is stated as open, conjectured hard without restriction, conjectured not definable only for a class; one device in print for another index family; no source found for the table over subcubes, the blocks and the equality join; a deposit of November 2026 names a result on the query and does not state it |
 | 72 | A-07 | builder, second run | | rework after the failed audit; running |
 | 73 | H-04 | builder, second run | `2026-12-07-H-04-builder-2.md` | all defects answered; statuses of A-04 and A-07 as the record gives them; recommends testing the paper's definitions on the sets the program activates; second audit pending |
-| 74 | T-06 | builder | | running |
+| 74 | T-06 | builder | `2026-12-07-T-06-builder-1.md` | conjectured as a whole: some cells sourced, some derived with gaps named, some open; audit held at the gate |
 | 75 | H-04 | auditor, second audit | `2026-12-07-H-04-auditor-2.md` | pass, twelve minor defects: no status raised; the recommendation is sound if the program runs on the paper's structures |
+| 77 | L-06 | formalizer, proof stage | | running |
 | 76 | A-08 | scout, third run | `2026-12-07-A-08-scout-3.md` | eight defects corrected; the convention stated at the head of the note |
 | 58 | A-06 | builder, second run | `2026-12-07-A-06-builder-2.md` | eight defects corrected; without the support bound only the sensitivity items of four theorems are lost |
 
