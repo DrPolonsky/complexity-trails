@@ -1,0 +1,6 @@
+ℹ [2354/2358] Built ComplexityTrails.Sanity (2.3s)
+info: ComplexityTrails/Sanity.lean:49:0: 'ComplexityTrails.Sanity.zmod_two_add_self' depends on axioms: [propext, Quot.sound]
+info: ComplexityTrails/Sanity.lean:50:0: 'ComplexityTrails.Sanity.zmod_two_add_self_decide' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [2356/2358] Built ComplexityTrails (607ms)
+Build completed successfully (2358 jobs).
+exit: 0
