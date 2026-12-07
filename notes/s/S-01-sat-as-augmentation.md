@@ -1,8 +1,10 @@
 # S-01. SAT as augmentation, written out
 
 Issue S-01, Team S, builder runs 1 and 2, 7 Dec 2026. Status of the whole note:
-**derived**. Run 1 was audited (fail, two major defects); run 2 repairs it (Section 13)
-and is not yet audited.
+**derived** until the chair rules. Run 1 was audited (fail, two major defects); run 2
+repairs it (Section 13) and passed its second audit
+(`ledger/2026-12-07-S-01-auditor-2.md`). The minor defects n1 to n3 of that audit are
+corrected in a later run of the same day (Section 14); those edits are not audited.
 
 **Source.** The extended abstract "Extended abstract: satisfiability as an
 augmentation" of the analysis record, Round 19, section 3
@@ -374,8 +376,11 @@ $\delta_i\circ!_{[n-1]}=!_{[n]}$. $\square$ [C]
   every category of contexts of Definition 1.1, $\mathbf{Sub}$ included. That is,
   $\varepsilon_m\circ B_\exists(u)=\varepsilon_n$ for every $u\colon[m]\rightsquigarrow[n]$
   (and likewise over $\mathbf{Fin}$): every face, every degeneracy, the extra
-  degeneracy, and every substitution of variables and constants keep a solution set
-  empty or nonempty. *Proof [P]:* $\varepsilon_m B_\exists(u)=B_\exists(u\circ!_{[m]})$
+  degeneracy, and the direct image $B_\exists(u)$ along $u^\sharp$ of every
+  substitution of variables and constants keep a solution set empty or nonempty.
+  This is a claim about the direct image $B_\exists$, not about the cubical action
+  $B^*$ of Definitions 2.2 and 3.2: under $B^*$ the substitution $x:=0$ empties
+  $\mathrm{Sat}(x)$ (wording corrected after the second audit, n2). *Proof [P]:* $\varepsilon_m B_\exists(u)=B_\exists(u\circ!_{[m]})$
   and $u\circ!_{[m]}=!_{[n]}$, the unique map out of $[0]=\varnothing$. Beyond this
   naturality it says nothing.
 - The identification $B_0\cong\{0,1\}$ with $\varnothing\mapsto 0$ is a convention.
@@ -698,8 +703,13 @@ $\mathbf K$ or $\mathbf{Fin}$, and $H(\underline 0,S)=\{0^n\}$ for $S\ne\varnoth
 $\square$
 
 **What this says.** The extra degeneracy makes every component of $B$ and of $E$
-contractible, by homotopies natural in every map of $\mathbf K$ and of $\mathbf{Fin}$,
-the bijections included (7.4, 7.8, 7.9.1). Yet no selector on solution sets is natural
+contractible: by simplicial homotopies, natural in every monotone map of $\Delta_+$
+(7.4, 7.9.1), and on $\mathbf{Fin}_{\ne\varnothing}$ by a homotopy of presheaves
+natural in every function, the bijections included (7.8(a)). On $\mathbf{Sub}_0$, and
+so on $\mathbf K$, only the identity of maps 7.8(b) holds; it is not a homotopy of
+presheaves there in the sense of 7.8, since the extended interval does not keep the
+endpoint $\underline 1$ natural: $J(\tau_1)(\underline 1)=(0,1)$ (caution in 7.8;
+sentence limited after the second audit, n1). Yet no selector on solution sets is natural
 under bijections (7.9.2) or under faces (monodromy, 7.9.3). So the obstruction to
 natural selection is not homotopy-invariant: $\pi$ has a natural section up to
 simplicial homotopy (7.9.5), while it has no strict natural section. This is the
@@ -777,6 +787,13 @@ Not extensional: $\varphi=(x\vee y)\wedge\neg(x\wedge y)$ and
 $\psi=(y\vee x)\wedge\neg(y\wedge x)$ have the same solutions. For $\varphi$ the order
 is $(x,y)$ and $s$ gives $x=0,y=1$; for $\psi$ the order is $(y,x)$ and $s$ gives
 $y=0,x=1$. $\square$ [C: naturality on random terms and bijections; the example]
+
+*Scope of Example 7.11 (added after the second audit, n3).* It proves naturality
+under bijections only. Naturality under partial injections, and parametricity in the
+sense of the plan (WP 3.6), are **not proved** here for $s^{\mathrm{fo}}$ or for any
+selector on ordered raw terms. The builder's hand-in of run 2 says "over ordered terms
+a parametric selector exists"; read it as "natural under bijections", unverified
+beyond that.
 
 **What `STATE.md` E6 should read (proposal for the chair).** "Proved for selectors on
 solution sets (S-01, 7.9.2 and Lemma 7.10). A selector that is natural under
@@ -1090,3 +1107,21 @@ new items are 1.1.5, 7.3a, 7.9.5, 7.10, 7.11, 7.12, and Section 10 item 12.
   adopted as 7.9.5; the "What this says" paragraph no longer relies on Remark 7.7.
 - Auditor's observation B4 (extra degeneracy not unique): adopted as Remark 7.3a, with
   a proof.
+
+## 14. Changes after the second audit (7 Dec 2026, evening)
+
+The audit is `ledger/2026-12-07-S-01-auditor-2.md` (pass; minor n1 to n3). No proof
+step is changed.
+
+- n1 (Section 7, "What this says", first sentence): "natural in every map of
+  $\mathbf K$ and of $\mathbf{Fin}$" limited to simplicial homotopies on $\Delta_+$
+  (7.4, 7.9.1) and the homotopy of presheaves on $\mathbf{Fin}_{\ne\varnothing}$
+  (7.8(a)); on $\mathbf{Sub}_0$ and $\mathbf K$ only the identity of maps 7.8(b), with
+  the failing endpoint named.
+- n2 (Section 5, bullet "The naturality it carries is this"): "every substitution"
+  replaced by "the direct image $B_\exists(u)$ along $u^\sharp$ of every
+  substitution", with the counterexample $x:=0$ for the cubical action $B^*$.
+- n3 (builder hand-in of run 2, fourth follow-up item; the hand-in is not edited): a
+  scope paragraph after Example 7.11 marks naturality under partial injections and
+  parametricity as not proved.
+- Header updated to the state after the second audit.

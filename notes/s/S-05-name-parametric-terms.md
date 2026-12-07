@@ -1,9 +1,12 @@
 # S-05. Name-parametric terms
 
 Builder note, 7 Dec 2026; revised the same day after the first audit
-(`ledger/2026-12-07-S-05-auditor-1.md`; changes listed in Section 6). Status of
-everything argued here: **derived**. Inside the note, "proved here" means that a
-complete proof is written below and awaits audit; it is not a protocol status.
+(`ledger/2026-12-07-S-05-auditor-1.md`; changes listed in Section 6), and again after
+the second audit (`ledger/2026-12-07-S-05-auditor-2.md`, pass; changes listed in
+Section 7, not audited). Status of everything argued here: **derived** until the
+chair rules. Inside the note, "complete proof written" means that a complete proof is
+written below; it is not a protocol status (wording changed after the second audit,
+M6).
 Source statements carry their read depth. Check script:
 `checks/S05_partial_injection_check.py` with its log.
 
@@ -19,8 +22,9 @@ Source statements carry their read depth. Check script:
 - The free theorem holds for **partial injections** of names, and partial injections
   are the largest class of relations that the equality test and the cardinality
   primitive preserve (Section 3). It needs hypothesis (H) of 2.3: names are atoms,
-  distinct from numbers, booleans, the unit value, pairs and sets. Proved here for the
-  sketch, under (H), by a logical relation.
+  distinct from numbers, booleans, the unit value, pairs and sets. A complete proof is
+  written for the sketch, under (H), by a logical relation; the second audit confirmed
+  every step.
   Corollary: every term from CNF formulas to assignments is natural, and none is a
   selector, at any cost (E6 as a free theorem).
 - On Q8 (Section 4): $\mathcal N$ has types of bounded depth, so its programs compile
@@ -53,8 +57,15 @@ Source statements carry their read depth. Check script:
   `sources/pdf/Beeri-Milo-TaShma-1996-genericity-parametricity.pdf`
   (sha256 cd9ba87e...). **Version read: this author preprint**; page numbers below
   are its pages 1 to 13, not the proceedings pages. The ACM page answered a scripted
-  request with a bot challenge and was not retried, so the preprint was **not
-  compared** with the published text.
+  request with a bot challenge and was not retried. **Published text (recorded after
+  the second audit).** The owner's copy
+  `sources/pdf/Beeri-Milo-TaShma-1996-genericity-parametricity-PODS96-published-ACM.pdf`
+  (13 pages, ACM notice, printed pages 104 to 116) was compared with the preprint by
+  the second audit: OCR word by word and the numbered statements page by page, p. 10
+  by eye. Page breaks coincide; the only real differences are the ACM permission block
+  and the page numbers. So preprint page $k$ is proceedings page $103+k$. The auditor
+  checked every statement of this subsection in the published text. The comparison is
+  the auditor's; I did not repeat it.
 - **Read depth: sections.** Read from page images: pp. 2 to 5 (Section 2:
   Definitions 2.1, 2.3 to 2.5, 2.7, 2.9, Propositions 2.8, 2.10, 2.11, 2.13,
   Lemma 2.12), p. 7 (Theorem 3.9, start of Section 4), pp. 8 to 12 (Section 4 in
@@ -77,16 +88,21 @@ Statements that bear on this issue:
    $H\in\mathcal H$. **Proposition 2.11** (p. 4): a query defined at all types is
    $x$-generic for all functional mappings iff for all mappings.
 3. **Equality** (p. 5): only injective mappings preserve equality. Page 9: functions
-   that use equality are not parametric in the plain sense; the parametricity theorem
-   "can be adapted" by letting type variables $X^=$ range over mappings that
-   preserve $=$, that is, injective ones. This adaptation is stated, not proved.
+   that use equality are not parametric in the plain sense. List difference "can be
+   given the type $\forall X^=.\langle X^=\rangle\times\langle X^=\rangle\to\langle X^=\rangle$,
+   where $X^=$ now ranges only over types with $=$". The parametricity theorem "can be
+   adapted to deal with such functions, by restricting attention to mappings that
+   preserve $=$, i.e., are injective", with the mapping variable $\mathcal X^=$ ranging
+   over such mappings. So the type variable ranges over types with equality, and the
+   mapping variable over injective mappings (corrected after the second audit, M2;
+   p. 9 reread by me in the page image). This adaptation is stated, not proved.
 4. **Theorem 4.4, Parametricity** (pp. 8 to 9, citing Reynolds and Wadler): an
    expression $f$ of a closed type $T$ in the second-order $\lambda$-calculus is
    related to itself by the mapping that $T$ determines. **Corollary 4.5**: list
    functions with polymorphic type are rel-fully generic.
 5. **Sets** (Section 4.2, pp. 9 to 11). Sets cannot be represented in the
    $\lambda$-calculus, so parametricity is transferred from lists to sets through the
-   map $\mathit{tosct}$ (Lemma 4.6). **Theorem 4.13** and **Corollary 4.15**: for
+   map $\mathit{toset}$ (Lemma 4.6). **Theorem 4.13** and **Corollary 4.15**: for
    types of a restricted shape (L-to-S types, Definitions 4.8, 4.10, 4.12), a set
    value with an analogous list value is related to itself. Lemmas 4.9 and 4.11 have
    proof sketches only. The paper says the technique breaks down for types with
@@ -142,8 +158,10 @@ Statements that bear on this issue:
    orbit-finite algebra; **Theorem III.3** (p. 6): no orbit-finite algebra
    recognizes $L$. **Lemma III.5** (p. 7): a term of the algebra on an $n$-torus
    ignores all but $k$ triangles, $k$ depending only on the algebra. Its proof uses
-   equation (5) (p. 7): if $S$ supports all operations and the valuation's value,
-   then $t[\pi(\mathrm{val})]=t[\mathrm{val}]$ for every $S$-automorphism $\pi$. This
+   equation (5) (p. 7): if $S$ supports all operations of the algebra and the value
+   $t[\mathrm{val}]$, then $t[\pi(\mathrm{val})]=t[\mathrm{val}]$ for every
+   $S$-automorphism $\pi$ (wording corrected after the second audit, T2; p. 7 reread
+   by me in a text extraction). This
    is equivariance of terms, proved by induction on the term. The bound is
    $k=m^2$ with $m=2(k_1+k_2)$, where $k_1$ is the size of the least support of all
    (finitely many) operations of the algebra and $k_2$ the maximal size of a least
@@ -220,9 +238,15 @@ Statements that bear on this issue:
 3. **Theorem 4.4** (p. 20, read). If the primitives run in polynomial time, every
    function definable in $\mathcal R(=,\Sigma)$ runs in polynomial time, for any
    reasonable measure of object size.
-4. **Transitive closure and parity** (p. 24) (d): not definable in
-   $\mathcal R(=,\mathrm{cond})$; definable with powerset, at exponential cost under
-   eager evaluation (p. 25, read, citing Suciu and Paredaens).
+4. **Transitive closure and parity** (pp. 24 to 25, both read by me in the page
+   images after the second audit). Not definable in $\mathcal R(=,\mathrm{cond})$
+   (p. 24). Both are expressible in A&B with powerset (p. 24). For both, p. 24 says
+   only that these powerset expressions "suggest exponential time algorithms (obvious
+   implementations are even exponential space)". The lower bound is for transitive
+   closure only: Suciu and Paredaens ([54]) show that under the usual eager evaluation
+   any A&B expression for transitive closure must build an intermediate result of
+   exponential size (p. 25). No such statement is made there for parity (corrected
+   after the second audit, M1).
 5. **Theorem 5.1** (p. 25, read). Cardinality is not *polymorphically* definable in
    A&B($\mathbb N$), the language with powerset and an arbitrary arithmetic
    signature on a base type of numbers. "Polymorphically" means one closed
@@ -402,7 +426,7 @@ $R\subseteq A\times B$ that are graphs of injective partial functions. The reaso
    $\mathsf{eq}_\alpha(b,b')=\mathsf{ff}$; symmetrically for two names related to one.
    The same holds for $\mathsf{card}$: $\{a\}$ is related to $\{b,b'\}$ in the first
    case. So for every $R$ that is not a partial injection the term
-   $\mathsf{eq}_\alpha(\pi_1x,\pi_2x)$ is not related to itself. (Proved here; checked
+   $\mathsf{eq}_\alpha(\pi_1x,\pi_2x)$ is not related to itself. (Complete proof written; checked
    for all $R$ with $|A|,|B|\le3$ in check 1 and check 2b of the script.) BMT 1996
    make the same observation for equality (p. 5) and use injective mappings for
    queries with equality (p. 9) and for cardinality (pp. 11 to 12).
@@ -443,7 +467,7 @@ $\mathrm{dom}R$, undefined for other atoms; $\hat R(n)=n$, $\hat R(b)=b$,
 $\hat R(())=()$; $\hat R((v,w))=(\hat Rv,\hat Rw)$; $\hat R(X)=\hat R[X]$. Then
 $R_\tau$ is $\hat R$ restricted to $V_A(\tau)$.
 
-**Lemma 1 (proved here, under (H)).** For every $\tau$: $[\![\tau]\!]_R$ is the graph
+**Lemma 1 (complete proof written, under (H)).** For every $\tau$: $[\![\tau]\!]_R$ is the graph
 of $R_\tau$; $R_\tau$ is injective; it preserves size, $|R_\tau v|=|v|$; on sets it
 preserves cardinality; and $[\![\tau]\!]_{R^{-1}}=([\![\tau]\!]_R)^{-1}$.
 
@@ -478,7 +502,7 @@ values, 0 changes; and its failure without (H): check 5.)
 Environments: $\rho[\![\Gamma]\!]_R\rho'$ iff $\rho(x)[\![\Gamma(x)]\!]_R\rho'(x)$
 for every $x$.
 
-**Lemma 2 (fundamental lemma; proved here).** If $\Gamma\vdash t:\tau$,
+**Lemma 2 (fundamental lemma; complete proof written).** If $\Gamma\vdash t:\tau$,
 $\rho[\![\Gamma]\!]_R\rho'$ and $\rho\vdash t\Downarrow_c v$, then
 $\rho'\vdash t\Downarrow_c v'$ for some $v'$ with $v[\![\tau]\!]_Rv'$, with the
 **same** cost $c$.
@@ -534,21 +558,33 @@ the type), so $\mathsf{eq}$, $\mathsf{card}$ and $\mathsf{case}$ at such types, 
 conditions of $\mathsf{if}$ and $\mathsf{iter}$, and arithmetic see equal arguments.
 The other cases are those of Lemma 2 without costs, except the big union: for
 $u'\in S'$ choose $u\in S$ related to it (Egli–Milner); the premise for $u$ and the
-induction hypothesis give a derivation for $u'$ with $W_u$ related to $W'_{u'}$;
-then every $w\in W_u$ has a partner in some $W'_{u'}$ and conversely, so the unions
-are related. The induction is on the derivation on the left, and it builds the
+induction hypothesis give a derivation for $u'$, so the body evaluates at every
+$u'\in S'$; call its value $W'_{u'}$. Then apply the induction hypothesis to **every**
+related pair $(u,u')$, $u\in S$, $u'\in S'$, not only to the chosen ones: it gives a
+derivation for $u'$ whose value is related to $W_u$. Evaluation is deterministic
+(2.3), so that value is $W'_{u'}$. Hence $W_u$ is related to $W'_{u'}$ for every
+related pair (step made explicit after the second audit, M3). Every $u\in S$ has a
+related $u'\in S'$ and conversely (Egli–Milner), so every $w\in W_u$ has a partner in
+some $W'_{u'}$ and conversely, and the unions are related. The induction is on the
+derivation on the left, and it builds the
 derivation on the right; the converse direction follows with $R^{-1}$, since
 $[\![\tau]\!]_{R^{-1}}=([\![\tau]\!]_R)^{-1}$ clause by clause. (H) is not needed for
 the values here. The proof is a sketch: written case by case only for the big union.
-Check 7 tests it: 18933 random well-typed terms of the fragment with random related
-inputs, 17849 of them under relations that are not partial injections; 0 mismatches
-in definedness and 0 unrelated outputs. A loop that runs 12 rounds is treated as
-divergent on both sides. Power check: with an equality test on names added, the same
-test finds 28 failures in 3495 trials.
+Check 7 tests a **sub-fragment**: its term generator leaves out $\mathsf{eq}$,
+$\mathsf{card}$ and $\mathsf{case}$ altogether (script lines 296 to 307), while
+Lemma 2′ allows them at types without $\alpha$ (corrected after the second audit, M4).
+On that sub-fragment: 18933 random well-typed terms with random related inputs, 17849
+of them under relations that are not partial injections; 0 mismatches in definedness
+and 0 unrelated outputs. A loop that runs 12 rounds is treated as divergent on both
+sides. Power check: with an equality test on names added, the same test finds 28
+failures in 3495 trials. The fragment as stated, with $\mathsf{eq}$, $\mathsf{card}$
+and $\mathsf{case}$ at types without $\alpha$, was tested by the second audit
+(`checks/audit2_S-05_check.py`, part D: 8393 trials, 0 failures); that test is the
+auditor's, not rerun by me.
 
 ### 3.3 The theorem
 
-**Theorem (free theorem for $\mathcal N$; proved here, under (H)).** Let $(t,p)$ be a
+**Theorem (free theorem for $\mathcal N$; complete proof written, under (H)).** Let $(t,p)$ be a
 program of type $\sigma\to\tau$. Let $f:A\rightharpoonup B$ be an injective partial
 map of finite sets of atoms and $v\in V_A(\sigma)$ with
 $\mathrm{nm}(v)\subseteq\mathrm{dom}f$. Then
@@ -561,7 +597,7 @@ $f_\tau w$ by Lemma 1. If $v$ has no derivation with cost $\le p(|v|)$, neither 
 $f_\sigma v$: otherwise Lemma 2 applied to $f^{-1}$ (Lemma 1: the relation at
 $\sigma$ for $f^{-1}$ relates $f_\sigma v$ to $v$) would give one for $v$. $\square$
 
-**Consequences (proved here).**
+**Consequences (complete proof written).**
 (a) *Equivariance:* for a bijection $\pi$ of $A$, $[\![t,p]\!](\pi v)=\pi[\![t,p]\!](v)$.
 (b) *No invented names:* $\mathrm{nm}([\![t,p]\!]v)\subseteq\mathrm{nm}(v)$; take $f$
 the identity on $\mathrm{nm}(v)$.
@@ -584,7 +620,7 @@ claim is made that the theorem is not known in this or another form.
 
 ### 3.4 The corollary of E6
 
-**Corollary (proved here, under (H)).** Let $(t,p)$ be a program of type
+**Corollary (complete proof written, under (H)).** Let $(t,p)$ be a program of type
 $\mathsf{Cnf}\to\mathsf{Asg}$, or $t$ alone without a clock. For every formula
 $\varphi$ and every permutation $\pi$ of names with $\pi\varphi=\varphi$, the output
 satisfies $\pi\,t(\varphi)=t(\varphi)$. So every such term is a natural
@@ -683,12 +719,17 @@ active objects and of stages is polynomial in the $\mathcal N$ cost, the rank is
 bounded by a constant of the term, and the CPT program can carry its own clock to
 return the same result as the clocked program.
 
-**Gaps.** (G1) The compilation of loops inside big unions into the single CPT
-iteration is described, not written out. (G2) That the stage count and the number of
-active objects of the compiled program are polynomial in the $\mathcal N$ cost
-depends on G1. (G3) The match between the $\mathcal N$ clock and the CPT bounds
+**Gaps.** (G1) The compilation of all loops of the term into the single CPT
+iteration is described, not written out: loops inside big unions, loops in sequence,
+loops inside loop bodies or loop conditions, and loops under $\mathsf{case}$ or
+$\mathsf{if}$ (widened after the second audit, M5). (G2) That the stage count and the
+number of active objects of the compiled program are polynomial in the $\mathcal N$
+cost depends on G1. (G3) The match between the $\mathcal N$ clock and the CPT bounds
 (the compiled program must halt, not run out, when the $\mathcal N$ clock expires) is
-by choosing the CPT bounds larger than a polynomial in $p$; not written out.
+by choosing the CPT bounds larger than a polynomial in $p$; and every number of the
+$\mathcal N$ run must lie in the number sort $N=\{0,\dots,\lVert I\rVert^q\}$ of
+CPT(Card) (DRR p. 11), which needs $q$ chosen from $p$ (widened after the second
+audit, M5). Not written out.
 
 ### 4.3 The inclusion is strict (derived, conditional on G1 to G3)
 
@@ -876,7 +917,7 @@ audit, D9: the column used to say "proved here").
 | Partial injections are the largest class preserved by $\mathsf{eq}_\alpha$ and by $\mathsf{card}$ (3.1, item 1) | derived (complete proof written; the first audit confirmed the proof); computed for $\lvert A\rvert,\lvert B\rvert\le3$ (checks 1, 2) |
 | For clocked programs, non-injective relations fail even without eq, card, case (3.1, item 3) | derived (counterexample); computed (check 6) |
 | Lemma 1, Lemma 2, the free theorem, consequences (a) to (d) (3.2, 3.3), all under (H) | derived (complete proof written; steps confirmed by the first audit given (H)); Lemma 1 computed on small types (checks 3, 5) |
-| Lemma 2′, unclocked, all relations, fragment without eq, card, case at types with $\alpha$ (3.2) | derived (proof sketch); computed on random terms (check 7) |
+| Lemma 2′, unclocked, all relations, fragment without eq, card, case at types with $\alpha$ (3.2) | derived (proof sketch; big-union step made explicit after the second audit, M3); computed on random terms of a sub-fragment without eq, card, case (check 7), and for the stated fragment by the second audit (part D) |
 | Corollary of E6: no term $\mathsf{Cnf}\to\mathsf{Asg}$ is a selector (3.4), under (H) | derived (complete proof written) |
 | Extensions to function types, inductive types, fresh names (3.5) | derived for $\mathsf{hf}$; not done for the others |
 | $\mathcal N$-PTIME $\subseteq$ CPT(Card) of bounded rank (4.2) | derived, conditional on G1 to G3 (asserted, not written out) |
@@ -884,7 +925,7 @@ audit, D9: the column used to say "proved here").
 | $\mathcal N$-PTIME $=$ CPT(Card) of bounded rank; FPC inside (4.3) | derived sketch, conditional on G1 to G4 |
 | $\mathcal N^{\mathrm{hf}}$-PTIME $=$ CPT(Card) (4.4) | derived sketch, conditional on G1 to G4 |
 | BKLT language $L$ on tori is in CPT (4.5) | conjectured |
-| Source statements of 1.1 (author preprint, URL recorded), 1.2, 1.3, 4.1 | sourced, with the read depths given there; BNTW items marked (d) read by a delegated reader and the auditor |
+| Source statements of 1.1 (author preprint, URL recorded; checked in the published text by the second audit, proceedings page $=$ preprint page $+103$), 1.2, 1.3, 4.1 | sourced, with the read depths given there; BNTW items marked (d) read by a delegated reader and the auditor; 1.1 item 3 and 1.3 item 4 as corrected after the second audit (M2, M1) |
 | Statements on the works of 4.6 | not sourced: abstract or audit reading only, as marked there |
 
 ## 6. Changes after the first audit
@@ -922,3 +963,34 @@ Numbering of statements is unchanged; Lemma 2′ and checks 5 to 7 are additions
   corollary does not exclude is listed.
 - **Chair item 5** (0, 4.2, 4.3, 5): the CPT comparison is stated as conditional on G1
   to G3 where it is made.
+
+## 7. Changes after the second audit (7 Dec 2026, evening)
+
+Audit: `ledger/2026-12-07-S-05-auditor-2.md` (pass; minor M1 to M6, trivial T1, T2).
+No proof step is changed except the big-union step of Lemma 2′, which M3 asks to make
+explicit.
+
+- **M1** (1.3 item 4): the exponential lower bound under eager evaluation is credited
+  to Suciu and Paredaens for transitive closure only (BNTW p. 25); for parity p. 24
+  says only that the powerset expressions "suggest exponential time algorithms".
+  BNTW pp. 24, 25 reread by me in the page images.
+- **M2** (1.1 item 3): $X^=$ ranges over types with $=$; the mapping variable
+  $\mathcal X^=$ ranges over the $=$-preserving (injective) mappings. BMT p. 9 reread
+  by me in the page image.
+- **M3** (3.2, Lemma 2′, big-union step): the induction hypothesis is applied to every
+  related pair, and determinism of evaluation (2.3) is invoked.
+- **M4** (3.2, after Lemma 2′; Section 5, Lemma 2′ row): check 7 is described as a
+  test of a sub-fragment without eq, card and case; the audit's part D named as the
+  test of the stated fragment.
+- **M5** (4.2, Gaps): G1 covers loops in sequence, nested in loop bodies or
+  conditions, and under case or if; G3 adds that every number must lie in
+  $N=\{0,\dots,\lVert I\rVert^q\}$ (DRR p. 11).
+- **M6** (preamble, Section 0, 3.1 item 1, Lemma 1, Lemma 2, the theorem, the
+  consequences, the corollary): the label "proved here" replaced by "complete proof
+  written".
+- **T1** (1.1 item 5): the map is $\mathit{toset}$.
+- **T2** (1.2 item 5): $S$ supports the operations and the value $t[\mathrm{val}]$.
+  BKLT p. 7 reread by me in a text extraction.
+- **Follow-up of the audit** (1.1, Copy read; Section 5): the published BMT copy is
+  recorded, with proceedings page $=$ preprint page $+103$, on the auditor's
+  comparison.
