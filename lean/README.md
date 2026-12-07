@@ -19,7 +19,7 @@ To move to a newer mathlib: change `rev` in `lakefile.toml` and the line in
 `lean-toolchain` to the new tag, run `lake update`, then `lake exe cache get`, then a
 clean build. That is a run of its own, with a hand-in.
 
-## Names (a proposal; the owner confirms)
+## Names (confirmed by the owner, 7 Dec 2026)
 
 | What | Name |
 | --- | --- |
@@ -28,14 +28,16 @@ clean build. That is a run of its own, with a hand-in.
 | Root namespace | `ComplexityTrails` |
 
 Every declaration lives under `ComplexityTrails`. The namespace differs from mathlib's
-and from Complexitylib's (`Complexity`, `Cslib`), so we can import either one later
+and from those of Complexitylib: V1 opens `Complexity` and `Algebraic`, among others;
+its successor `cslib-frontier` mostly `Cslib`. So we can import either one later
 without clashes.
 
 To rename, change the package name in `lakefile.toml` and in the `"name"` field near the
 end of `lake-manifest.json` (written as `«new-name»` there), rename the folder
 `ComplexityTrails/` and the file `ComplexityTrails.lean`, and replace the string
-`ComplexityTrails` in every `.lean` file and in this README. Each file mentions the
-namespace only in its `namespace` lines, its `import` lines and its axiom audit.
+`ComplexityTrails` in every `.lean` file and in this README. Replace it everywhere:
+besides `namespace`, `import` and the axiom audit, the name also occurs in docstrings,
+for example under `## Main statements`.
 
 ## Layout
 
@@ -99,8 +101,11 @@ When auxiliary material grows, move it to a file of its own that the topic file 
   mathlib still builds, but gets one warning per import. Every file starts with
   `module`, imports with `public import`, and puts its body in `public section`.
 - **Definitions must be exposed.** Under the module system the body of a plain `def` is
-  not visible in other files: `unfold`, `rfl` and `decide` there fail. This was tested in
-  L-01. Mark a definition `@[expose]` when other files must compute with it, or start a
+  hidden from what a file exports. In other files `unfold`, `rfl`, `decide` and
+  `simp [f]` on it fail. In its own file a public theorem proved by `rfl` fails too,
+  while `by unfold f; rfl` and a `private` theorem succeed. Theorems about `f` that its
+  file exports can be used everywhere. Tested in L-01 and its audit. Mark a definition
+  `@[expose]` when other files or public `rfl` proofs must compute with it, or start a
   definition file with `@[expose] public section`, as mathlib does.
 - **Names.** mathlib's rules: `UpperCamelCase` for types and structures, `lowerCamelCase`
   for definitions and terms, `snake_case` for theorems, named after their statement.
@@ -108,7 +113,9 @@ When auxiliary material grows, move it to a file of its own that the topic file 
 - **Options.** `autoImplicit` is off for the whole library (`lakefile.toml`).
 - **Header.** Each file opens with a comment naming the issue, then a module docstring:
   `# Title`, `## Main definitions`, `## Main statements`, `## References` (DOI or arXiv
-  identifier, with read depth), `## Status`.
+  identifier, with read depth), `## Status`. The status section names the stage
+  (statements under review, or proofs complete). The status itself (`checked` and so on)
+  is set by an audit and recorded in `ledger/`, never in the file before the audit.
 - **Forbidden in a finished file:** `sorry`, `admit`, new `axiom` declarations,
   `native_decide` (it adds the axiom `Lean.ofReduceBool`), `implemented_by`. Plain
   `decide` is allowed.
@@ -151,9 +158,15 @@ The audit passes when every main theorem depends on at most `propext`,
 ## Dependencies
 
 mathlib only. Complexitylib is not a dependency; issue L-01 read its code and left the
-decision to the chair (see the L-01 hand-in in `ledger/`).
+decision to the chair (see the L-01 hand-ins in `ledger/`).
 
 ## Licence
 
-Not yet chosen. If code is ever copied from an Apache-2.0 library, its licence and
-notice must be kept with the copied file.
+The library is released under the Apache License 2.0 (owner's decision, 7 Dec 2026).
+`LICENSE` holds the unmodified standard text from
+<https://www.apache.org/licenses/LICENSE-2.0.txt>; `lakefile.toml` sets
+`license = "Apache-2.0"`. The copyright holder is not yet named; the owner fills that in.
+Each file's opening comment says "Released under the Apache License 2.0".
+
+Code copied or adapted from another Apache-2.0 library (for example Complexitylib) keeps
+its copyright line, says what was changed, and carries over any `NOTICE` entries.

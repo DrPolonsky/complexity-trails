@@ -1,5 +1,5 @@
 /-
-Issue L-01. Licence: not yet chosen; see `lean/README.md`.
+Issue L-01. Released under the Apache License 2.0; see `lean/LICENSE`.
 -/
 module
 
@@ -21,7 +21,8 @@ chains of step L1 live: every element is its own negative.
 
 ## Status
 
-Checked (issue L-01). No statement review is needed: the file carries no project claim.
+Issue L-01. Proofs complete, no `sorry`. The status is set by an audit and recorded in
+`ledger/`, not here. No statement review is needed: the file carries no project claim.
 -/
 
 public section
@@ -33,9 +34,11 @@ rings of characteristic two. -/
 theorem zmod_two_add_self (x : ZMod 2) : x + x = 0 :=
   CharTwo.add_self_eq_zero x
 
-/-- The same fact, proved by deciding all four cases with `decide`. The decision procedure
-for equality in `ZMod 2` comes from mathlib, so the proof still depends on the standard
-axioms; see the audit below. -/
+/-- The same fact, proved by `decide`, which checks both elements of `ZMod 2`.
+The proof depends on `Classical.choice`. To decide the quantifier, `decide` uses
+`Fintype.decidableForallFintype` with mathlib's instance `ZMod.fintype`, and that instance
+depends on `Classical.choice`. Decidable equality on `ZMod 2` depends on no axiom.
+Both facts were tested with `#print axioms` in issue L-01. -/
 theorem zmod_two_add_self_decide : ∀ x : ZMod 2, x + x = 0 := by
   decide
 
