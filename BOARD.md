@@ -86,7 +86,7 @@ audits of Z-01, A-01, H-01 and L-01.
 | L-06 | Lean statements for the scheme of A-04 | Statements of the lemmas and the theorem; then proofs | A-04 (twice audited) | statements reviewed: pass. Proof stage: 30 of 50 checked, among them the main theorem (build audited, run 83: pass); 20 open: cube automorphisms, one clause of Lemma A, the count of Lemma B, most sizes |
 | L-05 | Read `leanprover/cslib` at the tag that matches our mathlib | What it provides; a recommendation on depending on it | L-01 | open |
 | T-07 | A primary source for the inclusion of fixed-point logic with counting in $C^\omega_{\infty\omega}$ on finite structures | The statement and its proof read in the full text; the definition of the logic used; whether it is the one T-02 needs; the sentence Proposition U may then carry | T-02 | running (run 84) |
-| H-08 | Dixon and Mortimer, Section 5.2, from the owner's book scan | Theorems 5.2A and 5.2B as the book states them; what changes in H-02 | H-02 | running (run 92) |
+| H-08 | Dixon and Mortimer, Section 5.2, from the owner's book scan | Theorems 5.2A and 5.2B as the book states them; what changes in H-02 | H-02 | handed-in (run 92); audit running (run 99) |
 | H-09 | The unread inputs of Lemma 74 of Pago 2023 | Which results the proof needs; each read in full or listed for the owner; the unstated fact proved or sourced | H-05 | handed-in (run 93); audit running (run 98) |
 | H-06 | Definition 19 of Pago 2023 on the sets that the program of A-07 activates | Which activated sets are CFI-symmetric, with what CFI-support; proof or computation | A-07 ruled proved | open; waits for the ruling on A-07 |
 | H-07 | Symmetric bases and Theorems 32 and 33 of Pago 2023 on the same sets | Whether the paper's theorems reach the scheme | H-06 | open |
@@ -267,7 +267,8 @@ resumed from their saved state at 01:42.
 | 90 | Z-07 | scout | `2026-12-07-Z-07-scout-1.md` | sourced (full text): the lemma is Cor. 5.9 with Prop. 5.11; joining them is one derived step; no off-by-one in this source; the game of B-002 is not the form the source prints; the source gives the inclusion for one-sorted fixed-point logic only, by reference. Audit running (run 95) |
 | 95 | Z-07 | auditor | `2026-12-07-Z-07-auditor-1.md` | running |
 | 91 | T-06 | auditor | `2026-12-07-T-06-auditor-1.md` | running |
-| 92 | H-08 | scout | `2026-12-07-H-08-scout-1.md` | running |
+| 92 | H-08 | scout | `2026-12-07-H-08-scout-1.md` | sourced (Section 5.2 in full, from page images): Thms 5.2A and 5.2B with all cases; case (ii) is in the book for every $r\le n/2$, so the omission is in two quotations; the book proves 5.2A and leaves 5.2B as an exercise; sixteen edits proposed for H-02. Audit running (run 99) |
+| 99 | H-08 | auditor | `2026-12-07-H-08-auditor-1.md` | running |
 | 93 | H-09 | scout | `2026-12-07-H-09-scout-1.md` | sourced and derived: the supplied Pálfy paper is not the one cited and cannot replace it; Babai, Cameron, Pálfy 1982 not read (the publisher refuses scripts); the book reports it with another hypothesis and bound than the paper's Lemma 89; replacements for every outside input written from Dixon and Mortimer, Thms 5.2A, 3.3B, 5.3A, 5.6A. Audit running (run 98) |
 | 98 | H-09 | auditor | `2026-12-07-H-09-auditor-1.md` | running |
 | 94 | A-08 | scout, fourth run (the two dissertations) | `2026-12-07-A-08-scout-4.md` | running |
