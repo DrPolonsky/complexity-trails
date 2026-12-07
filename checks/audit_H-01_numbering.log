@@ -1,0 +1,90 @@
+  1  theorem      line   479  [Main Theorem, informal]                           thm:mainInformal
+  2  theorem      line   499                                                     thm:mainLowerBound
+  3  proposition  line   552                                                     prop:symmetryInvarianceCPT
+  4  proposition  line   559                                                     prop:orbitStabiliser
+  5  theorem      line   631  [\cite{caifurimm92} \cite{dawar2008}]              
+  6  theorem      line   640  [\cite{caifurimm92} \cite{atseriasBulatovDawar}]   thm:CFI_cfiTheorem
+  7  lemma        line   702                                                     lem:XOR_stabiliserEqual
+  8  lemma        line   712                                                     lem:XOR_maxOrbBound
+  9  definition   line   725  [Super-symmetric objects]                          def:XOR_superSymmetricObjects
+ 10  lemma        line   734                                                     lem:XOR_maxOrbBoundSuperSymmetric
+ 11  definition   line   748  [CFI-support]                                      def:CFI_support
+ 12  lemma        line   753                                                     lem:XOR_minimalCFIsupports
+ 13  definition   line   761  [Minimal CFI-support]                              def:XOR_minCFIsupport
+ 14  lemma        line   772                                                     lem:XOR_supNotBridge
+ 15  corollary    line   794                                                     cor:XOR_relationOrbitSizesEdgeFlips
+ 16  example      line   807                                                     ex:XOR_CFIsymmetricSet
+ 17  definition   line   827  [CFI-symmetric components and objects]             def:XOR_CFIsymmetric
+ 18  lemma        line   841                                                     lem:XOR_CFIsymmetricWellDefined
+ 19  definition   line   853  [CFI-symmetric and super-symmetric algorithms]     def:XOR_CFIsymmetricAlgorithms
+ 20  definition   line   909  [Fan-in dimension]                                 def:XOR_fanInDimension
+ 21  theorem      line   928                                                     thm:XOR_mainCircuitTheorem
+ 22  lemma        line   951                                                     lem:XOR_inRelation
+ 23  lemma        line   961                                                     lem:XOR_stabiliserOfCircuit
+ 24  corollary    line   973                                                     cor:XOR_orbitOfCircuit
+ 25  proposition  line   985                                                     prop:XOR_stabiliserOfSet
+ 26  lemma        line   993                                                     lem:XOR_kernelLemma
+ 27  lemma        line  1024                                                     lem:XOR_dimensionOfCircuit
+ 28  lemma        line  1045                                                     lem:XOR_restrictedDimensionOfCircuit
+ 29  theorem      line  1078  [implicit in the proof of Theorem 40 in \cite{dawa thm:DRR_supportLowerBoundCFI
+ 30  definition   line  1086  [CFI-support gap]                                  def:XOR_supportGap
+ 31  theorem      line  1099                                                     thm:XOR_lowerboundProgram
+ 32  theorem      line  1124                                                     thm:XOR_generalCircuitTheorem
+ 33  theorem      line  1141                                                     thm:XOR_lowerboundProgram2
+ 34  proposition  line  1168                                                     prop:XOR_matrixMultiplicationAndPermutation
+ 35  lemma        line  1190                                                     lem:XOR_orbitsOfSimClasses
+ 36  corollary    line  1200                                                     cor:XOR_stabYXinStabY
+ 37  lemma        line  1212                                                     lem:XOR_stabiliserEqualForComponents
+ 38  lemma        line  1248                                                     lem:XOR_actionOfAutomorphismsOnStabiliserSpaces
+ 39  lemma        line  1295                                                     lem:XOR_kernelMatrixExists
+ 40  lemma        line  1312                                                     lem:XOR_imageOfStabiliserPermutationInvariant
+ 41  lemma        line  1325                                                     lem:XOR_existenceOfNMatrixWithConditionsAB
+ 42  lemma        line  1352                                                     lem:XOR_constructedKernelCorrect
+ 43  lemma        line  1375                                                     lem:XOR_NmatricesPermuteWithStabiliser
+ 44  lemma        line  1431                                                     lem:XOR_hWellDefined
+ 45  lemma        line  1455                                                     lem:XOR_matrixHomomorphismHcorrect
+ 46  lemma        line  1493                                                     lem:XOR_kernelMmatrixCorrect
+ 47  lemma        line  1513                                                     lem:XOR_homomorphismGcorrect
+ 48  lemma        line  1606                                                     lem:XOR_CHatIsSymmetric
+ 49  corollary    line  1634                                                     cor:XOR_orbitOfCircuitHat
+ 50  lemma        line  1647                                                     lem:XOR_gateSensitivityExactlyRowsOfMatrix
+ 51  lemma        line  1672                                                     lem:XOR_dimensionOfCircuitHat
+ 52  lemma        line  1699                                                     lem:XOR_rootSensitivityCHat
+ 53  lemma        line  1723                                                     lem:XOR_circuitSize
+ 54  lemma        line  1772                                                     lem:XOR_symmetricSolutionLemma
+ 55  lemma        line  1788                                                     lem:XOR_symmetricBasisPreservedByLinearMap
+ 56  definition   line  1802                                                     def:XOR_symmetricBasis
+ 57  lemma        line  1817                                                     lem:XOR_NmatricesPolynomial
+ 58  lemma        line  1866                                                     
+ 59  lemma        line  1887                                                     lem:XOR_CFIsymmetricHasSymmetricBasis
+ 60  example      line  1928                                                     ex:XOR_nonCFIsymmetricSet
+ 61  lemma        line  1952                                                     lem:XOR_counterExample
+ 62  lemma        line  2021  [Theorem 5 in \cite{treewidthHypercubes}]          lem:CFI_treewidthHypercubes
+ 63  lemma        line  2031                                                     lem:XOR2_MainHomogeneity
+ 64  lemma        line  2095                                                     lem:XOR2_HomogeneityOfHypercubes
+ 65  lemma        line  2128                                                     lem:XOR2_fromSupportToCFIsupport
+ 66  corollary    line  2138                                                     cor:XOR2_hypercubeSupportGapAsymptoticallyOne
+ 67  theorem      line  2148                                                     thm:XOR_lowerboundProgramInstantiatedHypercubes
+ 68  theorem      line  2232                                                     thm:XOR2_symmetricCircuitsDoNotCompute
+ 69  corollary    line  2244                                                     cor:XOR2_symmetricCircuitsDoNotSatisfySensitivity
+ 70  definition   line  2267  [Alternating supporting partition]                 def:G_altSupportingPartition
+ 71  lemma        line  2276                                                     lem:G_uniqueAlternatingSupportingPartition
+ 72  lemma        line  2293  [variation of Lemma 3 in \cite{dawarAnderson} for  lem:G_conjugacyOfAltSupportingPartitions
+ 73  lemma        line  2310  [Lemma 4 in \cite{dawarAnderson} for alternating s lem:G_altSPsandwichLemma
+ 74  lemma        line  2319                                                     lem:G_containmentOfAlternatingGroup
+ 75  theorem      line  2328                                                     thm:G_alternatingPartitionWithLogManyParts
+ 76  lemma        line  2368                                                     lem:XOR2_supPartsGetShifted
+ 77  lemma        line  2380                                                     lem:XOR2_evenPaths
+ 78  theorem      line  2402                                                     thm:XOR2_evenPaths
+ 79  lemma        line  2413                                                     lem:XOR2_quadraticOrbits
+ 80  lemma        line  2463                                                     lem:XOR2_mainPartSizeLemma
+ 81  corollary    line  2545                                                     cor:XOR2_numberOfLargePartsStaysHigh
+ 82  lemma        line  2562                                                     lem:XOR2_orbitsOfOrbits
+ 83  lemma        line  2700                                                     lem:XOR2_numPathsWithProfile
+ 84  lemma        line  2713                                                     lem:XOR2_finalLemma
+ 85  theorem      line  2948  [Theorem 3.2.1 in \cite{babai}]                    thm:G_primitiveGroups
+ 86  lemma        line  2956                                                     lem:G_recursiveStep
+ 87  lemma        line  2968                                                     lem:G_fixingTheRestPointwise
+ 88  lemma        line  2976                                                     lem:G_groupInduction
+ 89  lemma        line  3077  [Lemma 2.2 in \cite{babaiCameronPalfy}]            lem:G_babai_alternatingGroup
+ 90  corollary    line  3084                                                     cor:G_groupsOfBoundedIndexHaveAlt

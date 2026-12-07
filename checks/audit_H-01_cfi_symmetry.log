@@ -1,0 +1,5 @@
+A: mu tested 43744; satisfying cond. 1 and orbit-2 components 156; orbit > 2: 0; orbit != 2: 0; components not (odd in number with one common stabiliser): 0
+B: Example 16 mu_efg: flip orbit size 2; fixed by flips ['', 'ef', 'eg', 'fg']
+C: |Aut(G^S)| = 2; |Orb_Aut(G^S)(mu)| = 1; |Orb_G(mu)| = 2; |Orb_E(mu)| = 4
+D: n=100: log2 of n!/((dn)!((1-c)n)!) = -393.2; log2 of the displayed approximation = 22.9
+D: n=1000: log2 of n!/((dn)!((1-c)n)!) = -6551.0; log2 of the displayed approximation = 267.4
