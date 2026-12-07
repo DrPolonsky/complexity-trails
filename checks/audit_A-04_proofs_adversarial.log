@@ -1,0 +1,26 @@
+audit A-04 (proofs side): adversarial test, graph-only procedure
+n=2 N=16 inputs=19 correct=19/19 per-split read-out ok=True quarter-test glue failures=0
+   F ablation (no equality test): read-out by parity {0: [True], 1: [True]}
+   C,D Lemma A by full expansion, all 6 blocks: True
+   E invariance: family of 51 objects closed under 6 random automorphisms: True
+   G sizes: |tc(family)|=51 N=16 ratio=3.19 5^n=25; largest |tc(nu_C)|=10; blocks=6 (n3^(n-1)=6) subcubes=9
+n=3 N=56 inputs=45 correct=45/45 per-split read-out ok=True quarter-test glue failures=0
+   F ablation (no equality test): read-out by parity {0: [True], 1: [True]}
+   C,D Lemma A by full expansion, all 27 blocks: True
+   E invariance: family of 273 objects closed under 6 random automorphisms: True
+   G sizes: |tc(family)|=273 N=56 ratio=4.88 5^n=125; largest |tc(nu_C)|=49; blocks=27 (n3^(n-1)=27) subcubes=27
+n=4 N=192 inputs=23 correct=23/23 per-split read-out ok=True quarter-test glue failures=0
+   F ablation (no equality test): read-out by parity {0: [True], 1: [True]}
+   C,D Lemma A by full expansion, all 108 blocks: True
+   E invariance: family of 1365 objects closed under 4 random automorphisms: True
+   G sizes: |tc(family)|=1365 N=192 ratio=7.11 5^n=625; largest |tc(nu_C)|=208; blocks=108 (n3^(n-1)=108) subcubes=81
+n=5 N=672 inputs=37 correct=37/37 per-split read-out ok=True quarter-test glue failures=0
+   E invariance: family of 6260 objects closed under 2 random automorphisms: True
+   G sizes: |tc(family)|=6260 N=672 ratio=9.32 5^n=3125; largest |tc(nu_C)|=799; blocks=405 (n3^(n-1)=405) subcubes=243
+n=6 N=2432 inputs=9 correct=9/9 per-split read-out ok=True quarter-test glue failures=0
+   E invariance: family of 27495 objects closed under 1 random automorphisms: True
+   G sizes: |tc(family)|=27495 N=2432 ratio=11.31 5^n=15625; largest |tc(nu_C)|=2902; blocks=1458 (n3^(n-1)=1458) subcubes=729
+n=7 N=9088 inputs=4 correct=4/4 per-split read-out ok=True quarter-test glue failures=0
+   E invariance: family of 117794 objects closed under 1 random automorphisms: True
+   G sizes: |tc(family)|=117794 N=9088 ratio=12.96 5^n=78125; largest |tc(nu_C)|=10189; blocks=5103 (n3^(n-1)=5103) subcubes=2187
+python3 -I checks/audit_A-04_proofs_adversarial.py  29.09s user 0.08s system 99% cpu 29.186 total
