@@ -6,24 +6,37 @@ partition it). From these it forms, exactly as in notes/a/A-09-which-base-graphs
   - the boundary partition Pi(C): the edges of delta(C) grouped by label;
   - the blocks: all members of all Pi(C);
   - the block splits Sigma(beta): induced by the region splits;
-then checks the axioms (A0)-(A5) of that note, builds the two point objects of every block
+then checks the axioms of that note, builds the two point objects of every block
 (Lemma A, with the gluing by common refinements, closed transitively), the entries nu_C
 (Lemma B, with carried blocks and cuts made of several blocks) and the read-out.
 
 Like checks/A-04_hypercube_dp.py, the families are built from coordinates, not from the
-bare CFI graph. So this tests the objects and the lemmas, not the preprocessing.
+bare CFI graph. So this tests the objects and the lemmas, not the preprocessing (D).
+
+Axiom names in the log, against the note (second version):
+  "A0", "A1"                         = (A0), (A1)
+  "A2 shared cut blocks" + "A3 carry or split" = (A2) and its two consequences
+  "A4 block splits exist"            = (A3)
+  "A5 gluing graph connected"        = (A4)
+  "(R) per factor"                   = condition (R) of the product lemma, for each factor
 
 Checks per instance:
-  axioms        : (A0)-(A5) of the note, each reported;
+  axioms        : as above;
   correctness   : read-out equals the parity of the charge, for the charges tested;
   TheUnique     : the join gives the same entry for every split;
   gluing        : every block gets exactly two point classes, one element per split;
   Lemma B       : each entry is the set of all tuples of the right value;
-  equivariance  : for random (flip, automorphism) pairs that preserve the data, the run
-                  on the image input gives the image of every entry and every point set;
+  invariance    : Aut(G) is enumerated by backtracking FROM THE GRAPH ALONE (vertices and
+                  edges; nothing of the system is used). For every automorphism found, the
+                  script tests whether it maps F to F, the label partition to itself and
+                  Sigma to Sigma. Invariance is necessary for (D). (Second version: this
+                  replaces the first version's test, which drew automorphisms from the data.)
+  equivariance  : for random automorphisms drawn from the enumerated Aut(G), each with a
+                  random flip, the run on the image input gives the image of every entry and
+                  of every point set. Run only when the system is invariant.
   sizes         : N, regions, blocks, max |Pi(C)|, non-leaf tuples, |tc| of all objects.
 
-Run: python3 -I checks/A-09_generic_scheme.py > checks/A-09_generic_scheme.log
+Run: python3 -I -u checks/A-09_generic_scheme.py > checks/A-09_generic_scheme.log
 Plain Python, no numpy. Deterministic seed.
 """
 import itertools
@@ -302,21 +315,133 @@ def make_apply(pi, Fl):
     return ap
 
 
-def run_instance(name, S, auts, n_charges=8, all_charges=False, preproc_note=""):
+def graph_automorphisms(V, E, cap=None):
+    """All automorphisms of the graph (V, E), by backtracking over a BFS order. Uses only the
+    graph. Stops after `cap` automorphisms if a cap is given; returns (list, complete?)."""
+    adj = {v: set() for v in V}
+    for e in E:
+        u, w = tuple(e)
+        adj[u].add(w)
+        adj[w].add(u)
+    deg = {v: len(adj[v]) for v in V}
+    order, seen = [], set()
+    for s in V:
+        if s in seen:
+            continue
+        seen.add(s)
+        q = [s]
+        while q:
+            x = q.pop(0)
+            order.append(x)
+            for y in sorted(adj[x], key=repr):
+                if y not in seen:
+                    seen.add(y)
+                    q.append(y)
+    res, img, used = [], {}, set()
+    state = {'stop': False}
+
+    def rec(i):
+        if state['stop']:
+            return
+        if i == len(order):
+            res.append(dict(img))
+            if cap is not None and len(res) >= cap:
+                state['stop'] = True
+            return
+        v = order[i]
+        cands = None
+        for u in adj[v]:
+            if u in img:
+                cands = adj[img[u]] - used
+                break
+        if cands is None:
+            cands = set(V) - used
+        for c in sorted(cands, key=repr):
+            if deg[c] != deg[v]:
+                continue
+            if all((u in adj[v]) == (iu in adj[c]) for u, iu in img.items()):
+                img[v] = c
+                used.add(c)
+                rec(i + 1)
+                del img[v]
+                used.discard(c)
+    rec(0)
+    return res, not state['stop']
+
+
+def invariance(S, auts):
+    """Count the automorphisms that do not preserve F, the label partition, or Sigma."""
+    Fset = set(S.F)
+    cls = defaultdict(set)
+    for e in S.E:
+        cls[S.lab[e]].add(e)
+    classes = set(frozenset(c) for c in cls.values())
+    bad = {'F': 0, 'labels': 0, 'Sigma': 0}
+    good = []
+    for pi in auts:
+        mv = lambda C: frozenset(pi[v] for v in C)
+        okF = set(mv(C) for C in S.F) == Fset
+        okL = set(frozenset(frozenset(pi[x] for x in e) for e in c) for c in classes) == classes
+        okS = okF and all(set(frozenset(mv(H) for H in sp) for sp in S.SPL.get(C, ()))
+                          == set(S.SPL.get(mv(C), ())) for C in S.F)
+        bad['F'] += not okF
+        bad['labels'] += not okL
+        bad['Sigma'] += not okS
+        if okF and okL and okS:
+            good.append(pi)
+    return bad, good
+
+
+def region_commute_connected(F, SPL):
+    """Condition (R): for every region, the graph on its splits whose edges are the
+    region-level commuting pairs is connected."""
+    def rcommute(s, r):
+        for a, b in ((s, r), (r, s)):
+            for h in a:
+                if any(h <= x for x in b):
+                    continue
+                parts = frozenset(h & x for x in b)
+                if parts not in SPL.get(h, set()):
+                    return False
+        return True
+    for A in F:
+        sps = list(SPL.get(A, ()))
+        if len(sps) >= 2:
+            links = [(s, r) for s, r in itertools.combinations(sps, 2) if rcommute(s, r)]
+            if len(components(sps, links)) != 1:
+                return False
+    return True
+
+
+def run_instance(name, S, n_charges=8, all_charges=False, preproc_note="", n_equiv=3,
+                 aut_cap=None, factor_R=None):
     t0 = time.time()
     N = 2 * len(S.E) + sum(2 ** (len(S.inc[v]) - 1) for v in S.V)
     degs = sorted(set(len(S.inc[v]) for v in S.V))
     print(f"== {name}: |V|={len(S.V)} |E|={len(S.E)} degrees={degs} N={N} {preproc_note}")
     ax = S.check_axioms()
+    if factor_R is not None:
+        ax['(R) per factor'] = all(factor_R)
     print("   axioms: " + "; ".join(f"{k}={v}" for k, v in ax.items()))
     maxpi = max(len(p) for p in S.PI.values())
     nsplits = sum(len(S.SPL.get(C, ())) for C in S.F)
     nbs = sum(len(S.BS.get(b, ())) for b in S.B)
+    import math
     print(f"   regions={len(S.F)} region-splits={nsplits} blocks={len(S.B)} block-splits={nbs} "
-          f"max|Pi(C)|={maxpi} 2^(max|Pi|-1)={2 ** (maxpi - 1)} log2N={N.bit_length() - 1}")
-    if not all(ax.values()):
+          f"max|Pi(C)|={maxpi} 2^(max|Pi|-1)={2 ** (maxpi - 1)} log2N={math.log2(N):.2f}")
+    ta = time.time()
+    auts, complete = graph_automorphisms(S.V, S.E, cap=aut_cap)
+    bad, good = invariance(S, auts)
+    invariant = (bad['F'] == 0 and bad['labels'] == 0 and bad['Sigma'] == 0)
+    inv_line = (f"Aut(G) from the graph alone: {len(auts)} automorphisms"
+                f"{'' if complete else ' (enumeration stopped at the cap; a lower bound)'}"
+                f" [{time.time() - ta:.1f}s]; not preserving F {bad['F']}, labels {bad['labels']},"
+                f" Sigma {bad['Sigma']}; invariant={invariant}")
+    if not all(v for k, v in ax.items() if k != '(R) per factor'):
+        print(f"   {inv_line}")
         print("   an axiom fails: the scheme is not run on this instance")
         return
+    auts = good
     try:
         PT, KEY, P2PT, glue_ok = S.build_points()
     except Fail as ex:
@@ -372,24 +497,15 @@ def run_instance(name, S, auts, n_charges=8, all_charges=False, preproc_note="")
           f"gluing_ok={glue_ok} LemmaB_ok={lemB}")
     print(f"   non-leaf tuples={tuples} join pairs={pairs} |tc(entries, point sets)|={tcn} "
           f"|tc|/N={tcn / N:.2f}")
-    # equivariance
+    print(f"   {inv_line}")
+    if not invariant:
+        print(f"   system NOT invariant under Aut(G): (D) fails for this system; equivariance not run"
+              f"   [{time.time() - t0:.1f}s]")
+        return
     eq_ok = True
     ntested = 0
-    for pi in auts:
-        # does pi preserve the data?
+    for pi in random.sample(auts, min(n_equiv, len(auts))):
         Fm = {C: frozenset(pi[v] for v in C) for C in S.F}
-        if set(Fm.values()) != set(S.F):
-            continue
-        good = True
-        for C in S.F:
-            if {frozenset(Fm[H] for H in sp) for sp in S.SPL.get(C, ())} != set(S.SPL.get(Fm[C], ())):
-                good = False
-                break
-            if {frozenset(frozenset(frozenset(pi[x] for x in e) for e in b)) for b in S.PI[C]} != set(S.PI[Fm[C]]):
-                good = False
-                break
-        if not good:
-            continue
         ntested += 1
         t = {v: random.randint(0, 1) for v in V}
         Fl = frozenset(e for e in S.E if random.random() < 0.5)
@@ -405,7 +521,8 @@ def run_instance(name, S, auts, n_charges=8, all_charges=False, preproc_note="")
             b2 = frozenset(frozenset(pi[x] for x in e) for e in b)
             if PT[b2] != ap(pts):
                 eq_ok = False
-    print(f"   equivariance under {ntested} (flip, automorphism) pairs: {eq_ok}   [{time.time() - t0:.1f}s]")
+    print(f"   equivariance under {ntested} (flip, automorphism of G drawn from Aut(G)) pairs: {eq_ok}"
+          f"   [{time.time() - t0:.1f}s]")
 
 
 # ------------------------------------------------------------------ factors
@@ -457,7 +574,7 @@ def factor_path(m):
     return V, E, R, S, auts
 
 
-def product(factors, n_auts=6, swap_equal=True):
+def product(factors):
     k = len(factors)
     V = list(itertools.product(*[f[0] for f in factors]))
     E, lab = [], {}
@@ -487,23 +604,10 @@ def product(factors, n_auts=6, swap_equal=True):
                 sps.add(frozenset([H0, H1]))
         SPL[C] = sps
     S = System(V, E, lab, F, SPL)
-    auts = []
-    for _ in range(n_auts):
-        phis = [random.choice(f[4]) for f in factors]
-        perm = list(range(k))
-        if swap_equal and all(f[0] == factors[0][0] and f[1] == factors[0][1] for f in factors):
-            random.shuffle(perm)
-        pi = {}
-        for z in V:
-            w = [None] * k
-            for i in range(k):
-                w[perm[i]] = phis[i][z[i]]
-            pi[z] = tuple(w)
-        auts.append(pi)
-    return S, auts
+    return S, [region_commute_connected(f[2], f[3]) for f in factors]
 
 
-def cayley_z2(k, gens, n_auts=6):
+def cayley_z2(k, gens):
     V = list(range(2 ** k))
     E, lab = [], {}
     for x in V:
@@ -535,72 +639,75 @@ def cayley_z2(k, gens, n_auts=6):
                 for x in V:
                     R = frozenset(x ^ h for h in H)
                     SPL[R].add(frozenset([frozenset(x ^ h for h in Hp), frozenset(x ^ s ^ h for h in Hp)]))
-    S = System(V, E, lab, F, dict(SPL))
-    # automorphisms: translations composed with linear maps preserving gens (brute force, k <= 4)
-    lin = []
-    gs = set(gens)
-    if k <= 4:
-        for imgs in itertools.product(range(1, 2 ** k), repeat=k):
-            def L(x, imgs=imgs):
-                y = 0
-                for i in range(k):
-                    if x >> i & 1:
-                        y ^= imgs[i]
-                return y
-            if len(set(L(x) for x in V)) == len(V) and set(L(s) for s in gens) == gs:
-                lin.append(L)
-    auts = []
-    for _ in range(n_auts):
-        a = random.randrange(2 ** k)
-        L = random.choice(lin) if lin else (lambda x: x)
-        auts.append({x: L(x) ^ a for x in V})
-    return S, auts, len(lin)
+    return System(V, E, lab, F, dict(SPL))
+
+
+def factor_sparse_path4():
+    """The audit's factor (T1): P_4 with a legal but sparse split system, labels the edges."""
+    V = list(range(4))
+    E = [frozenset([0, 1]), frozenset([1, 2]), frozenset([2, 3])]
+    s = lambda *a: frozenset(a)
+    R = [s(0), s(1), s(2), s(3), s(0, 1), s(2, 3), s(0, 1, 2), s(1, 2, 3), s(0, 1, 2, 3)]
+    S = {A: set() for A in R}
+    S[s(0, 1)] = {frozenset([s(0), s(1)])}
+    S[s(2, 3)] = {frozenset([s(2), s(3)])}
+    S[s(0, 1, 2)] = {frozenset([s(0, 1), s(2)])}
+    S[s(1, 2, 3)] = {frozenset([s(1), s(2, 3)])}
+    S[s(0, 1, 2, 3)] = {frozenset([s(0, 1, 2), s(3)]), frozenset([s(0), s(1, 2, 3)])}
+    return V, E, R, S, None
 
 
 def main():
-    print("A-09 generic scheme check")
-    K2 = factor_complete(2)
+    print("A-09 generic scheme check (second version: invariance under Aut(G) computed from the graph)")
+    K2, K3 = factor_complete(2), factor_complete(3)
+    C4, C5, C6 = factor_cycle(4), factor_cycle(5), factor_cycle(6)
+    P3, P4 = factor_path(3), factor_path(4)
     for n in (3, 4):
-        S, auts = product([K2] * n)
-        run_instance(f"Q_{n} as K_2^{n} (sanity; compare A-04 log)", S, auts, n_charges=8)
-    K3 = factor_complete(3)
-    S, auts = product([K3, K3])
-    run_instance("H(2,3) = K_3 x K_3 (rook graph)", S, auts, all_charges=True,
+        S, R = product([K2] * n)
+        run_instance(f"Q_{n} as K_2^{n}, subcubes", S, n_charges=8, factor_R=R)
+    S, R = product([K3, K3])
+    run_instance("H(2,3) = K_3 x K_3 (rook graph)", S, all_charges=True, factor_R=R,
                  preproc_note="(triangles; min degree 4)")
-    S, auts = product([K3, K3, K3], n_auts=3)
-    run_instance("H(3,3) = K_3^3", S, auts, n_charges=4, preproc_note="(triangles; min degree 6)")
-    C5 = factor_cycle(5)
-    S, auts = product([C5, C5], n_auts=4)
-    run_instance("torus C_5 x C_5", S, auts, n_charges=6)
-    C4 = factor_cycle(4)
-    S, auts = product([K3, C4], n_auts=4)
-    run_instance("K_3 x C_4 (unequal factors)", S, auts, n_charges=6)
-    S, auts = product([C4, factor_path(3)], n_auts=4)
-    run_instance("C_4 x P_3 (a factor with ends)", S, auts, n_charges=6,
-                 preproc_note="(min degree 3)")
-    P4 = factor_path(4)
-    S, auts = product([P4, P4], n_auts=4)
-    run_instance("grid P_4 x P_4", S, auts, n_charges=6,
-                 preproc_note="(min degree 2: the preprocessing of A-07 does not apply)")
+    S, R = product([K3, K3, K3])
+    run_instance("H(3,3) = K_3^3", S, n_charges=4, factor_R=R, preproc_note="(triangles; min degree 6)")
+    S, R = product([factor_complete(4), factor_complete(4)])
+    run_instance("H(2,4) = K_4 x K_4", S, n_charges=4, factor_R=R, preproc_note="(triangles; min degree 6)")
+    S, R = product([C5, C5])
+    run_instance("torus C_5 x C_5, arcs", S, n_charges=6, factor_R=R)
+    S, R = product([C5, C6])
+    run_instance("torus C_5 x C_6, arcs", S, n_charges=6, factor_R=R)
+    S, R = product([C4, C4])
+    run_instance("torus C_4 x C_4 = Q_4 as a graph, arcs (C_4 is not prime)", S, n_charges=6, factor_R=R)
+    S, R = product([K3, C4])
+    run_instance("K_3 x C_4, subsets and arcs", S, n_charges=6, factor_R=R)
+    S, R = product([C4, P3])
+    run_instance("C_4 x P_3, arcs and intervals", S, n_charges=6, factor_R=R, preproc_note="(min degree 3)")
+    S, R = product([P3, P3, P3])
+    run_instance("grid P_3^3, intervals", S, n_charges=6, factor_R=R, preproc_note="(min degree 3)")
+    S, R = product([P4, P4])
+    run_instance("grid P_4 x P_4, intervals", S, n_charges=6, factor_R=R,
+                 preproc_note="(min degree 2: (G0) fails)")
+    S, R = product([factor_sparse_path4(), K2])
+    run_instance("audit T1: P_4 with a sparse split system, times K_2", S, n_charges=4, factor_R=R)
     for m in (4, 5, 6, 7):
-        S, auts = product([factor_complete(m)], n_auts=2)
-        run_instance(f"K_{m}, regions all vertex subsets", S, auts, n_charges=2)
-    S, auts, nl = cayley_z2(4, [1, 2, 4, 8, 15])
-    run_instance(f"folded cube FQ_5 = Cay(Z_2^4, e_1..e_4, 1111) [{nl} linear maps]", S, auts, n_charges=8)
+        S, R = product([factor_complete(m)])
+        run_instance(f"K_{m}, regions all vertex subsets", S, n_charges=2, factor_R=R, n_equiv=1)
+    S = cayley_z2(3, list(range(1, 8)))
+    run_instance("K_8 = Cay(Z_2^3, all nonzero vectors), cosets", S, n_charges=4, aut_cap=5000)
+    odd = [x for x in range(16) if bin(x).count('1') % 2 == 1]
+    S = cayley_z2(4, odd)
+    run_instance("K_{8,8} = Cay(Z_2^4, odd vectors), cosets", S, n_charges=2, aut_cap=2000)
+    S = cayley_z2(3, [1, 2, 4, 7])
+    run_instance("folded cube FQ_4 = K_{4,4} = Cay(Z_2^3, e_1..e_3, 111), cosets", S, n_charges=8)
+    S = cayley_z2(4, [1, 2, 4, 8, 15])
+    run_instance("folded cube FQ_5 = Cay(Z_2^4, e_1..e_4, 1111), cosets", S, n_charges=8)
     hg = [1, 2, 4, 8] + [a ^ b for a, b in itertools.combinations([1, 2, 4, 8], 2)]
-    S, auts, nl = cayley_z2(4, hg, n_auts=3)
-    run_instance(f"halved cube 1/2 Q_5 = Cay(Z_2^4, 10 generators) [{nl} linear maps]", S, auts, n_charges=4,
+    S = cayley_z2(4, hg)
+    run_instance("halved cube 1/2 Q_5 = Cay(Z_2^4, 10 generators), cosets", S, n_charges=4, n_equiv=1,
                  preproc_note="(triangles; degree 10)")
-    for trial in range(3):
-        while True:
-            g = sorted(random.sample(range(1, 16), 6))
-            span = {0}
-            for s in g:
-                span |= {x ^ s for x in span}
-            if len(span) == 16:
-                break
-        S, auts, nl = cayley_z2(4, g, n_auts=3)
-        run_instance(f"random Cay(Z_2^4, {g}) [{nl} linear maps]", S, auts, n_charges=4)
+    for g in ([6, 9, 10, 11, 12, 14], [3, 5, 9, 11, 14, 15], [4, 5, 7, 8, 9, 12]):
+        S = cayley_z2(4, g)
+        run_instance(f"Cay(Z_2^4, {g}) (the three random sets of the first version), cosets", S, n_charges=4)
 
 
 if __name__ == "__main__":
