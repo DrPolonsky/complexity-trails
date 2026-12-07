@@ -1,0 +1,25 @@
+{
+  "issue": "S-06",
+  "date": "2026-12-07",
+  "method": "Crossref works API by DOI; doi.org content negotiation (CSL JSON) for LIPIcs DOIs; arXiv API by title; ePrint abstract page metadata",
+  "resolved": [
+    {"id": "doi:10.1007/978-3-642-54242-8_3", "title": "On Extractability Obfuscation", "first_author": "Boyle", "year": 2014, "cited_as": "Boyle, Chung, Pass, TCC 2014", "match": true, "opened": false},
+    {"id": "eprint:2013/650", "title": "On Extractability (a.k.a. Differing-Inputs) Obfuscation", "first_author": "Elette Boyle", "year": 2013, "match": true, "opened": "author copy dated 2014-04-16 from the second author's page"},
+    {"id": "doi:10.1145/2160158.2160159", "title": "On the (im)possibility of obfuscating programs", "first_author": "Barak", "year": 2012, "match": true, "opened": "author copy dated 2010-07-18"},
+    {"id": "doi:10.4230/LIPIcs.MFCS.2017.1", "title": "Does Looking Inside a Circuit Help?", "first_author": "Impagliazzo", "year": 2017, "match": true, "opened": true},
+    {"id": "doi:10.4230/LIPIcs.MFCS.2021.29", "title": "Black-Box Hypotheses and Lower Bounds", "first_author": "Chapman", "year": 2021, "match": true, "opened": true},
+    {"id": "arXiv:cs/9907038v1", "title": "A Second Step Towards Complexity-Theoretic Analogs of Rice's Theorem", "first_author": "Hemaspaandra", "year": 1999, "match": true, "opened": true},
+    {"id": "doi:10.1016/s0304-3975(98)00344-2", "title": "A second step towards complexity-theoretic analogs of Rice's Theorem", "first_author": "Hemaspaandra", "year": 2000, "match": true, "opened": false},
+    {"id": "ECCC TR96-060", "title": "Looking for an Analogue of Rice's Theorem in Complexity Theory", "first_author": "Borchert", "year": 1996, "match": true, "opened": "pages 1-6 as images"},
+    {"id": "doi:10.1007/3-540-63385-5_37", "title": "Looking for an analogue of Rice's Theorem in circuit complexity theory", "first_author": "Borchert", "year": 1997, "match": true, "opened": false},
+    {"id": "doi:10.1002/1521-3870(200010)46:4<489::aid-malq489>3.0.co;2-f", "title": "Looking for an Analogue of Rice's Theorem in Circuit Complexity Theory", "first_author": "Borchert", "year": 2000, "match": true, "opened": false},
+    {"id": "doi:10.1016/j.tcs.2004.03.004", "title": "Lower bounds and the hardness of counting properties", "first_author": "Hemaspaandra", "year": 2004, "match": true, "opened": false},
+    {"id": "doi:10.1006/jcss.1997.1487", "title": "Semantics vs Syntax vs Computations: Machine Models for Type-2 Polynomial-Time Bounded Functionals", "first_author": "Royer", "year": 1997, "match": true, "opened": false},
+    {"id": "doi:10.1007/978-3-662-49896-5_14", "title": "Anonymous Traitor Tracing: How to Embed Arbitrary Information in a Key", "first_author": "Nishimaki", "year": 2016, "match": true, "opened": "talk slides only"},
+    {"id": "doi:10.1006/inco.1993.1021", "title": "Inference of Finite Automata Using Homing Sequences", "first_author": "Rivest", "year": 1993, "match": true, "opened": false},
+    {"id": "eprint:2013/689", "title": "Differing-Inputs Obfuscation and Applications", "first_author": "Ananth (from a search listing, not from the page metadata)", "year": 2013, "match": "title only, from the abstract page", "opened": false}
+  ],
+  "rejected": [
+    {"id": "doi:10.1007/978-3-662-46497-7_26", "offered_for": "Ananth, Boneh, Garg, Sahai, Zhandry, Differing-Inputs Obfuscation and Applications", "resolves_to": "Public-Coin Differing-Inputs Obfuscation and Its Applications, Ishai, 2015", "used": false}
+  ]
+}
