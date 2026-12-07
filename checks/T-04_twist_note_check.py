@@ -12,6 +12,9 @@
 #  C. Q9 (Theorem 5.3): on the cover {X_v}, decide Z_2-extendability of every local
 #     section s in P_{v0}(t) by Gaussian elimination over GF(2), and genuine extendability by brute force
 #     over flips. Expected: if sum t = 1 no section is Z_2-extendable.
+#  E. Proposition 1.11: count fibre-partition-preserving isomorphisms G^t -> G^t' as a sum over
+#     automorphisms psi of the subdivision Sd(G) of isomorphisms over psi; compare with those over
+#     some sigma in Aut(G) (psi maps vertex nodes to vertex nodes).
 import itertools, os, sys
 
 LOG = []
@@ -224,6 +227,48 @@ out(f"twisted (sum t = 1): local sections tested {tw_tot}; Z_2-extendable {tw_ex
 out(f"untwisted (sum t = 0): local sections tested {un_tot}; Z_2-extendable iff genuinely extendable: {un_agree}/{un_tot}")
 out(f"   Z_2-extendable but not genuinely: {un_z2_not_genuine};  genuinely but not Z_2-extendable: {un_genuine_not_z2}")
 out(f"   restricted to base graphs of minimum degree >= 2: agreement {mindeg2_agree}/{mindeg2_tot}")
+
+
+# ---------- Part E ----------
+out("")
+out("== E. Proposition 1.11: isomorphisms that preserve the fibre partition ==")
+def sd_automorphisms(n, E):
+    """All automorphisms of the subdivision Sd(G): nodes ('V',v) and ('E',k)."""
+    nodes = [('V', v) for v in range(n)] + [('E', k) for k in range(len(E))]
+    adj = {x: set() for x in nodes}
+    for k, (a, b) in enumerate(E):
+        for v in (a, b): adj[('V', v)].add(('E', k)); adj[('E', k)].add(('V', v))
+    res = []; m = {}; used = set()
+    def rec(i):
+        if i == len(nodes): res.append(dict(m)); return
+        x = nodes[i]
+        for y in nodes:
+            if y in used or len(adj[y]) != len(adj[x]): continue
+            if any((z in adj[x]) != (m[z] in adj[y]) for z in m): continue
+            m[x] = y; used.add(y); rec(i + 1); del m[x]; used.discard(y)
+    rec(0)
+    return res
+okE = True; swap_graphs = []
+for n, E in graphs:
+    is_cycle = all(sum(1 for e in E if v in e) == 2 for v in range(n))
+    auts = sd_automorphisms(n, E)
+    zero = [0] * n; one = [1] + [0] * (n - 1)
+    for t, t2 in ((zero, zero), (one, one), (zero, one)):
+        A, cA = cfi(n, E, t); B, cB = cfi(n, E, t2)
+        tot = 0; over_sigma = 0
+        for psi in auts:
+            c = iso_search(A, {x: psi[cA[x]] for x in A}, B, cB, count_all=True)
+            tot += c
+            if all(psi[('V', v)][0] == 'V' for v in range(n)): over_sigma += c
+        if t == t2:
+            # (a): equality iff not a cycle; (b): strictly more for cycles
+            if (tot == over_sigma) == is_cycle: okE = False; out("MISMATCH (a/b)", n, E, t, tot, over_sigma)
+            if is_cycle and t == zero: swap_graphs.append((n, tot, over_sigma))
+        else:
+            if tot != 0: okE = False; out("MISMATCH (c)", n, E, tot)
+out(f"graphs {len(graphs)}: fibre-partition-preserving automorphisms are all over some sigma iff G is not a cycle,")
+out(f"   and none G^0 -> G^(delta_0) exists: {okE}")
+out(f"   cycles (n, fibre-partition-preserving, over some sigma) for t = 0: {swap_graphs}")
 
 here = os.path.dirname(os.path.abspath(__file__))
 open(os.path.join(here, "T-04_twist_note_check.log"), "w").write("\n".join(LOG) + "\n")

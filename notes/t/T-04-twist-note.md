@@ -1,8 +1,12 @@
 # T-04. The twist note
 
-Issue T-04, builder run 1, 7 Dec 2026. Status of the whole note: **derived** (argued
-here, not audited). Source statements are marked **sourced** with read depth.
-Computations are in `checks/T-04_twist_note_check.py` and its log.
+Issue T-04, builder run 1, 7 Dec 2026; revised in builder run 2 after the first audit
+(`ledger/2026-12-07-T-04-auditor-1.md`), see the last section. Status of the whole
+note: **derived** (argued here; the first audit found the proofs listed in its table
+complete, and by the chair's ruling they become proved only if this revision passes).
+Source statements are marked **sourced** with read depth. Computations are in
+`checks/T-04_twist_note_check.py`, `checks/T-04_bounded_k_check.py` and their logs.
+Statement numbers are those of run 1; statements added in run 2 got further numbers.
 
 Labels used below: **[proved here]** means a complete written proof is in this note
 (its status is still derived until an audit); **[derived]** means argued with named
@@ -12,8 +16,8 @@ Sources used, all saved in `sources/pdf/` (shared folder):
 
 | Source | File | Read depth |
 | --- | --- | --- |
-| Cai, Fürer, Immerman, *An optimal lower bound on the number of variables for graph identification*, Combinatorica 12(4) (1992) 389–410, doi 10.1007/BF01305232 | `Cai-Furer-Immerman-1992-optimal-lower-bound-Combinatorica-author-copy-Immerman-page.pdf` (author copy from the third author's page, 22 pages, own pagination; the header names the journal issue) | Sections 1, 6, 7, 8 (pp. 1–2, 15–20 of the copy) read in full; Sections 2–5 (history, logic, games, Weisfeiler–Leman) scanned for statements on the construction, none found; not read line by line. The journal typesetting was not opened. |
-| Abramsky, Barbosa, Kishida, Lal, Mansfield, *Contextuality, cohomology and paradox*, CSL 2015, doi 10.4230/LIPIcs.CSL.2015.211, arXiv 1502.03097 (v2) | `Abramsky-et-al-2015-contextuality-cohomology-paradox-arXiv1502.03097.pdf` and TeX source `...-source.tar.gz` | Sections 3 and 5 (pp. 6–15) read in full in the TeX source; Sections 1, 2, 4, 6 not read. Proposition 16 is proved in another paper; that proof was not read. |
+| Cai, Fürer, Immerman, *An optimal lower bound on the number of variables for graph identification*, Combinatorica 12(4) (1992) 389–410, doi 10.1007/BF01305232 | `Cai-Furer-Immerman-1992-optimal-lower-bound-Combinatorica-author-copy-Immerman-page.pdf` (author copy from the third author's page, 22 pages, own pagination; the header names the journal issue) Full text read, pp. 1–20 of the copy (Sections 1–8); the reference list (pp. 20–22) was not read. Sections 1, 6, 7, 8 in run 1; Sections 2–5 in run 2. The journal typesetting was not opened. |
+| Abramsky, Barbosa, Kishida, Lal, Mansfield, *Contextuality, cohomology and paradox*, CSL 2015, doi 10.4230/LIPIcs.CSL.2015.211, arXiv 1502.03097 (v2) | `Abramsky-et-al-2015-contextuality-cohomology-paradox-arXiv1502.03097.pdf` and TeX source `...-source.tar.gz` Sections 3 and 5 (pp. 6–15) read in full in the TeX source; Sections 1, 2, 4, 6 not read, except the sentence of Section 1 that names the full version. For the proof of Proposition 16 the paper refers to its reference [2], which is arXiv 1502.03097 itself, called "the full version of the paper" in Section 1; that proof was not read. |
 | Ó Conghaile, *Cohomology in constraint satisfaction and structure isomorphism*, MFCS 2022, doi 10.4230/LIPIcs.MFCS.2022.75, arXiv 2206.15253 (v1) | `OConghaile-2022-cohomology-CSP-SI-arXiv2206.15253.pdf` and TeX source `...-source.tar.gz` | Sections 3 and 4 (pp. 5–10) and Appendix C (pp. 18–20) read in full in the TeX source; in Section 5 only the statements of Fact 9 (p. 11) and Theorem 12 (p. 12); in Appendix F only the CFI construction. Appendix B (algorithms) and the proofs in Appendices A, D, E, F not read. |
 
 The identifiers were resolved on 7 Dec 2026: the arXiv pages give the titles, first
@@ -45,9 +49,19 @@ $2^{d(v)-1}$ when $d(v)\ge1$) and $\pi^{-1}(e)=\{e^0,e^1\}$. The *closed gadget*
 $$X_v:=\pi^{-1}(v)\cup\bigcup_{e\in E(v)}\pi^{-1}(e),\qquad |X_v|=2^{d(v)-1}+2d(v).$$
 For $U\subseteq V$ put $X_U=\bigcup_{u\in U}X_u$. $G^t[Y]$ is the induced subgraph.
 
-*Standing hypothesis.* $G$ is connected and $|V|\ge2$; hence $d(v)\ge1$ for all $v$
-and every gadget is non-empty. (For $|V|=1$, $E=\varnothing$: $G^0$ is one vertex, $G^1$
-is empty, and every statement below holds trivially.)
+*Standing hypothesis (H).* $G$ is connected and $|V|\ge2$; hence $E\ne\varnothing$,
+$d(v)\ge1$ for all $v$, and every gadget is non-empty. Every numbered statement below
+assumes (H) unless it says otherwise.
+
+*The case $|V|=1$ (corrected in run 2).* Then $E=\varnothing$, $G^0$ is one vertex and
+$G^1$ is empty. Section 1 holds as stated with (H) replaced by "connected": Lemma 1.5
+holds because an isomorphism exists only between graphs of equal size, so $t=t'$ and
+$\varphi=\varphi_\varnothing$; Lemma 1.6 and
+Theorem 1.7 hold since $\operatorname{im}\partial=0=\{y:\Sigma y=0\}$; Section 3
+holds vacuously ($U=\varnothing$). **Section 2 fails for $|V|=1$:** $P_v(1)=\varnothing$,
+so $P(1)$ is not a torsor and $\kappa(1)$ is undefined; $\mathcal L(1)_v=0$, so the
+sequence of Proposition 2.9 is not exact at $v$; and $H^1(G;\mathcal A)=0$. Section 5
+uses Section 2 and also assumes (H).
 
 **Definition 1.2 (kinds of isomorphism).**
 (a) An *isomorphism over $G$* is a graph isomorphism $\varphi\colon G^t\to G^{t'}$ with
@@ -146,11 +160,61 @@ onto $V\sqcup E$ (every gadget is non-empty). So $\varphi\mapsto\sigma$ is a wel
 homomorphism. Its kernel is the group of automorphisms over the identity, which is
 $\ker\partial$ by Corollary 1.8. It is onto by (a) with $t'=t$. $\square$
 
-*Gap named.* $\mathrm{Aut}_\pi$ is defined through $\mathrm{Aut}(G)$. That every
-automorphism of $G^t$ which maps fibres onto fibres (as a partition) is over some
-$\sigma\in\mathrm{Aut}(G)$ was not written out. It is plausible when $\min d\ge2$, since
-fibre sizes and adjacency between fibres give back the incidence structure of $G$.
-**Not verified here.**
+*Run 2: the remark of run 1 that followed here ("plausible when $\min d\ge2$") was false
+for every cycle and is replaced by Proposition 1.11.*
+
+**Proposition 1.11 (isomorphisms that preserve the fibre partition) [proved here,
+run 2].** Call an isomorphism $\varphi\colon G^t\to G^{t'}$ *fibre-partition-preserving*
+if it maps every fibre of $G^t$ onto a fibre of $G^{t'}$. Assume (H).
+(a) If $G$ is not a cycle, every fibre-partition-preserving isomorphism is over some
+$\sigma\in\mathrm{Aut}(G)$, so Proposition 1.9 describes all of them.
+(b) If $G$ is a cycle $C_n$, then for every $t$ the graph $G^t$ has a
+fibre-partition-preserving automorphism that maps every vertex fibre onto an edge fibre;
+it is over no $\sigma\in\mathrm{Aut}(G)$.
+(c) For every $G$ with (H): a fibre-partition-preserving isomorphism $G^t\to G^{t'}$
+exists iff $\Sigma t=\Sigma t'$.
+
+*Proof.* Let $Q$ be the *fibre graph* of $G^t$: one node per fibre, two nodes adjacent
+iff some edge of $G^t$ joins the two fibres. No edge of $G^t$ lies inside a fibre, or
+joins two vertex fibres, or two edge fibres. A gadget vertex of $v$ has one neighbour in
+each edge fibre at $v$, gadgets are non-empty, and $e^i$ has neighbours only in the
+gadgets of the ends of $e$. So $Q$ is the subdivision $\mathrm{Sd}(G)$ of $G$ (node $e$
+between $v$ and $w$ for each edge $e=vw$), for every $t$.
+(a) A fibre-partition-preserving $\varphi$ induces a bijection $\psi$ on fibres; as
+$\varphi$ preserves and reflects edges, $\psi$ is an automorphism of $\mathrm{Sd}(G)$, and
+$\pi\circ\varphi=\psi\circ\pi$. $\mathrm{Sd}(G)$ is connected and bipartite with parts $V$
+and $E$; an automorphism preserves the parity of distances, so it maps $V$ onto $V$ or
+onto $E$. In the second case every $v$ has $d(v)=\deg_{\mathrm{Sd}(G)}(v)=
+\deg_{\mathrm{Sd}(G)}(\psi v)=2$, and a connected graph with all degrees $2$ is a cycle. So
+if $G$ is not a cycle, $\psi(V)=V$; then $\sigma:=\psi|_V$ is a permutation of $V$, and
+$\psi(e)$, being the node adjacent to $\sigma v$ and $\sigma w$, is the edge
+$\sigma v\,\sigma w$. So $\sigma\in\mathrm{Aut}(G)$, $\psi$ is its action on
+$V\sqcup E$, and $\varphi$ is over $\sigma$.
+(b) Let $v_1,\dots,v_n$ be the cycle (indices mod $n$), $e_i=v_iv_{i+1}$. In $G^0$ the
+gadget of $v_i$ is $\{(v_i,\varnothing),(v_i,E(v_i))\}$, and $G^0$ is two disjoint
+$2n$-cycles $(v_1,\varnothing),e_1^0,(v_2,\varnothing),e_2^0,\dots$ and
+$(v_1,E(v_1)),e_1^1,(v_2,E(v_2)),\dots$. The map $\rho$ that moves every vertex one step
+forward on its cycle, $(v_i,\varnothing)\mapsto e_i^0\mapsto(v_{i+1},\varnothing)$ and
+$(v_i,E(v_i))\mapsto e_i^1\mapsto(v_{i+1},E(v_{i+1}))$, is an automorphism; it maps the
+fibre of $v_i$ onto the fibre of $e_i$ and that onto the fibre of $v_{i+1}$. In
+$G^{\delta_{v_1}}$ the gadget of $v_1$ is $\{(v_1,\{e_1\}),(v_1,\{e_n\})\}$, and the graph
+is one $4n$-cycle $e_1^0,(v_2,\varnothing),e_2^0,\dots,(v_n,\varnothing),e_n^0,
+(v_1,\{e_1\}),e_1^1,(v_2,E(v_2)),\dots,(v_n,E(v_n)),e_n^1,(v_1,\{e_n\})$, back to $e_1^0$.
+The fibres along it repeat with period $2n$, so each fibre is a pair of positions
+$\{j,j+2n\}$, and the rotation by one step maps fibres onto fibres, vertex fibres onto
+edge fibres. Every $G^t$ is isomorphic over $G$ to $G^0$ or $G^{\delta_{v_1}}$
+(Theorem 1.7); conjugating by that isomorphism, which fixes every fibre, transports the
+rotation to $G^t$. A map over some $\sigma$ sends vertex fibres to vertex fibres, so the
+rotation is over no $\sigma$.
+(c) "If": a flip. "Only if": for $G$ not a cycle by (a) and Proposition 1.9(a). For a
+cycle, (b) shows that $G^t$ is two $2n$-cycles if $\Sigma t=0$ and one $4n$-cycle if
+$\Sigma t=1$ (up to isomorphism over $G$); these are not even plain-isomorphic. $\square$
+
+**[computed]** The auditor's script (`checks/audit_T-04_independent_check.py`, part 5)
+counts, for $C_3$ and $C_4$ and both total charges, twice as many
+fibre-partition-preserving automorphisms as automorphisms over some $\sigma$, and for $K_4$
+minus an edge equal numbers. My Part E (Section 6) checks (a) and (c) on all 30
+connected graphs with 2 to 5 vertices.
 
 **Remark 1.10 (plain graphs) [proved / computed / open].** The "if" of Theorem 1.7
 holds for plain isomorphisms (a flip is a graph isomorphism). The "only if" for plain
@@ -159,7 +223,10 @@ isomorphisms is **not proved here**: a plain isomorphism need not respect $\pi$.
 $v$, $G^0$ and $G^{\delta_v}$ are not plain-isomorphic in 132 of 137 cases; the 5 cases
 of $K_5$ exceeded the search budget (undecided). The earlier check
 `checks/line1_twist_check.py` found no plain isomorphism across total charges on $K_4$,
-$K_{3,3}$, $Q_3$. Cai, Fürer and Immerman avoid the question by colours (Section 4).
+$K_{3,3}$, $Q_3$. For cycles the plain classification holds (proof of Proposition
+1.11(c)). Cai, Fürer and Immerman avoid the question by colours (Section 4); their
+footnote 3 (p. 7) states that all colouring relations of the paper "could be replaced by
+simple gadgets in the graphs, without changing any of the results", with no proof given.
 Whether $G^0\not\cong G^1$ as plain graphs for all connected $G$ is **open here**.
 
 ---
@@ -179,22 +246,26 @@ $$C^0=\bigoplus_{v}\mathcal M_v,\qquad C^1=\bigoplus_e\mathcal M_e,\qquad
 $$H^0(G;\mathcal M)=\ker\delta,\qquad H^1(G;\mathcal M)=C^1/\operatorname{im}\delta.$$
 Every statement about $H^0$, $H^1$ below is a statement about this explicit linear map.
 
-**Lemma 2.2 (the cover) [proved here].** The sets $X_v$ ($v\in V$) cover $V(G^t)$.
+**Lemma 2.2 (the cover) [proved here; any simple $G$].** The sets $X_v$ ($v\in V$) cover $V(G^t)$.
 $X_v\cap X_w=\pi^{-1}(e)$ if $e=vw\in E$, and $=\varnothing$ if $v\ne w$ are not adjacent.
 Any three distinct $X_u,X_v,X_w$ have empty intersection. Every edge of $G^t$ lies inside
 some $X_v$. Hence the nerve of the cover (one vertex per $X_v$, one edge per non-empty
 pairwise intersection, no triangles) is $G$ itself, and the Čech cochain complex of a
-presheaf $\mathcal F$ on this cover, in its alternating form, is the complex of
-Definition 2.1 with $\mathcal M_v=\mathcal F(X_v)$, $\mathcal M_e=\mathcal F(\pi^{-1}(e))$.
+presheaf $\mathcal F$ of $\mathbb Z_2$-vector spaces on this cover, in its alternating
+form, is the complex of Definition 2.1 with $\mathcal M_v=\mathcal F(X_v)$,
+$\mathcal M_e=\mathcal F(\pi^{-1}(e))$. (Run 2: for a presheaf of abelian groups in
+general the alternating complex has a sign, $(\delta a)_e=\rho_{w,e}(a_w)-\rho_{v,e}(a_v)$
+for an orientation $e=(v,w)$, which Definition 2.1 omits; all coefficient systems of
+Sections 2–3 are $\mathbb Z_2$-vector spaces.)
 
 *Proof.* $X_v\cap X_w$ consists of edge vertices of edges at both $v$ and $w$; in a simple
 graph that is the one edge $vw$ if it exists. An edge fibre lies in exactly two $X$'s.
 An edge of $G^t$ joins $(v,S)$ to some $e^i$ with $e\in E(v)$; both lie in $X_v$. $\square$
 
-*Gap named.* Abramsky and others use *ordered* tuples of cover elements (Def. 10, p. 11;
+*Remark.* Abramsky and others use *ordered* tuples of cover elements (Def. 10, p. 11;
 see 5.1). That the ordered and the alternating Čech complexes have the same cohomology is
-a standard fact which this note does not prove; Section 5 avoids it by working at
-cochain level.
+a standard fact of Čech theory which this note does not prove. Nothing here depends on
+it: Section 5 works with ordered cochains.
 
 ### 2.2 The local automorphism system $\mathcal A$
 
@@ -203,7 +274,7 @@ cochain level.
 $\pi^{-1}(e)=\{e^0,e^1\}$ (no edges inside), so $\mathcal A_e\cong\mathbb Z_2$;
 $\rho_{v,e}$ is restriction to $\pi^{-1}(e)$.
 
-**Lemma 2.4 (the local group) [proved here].** $\mathcal A_v$ consists of the local flips
+**Lemma 2.4 (the local group) [proved here; needs $d(v)\ge1$, true under (H)].** $\mathcal A_v$ consists of the local flips
 $F\subseteq E(v)$ with $|F|$ even, acting by the formulas of Definition 1.3; so
 $\mathcal A_v\cong\{F\subseteq E(v):|F|\text{ even}\}\cong\mathbb Z_2^{d(v)-1}$, and
 $\rho_{v,e}(F)=[e\in F]$. This does not depend on $t$.
@@ -216,7 +287,8 @@ have parity $t(v)$; so $|F|$ is even. Conversely an even $F$ gives an automorphi
 
 This is the content of Cai, Fürer, Immerman, Lemma 6.1 (Section 4 below).
 
-**Theorem 2.5 [proved here].** Let $G$ be connected with $E\neq\varnothing$.
+**Theorem 2.5 [proved here].** Let $G$ be connected with $E\neq\varnothing$ (for connected
+$G$ this is (H)). Part (a) holds for every simple $G$.
 (a) $H^0(G;\mathcal A)\cong\ker\partial$, the cycle space; and $H^0$ is the group of
 compatible families of local automorphisms, which glue to the automorphisms of $G^t$
 over $G$ (Corollary 1.8).
@@ -265,7 +337,7 @@ $c_e=\rho_{v,e}(p_v)+\rho_{w,e}(p_w)\in\mathcal A_e$ for $e=vw$ (in $P_e=\mathbb
 difference of two elements is an element of $\mathcal A_e=\mathbb Z_2$). Let
 $\kappa(t)=[c]\in H^1(G;\mathcal A)$.
 
-**Theorem 2.8 [proved here].** (a) $\kappa(t)$ does not depend on the choices.
+**Theorem 2.8 [proved here; assumes (H)].** (a) $\kappa(t)$ does not depend on the choices.
 (b) $\kappa(t)=0$ iff $P(t)$ has a global section iff $G^0\cong G^t$ over $G$.
 (c) Under $H^1\cong\mathbb Z_2$ of Theorem 2.5, $\kappa(t)=\Sigma t$.
 (d) The same holds for any pair: with $P_v(t,t')=\{F\subseteq E(v):|F|\equiv t(v)+t'(v)\}$
@@ -281,7 +353,7 @@ Conversely an isomorphism over $G$ restricts to a global section, and a global s
 gives $c=0$. (c) With $p_v=F_v$, $c=\sum_vF_v$ as a subset of $E$, and
 $|c|\equiv\sum_v|F_v|\equiv\Sigma t$. (d) Same computation. $\square$
 
-**Proposition 2.9 (the class as a connecting map) [proved here].** Let
+**Proposition 2.9 (the class as a connecting map) [proved here; assumes (H)].** Let
 $\mathcal L(t)_v=\{(x,n)\in\mathbb Z_2^{E(v)}\times\mathbb Z_2:|x|\equiv n\,t(v)\}$,
 $\mathcal L(t)_e=\mathbb Z_2\times\mathbb Z_2$, $\rho_{v,e}(x,n)=(x_e,n)$. Then
 $0\to\mathcal A\to\mathcal L(t)\to\underline{\mathbb Z_2}\to0$ (inclusion as $n=0$;
@@ -347,7 +419,27 @@ random proper subsets; not rerun in this run.
 
 ## 4. Comparison with Cai, Fürer, Immerman 1992
 
-Read depth: see the table at the top. Page numbers are those of the author copy.
+Read depth: full text, pp. 1–20 of the author copy (see the table at the top). Page
+numbers are those of the author copy.
+
+**Background they fix [sourced, Sections 3–5, read in run 2].** A graph is a finite
+structure $\langle V_G,E_G\rangle$; a *coloured graph* adds unary relations, read as
+colours; a *colour class* is the set of vertices with a given set of colours, and the
+*colour class size* is the size of the largest one (Section 3.1, pp. 6–8). Footnote 3
+(p. 7): colouring relations restrict automorphisms, and "all the coloring relations in this
+paper could be replaced by simple gadgets in the graphs, without changing any of the
+results"; no proof is given. $G\equiv_LH$ means agreement on all sentences of $L$
+(Def. 3.4, p. 7). $L_k$ is first-order logic with $k$ variables, $C_k$ adds counting
+quantifiers $\exists^i$ (Section 3.2, pp. 7–8). In the pebble games, Player I wins when
+the pebbled map is not an isomorphism of induced subgraphs, and "if the graphs are
+colored then an isomorphism must preserve colors as well as edges" (Section 4, p. 9).
+The $C_k$ game, with a set move followed by a pebble move, characterizes $C_k$
+(Theorem 4.5, p. 12). Theorem 5.2 (p. 13): for $k$-configurations, equal stable colour
+under $k$-dimensional Weisfeiler–Leman, $C_{k+1}$-equivalence, and a winning strategy of
+Player II in the $C_{k+1}$ game are equivalent. Observation 5.3 (p. 15): Player I may
+restrict himself to monochromatic sets. So the isomorphisms of the paper are
+colour-preserving graph isomorphisms, and $\equiv_{C_s}$ in Theorem 6.4 is equivalence in
+counting logic with $s$ variables.
 
 **Their construction [sourced, Section 6, pp. 15–16, read in full].** For $k\ge1$,
 $X_k$ has vertices $A_k=\{a_i\}$, $B_k=\{b_i\}$ ($1\le i\le k$) and
@@ -372,9 +464,14 @@ cancelled; and an isomorphism $\varphi\colon X(G)\to\tilde X(G)$ is impossible b
 parity $\oplus\varphi$ of the number of pairs where $\varphi$ sends an $a$ to a $b$ is
 $1$ counted edge by edge and $0$ counted gadget by gadget.
 
-**Theorem 6.4 and Corollary 6.5 [sourced, pp. 17–18].** If every separator of $T$ has at
-least $s+1$ vertices then $X(T)\equiv_{C_s}\tilde X(T)$; with $T$ of colour class size
-one. Duplicator's strategy keeps, for every vertex $g$ of the largest pebble-free
+**Theorem 6.4 and Corollary 6.5 [sourced, pp. 17–18; corrected in run 2].** Theorem 6.4:
+if every separator of $T$ has at least $s+1$ vertices, then
+$X(T)\equiv_{C_s}\tilde X(T)$. The statement has no colour hypothesis. Its proof says
+"We will assume that the original graph $T$ has color class size one", and adds that this
+only makes life more difficult for Player II. Corollary 6.5 takes $T_n$ of degree three
+and separator size $n$, "with each vertex of $T_n$ colored a unique color", and gets
+graphs with $O(n)$ vertices, degree three, colour class size four, $G_n\equiv_{C_n}H_n$
+and $G_n\not\cong H_n$ (p. 18, checked on a rendering of the page). Player II's strategy keeps, for every vertex $g$ of the largest pebble-free
 component, an isomorphism from $X(T)$ with an edge at $g$ twisted to $\tilde X(T)$ that
 respects the pebbles. **Corollary 7.1 [sourced, p. 19]** and its proof: with an order,
 "a simple first-order sentence" says for each $X(g)$ whether it is *straight* or
@@ -394,21 +491,53 @@ isomorphic to $X(G)$ iff the number of twisted vertices and edges is even.
 2. *Shape of the edge part.* CFI have four vertices per edge (a pair in each gadget,
    joined by a matching). E1 has two ($e^0,e^1$, shared by both gadgets). CFI's graph is
    E1's with each $e^i$ split into two adjacent vertices, one adjacent to each gadget,
-   with $a\leftrightarrow e^1$ (the $m_S$ is joined to $a_i$ for $i\in S$). The splitting is
-   functorial for isomorphisms that respect fibres, so the classifications transfer.
-   This dictionary was checked by hand only. **Not verified by computation.**
-3. *Which isomorphisms.* CFI's Lemma 6.2 uses colours that force pairs to go to pairs
-   (and middle vertices to middle vertices), but its isomorphisms may move the base graph:
-   that is Proposition 1.9 here. In Theorem 6.4 the base has colour class size one, so the
-   isomorphisms are over $G$: Theorem 1.7 here. E1 as written in `STATE.md` states no
-   colours; Section 1 makes them explicit through $\pi$.
-4. *Hypotheses.* CFI require all degrees at least two. Theorem 1.7 needs only
-   connectivity. The degree condition matters in Section 5 (Theorem 5.4); Section 6 of
-   CFI, as read, gives no reason for it.
+   with $a\leftrightarrow e^1$ (the $m_S$ is joined to $a_i$ for $i\in S$).
+   *Argument [derived, run 2].* Let $\mathrm{Sp}(G^t)$ be $G^t$ with each $e^i$ ($e=vw$)
+   replaced by two adjacent vertices $e^i_v,e^i_w$, where $e^i_v$ takes the neighbours of
+   $e^i$ in the gadget of $v$. For $t=0$, $m_S\mapsto(v,S)$, $a(v,e)\mapsto e^1_v$,
+   $b(v,e)\mapsto e^0_v$ is an isomorphism $X(G)\to\mathrm{Sp}(G^0)$, by the two edge
+   lists. An isomorphism over $G$ of E1 graphs induces one of the split graphs that maps
+   each split pair $\{e^0_v,e^1_v\}$ onto itself ($e^i_v\mapsto\varphi(e^i)_v$); conversely
+   an isomorphism of split graphs that maps each gadget and each split pair onto itself
+   maps matching edges $e^i_v e^i_w$ to matching edges and contracts to an isomorphism
+   over $G$. So the classifications correspond. **[computed by the auditor]**
+   `checks/audit_T-04_independent_check.py` part 2: 144 pairs $(t,T)$, isomorphic iff
+   $\Sigma t\equiv|T|$.
+3. *Which isomorphisms (run 2: argument added).* The isomorphisms of the paper preserve
+   colours (Section 4, p. 9). In the proof of Lemma 6.2 (p. 17) the colourings are said to
+   force $\varphi$ to map each pair $\{a(v,w),b(v,w)\}$ onto a pair; middle vertices have
+   their own colour (p. 16). *Claim [derived here].* Every such isomorphism
+   $\varphi\colon\hat X_T(G)\to\hat X_{T'}(G)$ is over some $\sigma\in\mathrm{Aut}(G)$,
+   i.e. maps $M(v)$ onto $M(\sigma v)$ and the pair of $(v,w)$ onto the pair of
+   $(\sigma v,\sigma w)$. *Proof.* A middle vertex of $X(v)$ is adjacent to exactly one
+   vertex of each pair of $X(v)$ and to no other pair vertex, so two middle vertices lie in
+   the same gadget iff they meet the same set of pairs. $\varphi$ maps middle vertices to
+   middle vertices and pairs to pairs and preserves "meets", so it maps gadgets onto
+   gadgets. Let $R$ be the graph with a node per gadget and per pair, gadget $v$ joined to
+   its pairs, and pair $(v,w)$ joined to pair $(w,v)$: it is $G$ with every edge
+   subdivided twice. $\varphi$ induces an automorphism of $R$ that maps gadget nodes to
+   gadget nodes (the middle colour is preserved). Gadget nodes $v,w$ are at distance $3$
+   in $R$ iff $vw\in E$, so the induced permutation $\sigma$ of $V$ is in
+   $\mathrm{Aut}(G)$. $\square$ With this, the isomorphisms of Lemma 6.2 correspond under
+   items 1–2 to isomorphisms over some $\sigma$, Proposition 1.9 here. Unlike E1 graphs
+   (Proposition 1.11(b)), the middle colour excludes the exchange of vertex and edge sides
+   for cycles. If the pairs keep their index colours $i$ inside $X(G)$, fewer
+   isomorphisms qualify; the classification is unchanged, since CFI's isomorphisms for
+   moving twists fix every pair. In Theorem 6.4's proof, $T$ has colour class size one, so
+   $\sigma=\mathrm{id}$: these are isomorphisms over $G$, Theorem 1.7 here. E1 as written in
+   `STATE.md` states no colours; Section 1 makes them explicit through $\pi$.
+4. *Hypotheses.* CFI require all degrees at least two (Section 6, p. 16, and Lemma 6.2).
+   Theorem 1.7 needs only (H). The degree condition matters here only in Theorem 5.4. The
+   paper, read in full, gives no reason for it.
 5. *What is proved where.* Lemma 6.1 is Lemma 2.4 here. "Move the twists together" is
    Theorem 2.5(b) (the line graph is connected). The parity $\oplus\varphi$ is the
-   identity $\Sigma\partial F=0$ of Lemma 1.6 combined with Lemma 1.5. CFI do not state
-   the automorphism group (Corollary 1.8) or any cohomological form in the sections read.
+   identity $\Sigma\partial F=0$ of Lemma 1.6 combined with Lemma 1.5. The paper does
+   not state the automorphism group (Corollary 1.8) or any cohomological form.
+6. *Local triviality and the game (run 2).* With Theorem 5.2 and Observation 5.3, the
+   proof of Theorem 6.4 is an application of local triviality: Player II keeps
+   isomorphisms that agree with the pebbles and carry the twist inside the largest
+   pebble-free component, which is Corollary 3.2 applied to the pebbled part. This is a
+   reading, not a proof here.
 
 ---
 
@@ -432,7 +561,11 @@ F|_U)$ is onto and the snake lemma gives a connecting map (Section 5.2, pp. 12�
 *cohomological obstruction* of $r_0\in\mathcal F(C_0)$ is
 $\gamma(r_0)\in H^1(\mathcal M;\mathcal F_{\tilde C_0})$, the image under the connecting
 map (Def. 15, p. 13). For a connected cover, $\gamma(r_0)=0$ iff some compatible family
-has $r_{C_0}=r_0$ (Prop. 16, p. 14; proof given in their reference [5], not read). For a
+has $r_{C_0}=r_0$ (Prop. 16, p. 14). For its proof the paper says "see" its reference
+[2] (p. 14; bibliography p. 17), which is arXiv 1502.03097 itself, described in Section 1
+as "the full version of the paper"; that proof was not read. (Run 1 wrongly named
+reference [5] here; [5], Abramsky, Mansfield, Soares Barbosa, is the source cited for
+Prop. 19 as "[5, Proposition 4.3]".) For a
 presheaf of sets $\mathcal S$ they use $F_R\mathcal S$, formal $R$-linear combinations
 (Def. 17, p. 14); $\mathrm{CLC}_R$, $\mathrm{CSC}_R$: some, resp. every, local section has
 non-zero obstruction (Def. 18, p. 14); $\mathrm{CLC}_R\Rightarrow\mathrm{LC}$,
@@ -470,7 +603,8 @@ pairwise intersections is the $\mathcal A$-torsor $P(t)$ of Section 2.3.
 
 *Proof.* A partial isomorphism with domain $X_v$ preserves colours, so it maps each fibre
 in $X_v$ injectively into the same fibre of $G^t$; the fibres have equal finite sizes, so
-it is a bijection $X_v\to X_v$; it preserves and reflects edges on its image, so it is an
+it is a bijection from the closed gadget $X_v$ of $G^0$ onto the closed gadget $X_v$ of
+$G^t$ (run 2: run 1 wrote "$X_v\to X_v$"); it preserves and reflects edges on its image, so it is an
 isomorphism $G^0[X_v]\to G^t[X_v]$ over $G$. On $\pi^{-1}(e)$ there are no edges. $\square$
 
 **Definition 5.2 (linearization).** For a ring $R\in\{\mathbb Z,\mathbb Z_2\}$ and
@@ -520,9 +654,9 @@ graphs with $\Sigma t=1$ and $k\ge\max_v(2^{d(v)-1}+2d(v))$ (and, by Theorem 5.6
 already for every $k\ge2$), every section of every subpresheaf of $\mathcal
 I_k(G^0,G^t)$ fails $\mathbf{Zext}$, so the first step of the cohomological $k$-WL
 operator empties the presheaf and $G^0\not\equiv^{\mathbb Z}_kG^t$.
-This depends on reading Def. 6 as "remove every section that fails $\mathbf{Zbext}$";
-the fixpoint details in Appendix B were not read. **Not verified against the source's
-algorithm appendix.**
+This depends on reading Def. 6 (p. 9) as "keep only sections that satisfy
+$\mathbf{Zbext}$"; the first audit read Def. 6 and confirmed this reading. Appendix B was
+not read by me.
 
 **Theorem 5.4 (a comparison map) [proved here].** Assume $\min_vd(v)\ge2$. Let
 $\mathcal M=\{X_v\}$, $\mathcal F=F_{\mathbb Z}\mathcal S$, $U=X_{v_0}$, $s\in\mathcal
@@ -552,6 +686,22 @@ C^0(\mathcal F)$ and taking $[\delta^0(r_v)]$. Each $r_v$ has coefficient sum $1
 of $s$), so $\lambda_v(r_v)=(x_v,1)$ with $|x_v|\equiv t(v)$, and
 $\Theta^1(\delta^0 r)=\delta(\lambda r)$, which by Proposition 2.9 represents
 $d(1)=\kappa(t)$. $\square$
+
+*Scope (run 2, after the first audit).* Abramsky and others state their relative
+cohomology for a presheaf flasque beneath the cover (Section 5.2, p. 12), and define
+$\mathrm{CSC}_R$ for empirical models (Def. 18, p. 14). $\mathcal S=\mathcal
+I(G^0,G^t)$ is **not** flasque beneath $\{X_v\}$ at any $v$ with $d(v)\ge2$. If
+$d(v)=2$, $E(v)=\{e,f\}$: the map on $\{e^0,f^0\}$ whose number of flips has parity
+$\ne t(v)$ is a partial isomorphism with no extension to $X_v$, since every element of
+$P_v(t)$ flips a set of parity $t(v)$. If $d(v)\ge3$: take gadget vertices
+$(v,S_1)\ne(v,S_2)$ of $G^0$ and $F_1\ne F_2$ in $P_v(t)$ with $S_1\triangle F_1\ne
+S_2\triangle F_2$ (possible, as $|P_v(t)|\ge4$); the map $(v,S_j)\mapsto(v,S_j\triangle
+F_j)$ is a partial isomorphism (gadget vertices are pairwise non-adjacent) with no
+extension, since an extension is a single local flip. Theorem
+5.4 therefore uses the construction of Def. 15 outside its stated setting: it uses only the
+surjectivity of $C^0(\mathcal F)\to C^0(\mathcal F|_U)$, which the snake-lemma step of
+Section 5.2 needs and which is checked in the proof. The label $\mathrm{CSC}_{\mathbb Z}$
+is used by analogy with Def. 18 only.
 
 Taken together: on the gadget cover the presheaf of local solutions *is* the torsor of
 the class (Lemma 5.1); linearization mod 2 maps the free-abelian obstruction onto the
@@ -595,9 +745,36 @@ twice: $0\equiv\Sigma t=1$, a contradiction. A $\mathbb Z$-linear family reduces
 a $\mathbb Z_2$-linear one, and a family in a subpresheaf is one in $\mathcal S$. $\square$
 
 So, for coloured E1 graphs, the free-abelian obstruction sees the twist already on the
-cover by sets of size at most two, whatever the degree. What Theorem 5.6 does not give is
-the converse for single sections when $\Sigma t=0$ (Theorem 5.3 gives it only when every
-$X_v$ is in the cover).
+cover by sets of size at most two, whatever the degree. The first part of the proof does
+not use $\Sigma t=1$, and it gives the converse for single sections as well:
+
+**Corollary 5.7 (single sections on small covers) [proved here, run 2; the argument is
+the first auditor's, defect 4, written out].** Assume (H), let $t$ be any charge and let
+$\mathcal M$ be as in Theorem 5.6 (it contains $\varnothing$, all singletons, and all
+pairs $\{c,e^i\}$ with $c$ a gadget vertex of an end of $e$; for instance
+$V(G^0)^{\le k}$, $k\ge2$). For $C\in\mathcal M$ and $s\in\mathcal S(C)$ the following
+are equivalent: (i) $s$ extends to an isomorphism $G^0\to G^t$ over $G$; (ii) $s$ is
+$\mathbb Z$-extendable on $\mathcal M$; (iii) $s$ is $\mathbb Z_2$-extendable on
+$\mathcal M$.
+
+*Proof.* (i)⇒(ii)⇒(iii) as in Theorem 5.3. (iii)⇒(i): let $\{r_U\}$ be a compatible
+$\mathbb Z_2$-linear family with $r_C=s$; all coefficient sums are $1$. Define
+$z_{e,i}$ and $\beta^c$ as in the proof of Theorem 5.6. That proof, up to the sentence
+"Summing over $v$", does not use $\Sigma t$, and gives: $z_e:=z_{e,0}=z_{e,1}=
+\sum_{S'}\beta^c_{S'}[e\in S\triangle S']$ for every gadget vertex $c=(v,S)$ at either
+end of $e$, and $\sum_{e\in E(v)}z_e\equiv t(v)$ for every $v$. So the edge set
+$z=\{e:z_e=1\}$ has $\partial z=t$, and $\varphi_z\colon G^0\to G^t$ is an isomorphism over
+$G$ (Lemma 1.4). It agrees with $s$ on $C$. Let $c\in C$; $\{c\}\in\mathcal M$, and
+compatibility of $r_C$ and $r_{\{c\}}$ on $\{c\}$ gives that $r_{\{c\}}$ is the single
+map $c\mapsto s(c)$. If $c=e^i$, then $z_e=z_{e,i}$ is the flip bit of $s$ at $e^i$, so
+$\varphi_z(e^i)=e^{i+z_e}=s(e^i)$. If $c=(v,S)$ and $s(c)=(v,S^*)$, then $\beta^c$ is the
+indicator of $S^*$, so $z_e=[e\in S\triangle S^*]$ for $e\in E(v)$, i.e.
+$z\cap E(v)=S\triangle S^*$, and $\varphi_z(c)=(v,S\triangle(z\cap E(v)))=(v,S^*)=s(c)$.
+$\square$
+
+**[computed]** `checks/T-04_bounded_k_check.py` part 2 (Section 6) and the auditor's
+script, part 6: on $V(G^0)^{\le2}$, every section of several small graphs, both total
+charges, $\mathbb Z_2$-extendable iff it extends to an isomorphism over $G$.
 
 ### 5.4 Conjectures and open points
 
@@ -609,27 +786,24 @@ $X_v$ is in the cover).
   relations encoding the group $\mathbb Z_q^{N(x)}$ in each gadget and an order on $G$;
   they are not the graphs of E1, and his proof was not read, so the two statements were
   not compared.
-- **[conjectured] Single sections on small covers.** For $\Sigma t=0$ and
-  $\mathcal M=V(G^0)^{\le k}$ with fixed $k\ge2$, a section is $\mathbb Z$-extendable
-  iff it extends to an isomorphism over $G$. Evidence: Theorem 5.3 for large $k$ only.
-  *Refuted* by a section on a set of size at most $k$ that is $\mathbb Z$-extendable but
-  is the restriction of no isomorphism over $G$. Not computed.
-- **[conjectured] Naturality in $t$.** Conjecture: for each $s$, $\gamma(s)$ lies in the
-  image of $H^1(G;\mathcal A)$ under a map in the other direction
-  ($\mathcal A\to\mathcal F_{\tilde U}$, $a\mapsto s\cdot a-s$), so that the Abramsky
-  obstruction on this cover is the push-forward of $\kappa(t)$. Evidence: only the shape
-  of the long exact sequences. *Refuted* by a case where $\Sigma t=1$ but $\gamma(s)$ is
-  not in that image. Not checked.
-- **[open]** The ordered versus alternating Čech complex (gap in Lemma 2.2) is bypassed in
-  Theorem 5.4, but any statement identifying $H^1(\mathcal M;\cdot)$ in Abramsky's sense
-  with $H^1(G;\cdot)$ of Definition 2.1 uses the standard comparison, not proved here.
+- **[proved; was conjectured in run 1] Single sections on small covers.** Corollary 5.7.
+- **[withdrawn in run 2] "Naturality in $t$".** The map $a\mapsto s\cdot a-s$ of run 1 is
+  not defined for $a\in\mathcal A_v$ with $v\ne v_0$, does not land in $\mathcal
+  F_{\tilde U}$, and is not additive, so the statement was not checkable. What it aimed at
+  is already proved: $\Theta(\gamma(s))=\kappa(t)$ (Theorem 5.4) and $\gamma(s)=0$ iff
+  $s$ extends (Prop. 16 of the source with Theorem 5.3).
+- **[open] Plain graphs.** Remark 1.10: whether $G^0\not\cong G^1$ as uncoloured graphs
+  for every $G$ with (H); proved here for cycles (Proposition 1.11(c)).
+- **[not proved here; nothing depends on it]** The equality of ordered and alternating
+  Čech cohomology (Remark after Lemma 2.2), a standard fact.
 
 ---
 
 ## 6. Computations
 
 `checks/T-04_twist_note_check.py`, log `checks/T-04_twist_note_check.log`, standard
-library only, about 5 seconds. **[computed]**
+library only, about 7 seconds. **[computed]** Both scripts were rerun after the run-2
+changes; the outputs of A–D are unchanged.
 
 - **A.** For all 30 connected graphs on 2 to 5 vertices (up to isomorphism), every
   charge $t$ and $t'\in\{0,\delta_0\}$: the number of isomorphisms over $G$ from $G^t$ to
@@ -649,15 +823,31 @@ library only, about 5 seconds. **[computed]**
   $\mathbb Z_2$-linear family with coefficient sum 1 exists, for $C_3$, $C_4$, $K_4$ and
   $t\in\{0,\delta_0\}$. Exists for $t=0$ at all $k$ tested; for $t=\delta_0$ only at
   $k=1$. Supports Theorem 5.6. Only $\mathbb Z_2$ was computed, not $\mathbb Z$.
+- **E (run 2).** For all 30 connected graphs on 2 to 5 vertices: the
+  fibre-partition-preserving isomorphisms $G^t\to G^{t'}$, counted as a sum over the
+  automorphisms $\psi$ of $\mathrm{Sd}(G)$ of the isomorphisms over $\psi$, for
+  $(t,t')\in\{(0,0),(\delta_0,\delta_0),(0,\delta_0)\}$. All are over some
+  $\sigma\in\mathrm{Aut}(G)$ iff $G$ is not a cycle; for $C_3,C_4,C_5$ and $t=0$ there are
+  24, 32, 40 of them, of which 12, 16, 20 are over some $\sigma$; none exist from $G^0$ to
+  $G^{\delta_0}$. Supports Proposition 1.11.
+- **F (run 2).** `checks/T-04_bounded_k_check.py` part 2: on $V(G^0)^{\le2}$, for $P_3$,
+  $K_{1,3}$, $C_3$, $C_4$, the paw and $K_4$, both total charges, every section on every
+  set of size at most 2 (74 to 3317 per case): $\mathbb Z_2$-extendable iff it extends to
+  an isomorphism over $G$, no exception. Supports Corollary 5.7. The counts of extendable
+  sections (37, 92, 157, 273, 301, 2357 when untwisted; 0 when twisted) are the same as
+  those of the auditor's independent script, part 6.
 
 ## 7. Corrections and additions to `STATE.md` E1
 
 1. "Isomorphism types over $G$" must mean isomorphisms that respect the projection
    $\pi$ (colours by fibre), or more generally move fibres by an automorphism of $G$
    (Proposition 1.9). For plain graphs only the "if" direction is proved (Remark 1.10).
-2. The classification is no longer only "sourced, not read in full": CFI Lemma 6.2 was
-   read; it is the edge-twist, coloured, minimum-degree-two variant. E1's variant has a
-   proof here (derived).
+2. The classification is no longer only "sourced, not read in full": the 1992 paper was
+   read in full (run 2). Its Lemma 6.2 is the edge-twist, coloured, minimum-degree-two
+   variant. E1's variant has a proof here (derived; the first audit found it complete).
+   Isomorphisms that only preserve the fibre partition are over an automorphism of $G$
+   unless $G$ is a cycle (Proposition 1.11); the classification holds for them in all
+   cases.
 3. $H^1(G;\mathcal A)\cong\mathbb Z_2$ is the same for every $t$. E1 should say what the
    *class of $G^t$* is: the class $\kappa(t)$ of the torsor of local isomorphisms from
    $G^0$ (Definition 2.7), equal to $\Sigma t$ (Theorem 2.8); equivalently the connecting
@@ -665,16 +855,56 @@ library only, about 5 seconds. **[computed]**
 4. The proof sketch for $H^1$ in E1 is correct; it needs $E\ne\varnothing$, and it is
    CFI's "move the twists together".
 5. Local triviality, stated precisely: Corollary 3.2 and Proposition 3.3.
-6. Q9: a comparison map exists on the gadget cover (Theorems 5.3, 5.4), and the
-   free-abelian obstruction sees the twist already on the cover by sets of size at most
-   two (Theorem 5.6). Open: single sections on small covers when untwisted (Section 5.4),
-   and the plain (uncoloured) case (Remark 1.10).
+6. Q9: a comparison map exists on the gadget cover (Theorems 5.3, 5.4); the free-abelian
+   obstruction sees the twist already on the cover by sets of size at most two
+   (Theorem 5.6), and on such covers a single section is $\mathbb Z$-extendable iff it
+   extends to an isomorphism over $G$ (Corollary 5.7). Open: the plain (uncoloured) case
+   (Remark 1.10).
+7. Scope: E1's classification and local triviality hold for $|V|=1$; the cohomological
+   form needs $|V|\ge2$ (Section 1.1, run 2).
 
 ## 8. Novelty
 
 No novelty search was run (issue T-05). Nothing here is claimed to be absent from the
 literature. Theorems 5.3, 5.4 and 5.6 are close in spirit to Ó Conghaile's Theorems 8
 and 12 and to Abramsky and others' Section 5; how they relate to those proofs was not
-checked, since the proofs in Appendices E and F of Ó Conghaile and in Abramsky's
-reference [5] were not read. Sections 1 to 3 are, by the comparison in Section 4, an
-exposition of classical material in another variant of the construction.
+checked, since the proofs in Appendices E and F of Ó Conghaile and the proof of
+Abramsky and others' Prop. 16 (their reference [2], the full version) were not read.
+Corollary 5.7 is in the same position. Sections 1 to 3 are, by the comparison in
+Section 4, an exposition of classical material in another variant of the construction.
+
+## 9. Changes after the first audit
+
+The first audit is `ledger/2026-12-07-T-04-auditor-1.md`. Numbers of run 1 are kept; new
+statements are Proposition 1.11 and Corollary 5.7. One line per defect, in the audit's
+numbering:
+
+1. $|V|=1$: the remark "every statement below holds trivially" is replaced by the
+   standing hypothesis (H) and a paragraph saying what holds for $|V|=1$ (Sections 1 and 3)
+   and what fails (Section 2); the statements of Section 2 now name their hypotheses.
+2. The remark after Proposition 1.9 ("plausible when $\min d\ge2$") was false for every
+   cycle; it is replaced by Proposition 1.11 with proof: fibre-partition-preserving
+   isomorphisms are over some $\sigma$ iff $G$ is not a cycle, and the classification holds
+   for them in all cases. The audit's example was checked by hand and by Part E.
+3. The conjecture "naturality in $t$" is withdrawn (Section 5.4), with the reason.
+4. The "open" point on single sections over small covers is now Corollary 5.7, with the
+   auditor's argument written out and checked by Part F; Section 7 item 6 is updated.
+5. Prop. 16 of Abramsky and others: its proof is referred to their reference [2] (arXiv
+   1502.03097, "the full version"), not [5]; corrected in Section 5.1, Section 8 and the
+   source table. Re-read in the TeX source (the `\cite` key and the bibliography).
+6. Theorem 5.4 used Abramsky's Def. 15 and the label $\mathrm{CSC}$ outside their stated
+   setting (not flasque, not an empirical model); a paragraph "Scope" now says so, with
+   explicit non-flasque sections.
+7. Section 4 item 3: an argument is added that every colour-preserving isomorphism of
+   CFI's graphs is over some $\sigma\in\mathrm{Aut}(G)$, using the middle colour; item 2
+   got an argument for the four-vertex edge part.
+8. Theorem 6.4 of the 1992 paper has no colour hypothesis; the colour class size one is
+   assumed in its proof, and Corollary 6.5 colours $T_n$. Corrected; Corollary 6.5 was
+   re-read on a rendering of p. 18.
+9. The 1992 paper is now read in full (pp. 1–20; the reference list not read). Sections
+   2–5 contribute the coloured-graph conventions, footnote 3, Theorem 5.2 and
+   Observation 5.3, now in Section 4.
+10. Small points: Lemma 2.2 now says the identification is for $\mathbb Z_2$-valued
+    presheaves; Lemma 5.1 names the two closed gadgets; the "[open]" label on the
+    ordered versus alternating Čech complex is replaced by "not proved here, nothing
+    depends on it".

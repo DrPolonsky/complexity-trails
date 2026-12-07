@@ -24,3 +24,18 @@ K4 (max |X_v| = 10) k=2 total charge 0: empty section Z_2-extendable: True   [va
 K4 (max |X_v| = 10) k=2 total charge 1: empty section Z_2-extendable: False   [variables 3317, equations 2405, 0.0s]
 K4 (max |X_v| = 10) k=3 total charge 0: empty section Z_2-extendable: True   [variables 68837, equations 86333, 0.4s]
 K4 (max |X_v| = 10) k=3 total charge 1: empty section Z_2-extendable: False   [variables 68837, equations 86333, 0.4s]
+
+== Part 2: single sections on V(G^0)^{<=2}: Z_2-extendable iff extends to an isomorphism over G ==
+P3 total charge 0: sections 74; Z_2-extendable 37; agree with genuine extension 74   [0.0s]
+P3 total charge 1: sections 74; Z_2-extendable 0; agree with genuine extension 74   [0.0s]
+K13 total charge 0: sections 335; Z_2-extendable 92; agree with genuine extension 335   [0.0s]
+K13 total charge 1: sections 335; Z_2-extendable 0; agree with genuine extension 335   [0.0s]
+C3 total charge 0: sections 229; Z_2-extendable 157; agree with genuine extension 229   [0.0s]
+C3 total charge 1: sections 229; Z_2-extendable 0; agree with genuine extension 229   [0.0s]
+C4 total charge 0: sections 433; Z_2-extendable 273; agree with genuine extension 433   [0.0s]
+C4 total charge 1: sections 433; Z_2-extendable 0; agree with genuine extension 433   [0.0s]
+paw total charge 0: sections 660; Z_2-extendable 301; agree with genuine extension 660   [0.0s]
+paw total charge 1: sections 660; Z_2-extendable 0; agree with genuine extension 660   [0.0s]
+K4 total charge 0: sections 3317; Z_2-extendable 2357; agree with genuine extension 3317   [0.1s]
+K4 total charge 1: sections 3317; Z_2-extendable 0; agree with genuine extension 3317   [0.0s]
+Corollary 5.7 holds in all cases: True

@@ -17,3 +17,8 @@ twisted (sum t = 1): local sections tested 548; Z_2-extendable 0  (Theorem 5.3 p
 untwisted (sum t = 0): local sections tested 548; Z_2-extendable iff genuinely extendable: 548/548
    Z_2-extendable but not genuinely: 0;  genuinely but not Z_2-extendable: 0
    restricted to base graphs of minimum degree >= 2: agreement 390/390
+
+== E. Proposition 1.11: isomorphisms that preserve the fibre partition ==
+graphs 30: fibre-partition-preserving automorphisms are all over some sigma iff G is not a cycle,
+   and none G^0 -> G^(delta_0) exists: True
+   cycles (n, fibre-partition-preserving, over some sigma) for t = 0: [(3, 24, 12), (4, 32, 16), (5, 40, 20)]
