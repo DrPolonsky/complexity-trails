@@ -39,7 +39,7 @@ Every hand-in goes to `ledger/` in the format of `ledger/README.md`.
 
 | ID | Issue | The hand-in must contain | Needs | Status |
 | --- | --- | --- | --- | --- |
-| S-01 | "SAT as augmentation" in full | From the analysis record, Round 19: contexts, the solution functor, the adjoint triple, the augmented simplicial object, the extra degeneracy | reference export | audited-fail (1); reworked (run 41); second audit held for the usage window |
+| S-01 | "SAT as augmentation" in full | From the analysis record, Round 19: contexts, the solution functor, the adjoint triple, the augmented simplicial object, the extra degeneracy | reference export | audited-pass on the second audit (run 86; three minor defects). Proved: the statements listed in `2026-12-07-S-01-auditor-2.md`. Derived: 7.9.4(b), the rest of 9.2. Not proved, sources unread: 6.4, 7.7, 9.3(a) |
 | S-02 | Schaefer's classes under symmetric solvers | Statements with proofs or with sources read in full | | audited-fail (1); reworked (run 40); second audit held for the usage window |
 | S-03 | The symmetric Rice question | A query model for FPC analysts, examples, then a proof or a counterexample (Q7) | S-02 | open |
 | S-04 | Operations in place of selectors | Polymorphisms and the adjoint triple; Börner and others 2009 read in full | S-01 | open |
@@ -259,7 +259,7 @@ resumed from their saved state at 01:42.
 | 83 | L-06 | auditor (the Lean build) | `2026-12-07-L-06-auditor-2.md` | pass, three minor defects: clean build; 30 of 50 statements free of `sorryAx`; the main theorem, for every dimension and charge, rests on the three standard axioms only; statements unchanged since the review. Not covered: the program of A-07, cube automorphisms, the sizes |
 | 84 | T-07 | scout | `2026-12-07-T-07-scout-1.md` | running |
 | 85 | A-02 | auditor, second audit | `2026-12-07-A-02-auditor-2.md` | running |
-| 86 | S-01 | auditor, second audit | `2026-12-07-S-01-auditor-2.md` | running |
+| 86 | S-01 | auditor, second audit | `2026-12-07-S-01-auditor-2.md` | pass, three minor defects: both major defects resolved; the no-selector lemma needs extensionality, with the example confirmed by hand and by code; the list of statements that may be ruled proved is in the hand-in; 6.4, 7.7 and 9.3(a) rest on unread sources |
 | 87 | S-02 | auditor, second audit | `2026-12-07-S-02-auditor-2.md` | running |
 | 88 | S-05 | auditor, second audit | `2026-12-07-S-05-auditor-2.md` | running |
 | 89 | Z-01 | auditor, third audit | `2026-12-07-Z-01-auditor-3.md` | running |
