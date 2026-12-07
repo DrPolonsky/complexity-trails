@@ -1,0 +1,7 @@
+sources/pdf/
+.lake/
+lake-packages/
+build/
+*.olean
+.DS_Store
+__pycache__/
