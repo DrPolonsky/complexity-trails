@@ -91,6 +91,18 @@ number here.
   owner gives a reading.
 - The weekly figure at this reading was not given.
 
+
+### Reading of 7 Dec 2026, about 18:15 EST (the owner's `/usage`)
+
+- Five-hour window (began 16:40, resets 21:39): 58 percent used. Week, all models: 81
+  percent. Week, the chair's model: 58 percent. The owner will reset the weekly figures
+  when the limit is reached.
+- In this window: 23 runs started or resumed, the chair included. **Measured: about 2.5
+  percent of a window per run.** The chair holds new dispatches at about 38 runs in a
+  window (97 percent by this rate) and checkpoints there.
+- Share by role over the last day, as the meter gives it: auditors 36 percent, builders
+  21, scouts 18, formalizers 4.
+
 ## Teams with their own chair
 
 Teams listed here are run from their own sessions. The expedition chair does not
