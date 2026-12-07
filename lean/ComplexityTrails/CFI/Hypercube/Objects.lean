@@ -78,10 +78,10 @@ Note `notes/a/A-04-hypercube-dp.md` of Team A, part 1 and part 3.2, read in full
 
 ## Status
 
-Issue L-06. Statements reviewed (`ledger/2026-12-07-L-06-auditor-1.md`, pass); proof stage
-in progress (run 2), some proofs open (`sorry`). Auxiliary lemmas marked "added at the proof
-stage" are not part of the review. The status is set by an audit and recorded in
-`ledger/`, not here.
+Issue L-06. Statements reviewed (`ledger/2026-12-07-L-06-auditor-1.md`, pass). Proof stage,
+run 3: every statement of this file has a proof and no `sorry` remains; not yet audited.
+Auxiliary lemmas and definitions marked "added at the proof stage" are not part of the
+review. The status is set by an audit and recorded in `ledger/`, not here.
 -/
 
 @[expose] public section
@@ -250,12 +250,45 @@ theorem image_flipAtom_input (F : Edge n → ZMod 2) (t : Charge n) :
     · rw [hn]
       simp
 
+/-- The lift of a cube automorphism is injective on atoms. Added at the proof stage. -/
+theorem CubeAut.atom_injective (π : CubeAut n) : Function.Injective π.atom := by
+  rintro ⟨e, b⟩ ⟨e', b'⟩ h
+  simp only [CubeAut.atom, Prod.mk.injEq] at h
+  rw [π.edge_injective h.1, h.2]
+
+/-- The lift maps a gadget neighbourhood at `v` to one at $\pi v$. Added at the proof
+stage. -/
+theorem nbhd_cubeAut (π : CubeAut n) (v : Vertex n) (g : Fin n → ZMod 2) :
+    (nbhd v g).image π.atom = nbhd (π.vertex v) (fun k => g (π.perm.symm k)) := by
+  ext x
+  simp only [nbhd, Finset.mem_image, Finset.mem_univ, true_and, exists_exists_eq_and,
+    CubeAut.atom, CubeAut.edge_mk]
+  constructor
+  · rintro ⟨j, rfl⟩
+    exact ⟨π.perm j, by simp⟩
+  · rintro ⟨k, rfl⟩
+    exact ⟨π.perm.symm k, by simp⟩
+
 /-- The lift $\hat\pi$ maps the input for `t` to the input for $\pi t$, the charge
 $t'$ with $t'(\pi v) = t(v)$. -/
 theorem image_cubeAut_input (π : CubeAut n) (t t' : Charge n)
     (ht : ∀ v, t' (π.vertex v) = t v) :
     (input t).image (fun X => X.image π.atom) = input t' := by
-  sorry
+  ext X
+  simp only [input, gadget, Finset.mem_image, Finset.mem_biUnion, Finset.mem_filter,
+    Finset.mem_univ, true_and]
+  constructor
+  · rintro ⟨Y, ⟨v, g, hg, rfl⟩, rfl⟩
+    refine ⟨π.vertex v, fun k => g (π.perm.symm k), ?_, (nbhd_cubeAut π v g).symm⟩
+    rw [ht, ← hg]
+    exact Equiv.sum_comp π.perm.symm g
+  · rintro ⟨w, g, hg, rfl⟩
+    obtain ⟨v, rfl⟩ := π.bijective_vertex.2 w
+    refine ⟨nbhd v (fun j => g (π.perm j)), ⟨v, _, ?_, rfl⟩, ?_⟩
+    · rw [← ht v, ← hg]
+      exact Equiv.sum_comp π.perm g
+    · rw [nbhd_cubeAut]
+      simp
 
 end ComplexityTrails.CFI.Hypercube
 

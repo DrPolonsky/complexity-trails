@@ -73,10 +73,11 @@ of Team A, read in full.
 
 ## Status
 
-Issue L-06. Statements reviewed (`ledger/2026-12-07-L-06-auditor-1.md`, pass); proof stage
-in progress (run 2), some proofs open (`sorry`). Auxiliary lemmas marked "added at the proof
-stage" are not part of the review. The status is set by an audit and recorded in
-`ledger/`, not here.
+Issue L-06. Statements reviewed (`ledger/2026-12-07-L-06-auditor-1.md`, pass). Proof stage,
+run 3: every statement of this file has a proof except `exists_eq_flipAtom_comp_cubeAut`
+(`sorry`); `entry_family_invariant_of_input` is proved from it and so still depends on
+`sorryAx`. Not yet audited. Auxiliary lemmas marked "added at the proof stage" are not part
+of the review. The status is set by an audit and recorded in `ledger/`, not here.
 -/
 
 @[expose] public section
@@ -456,10 +457,172 @@ theorem entryAux_succ_eq_splitEntry (t : Charge n) (d : ℕ) (C : Subcube n)
     entryAux t (d + 1) C = splitEntry t d C i := by
   rw [entryAux_eq_tuplesOfValue t (d + 1) C hd, splitEntry_eq_tuplesOfValue t d C hd hi]
 
+/-- Added at the proof stage. -/
+theorem zmod2_add_add_self (x y : ZMod 2) : x + y + y = x := by
+  revert x y; decide
+
+/-- If an involution of `A` changes the value of `f`, each value is taken on half of `A`.
+Added at the proof stage. -/
+theorem card_filter_eq_half {α : Type} (A : Finset α) (f : α → ZMod 2) (g : α → α)
+    (hg : ∀ a ∈ A, g a ∈ A) (hgg : ∀ a, g (g a) = a) (hf : ∀ a, f (g a) = f a + 1)
+    (c : ZMod 2) : 2 * (A.filter fun a => f a = c).card = A.card := by
+  have h11 : ∀ x : ZMod 2, x + 1 + 1 = x := by decide
+  have hne : ∀ x y : ZMod 2, ¬ x = y ↔ x = y + 1 := by decide
+  have h1 : (A.filter fun a => f a = c).card = (A.filter fun a => f a = c + 1).card := by
+    apply Finset.card_nbij' g g
+    · intro a ha
+      rw [Finset.mem_coe, Finset.mem_filter] at ha ⊢
+      exact ⟨hg a ha.1, by rw [hf, ha.2]⟩
+    · intro a ha
+      rw [Finset.mem_coe, Finset.mem_filter] at ha ⊢
+      exact ⟨hg a ha.1, by rw [hf, ha.2, h11]⟩
+    · intro a _
+      exact hgg a
+    · intro a _
+      exact hgg a
+  have h2 := Finset.card_filter_add_card_filter_not (s := A) (fun a => f a = c)
+  simp only [hne] at h2
+  omega
+
+/-- Two maps with the same fibres on `s` have images of the same size. Added at the proof
+stage. -/
+theorem card_image_eq_of_iff {α β γ : Type} [DecidableEq β] [DecidableEq γ] (s : Finset α)
+    (f : α → β) (g : α → γ) (h : ∀ a ∈ s, ∀ b ∈ s, f a = f b ↔ g a = g b) :
+    (s.image f).card = (s.image g).card := by
+  have e1 : (s.image fun a => (f a, g a)).image Prod.fst = s.image f := by
+    rw [Finset.image_image]; rfl
+  have e2 : (s.image fun a => (f a, g a)).image Prod.snd = s.image g := by
+    rw [Finset.image_image]; rfl
+  have i1 : Set.InjOn Prod.fst ((s.image fun a => (f a, g a) : Finset (β × γ)) : Set (β × γ)) := by
+    intro x hx y hy hxy
+    rw [Finset.mem_coe, Finset.mem_image] at hx hy
+    obtain ⟨a, ha, rfl⟩ := hx
+    obtain ⟨b, hb, rfl⟩ := hy
+    simp only at hxy
+    rw [hxy, (h a ha b hb).1 hxy]
+  have i2 : Set.InjOn Prod.snd ((s.image fun a => (f a, g a) : Finset (β × γ)) : Set (β × γ)) := by
+    intro x hx y hy hxy
+    rw [Finset.mem_coe, Finset.mem_image] at hx hy
+    obtain ⟨a, ha, rfl⟩ := hx
+    obtain ⟨b, hb, rfl⟩ := hy
+    simp only at hxy
+    rw [hxy, (h a ha b hb).2 hxy]
+  rw [← e1, ← e2, Finset.card_image_of_injOn i1, Finset.card_image_of_injOn i2]
+
+/-- The vectors that vanish outside `O` number $2^{|O|}$. Added at the proof stage. -/
+theorem card_filter_outer_zero (O : Finset (Fin n)) :
+    (univ.filter fun s : Fin n → ZMod 2 => ∀ j, j ∉ O → s j = 0).card = 2 ^ O.card := by
+  have h : (univ.filter fun s : Fin n → ZMod 2 => ∀ j, j ∉ O → s j = 0) =
+      Fintype.piFinset fun j => if j ∈ O then (univ : Finset (ZMod 2)) else {0} := by
+    ext s
+    simp only [Finset.mem_filter, Finset.mem_univ, true_and, Fintype.mem_piFinset]
+    apply forall_congr'
+    intro j
+    split_ifs with hj <;> simp [hj]
+  rw [h, Fintype.card_piFinset]
+  have h2 : ∀ j, (if j ∈ O then (univ : Finset (ZMod 2)) else {0}).card =
+      if j ∈ O then 2 else 1 := by
+    intro j
+    split_ifs <;> simp [ZMod.card]
+  simp only [h2]
+  rw [Finset.prod_ite_mem, Finset.univ_inter, Finset.prod_const]
+
+/-- The count of the right-hand side of Lemma B. Added at the proof stage. -/
+theorem card_tuplesOfValue (t : Charge n) (C : Subcube n) (hC : C.dim < n) :
+    (tuplesOfValue t C.dim C).card = 2 ^ (n - C.dim - 1) := by
+  unfold tuplesOfValue
+  have key : ∀ ℓ ℓ' : Labelling n,
+      (C.outer.image fun j => ptAux C.dim C j ℓ) = (C.outer.image fun j => ptAux C.dim C j ℓ') ↔
+        (fun j => if j ∈ C.outer then ∑ e ∈ C.block j, ℓ e else 0) =
+          (fun j => if j ∈ C.outer then ∑ e ∈ C.block j, ℓ' e else 0) := by
+    intro ℓ ℓ'
+    constructor
+    · intro h
+      funext j
+      split_ifs with hj
+      · have h1 := tuple_inter_ptsAux rfl hj ℓ
+        rw [h, tuple_inter_ptsAux rfl hj ℓ'] at h1
+        exact (ptAux_eq_ptAux_iff C.dim rfl (Finset.mem_compl.1 hj) ℓ ℓ').1
+          (Finset.singleton_injective h1).symm
+      · rfl
+    · intro h
+      apply Finset.image_congr
+      intro j hj
+      have := congrFun h j
+      simp only [show j ∈ C.outer from hj, ite_true] at this
+      exact (ptAux_eq_ptAux_iff C.dim rfl (Finset.mem_compl.1 hj) ℓ ℓ').2 this
+  rw [card_image_eq_of_iff _ _ _ (fun a _ b _ => key a b)]
+  have hbd : ∀ ℓ : Labelling n, ∑ e ∈ C.boundary, ℓ e =
+      ∑ j ∈ C.outer, (if j ∈ C.outer then ∑ e ∈ C.block j, ℓ e else 0) := by
+    intro ℓ
+    rw [Subcube.sum_boundary]
+    exact Finset.sum_congr rfl fun j hj => (ite_eq_left hj).symm
+  have himg : (univ.filter fun ℓ : Labelling n => ∑ e ∈ C.boundary, ℓ e = chargeSum t C).image
+      (fun ℓ j => if j ∈ C.outer then ∑ e ∈ C.block j, ℓ e else 0) =
+      (univ.filter fun s : Fin n → ZMod 2 => ∀ j, j ∉ C.outer → s j = 0).filter
+        (fun s => ∑ j ∈ C.outer, s j = chargeSum t C) := by
+    ext s
+    simp only [Finset.mem_image, Finset.mem_filter, Finset.mem_univ, true_and]
+    constructor
+    · rintro ⟨ℓ, hℓ, rfl⟩
+      refine ⟨fun j hj => ite_eq_right hj, ?_⟩
+      rw [← hℓ, hbd]
+    · rintro ⟨h0, hs⟩
+      refine ⟨fun e => if e = Edge.mk e.dir C.base then s e.dir else 0, ?_, ?_⟩
+      · have hsel : (fun j => if j ∈ C.outer then ∑ e ∈ C.block j,
+            (fun e => if e = Edge.mk e.dir C.base then s e.dir else 0) e else 0) = s := by
+          funext j
+          split_ifs with hj
+          · rw [Finset.sum_congr rfl (g := fun e => if e = Edge.mk j C.base then s j else 0)]
+            · rw [Finset.sum_ite_eq', ite_eq_left (mk_base_mem_block C j)]
+            · intro e he
+              simp only [Subcube.dir_of_mem_block he]
+          · exact (h0 j hj).symm
+        rw [hbd, ← hs]
+        exact congrArg (fun s' => ∑ j ∈ C.outer, s' j) hsel
+      · funext j
+        split_ifs with hj
+        · rw [Finset.sum_congr rfl (g := fun e => if e = Edge.mk j C.base then s j else 0)]
+          · rw [Finset.sum_ite_eq', ite_eq_left (mk_base_mem_block C j)]
+          · intro e he
+            simp only [Subcube.dir_of_mem_block he]
+        · exact (h0 j hj).symm
+  rw [himg]
+  have hO : C.outer.card = n - C.dim := by
+    simp [Subcube.outer, Finset.card_compl, Subcube.dim]
+  obtain ⟨j0, hj0⟩ : C.outer.Nonempty := Finset.card_pos.1 (by omega)
+  have hhalf := card_filter_eq_half
+    (univ.filter fun s : Fin n → ZMod 2 => ∀ j, j ∉ C.outer → s j = 0)
+    (fun s => ∑ j ∈ C.outer, s j) (fun s => s + Pi.single j0 1)
+    (by
+      intro s hs
+      rw [Finset.mem_filter] at hs ⊢
+      refine ⟨Finset.mem_univ _, fun j hj => ?_⟩
+      have hjj : j ≠ j0 := fun h => hj (h ▸ hj0)
+      simp [hs.2 j hj, hjj])
+    (by
+      intro s
+      funext j
+      simp only [Pi.add_apply]
+      exact zmod2_add_add_self _ _)
+    (by
+      intro s
+      simp only [Pi.add_apply, Finset.sum_add_distrib, Finset.sum_pi_single', ite_eq_left hj0])
+    (chargeSum t C)
+  rw [card_filter_outer_zero, hO] at hhalf
+  have hp : 2 ^ (n - C.dim) = 2 * 2 ^ (n - C.dim - 1) := by
+    rw [← pow_succ']
+    congr 1
+    omega
+  rw [hp] at hhalf
+  exact Nat.eq_of_mul_eq_mul_left (by norm_num) hhalf
+
 /-- **Lemma B**, size: $|\nu_C| = 2^{k-1}$ when $k = |O(C)| \ge 1$. -/
 theorem card_entry (t : Charge n) (C : Subcube n) (hC : C.dim < n) :
     (entry t C).card = 2 ^ (n - C.dim - 1) := by
-  sorry
+  unfold entry
+  rw [entryAux_eq_tuplesOfValue t C.dim C rfl]
+  exact card_tuplesOfValue t C hC
 
 /-- **Lemma B** at the top: $\nu_V = \{\emptyset\}$ if $\sum_V t = 0$, and $\emptyset$
 otherwise. -/
@@ -515,13 +678,59 @@ theorem map_flipAtom_entryAux (F : Edge n → ZMod 2) (t : Charge n) (d : ℕ) (
       simp [Finset.sum_sub_distrib]
     rw [h2, hℓ, add_sub_cancel_right]
 
+/-- The boundary sum of a transported labelling. Added at the proof stage. -/
+theorem sum_boundary_cubeAut (π : CubeAut n) (C : Subcube n) (ℓ ℓ' : Labelling n)
+    (h : ∀ e, ℓ' (π.edge e) = ℓ e) :
+    ∑ e ∈ (π.subcube C).boundary, ℓ' e = ∑ e ∈ C.boundary, ℓ e := by
+  rw [Subcube.sum_boundary, Subcube.sum_boundary, CubeAut.outer_subcube, Finset.sum_map]
+  apply Finset.sum_congr rfl
+  intro j _
+  rw [Equiv.coe_toEmbedding, CubeAut.block_subcube,
+    Finset.sum_image fun x _ y _ hxy => π.edge_injective hxy]
+  exact Finset.sum_congr rfl fun e _ => h e
+
+/-- The charge sum of a transported charge. Added at the proof stage. -/
+theorem chargeSum_cubeAut (π : CubeAut n) (t t' : Charge n) (ht : ∀ v, t' (π.vertex v) = t v)
+    (C : Subcube n) : chargeSum t' (π.subcube C) = chargeSum t C := by
+  unfold chargeSum
+  rw [CubeAut.verts_subcube, Finset.sum_image fun x _ y _ hxy => π.bijective_vertex.1 hxy]
+  exact Finset.sum_congr rfl fun v _ => ht v
+
 /-- Equivariance of the entries under a lifted cube automorphism:
 $\hat\pi\,\nu^t_C = \nu^{\pi t}_{\pi C}$, where $(\pi t)(\pi v) = t(v)$. -/
 theorem map_cubeAut_entryAux (π : CubeAut n) (t t' : Charge n)
     (ht : ∀ v, t' (π.vertex v) = t v) (d : ℕ) (C : Subcube n) (hd : C.dim = d) :
     (entryAux t d C).image (fun τ => τ.image (PointTy.map π.atom d)) =
       entryAux t' d (π.subcube C) := by
-  sorry
+  have hd' : (π.subcube C).dim = d := (π.dim_subcube C).trans hd
+  rw [entryAux_eq_tuplesOfValue t d C hd, entryAux_eq_tuplesOfValue t' d _ hd']
+  unfold tuplesOfValue
+  rw [Finset.image_image]
+  have htup : ∀ ℓ ℓ' : Labelling n, (∀ e, ℓ' (π.edge e) = ℓ e) →
+      (C.outer.image fun j => ptAux d C j ℓ).image (PointTy.map π.atom d) =
+        (π.subcube C).outer.image fun j => ptAux d (π.subcube C) j ℓ' := by
+    intro ℓ ℓ' h
+    rw [Finset.image_image, CubeAut.outer_subcube, Finset.map_eq_image, Finset.image_image]
+    apply Finset.image_congr
+    intro j hj
+    exact map_cubeAut_ptAux π d C hd (Finset.mem_compl.1 hj) ℓ ℓ' h
+  ext τ
+  simp only [Finset.mem_image, Finset.mem_filter, Finset.mem_univ, true_and, Function.comp_apply]
+  constructor
+  · rintro ⟨ℓ, hℓ, rfl⟩
+    obtain ⟨ℓ', h'⟩ := π.exists_transport ℓ
+    exact ⟨ℓ', by rw [sum_boundary_cubeAut π C ℓ ℓ' h', chargeSum_cubeAut π t t' ht]; exact hℓ,
+      (htup ℓ ℓ' h').symm⟩
+  · rintro ⟨ℓ', hℓ', rfl⟩
+    refine ⟨fun e => ℓ' (π.edge e), ?_, htup _ ℓ' fun e => rfl⟩
+    rw [← sum_boundary_cubeAut π C _ ℓ' (fun e => rfl), ← chargeSum_cubeAut π t t' ht]
+    exact hℓ'
+
+/-- The action of a composite, as a composite of functions. Added at the proof stage. -/
+theorem map_comp_fun {A B C : Type} [DecidableEq B] [DecidableEq C] (f : A → B) (g : B → C)
+    (d : ℕ) : PointTy.map (g ∘ f) d = PointTy.map g d ∘ PointTy.map f d := by
+  funext q
+  exact (PointTy.map_comp f g d q).symm
 
 /-- **No order, no choice.** Let $\varphi = \rho_F \circ \hat\pi$ with
 $\partial F = t + \pi t$, that is, $t(\pi v) = t(v) + (\partial F)(\pi v)$ for every `v`; these
@@ -532,14 +741,39 @@ theorem entry_family_invariant (π : CubeAut n) (F : Edge n → ZMod 2) (t : Cha
     (d : ℕ) (C : Subcube n) (hd : C.dim = d) :
     (entryAux t d C).image (fun τ => τ.image (PointTy.map (flipAtom F ∘ π.atom) d)) =
       entryAux t d (π.subcube C) := by
-  sorry
+  have hd' : (π.subcube C).dim = d := (π.dim_subcube C).trans hd
+  have ht' : ∀ v, (t + bdry F) (π.vertex v) = t v := by
+    intro v
+    rw [Pi.add_apply, hφ v, zmod2_add_add_self]
+  have hfun : (fun τ : Finset (PointTy (Atom n) d) =>
+      τ.image (PointTy.map (flipAtom F ∘ π.atom) d)) =
+      (fun τ => τ.image (PointTy.map (flipAtom F) d)) ∘
+        (fun τ => τ.image (PointTy.map π.atom d)) := by
+    funext τ
+    simp only [Function.comp_apply, Finset.image_image, map_comp_fun]
+  rw [hfun, ← Finset.image_image, map_cubeAut_entryAux π t (t + bdry F) ht' d C hd,
+    map_flipAtom_entryAux F (t + bdry F) d _ hd']
+  congr 1
+  funext v
+  simp only [Pi.add_apply, zmod2_add_add_self]
 
 /-- A map $\rho_F \circ \hat\pi$ with $\partial F = t + \pi t$ maps the input for `t` to
 itself. -/
 theorem image_input_self (π : CubeAut n) (F : Edge n → ZMod 2) (t : Charge n)
     (hφ : ∀ v, t (π.vertex v) = t v + bdry F (π.vertex v)) :
     (input t).image (fun X => X.image (flipAtom F ∘ π.atom)) = input t := by
-  sorry
+  have ht' : ∀ v, (t + bdry F) (π.vertex v) = t v := by
+    intro v
+    rw [Pi.add_apply, hφ v, zmod2_add_add_self]
+  have hfun : (fun X : Finset (Atom n) => X.image (flipAtom F ∘ π.atom)) =
+      (fun X => X.image (flipAtom F)) ∘ (fun X => X.image π.atom) := by
+    funext X
+    simp only [Function.comp_apply, Finset.image_image]
+  rw [hfun, ← Finset.image_image, image_cubeAut_input π t (t + bdry F) ht',
+    image_flipAtom_input]
+  congr 1
+  funext v
+  simp only [Pi.add_apply, zmod2_add_add_self]
 
 /-- The automorphisms of the input for `t` are the maps $\rho_F \circ \hat\pi$ with
 $\partial F = t + \pi t$ (note part 1: sourced there from Pago 2023, Section 3, through the
@@ -563,7 +797,10 @@ theorem entry_family_invariant_of_input (hn : 3 ≤ n) (t : Charge n) (φ : Atom
     (hd : C.dim = d) :
     ∃ C' : Subcube n, C'.dim = d ∧
       (entryAux t d C).image (fun τ => τ.image (PointTy.map φ d)) = entryAux t d C' := by
-  sorry
+  obtain ⟨π, F, hφeq, hφt⟩ := exists_eq_flipAtom_comp_cubeAut hn t φ hφ
+  refine ⟨π.subcube C, (π.dim_subcube C).trans hd, ?_⟩
+  rw [hφeq]
+  exact entry_family_invariant π F t hφt d C hd
 
 end ComplexityTrails.CFI.Hypercube
 

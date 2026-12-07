@@ -51,10 +51,10 @@ Note `notes/a/A-04-hypercube-dp.md` of Team A, part 3.2, read in full; audits
 
 ## Status
 
-Issue L-06. Statements reviewed (`ledger/2026-12-07-L-06-auditor-1.md`, pass); proof stage
-in progress (run 2), some proofs open (`sorry`). Auxiliary lemmas marked "added at the proof
-stage" are not part of the review. The status is set by an audit and recorded in
-`ledger/`, not here.
+Issue L-06. Statements reviewed (`ledger/2026-12-07-L-06-auditor-1.md`, pass). Proof stage,
+run 3: every statement of this file has a proof and no `sorry` remains; not yet audited.
+Auxiliary lemmas and definitions marked "added at the proof stage" are not part of the
+review. The status is set by an audit and recorded in `ledger/`, not here.
 -/
 
 @[expose] public section
@@ -418,12 +418,80 @@ theorem image_flipAtom_ptsAux (F : Edge n → ZMod 2) (d : ℕ) (S : Subcube n) 
     (ptsAux d S j).image (PointTy.map (flipAtom F) d) = ptsAux d S j :=
   image_ptsAux_eq d S j F (map_flipAtom_ptAux F d S j)
 
+/-- The shape of a split element does not depend on the order of the two halves. Added at
+the proof stage. -/
+theorem splitShape_comm {α : Type} [DecidableEq α] (a b : α) (P Q : Finset α) :
+    insert ({a, b} : Finset α)
+        (((P.erase a) ×ˢ (Q.erase b)).image fun p => ({p.1, p.2} : Finset α)) =
+      insert ({b, a} : Finset α)
+        (((Q.erase b) ×ˢ (P.erase a)).image fun p => ({p.1, p.2} : Finset α)) := by
+  rw [Finset.pair_comm a b]
+  congr 1
+  ext x
+  simp only [Finset.mem_image, Finset.mem_product, Prod.exists]
+  constructor
+  · rintro ⟨p, q, ⟨hp, hq⟩, rfl⟩
+    exact ⟨q, p, ⟨hq, hp⟩, Finset.pair_comm _ _⟩
+  · rintro ⟨q, p, ⟨hq, hp⟩, rfl⟩
+    exact ⟨p, q, ⟨hp, hq⟩, Finset.pair_comm _ _⟩
+
+/-- If the lift moves each point of a block as the transport of labellings does, it maps the
+set of points of the block onto the set of points of the image block. Added at the proof
+stage. -/
+theorem image_ptsAux_cubeAut (π : CubeAut n) (d : ℕ) (T : Subcube n) (j : Fin n)
+    (h : ∀ ℓ ℓ' : Labelling n, (∀ e, ℓ' (π.edge e) = ℓ e) →
+      PointTy.map π.atom d (ptAux d T j ℓ) = ptAux d (π.subcube T) (π.perm j) ℓ') :
+    (ptsAux d T j).image (PointTy.map π.atom d) = ptsAux d (π.subcube T) (π.perm j) := by
+  ext r
+  simp only [ptsAux, Finset.mem_image, Finset.mem_univ, true_and, exists_exists_eq_and]
+  constructor
+  · rintro ⟨m, rfl⟩
+    obtain ⟨m', hm'⟩ := π.exists_transport m
+    exact ⟨m', (h m m' hm').symm⟩
+  · rintro ⟨m', rfl⟩
+    exact ⟨fun e => m' (π.edge e), h _ m' fun e => rfl⟩
+
 /-- **Lemma A, cube automorphisms.** $\hat\pi$ maps the point of $(S, j)$ named by `ℓ` to
 the point of $(\pi S, \sigma j)$ named by the transported labelling `ℓ'`. -/
 theorem map_cubeAut_ptAux (π : CubeAut n) (d : ℕ) (S : Subcube n) (hd : S.dim = d)
     {j : Fin n} (hj : j ∉ S.free) (ℓ ℓ' : Labelling n) (hℓ : ∀ e, ℓ' (π.edge e) = ℓ e) :
     PointTy.map π.atom d (ptAux d S j ℓ) = ptAux d (π.subcube S) (π.perm j) ℓ' := by
-  sorry
+  induction d generalizing S j ℓ ℓ' with
+  | zero =>
+    have hf : S.free = ∅ := Finset.card_eq_zero.1 hd
+    have hb : (π.subcube S).base = π.vertex S.base := by
+      funext k
+      exact CubeAut.base_subcube_of_notMem π S (by simp [CubeAut.free_subcube, hf])
+    show ((π.edge (Edge.mk j S.base), ℓ (Edge.mk j S.base)) : Atom n) =
+      (Edge.mk (π.perm j) (π.subcube S).base, ℓ' (Edge.mk (π.perm j) (π.subcube S).base))
+    rw [hb, ← CubeAut.edge_mk, hℓ]
+  | succ d ih =>
+    have hih : ∀ i ∈ S.free, ∀ b (m m' : Labelling n), (∀ e, m' (π.edge e) = m e) →
+        PointTy.map π.atom d (ptAux d (S.half i b) j m) =
+          ptAux d ((π.subcube S).half (π.perm i) (b + π.shift (π.perm i))) (π.perm j) m' := by
+      intro i hi b m m' hm
+      rw [← CubeAut.subcube_half]
+      exact ih (S.half i b) (dim_half hd hi b) (not_mem_free_half hj i b) m m' hm
+    have hpts : ∀ i ∈ S.free, ∀ b, (ptsAux d (S.half i b) j).image (PointTy.map π.atom d) =
+        ptsAux d ((π.subcube S).half (π.perm i) (b + π.shift (π.perm i))) (π.perm j) := by
+      intro i hi b
+      rw [← CubeAut.subcube_half]
+      exact image_ptsAux_cubeAut π d _ j
+        (ih (S.half i b) (dim_half hd hi b) (not_mem_free_half hj i b))
+    rw [ptAux_succ, ptAux_succ, PointTy.map_succ, PointTy.splitElems_ofSplitElems,
+      Finset.image_image, CubeAut.free_subcube, Finset.map_eq_image, Finset.image_image]
+    congr 1
+    apply Finset.image_congr
+    intro i hi
+    simp only [Function.comp_apply, splitElem]
+    rw [image_splitShape (PointTy.map_injective π.atom_injective d), hih i hi 0 ℓ ℓ' hℓ,
+      hih i hi 1 ℓ ℓ' hℓ, hpts i hi 0, hpts i hi 1]
+    rcases Subcube.eq_zero_or_eq_one (π.shift (π.perm i)) with hc | hc
+    · rw [hc, add_zero, add_zero]
+      rfl
+    · have h11 : (1 : ZMod 2) + 1 = 0 := by decide
+      rw [hc, zero_add, h11]
+      exact splitShape_comm _ _ _ _
 
 /-- Two subcubes with the same free set whose fixed values agree outside `j` name the same
 points of their blocks in direction `j`. Added at the proof stage. -/

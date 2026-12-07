@@ -39,7 +39,8 @@ $\{x, x+e_j\}$, $x \in C$. A *charge* is a map $t : \mathbb Z_2^n \to \mathbb Z_
 
 ## Main statements
 
-All proofs are open (`sorry`) unless marked "one line".
+Every statement of this file has a proof (proof stage, run 3); no `sorry` remains. The
+proof marked "one line" dates from the statement stage.
 
 * `Edge.mk_add_unit`: $\{x+e_j, x\} = \{x, x+e_j\}$.
 * `Edge.range_toSym2`: the edges are exactly mathlib's edge set of `cubeGraph n`.
@@ -60,10 +61,10 @@ Note `notes/a/A-04-hypercube-dp.md` of Team A, parts 1 and 2, read in full.
 
 ## Status
 
-Issue L-06. Statements reviewed (`ledger/2026-12-07-L-06-auditor-1.md`, pass); proof stage
-in progress (run 2), some proofs open (`sorry`). Auxiliary lemmas marked "added at the proof
-stage" are not part of the review. The status is set by an audit and recorded in
-`ledger/`, not here.
+Issue L-06. Statements reviewed (`ledger/2026-12-07-L-06-auditor-1.md`, pass). Proof stage,
+run 3: every statement of this file has a proof and no `sorry` remains; not yet audited.
+Auxiliary lemmas and definitions marked "added at the proof stage" are not part of the
+review. The status is set by an audit and recorded in `ledger/`, not here.
 -/
 
 @[expose] public section
@@ -135,12 +136,114 @@ theorem mk_eq_mk_iff {j : Fin n} {x y : Vertex n} :
 theorem mk_add_unit (j : Fin n) (x : Vertex n) : mk j (x + unit j) = mk j x :=
   mk_eq_mk_of_eq_off fun k hk => by simp [unit, hk]
 
+/-- An edge is the edge named by its direction and its low endpoint. Added at the proof
+stage. -/
+theorem mk_dir_low (e : Edge n) : mk e.dir e.low = e := by
+  obtain ⟨⟨j, l⟩, hl⟩ := e
+  simp only [mk, dir, low, Subtype.mk.injEq, Prod.mk.injEq, true_and]
+  exact Function.update_eq_self_iff.2 hl.symm
+
+/-- Added at the proof stage. -/
+theorem zmod2_cases (a : ZMod 2) : a = 0 ∨ a = 1 := by
+  revert a; decide
+
+/-- Different directions have different unit vectors. Added at the proof stage. -/
+theorem unit_injective : Function.Injective (unit (n := n)) := by
+  intro j k h
+  by_contra hjk
+  have := congrFun h j
+  simp only [unit, Pi.single_eq_same, Pi.single_eq_of_ne hjk] at this
+  exact absurd this (by decide)
+
+/-- Added at the proof stage. -/
+theorem add_unit_add_unit (x : Vertex n) (j : Fin n) : x + unit j + unit j = x := by
+  funext k
+  simp only [Pi.add_apply]
+  generalize x k = a
+  generalize unit j k = b
+  revert a b; decide
+
+/-- The edge named by any endpoint, as a pair. Added at the proof stage. -/
+theorem toSym2_mk (j : Fin n) (x : Vertex n) : toSym2 (mk j x) = s(x, x + unit j) := by
+  rcases zmod2_cases (x j) with h | h
+  · have hl : Function.update x j 0 = x := Function.update_eq_self_iff.2 h.symm
+    show s(Function.update x j 0, Function.update x j 0 + unit j) = _
+    rw [hl]
+  · have hl : Function.update x j 0 = x + unit j := by
+      funext k
+      by_cases hk : k = j
+      · subst hk
+        simp only [Function.update_self, Pi.add_apply, unit, Pi.single_eq_same, h]
+        decide
+      · simp [unit, hk]
+    show s(Function.update x j 0, Function.update x j 0 + unit j) = _
+    rw [hl, add_unit_add_unit]
+    exact Sym2.eq_swap
+
+/-- The two endpoints of an edge are at Hamming distance one. Added at the proof stage. -/
+theorem hammingDist_add_unit (x : Vertex n) (j : Fin n) : hammingDist x (x + unit j) = 1 := by
+  unfold hammingDist
+  rw [Finset.card_eq_one]
+  refine ⟨j, ?_⟩
+  ext k
+  simp only [Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_singleton, Pi.add_apply]
+  by_cases hk : k = j
+  · subst hk
+    simp only [unit, Pi.single_eq_same, iff_true]
+    generalize x k = a
+    revert a; decide
+  · simp [unit, hk]
+
 /-- The edges are exactly the edges of `cubeGraph n`, each once. -/
 theorem range_toSym2 : Set.range (toSym2 (n := n)) = (cubeGraph n).edgeSet := by
-  sorry
+  ext z
+  induction z using Sym2.ind with
+  | h x y =>
+    simp only [Set.mem_range, SimpleGraph.mem_edgeSet]
+    constructor
+    · rintro ⟨e, he⟩
+      have hadj : (cubeGraph n).Adj e.low e.high := hammingDist_add_unit e.low e.dir
+      rw [← SimpleGraph.mem_edgeSet, ← he]
+      exact hadj
+    · intro h
+      have h1 : hammingDist x y = 1 := h
+      unfold hammingDist at h1
+      obtain ⟨j, hj⟩ := Finset.card_eq_one.1 h1
+      have hy : y = x + unit j := by
+        funext k
+        have hk := congrArg (fun s => k ∈ s) hj
+        simp only [Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_singleton,
+          eq_iff_iff] at hk
+        by_cases hkj : k = j
+        · subst hkj
+          have hne : x k ≠ y k := hk.2 rfl
+          simp only [Pi.add_apply, unit, Pi.single_eq_same]
+          revert hne
+          generalize x k = a
+          generalize y k = b
+          revert a b; decide
+        · have heq : x k = y k := by
+            by_contra hne; exact hkj (hk.1 hne)
+          simp [unit, hkj, heq]
+      exact ⟨mk j x, by rw [toSym2_mk, hy]⟩
 
 theorem toSym2_injective : Function.Injective (toSym2 (n := n)) := by
-  sorry
+  intro e e' h
+  simp only [toSym2, high, Sym2.eq_iff] at h
+  have e0 : e.low e.dir = 0 := e.2
+  have e0' : e'.low e'.dir = 0 := e'.2
+  rcases h with ⟨h1, h2⟩ | ⟨h1, h2⟩
+  · rw [h1] at h2
+    have hd := unit_injective (add_left_cancel h2)
+    exact Subtype.ext (Prod.ext hd h1)
+  · exfalso
+    have hk : e.low e'.dir = 1 := by
+      rw [h1]; simp [unit, e0']
+    by_cases hd : e.dir = e'.dir
+    · rw [← hd, e0] at hk; exact absurd hk (by decide)
+    · have := congrFun h2 e'.dir
+      simp only [Pi.add_apply, unit, Pi.single_eq_of_ne (Ne.symm hd), hk, e0', add_zero] at this
+      exact absurd this (by decide)
 
 end Edge
 
@@ -200,6 +303,15 @@ def top (n : ℕ) : Subcube n := ⟨univ, 0, fun _ _ => rfl⟩
 
 /-- The subcube $\{v\}$. -/
 def vertex (v : Vertex n) : Subcube n := ⟨∅, v, by simp⟩
+
+/-- Two subcubes with the same free set and the same fixed values are equal. Added at the
+proof stage. -/
+theorem ext' {S S' : Subcube n} (hf : S.free = S'.free) (hb : S.base = S'.base) : S = S' := by
+  obtain ⟨f, b, h⟩ := S
+  obtain ⟨f', b', h'⟩ := S'
+  simp only at hf hb
+  subst hf hb
+  rfl
 
 /-- A half has dimension one less. Proof: one line. -/
 theorem card_half (S : Subcube n) {i : Fin n} (hi : i ∈ S.free) (b : ZMod 2) :
@@ -395,10 +507,87 @@ def subcube (π : CubeAut n) (S : Subcube n) : Subcube n where
   base k := if k ∈ S.free.map π.perm.toEmbedding then 0 else π.vertex S.base k
   base_free _ hk := by simp only [hk, ↓reduceIte]
 
+/-! ### Auxiliary lemmas on cube automorphisms, added at the proof stage -/
+
+/-- The image of the edge $\{x, x+e_j\}$ is $\{\pi x, \pi x + e_{\sigma j}\}$. -/
+theorem edge_mk (π : CubeAut n) (j : Fin n) (x : Vertex n) :
+    π.edge (Edge.mk j x) = Edge.mk (π.perm j) (π.vertex x) := by
+  show Edge.mk (π.perm j) (π.vertex (Function.update x j 0)) = _
+  apply Edge.mk_eq_mk_of_eq_off
+  intro k hk
+  have h : π.perm.symm k ≠ j := fun h => hk (by rw [← h, Equiv.apply_symm_apply])
+  simp only [vertex, Function.update_of_ne h]
+
+theorem edge_injective (π : CubeAut n) : Function.Injective π.edge := by
+  intro e e' h
+  rw [← Edge.mk_dir_low e, ← Edge.mk_dir_low e', edge_mk, edge_mk] at h
+  have hd : π.perm e.dir = π.perm e'.dir := congrArg Edge.dir h
+  have hd' : e.dir = e'.dir := π.perm.injective hd
+  rw [hd, Edge.mk_eq_mk_iff] at h
+  apply Subtype.ext
+  apply Prod.ext hd'
+  funext i
+  by_cases hi : i = e.dir
+  · have h1 : e.low i = 0 := hi ▸ e.2
+    have h2 : e'.low i = 0 := by rw [hi, hd']; exact e'.2
+    exact h1.trans h2.symm
+  · have := h (π.perm i) (fun h' => hi (π.perm.injective (h'.trans hd.symm)))
+    simpa [vertex, Edge.low] using this
+
+theorem bijective_edge (π : CubeAut n) : Function.Bijective π.edge :=
+  Finite.injective_iff_bijective.1 π.edge_injective
+
+/-- Every labelling can be transported along a cube automorphism. -/
+theorem exists_transport (π : CubeAut n) (ℓ : Edge n → ZMod 2) :
+    ∃ ℓ' : Edge n → ZMod 2, ∀ e, ℓ' (π.edge e) = ℓ e :=
+  ⟨fun e' => ℓ ((Equiv.ofBijective _ π.bijective_edge).symm e'), fun e => by
+    simp only [Equiv.ofBijective_symm_apply_apply]⟩
+
+theorem hammingDist_vertex (π : CubeAut n) (x y : Vertex n) :
+    hammingDist (π.vertex x) (π.vertex y) = hammingDist x y := by
+  unfold hammingDist
+  conv_rhs => rw [← Finset.card_map π.perm.toEmbedding]
+  congr 1
+  ext k
+  simp [vertex, Finset.mem_map_equiv]
+
+theorem free_subcube (π : CubeAut n) (S : Subcube n) :
+    (π.subcube S).free = S.free.map π.perm.toEmbedding := rfl
+
+theorem mem_free_subcube (π : CubeAut n) (S : Subcube n) (k : Fin n) :
+    k ∈ (π.subcube S).free ↔ π.perm.symm k ∈ S.free := by
+  simp [free_subcube, Finset.mem_map_equiv]
+
+theorem base_subcube_of_notMem (π : CubeAut n) (S : Subcube n) {k : Fin n}
+    (hk : k ∉ (π.subcube S).free) : (π.subcube S).base k = π.vertex S.base k :=
+  ite_eq_right_iff.2 fun h => absurd h hk
+
+theorem dim_subcube (π : CubeAut n) (S : Subcube n) : (π.subcube S).dim = S.dim :=
+  Finset.card_map _
+
+theorem outer_subcube (π : CubeAut n) (S : Subcube n) :
+    (π.subcube S).outer = S.outer.map π.perm.toEmbedding := by
+  ext k
+  simp [Subcube.outer, mem_free_subcube, Finset.mem_map_equiv]
+
+/-- The image of a half is a half of the image; the half index changes by the shift:
+$\pi(C^b_i) = (\pi C)^{b + a_{\sigma i}}_{\sigma i}$. -/
+theorem subcube_half (π : CubeAut n) (S : Subcube n) (i : Fin n) (b : ZMod 2) :
+    π.subcube (S.half i b) = (π.subcube S).half (π.perm i) (b + π.shift (π.perm i)) := by
+  apply Subcube.ext'
+  · simp [subcube, Subcube.half, Finset.map_erase]
+  · funext k
+    by_cases hk : k = π.perm i
+    · subst hk
+      simp [subcube, Subcube.half, vertex, Finset.mem_map_equiv]
+    · have hk' : π.perm.symm k ≠ i := fun h => hk (by rw [← h]; simp)
+      simp [subcube, Subcube.half, vertex, Finset.mem_map_equiv, hk, hk']
+
 /-- A cube automorphism is an automorphism of $Q_n$. -/
 theorem adj_vertex_iff (π : CubeAut n) (x y : Vertex n) :
     (cubeGraph n).Adj (π.vertex x) (π.vertex y) ↔ (cubeGraph n).Adj x y := by
-  sorry
+  show hammingDist _ _ = 1 ↔ hammingDist _ _ = 1
+  rw [hammingDist_vertex]
 
 /-- The action on vertices is a bijection. -/
 theorem bijective_vertex (π : CubeAut n) : Function.Bijective π.vertex := by
@@ -415,12 +604,28 @@ theorem bijective_vertex (π : CubeAut n) : Function.Bijective π.vertex := by
 /-- The action on subcubes maps vertex sets to vertex sets. -/
 theorem verts_subcube (π : CubeAut n) (S : Subcube n) :
     (π.subcube S).verts = S.verts.image π.vertex := by
-  sorry
+  ext x
+  simp only [Subcube.mem_verts, Finset.mem_image]
+  constructor
+  · intro hx
+    obtain ⟨y, rfl⟩ := π.bijective_vertex.2 x
+    refine ⟨y, fun i hi => ?_, rfl⟩
+    have hk : π.perm i ∉ (π.subcube S).free := by simp [mem_free_subcube, hi]
+    have := hx (π.perm i) hk
+    rw [base_subcube_of_notMem π S hk] at this
+    simpa [vertex] using this
+  · rintro ⟨y, hy, rfl⟩ k hk
+    have hk' : π.perm.symm k ∉ S.free := fun h => hk ((mem_free_subcube π S k).2 h)
+    rw [base_subcube_of_notMem π S hk]
+    simp [vertex, hy _ hk']
 
 /-- The action on edges maps blocks to blocks: $\pi E_j(S) = E_{\sigma j}(\pi S)$. -/
 theorem block_subcube (π : CubeAut n) (S : Subcube n) (j : Fin n) :
     (π.subcube S).block (π.perm j) = (S.block j).image π.edge := by
-  sorry
+  simp only [Subcube.block, verts_subcube, Finset.image_image]
+  congr 1
+  funext x
+  simp [Function.comp, edge_mk]
 
 end CubeAut
 
