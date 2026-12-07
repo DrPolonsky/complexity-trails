@@ -1,0 +1,47 @@
+audit2_A-02_check.py, run 2026-12-07 16:33 EST, Python 3.15.2, seed 7120612 (header line written by the shell)
+C1 family size tests                                                           160
+C1 nonempty members tests                                                      160
+C10 R1 nu_M = B_E[M](mu_M) (untilded) FAIL                                     820
+C10 R1 nu_M = B_E[M](mu_M) (untilded) tests                                    952
+C10 R1 nu_M = B_E[M](mu~_M) (as printed) FAIL                                  952
+C10 R1 nu_M = B_E[M](mu~_M) (as printed) tests                                 952
+C10 R2 nu_M = B_E[M](mu_M) (untilded) tests                                    952
+C10 R2 nu_M = B_E[M](mu~_M) (as printed) FAIL                                  952
+C10 R2 nu_M = B_E[M](mu~_M) (as printed) tests                                 952
+C11 ... with pi != id tests                                                    24480
+C11 cases pi(M)=M where nu^T_M moves but the entry is fixed                    13120
+C11 phi(nu^T_M) = nu^S_pi(M) tests                                             67200
+C11 pi(M)=M: entry {nu_M, nu~_M} fixed setwise tests                           33408
+C11 pi(M)=M: phi fixes nu^T_M iff parity tests                                 33408
+C11 preorder-preserving base automorphisms (sum over instances)                46
+C12 D <= |V|^2 log2|V| tests                                                   63
+C12 m <= |V|^2 tests                                                           63
+C13 |G^T| = 2^n(n+2^(n-1)) on Q_n tests                                        4
+C2 decompositions tests                                                        160
+C3 created objects all reachable from mu_V, mu~_V tests                        160
+C3 objects 2(m-c1)+6D tests                                                    160
+C4 ... of which full prefixes tests                                            425
+C4 singleton |mu_v| = 2^(deg-1) tests                                          347
+C4 |mu_M| = |M cap C_t| (|M|>1) tests                                          1260
+C5 family = initial segments of linear extensions tests                        160
+C6 all mu_M in tc(mu_V) tests                                                  160
+C6 mu_M pairwise distinct tests                                                160
+C8 Def 6.2 |mu_M| = 2^(|M|-1) tests                                            11629
+C9 R1 C9 B_{v^X,N}(nu_(N,v)) = B_(N,{v})(nu_(N,v)) all X FAIL                  1040
+C9 R1 C9 B_{v^X,N}(nu_(N,v)) = B_(N,{v})(nu_(N,v)) all X tests                 1040
+C9 R1 L5.7 (one value over X) tests                                            1244
+C9 R2 C9 B_{v^X,N}(nu_(N,v)) = B_(N,{v})(nu_(N,v)) all X tests                 1040
+C9 R2 L5.7 (one value over X) tests                                            1244
+C7 |V|=2 classes=[(0,), (1,)] T=[]: |mu_{0,1}|=1 formula=1; mu_M distinct=True; tau_0==tau_1:True tau_0==taut_1:False
+C7 |V|=2 classes=[(0,), (1,)] T=[0]: |mu_{0,1}|=1 formula=1; mu_M distinct=True; tau_0==tau_1:False tau_0==taut_1:True
+C7 |V|=2 classes=[(0,), (1,)] T=[1]: |mu_{0,1}|=1 formula=1; mu_M distinct=True; tau_0==tau_1:False tau_0==taut_1:True
+C7 |V|=2 classes=[(0,), (1,)] T=[0, 1]: |mu_{0,1}|=1 formula=1; mu_M distinct=True; tau_0==tau_1:True tau_0==taut_1:False
+C7 |V|=2 classes=[(0, 1)] T=[]: |mu_{0,1}|=1 formula=2; mu_M distinct=False; tau_0==tau_1:True tau_0==taut_1:False
+C7 |V|=2 classes=[(0, 1)] T=[0]: |mu_{0,1}|=1 formula=2; mu_M distinct=True; tau_0==tau_1:False tau_0==taut_1:True
+C7 |V|=2 classes=[(0, 1)] T=[1]: |mu_{0,1}|=1 formula=2; mu_M distinct=True; tau_0==tau_1:False tau_0==taut_1:True
+C7 |V|=2 classes=[(0, 1)] T=[0, 1]: |mu_{0,1}|=1 formula=2; mu_M distinct=False; tau_0==tau_1:True tau_0==taut_1:False
+C8 |V|=2 T=[]: |mu_V| (Def 6.2) = 2, formula 2^(|M|-1) = 2
+C8 |V|=2 T=[0]: |mu_V| (Def 6.2) = 1, formula 2^(|M|-1) = 2
+C8 |V|=2 T=[1]: |mu_V| (Def 6.2) = 1, formula 2^(|M|-1) = 2
+C8 |V|=2 T=[0, 1]: |mu_V| (Def 6.2) = 2, formula 2^(|M|-1) = 2
+C12 max over n<=64 of m/|V|^2 = 0.500 ; of D/|V|^2 = 0.484
