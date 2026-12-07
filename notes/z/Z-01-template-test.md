@@ -5,6 +5,8 @@ Scout run of 7 Dec 2026. Entries tested:
 `B-003-smale-root-finding.md` (Smale 1987, sourced),
 `B-004-splicing-lemma.md` (derived in the planning session).
 `catalogue/TEMPLATE.md` and B-001 were not edited. Everything below is a proposal.
+(Corrected in run 3: that sentence holds for run 1. In run 2 both files were edited: the
+template by the chair's ruling, B-001 brought into the revised template.)
 
 **Ruling (added in run 2).** The chair ruled on these proposals in
 `ledger/2026-12-07-Z-01-chair-1.md` (main checkout); `catalogue/TEMPLATE.md` now follows
@@ -92,13 +94,19 @@ are corrected below and marked "corrected in run 2"; the proposals are unchanged
     restriction to one witness, and does it live in the family of instances. Smale's
     problem has $d!$ witnesses on every instance, forced by the symmetry; the
     obstruction is the monodromy of the family, yet no unique-witness version exists.
+    (Corrected in run 3: this is wrong. Inputs with a single root of multiplicity $d$,
+    $(z-c)^d$, are usable and have one witness, and on them no branch is needed; so the
+    obstruction does not survive the restriction. See B-003, part (c), and the second
+    audit, defect 1. The proposal below is unchanged.)
     ABD's systems have many solutions; the obstruction is the cokernel class. Both are
     family invariants; neither passes the literal test. *Proposal:* record (a) the
     witness multiplicity and whether symmetry forces it, (b) where the obstruction
     lives (one fibre, or the family: cokernel class, monodromy), (c) the result on the
     unique-witness subfamily, if one exists. For T3: the chair should rule whether
     B-003 counts as "a bound that fails the unique-witness test and stands". The
-    scout's reading: it does not, because the test is not applicable to it.
+    scout's reading: it does not, because the test is not applicable to it. (Run 3: that
+    reading rested on the error marked above; the second ruling lists B-003 as a
+    candidate refuter of T3, with no ruling on the hypothesis.)
 15. **Cost-sensitivity test.** "If the target is outside $S_b$ for every $b$, the result
     excludes the object and bounds nothing." Read literally, this classifies B-001 and
     B-002 as no-gos: solvability is outside $S_k$ for every $k$. B-001 itself says the
@@ -124,8 +132,10 @@ are corrected below and marked "corrected in run 2"; the proposals are unchanged
   `ops/PROTOCOL.md` the status is derived. (b) *Corrected in run 2.* E8 claims only
   that the search finds a point with $n+2$ calls, and claims no running time. For that
   claim neither polynomial time for $A$ nor the size bound on splices is needed. Of the
-  assumptions, only two bear on it: $A$ is total, and $C$, $C'$ have the same number of
-  inputs; E8's "functional on circuits" can be read as total. The call count $n+2$
+  assumptions that E8 leaves out, two bear on it: $A$ is total, and $C$, $C'$ have the
+  same number of inputs; E8's "functional on circuits" can be read as total. The claim
+  also needs extensionality, which E8 states, and determinism, implicit in "functional"
+  (corrected in run 3). The call count $n+2$
   agrees with the proof. (c) It cites Conjecture 5.1 of Barak and
   others; the record says the 2001 version, the plan's identifier is the 2012 journal
   version; the number was not checked against the identifier.
@@ -155,8 +165,12 @@ are corrected below and marked "corrected in run 2"; the proposals are unchanged
 - **T4.** Smale 1987 bounds a selector (an ordering of approximate roots), in a model
   that reads its input, unconditionally. A candidate counterexample to T4 as worded,
   besides Proposition U, depending on what "reads its input" means for real trees.
-  (Run 2: the bound holds only for those $d$ where Proposition 3 holds; see B-003. The
-  ruling lists B-003 as a case for T3 and T4, not a refuter.)
+  (Corrected in run 3. B-003 records: as printed, the Main Theorem fails at $d=1$ and
+  $d=2$; for other $d$ it is not determined; the source's chain, with Theorem A
+  corrected, gives it at those $d$ where Proposition 3 holds, provided Proposition 2 and
+  the relations quoted from Fuchs hold. The first ruling listed B-003 as a case for T3
+  and T4; the second ruling lists it as a candidate refuter of T3 and keeps it a case for
+  T4.)
 - **E6 and Smale.** E6: no symmetric selector at any cost. Smale: no continuous root
   selector, but a bound once branches are counted. The cost is the number of pieces
   needed to break the symmetry. This suggests a remedy for test 4 besides "change the
