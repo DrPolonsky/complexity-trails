@@ -1,0 +1,64 @@
+T0 constants for c_k = 1/(e 2^k)
+T0 k=1: c=0.18393972, floor(1/c)=5, alpha=1/5!, L=floor(log2(1/c))=2 (k+1=2), ln(floor(1/c)!)=4.7874917
+T0 k=2: c=0.09196986, floor(1/c)=10, alpha=1/10!, L=floor(log2(1/c))=3 (k+1=3), ln(floor(1/c)!)=15.104413
+T0 k=3: c=0.04598493, floor(1/c)=21, alpha=1/21!, L=floor(log2(1/c))=4 (k+1=4), ln(floor(1/c)!)=45.380139
+T0 k=4: c=0.022992465, floor(1/c)=43, alpha=1/43!, L=floor(log2(1/c))=5 (k+1=5), ln(floor(1/c)!)=121.53308
+T0 k=5: c=0.011496233, floor(1/c)=86, alpha=1/86!, L=floor(log2(1/c))=6 (k+1=6), ln(floor(1/c)!)=300.22095
+
+T1 C0 = 81504: need max(f1(r), f2(r)) <= (r-1) ln 6 for all real r >= C0
+T1 gA(C0) = 0.3226647205 > 0: True;  gB(C0) = 41913.13123 > 0: True
+T1 ln6 - f1'(C0) = 0.5790074953 > 0: True;  ln6 - f2'(C0) = 1.45285467 > 0: True
+T1 (information) gA(C0-1) = -0.2563401988; last integer failure of gB by scan: 51248
+T1 (information) both conditions hold for every integer r in [81504, 200000]: True
+
+T2 case (ii) of DM Thm 5.2A at r=2: (1/2) binom(2h,h) >= binom(2h,2)
+T2 fails exactly for h in [2, 3] (h in [2,3000])
+T2 4^h >= 8 h^3 holds at h=5: True; induction step needs (1+1/h)^3 <= 4, true for h>=2: True
+T2 8h^3 > (2h+1)(2h)(2h-1) for h in [1,3000]: True
+T2 small m (degree, index of the exceptional subgroup, binom(m,2)) from DM Thm 5.2A(iii)(b), r=2: [(5, 6, 10), (6, 6, 15), (7, 15, 21), (8, 15, 28)]; the only exception of degree 9 has index 120 >= binom(9,2) = 36
+T2 note: the Fact also fails for m=6 by case (ii) of DM 5.2A: (1/2)binom(6,3) = 10 < 15
+
+T3 Case 2ab: d!/((a!)^b b!) >= (b/e^2)^b for b >= 8, a >= 2, d = ab (exact check, small values)
+T3 failures for 8<=b<=60, 2<=a<=12: []
+
+T4 k=1: Case 3 thresholds (least N>=17 with g_i(N)>0 and g_i'(N)>0): f1 -> 107776, f2 -> 63244; n3 = 107776
+T4 k=1: margins at n3: h-f1 = 0.65177407, h-f2 = 64299.073, h'-f1' = 0.719609, h'-f2' = 1.55091; at n3-1: h-max(f1,f2) = -0.067832514
+T5 k=1: (H1) 9/c -> n >= 49;  (H2) (1+2/c)/c = 64.54901245 -> n >= 65
+T6 k=1: Cor 90 needs n >= C0 e 2^k = 443101.684293 -> n >= 443102
+T7 k=1: final inequality: x* = c n* = 329.442865342; n >= 1792 (= 1792.0); phi(c n) > 0 at n and fails at n-1: True
+T8 k=1: n_0(k) = max = 443102  (= 443102.0)
+
+T4 k=2: Case 3 thresholds (least N>=17 with g_i(N)>0 and g_i'(N)>0): f1 -> 602790, f2 -> 156188; n3 = 602790
+T4 k=2: margins at n3: h-f1 = 0.37712646, h-f2 = 380370.94, h'-f1' = 0.411141, h'-f2' = 0.941115; at n3-1: h-max(f1,f2) = -0.034014237
+T5 k=2: (H1) 9/c -> n >= 98;  (H2) (1+2/c)/c = 247.3229225 -> n >= 248
+T6 k=2: Cor 90 needs n >= C0 e 2^k = 886203.368587 -> n >= 886204
+T7 k=2: final inequality: x* = c n* = 25993493.7988; n >= 282630568 (= 2.82631e+8); phi(c n) > 0 at n and fails at n-1: True
+T8 k=2: n_0(k) = max = 282630568  (= 2.82631e+8)
+
+T4 k=3: Case 3 thresholds (least N>=17 with g_i(N)>0 and g_i'(N)>0): f1 -> 3206765, f2 -> 378523; n3 = 3206765
+T4 k=3: margins at n3: h-f1 = 0.053419818, h-f2 = 1365474.1, h'-f1' = 0.229708, h'-f2' = 0.532165; at n3-1: h-max(f1,f2) = -0.17628834
+T5 k=3: (H1) 9/c -> n >= 196;  (H2) (1+2/c)/c = 967.5454353 -> n >= 968
+T6 k=3: Cor 90 needs n >= C0 e 2^k = 1772406.73717 -> n >= 1772407
+T7 k=3: final inequality: x* = c n* = 3.21672380214e+20; n >= 6995169486823194497306 (= 6.99517e+21); phi(c n) > 0 at n and fails at n-1: True
+T8 k=3: n_0(k) = max = 6995169486823194497306  (= 6.99517e+21)
+
+T4 k=4: Case 3 thresholds (least N>=17 with g_i(N)>0 and g_i'(N)>0): f1 -> 16447158, f2 -> 903287; n3 = 16447158
+T4 k=4: margins at n3: h-f1 = 0.080823201, h-f2 = 4148302.2, h'-f1' = 0.126367, h'-f2' = 0.291668; at n3-1: h-max(f1,f2) = -0.04554355
+T5 k=4: (H1) 9/c -> n >= 392;  (H2) (1+2/c)/c = 3826.689232 -> n >= 3827
+T6 k=4: Cor 90 needs n >= C0 e 2^k = 3544813.47435 -> n >= 3544814
+T7 k=4: final inequality: x* = c n* = 1.73295966292e+53; n >= 7537076417865101130549172414112251962915694960411226248 (= 7.53708e+54); phi(c n) > 0 at n and fails at n-1: True
+T8 k=4: n_0(k) = max = 7537076417865101130549172414112251962915694960411226248  (= 7.53708e+54)
+
+T4 k=5: Case 3 thresholds (least N>=17 with g_i(N)>0 and g_i'(N)>0): f1 -> 82027911, f2 -> 2127835; n3 = 82027911
+T4 k=5: margins at n3: h-f1 = 0.017975143, h-f2 = 11594173.0, h'-f1' = 0.068728, h'-f2' = 0.157277; at n3-1: h-max(f1,f2) = -0.050752829
+T5 k=5: (H1) 9/c -> n >= 783;  (H2) (1+2/c)/c = 15219.77191 -> n >= 15220
+T6 k=5: Cor 90 needs n >= C0 e 2^k = 7089626.9487 -> n >= 7089627
+T7 k=5: final inequality: x* = c n* = 6.22425947836e+131; n >= 54141732594062975597143051938496702644624420682816956312685995214653443737864307845172170417817235484229532693015924559481179999636870 (= 5.41417e+133); phi(c n) > 0 at n and fails at n-1: True
+T8 k=5: n_0(k) = max = 54141732594062975597143051938496702644624420682816956312685995214653443737864307845172170417817235484229532693015924559481179999636870  (= 5.41417e+133)
+
+T9 all conditions at n = n_0(k), and the bound lambda <= L, recomputed directly
+T9 k=1: {'H1 cn>=9': True, 'H2 n<cn(cn-1)/2': True, 'H3 h>max(f1,f2)': True, 'C90 cn>=C0': True, 'Fin': True, 'cn>=e^2': True}; lambda(n) = 2 <= L = 2: True
+T9 k=2: {'H1 cn>=9': True, 'H2 n<cn(cn-1)/2': True, 'H3 h>max(f1,f2)': True, 'C90 cn>=C0': True, 'Fin': True, 'cn>=e^2': True}; lambda(n) = 3 <= L = 3: True
+T9 k=3: {'H1 cn>=9': True, 'H2 n<cn(cn-1)/2': True, 'H3 h>max(f1,f2)': True, 'C90 cn>=C0': True, 'Fin': True, 'cn>=e^2': True}; lambda(n) = 4 <= L = 4: True
+T9 k=4: {'H1 cn>=9': True, 'H2 n<cn(cn-1)/2': True, 'H3 h>max(f1,f2)': True, 'C90 cn>=C0': True, 'Fin': True, 'cn>=e^2': True}; lambda(n) = 5 <= L = 5: True
+T9 k=5: {'H1 cn>=9': True, 'H2 n<cn(cn-1)/2': True, 'H3 h>max(f1,f2)': True, 'C90 cn>=C0': True, 'Fin': True, 'cn>=e^2': True}; lambda(n) = 6 <= L = 6: True

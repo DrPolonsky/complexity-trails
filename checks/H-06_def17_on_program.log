@@ -1,0 +1,502 @@
+H-06: Def 17 of Pago 2023 on the active objects of Pi_lit (A-10 3.5) over Q_n
+reference files:
+  A-10_literature_convention.py  md5 18203d604a1abf2a8ad236bbce69ab12  (loaded from ../../../checks/A-10_literature_convention.py)
+  A-07_bgs_program.py  md5 0dc67edf95f8c62d88781224e447f541  (loaded from ../../../checks/A-07_bgs_program.py)
+  audit_A-04_impl_procedure.py  md5 deff6b154622f63f58fc09f4613bccf0  (loaded from ../../../checks/audit_A-04_impl_procedure.py)
+columns: kind | objects | (1) holds | (2) holds | CFI-symmetric | |sup_CFI| values | log2|Orb_E| values | mismatches with the prediction
+
+=== n=3  |S|=4 (even)  output=True  steps=32  active objects=481  |E|=12  objects in HF(E^) examined (with tc and test images)=496  run 0.0s, analysis 0.0s
+  atom: edge atom                               |     24 |     24 |     24 |     24 | [1] | [1] | 0
+  atom: gadget vertex (as its neighbourhood)    |     32 |      0 |     32 |      0 | [3] | [3] | 0
+  blocks                                        |     27 |     27 |      0 |      0 | [0] | [0] | 0
+  constants and modes (ordinals 0..15)          |     16 |     16 |      1 |      1 | [0] | [0] | 0
+  directions (elements of Dirs)                 |      3 |      3 |      0 |      0 | [0] | [0] | 0
+  entries nu_C, dim C=0                         |      8 |      8 |      8 |      8 | [3] | [1] | 0
+  entries nu_C, dim C=1                         |     12 |     12 |     12 |     12 | [4] | [1] | 0
+  entries nu_C, dim C=2                         |      3 |      3 |      0 |      0 | [4] | [1] | 0
+  entries nu_C, dim C=3                         |      1 |      1 |      0 |      0 | [0] | [0] | 0
+  gadget sets tau_v                             |      8 |      8 |      8 |      8 | [3] | [1] | 0
+  half-block 2-sets hv                          |     18 |     18 |      0 |      0 | [0] | [0] | 0
+  leaf tuples N(g)                              |     32 |      0 |     32 |      0 | [3] | [3] | 0
+  non-leaf tuples, dim C=1                      |     24 |      0 |     24 |      0 | [4] | [2] | 0
+  non-leaf tuples, dim C=2                      |      3 |      3 |      0 |      0 | [4] | [1] | 0
+  non-leaf tuples, dim C=3                      |      1 |      1 |      1 |      1 | [0] | [0] | 0
+  pairs e*                                      |     12 |     12 |      0 |      0 | [0] | [0] | 0
+  pairs in split elements, block d=1            |     48 |      0 |     48 |      0 | [2] | [2] | 0
+  pairs in split elements, block d=2            |     24 |      0 |     24 |      0 | [4] | [2] | 0
+  points, block d=0                             |     24 |     24 |     24 |     24 | [1] | [1] | 0
+  points, block d=1                             |     24 |     24 |     24 |     24 | [2] | [1] | 0
+  points, block d=2                             |      6 |      0 |      6 |      0 | [4] | [1] | 0
+  pts(beta), d=0                                |     12 |     12 |      0 |      0 | [0] | [0] | 0
+  pts(beta), d=1                                |     12 |     12 |      0 |      0 | [0] | [0] | 0
+  pts(beta), d=2                                |      3 |      3 |      0 |      0 | [0] | [0] | 0
+  se(beta), d=1                                 |     12 |     12 |      0 |      0 | [0] | [0] | 0
+  se(beta), d=2                                 |      3 |      3 |      0 |      0 | [0] | [0] | 0
+  split elements, block d=1                     |     24 |     24 |     24 |     24 | [2] | [1] | 0
+  split elements, block d=2                     |     12 |     12 |     12 |     12 | [4] | [1] | 0
+  stars                                         |      8 |      8 |      0 |      0 | [0] | [0] | 0
+  stored set BL                                 |      1 |      1 |      0 |      0 | [0] | [0] | 0
+  stored set Dirs                               |      1 |      1 |      0 |      0 | [0] | [0] | 0
+  stored set EA                                 |      1 |      1 |      0 |      0 | [0] | [0] | 0
+  stored set EA0                                |      1 |      1 |      0 |      0 | [0] | [0] | 0
+  stored set GV                                 |      1 |      0 |      1 |      0 | [12] | [7] | 0
+  stored set P                                  |      1 |      1 |      0 |      0 | [0] | [0] | 0
+  stored set SC                                 |      1 |      1 |      0 |      0 | [0] | [0] | 0
+  stored set Vb                                 |      1 |      1 |      0 |      0 | [0] | [0] | 0
+  subcubes                                      |     27 |     27 |      0 |      0 | [0] | [0] | 0
+  subsets of directions                         |      8 |      8 |      1 |      1 | [0] | [0] | 0
+  values of PD                                  |      4 |      4 |      0 |      0 | [0] | [0] | 0
+  values of R4                                  |     67 |     67 |      0 |      0 | [0] | [0] | 0
+  values of cl                                  |     15 |     15 |      0 |      0 | [0] | [0] | 0
+  active objects outside every row: 0
+  all rows agree with the predictions: True
+  sup(tau_v) = E(v) and sup(nu_C) = delta(C) for every C != V: True
+  largest |sup_CFI| among CFI-symmetric active objects: 4 (2(n-1) = 4), kinds: ['entries nu_C, dim C=1', 'split elements, block d=2']
+  largest |sup_CFI| among all active objects: 12, kinds: ['stored set GV']
+  Def 17 evaluations left undecided (quotient too large): 0
+  self-test (a) stabiliser/orbit data under random flips: 400/400
+  self-test (b) condition (1) re-evaluated by applying flips: 400/400
+
+=== n=3  |S|=5 (odd)  output=False  steps=32  active objects=487  |E|=12  objects in HF(E^) examined (with tc and test images)=498  run 0.0s, analysis 0.0s
+  atom: edge atom                               |     24 |     24 |     24 |     24 | [1] | [1] | 0
+  atom: gadget vertex (as its neighbourhood)    |     32 |      0 |     32 |      0 | [3] | [3] | 0
+  blocks                                        |     27 |     27 |      0 |      0 | [0] | [0] | 0
+  constants and modes (ordinals 0..15)          |     16 |     16 |      1 |      1 | [0] | [0] | 0
+  directions (elements of Dirs)                 |      3 |      3 |      0 |      0 | [0] | [0] | 0
+  entries nu_C, dim C=0                         |      8 |      8 |      8 |      8 | [3] | [1] | 0
+  entries nu_C, dim C=1                         |     12 |     12 |     12 |     12 | [4] | [1] | 0
+  entries nu_C, dim C=2                         |      6 |      6 |      0 |      0 | [4] | [1] | 0
+  entries nu_C, dim C=3                         |      1 |      1 |      1 |      1 | [0] | [0] | 0
+  gadget sets tau_v                             |      8 |      8 |      8 |      8 | [3] | [1] | 0
+  half-block 2-sets hv                          |     18 |     18 |      0 |      0 | [0] | [0] | 0
+  leaf tuples N(g)                              |     32 |      0 |     32 |      0 | [3] | [3] | 0
+  non-leaf tuples, dim C=1                      |     24 |      0 |     24 |      0 | [4] | [2] | 0
+  non-leaf tuples, dim C=2                      |      6 |      6 |      0 |      0 | [4] | [1] | 0
+  pairs e*                                      |     12 |     12 |      0 |      0 | [0] | [0] | 0
+  pairs in split elements, block d=1            |     48 |      0 |     48 |      0 | [2] | [2] | 0
+  pairs in split elements, block d=2            |     24 |      0 |     24 |      0 | [4] | [2] | 0
+  points, block d=0                             |     24 |     24 |     24 |     24 | [1] | [1] | 0
+  points, block d=1                             |     24 |     24 |     24 |     24 | [2] | [1] | 0
+  points, block d=2                             |      6 |      0 |      6 |      0 | [4] | [1] | 0
+  pts(beta), d=0                                |     12 |     12 |      0 |      0 | [0] | [0] | 0
+  pts(beta), d=1                                |     12 |     12 |      0 |      0 | [0] | [0] | 0
+  pts(beta), d=2                                |      3 |      3 |      0 |      0 | [0] | [0] | 0
+  se(beta), d=1                                 |     12 |     12 |      0 |      0 | [0] | [0] | 0
+  se(beta), d=2                                 |      3 |      3 |      0 |      0 | [0] | [0] | 0
+  split elements, block d=1                     |     24 |     24 |     24 |     24 | [2] | [1] | 0
+  split elements, block d=2                     |     12 |     12 |     12 |     12 | [4] | [1] | 0
+  stars                                         |      8 |      8 |      0 |      0 | [0] | [0] | 0
+  stored set BL                                 |      1 |      1 |      0 |      0 | [0] | [0] | 0
+  stored set Dirs                               |      1 |      1 |      0 |      0 | [0] | [0] | 0
+  stored set EA                                 |      1 |      1 |      0 |      0 | [0] | [0] | 0
+  stored set EA0                                |      1 |      1 |      0 |      0 | [0] | [0] | 0
+  stored set GV                                 |      1 |      0 |      1 |      0 | [12] | [7] | 0
+  stored set P                                  |      1 |      1 |      0 |      0 | [0] | [0] | 0
+  stored set SC                                 |      1 |      1 |      0 |      0 | [0] | [0] | 0
+  stored set Vb                                 |      1 |      1 |      0 |      0 | [0] | [0] | 0
+  subcubes                                      |     27 |     27 |      0 |      0 | [0] | [0] | 0
+  subsets of directions                         |      8 |      8 |      1 |      1 | [0] | [0] | 0
+  values of PD                                  |      4 |      4 |      0 |      0 | [0] | [0] | 0
+  values of R4                                  |     67 |     67 |      0 |      0 | [0] | [0] | 0
+  values of cl                                  |     15 |     15 |      0 |      0 | [0] | [0] | 0
+  active objects outside every row: 0
+  all rows agree with the predictions: True
+  sup(tau_v) = E(v) and sup(nu_C) = delta(C) for every C != V: True
+  largest |sup_CFI| among CFI-symmetric active objects: 4 (2(n-1) = 4), kinds: ['entries nu_C, dim C=1', 'split elements, block d=2']
+  largest |sup_CFI| among all active objects: 12, kinds: ['stored set GV']
+  Def 17 evaluations left undecided (quotient too large): 0
+  self-test (a) stabiliser/orbit data under random flips: 400/400
+  self-test (b) condition (1) re-evaluated by applying flips: 400/400
+
+=== n=4  |S|=8 (even)  output=True  steps=38  active objects=2249  |E|=32  objects in HF(E^) examined (with tc and test images)=2167  run 0.1s, analysis 0.0s
+  atom: edge atom                               |     64 |     64 |     64 |     64 | [1] | [1] | 0
+  atom: gadget vertex (as its neighbourhood)    |    128 |      0 |    128 |      0 | [4] | [4] | 0
+  blocks                                        |    108 |    108 |      0 |      0 | [0] | [0] | 0
+  constants and modes (ordinals 0..15)          |     16 |     16 |      1 |      1 | [0] | [0] | 0
+  directions (elements of Dirs)                 |      4 |      4 |      0 |      0 | [0] | [0] | 0
+  entries nu_C, dim C=0                         |     16 |     16 |     16 |     16 | [4] | [1] | 0
+  entries nu_C, dim C=1                         |     32 |     32 |     32 |     32 | [6] | [1] | 0
+  entries nu_C, dim C=2                         |     24 |     24 |      0 |      0 | [8] | [1] | 0
+  entries nu_C, dim C=3                         |      4 |      4 |      0 |      0 | [8] | [1] | 0
+  entries nu_C, dim C=4                         |      1 |      1 |      0 |      0 | [0] | [0] | 0
+  gadget sets tau_v                             |     16 |     16 |     16 |     16 | [4] | [1] | 0
+  half-block 2-sets hv                          |    108 |    108 |      0 |      0 | [0] | [0] | 0
+  leaf tuples N(g)                              |    128 |      0 |    128 |      0 | [4] | [4] | 0
+  non-leaf tuples, dim C=1                      |    128 |      0 |    128 |      0 | [6] | [3] | 0
+  non-leaf tuples, dim C=2                      |     48 |      0 |      0 |      0 | [8] | [2] | 0
+  non-leaf tuples, dim C=3                      |      4 |      4 |      0 |      0 | [8] | [1] | 0
+  non-leaf tuples, dim C=4                      |      1 |      1 |      1 |      1 | [0] | [0] | 0
+  pairs e*                                      |     32 |     32 |      0 |      0 | [0] | [0] | 0
+  pairs in split elements, block d=1            |    192 |      0 |    192 |      0 | [2] | [2] | 0
+  pairs in split elements, block d=2            |    192 |      0 |    192 |      0 | [4] | [2] | 0
+  pairs in split elements, block d=3            |     48 |      0 |      0 |      0 | [8] | [2] | 0
+  points, block d=0                             |     64 |     64 |     64 |     64 | [1] | [1] | 0
+  points, block d=1                             |     96 |     96 |     96 |     96 | [2] | [1] | 0
+  points, block d=2                             |     48 |      0 |     48 |      0 | [4] | [1] | 0
+  points, block d=3                             |      8 |      8 |      0 |      0 | [8] | [1] | 0
+  pts(beta), d=0                                |     32 |     32 |      0 |      0 | [0] | [0] | 0
+  pts(beta), d=1                                |     48 |     48 |      0 |      0 | [0] | [0] | 0
+  pts(beta), d=2                                |     24 |     24 |      0 |      0 | [0] | [0] | 0
+  pts(beta), d=3                                |      4 |      4 |      0 |      0 | [0] | [0] | 0
+  se(beta), d=1                                 |     48 |     48 |      0 |      0 | [0] | [0] | 0
+  se(beta), d=2                                 |     24 |     24 |      0 |      0 | [0] | [0] | 0
+  se(beta), d=3                                 |      4 |      4 |      0 |      0 | [0] | [0] | 0
+  split elements, block d=1                     |     96 |     96 |     96 |     96 | [2] | [1] | 0
+  split elements, block d=2                     |     96 |     96 |     96 |     96 | [4] | [1] | 0
+  split elements, block d=3                     |     24 |     24 |      0 |      0 | [8] | [1] | 0
+  stars                                         |     16 |     16 |      0 |      0 | [0] | [0] | 0
+  stored set BL                                 |      1 |      1 |      0 |      0 | [0] | [0] | 0
+  stored set Dirs                               |      1 |      1 |      0 |      0 | [0] | [0] | 0
+  stored set EA                                 |      1 |      1 |      0 |      0 | [0] | [0] | 0
+  stored set EA0                                |      1 |      1 |      0 |      0 | [0] | [0] | 0
+  stored set GV                                 |      1 |      0 |      1 |      0 | [32] | [15] | 0
+  stored set P                                  |      1 |      1 |      0 |      0 | [0] | [0] | 0
+  stored set SC                                 |      1 |      1 |      0 |      0 | [0] | [0] | 0
+  stored set Vb                                 |      1 |      1 |      0 |      0 | [0] | [0] | 0
+  subcubes                                      |     81 |     81 |      0 |      0 | [0] | [0] | 0
+  subsets of directions                         |     16 |     16 |      1 |      1 | [0] | [0] | 0
+  values of PD                                  |      5 |      5 |      0 |      0 | [0] | [0] | 0
+  values of R4                                  |    353 |    353 |      0 |      0 | [0] | [0] | 0
+  values of cl                                  |     68 |     68 |      0 |      0 | [0] | [0] | 0
+  active objects outside every row: 0
+  all rows agree with the predictions: True
+  sup(tau_v) = E(v) and sup(nu_C) = delta(C) for every C != V: True
+  largest |sup_CFI| among CFI-symmetric active objects: 6 (2(n-1) = 6), kinds: ['entries nu_C, dim C=1']
+  largest |sup_CFI| among all active objects: 32, kinds: ['stored set GV']
+  Def 17 evaluations left undecided (quotient too large): 0
+  self-test (a) stabiliser/orbit data under random flips: 400/400
+  self-test (b) condition (1) re-evaluated by applying flips: 400/400
+
+=== n=4  |S|=11 (odd)  output=False  steps=38  active objects=2257  |E|=32  objects in HF(E^) examined (with tc and test images)=2222  run 0.1s, analysis 0.0s
+  atom: edge atom                               |     64 |     64 |     64 |     64 | [1] | [1] | 0
+  atom: gadget vertex (as its neighbourhood)    |    128 |      0 |    128 |      0 | [4] | [4] | 0
+  blocks                                        |    108 |    108 |      0 |      0 | [0] | [0] | 0
+  constants and modes (ordinals 0..15)          |     16 |     16 |      1 |      1 | [0] | [0] | 0
+  directions (elements of Dirs)                 |      4 |      4 |      0 |      0 | [0] | [0] | 0
+  entries nu_C, dim C=0                         |     16 |     16 |     16 |     16 | [4] | [1] | 0
+  entries nu_C, dim C=1                         |     32 |     32 |     32 |     32 | [6] | [1] | 0
+  entries nu_C, dim C=2                         |     24 |     24 |      0 |      0 | [8] | [1] | 0
+  entries nu_C, dim C=3                         |      8 |      8 |      0 |      0 | [8] | [1] | 0
+  entries nu_C, dim C=4                         |      1 |      1 |      1 |      1 | [0] | [0] | 0
+  gadget sets tau_v                             |     16 |     16 |     16 |     16 | [4] | [1] | 0
+  half-block 2-sets hv                          |    108 |    108 |      0 |      0 | [0] | [0] | 0
+  leaf tuples N(g)                              |    128 |      0 |    128 |      0 | [4] | [4] | 0
+  non-leaf tuples, dim C=1                      |    128 |      0 |    128 |      0 | [6] | [3] | 0
+  non-leaf tuples, dim C=2                      |     48 |      0 |      0 |      0 | [8] | [2] | 0
+  non-leaf tuples, dim C=3                      |      8 |      8 |      0 |      0 | [8] | [1] | 0
+  pairs e*                                      |     32 |     32 |      0 |      0 | [0] | [0] | 0
+  pairs in split elements, block d=1            |    192 |      0 |    192 |      0 | [2] | [2] | 0
+  pairs in split elements, block d=2            |    192 |      0 |    192 |      0 | [4] | [2] | 0
+  pairs in split elements, block d=3            |     48 |      0 |      0 |      0 | [8] | [2] | 0
+  points, block d=0                             |     64 |     64 |     64 |     64 | [1] | [1] | 0
+  points, block d=1                             |     96 |     96 |     96 |     96 | [2] | [1] | 0
+  points, block d=2                             |     48 |      0 |     48 |      0 | [4] | [1] | 0
+  points, block d=3                             |      8 |      8 |      0 |      0 | [8] | [1] | 0
+  pts(beta), d=0                                |     32 |     32 |      0 |      0 | [0] | [0] | 0
+  pts(beta), d=1                                |     48 |     48 |      0 |      0 | [0] | [0] | 0
+  pts(beta), d=2                                |     24 |     24 |      0 |      0 | [0] | [0] | 0
+  pts(beta), d=3                                |      4 |      4 |      0 |      0 | [0] | [0] | 0
+  se(beta), d=1                                 |     48 |     48 |      0 |      0 | [0] | [0] | 0
+  se(beta), d=2                                 |     24 |     24 |      0 |      0 | [0] | [0] | 0
+  se(beta), d=3                                 |      4 |      4 |      0 |      0 | [0] | [0] | 0
+  split elements, block d=1                     |     96 |     96 |     96 |     96 | [2] | [1] | 0
+  split elements, block d=2                     |     96 |     96 |     96 |     96 | [4] | [1] | 0
+  split elements, block d=3                     |     24 |     24 |      0 |      0 | [8] | [1] | 0
+  stars                                         |     16 |     16 |      0 |      0 | [0] | [0] | 0
+  stored set BL                                 |      1 |      1 |      0 |      0 | [0] | [0] | 0
+  stored set Dirs                               |      1 |      1 |      0 |      0 | [0] | [0] | 0
+  stored set EA                                 |      1 |      1 |      0 |      0 | [0] | [0] | 0
+  stored set EA0                                |      1 |      1 |      0 |      0 | [0] | [0] | 0
+  stored set GV                                 |      1 |      0 |      1 |      0 | [32] | [15] | 0
+  stored set P                                  |      1 |      1 |      0 |      0 | [0] | [0] | 0
+  stored set SC                                 |      1 |      1 |      0 |      0 | [0] | [0] | 0
+  stored set Vb                                 |      1 |      1 |      0 |      0 | [0] | [0] | 0
+  subcubes                                      |     81 |     81 |      0 |      0 | [0] | [0] | 0
+  subsets of directions                         |     16 |     16 |      1 |      1 | [0] | [0] | 0
+  values of PD                                  |      5 |      5 |      0 |      0 | [0] | [0] | 0
+  values of R4                                  |    353 |    353 |      0 |      0 | [0] | [0] | 0
+  values of cl                                  |     68 |     68 |      0 |      0 | [0] | [0] | 0
+  active objects outside every row: 0
+  all rows agree with the predictions: True
+  sup(tau_v) = E(v) and sup(nu_C) = delta(C) for every C != V: True
+  largest |sup_CFI| among CFI-symmetric active objects: 6 (2(n-1) = 6), kinds: ['entries nu_C, dim C=1']
+  largest |sup_CFI| among all active objects: 32, kinds: ['stored set GV']
+  Def 17 evaluations left undecided (quotient too large): 0
+  self-test (a) stabiliser/orbit data under random flips: 400/400
+  self-test (b) condition (1) re-evaluated by applying flips: 400/400
+
+=== n=5  |S|=14 (even)  output=True  steps=43  active objects=10091  |E|=80  objects in HF(E^) examined (with tc and test images)=9617  run 0.9s, analysis 0.2s
+  atom: edge atom                               |    160 |    160 |    160 |    160 | [1] | [1] | 0
+  atom: gadget vertex (as its neighbourhood)    |    512 |      0 |    512 |      0 | [5] | [5] | 0
+  blocks                                        |    405 |    405 |      0 |      0 | [0] | [0] | 0
+  constants and modes (ordinals 0..15)          |     16 |     16 |      1 |      1 | [0] | [0] | 0
+  directions (elements of Dirs)                 |      5 |      5 |      0 |      0 | [0] | [0] | 0
+  entries nu_C, dim C=0                         |     32 |     32 |     32 |     32 | [5] | [1] | 0
+  entries nu_C, dim C=1                         |     80 |     80 |     80 |     80 | [8] | [1] | 0
+  entries nu_C, dim C=2                         |     80 |     80 |      0 |      0 | [12] | [1] | 0
+  entries nu_C, dim C=3                         |     40 |     40 |      0 |      0 | [16] | [1] | 0
+  entries nu_C, dim C=4                         |      5 |      5 |      0 |      0 | [16] | [1] | 0
+  entries nu_C, dim C=5                         |      1 |      1 |      0 |      0 | [0] | [0] | 0
+  gadget sets tau_v                             |     32 |     32 |     32 |     32 | [5] | [1] | 0
+  half-block 2-sets hv                          |    540 |    540 |      0 |      0 | [0] | [0] | 0
+  leaf tuples N(g)                              |    512 |      0 |    512 |      0 | [5] | [5] | 0
+  non-leaf tuples, dim C=1                      |    640 |      0 |    640 |      0 | [8] | [4] | 0
+  non-leaf tuples, dim C=2                      |    320 |      0 |      0 |      0 | [12] | [3] | 0
+  non-leaf tuples, dim C=3                      |     80 |      0 |      0 |      0 | [16] | [2] | 0
+  non-leaf tuples, dim C=4                      |      5 |      5 |      0 |      0 | [16] | [1] | 0
+  non-leaf tuples, dim C=5                      |      1 |      1 |      1 |      1 | [0] | [0] | 0
+  pairs e*                                      |     80 |     80 |      0 |      0 | [0] | [0] | 0
+  pairs in split elements, block d=1            |    640 |      0 |    640 |      0 | [2] | [2] | 0
+  pairs in split elements, block d=2            |    960 |      0 |    960 |      0 | [4] | [2] | 0
+  pairs in split elements, block d=3            |    480 |      0 |      0 |      0 | [8] | [2] | 0
+  pairs in split elements, block d=4            |     80 |      0 |      0 |      0 | [16] | [2] | 0
+  points, block d=0                             |    160 |    160 |    160 |    160 | [1] | [1] | 0
+  points, block d=1                             |    320 |    320 |    320 |    320 | [2] | [1] | 0
+  points, block d=2                             |    240 |      0 |    240 |      0 | [4] | [1] | 0
+  points, block d=3                             |     80 |     80 |      0 |      0 | [8] | [1] | 0
+  points, block d=4                             |     10 |      0 |      0 |      0 | [16] | [1] | 0
+  pts(beta), d=0                                |     80 |     80 |      0 |      0 | [0] | [0] | 0
+  pts(beta), d=1                                |    160 |    160 |      0 |      0 | [0] | [0] | 0
+  pts(beta), d=2                                |    120 |    120 |      0 |      0 | [0] | [0] | 0
+  pts(beta), d=3                                |     40 |     40 |      0 |      0 | [0] | [0] | 0
+  pts(beta), d=4                                |      5 |      5 |      0 |      0 | [0] | [0] | 0
+  se(beta), d=1                                 |    160 |    160 |      0 |      0 | [0] | [0] | 0
+  se(beta), d=2                                 |    120 |    120 |      0 |      0 | [0] | [0] | 0
+  se(beta), d=3                                 |     40 |     40 |      0 |      0 | [0] | [0] | 0
+  se(beta), d=4                                 |      5 |      5 |      0 |      0 | [0] | [0] | 0
+  split elements, block d=1                     |    320 |    320 |    320 |    320 | [2] | [1] | 0
+  split elements, block d=2                     |    480 |    480 |    480 |    480 | [4] | [1] | 0
+  split elements, block d=3                     |    240 |    240 |      0 |      0 | [8] | [1] | 0
+  split elements, block d=4                     |     40 |     40 |      0 |      0 | [16] | [1] | 0
+  stars                                         |     32 |     32 |      0 |      0 | [0] | [0] | 0
+  stored set BL                                 |      1 |      1 |      0 |      0 | [0] | [0] | 0
+  stored set Dirs                               |      1 |      1 |      0 |      0 | [0] | [0] | 0
+  stored set EA                                 |      1 |      1 |      0 |      0 | [0] | [0] | 0
+  stored set EA0                                |      1 |      1 |      0 |      0 | [0] | [0] | 0
+  stored set GV                                 |      1 |      0 |      1 |      0 | [80] | [31] | 0
+  stored set P                                  |      1 |      1 |      0 |      0 | [0] | [0] | 0
+  stored set SC                                 |      1 |      1 |      0 |      0 | [0] | [0] | 0
+  stored set Vb                                 |      1 |      1 |      0 |      0 | [0] | [0] | 0
+  subcubes                                      |    243 |    243 |      0 |      0 | [0] | [0] | 0
+  subsets of directions                         |     32 |     32 |      1 |      1 | [0] | [0] | 0
+  values of PD                                  |      6 |      6 |      0 |      0 | [0] | [0] | 0
+  values of R4                                  |   1811 |   1811 |      0 |      0 | [0] | [0] | 0
+  values of cl                                  |    165 |    165 |      0 |      0 | [0] | [0] | 0
+  active objects outside every row: 0
+  all rows agree with the predictions: True
+  sup(tau_v) = E(v) and sup(nu_C) = delta(C) for every C != V: True
+  largest |sup_CFI| among CFI-symmetric active objects: 8 (2(n-1) = 8), kinds: ['entries nu_C, dim C=1']
+  largest |sup_CFI| among all active objects: 80, kinds: ['stored set GV']
+  Def 17 evaluations left undecided (quotient too large): 0
+  self-test (a) stabiliser/orbit data under random flips: 150/150
+  self-test (b) condition (1) re-evaluated by applying flips: 150/150
+
+=== n=5  |S|=19 (odd)  output=False  steps=43  active objects=10101  |E|=80  objects in HF(E^) examined (with tc and test images)=9623  run 0.9s, analysis 0.2s
+  atom: edge atom                               |    160 |    160 |    160 |    160 | [1] | [1] | 0
+  atom: gadget vertex (as its neighbourhood)    |    512 |      0 |    512 |      0 | [5] | [5] | 0
+  blocks                                        |    405 |    405 |      0 |      0 | [0] | [0] | 0
+  constants and modes (ordinals 0..15)          |     16 |     16 |      1 |      1 | [0] | [0] | 0
+  directions (elements of Dirs)                 |      5 |      5 |      0 |      0 | [0] | [0] | 0
+  entries nu_C, dim C=0                         |     32 |     32 |     32 |     32 | [5] | [1] | 0
+  entries nu_C, dim C=1                         |     80 |     80 |     80 |     80 | [8] | [1] | 0
+  entries nu_C, dim C=2                         |     80 |     80 |      0 |      0 | [12] | [1] | 0
+  entries nu_C, dim C=3                         |     40 |     40 |      0 |      0 | [16] | [1] | 0
+  entries nu_C, dim C=4                         |     10 |     10 |      0 |      0 | [16] | [1] | 0
+  entries nu_C, dim C=5                         |      1 |      1 |      1 |      1 | [0] | [0] | 0
+  gadget sets tau_v                             |     32 |     32 |     32 |     32 | [5] | [1] | 0
+  half-block 2-sets hv                          |    540 |    540 |      0 |      0 | [0] | [0] | 0
+  leaf tuples N(g)                              |    512 |      0 |    512 |      0 | [5] | [5] | 0
+  non-leaf tuples, dim C=1                      |    640 |      0 |    640 |      0 | [8] | [4] | 0
+  non-leaf tuples, dim C=2                      |    320 |      0 |      0 |      0 | [12] | [3] | 0
+  non-leaf tuples, dim C=3                      |     80 |      0 |      0 |      0 | [16] | [2] | 0
+  non-leaf tuples, dim C=4                      |     10 |     10 |      0 |      0 | [16] | [1] | 0
+  pairs e*                                      |     80 |     80 |      0 |      0 | [0] | [0] | 0
+  pairs in split elements, block d=1            |    640 |      0 |    640 |      0 | [2] | [2] | 0
+  pairs in split elements, block d=2            |    960 |      0 |    960 |      0 | [4] | [2] | 0
+  pairs in split elements, block d=3            |    480 |      0 |      0 |      0 | [8] | [2] | 0
+  pairs in split elements, block d=4            |     80 |      0 |      0 |      0 | [16] | [2] | 0
+  points, block d=0                             |    160 |    160 |    160 |    160 | [1] | [1] | 0
+  points, block d=1                             |    320 |    320 |    320 |    320 | [2] | [1] | 0
+  points, block d=2                             |    240 |      0 |    240 |      0 | [4] | [1] | 0
+  points, block d=3                             |     80 |     80 |      0 |      0 | [8] | [1] | 0
+  points, block d=4                             |     10 |      0 |      0 |      0 | [16] | [1] | 0
+  pts(beta), d=0                                |     80 |     80 |      0 |      0 | [0] | [0] | 0
+  pts(beta), d=1                                |    160 |    160 |      0 |      0 | [0] | [0] | 0
+  pts(beta), d=2                                |    120 |    120 |      0 |      0 | [0] | [0] | 0
+  pts(beta), d=3                                |     40 |     40 |      0 |      0 | [0] | [0] | 0
+  pts(beta), d=4                                |      5 |      5 |      0 |      0 | [0] | [0] | 0
+  se(beta), d=1                                 |    160 |    160 |      0 |      0 | [0] | [0] | 0
+  se(beta), d=2                                 |    120 |    120 |      0 |      0 | [0] | [0] | 0
+  se(beta), d=3                                 |     40 |     40 |      0 |      0 | [0] | [0] | 0
+  se(beta), d=4                                 |      5 |      5 |      0 |      0 | [0] | [0] | 0
+  split elements, block d=1                     |    320 |    320 |    320 |    320 | [2] | [1] | 0
+  split elements, block d=2                     |    480 |    480 |    480 |    480 | [4] | [1] | 0
+  split elements, block d=3                     |    240 |    240 |      0 |      0 | [8] | [1] | 0
+  split elements, block d=4                     |     40 |     40 |      0 |      0 | [16] | [1] | 0
+  stars                                         |     32 |     32 |      0 |      0 | [0] | [0] | 0
+  stored set BL                                 |      1 |      1 |      0 |      0 | [0] | [0] | 0
+  stored set Dirs                               |      1 |      1 |      0 |      0 | [0] | [0] | 0
+  stored set EA                                 |      1 |      1 |      0 |      0 | [0] | [0] | 0
+  stored set EA0                                |      1 |      1 |      0 |      0 | [0] | [0] | 0
+  stored set GV                                 |      1 |      0 |      1 |      0 | [80] | [31] | 0
+  stored set P                                  |      1 |      1 |      0 |      0 | [0] | [0] | 0
+  stored set SC                                 |      1 |      1 |      0 |      0 | [0] | [0] | 0
+  stored set Vb                                 |      1 |      1 |      0 |      0 | [0] | [0] | 0
+  subcubes                                      |    243 |    243 |      0 |      0 | [0] | [0] | 0
+  subsets of directions                         |     32 |     32 |      1 |      1 | [0] | [0] | 0
+  values of PD                                  |      6 |      6 |      0 |      0 | [0] | [0] | 0
+  values of R4                                  |   1811 |   1811 |      0 |      0 | [0] | [0] | 0
+  values of cl                                  |    165 |    165 |      0 |      0 | [0] | [0] | 0
+  active objects outside every row: 0
+  all rows agree with the predictions: True
+  sup(tau_v) = E(v) and sup(nu_C) = delta(C) for every C != V: True
+  largest |sup_CFI| among CFI-symmetric active objects: 8 (2(n-1) = 8), kinds: ['entries nu_C, dim C=1']
+  largest |sup_CFI| among all active objects: 80, kinds: ['stored set GV']
+  Def 17 evaluations left undecided (quotient too large): 0
+  self-test (a) stabiliser/orbit data under random flips: 150/150
+  self-test (b) condition (1) re-evaluated by applying flips: 150/150
+
+=== n=6  |S|=32 (even)  output=True  steps=49  active objects=44399  |E|=192  objects in HF(E^) examined (with tc and test images)=42376  run 16.1s, analysis 1.2s
+  atom: edge atom                               |    384 |    384 |    384 |    384 | [1] | [1] | 0
+  atom: gadget vertex (as its neighbourhood)    |   2048 |      0 |   2048 |      0 | [6] | [6] | 0
+  blocks                                        |   1458 |   1458 |      0 |      0 | [0] | [0] | 0
+  constants and modes (ordinals 0..15)          |     16 |     16 |      1 |      1 | [0] | [0] | 0
+  directions (elements of Dirs)                 |      6 |      6 |      0 |      0 | [0] | [0] | 0
+  entries nu_C, dim C=0                         |     64 |     64 |     64 |     64 | [6] | [1] | 0
+  entries nu_C, dim C=1                         |    192 |    192 |    192 |    192 | [10] | [1] | 0
+  entries nu_C, dim C=2                         |    240 |    240 |      0 |      0 | [16] | [1] | 0
+  entries nu_C, dim C=3                         |    160 |    160 |      0 |      0 | [24] | [1] | 0
+  entries nu_C, dim C=4                         |     60 |     60 |      0 |      0 | [32] | [1] | 0
+  entries nu_C, dim C=5                         |      6 |      6 |      0 |      0 | [32] | [1] | 0
+  entries nu_C, dim C=6                         |      1 |      1 |      0 |      0 | [0] | [0] | 0
+  gadget sets tau_v                             |     64 |     64 |     64 |     64 | [6] | [1] | 0
+  half-block 2-sets hv                          |   2430 |   2430 |      0 |      0 | [0] | [0] | 0
+  leaf tuples N(g)                              |   2048 |      0 |   2048 |      0 | [6] | [6] | 0
+  non-leaf tuples, dim C=1                      |   3072 |      0 |   3072 |      0 | [10] | [5] | 0
+  non-leaf tuples, dim C=2                      |   1920 |      0 |      0 |      0 | [16] | [4] | 0
+  non-leaf tuples, dim C=3                      |    640 |      0 |      0 |      0 | [24] | [3] | 0
+  non-leaf tuples, dim C=4                      |    120 |      0 |      0 |      0 | [32] | [2] | 0
+  non-leaf tuples, dim C=5                      |      6 |      6 |      0 |      0 | [32] | [1] | 0
+  non-leaf tuples, dim C=6                      |      1 |      1 |      1 |      1 | [0] | [0] | 0
+  pairs e*                                      |    192 |    192 |      0 |      0 | [0] | [0] | 0
+  pairs in split elements, block d=1            |   1920 |      0 |   1920 |      0 | [2] | [2] | 0
+  pairs in split elements, block d=2            |   3840 |      0 |   3840 |      0 | [4] | [2] | 0
+  pairs in split elements, block d=3            |   2880 |      0 |      0 |      0 | [8] | [2] | 0
+  pairs in split elements, block d=4            |    960 |      0 |      0 |      0 | [16] | [2] | 0
+  pairs in split elements, block d=5            |    120 |      0 |      0 |      0 | [32] | [2] | 0
+  points, block d=0                             |    384 |    384 |    384 |    384 | [1] | [1] | 0
+  points, block d=1                             |    960 |    960 |    960 |    960 | [2] | [1] | 0
+  points, block d=2                             |    960 |      0 |    960 |      0 | [4] | [1] | 0
+  points, block d=3                             |    480 |    480 |      0 |      0 | [8] | [1] | 0
+  points, block d=4                             |    120 |      0 |      0 |      0 | [16] | [1] | 0
+  points, block d=5                             |     12 |     12 |      0 |      0 | [32] | [1] | 0
+  pts(beta), d=0                                |    192 |    192 |      0 |      0 | [0] | [0] | 0
+  pts(beta), d=1                                |    480 |    480 |      0 |      0 | [0] | [0] | 0
+  pts(beta), d=2                                |    480 |    480 |      0 |      0 | [0] | [0] | 0
+  pts(beta), d=3                                |    240 |    240 |      0 |      0 | [0] | [0] | 0
+  pts(beta), d=4                                |     60 |     60 |      0 |      0 | [0] | [0] | 0
+  pts(beta), d=5                                |      6 |      6 |      0 |      0 | [0] | [0] | 0
+  se(beta), d=1                                 |    480 |    480 |      0 |      0 | [0] | [0] | 0
+  se(beta), d=2                                 |    480 |    480 |      0 |      0 | [0] | [0] | 0
+  se(beta), d=3                                 |    240 |    240 |      0 |      0 | [0] | [0] | 0
+  se(beta), d=4                                 |     60 |     60 |      0 |      0 | [0] | [0] | 0
+  se(beta), d=5                                 |      6 |      6 |      0 |      0 | [0] | [0] | 0
+  split elements, block d=1                     |    960 |    960 |    960 |    960 | [2] | [1] | 0
+  split elements, block d=2                     |   1920 |   1920 |   1920 |   1920 | [4] | [1] | 0
+  split elements, block d=3                     |   1440 |   1440 |      0 |      0 | [8] | [1] | 0
+  split elements, block d=4                     |    480 |    480 |      0 |      0 | [16] | [1] | 0
+  split elements, block d=5                     |     60 |     60 |      0 |      0 | [32] | [1] | 0
+  stars                                         |     64 |     64 |      0 |      0 | [0] | [0] | 0
+  stored set BL                                 |      1 |      1 |      0 |      0 | [0] | [0] | 0
+  stored set Dirs                               |      1 |      1 |      0 |      0 | [0] | [0] | 0
+  stored set EA                                 |      1 |      1 |      0 |      0 | [0] | [0] | 0
+  stored set EA0                                |      1 |      1 |      0 |      0 | [0] | [0] | 0
+  stored set GV                                 |      1 |      0 |      1 |      0 | [192] | [63] | 0
+  stored set P                                  |      1 |      1 |      0 |      0 | [0] | [0] | 0
+  stored set SC                                 |      1 |      1 |      0 |      0 | [0] | [0] | 0
+  stored set Vb                                 |      1 |      1 |      0 |      0 | [0] | [0] | 0
+  subcubes                                      |    729 |    729 |      0 |      0 | [0] | [0] | 0
+  subsets of directions                         |     64 |     64 |      1 |      1 | [0] | [0] | 0
+  values of PD                                  |      7 |      7 |      0 |      0 | [0] | [0] | 0
+  values of R4                                  |   8985 |   8985 |      0 |      0 | [0] | [0] | 0
+  values of cl                                  |    582 |    582 |      0 |      0 | [0] | [0] | 0
+  active objects outside every row: 0
+  all rows agree with the predictions: True
+  sup(tau_v) = E(v) and sup(nu_C) = delta(C) for every C != V: True
+  largest |sup_CFI| among CFI-symmetric active objects: 10 (2(n-1) = 10), kinds: ['entries nu_C, dim C=1']
+  largest |sup_CFI| among all active objects: 192, kinds: ['stored set GV']
+  Def 17 evaluations left undecided (quotient too large): 0
+  self-test (a) stabiliser/orbit data under random flips: 150/150
+  self-test (b) condition (1) re-evaluated by applying flips: 150/150
+
+=== n=6  |S|=35 (odd)  output=False  steps=49  active objects=44411  |E|=192  objects in HF(E^) examined (with tc and test images)=42401  run 16.9s, analysis 1.3s
+  atom: edge atom                               |    384 |    384 |    384 |    384 | [1] | [1] | 0
+  atom: gadget vertex (as its neighbourhood)    |   2048 |      0 |   2048 |      0 | [6] | [6] | 0
+  blocks                                        |   1458 |   1458 |      0 |      0 | [0] | [0] | 0
+  constants and modes (ordinals 0..15)          |     16 |     16 |      1 |      1 | [0] | [0] | 0
+  directions (elements of Dirs)                 |      6 |      6 |      0 |      0 | [0] | [0] | 0
+  entries nu_C, dim C=0                         |     64 |     64 |     64 |     64 | [6] | [1] | 0
+  entries nu_C, dim C=1                         |    192 |    192 |    192 |    192 | [10] | [1] | 0
+  entries nu_C, dim C=2                         |    240 |    240 |      0 |      0 | [16] | [1] | 0
+  entries nu_C, dim C=3                         |    160 |    160 |      0 |      0 | [24] | [1] | 0
+  entries nu_C, dim C=4                         |     60 |     60 |      0 |      0 | [32] | [1] | 0
+  entries nu_C, dim C=5                         |     12 |     12 |      0 |      0 | [32] | [1] | 0
+  entries nu_C, dim C=6                         |      1 |      1 |      1 |      1 | [0] | [0] | 0
+  gadget sets tau_v                             |     64 |     64 |     64 |     64 | [6] | [1] | 0
+  half-block 2-sets hv                          |   2430 |   2430 |      0 |      0 | [0] | [0] | 0
+  leaf tuples N(g)                              |   2048 |      0 |   2048 |      0 | [6] | [6] | 0
+  non-leaf tuples, dim C=1                      |   3072 |      0 |   3072 |      0 | [10] | [5] | 0
+  non-leaf tuples, dim C=2                      |   1920 |      0 |      0 |      0 | [16] | [4] | 0
+  non-leaf tuples, dim C=3                      |    640 |      0 |      0 |      0 | [24] | [3] | 0
+  non-leaf tuples, dim C=4                      |    120 |      0 |      0 |      0 | [32] | [2] | 0
+  non-leaf tuples, dim C=5                      |     12 |     12 |      0 |      0 | [32] | [1] | 0
+  pairs e*                                      |    192 |    192 |      0 |      0 | [0] | [0] | 0
+  pairs in split elements, block d=1            |   1920 |      0 |   1920 |      0 | [2] | [2] | 0
+  pairs in split elements, block d=2            |   3840 |      0 |   3840 |      0 | [4] | [2] | 0
+  pairs in split elements, block d=3            |   2880 |      0 |      0 |      0 | [8] | [2] | 0
+  pairs in split elements, block d=4            |    960 |      0 |      0 |      0 | [16] | [2] | 0
+  pairs in split elements, block d=5            |    120 |      0 |      0 |      0 | [32] | [2] | 0
+  points, block d=0                             |    384 |    384 |    384 |    384 | [1] | [1] | 0
+  points, block d=1                             |    960 |    960 |    960 |    960 | [2] | [1] | 0
+  points, block d=2                             |    960 |      0 |    960 |      0 | [4] | [1] | 0
+  points, block d=3                             |    480 |    480 |      0 |      0 | [8] | [1] | 0
+  points, block d=4                             |    120 |      0 |      0 |      0 | [16] | [1] | 0
+  points, block d=5                             |     12 |     12 |      0 |      0 | [32] | [1] | 0
+  pts(beta), d=0                                |    192 |    192 |      0 |      0 | [0] | [0] | 0
+  pts(beta), d=1                                |    480 |    480 |      0 |      0 | [0] | [0] | 0
+  pts(beta), d=2                                |    480 |    480 |      0 |      0 | [0] | [0] | 0
+  pts(beta), d=3                                |    240 |    240 |      0 |      0 | [0] | [0] | 0
+  pts(beta), d=4                                |     60 |     60 |      0 |      0 | [0] | [0] | 0
+  pts(beta), d=5                                |      6 |      6 |      0 |      0 | [0] | [0] | 0
+  se(beta), d=1                                 |    480 |    480 |      0 |      0 | [0] | [0] | 0
+  se(beta), d=2                                 |    480 |    480 |      0 |      0 | [0] | [0] | 0
+  se(beta), d=3                                 |    240 |    240 |      0 |      0 | [0] | [0] | 0
+  se(beta), d=4                                 |     60 |     60 |      0 |      0 | [0] | [0] | 0
+  se(beta), d=5                                 |      6 |      6 |      0 |      0 | [0] | [0] | 0
+  split elements, block d=1                     |    960 |    960 |    960 |    960 | [2] | [1] | 0
+  split elements, block d=2                     |   1920 |   1920 |   1920 |   1920 | [4] | [1] | 0
+  split elements, block d=3                     |   1440 |   1440 |      0 |      0 | [8] | [1] | 0
+  split elements, block d=4                     |    480 |    480 |      0 |      0 | [16] | [1] | 0
+  split elements, block d=5                     |     60 |     60 |      0 |      0 | [32] | [1] | 0
+  stars                                         |     64 |     64 |      0 |      0 | [0] | [0] | 0
+  stored set BL                                 |      1 |      1 |      0 |      0 | [0] | [0] | 0
+  stored set Dirs                               |      1 |      1 |      0 |      0 | [0] | [0] | 0
+  stored set EA                                 |      1 |      1 |      0 |      0 | [0] | [0] | 0
+  stored set EA0                                |      1 |      1 |      0 |      0 | [0] | [0] | 0
+  stored set GV                                 |      1 |      0 |      1 |      0 | [192] | [63] | 0
+  stored set P                                  |      1 |      1 |      0 |      0 | [0] | [0] | 0
+  stored set SC                                 |      1 |      1 |      0 |      0 | [0] | [0] | 0
+  stored set Vb                                 |      1 |      1 |      0 |      0 | [0] | [0] | 0
+  subcubes                                      |    729 |    729 |      0 |      0 | [0] | [0] | 0
+  subsets of directions                         |     64 |     64 |      1 |      1 | [0] | [0] | 0
+  values of PD                                  |      7 |      7 |      0 |      0 | [0] | [0] | 0
+  values of R4                                  |   8985 |   8985 |      0 |      0 | [0] | [0] | 0
+  values of cl                                  |    582 |    582 |      0 |      0 | [0] | [0] | 0
+  active objects outside every row: 0
+  all rows agree with the predictions: True
+  sup(tau_v) = E(v) and sup(nu_C) = delta(C) for every C != V: True
+  largest |sup_CFI| among CFI-symmetric active objects: 10 (2(n-1) = 10), kinds: ['entries nu_C, dim C=1']
+  largest |sup_CFI| among all active objects: 192, kinds: ['stored set GV']
+  Def 17 evaluations left undecided (quotient too large): 0
+  self-test (a) stabiliser/orbit data under random flips: 150/150
+  self-test (b) condition (1) re-evaluated by applying flips: 150/150

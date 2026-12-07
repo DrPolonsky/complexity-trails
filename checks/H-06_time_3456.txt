@@ -1,0 +1,1 @@
+python3 -I checks/H-06_def17_on_program.py 3 4 5 6 >  2>&1  38.05s user 0.11s system 99% cpu 38.231 total

@@ -1,0 +1,21 @@
+U1 last n with 4 sqrt(n) ln^2 n > (n-1) ln 6: 81503; last n with 72 ln^3 n > (n-1) ln 6: 51248; scanned to 4000000
+U1 high precision: dA(81503) = -0.2563402, dA(81504) = 0.32266472; dB(51248) = -1.0054324, dB(51249) = 0.2906635
+U1 tail: dA(4000000) = 5318277.1 > 0, dB(4000000) = 6914095.8 > 0, dA'(4000000) = 1.49986 > 0, dB'(4000000) = 1.77928 > 0 (derivative terms decrease for n > e^4)
+U1 n1 = 81504
+U2 n in [5,3000] where (1/2) floor((n+1)/2)! > binom(n, floor(n/2)) fails: [5, 6, 7, 8, 9, 10, 11, 12, 14]
+U3 h in [3,3000] (degree 2h) with (1/2) binom(2h,h) < binom(2h,2), i.e. case (ii) possible for r=2: [3]
+U3 tail: 4^h >= (2h+1)2h(2h-1) for 6 <= h <= 3000: True (ratio increasing beyond)
+U4 k=1: c=0.18394; last failing n = 107763; F(107763) = -1.80853, F(107764) = 6.98561; tail at 6000000: F = 1.18659e+7, lhs' >= 2.5594, rhs' <= 0.24986
+U4 k=2: c=0.0919699; last failing n = 602762; F(602762) = -4.06527, F(602763) = 6.26427; tail at 6000000: F = 4.35712e+6, lhs' >= 1.2159, rhs' <= 0.24986
+U4 k=3: c=0.0459849; last failing n = 3206724; F(3206724) = -2.2467, F(3206725) = 9.33705; tail at 6000000: F = 793991.0, lhs' >= 0.57609, rhs' <= 0.24986
+U5 k=1: C0 e 2^k = 443101.684293; Cor 90 (uniform) needs n >= 443102
+U5 k=2: C0 e 2^k = 886203.368587; Cor 90 (uniform) needs n >= 886204
+U5 k=3: C0 e 2^k = 1772406.73717; Cor 90 (uniform) needs n >= 1772407
+U6 d in [2,60] with |GL_d(2)| = m!/2: [(4, 8)]
+U7 Alt_5 on its Sylow 5-subgroups: degree 6 (< binom(5,2) = 10), kernel size 1; transitive by construction
+U7 Alt_6 on its Sylow 3-subgroups (order 9): degree 10 (< binom(6,2) = 15), kernel size 1
+U7 m = 7, 8 from DM Thm 5.2A(iii)(b): PSL_3(2) < A_7 index 15 < 21; AGL_3(2) < A_8 index 15 < 28 (statement on p. 147, not recomputed)
+U7 DM exceptions of degree >= 9 with index < binom(n,2): []
+U8 k=1: least n0 with the property for all n in [n0,1000000] = 60; note's sufficient bound max(9/c,(2/c+1)/c) = 64.55
+U8 k=2: least n0 with the property for all n in [n0,1000000] = 240; note's sufficient bound max(9/c,(2/c+1)/c) = 247.32
+U8 k=3: least n0 with the property for all n in [n0,1000000] = 957; note's sufficient bound max(9/c,(2/c+1)/c) = 967.55
