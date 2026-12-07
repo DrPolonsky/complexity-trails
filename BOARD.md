@@ -24,7 +24,7 @@ Every hand-in goes to `ledger/` in the format of `ledger/README.md`.
 | H-01 | Read Pago 2023 in full | Statement sheet: Defs 6, 8, 9, 17, 19; Thms 1, 2, 31, 67, 75; the open questions with their dependencies | | audited-pass; sheet corrected in run 18 |
 | H-02 | Subgroups of small index in the symmetric and hyperoctahedral groups | Precise statements with sources; what a polynomial orbit allows over $Q_n$ | H-01 | audited-pass on the second audit: parts 1 and 2 sourced, part 3 stays derived (eight minor defects, listed in `2026-12-07-H-02-auditor-2.md`) |
 | H-03 | Computation over small hypercubes | For $n\le 5$: orbits of vectors of the edge space, invariant subspaces, fan-in dimension of symmetric XOR-circuits; script and log in `checks/` | H-01 | audited-pass on the second audit: computed, confirmed by two independent codes (seven minor defects, listed in `2026-12-07-H-03-auditor-2.md`) |
-| H-04 | Rank the open questions | A proposal for gate 1 with reasons | H-01 to H-03 | audited-fail (1); rework running (run 73), now with the audit of A-07 in hand |
+| H-04 | Rank the open questions | A proposal for gate 1 with reasons | H-01 to H-03 | audited-fail (1); reworked (run 73); second audit running (run 75) |
 
 ## Team A: algorithms
 
@@ -202,8 +202,9 @@ Builder, scout, formalizer and auditor runs count. Hand-ins are in `ledger/`.
 | 70 | L-06 | auditor (statement review) | `2026-12-07-L-06-auditor-1.md` | pass at the statement stage: every definition defines the note's object; the main theorem is stated for every dimension and charge; a transcription agrees with the reference implementation |
 | 71 | A-08 | auditor, second audit | | running |
 | 72 | A-07 | builder, second run | | rework after the failed audit; running |
-| 73 | H-04 | builder, second run | | rework after the failed audit; running |
+| 73 | H-04 | builder, second run | `2026-12-07-H-04-builder-2.md` | all defects answered; statuses of A-04 and A-07 as the record gives them; recommends testing the paper's definitions on the sets the program activates; second audit pending |
 | 74 | T-06 | builder | | running |
+| 75 | H-04 | auditor, second audit | | running |
 | 58 | A-06 | builder, second run | `2026-12-07-A-06-builder-2.md` | eight defects corrected; without the support bound only the sensitivity items of four theorems are lost |
 
 The window reset at 06:40. Runs 37, 42 to 51 were resumed from their saved state at
