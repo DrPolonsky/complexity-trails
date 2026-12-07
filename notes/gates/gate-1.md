@@ -201,6 +201,33 @@ date; its direction is not given. Three theses could not be opened.
 expert is the owner's decision. The search note lists the exact questions. The chair
 advises waiting for two things: the second audit of A-07, and A-10.
 
+### Addendum of 7 Dec, 12:30: three results that arrived after this file was written
+
+- **The program passed its second audit** (`ledger/2026-12-07-A-07-auditor-2.md`):
+  no error found; the program is in the model, with no choice and no counting; the
+  bounds on steps and active objects were recounted from the text; the auditor's own
+  interpreter agrees for $n=3$ to $7$. **It is not yet ruled proved.** Two lemmas cite
+  each other and must be written as one induction, and one initial condition must be
+  stated. That correction and a check of its diff are owed.
+- **The scheme carries over to the structures of Pago 2023 and of his dissertation**
+  (`notes/a/A-10-literature-convention.md`; audit
+  `ledger/2026-12-07-A-10-auditor-1.md`: pass, two moderate and five minor defects).
+  The definition taken from those two texts is theirs exactly. Their structures differ
+  from those of E1 only by the edge inside each pair, and for $n\ge3$ the two define
+  each other without choice or counting. So, once the correction above is in, the
+  result holds for those structures. Two limits from the audit: the two papers with
+  the known algorithms use the convention of E1, not Pago's; and the 2024 survey poses
+  the question loosely, for a presentation in the style of the 1992 paper, for which
+  no translation exists here.
+- **Lean** (`lean/` on branch `team/l`; hand-in
+  `ledger/2026-12-07-L-06-formalizer-2.md` there): 30 of the 50 statements are proved,
+  among them the main theorem for every $n$ and every charge, the two lemmas, and
+  equivariance under flips. Twenty are open, among them the statements on the
+  automorphisms of the cube. **The build is not yet audited.**
+
+With these, point 2 of the proposal below is done except for the correction of the
+two lemmas. The decision about an expert can be taken once that correction is checked.
+
 ## 6. What the chair proposes
 
 The owner may accept, change or reject each point.
