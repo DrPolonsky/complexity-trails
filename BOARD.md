@@ -14,7 +14,7 @@ Every hand-in goes to `ledger/` in the format of `ledger/README.md`.
 | T-02 | Write Proposition U in full | Definitions, the feet-system as an interpretation with its dimension and variable count, the self-reduction, the proof, the exact relation of $k$ to meagerness | T-01 | handed-in; its audit is T-03 |
 | T-03 | Audit T-02 | Verdict with reasons; a recomputation with independent code | T-02 | running |
 | T-04 | The twist note | Classification of CFI graphs and the cohomological form, both with proofs; local triviality; comparison with the 1992 paper read in full; Q9 | | audited-pass on the second audit: its theorems are proved (six minor defects, listed in `2026-12-07-T-04-auditor-2.md`) |
-| T-05 | Novelty search for E1 and Proposition U | Search terms, sources opened, what each says; Holm's thesis, Grädel and Pakusa 2019, Dawar and others 2013 | | audited-fail (1); reworked (run 46); second audit running (run 57) |
+| T-05 | Novelty search for E1 and Proposition U | Search terms, sources opened, what each says; Holm's thesis, Grädel and Pakusa 2019, Dawar and others 2013 | | stuck (two fails; each time an auditor found a nearer source). Chair's ruling `2026-12-07-T-05-chair-1.md`: the note with its two audits is the evidence; narrow third attempt (run 62) |
 | T-06 | The kernel and cokernel table beyond the two-element field | A conjectured table for $\mathbb{Z}_p$, $\mathbb{Z}_{p^k}$, finite abelian groups, with evidence; the place of Lichter 2023 | T-04 | open |
 
 ## Team H: hypercubes
@@ -183,10 +183,11 @@ Builder, scout, formalizer and auditor runs count. Hand-ins are in `ledger/`.
 | 54 | T-04 | auditor, second audit | `2026-12-07-T-04-auditor-2.md` | pass, six minor defects: all defects of the first audit resolved; classification, cohomological form, local triviality and the Q9 theorems proved |
 | 55 | H-03 | auditor, second audit | `2026-12-07-H-03-auditor-2.md` | pass, seven minor defects; the count recounted by a second code; no confirmed number changed |
 | 56 | T-03 | auditor (the audit of T-02) | | running |
-| 57 | T-05 | auditor, second audit | | running |
+| 57 | T-05 | auditor, second audit | `2026-12-07-T-05-auditor-2.md` | fail: local triviality is in print as folklore for 2-connected graphs, missed by the note; the part on Proposition U matches the sources; the gap in the first version's proof is real |
 | 59 | H-02 | auditor, second audit | | running |
 | 60 | A-07 | builder | | running |
 | 61 | A-08 | scout | | running |
+| 62 | T-05 | scout, third run | | narrow third attempt by the chair's ruling; running |
 | 58 | A-06 | builder, second run | `2026-12-07-A-06-builder-2.md` | eight defects corrected; without the support bound only the sensitivity items of four theorems are lost |
 
 The window reset at 06:40. Runs 37, 42 to 51 were resumed from their saved state at
