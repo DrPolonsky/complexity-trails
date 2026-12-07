@@ -77,11 +77,20 @@ numbers are those printed in the copy.
   $x\cap y=\{z:z\in x:z\in y\}$; $x\setminus y=\{z:z\in x:\neg z\in y\}$;
   $x\subseteq y$ is $\forall z\in x\,(z\in y)$.
 - A comprehension over two variables is $\bigcup$ of a comprehension of comprehensions.
-- **TheUnique** is applied only to sets proved to be singletons. The proof for each use
-  is in the table "Uses of TheUnique" after Lemma 8 (§4). Some rest on A-04 Lemmas A and
-  B, not on the lemmas of this note. The script counts failures; there were none.
-- Modes are distinct constants built from $\emptyset$ ($0,1,\{1\},\dots$). The program
-  is one rule, a conditional on the nullary dynamic function `mode`.
+- **TheUnique** is applied to a set proved to be a singleton wherever its value is used
+  (wording corrected after the second audit, A2). The proof for each use is in the table
+  "Uses of TheUnique" after Lemma 8 (§4). Some rest on A-04 Lemmas A and B, not on the
+  lemmas of this note. The script counts failures; there were none. Under a full
+  evaluation of every subterm, one subterm of Cls is TheUnique of $\emptyset$, and its
+  value is discarded (remark after the table).
+- Modes are 15 distinct constants built from $\emptyset$. **$\mathrm{M1}=\emptyset$**
+  (added after the second audit, A3). In the initial state every dynamic function has
+  empty extent (BGS §4.3, p. 12), so `mode` $=\emptyset$ there, and the run starts in M1
+  only because M1 $=\emptyset$. The script takes the von Neumann ordinals in the order of
+  the code: M1 $=0$, M2 $=1$, …, M12 $=11$, M13a $=12$, M13b $=13$, M14 $=14$. Another
+  choice of the other 14 constants changes the number of active objects by a constant
+  only (§6). The program is one rule, a conditional on the nullary dynamic function
+  `mode`.
 
 ## 2. Input and range
 
@@ -308,7 +317,13 @@ One rule. The dynamic functions are:
 - binary: R4, hv.
 
 The rule is `if mode = M1 then … elseif mode = M2 then … endif`. "Ready" conditions are
-terms. Every do-forall ranges over a stored set.
+terms. Every do-forall ranges over a term, as BGS §4.5 (p. 14) allows. Most range over a
+stored set. The ranges $\bigcup P$ (M3), $\mathrm{fr}(K(\beta))\setminus\{\dots\}$ (M12),
+$\mathrm{TheUnique}(\beta)$ and $\mathrm{SE}(\beta,m)$ (M13a) are terms built from stored
+values. (Wording corrected after the second audit, A6.)
+
+**Initial condition** (added after the second audit, A3). In the initial state `mode`
+$=\emptyset=$ M1 (§1). So step 1 fires the branch M1.
 
 The terms N, Four, M, Opp, ends, blk, K, halves and HV are those of §3 (P1 to P7); HV is
 the right-hand side of the definition of hv in P7. The rule uses them as abbreviations.
@@ -388,36 +403,89 @@ M14  if ∀C ∈ SC  done(C) ≠ ∅ then
   - The test $\mathrm{comp}(A,m)=\mathrm{comp}(B,m)$ is the equality test on the shared
     cut block.
 
-**Lemma 7 (the program builds the objects of A-04).** At the end of M13,
-$\mathrm{pts}(\beta)$ is the 2-set of points $\{\mathrm{pt}_{S,j}(\ell)\}$ of A-04
-Lemma A for the block $\beta=E_j(S)$, for $d\ge1$; for $d=0$ it is the pair $e^*$.
-$\mathrm{sd}$ and $\mathrm{pb}$ are the split direction and the block of each element. At
-the end of M14, $\mathrm{nu}(C)=\nu_C$ of A-04 for every subcube $C$.
+**Lemmas 7 and 8: one induction on the step number** (rewritten after the second audit,
+A1). In the version read by the second audit, Lemma 7 cited Lemma 8 for the firing of
+every step, and Lemma 8 cited Lemma 7 for the objects of the current state. They are now
+proved together, by one induction on the step number $i$: if steps $1,\dots,i-1$ were
+consistent and produced the objects of the schedule below, then step $i$ is consistent
+and produces the objects of the schedule. Lemma 8 is the inductive step; Lemma 7 is the
+induction. The mathematical content is that of the earlier proofs. Fact S concerns the
+objects of A-04 only and does not use the run.
 
-*Proof.*
-- **Points.** Induction on the round.
-  - A block of dimension $d$ becomes ready in round $d+1$, when both half blocks along
-    every $m\in\mathrm{ex}(\beta)$ have their points.
-  - SE gives the two split elements per direction, by A-04 Lemma A.
-  - $\mathrm{sp}(h,m')$ is defined because the elements of $h$ received $\mathrm{sd}$ in
-    an earlier round.
-  - The quarter set of $x_m(\ell)$ along $m'$ is the set of the 8 transversals, of parity
-    $\mathrm{par}(\ell)$, of the four quarter blocks. This is A-04 §3.2, confirmed by
-    audit 1, §3.
-  - So $\mathrm{Cls}(\beta,X)$ is the set of split elements of the parity of $X$, one per
-    direction: the point of A-04 Lemma A.
-  - For $d=1$ the class is $\{X\}$, also the point of Lemma A, since then $D(S)$ has one
-    element.
-- **Entries.** Induction on $\dim C$.
-  - $C$ becomes ready in round $\dim C+1$.
-  - $J(C,m)=\nu_C^{(m)}$, the join of A-04 §3.2. The component in direction $D$ is
-    recovered by $\mathrm{dr}\circ\mathrm{pb}$, and the product point by prod, which is
-    unique by Lemma A.
-  - By A-04 Lemma B every $J(C,m)$ equals $\nu_C$, so TheUnique returns it.
-  - Leaves: Lemma 3.
-- **Every step fires.** The induction above assumes that each step's action is
-  performed. By BGS §4.6 an inconsistent action does nothing. Lemma 8 shows that no
-  action of the run is inconsistent. (Added after the first audit, D2.) $\square$
+**Notation.**
+- $L=\lceil\log_2(n-1)\rceil$, $t_0=12+L+2n$ and $T=t_0+3n+3=5n+L+15$.
+- $S_0$ is the initial state. $S_i$ is the state after step $i$: the sequel of $S_{i-1}$
+  under the action of the rule at $S_{i-1}$ (BGS §4.6, §4.7).
+- For a block $\beta=E_j(S)$ of dimension $d=|D(S)|$, $\mathrm{Pt}(\beta)$ is its 2-set
+  of points $\{\mathrm{pt}_{S,j}(\ell)\}$ (A-04 Lemma A). For $d=0$, $\beta=\{e^*\}$ and
+  $\mathrm{Pt}(\beta)=e^*$.
+- For $d\ge1$ and $m\in D(S)$, $\mathrm{Sp}(\beta,m)$ is the 2-set of split elements
+  $x_m(\ell)$ of $\beta$ along $m$ (A-04 §3.2; one for each parity of $\ell$), and
+  $\mathrm{Sp}(\beta)=\bigcup_{m\in D(S)}\mathrm{Sp}(\beta,m)$.
+- The dimension of a subcube $C$ is $|\mathrm{fr}(C)|$.
+
+**Schedule of the run.** The column "writes" is the action of step $i$. The values are
+those of the lemmas named.
+
+| Step $i$ | Mode in $S_{i-1}$ | Writes of step $i$ |
+| --- | --- | --- |
+| $1$ | M1 $=\emptyset$ | EA := the edge atoms (Lemma 1); mode := M2 |
+| $2$ | M2 | P := $\{e^*:e\in E\}$ (Lemma 2); GV := the gadget vertices; mode := M3 |
+| $3$ | M3 | pr$(a)$ := the pair of $a$, for every edge atom $a$ (Lemma 2); mode := M4 |
+| $4$ | M4 | st$(v^X)$ := star$(v)$ (Lemma 3); mode := M5 |
+| $5$ | M5 | Vb := the stars; tau(star$(v)$) := $\tau^t_v$ (Lemma 3); mode := M6 |
+| $6$ | M6 | cl$(p)$ := cl$_0(p)$ (Lemma 4, Opp); mode := M7 |
+| $6+s$, $1\le s\le L$ | M7 | cl$(p)$ := cl$_s(p)$ |
+| $7+L$ | M7 | Dirs := the $n$ directions (Lemma 4); PD := $\{\emptyset\}$; mode := M8 |
+| $7+L+s$, $1\le s\le n$ | M8 | PD := PD$_s$ (P5) |
+| $8+L+n$ | M8 | R4$(w,A)$ := $\{w\}$ for $w\in$ Vb, $A\in$ PD$_n$; mode := M9 |
+| $8+L+n+s$, $1\le s\le n$ | M9 | R4$(w,A)$ := $R_s(w,A)$ (P6) |
+| $9+L+2n$ | M9 | SC := the $3^n$ subcubes (Lemma 5); mode := M10 |
+| $10+L+2n$ | M10 | fr$(C)$ := the free set of $C$ (Lemma 5); mode := M11 |
+| $11+L+2n$ | M11 | BL := the blocks $E_j(S)$ (Lemma 6, items 1, 2); mode := M12 |
+| $t_0$ | M12 | dr$(\beta)$ := $j$; ex$(\beta)$ := $D(S)$; hv$(\beta,m)$ := the two half blocks along $m$ (Lemma 6, items 3 to 7); mode := M13a |
+| $t_0+1$ | M13a | for each block $\beta$ of dimension $0$: pts$(\beta)$ := $\mathrm{Pt}(\beta)$, pb$(a)$ := $\beta$ for $a\in\mathrm{Pt}(\beta)$; mode := M13b |
+| $t_0+2$ | M13b | mode := M13a |
+| $t_0+2r-1$, $2\le r\le n$ | M13a | for each block $\beta$ of dimension $r-1$: se$(\beta)$ := $\mathrm{Sp}(\beta)$, sd$(X)$ := $m$ for $X\in\mathrm{Sp}(\beta,m)$; mode := M13b |
+| $t_0+2r$, $2\le r\le n$ | M13b | for each block $\beta$ of dimension $r-1$: pts$(\beta)$ := $\mathrm{Pt}(\beta)$, pb$(q)$ := $\beta$ for $q\in\mathrm{Pt}(\beta)$; mode := M13a |
+| $t_0+2n+1$ | M13a | mode := M14 |
+| $t_0+2n+1+k$, $1\le k\le n+1$ | M14 | for each subcube $C$ of dimension $k-1$: done$(C)$ := $1$, nu$(C)$ := $\nu_C$ |
+| $T$ | M14 | Output := $[\nu_V\ne\emptyset]$; Halt := $1$ |
+
+**Round timing.**
+- **M13.** Round $r$, $1\le r\le n$, is the pair of steps $t_0+2r-1$ (M13a) and
+  $t_0+2r$ (M13b). A block of dimension $d$ is ready in round $d+1$.
+  - A block of dimension $0$ receives pts and pb at step $t_0+1$.
+  - A block of dimension $d\ge1$ receives se and sd at step $t_0+2d+1$, and pts and pb
+    at step $t_0+2d+2$.
+  - Block dimensions run over $0,\dots,n-1$. Step $t_0+2n+1$ is the final test.
+- **M14.** Round $k$, $1\le k\le n+1$, is the single step $t_0+2n+1+k$. A subcube of
+  dimension $c$ receives done and nu in round $c+1$. Subcube dimensions run over
+  $0,\dots,n$. Step $T$ writes the output.
+- So M13 takes $2n+1$ steps and M14 takes $n+2$, as in §5.1.
+
+**The induction hypothesis.** For $0\le i\le T$:
+- (C$_i$) the actions of steps $1,\dots,i$ are consistent;
+- (O$_i$) in $S_i$ every dynamic function has, at every location, the value of the last
+  write to that location among the writes that the schedule lists for steps
+  $1,\dots,i$, and $\emptyset$ where there is none.
+
+Under (O$_i$) with $i<T$, `mode` in $S_i$ is the mode listed for step $i+1$, and Halt is
+$\emptyset$ in $S_i$.
+
+**Lemma 7 (the program builds the objects of A-04).** Let $n\ge3$ and let the input be in
+$K_0\cup K_1$. Then (C$_i$) and (O$_i$) hold for every $i$ with $0\le i\le T$. In
+particular:
+- after step $t_0+2n+1$ (end of M13), $\mathrm{pts}(\beta)=\mathrm{Pt}(\beta)$ for every
+  block: the 2-set of points $\{\mathrm{pt}_{S,j}(\ell)\}$ of A-04 Lemma A for
+  $\beta=E_j(S)$, $d\ge1$, and the pair $e^*$ for $d=0$; $\mathrm{sd}$ and $\mathrm{pb}$
+  are the split direction and the block of each element;
+- after step $T-1$ (end of the M14 rounds), $\mathrm{nu}(C)=\nu_C$ of A-04 for every
+  subcube $C$;
+- Halt fails at $S_i$ for $i<T$ and holds at $S_T$. So the run has length $T$ and every
+  action of it is consistent.
+
+*Proof.* By induction on $i$, after Fact S and Lemma 8 below.
 
 **Fact S (supports).** For an object $x$ let $\mathrm{supp}(x)$ be the set of pairs
 $e^*$ that have an atom in $\mathrm{TC}(x)$.
@@ -441,24 +509,124 @@ $e^*$ that have an atom in $\mathrm{TC}(x)$.
   distinct supports, by (a).
 - (c) By (a) applied to $a$ and $b$, and Lemma 6, item 7. $\square$
 
-**Lemma 8 (every action of the run is consistent).** For $n\ge3$ and every input in
-$K_0\cup K_1$, no step of the run contains two updates of the same location with
-different values. (Added after the first audit, D2.)
+Fact S is about the objects of A-04 Lemma A, which are defined from the input alone. Its
+proof uses neither the run nor Lemma 7 nor Lemma 8. (Sentence added after the second
+audit, A1.)
 
-*Proof.*
+**Lemma 8 (one step: its action is the scheduled one, and it is consistent).** Let
+$n\ge3$, let the input be in $K_0\cup K_1$, and let $1\le i\le T$. Assume (C$_{i-1}$) and
+(O$_{i-1}$). Then the action of the rule at $S_{i-1}$ is the set of writes that the
+schedule lists for step $i$, and no two of its updates have the same location and
+different values. (Added after the first audit, D2. Restated after the second audit, A1:
+its hypothesis is the state before step $i$, not Lemma 7.)
+
+*Proof.* (a) gives the action, (b) its consistency. Both use only (O$_{i-1}$), Lemmas 1
+to 6, Fact S and A-04.
+
+(a) **The action of step $i$.** By (O$_{i-1}$), `mode` in $S_{i-1}$ is the mode listed for
+step $i$. A conditional denotes the action of the branch taken (BGS §4.6), so only that
+mode's rule contributes. Its terms are evaluated in $S_{i-1}$, where every stored value is
+the one (O$_{i-1}$) gives. Every TheUnique whose value is used is applied to a singleton,
+by the table "Uses of TheUnique" below, whose reasons refer to these stored values.
+- **Steps 1 to 6 (M1 to M6).** Step 1 fires M1 because `mode` $=\emptyset=$ M1 in $S_0$
+  (A3). The stored EA, P, GV, pr, st and Vb are those of Lemmas 1 to 3. So the terms of
+  M1 to M6 have the values of Lemmas 1 to 3 and of Opp (Lemma 4).
+- **M7, steps $7,\dots,7+L$.** In $S_{6+s}$, $0\le s\le L$, cl $=$ cl$_s$, the ball of
+  radius $2^s$ (Lemma 4). The guard says cl$_{s+1}=$ cl$_s$. By the exact count of
+  Lemma 4 it fails iff $s<L$. So steps $7,\dots,6+L$ write cl$_{s+1}$. Step $7+L$ takes
+  the then-branch; there cl$(p)$ is the direction class of $p$, so Dirs is the set of
+  the $n$ directions.
+- **M8, steps $8+L,\dots,8+L+n$.** In $S_{7+L+s}$, $0\le s\le n$, PD $=$ PD$_s$. By P5,
+  PD$_{s+1}=$ PD$_s$ iff $s\ge n$. So steps $8+L,\dots,7+L+n$ write PD$_{s+1}$, and step
+  $8+L+n$ takes the then-branch and writes $R_0$.
+- **M9, steps $9+L+n,\dots,9+L+2n$.** In $S_{8+L+n+s}$, $0\le s\le n$, R4 $=R_s$ on
+  Vb $\times$ PD$_n$. By Lemma 5 and its proof, $R_s(w,A)$ is the ball of radius $s$
+  around $w$ in a subcube of diameter $|A|$, so it is stable iff $s\ge|A|$; and $|A|=n$
+  for $A=$ Dirs. So the guard fails iff $s<n$, and step $9+L+2n$ writes SC, the set of all
+  subcubes.
+- **M10 to M12.** Lemma 5 gives fr. Lemma 6, items 1 and 2, gives BL. Items 3 to 7 give
+  dr, ex and hv; item 4 puts $K(\beta)$ in SC, where fr is stored.
+- **M13a, round $r$, step $t_0+2r-1$, $1\le r\le n$.** By (O$_{i-1}$):
+  - for each block $\beta$ of dimension $\le r-2$: pts$(\beta)=\mathrm{Pt}(\beta)$, and
+    pb$(q)=\beta$ for $q\in\mathrm{Pt}(\beta)$;
+  - for each block $\beta$ of dimension $1,\dots,r-2$: se$(\beta)=\mathrm{Sp}(\beta)$, and
+    sd$(X)=m$ for $X\in\mathrm{Sp}(\beta,m)$;
+  - pts, se, sd and pb are $\emptyset$ at all other locations (everywhere, if $r=1$).
+  - The guard $\forall\beta\ \mathrm{pts}(\beta)\ne\emptyset$ fails: blocks of dimension
+    $r-1\le n-1$ exist and have pts $=\emptyset$.
+  - Exactly the blocks of dimension $r-1$ are ready. A block of dimension $\le r-2$ has
+    pts $\ne\emptyset$. A block of dimension $d\ge r$ has $\mathrm{ex}(\beta)\ne\emptyset$,
+    and for $m\in\mathrm{ex}(\beta)$ its half blocks have dimension $d-1\ge r-1$
+    (Lemma 6, item 7) and pts $=\emptyset$. A block of dimension $r-1$ has pts $=$ se
+    $=\emptyset$, and all its half blocks, of dimension $r-2$, have their points.
+  - $r=1$. The ready blocks are the leaf blocks $\{p\}$, with $\mathrm{ex}=\emptyset$
+    (Lemma 6, item 8). The leaf branch writes pts$(\beta)$ := $p=\mathrm{Pt}(\beta)$ and
+    pb$(a)$ := $\beta$ for the two atoms $a\in p$.
+  - $r\ge2$. Let $\beta$ be ready, of dimension $d=r-1\ge1$, and $m\in\mathrm{ex}(\beta)$.
+    Then hv$(\beta,m)$ is the 2-set of half blocks along $m$, and their pts are their
+    2-sets of points. So SE$(\beta,m)$ is the set of the two perfect matchings between
+    these 2-sets. By the definition of $x_m(\ell)$ and the proof of A-04 Lemma A, these
+    are the two split elements of $\beta$ along $m$, $\{\{a,b\},\{\bar a,\bar b\}\}$ and
+    $\{\{a,\bar b\},\{\bar a,b\}\}$. So SE$(\beta,m)=\mathrm{Sp}(\beta,m)$, and the step
+    writes se$(\beta)$ := $\mathrm{Sp}(\beta)$ and sd$(X)$ := $m$ for
+    $X\in\mathrm{Sp}(\beta,m)$.
+- **M13b, round $r$, step $t_0+2r$, $1\le r\le n$.** $S_{i-1}$ holds in addition the
+  writes of step $t_0+2r-1$.
+  - $r=1$. se is $\emptyset$ everywhere, so no block has pts $=\emptyset$ and
+    se $\ne\emptyset$. Only mode is written.
+  - $r\ge2$. The blocks with pts $=\emptyset$ and se $\ne\emptyset$ are those of
+    dimension $d=r-1$. Let $\beta$ be one, and $X\in\mathrm{Sp}(\beta,m)$.
+    - Let $m'\in\mathrm{ex}(\beta)\setminus\{m\}$; such $m'$ exist only if $d\ge2$. A
+      point $h$ of a half block along $m$ has dimension $d-1\ge1$. It consists of one
+      split element per direction of
+      $\mathrm{ex}(\beta)\setminus\{m\}$, and each of them received sd at step
+      $t_0+2d-1$, in round $d$. So sp$(h,m')$ is the split element of $h$ along $m'$,
+      and Q$(X,m')$ is the quarter set of $X$ along $m'$.
+    - By A-04 §3.2 (the quarter-set gluing, confirmed by A-04 audit 1, §3), two split
+      elements along different directions have equal quarter sets iff they have the
+      same parity.
+    - So Cls$(\beta,X)$ is the set of the $d$ split elements of $\beta$ of the parity of
+      $X$, one per direction. This is the point $\mathrm{pt}_{S,j}(\ell)\in\mathrm{Pt}(\beta)$
+      that contains $X$. For $d=1$ the class is $\{X\}$, which is also that point, since
+      $D(S)$ has one element.
+    - So the step writes pts$(\beta)$ := $\mathrm{Pt}(\beta)$ and pb$(q)$ := $\beta$ for
+      $q\in\mathrm{Pt}(\beta)$.
+- **Step $t_0+2n+1$.** Every block has dimension $\le n-1$, so every block has
+  pts $\ne\emptyset$. The guard holds, and only mode := M14 is written.
+- **M14, round $k$, step $t_0+2n+1+k$, $1\le k\le n+1$.** By (O$_{i-1}$): done $=1$ and
+  nu $=\nu$ on the subcubes of dimension $\le k-2$, and $\emptyset$ elsewhere; pts, sd
+  and pb as at the end of M13.
+  - The guard fails: the subcubes of dimension $k-1$ have done $=\emptyset$. As for
+    blocks, exactly the subcubes of dimension $k-1$ are ready; their halves along each
+    $m\in\mathrm{fr}(C)$ are the two halves of Lemma 6, item 6.
+  - $k=1$. $C=\{w\}$ with $w=\mathrm{star}(v)$, and nu$(C)$ := tau$(w)=\tau^t_v=\nu_{\{v\}}$
+    (Lemma 3; the leaves of A-04).
+  - $k\ge2$. For $m\in\mathrm{fr}(C)$ the halves $H,H'$ have nu $=\nu_H,\nu_{H'}$. For a
+    tuple $A\in\nu_H$ and a direction $D\notin\mathrm{fr}(H)$, pb of the component of $A$
+    in direction $D$ is its block, whose dr is $D$. So comp$(A,D)$ is that component.
+    prod$(\mathrm{blk}(C,D),a,b)$ is $a\cdot_mb$ of A-04, unique by Lemma A. So
+    $J(C,m)=\nu^{(m)}_C$. By A-04 Lemma B all $J(C,m)$ equal $\nu_C$, and the step writes
+    done$(C)$ := $1$ and nu$(C)$ := $\nu_C$.
+- **Step $T$.** All subcubes are done, so the guard holds. The top subcube is $V$
+  (Lemma 5). The step writes Output := $[\nu_V\ne\emptyset]$ and Halt := $1$.
+
+(b) **Consistency.**
 - **Shape of a step.**
-  - The rule is a conditional on `mode`, so in each step exactly one mode's rule fires.
-  - Within a mode, every conditional chooses one branch for each value of the bound
+  - Only the rule of one mode contributes, by (a).
+  - Within it, every conditional chooses one branch for each value of the bound
     variables.
-  - So the only possible clashes are between the instances of one do-forall, or
-    between distinct update rules of the fired mode that write the same function.
-- **Distinct functions.** Distinct update rules of one mode write distinct dynamic
-  functions, with two exceptions:
-  - `mode` is written once per step;
-  - in M13a, pts and pb are written by the leaf branch and se and sd by the other
-    branch, for disjoint sets of blocks.
-  
-  So it suffices to look at each do-forall.
+  - So two updates can clash only if they are instances of one do-forall, or come from
+    distinct update rules of that mode that write the same function.
+- **Distinct functions** (wording corrected after the second audit, A6). Within one
+  branch of every conditional, distinct update rules write distinct dynamic functions;
+  there are no exceptions. Two update rules for one function occur only in the two
+  branches of one conditional: `mode` in M13a (M14 or M13b) and nu in M14 (leaf or
+  join). Only one branch fires for each value of the bound variables. For `mode` one
+  more remark is needed. In M3 to M6, the then-branch of M8,
+  M10 and M12, `mode := Mk` follows a do-forall on the same line. It is read as outside
+  the do-forall, so `mode` is written once. Read inside, every instance writes the same
+  value Mk over a nonempty range, so there is no clash either. The M14 rounds do not
+  write `mode`. So it suffices to look at the instances of each do-forall.
 - **The instances, mode by mode.**
   - **Nullary updates** (EA, P, GV, Vb, Dirs, PD, SC, BL, Output, Halt): one instance
     each.
@@ -469,28 +637,43 @@ different values. (Added after the first audit, D2.)
   - **M5, tau(st(g)).** Two instances $g,g'$ with $\mathrm{st}(g)=\mathrm{st}(g')$ write
     the same location. The value $\{N(g''):g''\in\mathrm{GV}:\mathrm{st}(g'')=\mathrm{st}(g)\}$
     depends on $g$ only through $\mathrm{st}(g)$, so the values are equal.
-  - **M13a, leaf branch.** It writes pts(β) for β the bound variable, and pb(a) for the
-    two atoms $a$ of the pair $\mathrm{TheUnique}(\beta)$.
-    - The leaf blocks are the singletons $\{p\}$ (Lemma 6, item 8), so distinct leaf
-      blocks have disjoint pairs.
+  - **M13a, leaf branch (step $t_0+1$).** It writes pts(β) for β the bound variable, and
+    pb(a) for the two atoms $a$ of the pair $\mathrm{TheUnique}(\beta)$.
+    - By (a), the leaf blocks are the singletons $\{p\}$ (Lemma 6, item 8). Distinct leaf
+      blocks have distinct pairs, and distinct pairs are disjoint (Lemma 2).
     - So each atom is written by exactly one instance, with the value its own leaf
       block.
-  - **M13a, other branch.** It writes se(β) for β the bound variable, and sd(X) := m for
-    $X\in\mathrm{SE}(\beta,m)$.
-    - By Fact S(c), $X$ determines $\beta$ and $m$.
+  - **M13a, other branch (steps $t_0+2r-1$, $r\ge2$).** It writes se(β) for β the bound
+    variable, and sd(X) := m for $X\in\mathrm{SE}(\beta,m)$.
+    - By (a), $\mathrm{SE}(\beta,m)=\mathrm{Sp}(\beta,m)$: split elements of $\beta$
+      along $m$ in the sense of A-04. By Fact S(c), such an $X$ determines $\beta$ and
+      $m$.
     - So two instances $(\beta,m,X)$ and $(\beta',m',X')$ with $X=X'$ have $\beta=\beta'$
       and $m=m'$, and write the same value.
-    - Within one round, split elements of different blocks are distinct.
-  - **M13b.** It writes pts(β) for β the bound variable, and pb(Cls(β,X)) := β for
-    $X\in\mathrm{se}(\beta)$.
-    - By Lemma 7, Cls(β,X) is a point of β of dimension $\ge1$, a set.
+  - **M13b (steps $t_0+2r$, $r\ge2$).** It writes pts(β) for β the bound variable, and
+    pb(Cls(β,X)) := β for $X\in\mathrm{se}(\beta)$.
+    - By (a), Cls(β,X) $\in\mathrm{Pt}(\beta)$, a point of dimension $d\ge1$, a set.
     - By Fact S(b), points of distinct blocks are distinct. So equal locations come from
       the same β and carry the same value β.
-    - These locations are sets, never atoms, so they never coincide with the locations
-      pb(a) written by the leaf branch of M13a (which in any case fire in another step).
-- **Updates that repeat a value.** Some locations are rewritten in later steps (cl, PD,
-  R4, mode). That is not a clash: a clash is within one action (§4.6).
-- So every action is consistent, and every step fires its full action. $\square$
+    - The locations pb(a) of the leaf branch are atoms, written at step $t_0+1$, another
+      step.
+- **Updates that repeat a location.** Some locations are rewritten in later steps (cl,
+  PD, R4, mode). That is not a clash: a clash is within one action (BGS §4.6).
+- So the action of step $i$ is consistent. $\square$
+
+*Proof of Lemma 7.* Induction on $i$.
+- **$i=0$.** (C$_0$) says nothing. $S_0$ is the initial state: every dynamic function
+  has empty extent (BGS §4.3, p. 12), and the schedule lists no writes for steps $\le0$.
+  So (O$_0$) holds. In particular `mode` $=\emptyset=$ M1 in $S_0$ (§1, A3), and Halt
+  fails.
+- **From $i-1$ to $i$, $1\le i\le T$.** Assume (C$_{i-1}$) and (O$_{i-1}$). Halt fails
+  at $S_{i-1}$, so the run goes on to step $i$ (BGS §4.7). By Lemma 8, the action of the
+  rule at $S_{i-1}$ is the set of writes of step $i$, and it is consistent. By BGS §4.6
+  a consistent action fires all its updates at once, and all other locations keep their
+  values. So $S_i$ is as (O$_i$) says, and (C$_i$) holds.
+- **The particular statements** are read off (O$_{t_0+2n+1}$), (O$_{T-1}$) and (O$_T$).
+  Halt is written only at step $T$, with the value $1$. So the run stops at $S_T$ (BGS
+  §4.7). $\square$
 
 **Computed.** The script now refuses an inconsistent action, as BGS §4.6 says, and counts
 it. The count is 0 in every run (§6).
@@ -504,12 +687,29 @@ it. The count is 0 in every run (§6).
 | TheUnique(β), M13a, for $\mathrm{ex}(\beta)=\emptyset$ | Lemma 6, item 8 |
 | $H'$ in SE and in J | Lemma 6, items 6 and 7: two halves |
 | $\bar a,\bar b$ in SE | A-04 Lemma A: each block has exactly two points |
-| sp(h,m') in Q | A-04 Lemma A and Lemma 7: a point has exactly one split element per direction of its extent |
+| sp(h,m') in Q, where its value is used ($m'\ne\mathrm{sd}(X)$) | A-04 Lemma A, and (O$_{i-1}$) in Lemma 8 (a) for the stored sd: a point has exactly one split element per direction of its extent (corrected after the second audit, A1, A2) |
+| partner $h'=\mathrm{TheUnique}(\pi\setminus\{h\})$ in Q, for a pair $\pi\in X$ | Fact S(b): the two points of $\pi$ lie in distinct half blocks, so they are distinct (row added after the second audit, A2) |
 | comp(T,D) in J | A-04 Lemma B: a tuple has one point in each outside block; Fact S(a) and Lemma 6, item 3: dr∘pb identifies the direction |
 | prod(β,a,b) in J | A-04 Lemma A: the pair $\{a,b\}$ lies in a split element of exactly one of the two points |
 | nu(C) := TheUnique{J(C,m)}, M14 | A-04 Lemma B: all $J(C,m)$ are equal |
 | tau(TheUnique(C)) at leaves, M14 | Lemma 5: a subcube with empty free set has one vertex |
 | top subcube, M14 | Lemma 5: exactly one subcube has free set Dirs |
+
+**TheUnique of $\emptyset$ inside Cls, value discarded** (added after the second audit,
+A2).
+- Under BGS semantics every subterm has a value. The Boolean connectives are functions
+  of the values of their arguments, so no short-circuit is defined (§4.2, pp. 11–12,
+  reread in full text in this run).
+- In $\mathrm{Cls}(\beta,X)$ the term $\mathrm{Q}(X,\mathrm{sd}(Y))$ also has a value
+  when $\mathrm{sd}(Y)=\mathrm{sd}(X)=m$. Then $\mathrm{sp}(h,m)$ is TheUnique of
+  $\emptyset$: no split element of $h$ has direction $m$. For $d=1$, $h$ is an atom and
+  $\{Y'\in h:\dots\}=\emptyset$.
+- The value is $\emptyset$ (§4.2). It is discarded, because the conjunct
+  $\mathrm{sd}(Y)\ne\mathrm{sd}(X)$ is false.
+- Computed by the second audit, which evaluates every subterm of the guard of Cls: 1152,
+  6912 and 34560 such evaluations per run at $n=3,4,5$, with the same objects and output
+  (`checks/audit2_A-07_interpreter.log`, last column). It found no other TheUnique of a
+  non-singleton.
 
 **Theorem (derived).** Let $n\ge3$.
 - The program of this part, run on $(U,R)\cong\mathfrak G^t$ over $Q_n$ in the convention
@@ -520,9 +720,11 @@ it. The count is 0 in every run (§6).
   of BGS §5.1 (p. 17) that accepts $K_0$ and rejects $K_1$.
 - Hence $(K_0,K_1)$ is $\widetilde{\mathrm{CPTime}}$ separable.
 
-*Proof.* Lemmas 1 to 6 and Fact S give the preprocessing. Lemma 7 gives the objects, and
-Lemma 8 says every step fires. A-04 Lemma B at $C=V$ gives the output. §5.1 counts the
-steps and §5.2 the active objects. The full run halts within both bounds, so the run of
+*Proof.* Lemmas 1 to 6 and Fact S give the preprocessing. Lemma 7, proved with Lemma 8 by
+one induction on the step number, gives the objects, that every step is consistent and
+fires, and that the run halts at step $T$ (corrected after the second audit, A1). The run
+starts in M1 because M1 $=\emptyset$ (§1, A3). A-04 Lemma B at $C=V$ gives the output.
+§5.1 counts the steps and §5.2 the active objects. The full run halts within both bounds, so the run of
 $(\Pi,p,q)$ in the sense of BGS p. 17 is the full run. $\square$
 
 **Which parts are which.**
@@ -534,8 +736,8 @@ $(\Pi,p,q)$ in the sense of BGS p. 17 is the full run. $\square$
 | Lemmas 1 to 5 | added in A-07; A-07 audit 1: proofs complete, "may be ruled proved" |
 | Lemma 4, exact count | eccentricity sentence added after A-07 audit 1; derived |
 | Lemma 6 | proof written after A-07 audit 1 (D3); derived |
-| Lemma 7 | A-07 audit 1: correct given Lemmas A, B, with gap D2; the gap is closed by Lemma 8; derived |
-| Fact S, Lemma 8 | added after A-07 audit 1 (D2); derived |
+| Lemma 7 | A-07 audit 1: correct given Lemmas A, B, with gap D2; the gap is closed by Lemma 8. A-07 audit 2: complete given Lemmas A, B, but circular with Lemma 8 (A1). Restated after audit 2 as one induction on the step number, with a schedule of the run; derived |
+| Fact S, Lemma 8 | added after A-07 audit 1 (D2). A-07 audit 2: correct for every function and mode, circular citation of Lemma 7 (A1). Lemma 8 restated after audit 2 as the inductive step; derived |
 | Program text | A-07 audit 1: legal, no choice, no counting; derived |
 | Steps, active objects | A-07 audit 1: correct, recounted; derived (they rest on Lemmas 7 and 8); computed for $n=3..7$ |
 | Work under $W$ (§5.3) | rewritten after A-07 audit 1 (D1); derived; not part of the Theorem |
@@ -543,6 +745,10 @@ $(\Pi,p,q)$ in the sense of BGS p. 17 is the full run. $\square$
 ## 5. Bounds
 
 ### 5.1 Steps (derived; computed equal for $n=3,\dots,7$)
+
+The count starts at step 1 in M1, because the initial value of `mode` is $\emptyset$
+(BGS §4.3) and M1 $=\emptyset$ (§1; added after the second audit, A3). The step number of
+each phase is in the schedule of §4, before Lemma 7.
 
 | Modes | Steps |
 | --- | --- |
@@ -577,12 +783,17 @@ run, the active objects are:
 | subcubes | $3^n$ |
 | blocks | $n3^{n-1}$ |
 | half-block 2-sets $\mathrm{hv}$ | at most $n\cdot n3^{n-1}$ |
-| per block of dimension $d\ge1$: se, $2d$ split elements, $4d$ pairs of points, 2 points, pts | $7d+3$ |
+| per block of dimension $d\ge1$: se, $2d$ split elements, $4d$ pairs of points, 2 points, pts | $1+2d+4d+2+1=6d+4$ |
 | entries | $3^n$ |
-| non-leaf tuples | $\tfrac12(5^n-4^n-1)$, plus 1 if even |
+| non-leaf tuples | $\tfrac12(5^n-4^n-1)$; for even input the top entry adds the empty tuple, which is $0$, already counted among the constants |
+
+(Rows "per block" and "non-leaf tuples" corrected after the second audit, A5. The first
+version had $7d+3$, still an upper bound for $d\ge1$, and "plus 1 if even", which adds
+no object that is not already counted.)
 
 The table has 17 rows. Each row is at most $n^25^n$ for $n\ge3$, except the per-block
-row, which is at most $(7n+3)n3^{n-1}\le4n^23^n$. So the sum is at most $20n^25^n$.
+row, which is at most $(6n-2)n3^{n-1}\le4n^23^n$, since $d\le n-1$. So the sum is at
+most $20n^25^n$.
 
 Since $N^2\ge16^n/4$, we have $20n^25^n\le20N^2$ for $n\ge3$:
 - at $n=3$: $22500\le62720$;
@@ -698,8 +909,19 @@ Rerun after the first audit.
 
 **Comparison with the auditor's count.** The A-07 auditor counted 482/488, 2250/2258,
 10092/10102, 44400/44412 and 190838/190852 (even/odd) for $n=3..7$. Mine are smaller by
-exactly 2 in every case. The likely cause is the HF encoding of the 15 mode constants, which differs
-between the two state machines; this was not checked. The first version of the script
+exactly 2 in every case. The cause is the HF encoding of the 15 mode constants. The
+second audit checked it (its Evidence 7; corrected here after that audit, A4):
+- the script uses the von Neumann ordinals $0,\dots,14$; besides $0$ and $1$, they add the
+  13 objects $2,\dots,14$;
+- the first auditor used M1 $=0$ and the modes $\{\cdots\{1\}\cdots\}$ with $2$ to $15$
+  braces; besides $0$ and $1$, their transitive closures add the 15 objects $\{1\}$ to
+  the 15-fold $\{\cdots\{1\}\cdots\}$, among them $\{1\}$, which is no mode;
+- the second auditor's interpreter runs both encodings on the same inputs. It gives the
+  script's numbers with the first and the first auditor's with the second, for $n=3,4$
+  (`checks/audit2_A-07_interpreter.log`, columns active(vn) and active(chain)).
+
+Neither count is wrong; the count depends on the encoding by a constant. The first
+version of the script
 counted one more than the auditor, because it stored modes as strings and marked
 arguments of locations with value $\emptyset$.
 
@@ -719,6 +941,12 @@ Small cases decide nothing asymptotic.
 - The step count was checked at $n=3,\dots,7$ only. Its proof is the round argument of
   5.1.
 - Pago's convention (with the $e^0e^1$ edge) is not treated.
+- The schedule of the run, the induction hypothesis (C$_i$), (O$_i$), the restated
+  Lemmas 7 and 8 and the remark on TheUnique of $\emptyset$ were written after the second
+  audit (A1, A2) and are unaudited. The mode column of the schedule was compared by
+  hand with the expected trace in `checks/audit2_A-07_interpreter.py` (line 449), which
+  the second audit's runs matched for $n=3..7$. They agree step for step. No script was
+  rerun or changed in this correction.
 
 ## 8. Exact claim
 
@@ -752,7 +980,8 @@ Small cases decide nothing asymptotic.
 ## 9. Changes after the first audit
 
 Audit: `ledger/2026-12-07-A-07-auditor-1.md`. Lemma numbers 1 to 7 are unchanged; Fact S
-and Lemma 8 are new.
+and Lemma 8 were added after the first audit (wording corrected after the second audit,
+A7).
 
 - **D1 (work bound).** §5.3 rewritten.
   - The model bounds only steps and active objects (BGS p. 17), and BGS §5.2 Theorem
@@ -779,3 +1008,82 @@ and Lemma 8 are new.
 - **D8 (scope in A-04).** The Q4 sentence is limited to the convention of E1 and $n\ge3$.
 - **D9 (identifier).** doi 10.18154/RWTH-2023-08153, resolved and compared, is entered
   in A-04 §4 and §6.
+
+## 10. Changes after the second audit
+
+Audit: `ledger/2026-12-07-A-07-auditor-2.md` (pass, defects A1 to A8). Nothing else was
+changed. No script was changed or rerun. Lemma numbers are unchanged.
+
+- **A1 (circular citation of Lemmas 7 and 8).** §4, from "Lemmas 7 and 8: one induction
+  on the step number" to the end of "Proof of Lemma 7".
+  - Added: an opening paragraph; "Notation" ($L$, $t_0$, $T$, $S_i$, $\mathrm{Pt}$,
+    $\mathrm{Sp}$); the table "Schedule of the run"; "Round timing"; "The induction
+    hypothesis" (C$_i$), (O$_i$).
+  - Lemma 7: the statement is now (C$_i$) and (O$_i$) for all $i\le T$, with the former
+    statement as its particular cases. The former proof (Points, Entries, Every step
+    fires) is replaced by "Proof of Lemma 7", an induction on $i$ that applies Lemma 8 at
+    each step.
+  - Fact S: text unchanged; one closing sentence added (it does not use the run).
+  - Lemma 8: the statement is now the inductive step. Hypothesis (C$_{i-1}$),
+    (O$_{i-1}$); conclusion: the action at $S_{i-1}$ is the scheduled one and is
+    consistent. Its proof has two parts. Part (a) is written in this correction; it carries the former
+    Points and Entries arguments of Lemma 7, step by step. Part (b) is the former proof of
+    Lemma 8, with these changes:
+    - "Shape of a step", first item: "the rule is a conditional on `mode`, so …" replaced
+      by "Only the rule of one mode contributes, by (a)";
+    - "Distinct functions": the A6 correction (below);
+    - the three M13 items carry their step numbers; leaf branch: "By (a)" and "distinct
+      pairs are disjoint (Lemma 2)" added; other branch: "By (a),
+      SE$(\beta,m)=\mathrm{Sp}(\beta,m)$" added before Fact S(c), and the sentence
+      "Within one round, split elements of different blocks are distinct" removed (it
+      is implied by Fact S(c)); M13b: "By Lemma 7" replaced by "By (a)", and the last
+      item shortened to "written at step $t_0+1$, another step";
+    - "Updates that repeat a value" renamed "… a location", with "BGS §4.6";
+    - the last line now says that the action of step $i$ is consistent.
+  - Table "Uses of TheUnique", row sp: "Lemma 7" replaced by "(O$_{i-1}$) in Lemma 8 (a)".
+  - Theorem, proof: the second sentence restated; one sentence on M1 $=\emptyset$ added.
+  - Table "Which parts are which", rows "Lemma 7" and "Fact S, Lemma 8": audit 2 and the
+    restatement recorded.
+  - §5.1: one paragraph before the table, pointing to the schedule.
+  - §7: one bullet added (the restatement is unaudited).
+- **A2 (TheUnique).**
+  - §1, bullet "TheUnique": "applied only to sets proved to be singletons" replaced by
+    "applied to a set proved to be a singleton wherever its value is used"; one sentence
+    added on the discarded subterm.
+  - §4, table "Uses of TheUnique": row sp restricted to uses where the value is used; a
+    row for the partner $h'$ in Q added (Fact S(b)).
+  - §4, after the table: the remark "TheUnique of $\emptyset$ inside Cls, value
+    discarded", with the counts of the second audit.
+- **A3 (M1 $=\emptyset$).**
+  - §1, bullet "Modes": M1 $=\emptyset$ stated, with the reason (BGS §4.3, p. 12); the
+    encoding of the script stated (von Neumann ordinals). The example
+    "($0,1,\{1\},\dots$)" is removed, since it is not the script's encoding.
+  - §4, after the description of the rule: the paragraph "Initial condition".
+  - §4, schedule, row 1, and Lemma 8 (a), first item; "Proof of Lemma 7", case $i=0$.
+  - §4, Theorem, proof; §5.1, the paragraph before the table.
+- **A4 (difference of 2 in the active objects).** §6, paragraph "Comparison with the
+  auditor's count": "The likely cause … this was not checked" replaced by the cause, as
+  the second audit checked it.
+- **A5 (§5.2).** Row "per block": $7d+3$ replaced by $1+2d+4d+2+1=6d+4$. Row "non-leaf
+  tuples": "plus 1 if even" replaced by the remark that the empty tuple is $0$. A note
+  under the table. The sentence after it: $(7n+3)n3^{n-1}$ replaced by
+  $(6n-2)n3^{n-1}$; the bound $4n^23^n$ and the total $20n^25^n$ are unchanged.
+- **A6 (wording in §4).**
+  - Description of the rule: "Every do-forall ranges over a stored set" replaced by
+    "Every do-forall ranges over a term, as BGS §4.5 (p. 14) allows", with the list of
+    ranges that are not stored sets.
+  - Lemma 8 (b), "Distinct functions": "with two exceptions" and its two items replaced
+    by "Within one branch of every conditional, distinct update rules write distinct
+    dynamic functions; there are no exceptions", with the two places where one function
+    has rules in the two branches of one conditional (`mode` in M13a, nu in M14), and
+    the remark on `mode := Mk` after a do-forall on the same line. The audit's
+    suggested wording, "No mode has two update rules for one function", is not used,
+    because of these two places.
+- **A7 (the word "new").** §9, first paragraph: "Fact S and Lemma 8 are new" replaced by
+  "were added after the first audit". The earlier hand-in
+  `ledger/2026-12-07-A-07-builder-2.md` is a record and is not edited; its "derived, new"
+  means "added after the first audit".
+- **A8 (scope in A-04).** `notes/a/A-04-hypercube-dp.md`, paragraph "Outcome in one
+  paragraph", the sentence on Q4: now "it answers the E1 version of `STATE.md` Q4 …; the
+  literature's version, posed for Pago's structures with the $e^0e^1$ edge, is not
+  covered here or in A-07; it is the subject of A-10".
