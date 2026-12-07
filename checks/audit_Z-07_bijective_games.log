@@ -1,0 +1,29 @@
+(A) k = 2, C6 against 2C3
+  colour refinement signatures equal: True
+  direct C^2-equivalence certificate (atomic-type counts): True
+  ABD form, Duplicator wins with 2 pebble pairs: True
+  Hella BP^2_1 as printed, player II wins: False
+  Hella-syntax L^2(Q_1) triangle sentence: C6 = False  2C3 = True
+  k = 1 control: ABD True  Hella True
+  k = 3 control: ABD False  Hella False
+(B) k = 3, rook 4x4 against Shrikhande
+  SRG parameters rook: (16, {6}, {2}, {2})  Shrikhande: (16, {6}, {2}, {2})
+  contains K4: rook True  Shrikhande False
+  Hella-syntax L^3(Q_1) K4 sentence: rook True  Shrikhande False
+  direct C^3-equivalence certificate (3-type counts over each pair): True
+  direct C^2-equivalence certificate: True
+(C) all graphs on 5 vertices, k = 2
+  isomorphism types: 34
+  non-isomorphic pairs with equal colour refinement: 0
+  of these, ABD Duplicator wins (should be all, by C^2 = colour refinement): 0
+  of these, Hella BP^2_1 player II wins: 0
+  pairs where Hella II wins but ABD Duplicator loses (should be 0): 0
+(C) all graphs on 6 vertices, k = 2
+  isomorphism types: 156
+  non-isomorphic pairs with equal colour refinement: 4
+  of these, ABD Duplicator wins (should be all, by C^2 = colour refinement): 4
+  of these, Hella BP^2_1 player II wins: 0
+  pairs where Hella II wins but ABD Duplicator loses (should be 0): 0
+   example: edges [(0, 1), (0, 2), (1, 3), (2, 4), (3, 5), (4, 5)] vs [(0, 1), (0, 2), (1, 2), (3, 4), (3, 5), (4, 5)]  triangle sentence: False True
+   example: edges [(0, 1), (0, 2), (0, 3), (1, 4), (1, 5), (2, 4), (3, 5)] vs [(0, 1), (0, 2), (0, 3), (1, 2), (3, 4), (3, 5), (4, 5)]  triangle sentence: False True
+   example: edges [(0, 1), (0, 2), (0, 3), (1, 4), (1, 5), (2, 4), (2, 5), (3, 4)] vs [(0, 1), (0, 2), (0, 3), (1, 2), (1, 4), (3, 4), (3, 5), (4, 5)]  triangle sentence: False True
