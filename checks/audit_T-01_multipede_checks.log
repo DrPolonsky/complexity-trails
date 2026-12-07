@@ -1,0 +1,7 @@
+D. feet of one segment hyperedge: size 6 weight 4 ; dense (size <= 2*weight): True ; size <= 2*3: True
+A. sigma(M) != N in 0 cases (expected 0)
+B. B1_domain_{x}_closure = [3]
+B. B1_number_of_regular_extensions = 2
+B. B2_closure = [0, 1, 2]
+B. B2_number_of_regular_extensions = 1
+C. odd hypergraphs tested: 5 ; failures: 0 (expected 0)

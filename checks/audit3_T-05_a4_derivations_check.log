@@ -1,0 +1,17 @@
+Third audit of T-05: independent check of the two one-line derivations of (a4).
+n=1: 1 connected labelled graphs; im d = even-sum vectors; (a4) holds for every proper U; vertex-level holds for every odd c, v
+n=2: 1 connected labelled graphs; im d = even-sum vectors; (a4) holds for every proper U; vertex-level holds for every odd c, v
+n=3: 4 connected labelled graphs; im d = even-sum vectors; (a4) holds for every proper U; vertex-level holds for every odd c, v
+n=4: 38 connected labelled graphs; im d = even-sum vectors; (a4) holds for every proper U; vertex-level holds for every odd c, v
+n=5: 728 connected labelled graphs; im d = even-sum vectors; (a4) holds for every proper U; vertex-level holds for every odd c, v
+n=6: 26704 connected labelled graphs; im d = even-sum vectors; (a4) holds for every proper U; vertex-level holds for every odd c, v
+n=3 ('2conn', 'literal-2conn'): clause-level holds in 1, fails in 0
+n=3 ('conn-not-2conn', 'not-literal'): clause-level holds in 0, fails in 3
+n=4 ('2conn', 'literal-2conn'): clause-level holds in 1, fails in 0
+n=4 ('2conn', 'not-literal'): clause-level holds in 9, fails in 0
+n=4 ('conn-not-2conn', 'not-literal'): clause-level holds in 0, fails in 28
+n=5 ('2conn', 'literal-2conn'): clause-level holds in 26, fails in 0
+n=5 ('2conn', 'not-literal'): clause-level holds in 212, fails in 0
+n=5 ('conn-not-2conn', 'not-literal'): clause-level holds in 0, fails in 490
+C4: standard 2-connected: True ; literal (p. 6:5) 2-connected: False
+done

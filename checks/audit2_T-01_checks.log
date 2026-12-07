@@ -1,0 +1,4 @@
+P. odd hypergraphs: 40 ; failures: 0 (expected 0)
+Q. sigma(M) != N in 0 cases (expected 0)
+R. six feet over a segment hyperedge, weight != 4 in 0 cases (expected 0); readings agree for l<=2 in 60 cases, disagree in 0 (expected 0)
+S. formula/element pairs: 3153 ; failures: 0 (expected 0); variable names used after translation: 3 (<= 3)

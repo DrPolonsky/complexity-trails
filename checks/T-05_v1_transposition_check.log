@@ -1,0 +1,10 @@
+Example 4.7, g=0: sigma_g is an isomorphism M1->M2: True; x = indicator of {g} solves A'x=b': True
+Example 4.7, g=1: sigma_g is an isomorphism M1->M2: True; x = indicator of {g} solves A'x=b': True
+Example 4.7, g=2: sigma_g is an isomorphism M1->M2: True; x = indicator of {g} solves A'x=b': True
+Example 4.7, g=3: sigma_g is an isomorphism M1->M2: True; x = indicator of {g} solves A'x=b': True
+Example 4.7, g=4: sigma_g is an isomorphism M1->M2: True; x = indicator of {g} solves A'x=b': True
+Example 4.7, g=5: sigma_g is an isomorphism M1->M2: True; x = indicator of {g} solves A'x=b': True
+Example 4.7, g=6: sigma_g is an isomorphism M1->M2: True; x = indicator of {g} solves A'x=b': True
+Example 4.7, g=7: sigma_g is an isomorphism M1->M2: True; x = indicator of {g} solves A'x=b': True
+Example 4.7, g=8: sigma_g is an isomorphism M1->M2: True; x = indicator of {g} solves A'x=b': True
+random hypergraphs: 50; cases where sigma_g is not an isomorphism or indicator of {g} does not solve A'x=b': 0
