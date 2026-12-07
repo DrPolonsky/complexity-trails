@@ -311,8 +311,28 @@ above.
 - **Q6.** A conjectured table beyond $\mathbb F_2$ with audited marks per cell
   (`notes/t/T-06-table-beyond-F2.md`). Rank logic decides systems over a fixed group of
   squarefree exponent; the open case is $\mathbb Z_{p^e}$, $e\ge2$.
-- **E5, E6, E9.** Corrections stand after second audits (S-02, S-01) or are handed in
-  and unaudited (Z-06, for E9). They are not yet entered above.
+- **E8.** Splicing lemma. *Search and count:* if $A(C)\ne A(C')$, binary search over the splices $S_t$ returns
+  $t$ with $C(t)\ne C'(t)$ using $n+2$ calls of $A$, and $n+1$ calls when $A(C)\ne A(C')$ is given, not checked.
+  A written proof is in `notes/s/S-06-splicing-novelty.md` §3.1, steps 1–9, audited step by step in
+  `ledger/2026-12-07-S-06-auditor-2.md`. It is tested by `checks/audit_S-06_splice.py` (exhaustive for $n\le 3$,
+  sampled to $n=10$), `checks/S-06_specialization_check.py` and `checks/audit2_S-06_count.py`. Proved, by the
+  chair's ruling of 7 Dec on that audit. *Size bound* $\lvert S_t\rvert=\lvert C\rvert+\lvert C'\rvert+O(n)$,
+  and with it polynomial time: derived, not written out. *In print:* found in substance in the proof of Theorem 6.2
+  of Boyle, Chung, Pass, full version, ePrint 2013/650, §6.1, pp. 31–36. The TCC 2014 version, doi
+  10.1007/978-3-642-54242-8_3, pp. 66–69, has the overview only. The lemma follows by specialization: the
+  obfuscator is the identity and $A$ is deterministic and extensional, so advantages are exact, one path is
+  followed, and the bound on differing inputs is not used. Cite the argument, not Figure 2 or Lemma 6.3 as
+  printed: the printed indices need repair. *What the statement here adds:* the exact case on its own, for every
+  deterministic extensional functional with string values, with no bound on the number of differing points, one
+  path and an exact count of calls. An exact binary search over a chain of hybrids appears earlier, in automata
+  learning: Rivest, Schapire 1993, §4.5, doi 10.1006/inco.1993.1021.
+- **E5, E6.** Entered below as audited.
+- **E9.** Corrections are handed in and under a second audit (Z-06). Not yet entered.
+- **The open problem.** Two preprints of September 2026 with an organisation as author
+  (doi 10.83295/w6f2-js7n and a second of the next day), not refereed by people, claim a
+  problem in polynomial time that is not definable in choiceless polynomial time with
+  counting. By the chair's ruling they are recorded as claims and change no status
+  here. Issue A-13 reads the first in full against the scheme of A-04.
 
 Lessons paid for in block 2:
 
