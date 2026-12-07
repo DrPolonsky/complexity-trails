@@ -49,7 +49,7 @@ Every hand-in goes to `ledger/` in the format of `ledger/README.md`.
 
 | ID | Issue | The hand-in must contain | Needs | Status |
 | --- | --- | --- | --- | --- |
-| L-01 | Initialize the Lean project | Current Lean 4 and mathlib; a reading of Complexitylib's code and a decision on depending on it; a passing build | | running |
+| L-01 | Initialize the Lean project | Current Lean 4 and mathlib; a reading of Complexitylib's code and a decision on depending on it; a passing build | | handed-in |
 | L-02 | The graded interface L0 | A statement file: codes with cost, semantics, the record of a bridge | L-01 | open |
 | L-03 | Library step L1 | Statements for the boundary map, the cycle space, the CFI graph, the classification; then proofs | L-01, T-04 | open |
 | L-04 | Library step L2 | Statements for contexts, the solution functor, the no-selector lemma; then proofs | L-01, S-01 | open |
@@ -81,7 +81,7 @@ The first four runs are T-01, H-01, A-01 and Z-01.
 - **Role files.** `.claude/agents/` and `.gitignore` were missing from the bootstrap
   commit. They were restored unchanged from the kit archive on 7 Dec 2026.
 
-## Run log, block 1 (burst, planning budget 60 runs)
+## Run log, block 1 (burst; 60 runs planned, not a hard limit by the owner's word of 7 Dec)
 
 Builder, scout, formalizer and auditor runs count. Hand-ins are in `ledger/`.
 
@@ -101,4 +101,5 @@ Builder, scout, formalizer and auditor runs count. Hand-ins are in `ledger/`.
 | 12 | S-01 | builder | | running |
 | 13 | S-02 | scout | | running |
 | 14 | S-05 | builder | | running |
-| 15 | L-01 | formalizer | | running |
+| 15 | L-01 | formalizer | `2026-12-07-L-01-formalizer-1.md` | checked (build); audit pending |
+| 16 | L-01 | auditor | | running |
