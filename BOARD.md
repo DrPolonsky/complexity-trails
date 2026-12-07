@@ -273,3 +273,8 @@ resumed from their saved state at 01:42.
 | 98 | H-09 | auditor | `2026-12-07-H-09-auditor-1.md` | running |
 | 94 | A-08 | scout, fourth run (the two dissertations) | `2026-12-07-A-08-scout-4.md` | sourced: in the journal paper and the two dissertations no theorem covers unordered hypercubes (the degree condition fails; the others need a preorder in the input); nearest devices named with their differences; open problem stated there for general and for cubic graphs; two items seen in a listing and not opened. Audit running (run 100) |
 | 100 | A-08 | auditor, third audit (section 10) | `2026-12-07-A-08-auditor-3.md` | running |
+
+The usage window ran out at about 16:35, without a reading at 97 percent: the chair
+cannot see the meter, and this window had begun at 11:40. Runs 84, 85, 88, 91 and 95 to
+100 were cut off and resumed from their saved state at 16:42. A fresh window began at
+16:40; the chair counts runs from there.
