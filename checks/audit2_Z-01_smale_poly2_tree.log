@@ -1,0 +1,4 @@
+inputs tested: 200168; division by zero: 0
+worst error over all inputs, best matching of the two roots: 9.155e-16
+all within eps = 1e-06: True
+branch nodes in the tree: 1

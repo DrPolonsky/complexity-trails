@@ -1,0 +1,16 @@
+K4, Z_2: 56 equations; circulations 8 (expected |G|^(|E|-|V|+1) = 8); every circulation shift maps the equation set onto itself: True
+  Gaussian elimination over GF(2): 8 solutions, each checked
+  orbit of the base solution under the shifts: 8 distinct solutions; action free: True
+  orbit equals the full solution set (transitive): True
+K4, Z_3: 162 equations; circulations 27 (expected |G|^(|E|-|V|+1) = 27); every circulation shift maps the equation set onto itself: True
+  Gaussian elimination over GF(3): 27 solutions, each checked
+  orbit of the base solution under the shifts: 27 distinct solutions; action free: True
+  orbit equals the full solution set (transitive): True
+prism, Z_2: 84 equations; circulations 16 (expected |G|^(|E|-|V|+1) = 16); every circulation shift maps the equation set onto itself: True
+  Gaussian elimination over GF(2): 16 solutions, each checked
+  orbit of the base solution under the shifts: 16 distinct solutions; action free: True
+  orbit equals the full solution set (transitive): True
+prism, Z_3: 243 equations; circulations 81 (expected |G|^(|E|-|V|+1) = 81); every circulation shift maps the equation set onto itself: True
+  Gaussian elimination over GF(3): 81 solutions, each checked
+  orbit of the base solution under the shifts: 81 distinct solutions; action free: True
+  orbit equals the full solution set (transitive): True
