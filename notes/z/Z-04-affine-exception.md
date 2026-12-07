@@ -1,12 +1,16 @@
 # Z-04. The affine exception, and a test of T8
 
-Scout note, 7 Dec 2026, first run. Nothing here is audited. Marks used:
+Scout note, 7 Dec 2026. First run; reworked in a second run after the first audit
+(`ledger/2026-12-07-Z-04-auditor-1.md`, verdict fail). Nothing here is audited. The
+changes are listed in §10. Marks used:
 
 - **[S]** sourced: the statement was read in the full text of the source, page given.
 - **[S2]** sourced at second hand: a source read in full reports it; the primary source
   was not opened.
 - **[D]** derived here: the argument is given here; not audited.
 - **[C]** conjectured. **[O]** open.
+- **[U]** claimed in an unrefereed source; the source's own statement of its standing is
+  quoted where it gives one. Not a proved result for this note.
 
 Read depths per source are in §8. Steps taken on trust are in §9. Identifiers were
 resolved by `checks/Z-04_identifier_check.py` (log `checks/Z-04_identifier_check.log`):
@@ -15,32 +19,39 @@ title, first author and year match for every one.
 **The question.** In five settings a structural method fails on linear equations over a
 finite abelian group, while Gaussian elimination solves them. For each: the method, the
 statement of the failure, its source, and whether the hard instances are a twist in the
-sense of `STATE.md` E1, that is, two systems with the same matrix whose right-hand sides
-differ by a class in the cokernel that vanishes locally. Then the test of hypothesis T8.
+sense of `STATE.md` E1. Then the test of hypothesis T8.
 
-**What "twist" means below.** Any unsolvable system $Ax=b$ has $[b]\ne0$ in
-$\operatorname{coker}A$; that alone is empty. The twists of E1 carry two more features:
-(i) a solvable partner $Ax=b'$ with the same $A$; (ii) local triviality: on every small
-subsystem the two right-hand sides differ by a coboundary. Below, "twist: yes" means (i)
-and (ii) hold for the hard pair. "Narrow twist" means moreover that the cokernel is one
-copy of the group, $H^1\cong G$, as for CFI over a connected graph.
+**What "twist" means below (revised after audit defect 4).** In E1 a twist is a pair of
+structures built on one base from two charge vectors (or, for a linear system, two
+right-hand sides) whose difference is a non-zero class in a cokernel over a finite abelian
+group, and which agree on every small part (local triviality). For a linear system
+$Ax=b$ the first half is empty: every system has the solvable partner $Ax=0$, so "twist:
+yes" for a hard linear instance says only that it is unsolvable and locally consistent,
+which is what any hard instance for a local method must be. So in settings 1 to 4 the
+column "Twist" records two things only: the hard instances are linear systems over a
+finite abelian group (or CFI-type structures with charges), and whether the twist is
+*narrow*, that is, the cokernel is one copy of the group, $H^1\cong G$, as for CFI over a
+connected graph. The content of T8 is the first of these.
 
 ## 0. Summary
 
-| Setting | Method | Fails exactly when | Source of the failure | Twist |
+| Setting | Method | Fails when | Source of the failure | Twist |
 | --- | --- | --- | --- | --- |
-| FPC, $C^\omega_{\infty\omega}$ | $C^k$-invariance (bijective games) | the core pp-constructs $E_{G,3}$ or is of unary type | ABD Thm 10, p. 1672 [S]; ABD Cor. 23 [S, via S-02]; "exactly": [D] | yes, narrow ($a\in G$) |
-| Bounded width | $(k,l)$-consistency, Datalog | the core does not omit TCT types 1, 2; equivalently pp-constructs 3-LIN$(p)$ | Barto, Kozik 2014, Conj. 4.3 proved (p. 3:7, Thm 6.6 p. 3:10) [S]; BKW Thms 66, 67 (p. 31) [S] with [S2] for Feder, Vardi | yes, narrow (Tseitin over $G$) |
-| Resolution, bounded-depth Frege, PC over $\mathbb R$ | width; closure under pp-interpretations | the language has unbounded width, i.e. pp-interprets 3LIN$(G)$ | Atserias, Ochremiak, Thm 1 and Cor. 1 (pp. 3–4), Thm 11 (p. 47), Thm 12 (p. 48), Lemma 23 (p. 49) [S] | yes, narrow |
-| Sums of squares, Lasserre | level or degree | the language simulates $E_{G,3}$; equivalently the support violates the bounded width condition | Thapper, Živný Thm 2 (p. 12) [S]; base case Thm 3 (p. 14) [S2]; Atserias, Ochremiak Thm 10 (p. 46) [S] | yes, not narrow (random-like instances) |
-| Overlap gap | stability of algorithms | random $k$-XORSAT above the core threshold | Yung 2024, Thm 1 (p. 3), Lemma 2 (p. 11) [S]; Achlioptas, Molloy Thm 1 (p. 4) [S] | **no**: a kernel phenomenon |
+| FPC, $C^\omega_{\infty\omega}$ | $C^k$-invariance (bijective games) | exactly when the core pp-constructs equations over a non-trivial finite abelian group (finite templates) | ABD Thm 10, p. 1672 [S]; ABD Cor. 23 [S, via S-02]; "exactly": Bodirsky, Rydval Thm 1.1 (p. 3) [S, a compilation of cited results]; my derivation [D] | yes, narrow ($a\in G$) |
+| Bounded width | $(k,l)$-consistency, Datalog | exactly when the core does not omit TCT types 1, 2; equivalently pp-constructs 3-LIN$(p)$ | Barto, Kozik 2014, Conj. 4.3 proved (p. 3:7, Thm 6.6 p. 3:10) [S]; BKW Thms 66, 67 (p. 31) [S] with [S2] for Feder, Vardi | yes, narrow (Tseitin over $G$) |
+| Resolution, bounded-depth Frege, PC over $\mathbb R$ | width; closure under pp-interpretations | exactly when the language has unbounded width, i.e. pp-interprets 3LIN$(G)$ | Atserias, Ochremiak, Thm 1 and Cor. 1 (pp. 3–4), Thm 11 (p. 47), Thm 12 (p. 48), Lemma 23 (p. 49) [S] | yes, narrow |
+| Sums of squares, Lasserre | level or degree | exactly when the language simulates $E_{G,3}$; equivalently the support violates the bounded width condition | Thapper, Živný Thm 2 (p. 12) [S]; base case Thm 3 (p. 14) [S2]; Atserias, Ochremiak Thm 10 (p. 46) [S] | yes, not narrow (random-like instances) |
+| Overlap gap | stability of algorithms | one direction only, with conditions: every strictly $2\mu(k,r)$-free sequential local algorithm fails whp on random $k$-XORSAT, $k\ge3$, $r_{\mathrm{core}}(k)<r<r_{\mathrm{sat}}(k)$; applied to unit clause propagation ($k\ge9$) and exact-marginal rules ($k\ge13$). No converse is sourced | Yung 2024, Thms 1–3 (pp. 3–4), Lemma 2 (p. 11) [S]; Achlioptas, Molloy Thm 1 (p. 4) [S] | **no**: a kernel phenomenon |
 
-**T8 (§6).** Confirmed so far for decision problems and logics that contain FPC. Narrowed
-in four ways. The nearest candidate refuter is Rossman 2010, Theorem 6.1: a function
-problem in polynomial time (the set of hyperplanes of a vector space), proved not
-computable in CPT with counting, with no twist. The nearest decision case is Bodirsky and
-Rydval, Theorem 4.23: the template does not pp-construct equations over any abelian group,
-yet the proof interprets a twist over $\mathbb Z_2$.
+**T8 (§6).** T8 is in print in substance, for FPC: Bodirsky and Rydval (arXiv
+2002.09451v8, p. 2) and Pakusa's dissertation (p. 69) say it (§6.1). Confirmed so far for
+decision problems and logics that contain FPC; one narrowing (decision problems only) and
+three clarifications. The nearest decision candidate is the unrefereed OpenAI preprint of
+23 Sep 2026 (doi 10.83295/w6f2-js7n) [U]: a query in P claimed not definable in CPT with
+counting, whose hard structures have a non-abelian automorphism group; its hard pair is
+still a twist, a charge in $\mathbb F_3$, so it would not refute T8 if correct. The
+nearest refuter is Rossman 2010, Theorem 6.1, if function problems count: CPT with
+counting cannot construct the hyperplanes of a vector space, and there is no twist.
 
 ## 1. FPC and infinitary counting logic
 
@@ -56,6 +67,15 @@ pass; also S-02 §2.4, second audit pass]. The general form: ABD Theorem 22 (p. 
 Corollary 23: if $\mathrm{CSP}(B)$ is $C^\omega_{\infty\omega}$-definable, the
 variety of the algebra of the core of $B$ omits types 1 and 2 [S as read in S-02 §2.5; the
 repository record says the printed statement lacks the core hypothesis].
+
+**"Exactly": in print.** Bodirsky and Rydval, Theorem 1.1 (p. 3): for a finite structure
+$B$, $\mathrm{CSP}(B)$ is expressible in Datalog iff in FP iff in FPC iff $B$
+pp-constructs no equations over a non-trivial finite abelian group, iff over no
+$\mathbb Z_p$, iff it has weak near-unanimity polymorphisms of almost all arities [S, the
+statement; it is a compilation credited there to ABD, Barto–Kozik and others]. Datalog
+there means expressibility of the CSP's complement, as in Feder–Vardi (the paper's
+convention, not checked). My own derivation of the same, before I found this statement,
+follows.
 
 **"Exactly" [D].** For a core $B$ the following are equivalent.
 (a) $\mathrm{CSP}(B)$ is $C^\omega_{\infty\omega}$-definable.
@@ -211,10 +231,23 @@ p. 2: Gaussian elimination solves the systems, and MAX-XOR-SAT and nearest-solut
 NP-complete [S]. So the overlap gap, which rules out stable and local algorithms, holds
 for a problem in polynomial time.
 
+What is sourced is one direction, under Yung's conditions: $k\ge3$,
+$r_{\mathrm{core}}(k)<r<r_{\mathrm{sat}}(k)$, and a sequential local algorithm that is
+strictly $2\mu(k,r)$-free (Theorem 1); the freeness is verified only for unit clause
+propagation with $k\ge9$ (Theorem 2) and for exact-marginal rules with $k\ge13$
+(Theorem 3). Neither source states a converse. Yung says (p. 3) that the best known
+linear-time algorithm (Ibrahimi and others) succeeds whp below $r_{\mathrm{core}}$; that
+algorithm is not shown to be a sequential local algorithm of his class. So the first run's
+"fails exactly when" for this row is withdrawn (audit defect 3).
+
 Gamarnik's survey does not state this exception. Its only mention of random K-XOR
 (p. 19) is in the paragraph on weak clustering; its Table 1 (p. 20) lists no XOR model.
 `STATE.md` E9 attributes "blind to linear algebra" to Gamarnik 2021 and Bresler, Huang
-2022; the sources for it are Yung 2024 and Achlioptas, Molloy 2015.
+2022. Gamarnik does not state it (searched above). Bresler, Huang 2022 was not read by me;
+the audit's term search of it found no such statement. Sources found: Yung 2024 states
+the exception directly (Gaussian elimination, p. 2, with Theorem 1); Achlioptas, Molloy
+2015 give the solution geometry and the Gaussian elimination remark (p. 2, Theorem 1), not
+an algorithmic lower bound.
 
 **Twist: no [D].** The instances are satisfiable ($r<r_{\mathrm{sat}}$); Achlioptas and
 Molloy take $b=0$ without loss (p. 3). Two solutions differ by a vector of $\ker A$, so
@@ -237,18 +270,25 @@ undefinable there, with no twist.
 | 3 | Uncolored CFI | FPC | CFI query without colours | yes, $\mathbb Z_2$ | same graphs, colours forgotten | Chen, Flum, Liu 2025, abstract |
 | 4 | Hella's hierarchy | $L^\omega_{\infty\omega}(\mathbf Q_n)$ | Lemma 8.4 query | yes, $\mathbb Z_2$ | parity of $\lvert S\rvert$, Lemma 8.2 (p. 15) | Z-07 note (audited pass) |
 | 5 | Multipedes, Prop. U | $C^\omega_{\infty\omega}$ | solvability with at most one solution | yes, $\mathbb Z_2$, trivial kernel | feet systems, row 2 of E2 | Bodirsky, Rydval Prop. 4.21 (p. 31) [S]; T-02, T-03 |
-| 6 | Temporal CSP | FPC | $\mathrm{CSP}(\mathbb Q;X)$ | **yes**, $\mathbb Z_2$ | see below | Bodirsky, Rydval Thms 1.4, 1.5 (p. 4), 4.23 (pp. 32–33) [S] |
+| 6 | Temporal CSP | FPC | $\mathrm{CSP}(\mathbb Q;X)$ | **yes**, $\mathbb Z_2$, trivial kernel | see below; local triviality: Duplicator wins the existential $\ell$-pebble game on $A'_1$ and $E_{\mathbb Z_2,3}$ (proof of Prop. 4.21, p. 32) | Bodirsky, Rydval Thms 1.4, 1.5 (p. 4), 4.23 (pp. 32–33) [S] |
 | 7 | Grädel, Pakusa | $\mathrm{FPR}_\Omega$, $q\notin\Omega$ | CFI over $\mathbb F_q$ | yes, $\mathbb Z_q$ | T-06 §1 | T-06 (audited pass) |
 | 8 | Lichter | IFP + uniform rank | CFI over $\mathbb Z_{2^q}$ | yes, $\mathbb Z_{2^q}$ | pairs with $\sum g=\sum f+2^{q-1}$ | Thm 67 (p. 60), Thm 68 (pp. 60–61) [S statement; proof uses Lemma 58, not read]; T-06 §6 |
 | 9 | Dawar, Grädel, Lichter | invertible-map equivalence, all primes | CFI over $\mathbb Z_{2^i}$ | yes | as 8 | abstract (T-06) |
 | 10 | CFI over non-abelian groups | any logic | — | — | no lower bound found | §7 |
-| 11 | Bounded colour class size, non-abelian | FPC, rank | isomorphism | no non-abelian hard instances found | FPC bounds on this class are CFI (class size 4) | Hella p. 15 via Z-07; Lichter, Schweitzer 2020, abstract (positive result for dihedral classes in CPT) |
+| 11 | Bounded colour class size, non-abelian colour groups | FPC; CPT | isomorphism; a linear-consistency query | yes wherever a hard pair is given (rows 20, 21) | the refereed FPC bounds on this class are CFI (class size 4); the claimed CPT bounds with non-abelian colour groups (Liston, Thm 7) use a charge over $\mathbb F_2$: the non-abelian group is the colour group, not the coefficient group of the twist | Hella p. 15 via Z-07; Lichter, Schweitzer 2020, abstract (positive, dihedral classes in CPT); Liston 2026 [U] |
 | 12 | Rossman | CPT with counting | **function**: $V\mapsto H(V)$, hyperplanes | **no** | support obstruction under $\mathrm{GL}(V)$ | Thm 6.1, Prop. 6.2 (p. 12), Prop. 4.3 (p. 9) [S statements] |
 | 13 | Dahan 2026 | any logic for P | **function**: generating sets of accessible subgroups | no (as far as the abstract shows) | no symmetric generating set of polynomial size | arXiv 2609.00499, abstract only |
-| 14 | Blass, Gurevich, Shelah | CPT without counting | parity; bipartite perfect matching | no | support of sets under $\mathrm{Sym}(n)$ | Pago thesis Thm 3.2.2 (p. 49) [S2] |
+| 14 | Blass, Gurevich, Shelah | CPT without counting (not a logic containing FPC; outside T8) | parity; bipartite perfect matching | no | support of sets under $\mathrm{Sym}(n)$ | parity: Rossman 2010, Thm 3.3 (p. 7) and the Support Theorem 5.1 (§5), crediting Blass, Gurevich, Shelah [S, statements]; matching: Pago thesis Thm 3.2.2 (p. 49) [S2] |
 | 15 | Symmetric circuits and LPs | symmetric $\mathrm{MOD}_m$ circuits; symmetric extended formulations | AND; matching polytope | no | orbit and support counting | Pago 2026, abstract; Atserias, Dawar, Ochremiak 2019, abstract |
 | 16 | Overlap gap | sequential local algorithms | random $k$-XORSAT | no | kernel weight gap (§5) | Yung 2024 [S] |
 | 17 | Affine relaxations | $\mathbb Z$-affine $k$-consistency, BLP+AIP, CLAP | a Maltsev CSP; a coset-CSP over $S_{18}$ | yes, $\mathbb Z_2$ and $\mathbb Z_3$ | OR of two Tseitin systems | Lichter, Pago 2024, Thms 1.1–1.3 (pp. 2–3) [S statements] |
+| 18 | OpenAI, 23 Sep 2026 [U] | CPT with counting | consistency of a linear system over $\mathbb F_3$, 8 binary relations | **yes**, $\mathbb F_3$, narrow | charges $b^0=0$, $b^1=1_{v^*}$ on the box grid; Prop. 5 (p. 9): $Q(A_b)$ implies $\sum_v b_v=0$ in $\mathbb F_3$, so the invariant is $\sum b\in\operatorname{coker}\partial\cong\mathbb F_3$; local triviality: "a charge discrepancy can be moved along paths" (p. 6; §4.3). The automorphism group $H$ is non-abelian, a central extension with centre $K=\ker\partial$ (§3.1); it enters only the support argument | doi 10.83295/w6f2-js7n; Thm 1, Prop. 2, Cor. 3 (p. 3), §1.4 (pp. 5–6), Prop. 5 (p. 9), §3.1 and Lemma 6 (pp. 10–11) [U; statements read] |
+| 19 | OpenAI, 24 Sep 2026 [U] | CPT with counting against CPT+WSC | a query definable with one WSC operator | **yes**, $\mathbb F_3$ | the same charged grids: total divergence 0 and 1 (proof strategy, p. 3); "total charges in $\mathbb F_3$ are respectively 0 and 1" (§3, p. 8) | no DOI found; same repository and commit as row 18 (`preprints/Witnessed-symmetric-choice-...-September-24-2026/paper.pdf`, SHA-256 `d648a0d8…db9f`); Thm 1.1 (p. 2), pp. 1–4, p. 8 [U; statements read] |
+| 20 | Liston, 7 Nov 2026, Thms 1, 6 [U] | CPT; Thm 1 also CPT with every finite-field linear-algebraic operator | a query on connected graphs of maximum degree three | **yes**: Thm 6 over $\mathbb F_2$ (charges 0, 1); Thm 1 over $\mathbb Z/2^{2e}$ (charges $0$, $2^{2e-1}$) | the witnesses are the charged Heisenberg grids of row 18, encoded into subcubic graphs (§3.1, p. 14); the Thm 1 twist is an element of order 2 in $2\operatorname{coker}$, as in row 8 | doi 10.5281/zenodo.24048227; Thm 1 (pp. 7–8), Thm 6 (p. 11), §3.1 (pp. 13–14) [U] |
+| 21 | Liston, Thm 7 [U] | CPT | a query on structures with colour classes of size $\le2^{29}$ whose colour groups are 2-groups of class $\le2$, exponent dividing 4 | **yes**, $\mathbb F_2$ | charged grids over $\mathbb F_2$ (§3.1); the colour groups are non-abelian Heisenberg-type groups acting regularly; the query is definable with rank over $\mathbb F_2$ | Thm 7 and Cor. 7.1 (pp. 11–12) [U] |
+| 22 | Liston, citing his own deposit [Lis26c, Thm B] [U] | CPT | colour classes with minimal non-abelian $p$-groups (e.g. $D_8$, $Q_8$), arity 8 | not determined | the cited deposit was not opened | Cor. 7.1 discussion (p. 12) [U; a citation only] |
+| 23 | Lichter, arXiv 2210.07869v8 | IFPC+WSC (contains FPC) | isomorphism of asymmetric structures combining CFI graphs and multipedes; Thm 1.3, a CFI query | yes, $\mathbb Z_2$ | CFI and multipede twists; asymmetric structures make WSC useless, so IFPC+WSC $=$ IFPC on them (pp. 4–5) | Thms 1.1–1.3 (p. 4), pp. 4–5 [S statements; §7 not read] |
+| 24 | Gkantzounis, arXiv 2611.26672v1 | cohomological $k$-equivalence (an equivalence, not a logic containing FPC; outside T8) | isomorphism of a pair of graphs | not a twisted pair in the sense above | non-isomorphism couples a non-zero cokernel class over $\mathbb F_3$ (admitting only even permutations of an index set) with an $\mathbb F_2$ part admitting only odd ones; the pair is separated in polynomial time by an invariant combining both (abstract) | abstract and §1 (pp. 1–2) [S, preprint] |
 
 **Row 6 in detail.** Bodirsky and Rydval, Theorem 1.5 (p. 4): $\mathrm{CSP}(\mathbb Q;X)$,
 with $X=\{(x,y,z): x=y<z\vee x=z<y\vee y=z<x\}$, is not expressible in FPC, but
@@ -279,48 +319,115 @@ the support size of the output under $\mathrm{GL}(V)$; the input is an abelian g
 no cokernel class and no pair of instances occurs. Pago's thesis (§3.2.2, pp. 49–51)
 lists this as one of three support–orbit arguments in the literature. The other two are
 the parity result for CPT without counting and the support bound of Dawar, Richerby and
-Rossman for CFI, which is not a non-definability result. So Rossman's is the only proved
-non-definability for CPT with counting, and it is for a function problem [S2 for the
-list].
+Rossman for CFI, which is not a non-definability result. So, in the refereed literature
+read here, Rossman's is the only non-definability result for CPT with counting, and it is
+for a function problem [S2 for the list]. Since September 2026 unrefereed preprints claim
+decision problems in P that CPT with counting does not define (rows 18 to 21); each of
+their hard pairs is a twist over an abelian group.
 
-**Verdict: confirmed so far, and narrowed.** No decision problem in P was found that is
-proved undefinable in a logic containing FPC without a twist over a finite abelian group
-in its hard instances. The search was not exhaustive (§7). Four narrowings are forced by
-the evidence.
+### 6.1 T8 is in print in substance (rule 6)
 
-1. *Counting is required.* For logics without counting the hypothesis fails at once: CPT
-   without counting does not define parity (row 14), with no twist. "Its extensions" must
-   mean logics that contain FPC.
-2. *Decision problems only.* Rossman's Theorem 6.1 (row 12) is a proved bound for CPT
+- **Bodirsky and Rydval, arXiv 2002.09451v8, p. 2:** "all known decision problems for
+  finite structures that provably separate FPC from Ptime are at least as hard as
+  deciding solvability of systems of equations over a fixed non-trivial finite Abelian
+  group", citing Pakusa's dissertation [their 56] [S].
+- **Pakusa, dissertation 2015, p. 69 (opening of Chapter 4):** "most of the known
+  examples which separate FPC from Ptime, like (variants of) the CFI-construction or the
+  construction of multipedes, reduce to solving linear equation systems over finite
+  fields"; p. 73 (§4.1) says the same for the examples separating rank logic from FPC [S].
+  The opening of Chapter 5 (p. 113) adds that CFI isomorphism can be rephrased as a cyclic
+  linear equation system over $\mathbb Z_2$, so solvability of such systems is not
+  FPC-definable [S]. (The audit placed the "most known examples" sentence at the opening
+  of Chapter 5; in the copy held it opens Chapter 4.)
+- Pakusa, p. 67 (end of Chapter 3): solvability over every non-abelian group is
+  NP-complete, and "it would be very interesting to prove a separation from, say rank
+  logic, without using any complexity theoretic assumptions" [S]. So the non-abelian case
+  was named as open in print in 2015.
+
+**How T8 differs from these.** (1) Both are stated for FPC (Pakusa also for rank logic);
+T8 also speaks of extensions of FPC. (2) They speak of reductions ("at least as hard",
+"reduce to"); T8 speaks of the hard instances ("interprets a twist"). (3) Pakusa says
+"most" and "finite fields"; T8 says "every" and "abelian group". So T8 as a hypothesis is
+in print in substance; what this note adds is the test against the later literature and
+the distinction (2).
+
+**The tension that clarification 3 is about.** Bodirsky and Rydval's own p. 4: there is a
+straightforward FP-reduction from 3-Ord-Xor-Sat (equivalent to $\mathrm{CSP}(\mathbb
+Q;X)$, Prop. 4.12) to satisfiability of mod-2 equations, but "it is unclear whether there
+exists an FP-reduction in the opposite direction"; their inexpressibility proof uses a
+Datalog-reduction only from mod-2 systems "which have at most one solution" [S]. So for
+their own FPC separator, Theorem 4.23, being "at least as hard as deciding solvability of
+systems of equations over a fixed non-trivial finite Abelian group" is not shown: only the
+restriction to systems with at most one solution is reduced to it. Read literally, their
+p. 2 sentence is not established for their Theorem 4.23. Read at the level of instances,
+it holds: the hard pair of Prop. 4.21 is a twist over $\mathbb Z_2$ with trivial kernel.
+This is why T8 must speak of the hard instances, not of reductions of the full problem.
+
+### 6.2 Verdict
+
+**Confirmed so far, with one narrowing and three clarifications.** No decision problem in
+P was found that is proved, or claimed, undefinable in a logic containing FPC without a
+twist over a finite abelian group in its hard instances. This includes the unrefereed
+claims of 2026 (rows 18 to 21; row 22 not determined). The search was not
+exhaustive (§7).
+
+**The narrowing.**
+
+1. *Decision problems only.* Rossman's Theorem 6.1 (row 12) is a proved bound for CPT
    with counting, for a function problem in polynomial time, with no twist. If function
    problems count as "a problem in polynomial time", **T8 as worded is refuted** by it.
    Row 13 points the same way, read from an abstract only.
-3. *"Interprets a twist" is about instances, not about the template.* Row 6: the
-   template pp-constructs no abelian equations, yet the hard pair is a $\mathbb Z_2$ twist
-   reached by a Datalog-style reduction. A version of T8 stated through pp-constructions
-   would be false.
-4. *The twist may sit deep.* Row 8: Lichter's hidden twist is $2^{q-1}$, an element of
-   order 2 lying in $2\operatorname{coker}$ (T-06 §0). A twist "over an abelian group"
-   must allow cyclic groups of prime-power order and depth in the filtration
-   $p^d\operatorname{coker}$, not only $\mathbb F_p$-spaces.
 
-For CPT the hypothesis is vacuous: no decision problem in P is known to be undefinable in
-CPT (Pago thesis §3.2.2 [S2]; Q4 is open).
+**The clarifications** (they do not restrict T8 as worded; audit defect 6).
 
-**The wording I would give T8.**
+2. *Scope.* "FPC and its extensions" means logics that contain FPC. CPT without counting
+   (row 14) was never in scope; that it fails on parity with no twist says nothing about
+   T8.
+3. *Instances, not templates or reductions.* Row 6 and §6.1: the template pp-constructs no
+   abelian equations, and no reduction from full abelian-equation solvability is known; the
+   hard pair is still a $\mathbb Z_2$ twist. A version of T8 stated through
+   pp-constructions or through reductions of the full problem would be false or unproved.
+4. *"Abelian group" includes cyclic groups of prime-power order, and the twist may sit
+   deep.* Row 8 (and row 20, Thm 1): the hidden twist is $2^{q-1}$, an element of order 2
+   in $2\operatorname{coker}$ (T-06 §0). $\mathbb Z_{2^q}$ is abelian, so this restricts
+   nothing; it says which twists occur.
 
-> **T8 (narrowed).** Let $L$ be a logic that contains FPC (rank logics, CPT with
-> counting, $C^\omega_{\infty\omega}$, $L^\omega_{\infty\omega}(\mathbf Q_n)$). Every
-> proof in the literature that a Boolean query in polynomial time is not definable in $L$
-> exhibits, through an interpretation or reduction used in the proof, pairs of linear
-> systems over a finite abelian group with the same matrix whose right-hand sides differ by
-> a cokernel class that vanishes on every small subsystem. *Refuted by:* such a proof for a
-> Boolean query whose hard pairs admit no such interpretation. *Known boundary:* the
-> hypothesis fails for function problems (Rossman 2010, Thm 6.1) and for logics without
-> counting (Blass, Gurevich, Shelah).
+**On CPT (rewritten after audit defect 1).** In the refereed literature read here no
+decision problem in P is proved undefinable in CPT with counting (Pago 2023, §3.2.2
+[S2]; Q4 is open). Unrefereed preprints and deposits of September to November 2026 claim
+such problems (rows 18 to 21). The first two are by OpenAI as an organisation, "preprint"
+by record type, not refereed; the Liston deposit states on p. 1 that "The proofs in this
+deposit were produced by AI models", that some records were audited by AI referees, and
+"There has been no human refereeing yet, and there is no machine-checked formal proof"
+[U]. Every hard pair given in them is a twist over an abelian group ($\mathbb F_3$,
+$\mathbb F_2$, $\mathbb Z/2^{2e}$), with a non-abelian automorphism group used in the
+support argument. If correct, they would make T8 non-vacuous for CPT and would confirm it.
+Whether such claims count as "proved bounds" is for the chair and the owner.
 
-Status of this wording: conjectured, with the evidence of the table. It is a statement
-about the literature as surveyed here, not a theorem.
+**On non-abelian colour groups (rewritten after audit defect 1).** Liston's Theorem 7
+[U] claims a CPT failure on bounded colour classes whose colour groups are non-abelian
+2-groups of class at most two. Its hard pair is a charge over $\mathbb F_2$. A non-abelian
+group appears as the automorphism group of the colour classes, not as the coefficient
+group of the twist. No source read gives a hard pair whose twist lives in a non-abelian
+group; Pakusa (p. 67) names such a separation as a wish. Liston's cited Theorem B for
+$D_8$, $Q_8$ (row 22) was not opened.
+
+### 6.3 The wording I propose for T8 in the charter
+
+Not edited into `CHARTER.md`; proposed for the themes memo and the owner.
+
+> | T8 | Every proved bound for a **decision problem** against FPC or a logic containing
+> it, inside polynomial time, interprets a twist over a finite abelian group: two
+> structures on one base whose charges (or right-hand sides) differ by a non-zero
+> cokernel class that is trivial on every small part. (In print in substance for FPC:
+> Bodirsky–Rydval, arXiv 2002.09451v8, p. 2; Pakusa 2015, p. 69.) | A decision problem in
+> polynomial time, proved undefinable in a logic containing FPC, whose hard pairs
+> interpret no such twist. Function problems are outside: Rossman 2010, Thm 6.1, is a
+> bound for CPT with counting with no twist |
+
+Status: conjectured, with the evidence of the table. It is a statement about the
+literature as surveyed here, not a theorem. "Interprets" is meant at the level of the
+instances used in the proof (clarification 3).
 
 ## 7. Search record
 
@@ -348,7 +455,21 @@ Term searches in held full texts for "non-abelian", "nonabelian", "non-Abelian",
 classes; no lower bound), Pago 2024, Dawar–Grädel–Pakusa 2019, Lichter 2021,
 Bodirsky–Rydval: no lower bound over a non-abelian group.
 
-How the nearest sources differ from a refuter: Brachter–Schweitzer and Lichter–Pago build
+**Second run (rework).** No further web search. The audit's nine searches found four sources
+this note had missed (rows 18–21, 23). I read their statements (read depth in §8) and the
+repository record `notes/a/A-08-novelty-search.md` §2.8, which had recorded the first
+OpenAI preprint and the Liston deposit before the first run of this note: the first run
+should have checked the repository's own record. Term searches in held texts this run:
+Pakusa's dissertation for "non-Abelian", "all known", "most of the known", "reduce to"
+(pp. 67, 69, 73 found); Bodirsky–Rydval v8 pp. 2–4 read in full; the two OpenAI
+preprints, the Liston deposit and Lichter 2210.07869 for "charge", "twist", "non-abelian",
+"nonabelian", "multipede".
+
+How the nearest sources differ from a refuter: the OpenAI preprints and the Liston deposit
+[U] give decision problems in P with claimed CPT lower bounds and non-abelian automorphism
+or colour groups, but their hard pairs are charges over $\mathbb F_3$, $\mathbb F_2$ or
+$\mathbb Z/2^{2e}$. Gkantzounis couples an $\mathbb F_3$ cokernel class with a sign, but for
+an equivalence relation, not a logic containing FPC. Brachter–Schweitzer and Lichter–Pago build
 non-abelian objects (groups; a coset-CSP over $S_{18}$) whose hardness is inherited from
 abelian CFI or Tseitin twists, and neither is an FPC bound for a problem in P. Rossman and
 Dahan are bounds without twist, for function problems. Bodirsky–Rydval is a decision bound
@@ -383,18 +504,29 @@ PDF copies saved this run in `sources/pdf/` are marked (copy saved).
 | Pago 2026, *Optimal lower bounds for symmetric modular circuits* | arXiv 2604.04760v2 (resolved this run) | held PDF | abstract only |
 | Atserias, Dawar, Ochremiak 2019, *On the power of symmetric linear programs* | arXiv 1901.07825v1 (resolved this run) | held PDF | abstract only |
 | Ó Conghaile 2022 | arXiv 2206.15253 | held PDF | abstract only |
-| Gaevoy 2026, Dawar–Grädel–Kullmann–Pago 2025 | doi 10.4230/LIPIcs.MFCS.2026.97 as printed (not resolved); arXiv 2504.16820v1 (resolved) | held PDFs | abstracts only |
+| Gaevoy 2026, Dawar–Grädel–Kullmann–Pago 2025 | doi 10.4230/LIPIcs.MFCS.2026.97 (resolved in the second run); arXiv 2504.16820v1 (resolved) | held PDFs | abstracts only |
+| *Second run:* OpenAI, *Choiceless polynomial time with counting does not capture polynomial time*, 23 Sep 2026 | doi 10.83295/w6f2-js7n (DataCite: preprint, publisher Valency) | `paper.pdf` of commit `adc7f12…` of the repository linked from the DOI, SHA-256 `3e16a83b…f10f` (same as the audit's); copy saved as `sources/pdf/OpenAI-2026-CPT-with-counting-does-not-capture-P-preprint-doi10.83295-w6f2-js7n.pdf` | statements: abstract, §1 (pp. 1–6), Prop. 5 (p. 9), §3.1 and Lemma 6 (pp. 10–11). Proofs not read. Unrefereed [U]. The DOI record lists Lean files as supplements; not examined |
+| *Second run:* OpenAI, *Witnessed symmetric choice is strictly stronger than choiceless polynomial time with counting*, 24 Sep 2026 | no DOI found; same repository and commit | SHA-256 `d648a0d8…db9f` (same as the audit's); copy saved as `sources/pdf/OpenAI-2026-witnessed-symmetric-choice-stronger-than-CPT-preprint.pdf` | statements: abstract, §1 (pp. 1–3), p. 8. Unrefereed [U] |
+| *Second run:* Liston, *Choiceless polynomial time on graphs of maximum degree three*, version 1, 7 Nov 2026 | doi 10.5281/zenodo.24048227 (DataCite) | held, `sources/pdf/Liston-2026-CPT-max-degree-three-towers.pdf` | statements: p. 1 (provenance and status), abstract (pp. 1–2), Thm 1 (pp. 7–8), Thms 5–7 and Cor. 7.1 (pp. 10–12), §3.1 (pp. 13–14). States that its proofs were produced by AI models and not refereed by humans [U] |
+| *Second run:* Lichter, *Witnessed symmetric choice and interpretations in fixed-point logic with counting* | arXiv 2210.07869v8 | held, v8 of 13 Apr 2026 | abstract and §1 (pp. 1–5): Thms 1.1–1.3 (p. 4); §7 not read |
+| *Second run:* Gkantzounis, *Cohomological k-equivalence does not capture graph isomorphism* | arXiv 2611.26672v1 | held | abstract and §1 (pp. 1–2) |
+| *Second run:* Bodirsky, Rydval, again | arXiv 2002.09451v8 | as above | added: pp. 2–3 (the sentence on all known FPC separations; Thm 1.1) and p. 4 (the reduction remark) in full |
+| *Second run:* Pakusa, *Linear equation systems and the search for a logical characterisation of polynomial time*, dissertation, RWTH Aachen 2015 | no DOI resolved (title page checked in T-06) | held, `...-Pakusa16.pdf`; printed page numbers | pp. 67, 69, 73 and the opening of Chapter 5 (pp. 113–114), in full |
+| *Second run:* Rossman 2010, again | as above | as above | added: Thm 3.3 (p. 7) and the Support Theorem 5.1 (§5), statements |
 
 **Not opened (for the owner).** Feder, Vardi 1998 (SIAM J. Comput.; the primary source
 that 3-LIN$(p)$ lacks bounded width). Larose, Zádori 2007. Chan 2016 (J. ACM; Theorem G.8),
 Tulsiani 2009, Schoenebeck 2008, Grigoriev 2001 (the SoS base case). Torán 2013 (CFI
 formulas in resolution). Mézard, Montanari 2009 (OGP of the XORSAT core). Lichter's
 dissertation (TU Darmstadt; the repository refused automated access). None was searched
-for an open copy in this run except Lichter's dissertation.
+for an open copy in this run except Lichter's dissertation. *Second run:* Liston's
+"A-group dichotomy" deposit [Lis26c] (cited for Theorem B, minimal non-abelian
+$p$-groups) was not searched for or opened.
 
 ## 9. Not verified
 
-- §1, "exactly": derived from four statements, two of them read only in a survey or in
+- §1, "exactly": stated in print as Bodirsky–Rydval Thm 1.1 (a compilation; second
+  run). My own derivation uses four statements, two of them read only in a survey or in
   S-02; that Taylor algebras omit type 1 is not read. The printed ABD Theorem 22 lacks a
   core hypothesis (repository record).
 - §2: the primary proofs that 3-LIN$(p)$ lacks bounded width (Feder, Vardi) and of the
@@ -412,3 +544,34 @@ for an open copy in this run except Lichter's dissertation.
 - §6, rows 3, 9, 13, 15: abstracts only.
 - §7: five web searches and term searches in held texts; not a systematic literature
   search. A source with an FPC or rank-logic bound over a non-abelian twist may exist.
+- *Second run.* Rows 18–22: the OpenAI preprints and the Liston deposit are unrefereed;
+  only their statements were read; their proofs and their correctness are not assessed
+  (another scout reads the first preprint in full under A-13). Row 22 rests on a deposit
+  not opened. Row 23: Lichter's §7 not read. Row 24: abstract and introduction only.
+- *Second run.* "Twist: yes" for rows 18–21 rests on the stated invariant (total charge)
+  and the stated charge-moving step; that the isomorphism type of the structures depends
+  only on the total charge is not stated in what I read, and is not needed for T8.
+- *Second run.* Bodirsky–Rydval Thm 1.1 is a compilation of cited results; its
+  convention for "Datalog" was not checked against the paper's §2.4.
+
+## 10. Changes after the first audit
+
+Audit: `ledger/2026-12-07-Z-04-auditor-1.md` (fail; three major, eight minor defects).
+
+| Defect | Where | Change |
+| --- | --- | --- |
+| 1 (major) | §0, §6 table, §6 row 12, §6.2, §7 | Rows 18–23 added: the two OpenAI preprints [U], the Liston deposit (Thms 1, 6, 7 and the cited Thm B) [U], Lichter 2210.07869. Each with its standing and its twist: rows 18–21 and 23 are twists over an abelian group ($\mathbb F_3$; $\mathbb F_3$; $\mathbb F_2$ and $\mathbb Z/2^{2e}$; $\mathbb F_2$; $\mathbb Z_2$); row 22 is not determined. The audit's reading of the first preprint is confirmed: a charge in $\mathbb F_3$ (Prop. 5, p. 9). The three false sentences are rewritten: "the only proved non-definability for CPT with counting" (now: the only one in the refereed literature read, with the 2026 claims named); "for CPT the hypothesis is vacuous" (now: no refereed decision bound; unrefereed claims exist and fit T8); row 11 "no non-abelian hard instances found" (now: non-abelian colour groups occur in Liston's claimed bound, but the twist is over $\mathbb F_2$). Row 24 (Gkantzounis) added from the audit's list |
+| 2 (major) | §0, added §6.1 | The printed form of T8 cited: Bodirsky–Rydval v8 p. 2; Pakusa pp. 67, 69, 73, 113. Rule 6: T8 is in print in substance. The tension with Bodirsky–Rydval p. 4 drawn: for their own Theorem 4.23 the "at least as hard" reading is not shown. The "most known examples" sentence is at the opening of Chapter 4 (p. 69), not Chapter 5, in the copy held |
+| 3 (major) | §0 table, §5 | "Fails exactly when" for the overlap gap replaced by the one-directional statement with Yung's conditions; the converse is not sourced. Rows 1–4 keep "exactly", each with its two-sided source; row 1 now also cites Bodirsky–Rydval Thm 1.1 (p. 3) |
+| 4 | twist paragraph | Criterion (i) declared vacuous for linear systems; the column now records only "linear systems over an abelian group" and narrowness |
+| 5 | §6 row 6; B-021 | Local triviality cited: Duplicator's existential $\ell$-pebble game strategy (proof of Prop. 4.21, p. 32) |
+| 6 | §6.2; hand-in | "Four narrowings" replaced by one narrowing (decision problems) and three clarifications. The "known boundary: logics without counting" removed from the wording |
+| 7 | §5 | E9: "sources found:" wording; Bresler–Huang marked not read by me; the follow-up names both Gamarnik and Bresler–Huang |
+| 8 | B-022 | Unique-witness test: T3 does not apply; a function problem has no witnesses (read against the reworded T3 on `main`) |
+| 9 | B-020 | Oracle test: one answer, "not applicable, because …" |
+| 10 | §6 row 14 | Parity cited first hand: Rossman Thm 3.3 (p. 7), Thm 5.1 |
+| 11 | §8 | Gaevoy DOI resolved (`checks/Z-04_identifier_check.log`) |
+
+Also changed: the T8 wording (§6.3) now speaks of charges on one base, as in E1, so that
+CFI-type structures (rows 2, 18–21) and linear systems are both covered; the identifier
+script now resolves five DataCite DOIs and retries once on failure.
