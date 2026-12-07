@@ -1,0 +1,9 @@
+P4           n=  4 m=  3  flips per T: all        labellings per T: all       T tested: 3 (8 for Lemma 12)  failures=0
+C5           n=  5 m=  5  flips per T: all        labellings per T: all       T tested: 3 (8 for Lemma 12)  failures=0
+K4           n=  4 m=  6  flips per T: all        labellings per T: all       T tested: 3 (8 for Lemma 12)  failures=0
+K5           n=  5 m= 10  flips per T: 512 random labellings per T: 64 random T tested: 3 (8 for Lemma 12)  failures=0
+Q3           n=  8 m= 12  flips per T: 512 random labellings per T: 64 random T tested: 3 (8 for Lemma 12)  failures=0
+Petersen     n= 10 m= 15  flips per T: 512 random labellings per T: 64 random T tested: 3 (8 for Lemma 12)  failures=0
+Q4           n= 16 m= 32  flips per T: 512 random labellings per T: 64 random T tested: 3 (8 for Lemma 12)  failures=0
+TOTAL failures: 0
+objects interned: 1408
