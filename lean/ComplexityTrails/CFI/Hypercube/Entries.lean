@@ -4,6 +4,7 @@ Issue L-06. Released under the Apache License 2.0; see `lean/LICENSE`.
 module
 
 public import ComplexityTrails.CFI.Hypercube.Points
+public import ComplexityTrails.CFI.Hypercube.Aut
 
 /-!
 # The table over subcubes, the join, and the read-out (note A-04, part 3.2, Lemma B)
@@ -47,7 +48,8 @@ $\{q_j : j \in O(C)\}$ with $q_j$ a point of the block $E_j(C)$.
   of "no order and no choice".
 * `image_input_self`: such a bijection maps the input to itself.
 * `exists_eq_flipAtom_comp_cubeAut` ($n \ge 3$; from note part 1, not audited under A-04):
-  every bijection of the atoms that maps the input to itself is of that form.
+  every bijection of the atoms that maps the input to itself is of that form. Proved at stage
+  L-07 from `input_aut_eq_flipAtom_comp_cubeAut` (`Aut.lean`).
 * `entry_family_invariant_of_input` ($n \ge 3$): invariance under every automorphism of the
   input.
 
@@ -74,10 +76,10 @@ of Team A, read in full.
 ## Status
 
 Issue L-06. Statements reviewed (`ledger/2026-12-07-L-06-auditor-1.md`, pass). Proof stage,
-run 3: every statement of this file has a proof except `exists_eq_flipAtom_comp_cubeAut`
-(`sorry`); `entry_family_invariant_of_input` is proved from it and so still depends on
-`sorryAx`. Not yet audited. Auxiliary lemmas marked "added at the proof stage" are not part
-of the review. The status is set by an audit and recorded in `ledger/`, not here.
+run 3 and issue L-07: every statement of this file has a proof and no `sorry` remains.
+`exists_eq_flipAtom_comp_cubeAut` was closed at stage L-07 (proof in `Aut.lean`); not yet
+audited. Auxiliary lemmas marked "added at the proof stage" or "added at stage L-07" are not
+part of the review. The status is set by an audit and recorded in `ledger/`, not here.
 -/
 
 @[expose] public section
@@ -735,7 +737,9 @@ theorem map_comp_fun {A B C : Type} [DecidableEq B] [DecidableEq C] (f : A → B
 /-- **No order, no choice.** Let $\varphi = \rho_F \circ \hat\pi$ with
 $\partial F = t + \pi t$, that is, $t(\pi v) = t(v) + (\partial F)(\pi v)$ for every `v`; these
 are the automorphisms of the input for `t` (note part 1). Then $\varphi$ maps every entry
-$\nu_C$ to the entry $\nu_{\pi C}$, so the family of all entries is invariant. -/
+$\nu_C$ to the entry $\nu_{\pi C}$. Since $C \mapsto \pi C$ is a bijection of the subcubes
+(`CubeAut.bijective_subcube`, added at stage L-07), $\varphi$ permutes the family of all
+entries; that family form is a consequence of the two statements, not one Lean statement. -/
 theorem entry_family_invariant (π : CubeAut n) (F : Edge n → ZMod 2) (t : Charge n)
     (hφ : ∀ v, t (π.vertex v) = t v + bdry F (π.vertex v))
     (d : ℕ) (C : Subcube n) (hd : C.dim = d) :
@@ -785,7 +789,7 @@ theorem exists_eq_flipAtom_comp_cubeAut (hn : 3 ≤ n) (t : Charge n) (φ : Atom
     (hφ : (input t).image (fun X => X.image φ) = input t) :
     ∃ (π : CubeAut n) (F : Edge n → ZMod 2), ⇑φ = flipAtom F ∘ π.atom ∧
       ∀ v, t (π.vertex v) = t v + bdry F (π.vertex v) := by
-  sorry
+  exact input_aut_eq_flipAtom_comp_cubeAut hn t φ hφ
 
 /-- **No order, no choice**, for every automorphism of the input ($n \ge 3$): every
 bijection of the atoms that maps the input to itself maps each entry to an entry of a

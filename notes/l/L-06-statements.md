@@ -1,8 +1,8 @@
 # L-06. Statement review sheet: the scheme of A-04 in Lean
 
 Formalizer, 7 Dec 2026. Stage: statements reviewed (`ledger/2026-12-07-L-06-auditor-1.md`,
-pass, minor defects M1 to M9, corrected here); proof stage in progress. Part 8 gives the proof
-status of each statement.
+pass, minor defects M1 to M9, corrected here); every statement has a proof after issue L-07
+(not yet audited for L-07). Part 8 gives the proof status of each statement.
 
 **Source.** `notes/a/A-04-hypercube-dp.md` of Team A (read in full), with the audits
 `ledger/2026-12-07-A-04-auditor-1.md` and `ledger/2026-12-07-A-04-auditor-2.md` of Team A
@@ -147,6 +147,9 @@ tuple of a subcube of dimension $d$ is a `Finset (PointTy A d)`, an entry a
   set $\{\nu_C\}$ is carried onto itself" is not stated; it follows from
   `entry_family_invariant` once that lemma exists. The same holds for the point 2-sets under
   $\rho_F\hat\pi$ (from `map_flipAtom_ptAux` and `map_cubeAut_ptAux`).
+  *Update, L-07:* the lemma now exists, `CubeAut.bijective_subcube` in `Aut.lean` (added at
+  stage L-07; not reviewed, not yet audited). The family form itself is still not one Lean
+  statement. The docstring of `entry_family_invariant` now says so.
 
 ## 5. Where the omitted parts attach
 
@@ -184,67 +187,88 @@ does not check the statements for $n \ge 3$.
    after review M2). They weaken the statements; the reviewer may ask to drop them where they
    are not needed.
 
-## 8. Proof status (proof stage, run 2)
+## 8. Proof status (after issue L-07)
 
-Build: `checks/L-06_build_proofs_1.log` (clean build, no error, no warning except `sorry`).
-30 of the 50 reviewed statements are proved; 20 are open. None turned out false or blocked.
-"Proved" means that `#print axioms` lists no `sorryAx`. No reviewed statement or definition was
-changed (`git diff` shows only proofs, docstrings and added auxiliary lemmas).
+This part replaced the status of run 2 on 7 Dec 2026, in issue L-07. It is a record, not a
+status: statuses are set by audits in `ledger/`.
 
-| Lean name | File | Status |
-| --- | --- | --- |
-| `Edge.mk_add_unit` | Cube | proved; axioms `[propext, Classical.choice, Quot.sound]` or fewer |
-| `Edge.range_toSym2` | Cube | open: not attempted (infrastructure; not used by the scheme) |
-| `Edge.toSym2_injective` | Cube | open: not attempted (infrastructure) |
-| `Subcube.card_half` | Cube | proved at the statement stage (one line) |
-| `Subcube.block_half_zero_eq_half_one` | Cube | proved; axioms `[propext, Classical.choice, Quot.sound]` or fewer |
-| `Subcube.pairwiseDisjoint_block` | Cube | proved; axioms `[propext, Classical.choice, Quot.sound]` or fewer |
-| `CubeAut.adj_vertex_iff` | Cube | open: not attempted (cube automorphisms come after the core, by the chair's order) |
-| `CubeAut.bijective_vertex` | Cube | proved; axioms `[propext, Classical.choice, Quot.sound]` or fewer |
-| `CubeAut.verts_subcube` | Cube | open: not attempted (cube automorphisms) |
-| `CubeAut.block_subcube` | Cube | open: not attempted (cube automorphisms) |
-| `PointTy.map_injective` | Objects | proved; axioms `[propext, Classical.choice, Quot.sound]` or fewer |
-| `PointTy.map_comp` | Objects | proved; axioms `[propext, Classical.choice, Quot.sound]` or fewer |
-| `theUnique_singleton` | Objects | proved at the statement stage (one line) |
-| `image_flipAtom_input` | Objects | proved; axioms `[propext, Classical.choice, Quot.sound]` or fewer |
-| `image_cubeAut_input` | Objects | open: not attempted (cube automorphisms) |
-| `ptAux_succ` | Points | proved at the statement stage (one line) |
-| `pt_eq_pt_iff` | Points | proved; axioms `[propext, Classical.choice, Quot.sound]` or fewer |
-| `card_points` | Points | proved; axioms `[propext, Classical.choice, Quot.sound]` or fewer |
-| `pt_update_ne` | Points | proved; axioms `[propext, Classical.choice, Quot.sound]` or fewer |
-| `points_eq_pair` | Points | proved; axioms `[propext, Classical.choice, Quot.sound]` or fewer |
-| `map_flipAtom_ptAux` | Points | proved; axioms `[propext, Classical.choice, Quot.sound]` or fewer |
-| `image_flipAtom_ptsAux` | Points | proved; axioms `[propext, Classical.choice, Quot.sound]` or fewer |
-| `map_cubeAut_ptAux` | Points | open: not attempted (cube automorphisms); needs `verts_subcube`, `block_subcube` and the action of $\pi$ on halves |
-| `ptAux_half_zero_eq_half_one` | Points | proved; axioms `[propext, Classical.choice, Quot.sound]` or fewer |
-| `points_half_zero_eq_half_one` | Points | proved; axioms `[propext, Classical.choice, Quot.sound]` or fewer |
-| `ptAux_ne_of_ne` | Points | proved; axioms `[propext, Classical.choice, Quot.sound]` or fewer |
-| `entryAux_succ` | Entries | proved at the statement stage (one line) |
-| `entryAux_eq_tuplesOfValue` | Entries | proved; axioms `[propext, Classical.choice, Quot.sound]` or fewer |
-| `splitEntry_eq_tuplesOfValue` | Entries | proved; axioms `[propext, Classical.choice, Quot.sound]` or fewer |
-| `splitEntry_eq_splitEntry` | Entries | proved; axioms `[propext, Classical.choice, Quot.sound]` or fewer |
-| `entryAux_succ_eq_splitEntry` | Entries | proved; axioms `[propext, Classical.choice, Quot.sound]` or fewer |
-| `card_entry` | Entries | open: not attempted; needs a count of `tuplesOfValue` (injectivity of $\ell \mapsto$ tuple modulo Lemma A) |
-| `entry_top` | Entries | proved; axioms `[propext, Classical.choice, Quot.sound]` or fewer |
-| `accepts_iff` | Entries | proved; axioms `[propext, Classical.choice, Quot.sound]` or fewer |
-| `map_flipAtom_entryAux` | Entries | proved; axioms `[propext, Classical.choice, Quot.sound]` or fewer |
-| `map_cubeAut_entryAux` | Entries | open: not attempted (cube automorphisms); follows Lemma B like `map_flipAtom_entryAux`, given `map_cubeAut_ptAux` |
-| `entry_family_invariant` | Entries | open: follows from `map_flipAtom_entryAux`, `map_cubeAut_entryAux`, `PointTy.map_comp`; waits for `map_cubeAut_entryAux` |
-| `image_input_self` | Entries | open: follows from `image_flipAtom_input` and `image_cubeAut_input`; waits for the latter |
-| `exists_eq_flipAtom_comp_cubeAut` | Entries | open: not attempted; an unaudited claim of the note (part 1), the hardest statement of the file |
-| `entry_family_invariant_of_input` | Entries | open: waits for `exists_eq_flipAtom_comp_cubeAut` and `entry_family_invariant` |
-| `card_vertex` | Sizes | proved; axioms `[propext, Classical.choice, Quot.sound]` or fewer |
-| `card_edge` | Sizes | open: not attempted (sizes come last) |
-| `card_atom` | Sizes | open: not attempted (from `card_edge`) |
-| `card_subcube` | Sizes | open: not attempted |
-| `card_blocks` | Sizes | open: not attempted |
-| `card_blockPairs` | Sizes | open: not attempted |
-| `card_gadget` | Sizes | open: not attempted |
-| `card_splitElems` | Sizes | proved; axioms `[propext, Classical.choice, Quot.sound]` or fewer |
-| `card_splitElem` | Sizes | proved; axioms `[propext, Classical.choice, Quot.sound]` or fewer |
-| `sum_card_entry` | Sizes | open: waits for `card_entry` and `card_subcube`-type counts |
+- **All 50 reviewed statements have proofs.** No `#print axioms` of a reviewed statement lists
+  `sorryAx`. Each depends on at most `propext`, `Classical.choice` and `Quot.sound`.
+  Log: `checks/L-07_axioms.log` (from `checks/L-07_axioms.lean`).
+- No constant under `ComplexityTrails.CFI.Hypercube` depends on `sorryAx` (same log).
+- Clean build: `checks/L-07_build.log`, exit 0. The only `sorry` warnings are in L-02's
+  `Bridge` files.
+- No reviewed statement or definition was changed in any run (`checks/L-06_proofs2_decls.log`,
+  `checks/audit2_L-06_decls.log`, `checks/L-07_decls.log`).
+- **Audits.** Run 2: `ledger/2026-12-07-L-06-auditor-2.md`, pass. Run 3:
+  `ledger/2026-12-07-L-06-auditor-3.md`, pass. **Issue L-07 is not yet audited**, so the two
+  statements it closed are proved in Lean but not yet audited.
+- **What L-07 added.** A new file `CFI/Hypercube/Aut.lean`, imported by `Entries.lean`. It proves
+  that every automorphism of $Q_n$ is a cube automorphism (`CubeAut.exists_vertex_eq_of_iso`),
+  that the action on subcubes is a bijection (`CubeAut.bijective_subcube`), and, for $n\ge3$,
+  the form of every automorphism of the input (`input_aut_eq_flipAtom_comp_cubeAut`). The
+  reviewed `exists_eq_flipAtom_comp_cubeAut` is proved from the last one in one line. The new
+  declarations were not part of the statement review.
 
-Auxiliary lemmas added at the proof stage (not reviewed): in `Cube.lean`
+| Lean name | File | Proof written | Audit of the proof | Axioms (`checks/L-07_axioms.log`) |
+| --- | --- | --- | --- | --- |
+| `Edge.mk_add_unit` | Cube | proof stage, run 2 | `auditor-2`, pass | `[propext, Quot.sound]` |
+| `Edge.range_toSym2` | Cube | proof stage, run 3 | `auditor-3`, pass | `[propext, Classical.choice, Quot.sound]` |
+| `Edge.toSym2_injective` | Cube | proof stage, run 3 | `auditor-3`, pass | `[propext, Quot.sound]` |
+| `Subcube.card_half` | Cube | statement stage (one line) | `auditor-2`, pass | `[propext, Classical.choice, Quot.sound]` |
+| `Subcube.block_half_zero_eq_half_one` | Cube | proof stage, run 2 | `auditor-2`, pass | `[propext, Classical.choice, Quot.sound]` |
+| `Subcube.pairwiseDisjoint_block` | Cube | proof stage, run 2 | `auditor-2`, pass | `[propext, Classical.choice, Quot.sound]` |
+| `CubeAut.adj_vertex_iff` | Cube | proof stage, run 3 | `auditor-3`, pass | `[propext, Classical.choice, Quot.sound]` |
+| `CubeAut.bijective_vertex` | Cube | proof stage, run 2 | `auditor-2`, pass | `[propext, Quot.sound]` |
+| `CubeAut.verts_subcube` | Cube | proof stage, run 3 | `auditor-3`, pass | `[propext, Classical.choice, Quot.sound]` |
+| `CubeAut.block_subcube` | Cube | proof stage, run 3 | `auditor-3`, pass | `[propext, Classical.choice, Quot.sound]` |
+| `PointTy.map_injective` | Objects | proof stage, run 2 | `auditor-2`, pass | `[propext, Classical.choice, Quot.sound]` |
+| `PointTy.map_comp` | Objects | proof stage, run 2 | `auditor-2`, pass | `[propext, Classical.choice, Quot.sound]` |
+| `theUnique_singleton` | Objects | statement stage (one line) | `auditor-2`, pass | `[propext, Classical.choice, Quot.sound]` |
+| `image_flipAtom_input` | Objects | proof stage, run 2 | `auditor-2`, pass | `[propext, Classical.choice, Quot.sound]` |
+| `image_cubeAut_input` | Objects | proof stage, run 3 | `auditor-3`, pass | `[propext, Classical.choice, Quot.sound]` |
+| `ptAux_succ` | Points | statement stage (one line) | `auditor-2`, pass | `[propext, Classical.choice, Quot.sound]` |
+| `pt_eq_pt_iff` | Points | proof stage, run 2 | `auditor-2`, pass | `[propext, Classical.choice, Quot.sound]` |
+| `card_points` | Points | proof stage, run 2 | `auditor-2`, pass | `[propext, Classical.choice, Quot.sound]` |
+| `pt_update_ne` | Points | proof stage, run 2 | `auditor-2`, pass | `[propext, Classical.choice, Quot.sound]` |
+| `points_eq_pair` | Points | proof stage, run 2 | `auditor-2`, pass | `[propext, Classical.choice, Quot.sound]` |
+| `map_flipAtom_ptAux` | Points | proof stage, run 2 | `auditor-2`, pass | `[propext, Classical.choice, Quot.sound]` |
+| `image_flipAtom_ptsAux` | Points | proof stage, run 2 | `auditor-2`, pass | `[propext, Classical.choice, Quot.sound]` |
+| `map_cubeAut_ptAux` | Points | proof stage, run 3 | `auditor-3`, pass | `[propext, Classical.choice, Quot.sound]` |
+| `ptAux_half_zero_eq_half_one` | Points | proof stage, run 2 | `auditor-2`, pass | `[propext, Classical.choice, Quot.sound]` |
+| `points_half_zero_eq_half_one` | Points | proof stage, run 2 | `auditor-2`, pass | `[propext, Classical.choice, Quot.sound]` |
+| `ptAux_ne_of_ne` | Points | proof stage, run 2 | `auditor-2`, pass | `[propext, Classical.choice, Quot.sound]` |
+| `entryAux_succ` | Entries | statement stage (one line) | `auditor-2`, pass | `[propext, Classical.choice, Quot.sound]` |
+| `entryAux_eq_tuplesOfValue` | Entries | proof stage, run 2 | `auditor-2`, pass | `[propext, Classical.choice, Quot.sound]` |
+| `splitEntry_eq_tuplesOfValue` | Entries | proof stage, run 2 | `auditor-2`, pass | `[propext, Classical.choice, Quot.sound]` |
+| `splitEntry_eq_splitEntry` | Entries | proof stage, run 2 | `auditor-2`, pass | `[propext, Classical.choice, Quot.sound]` |
+| `entryAux_succ_eq_splitEntry` | Entries | proof stage, run 2 | `auditor-2`, pass | `[propext, Classical.choice, Quot.sound]` |
+| `card_entry` | Entries | proof stage, run 3 | `auditor-3`, pass | `[propext, Classical.choice, Quot.sound]` |
+| `entry_top` | Entries | proof stage, run 2 | `auditor-2`, pass | `[propext, Classical.choice, Quot.sound]` |
+| `accepts_iff` | Entries | proof stage, run 2 | `auditor-2`, pass | `[propext, Classical.choice, Quot.sound]` |
+| `map_flipAtom_entryAux` | Entries | proof stage, run 2 | `auditor-2`, pass | `[propext, Classical.choice, Quot.sound]` |
+| `map_cubeAut_entryAux` | Entries | proof stage, run 3 | `auditor-3`, pass | `[propext, Classical.choice, Quot.sound]` |
+| `entry_family_invariant` | Entries | proof stage, run 3 | `auditor-3`, pass | `[propext, Classical.choice, Quot.sound]` |
+| `image_input_self` | Entries | proof stage, run 3 | `auditor-3`, pass | `[propext, Classical.choice, Quot.sound]` |
+| `exists_eq_flipAtom_comp_cubeAut` | Entries | L-07 (proof in `Aut.lean`) | not yet audited | `[propext, Classical.choice, Quot.sound]` |
+| `entry_family_invariant_of_input` | Entries | L-07 (proof in `Aut.lean`) | not yet audited | `[propext, Classical.choice, Quot.sound]` |
+| `card_vertex` | Sizes | proof stage, run 2 | `auditor-2`, pass | `[propext, Classical.choice, Quot.sound]` |
+| `card_edge` | Sizes | proof stage, run 3 | `auditor-3`, pass | `[propext, Classical.choice, Quot.sound]` |
+| `card_atom` | Sizes | proof stage, run 3 | `auditor-3`, pass | `[propext, Classical.choice, Quot.sound]` |
+| `card_subcube` | Sizes | proof stage, run 3 | `auditor-3`, pass | `[propext, Classical.choice, Quot.sound]` |
+| `card_blocks` | Sizes | proof stage, run 3 | `auditor-3`, pass | `[propext, Classical.choice, Quot.sound]` |
+| `card_blockPairs` | Sizes | proof stage, run 3 | `auditor-3`, pass | `[propext, Classical.choice, Quot.sound]` |
+| `card_gadget` | Sizes | proof stage, run 3 | `auditor-3`, pass | `[propext, Classical.choice, Quot.sound]` |
+| `card_splitElems` | Sizes | proof stage, run 2 | `auditor-2`, pass | `[propext, Classical.choice, Quot.sound]` |
+| `card_splitElem` | Sizes | proof stage, run 2 | `auditor-2`, pass | `[propext, Classical.choice, Quot.sound]` |
+| `sum_card_entry` | Sizes | proof stage, run 3 | `auditor-3`, pass | `[propext, Classical.choice, Quot.sound]` |
+
+Auxiliary lemmas and definitions are not part of the review. Those of run 2 are listed below.
+Those of run 3 are listed in `checks/L-06_proofs2_decls.log` (55 declarations, 5 of them the
+definitions of `SizesAux` in `Sizes.lean`). Those of L-07 are the 40 declarations of `Aut.lean`
+(1 definition, `AutAux.cooccur`); each carries "Added at stage L-07".
+
+Auxiliary lemmas added at the proof stage, run 2 (not reviewed): in `Cube.lean`
 `Edge.mk_eq_mk_of_eq_off`, `Edge.mk_eq_mk_iff`, `Subcube.mem_verts`, `mem_block`,
 `base_mem_verts`, `verts_half`, `eq_zero_or_eq_one`, `verts_eq_union_half`,
 `block_eq_union_half`, `disjoint_block_half`, `verts_of_dim_zero`, `block_half_ne`,
