@@ -1,0 +1,16 @@
+example l=2 n=8 hyperedges=8
+  incidence girth = 6; need >= 6: ok
+  l-meager by definition (162 sets): ok
+  odd by certificate: ok
+  odd by definition (all 255 nonempty sets): ok
+example l=3 n=22 hyperedges=22
+  incidence girth = 8; need >= 8: ok
+  l-meager by definition (110055 sets): ok
+  odd by certificate: ok
+  odd by definition: skipped (n > 20); certificate only
+example l=5 n=200 hyperedges=200
+  incidence girth = 12; need >= 12: ok
+  l-meager by definition: skipped (23683917463480695 sets); method G only
+  odd by certificate: ok
+  odd by definition: skipped (n > 20); certificate only
+ALL OK
