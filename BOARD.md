@@ -39,7 +39,7 @@ Every hand-in goes to `ledger/` in the format of `ledger/README.md`.
 
 | ID | Issue | The hand-in must contain | Needs | Status |
 | --- | --- | --- | --- | --- |
-| S-01 | "SAT as augmentation" in full | From the analysis record, Round 19: contexts, the solution functor, the adjoint triple, the augmented simplicial object, the extra degeneracy | reference export | handed-in |
+| S-01 | "SAT as augmentation" in full | From the analysis record, Round 19: contexts, the solution functor, the adjoint triple, the augmented simplicial object, the extra degeneracy | reference export | audited-fail (1); rework running (run 41); defects in `2026-12-07-S-01-auditor-1.md` |
 | S-02 | Schaefer's classes under symmetric solvers | Statements with proofs or with sources read in full | | audited-fail (1); rework running (run 40); defects in `2026-12-07-S-02-auditor-1.md` |
 | S-03 | The symmetric Rice question | A query model for FPC analysts, examples, then a proof or a counterexample (Q7) | S-02 | open |
 | S-04 | Operations in place of selectors | Polymorphisms and the adjoint triple; Börner and others 2009 read in full | S-01 | open |
@@ -136,7 +136,7 @@ Builder, scout, formalizer and auditor runs count. Hand-ins are in `ledger/`.
 | 22 | Z-01 | scout, second run | `2026-12-07-Z-01-scout-2.md` | entries reworked, template revised, B-001 in the revised form; second audit pending |
 | 23 | A-01 | scout, second run | `2026-12-07-A-01-scout-2.md` | defects corrected; part 3 written as proofs; agrees that Thm 40 has a gap |
 | 24 | A-04 | builder | | running |
-| 25 | S-01 | auditor | | running |
+| 25 | S-01 | auditor | `2026-12-07-S-01-auditor-1.md` | fail: the written proof of one identity is wrong (the identity is true); one correction to the record is false; most propositions can count as proved |
 | 26 | S-02 | auditor | `2026-12-07-S-02-auditor-1.md` | fail: lemmas and propositions hold; one statement too wide, one claim not in its source; seven corrections to E5 stand |
 | 27 | A-06 | builder | | running |
 | 28 | T-04 | auditor | | running |
@@ -152,6 +152,7 @@ Builder, scout, formalizer and auditor runs count. Hand-ins are in `ledger/`.
 | 38 | A-02 | scout, second run | | rework after the failed audit; running |
 | 39 | H-03 | auditor | | running |
 | 40 | S-02 | scout, second run | | rework after the failed audit; running |
+| 41 | S-01 | builder, second run | | rework after the failed audit; running |
 
 Runs 7 to 10, 12 to 14 were cut off by the five-hour usage window at about 01:12 and
 resumed from their saved state at 01:42.
