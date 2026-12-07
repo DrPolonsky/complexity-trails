@@ -1,0 +1,6 @@
+0 sizes [1, 0] components [[1], []]
+1 sizes [6, 6] components [[2, 4], [3, 3]]
+2 sizes [24, 24] components [[12, 12], [24]]
+3 sizes [80, 80] components [[80], [80]]
+   even six_cycles 32 config_counts [3] foot_counts [2]
+   odd six_cycles 32 config_counts [3] foot_counts [2]
