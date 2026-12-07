@@ -80,7 +80,8 @@ audits of Z-01, A-01, H-01 and L-01.
 | H-05 | The strong form of Theorem 75 of Pago 2023 | Whether the form that Lemma 80 needs follows; the proof of Lemma 74 and its appendix read in full | H-01 | audited-pass (five minor defects, listed in `2026-12-07-H-05-auditor-1.md`) |
 | A-06 | The gap in the proof of Thm 40 of Dawar, Richerby, Rossman 2008, found by the audit of A-01 | The gap stated exactly; a repair or a counterexample; the effect on Theorem 29 of Pago 2023, which rests on that proof | A-01, H-01 | audited-pass; corrected in run 58. The repair stays derived; one new remark of the builder on Thm 29 is not audited |
 | A-07 | The choiceless program for the scheme of A-04, written out | The program in the model of the source, with the preprocessing defined without choices, the bounds on steps and active objects, and the defects of both audits of A-04 corrected | A-04 | audited-fail (1) on a bound on the work that the model does not ask for; no error found in the definability claim; rework running (run 72) |
-| A-08 | Novelty search for the result of A-04 | Search terms, sources opened, what each says: is the CFI query over hypercubes known to be definable or not definable in choiceless polynomial time; is the construction in print | A-04 | audited-fail (1); reworked (run 69); second audit running (run 71) |
+| A-08 | Novelty search for the result of A-04 | Search terms, sources opened, what each says: is the CFI query over hypercubes known to be definable or not definable in choiceless polynomial time; is the construction in print | A-04 | audited-pass on the second audit (one moderate and seven minor defects; corrections in run 76) |
+| A-10 | The scheme of A-04 and its program in the other convention for the CFI graph, the one the literature uses, with an edge between the two atoms of a pair | The preprocessing, the program and the theorem restated for that convention, or the step that fails | A-07 | open |
 | A-09 | Which base graphs admit the scheme of A-04 | The property used, stated without hypercubes; examples and non-examples | A-07 | open |
 | L-06 | Lean statements for the scheme of A-04 | Statements of the lemmas and the theorem; then proofs | A-04 (twice audited) | statements reviewed: pass (nine minor defects). Proofs may start; held until Team L is in rotation |
 | L-05 | Read `leanprover/cslib` at the tag that matches our mathlib | What it provides; a recommendation on depending on it | L-01 | open |
@@ -200,11 +201,12 @@ Builder, scout, formalizer and auditor runs count. Hand-ins are in `ledger/`.
 | 68 | A-07 | auditor | `2026-12-07-A-07-auditor-1.md` | fail on one false bound on the work; every construct is in the model, no choice, no counting; the bounds on steps and active objects hold; the auditor's own run of the program text agrees for dimensions 3 to 7. Two proofs to complete |
 | 69 | A-08 | scout, second run | `2026-12-07-A-08-scout-2.md` | the question is stated as open and conjectured hard; the device is in print for another index family; no source found for the table over subcubes, the blocks and the equality join; a 2026 deposit names a result on the same query without stating it; second audit pending |
 | 70 | L-06 | auditor (statement review) | `2026-12-07-L-06-auditor-1.md` | pass at the statement stage: every definition defines the note's object; the main theorem is stated for every dimension and charge; a transcription agrees with the reference implementation |
-| 71 | A-08 | auditor, second audit | | running |
+| 71 | A-08 | auditor, second audit | `2026-12-07-A-08-auditor-2.md` | pass: the question is stated as open, conjectured hard without restriction, conjectured not definable only for a class; one device in print for another index family; no source found for the table over subcubes, the blocks and the equality join; a deposit of November 2026 names a result on the query and does not state it |
 | 72 | A-07 | builder, second run | | rework after the failed audit; running |
 | 73 | H-04 | builder, second run | `2026-12-07-H-04-builder-2.md` | all defects answered; statuses of A-04 and A-07 as the record gives them; recommends testing the paper's definitions on the sets the program activates; second audit pending |
 | 74 | T-06 | builder | | running |
 | 75 | H-04 | auditor, second audit | | running |
+| 76 | A-08 | scout, third run | | corrections after the passed audit; running |
 | 58 | A-06 | builder, second run | `2026-12-07-A-06-builder-2.md` | eight defects corrected; without the support bound only the sensitivity items of four theorems are lost |
 
 The window reset at 06:40. Runs 37, 42 to 51 were resumed from their saved state at
