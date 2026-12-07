@@ -1,0 +1,15 @@
+H-05 audit, 7 Dec 2026: rerun of the builder's script.
+Command: cd ROOT && python3 -I checks/H-05_index_inequalities.py > (scratch file)
+Then: diff (scratch file) checks/H-05_index_inequalities.log
+Result: no difference (exit code 0). The rerun output is identical, line for line, to
+the committed log:
+
+Part A: groups checked 240, with |Delta|>=2: 191, failures 0
+(B1) binom(d,j) >= (d/j)^j for 1<=j<=d<=300: True
+(B2) d!/floor(d/2)! >= (2d/e)^(d/2) for 2<=d<=2000: True; min log-margin 0.3069
+(B3) alpha=1.0, c=0.75: LHS>=RHS at n = [(16, False), (64, False), (256, False), (1024, False), (4096, False)]
+(B3) alpha=0.5, c=0.4: LHS>=RHS at n = [(16, False), (64, True), (256, True), (1024, True), (4096, True)]
+(B4) k=1: c=0.1839, floor(1/c)=5, L=3, case (ii) bound exceeds 2^(nk) at n=2^j for every j from 19 to 399: True
+(B4) k=2: c=0.0920, floor(1/c)=10, L=4, case (ii) bound exceeds 2^(nk) at n=2^j for every j from 66 to 399: True
+
+Independent checks: checks/audit_H-05_independent.py, log checks/audit_H-05_independent.log.
