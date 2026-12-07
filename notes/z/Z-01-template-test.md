@@ -6,6 +6,11 @@ Scout run of 7 Dec 2026. Entries tested:
 `B-004-splicing-lemma.md` (derived in the planning session).
 `catalogue/TEMPLATE.md` and B-001 were not edited. Everything below is a proposal.
 
+**Ruling (added in run 2).** The chair ruled on these proposals in
+`ledger/2026-12-07-Z-01-chair-1.md` (main checkout); `catalogue/TEMPLATE.md` now follows
+that ruling. Factual claims found wrong by the audit `ledger/2026-12-07-Z-01-auditor-1.md`
+are corrected below and marked "corrected in run 2"; the proposals are unchanged.
+
 ## How each field fared
 
 | Field | B-002 | B-003 | B-004 | Verdict |
@@ -18,14 +23,14 @@ Scout run of 7 Dec 2026. Entries tested:
 | Structure class, free of codes | fits | fits | cannot be free of codes | rule fails for code-against-black-box |
 | Obstruction | fits | fits; rests on Fuchs 1970, cited | conditional; not part of the lemma | needs "conditional on" |
 | Status | literature: proved; project: sourced | same | project: derived | two statuses are mixed in one field |
-| Oracle test | "oracle on strings" does not apply to unordered structures | does not apply to real trees | lemma survives, obstruction does not | ambiguous; two answers needed |
-| Natural-proofs test | not determined | not applicable | not applicable | presupposes truth tables |
-| Unique-witness test | fails as built; obstruction lives in the family | not applicable: multiplicity forced by $S(d)$; obstruction lives in the family | passes by construction | test conflates two questions |
+| Oracle test | "oracle on strings" does not apply to unordered structures | does not apply to real trees | lemma survives; the corollary used as obstruction relativizes as an implication, and its hypothesis fails relative to an oracle that makes SAT easy (corrected in run 2) | ambiguous; two answers needed |
+| Natural-proofs test | not determined | not applicable | not applicable, because the structure class is a property of functionals on codes and has no truth table (the entry now says the same; corrected in run 2) | presupposes truth tables |
+| Unique-witness test | many solutions on the solvable side; obstruction lives in the family (wording corrected in run 2) | not applicable: multiplicity forced by $S(d)$; obstruction lives in the family | passes by construction | test conflates two questions |
 | Cost-sensitivity test | outside $S_k$ for every $k$, yet a real bound | graded in $d$; threshold $\varepsilon(d)$ | fine | literal wording misclassifies B-001 and B-002 |
 | Reach | fits | fits | fits | fine |
 | Codes for the synthesis | fits | fits | fits | fine |
 | Lean statement | fits | fits | fits | fine |
-| Sources | three versions with three numberings | copy from a course page | internal record only | needs "version read" |
+| Sources | three versions with three numberings | the publisher's scan, re-hosted on a course page (run 1 said "not the publisher's"; corrected in run 2) | internal record only | needs "version read" |
 
 ## Fields that did not fit
 
@@ -56,7 +61,8 @@ Scout run of 7 Dec 2026. Entries tested:
 6. **Main theorem.** The composed bound (Theorem 9 of ABD; Smale's
    $>(\log_2 d)^{2/3}$) has no field. *Proposal:* add "Resulting bound".
 7. **Version read and numbering.** ABD has three versions (preprint NI07002, ICALP 2007,
-   TCS 2009) with different numbers for the same lemma (7, 3, unknown). *Proposal:* add
+   TCS 2009) with different numbers for the same lemma (7, 3, 9; the journal number
+   checked in run 2). *Proposal:* add
    "Version read" to Sources, with the numbering used.
 8. **Parameters and thresholds.** $\mathrm{tw}(H)>k$; $\varepsilon<\varepsilon(d)$;
    $n+2$ calls. *Proposal:* add "Parameters", or require them in the lemma field.
@@ -76,7 +82,9 @@ Scout run of 7 Dec 2026. Entries tested:
     project".
 13. **Oracle test.** "An oracle on strings" has no meaning for logics on unordered
     structures or for real-number trees. And the lemma and the obstruction can answer
-    differently (B-004: the lemma survives, the obstruction does not). *Proposal:*
+    differently (B-004: the lemma survives; for the corollary used as obstruction the
+    implication relativizes, but its hypothesis fails relative to an oracle that makes
+    SAT easy; corrected in run 2). *Proposal:*
     "Add a primitive that makes the target cheap for the unrestricted version of the
     model, keeping the model's invariance. Does the lemma survive? Does the
     obstruction?"
@@ -113,10 +121,12 @@ Scout run of 7 Dec 2026. Entries tested:
 
 - **E8.** (a) Status says the lemma was "computed". No script or log for it is in
   `checks/`; the record names `round19_checks.zip`, which is not in the repository. By
-  `ops/PROTOCOL.md` the status is derived. (b) The statement omits that $A$ is total,
-  computable in polynomial time, and that $C$, $C'$ have the same number of inputs;
-  it omits the size bound $\lvert S_t\rvert=\lvert C\rvert+\lvert C'\rvert+O(n)$. The
-  call count $n+2$ agrees with the proof. (c) It cites Conjecture 5.1 of Barak and
+  `ops/PROTOCOL.md` the status is derived. (b) *Corrected in run 2.* E8 claims only
+  that the search finds a point with $n+2$ calls, and claims no running time. For that
+  claim neither polynomial time for $A$ nor the size bound on splices is needed. Of the
+  assumptions, only two bear on it: $A$ is total, and $C$, $C'$ have the same number of
+  inputs; E8's "functional on circuits" can be read as total. The call count $n+2$
+  agrees with the proof. (c) It cites Conjecture 5.1 of Barak and
   others; the record says the 2001 version, the plan's identifier is the 2012 journal
   version; the number was not checked against the identifier.
 - **E5.** Consistent with what was read: ABD prove non-definability in
@@ -124,23 +134,29 @@ Scout run of 7 Dec 2026. Entries tested:
   group and three variables per equation. The row "all others: no, unconditionally"
   matches the claim of ABD's introduction (unary type), whose theorem (§6) was not
   read. The FPC row for Horn, dual Horn and 2-SAT is not covered by what was read.
-- **E2, row 3** (Tseitin, CFI: not definable). Consistent with ABD Lemmas 5 and 7. ABD's
-  solvable systems have $\lvert G\rvert^{\lvert E\rvert-\lvert V\rvert+1}$ solutions
-  (derived in this run), so they sit in row 3, not row 2.
+- **E2, row 3** (Tseitin, CFI: not definable). Consistent with ABD Lemmas 5 and 7 of
+  the preprint (journal Lemmas 7 and 9). ABD's solvable systems have
+  $\lvert G\rvert^{\lvert E\rvert-\lvert V\rvert+1}$ solutions (derived in run 1;
+  checked by the audit's code), so they sit in row 3, not row 2.
 - **B-001.** No conflict of fact found. Its cost-sensitivity answer contradicts the
   literal wording of test 4 (item 15): the wording should change, not B-001. Its oracle
   test speaks of "the numeric sort"; the same reading holds for B-002, and it is the
   project's reading, without a source.
 - **Smale, Theorem A as printed.** Off by one (covering number $\le$ branches, where the
-  proof gives $\le$ branches $+1$). The main theorem is unaffected. If any project
-  document quotes Theorem A, it should quote the corrected form. Scout's reading;
-  for audit.
+  proof gives $\le$ branches $+1$); confirmed by the audit. If any project document
+  quotes Theorem A, it should quote the corrected form. *Corrected in run 2:* run 1 said
+  the main theorem is unaffected. That was wrong. As printed, Proposition 3 and the Main
+  Theorem fail at $d=2$ (the auditor's finding, not audited) and at $d=1$ (derived in
+  run 2). The off-by-one is not the cause; Proposition 3 is. See B-003, "For which $d$
+  each statement can stand".
 
 ## Theme observations, for the chair
 
 - **T4.** Smale 1987 bounds a selector (an ordering of approximate roots), in a model
   that reads its input, unconditionally. A candidate counterexample to T4 as worded,
   besides Proposition U, depending on what "reads its input" means for real trees.
+  (Run 2: the bound holds only for those $d$ where Proposition 3 holds; see B-003. The
+  ruling lists B-003 as a case for T3 and T4, not a refuter.)
 - **E6 and Smale.** E6: no symmetric selector at any cost. Smale: no continuous root
   selector, but a bound once branches are counted. The cost is the number of pieces
   needed to break the symmetry. This suggests a remedy for test 4 besides "change the
