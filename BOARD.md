@@ -30,7 +30,7 @@ Every hand-in goes to `ledger/` in the format of `ledger/README.md`.
 
 | ID | Issue | The hand-in must contain | Needs | Status |
 | --- | --- | --- | --- | --- |
-| A-01 | Read Dawar, Richerby, Rossman 2008 in full | The algorithm restated as a computation of the class by flip-invariant sets; where the order is used | | audited-pass; corrected in run 23; part 3 now written as proofs, their audit running (run 34) |
+| A-01 | Read Dawar, Richerby, Rossman 2008 in full | The algorithm restated as a computation of the class by flip-invariant sets; where the order is used | | audited-pass twice; the propositions of part 3 are proved (audit of run 34; eight minor defects listed there) |
 | A-02 | Read Pakusa, Schalthöfer, Selman 2018 and Abu Zaid and others 2014 | What a preorder with small classes pays for; the view by dynamic programming over subsets | | audited-fail (1); reworked (run 38); second audit held for the usage window |
 | A-03 | Unique-solution systems without an order | A choiceless algorithm, or the reason the known methods fail (Q3) | A-02, T-02 | open |
 | A-04 | CFI over hypercubes by dynamic programming over subsets of directions | An algorithm, or an obstruction | A-01, H-01 | handed-in: claims an algorithm. No status before two independent audits (runs 49, 50) |
@@ -39,7 +39,7 @@ Every hand-in goes to `ledger/` in the format of `ledger/README.md`.
 
 | ID | Issue | The hand-in must contain | Needs | Status |
 | --- | --- | --- | --- | --- |
-| S-01 | "SAT as augmentation" in full | From the analysis record, Round 19: contexts, the solution functor, the adjoint triple, the augmented simplicial object, the extra degeneracy | reference export | audited-fail (1); rework running (run 41); defects in `2026-12-07-S-01-auditor-1.md` |
+| S-01 | "SAT as augmentation" in full | From the analysis record, Round 19: contexts, the solution functor, the adjoint triple, the augmented simplicial object, the extra degeneracy | reference export | audited-fail (1); reworked (run 41); second audit held for the usage window |
 | S-02 | Schaefer's classes under symmetric solvers | Statements with proofs or with sources read in full | | audited-fail (1); reworked (run 40); second audit held for the usage window |
 | S-03 | The symmetric Rice question | A query model for FPC analysts, examples, then a proof or a counterexample (Q7) | S-02 | open |
 | S-04 | Operations in place of selectors | Polymorphisms and the adjoint triple; Börner and others 2009 read in full | S-01 | open |
@@ -153,14 +153,14 @@ Builder, scout, formalizer and auditor runs count. Hand-ins are in `ledger/`.
 | 31 | T-01 | auditor, second audit | `2026-12-07-T-01-auditor-2.md` | pass, five minor defects; step 4 stands after five changes, conditional on two unsourced results |
 | 32 | L-01 | formalizer, second run | `2026-12-07-L-01-formalizer-2.md` | nine defects corrected; names and licence applied; clean build; second audit pending |
 | 33 | Z-01 | auditor, second audit | `2026-12-07-Z-01-auditor-2.md` | fail on B-003 (one answer false); template, B-001, B-002, B-004 pass; both small-degree arguments on the source stand |
-| 34 | A-01 | auditor, second audit (the proofs of part 3) | | running |
+| 34 | A-01 | auditor, second audit (the proofs of part 3) | `2026-12-07-A-01-auditor-2.md` | pass: part 3 proved, checked step by step and by independent code; eight minor defects |
 | 35 | H-05 | builder | `2026-12-07-H-05-builder-1.md` | derived: the needed form follows from Lemma 74; one step of the appendix not confirmed; audit running (run 48) |
 | 36 | L-01 | auditor, second audit | `2026-12-07-L-01-auditor-2.md` | fail on one sentence about the source of an axiom; build, licence and eight earlier defects confirmed |
 | 37 | H-02 | auditor | | running |
 | 38 | A-02 | scout, second run | `2026-12-07-A-02-scout-2.md` | all defects answered; part 4 rewritten; second audit held |
 | 39 | H-03 | auditor | | running |
 | 40 | S-02 | scout, second run | `2026-12-07-S-02-scout-2.md` | defects answered; a new lemma and proposition on selectors for whole rows; second audit held |
-| 41 | S-01 | builder, second run | | rework after the failed audit; running |
+| 41 | S-01 | builder, second run | `2026-12-07-S-01-builder-2.md` | both major defects answered; E6 shown to need extensionality, with an example; second audit held |
 | 42 | A-06 | auditor | | running |
 | 43 | T-02 | builder | | running |
 | 44 | S-05 | builder, second run | | rework after the failed audit; running |
