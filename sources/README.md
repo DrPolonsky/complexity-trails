@@ -27,3 +27,22 @@ come first.
 
 Citation records of the planning session: `checks/project_citation_check.json` and
 `checks/round22_citation_check.json`.
+
+## Received from the owner, 7 Dec 2026 (after checkpoint 3)
+
+Six files, renamed by the chair. Identified from the first page only; not read. Each
+identifier is still to be resolved and compared by the scout who uses the file.
+
+| File in `sources/pdf/` | Work, as its first page states it | Asked for by | Serves |
+| --- | --- | --- | --- |
+| `Hella-1996-logical-hierarchies-in-PTIME-InfComput129-published.pdf` | Hella, Logical hierarchies in PTIME, Inf. Comput. 129 (1996), article no. 0070 | Z-01 | Z-07 |
+| `Pakusa-Schalthoefer-Selman-2018-definability-CFI-CPT-TOCL19-published-ACM.pdf` | Pakusa, Schalthöfer, Selman, journal version (doi 10.1145/3154456) | A-02 | second audit of A-02; A-05; the limit named by the audit of A-10 |
+| `AbuZaid-Graedel-Grohe-Pakusa-2014-CPT-small-abelian-colour-classes-owner-copy-abugragropak14.pdf` | Abu Zaid, Grädel, Grohe, Pakusa 2014; differs in bytes from the author copy already held | A-02 | second audit of A-02 |
+| `Beeri-Milo-TaShma-1996-genericity-parametricity-PODS96-published-ACM.pdf` | Beeri, Milo, Ta-Shma, extended abstract (doi 10.1145/237661.237689) | S-05 | second audit of S-05 |
+| `Barto-Kozik-2014-CSPs-solvable-by-local-consistency-JACM61-published.pdf` | Barto, Kozik, J. ACM 61(1), article 3 (doi 10.1145/2556646) | S-02 | second audit of S-02 |
+| `Barto-Brady-Bulatov-Kozik-Zhuk-2024-minimal-Taylor-algebras-TheoretiCS-arXiv2104.11808v6.pdf` | Barto, Brady, Bulatov, Kozik, Zhuk, TheoretiCS 3 (2024), article 14 | no hand-in found that asks for it | S-04 or Line 2, to be decided |
+
+Still not held: Dixon and Mortimer, Section 5.2 (H-02); Babai, Cameron, Pálfy 1982
+(H-05); the theses of Pakusa and of Schalthöfer (A-08, T-05); Otto 1997 or another
+primary source for the inclusion of fixed-point logic with counting in
+$C^\omega_{\infty\omega}$ (T-02); the LICS 2020 text of Bodirsky, Pakusa, Rydval (T-05).
