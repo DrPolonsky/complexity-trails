@@ -2,7 +2,11 @@
 
 Builder run 1 of 7 Dec 2026 (02:07 to 02:15, then 06:42 to 06:46). Audited by T-03
 (pass, nine minor defects). Edited by the T-08 builder run of 7 Dec 2026: items 1.9,
-3.4, 5, 6.1, 9 and the summary; the edits are listed in §10 and are not yet audited.
+3.4, 5, 6.1, 9 and the summary; the edits are listed in §10 and were audited by the
+T-08 audit, §5 (run 122, pass; its defects 3 and 4 concern them). Corrected by T-08
+builder run 2, 7 Dec 2026, after that audit and the chair's ruling
+(`ledger/2026-12-07-T-02-chair-1.md`); the corrections are listed in §11 and are not
+audited.
 
 **Marks.** Every numbered statement carries one mark.
 - [proved here]: a complete proof is in this note.
@@ -12,18 +16,23 @@ Builder run 1 of 7 Dec 2026 (02:07 to 02:15, then 06:42 to 06:46). Audited by T-
 - [convention]: a choice of this repository, not of any source.
 - [not verified]: taken on trust; the reason is given.
 
-**Summary.** Proposition U holds in the form of §5, for $C^\omega_{\infty\omega}$ and
-for FPC alike. Both forms rest on the same two items and on nothing else:
-- item 6.1, journal Lemma 4.2 of Gurevich and Shelah read for the segment hypergraph:
-  derived; proof written out in `notes/t/T-08-lemma-4-2-proof.md`, audit pending;
-- item 6.2, Thm 3.1 of the same paper: sourced, statement read in full; its
-  probabilistic proof checked by no run.
+**Summary.** Proposition U, in the form of §5, for $C^\omega_{\infty\omega}$ and for
+FPC alike: **proved, conditional on Theorem 3.1 of Gurevich and Shelah and on nothing
+else.** This is the chair's ruling of 7 Dec 2026
+(`ledger/2026-12-07-T-02-chair-1.md`).
+- Item 6.2, Thm 3.1 of Gurevich and Shelah (J. Symbolic Logic 61 (1996), p. 556): the
+  condition. Sourced, statement read in the full text. Its proof was not checked here:
+  no run checked the probabilistic proof, and no run read p. 557. Issue T-09 is open
+  for it.
+- Item 6.1, journal Lemma 4.2 of the same paper, read for the segment hypergraph:
+  proved, `notes/t/T-08-lemma-4-2-proof.md`, audited (run 122, pass).
 
 The inclusion of FPC in $C^\omega_{\infty\omega}$ (item 3.4) is no longer a condition.
-It is sourced (Otto 1997, Cor. 4.20) and proved directly (audit of T-07, Point 5), for
-inflationary fixed points and least fixed points of monotone operators. The
-composition lemma is proved here (items 3.1 to 3.3). A formula with $k_0$ variables on systems becomes a
-formula with at most $3k_0+2$ variables on multipedes, so an odd $(3k_0+2)$-meager
+It is sourced (Otto 1997, Cor. 4.20) and proved directly (written by the T-07 auditor,
+Point 5; see 3.4), for inflationary fixed points and least fixed points of monotone
+operators. The composition lemma is proved here (items 3.1 to 3.3). A formula with
+$k_0$ variables on systems becomes a formula with at most $3k_0+2$ variables on
+multipedes, so an odd $(3k_0+2)$-meager
 hypergraph suffices. The decision half is, in substance, a corollary of Bodirsky and
 Rydval, arXiv 2002.09451v8, Prop. 4.21, for their encoding of systems. The proof of
 the earlier Prop. 4.10 of arXiv 2002.09451v1 does not hold as written (item 7.2).
@@ -267,10 +276,12 @@ is needed, because repeated equations are allowed (1.8). No source for a general
 composition lemma was opened; the case used is proved here.
 
 **3.4 FPC $\subseteq C^\omega_{\infty\omega}$ on finite structures** [sourced: Otto
-1997, Cor. 4.20, p. 108, read depth sections, by T-07 and its audit; proved: direct
-translation in `ledger/2026-12-07-T-07-auditor-1.md`, Point 5, copied in
-`notes/t/T-07-fpc-inclusion.md` 4.4; both audited by the T-07 audit (pass). Updated in
-the T-08 run.]
+1997, Cor. 4.20, p. 108, read depth sections, by T-07 and its audit. Proved: the direct
+translation was written by the T-07 auditor (`ledger/2026-12-07-T-07-auditor-1.md`,
+Point 5), who ruled it proved in the same hand-in. It is copied in
+`notes/t/T-07-fpc-inclusion.md` 4.4. The T-08 auditor checked that note's §§4 and 7
+(`ledger/2026-12-07-T-08-auditor-1.md`, §6). No reader independent of both has read
+the direct proof. Updated in the T-08 run; corrected in T-08 builder run 2.]
 
 *Statement.* Every FPC formula (item 1.9) whose free variables are element variables
 is equivalent, on finite structures, to a formula of $C^\omega_{\infty\omega}$.
@@ -355,11 +366,12 @@ $I(M,(s,1))$ is not.
 
 ## 5. The proposition
 
-**Proposition U** [status as ruled by the audits; the chair records it: proved for
-$C^\omega_{\infty\omega}$ (T-03 audit) and for FPC (T-07 audit), in both cases
-conditional on 6.1 and on 6.2. Item 6.1 is derived; its proof is written out in
-`notes/t/T-08-lemma-4-2-proof.md`, audit pending. Item 6.2 is sourced, statement read
-in full; its proof was checked by no run. Item 3.4 is no longer a condition.]
+**Proposition U** [**status: proved, conditional on Theorem 3.1 of Gurevich and Shelah
+alone**, for $C^\omega_{\infty\omega}$ and for FPC. By the chair's ruling of 7 Dec 2026
+(`ledger/2026-12-07-T-02-chair-1.md`), on the audits T-03, T-07 (run 101) and T-08
+(run 122). Theorem 3.1 is item 6.2: sourced, statement read in the full text, its proof
+not checked here; issue T-09 is open for it. Item 6.1 is proved (T-08 note, audited,
+run 122). Item 3.4 is not a condition.]
 
 **(a) Decision.** The statement has this order of quantifiers. For every $k_0\ge0$:
 - Let $H$ be an odd $(3k_0+2)$-meager hypergraph, let $M=M(H)$, and let $s$ be any
@@ -379,7 +391,8 @@ $(3k_1+5)$-meager hypergraph. That system has exactly one solution.
 **(c) The sentence for FPC.** This is the sentence allowed by the T-07 audit
 (`ledger/2026-12-07-T-07-auditor-1.md`, Point 6). It is quoted with two changes, each
 marked [T-08]: the place of the direct proof now names the audit's Point 5 first, and
-the status of 6.1 is brought up to date.
+the status of 6.1 is brought up to date. T-08 builder run 2 set that status to the
+chair's ruling; the change is marked [T-08 run 2].
 
 > Let FPC be fixed-point logic with counting as defined by Grädel and Otto (CSL 1992,
 > Def. 2.1) and Otto (*Bounded Variable Logics and Counting*, 1997, Defs 4.1–4.6). No FPC
@@ -392,15 +405,17 @@ the status of 6.1 is brought up to date.
 > with inflationary fixed points, or least fixed points of monotone operators, whose
 > number ranges depend only on the size of the structure, for instance IFP+C as in
 > Dawar, Richerby, Rossman. Like the $C^\omega_{\infty\omega}$ form, the statement rests
-> on T-02 6.1 (derived; proof written out in T-08, audit pending [T-08]) and on
+> on T-02 6.1 (proved; T-08 note, audited, run 122 [T-08 run 2]) and on
 > Gurevich–Shelah Thm 3.1 (sourced; proof unchecked).
 
 Partial fixed points are not covered (item 3.4).
 
 ## 6. Proof
 
-**6.1 Lemma 4.2, as used** [derived; proof written out in T-08, audit pending]. Let
-$k\ge1$ and let $M$ be a 2-multipede whose segment hypergraph is $k$-meager. Then no
+**6.1 Lemma 4.2, as used** [proved: `notes/t/T-08-lemma-4-2-proof.md`, Lemma A;
+audited, run 122 (`ledger/2026-12-07-T-08-auditor-1.md`, pass); ruled proved by the
+chair (`ledger/2026-12-07-T-02-chair-1.md`)]. Let $k\ge1$ and let $M$ be a
+2-multipede whose segment hypergraph is $k$-meager. Then no
 formula $\varphi(v)$ of $C^k_{\infty\omega}$ over $\{E,T\}$ distinguishes the two feet
 of any segment. Here $C^k_{\infty\omega}$ has at most $k$ variables, $v$ counted, and
 all counting quantifiers; there are no constants; oddness is not assumed.
@@ -414,7 +429,9 @@ with the segment constants not used.
 - Meagerness is used only in Claim 4.2, for at most $k-1$ pebbled segments; every
   dense set refuted has at most $2k$ segments (T-08 §7).
 - The second T-01 audit and the T-03 audit had followed the journal proof and found no
-  gap. T-08 §8 lists nine slips or omissions of the print; none is a gap.
+  gap. T-08 §8 lists eight slips or omissions of the print; none is a gap. It sets apart
+  the appeal to Theorem 1.1, a citation of Immerman and Lander with a hint of proof
+  (T-08 audit, defect 2).
 - The parameters are those of the journal version: $k$ variables, counting $v$, and
   $k$-meager. The arXiv text states a different and trivially true lemma (sheet §4).
 - Small cases: `checks/T-08_lemma42_check.py` (T-08 §10). They cannot test the case
@@ -660,14 +677,16 @@ The cases are at most 2-meager. They cannot test the proposition (6.6).
 
 - 3.4 [updated in T-08]: no longer open. Sourced (Otto 1997, Cor. 4.20, read depth
   sections; its proof is a two-line corollary of sketched lemmas) and proved directly
-  by the T-07 audit, Point 5, for inflationary and monotone least fixed points with
-  number ranges fixed by the size of the structure. Not covered: partial fixed points,
-  structure-dependent bounds. The T-08 run did not re-read Otto or the direct proof; it
-  relies on the T-07 audit [not verified in T-08].
-- 6.1 [updated in T-08]: derived. The proof is written out in
-  `notes/t/T-08-lemma-4-2-proof.md` and is not yet audited. Reading 1.5 is a
-  convention of the repository, not a statement of the paper.
-- 6.2: the probabilistic proof of Thm 3.1 was checked by no run.
+  for inflationary and monotone least fixed points with number ranges fixed by the size
+  of the structure. The direct proof was written by the T-07 auditor (Point 5); the
+  T-08 auditor checked it in the T-07 note, §§4 and 7. Not covered: partial fixed
+  points, structure-dependent bounds. The T-08 run did not
+  re-read Otto or the direct proof; it relies on the T-07 audit [not verified in T-08].
+- 6.1 [updated in T-08 run 2]: proved. The proof is in
+  `notes/t/T-08-lemma-4-2-proof.md`, audited (run 122, pass) and ruled proved by the
+  chair. Reading 1.5 is a convention of the repository, not a statement of the paper.
+- 6.2: the probabilistic proof of Thm 3.1 was checked by no run. Issue T-09 is open for
+  it. Proposition U is conditional on this theorem alone.
 - 7.2–7.4: v8 p. 4, v8 pp. 29–30, v1 pp. 29 and 32 and PRSSW p. 28 were read in the
   text layer only. v1 pp. 30–31 and v8 pp. 31–32 were also read as page images. The identifiers of 7.1 were taken from the T-05
   audit and not resolved again. The LICS 2020 and J. ACM versions were not read.
@@ -676,7 +695,9 @@ The cases are at most 2-meager. They cannot test the proposition (6.6).
 
 ## 10. Changes in the T-08 run (7 Dec 2026)
 
-Not yet audited. Locations are section items; line numbers are those after the edit.
+Audited by the T-08 audit, §5 (run 122, pass); its defects 3 and 4 are corrected in
+§11. Locations are section items; line numbers are those after the edit of the T-08
+run, before the corrections of §11.
 
 | # | Location | Change | Basis |
 | --- | --- | --- | --- |
@@ -693,3 +714,24 @@ Not yet audited. Locations are section items; line numbers are those after the e
 Items 6.3 (step 7) and 6.4 still cite 3.4. They are unchanged, since 3.4 now carries the
 inclusion they need. The other minor defects of the T-03 audit (1–3, 5–8) were outside
 this issue and were not touched.
+
+## 11. Changes in T-08 builder run 2 (7 Dec 2026)
+
+Wording and status lines only, after the T-08 audit
+(`ledger/2026-12-07-T-08-auditor-1.md`, defects 3 and 4) and the chair's ruling
+(`ledger/2026-12-07-T-02-chair-1.md`). No proof step and no statement was changed. Not
+audited. Locations are section items.
+
+| # | Location | Change | Basis |
+| --- | --- | --- | --- |
+| 1 | header | records the T-08 audit of the §10 edits and points here | audit, §5 |
+| 2 | Summary, first paragraph and list | "Proposition U holds" replaced by "proved, conditional on Theorem 3.1 of Gurevich and Shelah and on nothing else", with the ruling; 6.2 named as the condition (sourced, proof not checked here, issue T-09 open); 6.1 set to proved (audited, run 122) | audit, defect 3; ruling |
+| 3 | Summary, second paragraph | the direct proof of the inclusion attributed to the T-07 auditor, with a pointer to 3.4 | audit, defect 4 |
+| 4 | 3.4, head | "both audited by the T-07 audit" replaced: written by the T-07 auditor, who ruled it proved in the same hand-in; checked by the T-08 auditor in the T-07 note, §§4 and 7; no reader independent of both | audit, defect 4; ruling, "Not verified" |
+| 5 | §5, status line of Proposition U | set to the ruling: proved, conditional on Theorem 3.1 alone; 6.1 proved (audited, run 122) | ruling |
+| 6 | §5(c), introduction and quoted sentence | status of 6.1 in the quoted sentence set to the ruling; marked [T-08 run 2] | ruling |
+| 7 | 6.1, head | status set to proved (audited, run 122; chair's ruling) | ruling |
+| 8 | 6.1, third bullet | "nine slips or omissions" becomes eight; the appeal to Theorem 1.1 named as a citation | audit, defect 2 |
+| 9 | §9, bullets 3.4, 6.1 and 6.2 | attribution of the direct proof as in item 4; 6.1 proved; 6.2: issue T-09 open, U conditional on it alone | items 2, 4, 7 |
+| 10 | §10, introduction | records that the §10 edits were audited | audit, §5 |
+| 11 | §11 | this list | |

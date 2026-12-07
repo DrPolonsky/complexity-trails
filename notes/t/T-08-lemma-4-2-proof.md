@@ -1,7 +1,10 @@
 # T-08. Lemma 4.2 of Gurevich and Shelah, in the form Proposition U uses, with proof
 
-Builder run 1 of 7 Dec 2026 (about 16:58 to 17:20). Not audited. Status of every item
-below: **derived** until an audit.
+Builder run 1 of 7 Dec 2026 (about 16:58 to 17:20). Audited:
+`ledger/2026-12-07-T-08-auditor-1.md` (run 122, pass, five minor defects of wording).
+The chair ruled Lemma A, item 6.1 of T-02, proved (`ledger/2026-12-07-T-02-chair-1.md`).
+Builder run 2 of 7 Dec 2026 corrected the wording after the audit. It changed no proof
+step and no statement. Its changes are listed in §12 and are not audited.
 
 **Marks.** As in `notes/t/T-02-proposition-U.md`.
 - [proved here]: a complete proof is in this note.
@@ -22,8 +25,10 @@ states a different lemma under the same number and was not used.
 **Result of this run.** The journal proof of Lemma 4.2 (pp. 559–560) goes through, for
 the form below. Every auxiliary statement it uses is proved here. The paper is used
 only for its definitions, which are restated. Neither Theorem 1.1 nor Theorem 3.1 nor
-Lemma 4.1 is used. The printed proof has nine small slips or omissions (§8). None is a
-gap: each closes in a few lines, written out below.
+Lemma 4.1 is used. The printed proof has eight small slips or omissions (§8). None is a
+gap: each closes in a few lines, written out below. Its appeal to Theorem 1.1 is a
+citation of Immerman and Lander with a hint of proof, not a slip; Proposition 6.1
+replaces it (§§6, 8).
 
 ## 1. The statement
 
@@ -322,9 +327,12 @@ $f=\bar\alpha$ on $\bar X$ and $f(y)=y$ off $\bar X$. Then:
 
 ## 6. From the round to the logic
 
-This section replaces the journal's appeal to its Theorem 1.1 (p. 550, attributed to
-Immerman and Lander; the paper gives no proof). The game is not needed. The bijection
-$f$ of Lemma 5.1 is used directly.
+This section replaces the journal's appeal to its Theorem 1.1 (p. 550). The paper
+cites Theorem 1.1 from its reference [3], Immerman and Lander, *Describing graphs*
+(1990; reference list, p. 562). It adds one sentence: "It is not hard to prove the
+theorem by induction on $\varphi$" (p. 550). [sourced: pp. 550 and 562, read in full on
+page images in builder run 2.] The game is not needed. The bijection $f$ of Lemma 5.1
+is used directly.
 
 **Setting.** Fix variables $x_1,\dots,x_k$. For assignments $\beta,\beta'\colon V\to U$
 with the same domain $V\subseteq\{x_1,\dots,x_k\}$, put
@@ -382,9 +390,15 @@ direction of its Theorem 1.1 that is used, proved for this strategy only.
 
 ## 7. Where meagerness is used, and with which bounds
 
-- **Only in Claim 4.2**, through the uniqueness clause of Theorem 2.4.1. Claim 4.1,
-  Lemma 4.4, Lemma 5.1 apart from its call of Claim 4.2, and Proposition 6.1 hold in
-  every 2-multipede.
+- **Only in Claim 4.2**, through the uniqueness clause of Theorem 2.4.1.
+  - Claim 4.1 and Lemma 4.4 hold in every 2-multipede.
+  - Lemma 5.1 assumes that $H_M$ is $k$-meager. Its proof uses this only in its call of
+    Claim 4.2.
+  - Proposition 6.1 assumes that $H_M$ is $k$-meager. Its proof uses this only in its
+    call of Lemma 5.1. Without the hypothesis the proposition does not hold as stated:
+    in $K_4^{(3)}$ with $k=4$ the starting pair of the proof of Lemma A is good, and
+    the two feet are separated [computed: §10 and the T-08 audit's script; the link
+    between the refinement and $C^k$ is sketched only, §10].
 - **Size of the sets.** Claim 4.2 is applied to the segments of the pebbled elements
   other than the requantified one: $|X_0|\le k-1$ (Proposition 6.1). Theorem 2.4.1 then
   works with at most $k$ segments, $X_0\cup\{z_0\}$.
@@ -410,19 +424,32 @@ direction of its Theorem 1.1 that is used, proved for this strategy only.
 
 ## 8. The printed proof, step by step: slips and omissions
 
-None of these is a gap. Each is closed above, at the place named.
+Eight items, in the terms of the T-08 audit (§3). A *slip* is a misprint or an omitted
+routine step (an *omission*). A *gap* would be a step that needs a new idea. All eight
+are slips; none is a gap. Each is closed above, at the place named. The column "Kind"
+uses the audit's labels. [sourced: pp. 555, 556, 559, 560,
+read in full by builder run 1 and by the T-08 audit; the rows are restated from those
+readings and were not re-read in builder run 2.]
 
-| # | Place (journal) | What is printed | What is needed | Closed in |
-| --- | --- | --- | --- | --- |
-| 1 | Lemma 2.4.1, p. 555 | $\|X\|=k\le l$, any $k$ | $k\ge1$; for $X=\emptyset$ the conclusion fails | 3, Lemma 2.4.1 |
-| 2 | Lemma 2.4.2 proof, p. 555 | "Let $z_j$ be any element in $\bar Y-Y$ attracted by $Z_{j-1}$" | an element outside $Z_{j-1}$, i.e. of $\bar Y-Z_{j-1}$ | Lemma 3.0 |
-| 3 | Lemma 2.4.2 proof, p. 555 | $p<\|Y\|\le k$ | fails for $Y=\emptyset$; $p<k$ still holds | Lemma 2.4.2 |
-| 4 | Theorem 2.4.1 proof, p. 556 | "attracts $y_j$" | read $z_j$ | Theorem 2.4.1 |
-| 5 | Theorem 2.4.1 proof, p. 556 | $[V]\ge j+1$ | that $h_1,\dots,h_j,h'_j$ are distinct; not argued | Theorem 2.4.1, step 3 |
-| 6 | Claim 4.2 proof, p. 560 | $\beta(d)$ fixed by one chosen positive slave | independence of the choice | Fact 4.2, Claim 4.2 |
-| 7 | main argument, p. 560 | "the remaining pebbles define a safe partial automorphism"; "there is a safe extension $\alpha$ of $\eta$ to $X$" | restriction and extension of safe maps; not argued | Lemma 4.4 |
-| 8 | main argument, p. 560 | Duplicator answers $\{f(y):y\in V\}$ | $\|f(V)\|=\|V\|$, i.e. $f$ a bijection; not stated | Lemma 5.1(1) |
-| 9 | main argument, p. 560 | "By Theorem 1.1" | Thm 1.1 is cited from [3] without proof | Proposition 6.1 |
+| # | Place (journal) | As printed | What the step needs | Kind | Closed in |
+| --- | --- | --- | --- | --- | --- |
+| 1 | Lemma 2.4.1, p. 555 | $\|X\|=k\le l$, with no lower bound on $k$ | $k\ge1$. For $X=\emptyset$ the bound $\|\bar X\|<0$ is not true. Every use has $k\ge1$ | slip | §3, Lemma 2.4.1 |
+| 2 | Lemma 2.4.2, proof, p. 555 | "Let $z_j$ be any element in $\bar Y-Y$ attracted by $Z_{j-1}$" | $z_j$ outside $Z_{j-1}$, i.e. in $\bar Y-Z_{j-1}$. Such an element exists, since $Z_{j-1}$ is not closed and $\bar Y$ is | slip | Lemma 3.0 |
+| 3 | Lemma 2.4.2, proof, p. 555 | $p<\|Y\|\le k$ | for $Y=\emptyset$: $p=0<k$ directly. For nonempty $Y$ the printed bound holds | slip | Lemma 2.4.2 |
+| 4 | Theorem 2.4.1, proof, p. 556 | "attracts $y_j$" | $z_j$ | misprint | Theorem 2.4.1 |
+| 5 | Theorem 2.4.1, proof, p. 556 | $[V]\ge j+1$ | the $j+1$ hyperedges $h_1,\dots,h_j,h'_j$ are distinct. This takes two lines | omission | Theorem 2.4.1, step 3 |
+| 6 | Claim 4.2, proof, p. 560 | $\beta(d)$ is fixed by one chosen positive slave; the proof ends "by the construction of $\beta$" | the value does not depend on the slave chosen. This follows from the parity description of the classes (p. 559) | omission | Fact 4.2, Claim 4.2 |
+| 7 | main argument, p. 560 | "the remaining pebbles define a safe partial automorphism"; "there is a safe extension $\alpha$ of $\eta$ to $X$" | a restriction of a safe map is safe, and a safe map has a safe extension to the repletion of its domain. One line each | omission | Lemma 4.4 |
+| 8 | main argument, p. 560 | Duplicator answers $\{f(y):y\in V\}$ | $\|f(V)\|=\|V\|$, that is $f$ injective. It holds because $\bar\alpha$ permutes $\bar X$ | omission | Lemma 5.1(1) |
+
+**Not counted among them: the appeal to Theorem 1.1.** The main argument (p. 560)
+concludes "By Theorem 1.1". Theorem 1.1 (p. 550) is cited from [3], Immerman and Lander
+(p. 562). The paper adds: "It is not hard to prove the theorem by induction on
+$\varphi$" (p. 550). So this is a citation with a hint of proof, not a slip of print.
+The T-08 audit (§3, item 9) records that it is not a gap in the journal's proof, since
+the direction used is standard. The note does not rely on it: Proposition 6.1 proves
+the direction needed, for this strategy (§6). [sourced: pp. 550 and 562, read in full
+on page images in builder run 2; p. 560 as read by builder run 1 and the T-08 audit.]
 
 Two further points were reported earlier and are not slips in the proof of the form
 used here. The constants of $\Upsilon$ are not treated in the proof (T-01 sheet §4; the
@@ -518,5 +545,29 @@ hypergraphs, which no computation here reaches.
   uses only the segment hypergraph (§7).
 - The correspondence between the refinement of §10 and $C^k$-equivalence is standard
   and only sketched here. It is used only to interpret the computation, not in the
-  proof.
-- The whole note is unaudited.
+  proof. The counterexample to Proposition 6.1 without its hypothesis (§7) rests on it.
+- The note of run 1 was audited (run 122, pass). The wording corrections of builder
+  run 2 (§12) are not audited.
+- Builder run 2 read pp. 549, 550 and 562 on page images (150 to 170 dpi; copy with
+  sha256 prefix 04ddbc76). It did not re-read pp. 555–560. The rows of §8 are restated
+  from builder run 1 and from the T-08 audit, §3.
+
+## 12. Changes in builder run 2 (7 Dec 2026)
+
+Wording only, after the T-08 audit (`ledger/2026-12-07-T-08-auditor-1.md`). No proof
+step and no statement was changed. Not audited.
+
+| # | Location | Change | Basis |
+| --- | --- | --- | --- |
+| 1 | header | records the audit (run 122, pass) and the chair's ruling; points here | audit; chair's ruling |
+| 2 | "Result of this run", end | "nine small slips" becomes eight; the appeal to Theorem 1.1 is named as a citation | audit, defect 2 |
+| 3 | §6, first paragraph | "the paper gives no proof" replaced: Theorem 1.1 is cited from [3], Immerman and Lander (p. 562), with the sentence "It is not hard to prove the theorem by induction on $\varphi$" (p. 550); both pages read in this run | audit, defect 2 |
+| 4 | §7, first bullet | "Proposition 6.1 holds in every 2-multipede" removed. Lemma 5.1 and Proposition 6.1 now carry their hypothesis ($H_M$ $k$-meager) and the call through which it is used; the counterexample $K_4^{(3)}$, $k=4$, is named | audit, defect 1 |
+| 5 | §8, introduction and table | eight rows, not nine; each stated neutrally (as printed, what the step needs, kind in the audit's labels: slip, misprint, omission) | audit, defect 2 and §3 |
+| 6 | §8, new paragraph after the table | the appeal to Theorem 1.1 set apart: a citation with a hint of proof, not a slip | audit, defect 2 and §3, item 9 |
+| 7 | §11, bullets 4 to 6 | the counterexample of §7 marked as resting on the sketched link; audit status; pages read in this run | this run |
+| 8 | §12 | this list | |
+
+Defect 5 of the audit concerns the run-1 hand-in, `ledger/2026-12-07-T-08-builder-1.md`.
+A hand-in is not edited after the fact. The count "eight" is recorded here and in
+`ledger/2026-12-07-T-08-builder-2.md`.
