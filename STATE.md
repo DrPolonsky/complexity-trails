@@ -278,3 +278,45 @@ Lessons paid for in block 1:
 - A bound can match the script and not the program text. Count from the text.
 - A novelty search is never complete. Three of four were failed by an auditor who
   found a nearer source.
+
+## Updates after block 2 (7 Dec 2026, evening)
+
+Each line names the ruling or hand-in it rests on. The audited notes win over the text
+above.
+
+- **E2, Proposition U.** Proved for $C^\omega_{\infty\omega}$ and for fixed-point logic
+  with counting (inflationary or monotone least fixed points), conditional on one
+  sourced theorem: Gurevich and Shelah 1996, Thm 3.1, whose proof was not checked here
+  (`ledger/2026-12-07-T-02-chair-1.md`). The lemma it rests on is written out in
+  `notes/t/T-08-lemma-4-2-proof.md`. The inclusion is sourced from Otto 1997, Cor. 4.20.
+- **E2, the table, row 2, CPT.** "Definable when segments are linearly ordered" stays
+  derived; it needs counting and holds for multipede systems. "Open otherwise" is
+  supported by no source read; read it as "not settled by the sources read" (second
+  audit of A-02).
+- **Q4.** For hypercubes of dimension at least 3 the CFI query is decided by a
+  choiceless program without counting, in $5n+\lceil\log_2(n-1)\rceil+15$ steps and
+  with at most $20N^2$ active objects: proved (`ledger/2026-12-07-A-07-chair-1.md`). It
+  holds for the structures of E1, of Pago 2023 and his dissertation, and of the two
+  algorithm papers without their preorder (A-10, audited twice). The scheme's main
+  theorem, its two lemmas and its sizes are checked in Lean (48 of 50 statements). One
+  building block is in print (Abu Zaid and others 2014); for the union over all halving
+  splits, the gluing, the table over subcubes and the equality join: no source found
+  after the searches of `notes/a/A-08-novelty-search.md`. Nothing has left the
+  repository. No person has read the proof.
+- **E4.** Lemma 74 of Pago 2023 is proved here in a uniform form with explicit
+  thresholds, on three statements of Dixon and Mortimer (H-10). One bound in the paper's
+  proof is unjustified in general and is replaced. The support lower bound still has
+  only a derived repair (A-06).
+- **Q6.** A conjectured table beyond $\mathbb F_2$ with audited marks per cell
+  (`notes/t/T-06-table-beyond-F2.md`). Rank logic decides systems over a fixed group of
+  squarefree exponent; the open case is $\mathbb Z_{p^e}$, $e\ge2$.
+- **E5, E6, E9.** Corrections stand after second audits (S-02, S-01) or are handed in
+  and unaudited (Z-06, for E9). They are not yet entered above.
+
+Lessons paid for in block 2:
+
+- A passed audit is not a guarantee: an audited repair carried an unjustified bound
+  that a later run found.
+- Two printed forms of one game need not be equivalent. Cite the form that is used.
+- A clock time is read from the clock, not estimated.
+
