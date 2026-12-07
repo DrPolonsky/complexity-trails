@@ -356,6 +356,6 @@ cannot see the meter, and this window had begun at 11:40. Runs 84, 85, 88, 91 an
 | 132 | A-12 | auditor (referee, blind to earlier audits) | `2026-12-07-A-12-auditor-1.md` | running |
 | 133 | A-11 | builder | `2026-12-07-A-11-builder-1.md` | running |
 | 134 | L-07 | formalizer | `2026-12-07-L-07-formalizer-1.md` | running |
-| 135 | T-08, T-06 | builder (wording corrections) | `2026-12-07-T-08-builder-2.md` | running |
+| 135 | T-08, T-06 | builder (wording corrections) | `2026-12-07-T-08-builder-2.md` | all listed defects corrected in T-08, T-02 and T-06; no proof step or statement changed; the note headers updated to the audits and the ruling (accepted by the chair) |
 | 136 | S-02, S-01, S-05 | builder (wording corrections; text proposed for E5, E6) | `2026-12-07-S-02-scout-3.md` | running |
 
