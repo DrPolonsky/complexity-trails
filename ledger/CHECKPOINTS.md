@@ -62,3 +62,43 @@ began at 01:40 ran out at about 02:14, earlier than the chair's count predicted.
   2 percent of a window per run was too low for this wave: about 35 runs, many of
   them reworks, and the chair used a whole window. Plan on 30 runs per window.
 
+## Checkpoint 2: gate 1, 7 Dec 2026, about 11:57 EST
+
+Gate 1 is reached. The gate file is `notes/gates/gate-1.md`. The owner decides.
+
+- **Runs.** 76 dispatched since kickoff: about 35 in the first usage window, about 30
+  run-equivalents in the second, the rest since 11:40 at the profile `standard`. In
+  flight: the rework of A-07 (run 72) and T-06 (run 74).
+- **Saved.** `main` holds the gate file, the board, the load file, four chair's
+  rulings, the updates to `STATE.md`, and the merged work of Teams T, H and A. Team A's
+  branch also carries A-02 and A-07, whose second audits are pending. Teams L, S and Z
+  are on their branches, not merged. Sources are in `sources/pdf/`, outside git.
+- **Verdicts on the gate issues.** T-01 pass (second audit). T-02 pass, by T-03.
+  T-04 pass (second audit). T-05 pass (third audit, after a ruling). H-01 pass.
+  H-04 pass (second audit).
+- **Other verdicts.** Pass: H-02 (second), H-03 (second), H-05, A-01 (twice), A-04
+  (two audits, one of proofs and one of an implementation), A-06, A-08 (second),
+  the statement review of L-06. Fail, reworked, second audit owed: A-02, S-01, S-02,
+  S-05. Fail, rework in flight: A-07. Stuck, with rulings: L-01 (third attempt done
+  inside L-02, to be checked by the review of L-02), Z-01 (third attempt handed in,
+  third audit owed).
+- **Rulings.** `ledger/2026-12-07-Z-01-chair-1.md` and `-chair-2.md`,
+  `ledger/2026-12-07-L-01-chair-1.md`, `ledger/2026-12-07-T-05-chair-1.md`; and on
+  the board: partial credit, the `Run` line, pacing.
+- **Open disputes.** None between teams. For the owner: the wording of charter tests
+  1, 3 and 4; hypothesis T3 against the entry on Smale 1987; the findings about
+  published texts; whether to ask an expert about the scheme of A-04.
+- **Stopped at the gate.** New dispatches for Teams T and H. The profile says Team T
+  is never paused; the owner's instruction on gates takes precedence, and Team T's
+  remaining issue builds on Proposition U, which the gate decides.
+- **Next, on the lines that continue.** The second audit of A-07. A-10, the scheme in
+  the convention of the literature. The proofs of L-06. Then the held audits: A-02,
+  S-01, S-02, S-05, the review of L-02, the third audit of Z-01. Then Z-02 to Z-09 and
+  S-06.
+- **Next, after the owner's decision.** The audit of T-06. H-06 and H-07, or the Case
+  B issues of `notes/h/H-04-ranking.md`.
+- **Budget.** Profile `standard` since 11:40: about 9 runs a day, 4 agents at once.
+  About 4 run-equivalents are used since then. Last reading of the weekly figure: 29
+  percent at 01:02 on 7 Dec; two full five-hour windows were used after that. A
+  window carries 30 to 35 runs with the chair.
+

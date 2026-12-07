@@ -24,7 +24,7 @@ Every hand-in goes to `ledger/` in the format of `ledger/README.md`.
 | H-01 | Read Pago 2023 in full | Statement sheet: Defs 6, 8, 9, 17, 19; Thms 1, 2, 31, 67, 75; the open questions with their dependencies | | audited-pass; sheet corrected in run 18 |
 | H-02 | Subgroups of small index in the symmetric and hyperoctahedral groups | Precise statements with sources; what a polynomial orbit allows over $Q_n$ | H-01 | audited-pass on the second audit: parts 1 and 2 sourced, part 3 stays derived (eight minor defects, listed in `2026-12-07-H-02-auditor-2.md`) |
 | H-03 | Computation over small hypercubes | For $n\le 5$: orbits of vectors of the edge space, invariant subspaces, fan-in dimension of symmetric XOR-circuits; script and log in `checks/` | H-01 | audited-pass on the second audit: computed, confirmed by two independent codes (seven minor defects, listed in `2026-12-07-H-03-auditor-2.md`) |
-| H-04 | Rank the open questions | A proposal for gate 1 with reasons | H-01 to H-03 | audited-fail (1); reworked (run 73); second audit running (run 75) |
+| H-04 | Rank the open questions | A proposal for gate 1 with reasons | H-01 to H-03 | audited-pass on the second audit (twelve minor defects) |
 
 ## Team A: algorithms
 
@@ -119,6 +119,10 @@ The first four runs are T-01, H-01, A-01 and Z-01.
   window ran out again at about 07:55; runs 70 to 73 were cut off and are resumed
   first. Up to 4 agents at once, about 9 runs a day. In rotation: H and A until
   gate 1 is prepared, then T-06. Everything listed as held stays held.
+- **Gate 1 reached, 7 Dec, 11:55.** `notes/gates/gate-1.md`. By the owner's
+  instruction only the gated lines stop: no new dispatch for Team T or Team H until
+  the owner decides. The run on T-06 in flight finishes; its audit waits. Teams A, L,
+  S and Z continue at the profile `standard`.
 - **Ruling on partial credit.** When an audit fails a hand-in but confirms some of
   its statements, no status changes yet. The confirmed statements take their status
   when the reworked hand-in passes.
@@ -205,8 +209,8 @@ Builder, scout, formalizer and auditor runs count. Hand-ins are in `ledger/`.
 | 72 | A-07 | builder, second run | | rework after the failed audit; running |
 | 73 | H-04 | builder, second run | `2026-12-07-H-04-builder-2.md` | all defects answered; statuses of A-04 and A-07 as the record gives them; recommends testing the paper's definitions on the sets the program activates; second audit pending |
 | 74 | T-06 | builder | | running |
-| 75 | H-04 | auditor, second audit | | running |
-| 76 | A-08 | scout, third run | | corrections after the passed audit; running |
+| 75 | H-04 | auditor, second audit | `2026-12-07-H-04-auditor-2.md` | pass, twelve minor defects: no status raised; the recommendation is sound if the program runs on the paper's structures |
+| 76 | A-08 | scout, third run | `2026-12-07-A-08-scout-3.md` | eight defects corrected; the convention stated at the head of the note |
 | 58 | A-06 | builder, second run | `2026-12-07-A-06-builder-2.md` | eight defects corrected; without the support bound only the sensitivity items of four theorems are lost |
 
 The window reset at 06:40. Runs 37, 42 to 51 were resumed from their saved state at
