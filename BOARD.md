@@ -23,7 +23,7 @@ Every hand-in goes to `ledger/` in the format of `ledger/README.md`.
 | --- | --- | --- | --- | --- |
 | H-01 | Read Pago 2023 in full | Statement sheet: Defs 6, 8, 9, 17, 19; Thms 1, 2, 31, 67, 75; the open questions with their dependencies | | audited-pass; sheet corrected in run 18 |
 | H-02 | Subgroups of small index in the symmetric and hyperoctahedral groups | Precise statements with sources; what a polynomial orbit allows over $Q_n$ | H-01 | handed-in |
-| H-03 | Computation over small hypercubes | For $n\le 5$: orbits of vectors of the edge space, invariant subspaces, fan-in dimension of symmetric XOR-circuits; script and log in `checks/` | H-01 | handed-in |
+| H-03 | Computation over small hypercubes | For $n\le 5$: orbits of vectors of the edge space, invariant subspaces, fan-in dimension of symmetric XOR-circuits; script and log in `checks/` | H-01 | audited-fail (1) on one mislabelled count; rework not yet dispatched; defects in `2026-12-07-H-03-auditor-1.md` |
 | H-04 | Rank the open questions | A proposal for gate 1 with reasons | H-01 to H-03 | open |
 
 ## Team A: algorithms
@@ -107,6 +107,9 @@ The first four runs are T-01, H-01, A-01 and Z-01.
   ready. Held until they have landed, or until the reset at about 06:40: the second
   audits of A-02, S-01, S-02 and S-05, the statement review of L-02, the audit of
   A-04, and Z-02 to Z-09 with S-06.
+- **Window exhausted, 7 Dec, about 02:14.** Runs 43 to 51 and the audits 37 and 42
+  were in flight and are cut off; each resumes from its saved state after the reset
+  at about 06:40. See checkpoint 1.
 - **Ruling on partial credit.** When an audit fails a hand-in but confirms some of
   its statements, no status changes yet. The confirmed statements take their status
   when the reworked hand-in passes.
@@ -158,7 +161,7 @@ Builder, scout, formalizer and auditor runs count. Hand-ins are in `ledger/`.
 | 36 | L-01 | auditor, second audit | `2026-12-07-L-01-auditor-2.md` | fail on one sentence about the source of an axiom; build, licence and eight earlier defects confirmed |
 | 37 | H-02 | auditor | | running |
 | 38 | A-02 | scout, second run | `2026-12-07-A-02-scout-2.md` | all defects answered; part 4 rewritten; second audit held |
-| 39 | H-03 | auditor | | running |
+| 39 | H-03 | auditor | `2026-12-07-H-03-auditor-1.md` | fail on one defect (pairs printed as gates); orbits, lattice and all nine circuit families confirmed by independent code |
 | 40 | S-02 | scout, second run | `2026-12-07-S-02-scout-2.md` | defects answered; a new lemma and proposition on selectors for whole rows; second audit held |
 | 41 | S-01 | builder, second run | `2026-12-07-S-01-builder-2.md` | both major defects answered; E6 shown to need extensionality, with an example; second audit held |
 | 42 | A-06 | auditor | | running |
