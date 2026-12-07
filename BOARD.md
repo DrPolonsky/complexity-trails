@@ -80,6 +80,12 @@ The first four runs are T-01, H-01, A-01 and Z-01.
 - **T-03** is the audit of T-02. Its hand-in is not audited again.
 - **Role files.** `.claude/agents/` and `.gitignore` were missing from the bootstrap
   commit. They were restored unchanged from the kit archive on 7 Dec 2026.
+- **Owner's decisions of 7 Dec 2026** (details in `ops/LOAD.md`).
+  - Full throttle for 72 hours. 60 runs is not a hard limit. The five-hour usage
+    window still binds: the chair throttles near its end.
+  - At a gate only the gated lines stop. The other lines keep running.
+  - Lean library: package `complexity-trails`, root namespace `ComplexityTrails`.
+  - Licence of the Lean library: Apache 2.0. To be applied by L-02.
 
 ## Run log, block 1 (burst; 60 runs planned, not a hard limit by the owner's word of 7 Dec)
 
@@ -102,4 +108,4 @@ Builder, scout, formalizer and auditor runs count. Hand-ins are in `ledger/`.
 | 13 | S-02 | scout | | running |
 | 14 | S-05 | builder | | running |
 | 15 | L-01 | formalizer | `2026-12-07-L-01-formalizer-1.md` | checked (build); audit pending |
-| 16 | L-01 | auditor | | running |
+| 16 | L-01 | auditor | | stopped by the chair after two minutes (window at 98 percent); to resume after the 01:40 reset |

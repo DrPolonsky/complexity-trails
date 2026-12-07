@@ -60,9 +60,24 @@ number here.
   owner holds three resets of the usage window that expire within days.
 - The figure of 60 runs is not a hard limit. The chair may go over it if needed.
 - The chair's model and effort stay as set in the session.
-- Consequence: the chair does not hold dispatches for a window reset. If a window
-  runs out, finished hand-ins are on disk, and interrupted runs are resumed or rerun
-  when work can continue.
+- Corrected by the owner at about 01:12: the resets apply to the weekly limit. The
+  five-hour window still binds. The chair is to use each window as fully as it can
+  and to throttle near its end: no new dispatches until the reset. If a window runs
+  out, finished hand-ins are on disk, and interrupted runs are resumed or rerun
+  after the reset.
+- **Gates (owner, about 01:12):** at a gate the chair writes the gate file,
+  checkpoints and pushes, and stops only the gated lines. The other lines keep
+  running while the owner decides.
+
+### Second reading, about 01:12 EST
+
+- Five-hour window: 98 percent, up from 78 at about 01:02. In those ten minutes
+  eleven agents of wave 2 were running, with the chair.
+- **Measured rate: about 2 percent of a five-hour window per run**, chair included.
+  A fresh window carries about 45 runs. The chair cannot read the meter; it counts
+  runs since the reset and holds new dispatches from about 40 runs on, unless the
+  owner gives a reading.
+- The weekly figure at this reading was not given.
 
 ## Teams with their own chair
 
