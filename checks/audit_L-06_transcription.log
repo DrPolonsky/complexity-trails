@@ -1,0 +1,13 @@
+n=1: blocks pairs checked 2, card_points failures 0
+n=1: charges 4; accepts_iff holds 4; Lemma B (all subcubes) holds 4; accepting even 2, accepting odd 0; reference compared 0, equal objects 0
+n=2: blocks pairs checked 12, card_points failures 0
+n=2: charges 16; accepts_iff holds 16; Lemma B (all subcubes) holds 16; accepting even 8, accepting odd 0; reference compared 0, equal objects 0
+n=3: blocks pairs checked 54, card_points failures 0
+n=3: charges 32; accepts_iff holds 32; Lemma B (all subcubes) holds 32; accepting even 14, accepting odd 0; reference compared 32, equal objects 32
+python3 -I audit_L-06_transcription.py 3 32  0.11s user 0.00s system 98% cpu 0.119 total
+n=3: blocks pairs checked 54, card_points failures 0
+n=3: charges 256; accepts_iff holds 256; Lemma B (all subcubes) holds 256; accepting even 128, accepting odd 0; reference compared 256, equal objects 256
+python3 -I audit_L-06_transcription.py 3  0.81s user 0.01s system 99% cpu 0.823 total
+n=4: blocks pairs checked 216, card_points failures 0
+n=4: charges 6; accepts_iff holds 6; Lemma B (all subcubes) holds 6; accepting even 2, accepting odd 0; reference compared 6, equal objects 6
+python3 -I audit_L-06_transcription.py 4 6  1.45s user 0.01s system 99% cpu 1.456 total
