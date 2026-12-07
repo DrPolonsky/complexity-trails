@@ -15,7 +15,7 @@ Every hand-in goes to `ledger/` in the format of `ledger/README.md`.
 | T-03 | Audit T-02 | Verdict with reasons; a recomputation with independent code | T-02 | handed-in: pass. By the chair's note, not audited again |
 | T-04 | The twist note | Classification of CFI graphs and the cohomological form, both with proofs; local triviality; comparison with the 1992 paper read in full; Q9 | | audited-pass on the second audit: its theorems are proved (six minor defects, listed in `2026-12-07-T-04-auditor-2.md`) |
 | T-05 | Novelty search for E1 and Proposition U | Search terms, sources opened, what each says; Holm's thesis, Grädel and Pakusa 2019, Dawar and others 2013 | | stuck (two fails; each time an auditor found a nearer source). Chair's ruling `2026-12-07-T-05-chair-1.md`: audited-pass on the third audit (the diff). The note with its three audits is the evidence |
-| T-06 | The kernel and cokernel table beyond the two-element field | A conjectured table for $\mathbb{Z}_p$, $\mathbb{Z}_{p^k}$, finite abelian groups, with evidence; the place of Lichter 2023 | T-04 | handed-in; its audit waits for the owner's decision at gate 1 |
+| T-06 | The kernel and cokernel table beyond the two-element field | A conjectured table for $\mathbb{Z}_p$, $\mathbb{Z}_{p^k}$, finite abelian groups, with evidence; the place of Lichter 2023 | T-04 | audited-fail (1) (run 91: two cells); rework running (run 102) |
 
 ## Team H: hypercubes
 
@@ -267,7 +267,8 @@ resumed from their saved state at 01:42.
 | 89 | Z-01 | auditor, third audit | `2026-12-07-Z-01-auditor-3.md` | pass, eight minor defects: B-003 now correct and agrees with the source; the printed theorem fails at degrees 1 and 2, by a second argument; B-003 does not refute T3: its bound is false at degrees 1 and 2 and not established from degree 3 on (rests on Fuchs, unread: Z-08). Proposal for the owner: the refuter column of T3 should test "lives in the family" |
 | 90 | Z-07 | scout | `2026-12-07-Z-07-scout-1.md` | sourced (full text): the lemma is Cor. 5.9 with Prop. 5.11; joining them is one derived step; no off-by-one in this source; the game of B-002 is not the form the source prints; the source gives the inclusion for one-sorted fixed-point logic only, by reference. Audit running (run 95) |
 | 95 | Z-07 | auditor | `2026-12-07-Z-07-auditor-1.md` | running |
-| 91 | T-06 | auditor | `2026-12-07-T-06-auditor-1.md` | running |
+| 91 | T-06 | auditor | `2026-12-07-T-06-auditor-1.md` | fail on two cells: rank logic decides systems over a fixed group of squarefree exponent, so that cell is not open; one argument for a rank-logic cell fails at a step, though its conclusion holds by computation. The lemmas, propositions, finite claims and all quoted statements check. Eleven minor defects. Rework running (run 102) |
+| 102 | T-06 | builder, second run | `2026-12-07-T-06-builder-2.md` | running |
 | 92 | H-08 | scout | `2026-12-07-H-08-scout-1.md` | sourced (Section 5.2 in full, from page images): Thms 5.2A and 5.2B with all cases; case (ii) is in the book for every $r\le n/2$, so the omission is in two quotations; the book proves 5.2A and leaves 5.2B as an exercise; sixteen edits proposed for H-02. Audit running (run 99) |
 | 99 | H-08 | auditor | `2026-12-07-H-08-auditor-1.md` | running |
 | 93 | H-09 | scout | `2026-12-07-H-09-scout-1.md` | sourced and derived: the supplied Pálfy paper is not the one cited and cannot replace it; Babai, Cameron, Pálfy 1982 not read (the publisher refuses scripts); the book reports it with another hypothesis and bound than the paper's Lemma 89; replacements for every outside input written from Dixon and Mortimer, Thms 5.2A, 3.3B, 5.3A, 5.6A. Audit running (run 98) |
