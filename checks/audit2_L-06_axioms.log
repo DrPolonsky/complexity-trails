@@ -1,0 +1,208 @@
+# lake env lean ../checks/audit2_L-06_axioms.lean  (from lean/)
+AXIOMS ComplexityTrails.CFI.Hypercube.Edge.mk_add_unit: [propext, Quot.sound]
+AXIOMS ComplexityTrails.CFI.Hypercube.Edge.range_toSym2: [propext, Classical.choice, Quot.sound]
+AXIOMS ComplexityTrails.CFI.Hypercube.Edge.toSym2_injective: [propext, Quot.sound]
+AXIOMS ComplexityTrails.CFI.Hypercube.Subcube.card_half: [propext, Classical.choice, Quot.sound]
+AXIOMS ComplexityTrails.CFI.Hypercube.Subcube.block_half_zero_eq_half_one: [propext, Classical.choice, Quot.sound]
+AXIOMS ComplexityTrails.CFI.Hypercube.Subcube.pairwiseDisjoint_block: [propext, Classical.choice, Quot.sound]
+AXIOMS ComplexityTrails.CFI.Hypercube.CubeAut.adj_vertex_iff: [propext, Classical.choice, Quot.sound]
+AXIOMS ComplexityTrails.CFI.Hypercube.CubeAut.bijective_vertex: [propext, Quot.sound]
+AXIOMS ComplexityTrails.CFI.Hypercube.CubeAut.verts_subcube: [propext, Classical.choice, Quot.sound]
+AXIOMS ComplexityTrails.CFI.Hypercube.CubeAut.block_subcube: [propext, Classical.choice, Quot.sound]
+AXIOMS ComplexityTrails.CFI.Hypercube.PointTy.map_injective: [propext, Classical.choice, Quot.sound]
+AXIOMS ComplexityTrails.CFI.Hypercube.PointTy.map_comp: [propext, Classical.choice, Quot.sound]
+AXIOMS ComplexityTrails.CFI.Hypercube.theUnique_singleton: [propext, Classical.choice, Quot.sound]
+AXIOMS ComplexityTrails.CFI.Hypercube.image_flipAtom_input: [propext, Classical.choice, Quot.sound]
+AXIOMS ComplexityTrails.CFI.Hypercube.image_cubeAut_input: [propext, Classical.choice, Quot.sound]
+AXIOMS ComplexityTrails.CFI.Hypercube.ptAux_succ: [propext, Classical.choice, Quot.sound]
+AXIOMS ComplexityTrails.CFI.Hypercube.pt_eq_pt_iff: [propext, Classical.choice, Quot.sound]
+AXIOMS ComplexityTrails.CFI.Hypercube.card_points: [propext, Classical.choice, Quot.sound]
+AXIOMS ComplexityTrails.CFI.Hypercube.pt_update_ne: [propext, Classical.choice, Quot.sound]
+AXIOMS ComplexityTrails.CFI.Hypercube.points_eq_pair: [propext, Classical.choice, Quot.sound]
+AXIOMS ComplexityTrails.CFI.Hypercube.map_flipAtom_ptAux: [propext, Classical.choice, Quot.sound]
+AXIOMS ComplexityTrails.CFI.Hypercube.image_flipAtom_ptsAux: [propext, Classical.choice, Quot.sound]
+AXIOMS ComplexityTrails.CFI.Hypercube.map_cubeAut_ptAux: [propext, Classical.choice, Quot.sound]
+AXIOMS ComplexityTrails.CFI.Hypercube.ptAux_half_zero_eq_half_one: [propext, Classical.choice, Quot.sound]
+AXIOMS ComplexityTrails.CFI.Hypercube.points_half_zero_eq_half_one: [propext, Classical.choice, Quot.sound]
+AXIOMS ComplexityTrails.CFI.Hypercube.ptAux_ne_of_ne: [propext, Classical.choice, Quot.sound]
+AXIOMS ComplexityTrails.CFI.Hypercube.entryAux_succ: [propext, Classical.choice, Quot.sound]
+AXIOMS ComplexityTrails.CFI.Hypercube.entryAux_eq_tuplesOfValue: [propext, Classical.choice, Quot.sound]
+AXIOMS ComplexityTrails.CFI.Hypercube.splitEntry_eq_tuplesOfValue: [propext, Classical.choice, Quot.sound]
+AXIOMS ComplexityTrails.CFI.Hypercube.splitEntry_eq_splitEntry: [propext, Classical.choice, Quot.sound]
+AXIOMS ComplexityTrails.CFI.Hypercube.entryAux_succ_eq_splitEntry: [propext, Classical.choice, Quot.sound]
+AXIOMS ComplexityTrails.CFI.Hypercube.card_entry: [propext, Classical.choice, Quot.sound]
+AXIOMS ComplexityTrails.CFI.Hypercube.entry_top: [propext, Classical.choice, Quot.sound]
+AXIOMS ComplexityTrails.CFI.Hypercube.accepts_iff: [propext, Classical.choice, Quot.sound]
+AXIOMS ComplexityTrails.CFI.Hypercube.map_flipAtom_entryAux: [propext, Classical.choice, Quot.sound]
+AXIOMS ComplexityTrails.CFI.Hypercube.map_cubeAut_entryAux: [propext, Classical.choice, Quot.sound]
+AXIOMS ComplexityTrails.CFI.Hypercube.entry_family_invariant: [propext, Classical.choice, Quot.sound]
+AXIOMS ComplexityTrails.CFI.Hypercube.image_input_self: [propext, Classical.choice, Quot.sound]
+AXIOMS ComplexityTrails.CFI.Hypercube.exists_eq_flipAtom_comp_cubeAut: [propext, sorryAx, Classical.choice, Quot.sound]
+AXIOMS ComplexityTrails.CFI.Hypercube.entry_family_invariant_of_input: [propext, sorryAx, Classical.choice, Quot.sound]
+AXIOMS ComplexityTrails.CFI.Hypercube.card_vertex: [propext, Classical.choice, Quot.sound]
+AXIOMS ComplexityTrails.CFI.Hypercube.card_edge: [propext, Classical.choice, Quot.sound]
+AXIOMS ComplexityTrails.CFI.Hypercube.card_atom: [propext, Classical.choice, Quot.sound]
+AXIOMS ComplexityTrails.CFI.Hypercube.card_subcube: [propext, Classical.choice, Quot.sound]
+AXIOMS ComplexityTrails.CFI.Hypercube.card_blocks: [propext, Classical.choice, Quot.sound]
+AXIOMS ComplexityTrails.CFI.Hypercube.card_blockPairs: [propext, Classical.choice, Quot.sound]
+AXIOMS ComplexityTrails.CFI.Hypercube.card_gadget: [propext, Classical.choice, Quot.sound]
+AXIOMS ComplexityTrails.CFI.Hypercube.card_splitElems: [propext, Classical.choice, Quot.sound]
+AXIOMS ComplexityTrails.CFI.Hypercube.card_splitElem: [propext, Classical.choice, Quot.sound]
+AXIOMS ComplexityTrails.CFI.Hypercube.sum_card_entry: [propext, Classical.choice, Quot.sound]
+AXIOMS ComplexityTrails.CFI.Hypercube.SizesAux.word: [propext, Classical.choice, Quot.sound]
+AXIOMS ComplexityTrails.CFI.Hypercube.SizesAux.ofWord: [propext, Classical.choice, Quot.sound]
+AXIOMS ComplexityTrails.CFI.Hypercube.SizesAux.equivWord: [propext, Classical.choice, Quot.sound]
+AXIOMS ComplexityTrails.CFI.Hypercube.SizesAux.normal: [propext, Classical.choice, Quot.sound]
+AXIOMS ComplexityTrails.CFI.Hypercube.SizesAux.wt: []
+AXIOMS ComplexityTrails.CFI.Hypercube.SizesAux.subcube_ext: [propext, Classical.choice, Quot.sound]
+AXIOMS ComplexityTrails.CFI.Hypercube.SizesAux.word_eq_none_iff: [propext, Classical.choice, Quot.sound]
+AXIOMS ComplexityTrails.CFI.Hypercube.SizesAux.word_mem_pair_iff: [propext, Classical.choice, Quot.sound]
+AXIOMS ComplexityTrails.CFI.Hypercube.SizesAux.card_filter_subcube: [propext, Classical.choice, Quot.sound]
+AXIOMS ComplexityTrails.CFI.Hypercube.SizesAux.card_filter_forall: [propext, Classical.choice, Quot.sound]
+AXIOMS ComplexityTrails.CFI.Hypercube.SizesAux.card_filter_at: [propext, Classical.choice, Quot.sound]
+AXIOMS ComplexityTrails.CFI.Hypercube.SizesAux.card_filter_prod: [propext, Classical.choice, Quot.sound]
+AXIOMS ComplexityTrails.CFI.Hypercube.SizesAux.zmod2_not_eq_iff: [propext, Classical.choice, Quot.sound]
+AXIOMS ComplexityTrails.CFI.Hypercube.SizesAux.card_filter_sum_eq: [propext, Classical.choice, Quot.sound]
+AXIOMS ComplexityTrails.CFI.Hypercube.SizesAux.nbhd_injective: [propext, Classical.choice, Quot.sound]
+AXIOMS ComplexityTrails.CFI.Hypercube.SizesAux.free_subset_of_verts_eq: [propext, Classical.choice, Quot.sound]
+AXIOMS ComplexityTrails.CFI.Hypercube.SizesAux.eq_of_verts_eq: [propext, Classical.choice, Quot.sound]
+AXIOMS ComplexityTrails.CFI.Hypercube.SizesAux.block_normal: [propext, Classical.choice, Quot.sound]
+AXIOMS ComplexityTrails.CFI.Hypercube.SizesAux.verts_subset_of_block_eq: [propext, Classical.choice, Quot.sound]
+AXIOMS ComplexityTrails.CFI.Hypercube.SizesAux.dim_le: [propext, Classical.choice, Quot.sound]
+AXIOMS ComplexityTrails.CFI.Hypercube.SizesAux.pow_eq_prod_wt: [propext, Classical.choice, Quot.sound]
+AXIOMS ComplexityTrails.CFI.Hypercube.SizesAux.sum_weight: [propext, Classical.choice, Quot.sound]
+AXIOMS ComplexityTrails.CFI.Hypercube.SizesAux.card_dim_zero: [propext, Classical.choice, Quot.sound]
+AXIOMS ComplexityTrails.CFI.Hypercube.SizesAux.card_dim_top: [propext, Classical.choice, Quot.sound]
+AXIOMS ComplexityTrails.CFI.Hypercube.SizesAux.sum_weight_filter: [propext, Classical.choice, Quot.sound]
+REACH 87: [ComplexityTrails.CFI.Hypercube.Atom,
+ ComplexityTrails.CFI.Hypercube.Atom.instDecidableEq,
+ ComplexityTrails.CFI.Hypercube.Charge,
+ ComplexityTrails.CFI.Hypercube.CubeAut,
+ ComplexityTrails.CFI.Hypercube.CubeAut.atom,
+ ComplexityTrails.CFI.Hypercube.CubeAut.edge,
+ ComplexityTrails.CFI.Hypercube.CubeAut.mk,
+ ComplexityTrails.CFI.Hypercube.CubeAut.perm,
+ ComplexityTrails.CFI.Hypercube.CubeAut.shift,
+ ComplexityTrails.CFI.Hypercube.CubeAut.subcube,
+ ComplexityTrails.CFI.Hypercube.CubeAut.subcube._proof_1,
+ ComplexityTrails.CFI.Hypercube.CubeAut.vertex,
+ ComplexityTrails.CFI.Hypercube.Edge,
+ ComplexityTrails.CFI.Hypercube.Edge.dir,
+ ComplexityTrails.CFI.Hypercube.Edge.high,
+ ComplexityTrails.CFI.Hypercube.Edge.instDecidableEq,
+ ComplexityTrails.CFI.Hypercube.Edge.low,
+ ComplexityTrails.CFI.Hypercube.Edge.mk,
+ ComplexityTrails.CFI.Hypercube.Edge.mk._proof_1,
+ ComplexityTrails.CFI.Hypercube.Edge.toSym2,
+ ComplexityTrails.CFI.Hypercube.Labelling,
+ ComplexityTrails.CFI.Hypercube.PointTy,
+ ComplexityTrails.CFI.Hypercube.PointTy._f,
+ ComplexityTrails.CFI.Hypercube.PointTy.decEqAux,
+ ComplexityTrails.CFI.Hypercube.PointTy.decEqAux._aux_1,
+ ComplexityTrails.CFI.Hypercube.PointTy.decEqAux._aux_3,
+ ComplexityTrails.CFI.Hypercube.PointTy.decEqAux._f,
+ ComplexityTrails.CFI.Hypercube.PointTy.instDecidableEq,
+ ComplexityTrails.CFI.Hypercube.PointTy.map,
+ ComplexityTrails.CFI.Hypercube.PointTy.map._f,
+ ComplexityTrails.CFI.Hypercube.PointTy.map.match_1,
+ ComplexityTrails.CFI.Hypercube.PointTy.match_1,
+ ComplexityTrails.CFI.Hypercube.PointTy.ofSplitElems,
+ ComplexityTrails.CFI.Hypercube.PointTy.splitElems,
+ ComplexityTrails.CFI.Hypercube.Subcube,
+ ComplexityTrails.CFI.Hypercube.Subcube.base,
+ ComplexityTrails.CFI.Hypercube.Subcube.base_free,
+ ComplexityTrails.CFI.Hypercube.Subcube.block,
+ ComplexityTrails.CFI.Hypercube.Subcube.boundary,
+ ComplexityTrails.CFI.Hypercube.Subcube.dim,
+ ComplexityTrails.CFI.Hypercube.Subcube.equivSubtype,
+ ComplexityTrails.CFI.Hypercube.Subcube.equivSubtype._proof_1,
+ ComplexityTrails.CFI.Hypercube.Subcube.equivSubtype._proof_2,
+ ComplexityTrails.CFI.Hypercube.Subcube.equivSubtype._proof_3,
+ ComplexityTrails.CFI.Hypercube.Subcube.equivSubtype._proof_4,
+ ComplexityTrails.CFI.Hypercube.Subcube.equivSubtype._proof_5,
+ ComplexityTrails.CFI.Hypercube.Subcube.free,
+ ComplexityTrails.CFI.Hypercube.Subcube.half,
+ ComplexityTrails.CFI.Hypercube.Subcube.half._proof_1,
+ ComplexityTrails.CFI.Hypercube.Subcube.instFintype,
+ ComplexityTrails.CFI.Hypercube.Subcube.instFintype._proof_1,
+ ComplexityTrails.CFI.Hypercube.Subcube.mk,
+ ComplexityTrails.CFI.Hypercube.Subcube.outer,
+ ComplexityTrails.CFI.Hypercube.Subcube.top,
+ ComplexityTrails.CFI.Hypercube.Subcube.top._proof_1,
+ ComplexityTrails.CFI.Hypercube.Subcube.verts,
+ ComplexityTrails.CFI.Hypercube.Vertex,
+ ComplexityTrails.CFI.Hypercube.accepts,
+ ComplexityTrails.CFI.Hypercube.bdry,
+ ComplexityTrails.CFI.Hypercube.chargeSum,
+ ComplexityTrails.CFI.Hypercube.cubeGraph,
+ ComplexityTrails.CFI.Hypercube.cubeGraph._proof_3,
+ ComplexityTrails.CFI.Hypercube.cubeGraph._proof_4,
+ ComplexityTrails.CFI.Hypercube.entry,
+ ComplexityTrails.CFI.Hypercube.entryAux,
+ ComplexityTrails.CFI.Hypercube.entryAux._f,
+ ComplexityTrails.CFI.Hypercube.entryAux.match_1,
+ ComplexityTrails.CFI.Hypercube.flipAtom,
+ ComplexityTrails.CFI.Hypercube.gadget,
+ ComplexityTrails.CFI.Hypercube.gadget._proof_1,
+ ComplexityTrails.CFI.Hypercube.input,
+ ComplexityTrails.CFI.Hypercube.join,
+ ComplexityTrails.CFI.Hypercube.joinTuple,
+ ComplexityTrails.CFI.Hypercube.nbhd,
+ ComplexityTrails.CFI.Hypercube.points,
+ ComplexityTrails.CFI.Hypercube.pt,
+ ComplexityTrails.CFI.Hypercube.ptAux,
+ ComplexityTrails.CFI.Hypercube.ptAux._f,
+ ComplexityTrails.CFI.Hypercube.ptAux._proof_1,
+ ComplexityTrails.CFI.Hypercube.ptAux.match_1,
+ ComplexityTrails.CFI.Hypercube.ptsAux,
+ ComplexityTrails.CFI.Hypercube.splitElem,
+ ComplexityTrails.CFI.Hypercube.splitEntry,
+ ComplexityTrails.CFI.Hypercube.theUnique,
+ ComplexityTrails.CFI.Hypercube.tuplesOfValue,
+ ComplexityTrails.CFI.Hypercube.tuplesOfValue._proof_1,
+ ComplexityTrails.CFI.Hypercube.unit]
+@accepts_iff : ∀ {n : ℕ} (t : Charge n), accepts t ↔ ∑ v, t v = 0
+@map_cubeAut_entryAux : ∀ {n : ℕ} (π : CubeAut n) (t t' : Charge n),
+  (∀ (v : Vertex n), t' (π.vertex v) = t v) →
+    ∀ (d : ℕ) (C : Subcube n),
+      C.dim = d →
+        Finset.image (fun τ => Finset.image (PointTy.map π.atom d) τ) (entryAux t d C) = entryAux t' d (π.subcube C)
+@entry_family_invariant : ∀ {n : ℕ} (π : CubeAut n) (F : Edge n → ZMod 2) (t : Charge n),
+  (∀ (v : Vertex n), t (π.vertex v) = t v + bdry F (π.vertex v)) →
+    ∀ (d : ℕ) (C : Subcube n),
+      C.dim = d →
+        Finset.image (fun τ => Finset.image (PointTy.map (flipAtom F ∘ π.atom) d) τ) (entryAux t d C) =
+          entryAux t d (π.subcube C)
+@image_input_self : ∀ {n : ℕ} (π : CubeAut n) (F : Edge n → ZMod 2) (t : Charge n),
+  (∀ (v : Vertex n), t (π.vertex v) = t v + bdry F (π.vertex v)) →
+    Finset.image (fun X => Finset.image (flipAtom F ∘ π.atom) X) (input t) = input t
+@exists_eq_flipAtom_comp_cubeAut : ∀ {n : ℕ},
+  3 ≤ n →
+    ∀ (t : Charge n) (φ : Atom n ≃ Atom n),
+      Finset.image (fun X => Finset.image (⇑φ) X) (input t) = input t →
+        ∃ π F, ⇑φ = flipAtom F ∘ π.atom ∧ ∀ (v : Vertex n), t (π.vertex v) = t v + bdry F (π.vertex v)
+@entry_family_invariant_of_input : ∀ {n : ℕ},
+  3 ≤ n →
+    ∀ (t : Charge n) (φ : Atom n ≃ Atom n),
+      Finset.image (fun X => Finset.image (⇑φ) X) (input t) = input t →
+        ∀ (d : ℕ) (C : Subcube n),
+          C.dim = d →
+            ∃ C',
+              C'.dim = d ∧
+                Finset.image (fun τ => Finset.image (PointTy.map (⇑φ) d) τ) (entryAux t d C) = entryAux t d C'
+@card_entry : ∀ {n : ℕ} (t : Charge n) (C : Subcube n), C.dim < n → (entry t C).card = 2 ^ (n - C.dim - 1)
+@sum_card_entry : ∀ {n : ℕ} (t : Charge n), 2 * ∑ C with 1 ≤ C.dim ∧ C.dim < n, (entry t C).card = 5 ^ n - 4 ^ n - 1
+@card_blocks : ∀ {n : ℕ}, (Finset.image (fun p => p.1.block p.2) {p | p.2 ∉ p.1.free}).card = n * 3 ^ (n - 1)
+UNDER ComplexityTrails.CFI.Hypercube: 333 constants; SORRY 2: [ComplexityTrails.CFI.Hypercube.entry_family_invariant_of_input,
+ ComplexityTrails.CFI.Hypercube.exists_eq_flipAtom_comp_cubeAut]
+ALL AXIOMS USED UNDER ComplexityTrails.CFI.Hypercube: [propext, Quot.sound, Classical.choice, sorryAx]
+UNDER ComplexityTrails: 464 constants; SORRY 8: [ComplexityTrails.Bridge.Examples.isCostToStructure_junta,
+ ComplexityTrails.Bridge.Examples.le_leaves_of_eval_eq_parity,
+ ComplexityTrails.Bridge.Examples.parityRecord,
+ ComplexityTrails.Bridge.Examples.parity_not_mem_junta,
+ ComplexityTrails.Bridge.isCostToStructure_iff_image_le,
+ ComplexityTrails.Bridge.isCostToStructure_ofFamily_iff,
+ ComplexityTrails.CFI.Hypercube.entry_family_invariant_of_input,
+ ComplexityTrails.CFI.Hypercube.exists_eq_flipAtom_comp_cubeAut]
+ALL AXIOMS USED UNDER ComplexityTrails: [propext, Quot.sound, Classical.choice, sorryAx]
+exit 0

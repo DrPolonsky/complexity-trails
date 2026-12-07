@@ -1,0 +1,136 @@
+## Cube: sha256 reviewed 17190c13bc85c113..., current a018c310b82c9451...
+  imports equal: True 
+  other top-level commands added: []
+  reviewed decls 40, current decls 74, new 34
+    new theorem ComplexityTrails.CFI.Hypercube.Edge.mk_eq_mk_of_eq_off
+    new theorem ComplexityTrails.CFI.Hypercube.Edge.mk_eq_mk_iff
+    new theorem ComplexityTrails.CFI.Hypercube.Edge.mk_dir_low
+    new theorem ComplexityTrails.CFI.Hypercube.Edge.zmod2_cases
+    new theorem ComplexityTrails.CFI.Hypercube.Edge.unit_injective
+    new theorem ComplexityTrails.CFI.Hypercube.Edge.add_unit_add_unit
+    new theorem ComplexityTrails.CFI.Hypercube.Edge.toSym2_mk
+    new theorem ComplexityTrails.CFI.Hypercube.Edge.hammingDist_add_unit
+    new theorem ComplexityTrails.CFI.Hypercube.Subcube.ext'
+    new theorem ComplexityTrails.CFI.Hypercube.Subcube.mem_verts
+    new theorem ComplexityTrails.CFI.Hypercube.Subcube.mem_block
+    new theorem ComplexityTrails.CFI.Hypercube.Subcube.base_mem_verts
+    new theorem ComplexityTrails.CFI.Hypercube.Subcube.verts_half
+    new theorem ComplexityTrails.CFI.Hypercube.Subcube.eq_zero_or_eq_one
+    new theorem ComplexityTrails.CFI.Hypercube.Subcube.verts_eq_union_half
+    new theorem ComplexityTrails.CFI.Hypercube.Subcube.block_eq_union_half
+    new theorem ComplexityTrails.CFI.Hypercube.Subcube.disjoint_block_half
+    new theorem ComplexityTrails.CFI.Hypercube.Subcube.verts_of_dim_zero
+    new theorem ComplexityTrails.CFI.Hypercube.Subcube.block_half_ne
+    new theorem ComplexityTrails.CFI.Hypercube.Subcube.dir_of_mem_block
+    new theorem ComplexityTrails.CFI.Hypercube.Subcube.low_of_mem_block_half
+    new theorem ComplexityTrails.CFI.Hypercube.Subcube.outer_half
+    new theorem ComplexityTrails.CFI.Hypercube.Subcube.sum_boundary
+    new theorem ComplexityTrails.CFI.Hypercube.CubeAut.edge_mk
+    new theorem ComplexityTrails.CFI.Hypercube.CubeAut.edge_injective
+    new theorem ComplexityTrails.CFI.Hypercube.CubeAut.bijective_edge
+    new theorem ComplexityTrails.CFI.Hypercube.CubeAut.exists_transport
+    new theorem ComplexityTrails.CFI.Hypercube.CubeAut.hammingDist_vertex
+    new theorem ComplexityTrails.CFI.Hypercube.CubeAut.free_subcube
+    new theorem ComplexityTrails.CFI.Hypercube.CubeAut.mem_free_subcube
+    new theorem ComplexityTrails.CFI.Hypercube.CubeAut.base_subcube_of_notMem
+    new theorem ComplexityTrails.CFI.Hypercube.CubeAut.dim_subcube
+    new theorem ComplexityTrails.CFI.Hypercube.CubeAut.outer_subcube
+    new theorem ComplexityTrails.CFI.Hypercube.CubeAut.subcube_half
+## Objects: sha256 reviewed b0c7d511ee948d39..., current f934aa24a767942e...
+  imports equal: True 
+  other top-level commands added: []
+  reviewed decls 20, current decls 27, new 7
+    new theorem ComplexityTrails.CFI.Hypercube.PointTy.splitElems_ofSplitElems
+    new theorem ComplexityTrails.CFI.Hypercube.PointTy.ofSplitElems_splitElems
+    new theorem ComplexityTrails.CFI.Hypercube.PointTy.map_succ
+    new theorem ComplexityTrails.CFI.Hypercube.flipAtom_injective
+    new theorem ComplexityTrails.CFI.Hypercube.image_splitShape
+    new theorem ComplexityTrails.CFI.Hypercube.CubeAut.atom_injective
+    new theorem ComplexityTrails.CFI.Hypercube.nbhd_cubeAut
+## Points: sha256 reviewed 06c6c4208ff9d6f9..., current b23d253b388a7ca5...
+  imports equal: False (['public import ComplexityTrails.CFI.Hypercube.Objects'], ['public import ComplexityTrails.CFI.Hypercube.Objects', 'public import Mathlib.Algebra.BigOperators.Group.Finset.Piecewise'])
+  other top-level commands added: []
+  reviewed decls 16, current decls 38, new 22
+    new def ComplexityTrails.CFI.Hypercube.pointSupport
+    new theorem ComplexityTrails.CFI.Hypercube.pointSupport_succ
+    new theorem ComplexityTrails.CFI.Hypercube.mem_ptsAux
+    new theorem ComplexityTrails.CFI.Hypercube.ptAux_mem_ptsAux
+    new theorem ComplexityTrails.CFI.Hypercube.mem_splitElem
+    new theorem ComplexityTrails.CFI.Hypercube.dim_half
+    new theorem ComplexityTrails.CFI.Hypercube.not_mem_free_half
+    new theorem ComplexityTrails.CFI.Hypercube.free_nonempty
+    new theorem ComplexityTrails.CFI.Hypercube.pointSupport_ptAux
+    new theorem ComplexityTrails.CFI.Hypercube.eq_of_ptsAux_half_eq
+    new theorem ComplexityTrails.CFI.Hypercube.zmod2_add_eq_add
+    new theorem ComplexityTrails.CFI.Hypercube.zmod2_eq_of_ne_of_ne
+    new theorem ComplexityTrails.CFI.Hypercube.sum_block_half
+    new theorem ComplexityTrails.CFI.Hypercube.sum_update_add_one
+    new theorem ComplexityTrails.CFI.Hypercube.mk_base_mem_block
+    new theorem ComplexityTrails.CFI.Hypercube.ptAux_eq_ptAux_iff
+    new theorem ComplexityTrails.CFI.Hypercube.ptsAux_eq_pair
+    new theorem ComplexityTrails.CFI.Hypercube.zmod2_add_one_ne
+    new theorem ComplexityTrails.CFI.Hypercube.image_ptsAux_eq
+    new theorem ComplexityTrails.CFI.Hypercube.splitShape_comm
+    new theorem ComplexityTrails.CFI.Hypercube.image_ptsAux_cubeAut
+    new theorem ComplexityTrails.CFI.Hypercube.ptAux_congr
+## Entries: sha256 reviewed 19b53eed1e3a3968..., current e91b15e9bce31c2d...
+  imports equal: True 
+  other top-level commands added: []
+  reviewed decls 22, current decls 43, new 21
+    new theorem ComplexityTrails.CFI.Hypercube.ptAux_eq_of_eqOn
+    new theorem ComplexityTrails.CFI.Hypercube.tuple_inter_ptsAux
+    new theorem ComplexityTrails.CFI.Hypercube.exists_pair_mem_iff
+    new theorem ComplexityTrails.CFI.Hypercube.ptsAux_half_zero_eq_half_one
+    new theorem ComplexityTrails.CFI.Hypercube.joinTuple_eq
+    new theorem ComplexityTrails.CFI.Hypercube.exists_common_iff
+    new theorem ComplexityTrails.CFI.Hypercube.zmod2_cancel
+    new theorem ComplexityTrails.CFI.Hypercube.zmod2_add_one_of_ne
+    new theorem ComplexityTrails.CFI.Hypercube.zmod2_transfer
+    new theorem ComplexityTrails.CFI.Hypercube.chargeSum_half
+    new theorem ComplexityTrails.CFI.Hypercube.sum_boundary_half
+    new theorem ComplexityTrails.CFI.Hypercube.join_tuplesOfValue
+    new theorem ComplexityTrails.CFI.Hypercube.chargeSum_bdry
+    new theorem ComplexityTrails.CFI.Hypercube.zmod2_add_add_self
+    new theorem ComplexityTrails.CFI.Hypercube.card_filter_eq_half
+    new theorem ComplexityTrails.CFI.Hypercube.card_image_eq_of_iff
+    new theorem ComplexityTrails.CFI.Hypercube.card_filter_outer_zero
+    new theorem ComplexityTrails.CFI.Hypercube.card_tuplesOfValue
+    new theorem ComplexityTrails.CFI.Hypercube.sum_boundary_cubeAut
+    new theorem ComplexityTrails.CFI.Hypercube.chargeSum_cubeAut
+    new theorem ComplexityTrails.CFI.Hypercube.map_comp_fun
+## Sizes: sha256 reviewed 134b402f9c515209..., current bfa90d82031bfe8e...
+  imports equal: True 
+  other top-level commands added: ['namespace SizesAux', 'end SizesAux']
+  reviewed decls 10, current decls 35, new 25
+    new def ComplexityTrails.CFI.Hypercube.SizesAux.word
+    new def ComplexityTrails.CFI.Hypercube.SizesAux.ofWord
+    new theorem ComplexityTrails.CFI.Hypercube.SizesAux.subcube_ext
+    new def ComplexityTrails.CFI.Hypercube.SizesAux.equivWord
+    new theorem ComplexityTrails.CFI.Hypercube.SizesAux.word_eq_none_iff
+    new theorem ComplexityTrails.CFI.Hypercube.SizesAux.word_mem_pair_iff
+    new theorem ComplexityTrails.CFI.Hypercube.SizesAux.card_filter_subcube
+    new theorem ComplexityTrails.CFI.Hypercube.SizesAux.card_filter_forall
+    new theorem ComplexityTrails.CFI.Hypercube.SizesAux.card_filter_at
+    new theorem ComplexityTrails.CFI.Hypercube.SizesAux.card_filter_prod
+    new theorem ComplexityTrails.CFI.Hypercube.SizesAux.zmod2_not_eq_iff
+    new theorem ComplexityTrails.CFI.Hypercube.SizesAux.card_filter_sum_eq
+    new theorem ComplexityTrails.CFI.Hypercube.SizesAux.nbhd_injective
+    new theorem ComplexityTrails.CFI.Hypercube.SizesAux.free_subset_of_verts_eq
+    new theorem ComplexityTrails.CFI.Hypercube.SizesAux.eq_of_verts_eq
+    new def ComplexityTrails.CFI.Hypercube.SizesAux.normal
+    new theorem ComplexityTrails.CFI.Hypercube.SizesAux.block_normal
+    new theorem ComplexityTrails.CFI.Hypercube.SizesAux.verts_subset_of_block_eq
+    new def ComplexityTrails.CFI.Hypercube.SizesAux.wt
+    new theorem ComplexityTrails.CFI.Hypercube.SizesAux.dim_le
+    new theorem ComplexityTrails.CFI.Hypercube.SizesAux.pow_eq_prod_wt
+    new theorem ComplexityTrails.CFI.Hypercube.SizesAux.sum_weight
+    new theorem ComplexityTrails.CFI.Hypercube.SizesAux.card_dim_zero
+    new theorem ComplexityTrails.CFI.Hypercube.SizesAux.card_dim_top
+    new theorem ComplexityTrails.CFI.Hypercube.SizesAux.sum_weight_filter
+checked 108 reviewed declarations; 0 differences
+# reviewed copy checked against the object ids of commit 619972e (audit_L-06_proofs_readobj.log):
+#   Cube.lean object id matches: True
+#   Entries.lean object id matches: True
+#   Objects.lean object id matches: True
+#   Points.lean object id matches: True
+#   Sizes.lean object id matches: True

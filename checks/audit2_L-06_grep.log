@@ -1,0 +1,14 @@
+# audit2 L-06: occurrences in code (block and line comments removed), five Hypercube files
+## Cube.lean
+  instance: 3 [(98, 'instance instDecidableEq : DecidableEq (Edge n) :='), (272, 'instance : Fintype (Subcube n) := Fintype.ofEquiv _ equivSubtype.symm'), (274, 'instance : DecidableEq (Subcube n) := equivSubtype.decidableEq')]
+  decide: 11 
+## Entries.lean
+  sorry: 1 [(788, 'sorry')]
+  instance: 1 [(127, 'instance (t : Charge n) : Decidable (accepts t) :=')]
+  decide: 9 
+## Objects.lean
+  instance: 2 [(99, 'instance Atom.instDecidableEq : DecidableEq (Atom n) :='), (142, 'instance instDecidableEq (A : Type) [DecidableEq A] (d : ℕ) : DecidableEq (PointTy A d) :=')]
+## Points.lean
+  decide: 6 
+## Sizes.lean
+  decide: 4 
