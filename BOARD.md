@@ -61,7 +61,7 @@ Every hand-in goes to `ledger/` in the format of `ledger/README.md`.
 | Z-01 | Catalogue setup | The template tested on three bridges: XOR-SAT against FPC, Smale 1987, the splicing lemma | | stuck (two fails; the second on B-003 only). Template accepted. Chair's ruling `2026-12-07-Z-01-chair-2.md`: narrow third attempt handed in (run 51); audited-pass on the third audit (run 89; eight minor defects, corrections owed) |
 | Z-02 | The symmetry cluster | Entries from Anderson and Dawar 2016 and Dawar and Wilsenach 2020, read in full | Z-01 | handed-in (run 114); audit owed |
 | Z-03 | The hiding cluster | Entries from Ilango 2025, Ilango ECCC TR25-190, Krajíček 2026, Krajíček arXiv 2604.04830, Rudich 1997, Ren, Wang, Zhong 2026; a search for the announced refutation of the scaled-down Rice conjecture | Z-01 | open |
-| Z-04 | The affine exception | Where linear algebra defeats a structural obstruction: FPC, bounded width, resolution, sums of squares, the overlap gap; a test of T8 (Q10) | Z-01 | handed-in (run 115); audit owed |
+| Z-04 | The affine exception | Where linear algebra defeats a structural obstruction: FPC, bounded width, resolution, sums of squares, the overlap gap; a test of T8 (Q10) | Z-01 | audited-fail (1) (run 128); rework running (run 142) |
 | Z-05 | Positioning | A memo against "Structure and Power" (Abramsky 2022) and game comonads | Z-01 | open |
 | Z-06 | Bridges for unrestricted Boolean code | The table of `STATE.md` E9 verified from the sources | Z-01 | handed-in (run 116); audit owed |
 
@@ -96,6 +96,7 @@ audits of Z-01, A-01, H-01 and L-01.
 | A-11 | One self-contained write-up of the hypercube theorem for an expert | Statement, construction with an example, proofs, choicelessness, relation to known work, evidence and its limits, questions; every claim with its status | A-07 ruled | handed-in (run 133); audit after A-12 |
 | A-12 | A third, independent referee audit of the scheme and the program, without sight of earlier audits | Correctness, choicelessness, bounds; an own implementation on the relabelled bare graph; a referee's verdict and the places an expert would push | A-07 ruled | running (run 132) |
 | L-07 | The last two Lean statements of L-06: the automorphisms of the hypercube and of the input | Proofs with no statement changed, or the exact remaining goal | L-06 | running (run 134) |
+| A-13 | The preprint "Choiceless polynomial time with counting does not capture polynomial time" (doi 10.83295/w6f2-js7n, September 2026, unrefereed) against the scheme of A-04 | The preprint's theorem and witness structures read in full; whether the scheme, or its abstract form in A-09 carried to $\mathbb F_3$, applies to those structures; if it does, where the two texts conflict; the standing of the open problem in the charter | A-07 ruled, A-09 | running (run 141) |
 
 ## Calibration block
 
@@ -349,7 +350,9 @@ cannot see the meter, and this window had begun at 11:40. Runs 84, 85, 88, 91 an
 | 125 | H-06 | auditor | `2026-12-07-H-06-auditor-1.md` | running |
 | 126 | A-09 | auditor | `2026-12-07-A-09-auditor-1.md` | running |
 | 127 | Z-02 | auditor | `2026-12-07-Z-02-auditor-1.md` | running |
-| 128 | Z-04 | auditor | `2026-12-07-Z-04-auditor-1.md` | running |
+| 128 | Z-04 | auditor | `2026-12-07-Z-04-auditor-1.md` | fail on three major defects; every sourced statement matches its source and no refuter of T8 was found. Defects: unrefereed preprints of September 2026 that claim a problem in polynomial time not definable in choiceless polynomial time with counting are missed, though one is recorded in `notes/a/A-08-novelty-search.md` 2.8, so three sentences of the note are false as of today; the printed form of T8 (Bodirsky and Rydval; Pakusa's dissertation) is not cited; "fails exactly when" is overstated for the overlap gap. Rework running (run 142) |
+| 141 | A-13 | scout | `2026-12-07-A-13-scout-1.md` | running |
+| 142 | Z-04 | scout, second run | `2026-12-07-Z-04-scout-2.md` | running |
 | 129 | Z-06 | auditor | `2026-12-07-Z-06-auditor-1.md` | running |
 | 130 | S-06 | auditor | `2026-12-07-S-06-auditor-1.md` | fail: no nearer source, but the comparison is wrong: with the identity as obfuscator and a deterministic extensional functional, the argument of Boyle, Chung, Pass, section 6.1, gives the lemma in a few lines with $n+2$ calls. **The splicing lemma is in print in substance.** An older use of the same search in another setting: Rivest and Schapire 1993, section 4.5. Rework running (run 140) |
 | 140 | S-06 | scout, second run | `2026-12-07-S-06-scout-2.md` | running |
