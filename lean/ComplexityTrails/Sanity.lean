@@ -35,10 +35,12 @@ theorem zmod_two_add_self (x : ZMod 2) : x + x = 0 :=
   CharTwo.add_self_eq_zero x
 
 /-- The same fact, proved by `decide`, which checks both elements of `ZMod 2`.
-The proof depends on `Classical.choice`. To decide the quantifier, `decide` uses
-`Fintype.decidableForallFintype` with mathlib's instance `ZMod.fintype`, and that instance
-depends on `Classical.choice`. Decidable equality on `ZMod 2` depends on no axiom.
-Both facts were tested with `#print axioms` in issue L-01. -/
+`#print axioms` reports `propext`, `Classical.choice` and `Quot.sound` for this theorem.
+For the quantifier, `#synth` finds the instance `Fintype.decidableForallFintype`, applied
+to `ZMod.decidableEq 2` and `ZMod.fintype 2`. `#print axioms` on these constants reports
+`propext`, `Classical.choice` and `Quot.sound` for `Fintype.decidableForallFintype` and
+for `ZMod.fintype`, and no axiom for `ZMod.decidableEq`. Tested with `#synth` and
+`#print axioms` on Lean 4.36.0 and mathlib `v4.36.0`, in issue L-02. -/
 theorem zmod_two_add_self_decide : ∀ x : ZMod 2, x + x = 0 := by
   decide
 

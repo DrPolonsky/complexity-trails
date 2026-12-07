@@ -7,3 +7,7 @@ of them. Add each new file here, in the order of `lean/README.md`.
 module
 
 public import ComplexityTrails.Sanity
+public import ComplexityTrails.Bridge.Code
+public import ComplexityTrails.Bridge.StructureClass
+public import ComplexityTrails.Bridge.Record
+public import ComplexityTrails.Bridge.Examples.Junta

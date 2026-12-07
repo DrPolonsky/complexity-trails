@@ -32,12 +32,18 @@ and from those of Complexitylib: V1 opens `Complexity` and `Algebraic`, among ot
 its successor `cslib-frontier` mostly `Cslib`. So we can import either one later
 without clashes.
 
-To rename, change the package name in `lakefile.toml` and in the `"name"` field near the
-end of `lake-manifest.json` (written as `«new-name»` there), rename the folder
-`ComplexityTrails/` and the file `ComplexityTrails.lean`, and replace the string
-`ComplexityTrails` in every `.lean` file and in this README. Replace it everywhere:
-besides `namespace`, `import` and the axiom audit, the name also occurs in docstrings,
-for example under `## Main statements`.
+To rename, change two names separately.
+
+- **The package.** The `name` on the first line of `lakefile.toml`, and the `"name"`
+  field near the end of `lake-manifest.json` (written as `«new-name»` there).
+- **The library and root namespace.** In `lakefile.toml`, the `name` under
+  `[[lean_lib]]` and the entry in `defaultTargets`. Rename the folder
+  `ComplexityTrails/` and the file `ComplexityTrails.lean`. Replace the string
+  `ComplexityTrails` in every `.lean` file and in this README: besides `namespace`,
+  `import` and the axiom audit, the name also occurs in docstrings, for example under
+  `## Main statements`.
+
+Then build from a clean state.
 
 ## Layout
 
@@ -53,9 +59,11 @@ lean/
   ComplexityTrails/
     Sanity.lean                  L-01: the toolchain check
     Bridge/                      L0, the graded interface (namespace ComplexityTrails.Bridge)
-      Code.lean                    code classes with a cost
-      Semantics.lean               what a code denotes
-      Record.lean                  the record of a bridge: S_b, the lemma, the obstruction
+      Code.lean                    L-02: code classes with a cost and a denotation; the graded image
+      StructureClass.lean          L-02: graded structure classes S_b, monotone in b
+      Record.lean                  L-02: the cost-to-structure lemma, the record of a bridge, its conclusion
+      Examples/                    small instances (namespace ComplexityTrails.Bridge.Examples)
+        Junta.lean                 L-02: formulas, juntas and parity
     Chains/                      L1, chains over Z_2 on a graph (ComplexityTrails.Chains)
       Boundary.lean                the boundary map Z_2^E -> Z_2^V
       CycleSpace.lean              its kernel; its cokernel for a connected graph
@@ -72,6 +80,11 @@ lean/
       Augmented.lean               the augmented simplicial object, the extra degeneracy
       NoSelector.lean              the no-selector lemma
 ```
+
+Issue L-02 merged the planned `Bridge/Semantics.lean` into `Bridge/Code.lean`, because
+the denotation is one field of a code class, and added `Bridge/StructureClass.lean` for
+the family $S_b$. An instance of the interface that belongs to a later step moves to that
+step's folder when the folder exists.
 
 Later steps get their own folders when they start: `Circuits/` (L3), `Choiceless/`
 (L4), `Polymorphisms/` (L5), `CountingLogic/` (L6), `Calculus/` (L7).
