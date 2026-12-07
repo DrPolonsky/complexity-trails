@@ -1,27 +1,29 @@
 # S-02. Schaefer's classes under symmetric solvers
 
-Scout note, 7 Dec 2026. Status of the whole note: **derived**, built from sourced
-pieces. Each statement carries its own status. Nothing here is audited.
-
-Sources and read depths are in Section 5. Steps taken on trust are in Section 6.
+Scout note, 7 Dec 2026, second run after the first audit
+(`ledger/2026-12-07-S-02-auditor-1.md`). Each statement carries its own status.
+Nothing here is audited in its current form. Sources and read depths: Section 5.
+Steps taken on trust: Section 6. Changes after the first audit: Section 7.
 
 ## 0. The corrected table
 
 $\Gamma$ is a finite set of relations on $\{0,1\}$. An instance is a finite structure
-in the signature of $\Gamma$ (Section 1.2). A language can lie in several classes;
-the first row that applies governs.
+in the signature of $\Gamma$ (Section 1.2). The six classes are taken in the
+polymorphism form (Section 1.1). A language can lie in several classes; the first row
+that applies governs.
 
 | $\Gamma$ | Complexity | FPC (and LFP) | $C^\omega_{\infty\omega}$ | CPT(Card) | Definable solution |
 | --- | --- | --- | --- | --- | --- |
 | 0-valid or 1-valid | trivial | yes, first-order | yes | yes | yes: the constant assignment |
 | Horn, or dual Horn | P | yes, in LFP without counting; complement in monadic Datalog | yes | yes, even CPT without counting | yes: the least (greatest) solution, in LFP |
-| bijunctive (2-SAT) | P | yes, in LFP without counting; complement in Datalog | yes | yes, even CPT without counting | no symmetric selector exists |
-| affine, in no class above | P | no | no | open | no symmetric selector exists |
-| in none of the six classes | NP-complete | no, unconditionally | no | no if $\mathrm{P}\ne\mathrm{NP}$; unconditionally open | no |
+| bijunctive (2-SAT) | P | yes, in LFP without counting; complement in Datalog | yes | yes, even CPT without counting | no isomorphism-invariant selector (Proposition S) |
+| affine, in no class above | P | no | no | open as far as the sources read show | no isomorphism-invariant selector (Proposition S) |
+| in none of the six classes | NP-complete | no, without any assumption | no | no if $\mathrm{P}\ne\mathrm{NP}$; without that assumption, no source found (search terms in 2.6) | no (Proposition S, and 4) |
 
-Status by cell: see Sections 2 and 3. The affine "no" is **sourced** for the
-language $E_{\mathbb{Z}_2,3}$ and **derived** for every other language of that row
-(Proposition A, with Lemma M computed for arities 4 to 8).
+Status by cell: Section 3. The affine "no" is **sourced** for $E_{\mathbb{Z}_2,3}$ and
+**derived** for every other language of that row (Proposition A). The selector cells
+of rows 3 to 5 are **derived** in this run (Lemma Q, Proposition S) and not yet
+audited. The bijunctive cell rests on the Aspvall, Plass, Tarjan criterion (not read).
 
 ## 1. Definitions
 
@@ -37,13 +39,17 @@ $R\subseteq\{0,1\}^r$. Relational form of the six classes:
 - **Affine**: every relation is the solution set of a system of linear equations
   over $\mathbb{Z}_2$.
 
-Polymorphism form (Chen 2006, Theorem 3.20, p. 11): $\mathrm{CSP}(\Gamma)$ is in P if
+Polymorphism form (Chen 2006, Theorem 3.20, p. 12): $\mathrm{CSP}(\Gamma)$ is in P if
 $\Gamma$ has one of the six polymorphisms: constant $0$, constant $1$, $\wedge$,
-$\vee$, majority, minority $x\oplus y\oplus z$. Otherwise it is NP-complete. The
-dictionary between the two forms (Horn iff preserved by $\wedge$, and so on) is
-standard. Chen proves the easy directions (Examples 1.2, 1.3: $\wedge$ preserves
-Horn clauses, majority preserves 2-clauses). The converse directions were **not read**
-in this run. In this note the six classes mean the polymorphism form.
+$\vee$, majority, minority $x\oplus y\oplus z$. Otherwise it is NP-complete.
+
+The dictionary between the two forms (Horn iff preserved by $\wedge$, dual Horn iff
+by $\vee$, bijunctive iff by majority, affine iff by minority, 0-valid iff by
+constant 0) is standard. Chen proves only the easy directions for two of them
+(Examples 1.2, 1.3, p. 3: $\wedge$ preserves Horn clauses, majority preserves
+2-clauses). The other directions were **not read**. In this note the six classes mean
+the polymorphism form. Where a statement needs the relational form, the note says so
+(see 2.4, after Proposition A).
 
 ### 1.2 Instances as structures
 
@@ -62,9 +68,9 @@ Other presentations appear below where they matter:
   relations $R^j_a=\{(x_1,\dots,x_j): x_1+\dots+x_j=a\}$ for $a\in G$, $1\le j\le r$.
   An instance of $\mathrm{CSP}(E_{G,r})$ is a system of equations with at most $r$
   variables each and coefficients 1.
-- ABD p. 1675, "Feasible$_2$": a system $Ax=b$ over $\mathbb{Z}_2$ as a two-sorted
-  structure: rows, columns, the incidence relation of the 1-entries, and a unary
-  relation for $b$.
+- ABD p. 1675, "Feasible$_2$": a system $Ax=b$ over $\mathbb{Z}_2$ as a structure
+  whose universe is the disjoint union of rows and columns, with the incidence
+  relation of the 1-entries and a unary relation for $b$.
 - CNF with unbounded clauses (not used by ABD): universe = variables and clauses,
   binary relations $P(c,x)$ and $N(c,x)$ for positive and negative occurrences.
 
@@ -72,19 +78,23 @@ Other presentations appear below where they matter:
 
 A class of instances is **definable** in a logic $L$ if it is the class of finite
 models of one sentence of $L$. Every such sentence is invariant under isomorphism.
-So is every CPT program (DRR 2008, p. 37: the set of active objects is closed under
-all automorphisms of the input). A **symmetric solver** here means a decision
-procedure of one of these kinds.
+So is every CPT program (DRR 2008, Section 4.4, p. 37: the set of active objects is
+closed under all automorphisms of the input). A **symmetric solver** here means a
+decision procedure of one of these kinds.
 
 A **selector** for $\Gamma$ is a formula $\sigma(y)$ such that on every satisfiable
 instance $A$ the set $\{y:A\models\sigma(y)\}$ is the set of variables set to 1 in
-some solution.
+some solution. An **isomorphism-invariant selector** is any map $A\mapsto S_A$ of
+this kind with $\pi(S_A)=S_{\pi A}$ for every isomorphism $\pi$; every selector
+defined by a formula or a CPT program is one.
 
 ### 1.4 The solver classes
 
-- **LFP**: first-order logic with least fixed points. **Datalog**: existential
-  positive formulas with recursion; it defines complements of CSPs, never CSPs
-  themselves. ABD p. 1668.
+- **LFP**: first-order logic with least fixed points. **Datalog**: "the extension of
+  existential positive formulas with a recursion mechanism for building least
+  fixed-points" (ABD p. 1668). ABD pp. 1666 to 1667 say that many tractable CSPs are
+  definable in Datalog, "or, to be precise, their complements are", and that every
+  Datalog-definable class is decidable in polynomial time.
 - **FPC** (written LFP + C in ABD, IFP + C in DRR): LFP with counting. Every class
   definable in it is decidable in polynomial time (ABD p. 1668).
 - **$C^\omega_{\infty\omega}=\bigcup_k C^k_{\infty\omega}$**: infinitary logic with
@@ -97,20 +107,23 @@ some solution.
   Shelah, without and with counting. Polynomial bounds on stages and on active
   objects make every CPT(Card) program simulable in polynomial time (DRR 2008,
   Section 4.4, p. 37). Every FPC formula is simulated by a CPT(Card) program that uses
-  sets of rank at most 1, and uses counting only if the formula does (DRR 2008,
+  sets of rank at most 1, and uses counting if and only if the formula does (DRR 2008,
   Theorem 22, p. 43). So LFP $\subseteq$ CPT and FPC $\subseteq$ CPT(Card).
-  CPT(Card) is not contained in $C^\omega_{\infty\omega}$: it decides the CFI query
-  over ordered base graphs (DRR 2008, main result).
+  CPT(Card) is not contained in $C^\omega_{\infty\omega}$: it decides the parity of
+  pre-ordered CFI graphs (DRR 2008, main result, abstract and Section 9).
 
 ### 1.5 Reductions
 
-ABD Definition 1, p. 1668. $\mathcal{C}\le_\Theta\mathcal{D}$ if a
-$\Theta$-interpretation $I$ (dimension $k$, $p$ parameters) maps $A$ into
-$\mathcal{D}$ for some, equivalently every, tuple of $p$ distinct parameters, exactly
-when $A\in\mathcal{C}$. $\Theta$ is one of: positive quantifier-free ($\le_{pqf}$),
-existential positive ($\le_{ep}$), Datalog ($\le_{datalog}$), of increasing power.
-All three are transitive. Definability in $C^\omega_{\infty\omega}$ is preserved
-downwards by all three (ABD p. 1668).
+ABD Definition 1, p. 1668. $\mathcal{C}\le_\Theta\mathcal{D}$ if there is a
+$\Theta$-interpretation $I$ ($k$-ary, with $p$ parameters) such that **for every
+structure $A$ with at least $p$ points** the following are equivalent: $A\in\mathcal{C}$;
+$I(A,\bar c)\in\mathcal{D}$ for every proper $\bar c$; $I(A,\bar c)\in\mathcal{D}$ for
+some proper $\bar c$. A proper $\bar c$ is a tuple of $p$ pairwise distinct points.
+$\Theta$ is one of: positive quantifier-free ($\le_{pqf}$), existential positive
+($\le_{ep}$), Datalog ($\le_{datalog}$), of increasing power. All three are
+transitive. Definability in $C^\omega_{\infty\omega}$ is preserved downwards by all
+three; the finitely many structures with fewer than $p$ points "can be handled
+individually" (ABD p. 1668).
 
 ## 2. The cells
 
@@ -125,27 +138,51 @@ If $\Gamma$ may contain the empty relation, "0-valid" should read "every non-emp
 relation contains the zero tuple". Then $A$ is satisfiable iff $R^A=\emptyset$ for
 every empty $R$, a first-order condition.
 
-**Caveat on ABD Theorem 22 and Corollary 23 (derived, needs audit).** As printed
-(p. 1682) they carry no core hypothesis. The proof of Theorem 22 begins: since
+**Caveat on ABD Theorem 22 and Corollary 23 (derived, needs audit).** As printed in
+the journal text (p. 1682) they carry no core hypothesis: "Let $B$ be a finite
+structure and let $\mathbf{B}$ be its algebra." The proof of Theorem 22 begins: since
 $\mathrm{CSP}(B)=\mathrm{CSP}(\mathrm{core}(B))$, assume $B$ is a core. But the
 hypothesis concerns the algebra of $B$, and the algebra of the core can differ.
-Example: $B=(\{0,1\};\{x+y+z=0\})$. Its polymorphisms are exactly the
-$\mathbb{Z}_2$-linear maps (a polymorphism $f$ must satisfy $f(a+b)=f(a)+f(b)$).
-So its algebra is term-equivalent to the module $\mathbb{Z}_2$, and its one prime
-quotient has type 2 (tame congruence theory; not read). Yet $\mathrm{CSP}(B)$ is the
-class of all structures. Corollary 23 then fails, and so does the conclusion of
-Theorem 22: a reduction of $\mathrm{CSP}(E_{G,r})$ to the class of all structures
-would make every system solvable, against ABD Lemma 7. The statements hold for cores,
-which is how they are used below. Every Boolean language outside the 0-valid and
-1-valid classes is a core (Section 2.5, step 2).
+
+Example: $B=(\{0,1\};\{x+y+z=0\})$. Facts used, with their status:
+
+1. *(derived, complete)* The polymorphisms of $B$ are exactly the $\mathbb{Z}_2$-linear
+   maps: applying $f$ to the columns $(a_i,b_i,a_i+b_i)$ gives
+   $f(a)+f(b)+f(a+b)=0$, so $f$ is additive; conversely linear maps preserve the
+   subspace.
+2. *(derived, complete)* $\mathrm{CSP}(B)$ is the class of all structures: the
+   all-zero map is a homomorphism.
+3. *(sourced through ABD's quotation only)* ABD p. 1682: "It is known that
+   $\mathrm{typ}(\eta,\theta)\in\{1,2\}$ if and only if $\theta$ centralizes itself
+   modulo $\eta$ (see [18, Theorem 7.2])", with the term condition defined on the same
+   page. [18] is Hobby and McKenzie 1988, **not read**.
+4. *(derived, complete)* In the two-element algebra $\mathbf{B}$ the only prime
+   quotient is $0\prec1$, and $1$ centralizes itself modulo $0$: for a linear term
+   $f(\bar x,\bar y,\bar z)=L_1(\bar x)+L_2(\bar y)+L_3(\bar z)$, the premise
+   $f(\bar a^1,\bar b^1,\bar c)=f(\bar a^1,\bar b^2,\bar c)$ says
+   $L_2(\bar b^1)=L_2(\bar b^2)$, which is also the conclusion for $\bar a^2$.
+
+By 3 and 4, $\mathrm{typ}(0,1)\in\{1,2\}$, so $\mathrm{var}(\mathbf{B})$ admits type 1
+or 2. **Both** counterexamples depend on fact 3. With it: Corollary 23 fails, since
+$\mathrm{CSP}(B)$ is defined by $\top$ (fact 2). Theorem 22 fails too: its
+conclusion would make every system $E^{H,u}_a$ with at least $p$ points solvable,
+against ABD Lemma 7 (p. 1670). The first run said that the counterexample to Theorem 22
+did not need the type fact; that was wrong (audit D1): $B$ refutes Theorem 22 only if
+it meets its hypothesis.
+
+Other versions (statements only read): the ICALP 2007 author copy, Theorem 15, has the
+same wording as the journal. The Newton preprint NI07002, Theorem 26 (p. 18), assumes
+that the algebra of $B$ is idempotent, which makes $B$ a core. The statements hold for
+cores, which is how they are used below. Every Boolean language outside the 0-valid
+and 1-valid classes is a core (2.5, step 2).
 
 ### 2.2 Horn and dual Horn
 
-**Proposition H (derived, complete proof).** Let $\Gamma$ be Horn. Then:
-(a) the complement of $\mathrm{CSP}(B_\Gamma)$ is defined by a monadic Datalog
-program; (b) $\mathrm{CSP}(B_\Gamma)$ is defined in LFP without counting;
-(c) on satisfiable instances, the least solution is defined by an LFP formula.
-Dually for dual Horn, with the greatest solution.
+**Proposition H (derived, complete proof).** Let every relation of $\Gamma$ be given
+by a Horn CNF. Then: (a) the complement of $\mathrm{CSP}(B_\Gamma)$ is defined by a
+monadic Datalog program; (b) $\mathrm{CSP}(B_\Gamma)$ is defined in LFP without
+counting; (c) on satisfiable instances, the least solution is defined by an LFP
+formula. Dually for dual Horn, with the greatest solution.
 
 *Proof.* Fix for each $R\in\Gamma$ of arity $r$ a Horn CNF $\varphi_R(x_1,\dots,x_r)$
 defining $R$. For an instance $A$ let
@@ -175,10 +212,10 @@ this is LFP, not Datalog.
 
 ### 2.3 Bijunctive (2-SAT)
 
-**Proposition B (derived; one step from the literature not read).** Let $\Gamma$ be
-bijunctive. Then the complement of $\mathrm{CSP}(B_\Gamma)$ is defined in Datalog,
-and $\mathrm{CSP}(B_\Gamma)$ in LFP without counting. No formula of any logic, and no
-CPT program, defines a selector for $\Gamma=\{\ne\}$.
+**Proposition B (derived; one step from the literature not read).** Let every
+relation of $\Gamma$ be given by a 2-CNF. Then the complement of
+$\mathrm{CSP}(B_\Gamma)$ is defined in Datalog, and $\mathrm{CSP}(B_\Gamma)$ in LFP
+without counting.
 
 *Proof.* Fix 2-CNFs $\varphi_R$. As in H, $\Phi_A$ is a 2-CNF over $A$. Its
 implication graph has the literals $(y,b)$, $y\in A$, $b\in\{0,1\}$ as vertices.
@@ -189,14 +226,9 @@ $\ell$ gives the edge $\neg\ell\to\ell$. Paths $P_{bc}$ are a simultaneous Datal
 fixed point. Goal: $\exists y\,(P_{01}(y,y)\wedge P_{10}(y,y))$, or an atom of an
 empty relation. By the theorem of Aspvall, Plass and Tarjan (1979, **not read**), a
 2-CNF is unsatisfiable iff some variable $y$ has paths $(y,0)\rightsquigarrow(y,1)$
-and $(y,1)\rightsquigarrow(y,0)$.
+and $(y,1)\rightsquigarrow(y,0)$. $\square$
 
-Selector: let $A=(\{x,y\};R^A=\{(x,y),(y,x)\})$ with $R={\ne}$. Swapping $x,y$ is an
-automorphism. An isomorphism-invariant selector must output a set fixed by it,
-$\emptyset$ or $\{x,y\}$. Neither is a solution. $\square$
-
-This is the argument of E6. It holds at any cost and in any isomorphism-invariant
-model.
+The selector question for this row is in 2.7.
 
 ### 2.4 Affine
 
@@ -207,22 +239,33 @@ $C^\omega_{\infty\omega}$. Hence it is not definable in FPC (Section 1.4).
 Hypotheses and presentation: the template $E_{G,3}$ of Definition 6 (equations with
 coefficients 1, at most 3 variables, right-hand side in $G$); instances as in 1.2.
 The proof: for a connected 3-regular graph $H$ of treewidth $>k$ and a vertex $u$,
-systems $E_a^{H,u}$ (equations (1) to (3), p. 1670) are solvable iff $a=0$
-(Lemma 7, p. 1670), and $E_0^{H,u}\equiv_{C^k}E_a^{H,u}$ (Lemma 9, p. 1671), by a
-Duplicator strategy driven by the robber's strategy in the cops-and-robber game.
-These are CFI-type systems over $H$.
+systems $E_a^{H,u}$ are built from ternary vertex equations (1), (2) and binary edge
+equations (3) (p. 1670). They are solvable iff $a=0$ (Lemma 7, p. 1670), and
+$E_0^{H,u}\equiv_{C^k}E_a^{H,u}$ (Lemma 9, p. 1671), by a Duplicator strategy driven
+by the robber's strategy in the cops-and-robber game. These are CFI-type systems over
+$H$.
 
 Fields: every finite field, through its additive group. The result is for this
-presentation; any presentation that interprets $E_{G,3}$-instances by a reduction of
-Section 1.5 inherits it. ABD p. 1675 gives one: Feasible$_2$ (matrix presentation over
-$\mathbb{Z}_2$) is not definable in $C^\omega_{\infty\omega}$.
+presentation; any presentation that receives $E_{G,3}$-instances by a reduction of
+Section 1.5 inherits it.
 
-*Remark (derived, minor).* The quantifier-free reduction to Feasible$_2$ on p. 1675
-sets the matrix entry $(\text{row }(a,b,c),\text{column }d)$ to 1 when
-$d\in\{a,b,c\}$. For a tuple with repeated entries, such as $(x,x,z)$, this gives
-$x+z$ in place of $z$. The instances of Lemma 9 have no repeated entries, so the
-conclusion stands. The entry $(d=a)\oplus(d=b)\oplus(d=c)$ is quantifier-free and
-correct in general.
+*Remark on Feasible$_2$ (derived; corrected after audit D5).* ABD p. 1675 claims a
+quantifier-free reduction from $\mathrm{CSP}(E_{\mathbb{Z}_2,3})$ to Feasible$_2$ and
+concludes that Feasible$_2$ is not definable in $C^\omega_{\infty\omega}$. As printed,
+the reduction has two gaps.
+(i) It reads an instance as a structure "with two ternary relations $R_0$ and $R_1$"
+only. Definition 6 also has unary and binary relations, and the instances
+$E^{H,u}_a$ of Lemmas 7 and 9 contain the binary edge equations (3). These are not
+encoded, so the image of $E^{H,u}_a$ is not equivalent to it.
+(ii) The matrix entry for row $(a,b,c)$ and column $d$ is 1 when $d\in\{a,b,c\}$. For
+a tuple with repeated entries, such as $(x,x,z)$, this gives $x+z$ in place of $z$.
+The instances $E^{H,u}_a$ have no repeated entries, so (ii) does not affect them.
+A repair (derived, not written out in full): add rows for the tuples of the binary
+(and unary) relations, with right-hand side read from the relation symbol, and set the
+entry to $(d=a)\oplus(d=b)\oplus(d=c)$. Rows of different arities must be told apart
+in the interpretation, for example by parameters, which Definition 1 allows. The
+conclusion for Feasible$_2$ should be read as "true after this repair". No cell of the
+Boolean table uses Feasible$_2$.
 
 **Lemma M (derived, complete proof; computed for $4\le n\le 8$).** Let
 $f\colon\{0,1\}^n\to\{0,1\}$ with $n\ge4$. If every minor $f_{ij}$ obtained by
@@ -248,11 +291,8 @@ which must be 0. Every $k$ has such $i,j$. So no monomial of degree $n-1$ remain
 against $d=n-1$. $\square$
 
 Computation: `checks/S-02_affine_minors_check.py`, log
-`checks/S-02_affine_minors_check.log`. Over $\mathbb{Z}_2$ the functions with all
-minors affine form a subspace; its dimension is $n+1$, the dimension of the affine
-functions, for $n=4,\dots,8$, and 5 for $n=3$. A brute-force count over all truth
-tables, with the independent test $f(x)+f(y)+f(z)+f(x\oplus y\oplus z)=0$, agrees
-for $n=3,4$.
+`checks/S-02_affine_minors_check.log`; confirmed independently by the first audit
+(`checks/audit_S-02_check.log`, part 1).
 
 **Lemma P (derived, complete proof).** An idempotent clone $C$ on $\{0,1\}$ that
 contains a non-affine operation contains $\wedge$, $\vee$ or majority.
@@ -262,14 +302,13 @@ $C$ and have arity $n-1$, so they are affine; by Lemma M, $n\le3$. All members o
 are idempotent. $n=1$ is impossible (the identity is affine). If $n=2$: $f(0,1)\ne f(1,0)$
 would make $f$ a projection, so $f(0,1)=f(1,0)$ and $f$ is $\wedge$ or $\vee$. If
 $n=3$: the minors are idempotent binary affine operations, that is projections. This
-is the situation of Chen's case $m=3$ (proof of Theorem 5.1, p. 17, read): $f$ is
-majority, minority, a projection, or generates majority. Minority and projections are
-affine. $\square$
+is the situation of Chen's case $m=3$ (proof of Theorem 5.1, pp. 17 to 18, read): $f$
+is majority, minority, a projection, or generates majority. Minority and projections
+are affine. $\square$
 
 **Proposition A (derived).** Let $\Gamma$ be a finite Boolean language that is not
-0-valid, not 1-valid, and has none of $\wedge$, $\vee$, majority as a polymorphism
-(not Horn, not dual Horn, not bijunctive in the polymorphism form). Then
-$\mathrm{CSP}(E_{\mathbb{Z}_2,3})\le_{datalog}\mathrm{CSP}(B_\Gamma)$, and
+0-valid, not 1-valid, and has none of $\wedge$, $\vee$, majority as a polymorphism.
+Then $\mathrm{CSP}(E_{\mathbb{Z}_2,3})\le_{datalog}\mathrm{CSP}(B_\Gamma)$, and
 $\mathrm{CSP}(B_\Gamma)$ is not definable in $C^\omega_{\infty\omega}$. In particular
 this holds for every affine language in no other class.
 
@@ -287,23 +326,32 @@ Conclude by steps 4 and 5 of Proposition N below. $\square$
 Proposition A contains Proposition N. Together with Propositions T, H and B it gives
 the Boolean dichotomy for symmetric definability: **$\mathrm{CSP}(B_\Gamma)$ is
 definable in LFP if $\Gamma$ is 0-valid, 1-valid, Horn, dual Horn or bijunctive;
-otherwise it is not definable in $C^\omega_{\infty\omega}$** (derived). Unverified
-inputs on the positive side only: Aspvall, Plass, Tarjan for the bijunctive case, and
-the dictionary of 1.1 in the direction "$\wedge$ (or $\vee$, majority) is a
-polymorphism, hence the relations are Horn (dual Horn, 2-CNF) definable".
-$E_{\mathbb{Z}_2,3}$ lies in no other class: it contains $\{0\}$ and $\{1\}$, and
-$x+y+z=0$ is not closed under $\wedge$, $\vee$ or majority
-($011\wedge101=001$, $011\vee101=111$, $\mathrm{maj}(011,101,110)=111$).
+otherwise it is not definable in $C^\omega_{\infty\omega}$** (derived).
+
+*Which inputs are unverified (corrected after audit D7).* It depends on the reading.
+(a) **Polymorphism reading** (the six classes as polymorphisms, as in this note): the
+negative side (Propositions A, N) uses only sourced statements and proofs given here.
+The positive side uses Aspvall, Plass, Tarjan (bijunctive case) and the dictionary in
+the direction "$\wedge$ (or $\vee$, majority) is a polymorphism, hence every relation
+is Horn (dual Horn, 2-CNF) definable", since Propositions H and B take CNFs as input.
+(b) **Relational reading** (the labels of E5, "affine and in no other class", "all
+others"): the negative side also needs the dictionary, in the contrapositive form "not
+Horn implies $\wedge$ is not a polymorphism", and likewise for $\vee$, majority and the
+constants. That direction is the same unread one.
 
 **Affine in CPT: open, as far as the sources read show.** DRR 2008 (p. 49) leaves
 open whether CPT(Card) defines the parity of unordered CFI graphs, and whether any
-polynomial-time query is undefinable in CPT(Card). Pago 2023 (Section 1, pp. 1 to 2)
+polynomial-time query is undefinable in CPT(Card). Pago 2023 (Section 1, pp. 1 to 3)
 says that little is known about lower bounds for CPT, that the one known
 non-definability result concerns a functional problem (the dual of a vector space),
-and that CPT-definability of the CFI query on unordered instances is open. Neither
-source names $\mathrm{CSP}(E_{\mathbb{Z}_2,3})$ itself. Known positive results cover
-ordered and preordered CFI instances and base graphs of linear degree (as reported by
-Pago 2023; the papers were not read here). Literature after Feb 2023 was not checked.
+and that CPT-definability of the CFI query on unordered instances is open. Bodirsky and
+Moorhead 2025 (arXiv 2505.11395v1, Section 1, p. 3) state that it is open whether
+Maltsev CSPs can be expressed in rank logic or in CPT; affine Boolean languages have
+the Maltsev polymorphism minority, but the statement is about the whole class. None of
+these sources names $\mathrm{CSP}(E_{\mathbb{Z}_2,3})$ itself. Known positive results
+cover ordered and pre-ordered CFI instances and base graphs of linear degree (DRR 2008;
+others as reported by Pago 2023, not read here). Literature after May 2025 was not
+checked.
 
 ### 2.5 The NP-complete languages
 
@@ -314,12 +362,12 @@ $\mathrm{CSP}(B_\Gamma)$ is not definable in $C^\omega_{\infty\omega}$, hence no
 FPC. No assumption on P and NP is used.
 
 *Proof.*
-1. Chen Theorem 5.1 (pp. 16 to 17, proof read): a clone on $\{0,1\}$ either contains
-   only essentially unary operations, or contains one of $\wedge$, $\vee$, majority,
-   minority. Applied to $\mathrm{Pol}(\Gamma)$, which contains none of the four, every
-   polymorphism is essentially unary. Since neither constant is a polymorphism, every
-   polymorphism is $x\mapsto x_i$ or $x\mapsto\neg x_i$ (as in Chen's proof of
-   Theorem 3.20, p. 18).
+1. Chen Theorem 5.1 (p. 17, proof read, pp. 17 to 18): a clone on $\{0,1\}$ either
+   contains only essentially unary operations, or contains one of $\wedge$, $\vee$,
+   majority, minority. Applied to $\mathrm{Pol}(\Gamma)$, which contains none of the
+   four, every polymorphism is essentially unary. Since neither constant is a
+   polymorphism, every polymorphism is $x\mapsto x_i$ or $x\mapsto\neg x_i$ (as in
+   Chen's proof of Theorem 3.20, p. 18).
 2. The endomorphisms of $B_\Gamma$ are its unary polymorphisms: the identity, and
    perhaps $\neg$. Both are bijective. So $B_\Gamma$ is a core with two points.
 3. Let $D$ be the singleton expansion of $B_\Gamma$ (add $\{0\}$ and $\{1\}$).
@@ -335,10 +383,11 @@ FPC. No assumption on P and NP is used.
 5. Downward preservation (p. 1668) and ABD Theorem 10 with $G=\mathbb{Z}_2$. $\square$
 
 *Coverage.* By Chen Theorem 3.20, the languages of Proposition N are exactly those
-outside the six classes. So N covers every Boolean language for which E5 says
-"NP-complete". Read this way, E5's "FPC no, unconditionally" is correct, and
-strengthens to $C^\omega_{\infty\omega}$. 0-valid and 1-valid languages are not
-covered and must not be: they are trivial (2.1).
+outside the six classes in the polymorphism form; in the relational form, under the
+dictionary of 1.1 (see 2.4, D7 paragraph). So N covers every Boolean language for
+which E5 says "NP-complete". Read this way, E5's "FPC no, unconditionally" is
+correct, and strengthens to $C^\omega_{\infty\omega}$. 0-valid and 1-valid languages
+are not covered and must not be: they are trivial (2.1).
 
 *The same, by the general theorems.* ABD Theorem 22 (p. 1682, proof read): if $B$
 is a core whose algebra generates a variety that admits type 1 or type 2, then
@@ -349,69 +398,130 @@ For the Boolean languages of N the algebra has only essentially unary term opera
 which gives type 1; this step uses tame congruence theory and was not checked. The
 route through steps 1 to 5 avoids it.
 
-*Bounded width, and the connection.* Barto and Kozik 2014 prove: a constraint
-language has bounded width iff it does not pp-construct the language of 3-LIN($p$)
-for any prime $p$. This statement was read only as reported in Barto, Krokhin,
-Willard 2017, Theorem 67 (p. 31), which cites it; the JACM paper was not opened. That
-survey (p. 31) also records that bounded width is equivalent to definability of the
-complement in Datalog. Together with ABD Corollary 23 and Larose and Zádori 2007
-(cited by ABD, not read), this gives, for cores: $\mathrm{CSP}(B)$ is definable in
-$C^\omega_{\infty\omega}$ iff it has bounded width iff its complement is in Datalog.
-The equivalence of "omits types 1 and 2" with "no pp-construction of 3-LIN($p$)" was
-not checked here. **The Boolean table does not need any of this**: its positive cells
-are proved directly in 2.1 to 2.3, and its negative cells by Proposition N and
-Proposition A.
+*Bounded width: not sourced; no cell of the table depends on it.* The statement
+"a constraint language has bounded width iff it does not pp-construct the language of
+3-LIN($p$) for any prime $p$" is due to Barto and Kozik 2014 (J. ACM, not opened). It
+was read only as reported in the survey of Barto, Krokhin and Willard 2017,
+Theorem 67 (p. 31), which credits it to Barto and Kozik and to an unpublished
+manuscript of Bulatov. Under the protocol it is **not sourced**. A further
+equivalence, for cores, of $C^\omega_{\infty\omega}$-definability, bounded width and a
+Datalog complement, would combine it with ABD Corollary 23, with Larose and Zádori 2007
+(not read), and with an unchecked equivalence between omitting types 1 and 2 and the
+absence of such pp-constructions. That combination is **conjectured** here, not
+derived. The Boolean table does not use it: its positive cells come from
+Propositions T, H, B and its negative cells from Propositions A and N.
 
 ### 2.6 The CPT column
 
 - Rows 0-valid, 1-valid, Horn, dual Horn, bijunctive: **yes**. LFP $\subseteq$ CPT,
   without counting (DRR Theorem 22, p. 43), and Propositions T, H, B.
-- Affine: **open** (2.4).
-- NP-complete: CPT(Card) programs run in polynomial time (DRR Section 4.4). So **if
-  $\mathrm{P}\ne\mathrm{NP}$, no CPT(Card) program decides any NP-complete
-  $\mathrm{CSP}(B_\Gamma)$.** No unconditional result was found in the sources read;
-  the search was not systematic (Section 6).
-- *Transfer (derived; one step unverified).* By Proposition N,
-  $\mathrm{CSP}(E_{\mathbb{Z}_2,3})\le_{datalog}\mathrm{CSP}(B_\Gamma)$ for every
-  NP-complete $\Gamma$. More generally, step 4 alone gives
+- Affine: **open as far as the sources read show** (2.4).
+- NP-complete: CPT(Card) programs run in polynomial time (DRR Section 4.4, p. 37). So
+  **if $\mathrm{P}\ne\mathrm{NP}$, no CPT(Card) program decides any NP-complete
+  $\mathrm{CSP}(B_\Gamma)$** (sourced pieces: DRR 4.4 and Chen Theorem 3.20).
+- Without that assumption: **no source found after a search under:**
+  "choiceless polynomial time lower bound NP-complete problem not definable
+  unconditional"; "choiceless polynomial time 3-colourability OR satisfiability not
+  expressible CPT"; "\"choiceless polynomial time\" \"constraint satisfaction\" linear
+  equations Z2 definability" (web search, 7 Dec 2026; not a systematic literature
+  search). The nearest hits: Pago 2024 (arXiv 2401.07147), which says that whether CPT
+  captures polynomial time has been open for over 20 years (search snippet only, not
+  read); Rossman's result on CPT(Card), for a function problem on vector spaces (as
+  reported by Pago 2023); Blass, Gurevich, Shelah 1999, on perfect matching for CPT
+  without counting (not read). One hit, Schewe, arXiv 2005.04598, makes claims about a
+  different logic ("insignificant choice polynomial time"), including a claim that
+  SAT is not decided in it; not read, not assessed.
+- *Transfer (derived, and conditional on a closure step that has no source).* By
+  Proposition N, $\mathrm{CSP}(E_{\mathbb{Z}_2,3})\le_{datalog}\mathrm{CSP}(B_\Gamma)$
+  for every NP-complete $\Gamma$. Step 4 alone gives
   $\mathrm{CSP}(B_{\Gamma'})\le_{datalog}\mathrm{CSP}(B_\Gamma)$ for every Boolean
-  $\Gamma'$, since $\mathrm{Pol}(D)$ is the projections. If CPT(Card) is closed under
-  Datalog-reductions (unverified: it needs closure of CPT under interpretations, which
-  is standard but was not read), then a proof that CPT(Card) does not decide
+  $\Gamma'$, since $\mathrm{Pol}(D)$ is the projections. **If** CPT(Card) is closed
+  under Datalog-reductions, then a proof that CPT(Card) does not decide
   $\mathrm{CSP}(E_{\mathbb{Z}_2,3})$ gives the same for every NP-complete Boolean
-  language. This is the sentence "a no in the affine row implies a no here" of the
-  plan, made precise.
+  language. The closure step is plausible (Datalog is in LFP, LFP is in CPT by DRR
+  Theorem 22, and a program can range over all proper parameter tuples), but running a
+  CPT(Card) program on an interpreted structure whose universe consists of tuples was
+  not read in any source.
 
-## 3. Corrections to E5
+### 2.7 Selectors (corrected after audit D2)
 
-1. **Two rows are missing.** 0-valid and 1-valid languages are tractable, first-order
-   definable (by $\top$), and have a definable solution. They are among Schaefer's six
-   classes. Without them, "all others" in E5 is wrong: it would put the 0-valid and
-   1-valid languages that lie in no other class into the NP-complete row.
-2. **Row 1, "FPC yes, by fixed points".** True, and more: LFP without counting
-   suffices; the complement is in Datalog (monadic for Horn). Status derived
-   (Propositions H, B; B uses Aspvall, Plass, Tarjan, not read). The row conflates a
-   decision and a solution: Horn and dual Horn have a definable canonical solution;
-   2-SAT has none.
-3. **Row 1, "CPT yes".** True: DRR Theorem 22 (sourced), even without counting.
-4. **Row "affine | FPC no".** Wrong as worded. Affine languages that are also
-   0-valid ($x+y+z=0$), 1-valid ($x+y+z=1$) or bijunctive ($\{x=y,\ x\ne y\}$) are
-   definable. Correct form: "affine and in no other class: not definable in
-   $C^\omega_{\infty\omega}$, hence not in FPC". Sourced for $E_{G,3}$, every
-   non-trivial finite Abelian $G$ (ABD Theorem 10); derived for all such Boolean
-   $\Gamma$ (Proposition A, Lemmas M and P).
-5. **Row "affine | CPT open".** Supported as of the sources read (DRR 2008; Pago 2023
-   introduction). Literature after Feb 2023 not checked.
-6. **Row "all others | FPC no, unconditionally".** Correct for every language outside
-   the six classes, and stronger: not in $C^\omega_{\infty\omega}$. Status: derived
-   from sourced statements (Proposition N). The general theorem of ABD (Theorem 22,
-   Corollary 23) needs a core hypothesis that is not printed (2.1).
-7. **Row "all others | CPT unknown".** Sharpen: "no if $\mathrm{P}\ne\mathrm{NP}$;
-   unconditionally open as far as found; a CPT lower bound for
-   $E_{\mathbb{Z}_2,3}$ would transfer".
-8. **Status line of E5.** ABD 2009 is now read in the journal text, the sections used
-   (Section 5). Barto and Kozik 2014 is still not read; it is not needed for the Boolean
-   table.
+The first run proved "no isomorphism-invariant selector" only for $\Gamma=\{\ne\}$,
+and by the same instance for every $\Gamma$ that contains $\ne$. It claimed the whole
+bijunctive and affine rows without argument. This run gives an argument for the whole
+rows. It is new work of this run and is **derived, not audited**.
+
+**Lemma Q (derived, complete proof; case analysis computed for arity $\le4$).** Let
+$C$ be a clone on $\{0,1\}$ that contains neither constant operation, nor $\wedge$,
+nor $\vee$. Then every $f\in C$ is self-dual: $f(\neg\bar x)=\neg f(\bar x)$.
+
+*Proof.* Let $f\in C$ be $n$-ary and $\bar a$ a tuple with $f(\neg\bar a)=f(\bar a)=:c$.
+If $\bar a$ is constant, then $f(0,\dots,0)=f(1,\dots,1)$, so the unary operation
+$f(x,\dots,x)\in C$ is constant: excluded. Otherwise let $g(x,y)=f(\bar t)$ with
+$t_i=x$ if $a_i=1$ and $t_i=y$ if $a_i=0$. Then $g\in C$, $g(1,0)=f(\bar a)=c$,
+$g(0,1)=f(\neg\bar a)=c$, $g(0,0)=f(\bar0)$, $g(1,1)=f(\bar1)$. If
+$f(\bar0)=f(\bar1)$, a constant lies in $C$: excluded. If $f(\bar0)=0$, $f(\bar1)=1$,
+then $g$ is $\wedge$ ($c=0$) or $\vee$ ($c=1$): excluded. If $f(\bar0)=1$,
+$f(\bar1)=0$, then $g$ is NOR ($c=0$) or NAND ($c=1$); then $\neg x=g(x,x)\in C$ and
+$\neg g$ is $\vee$ or $\wedge$: excluded. $\square$
+
+**Proposition S (derived; checked on all 46 single relations of arity $\le3$ that meet
+the hypothesis).** Let $\Gamma$ be a finite Boolean language with none of constant 0,
+constant 1, $\wedge$, $\vee$ as a polymorphism. Then there is a satisfiable instance
+$A$ and an automorphism $\sigma$ of $A$ that fixes no solution. Hence
+$\mathrm{CSP}(B_\Gamma)$ has no isomorphism-invariant selector: none defined by a
+formula of any logic, none computed by a CPT program, at any cost.
+
+*Proof.* By Lemma Q every polymorphism of $\Gamma$ is self-dual, so it preserves
+${\ne}=\{(0,1),(1,0)\}$: columns $(a_i,\neg a_i)$ go to $(f(\bar a),\neg f(\bar a))$.
+By Chen Theorem 3.13 (p. 9: $\langle\Gamma\rangle=\mathrm{Inv}(\mathrm{Pol}(\Gamma))$)
+with Definition 3.7 (p. 8), $\ne$ has a pp-definition $\exists\bar z\,C(x,y,\bar z)$,
+with $C$ a conjunction of $\Gamma$-constraints and equalities. Eliminate the
+equalities by substitution; $x$ and $y$ are never identified, since the defined
+relation contains no pair $(u,u)$. This leaves $\exists\bar z\,\psi(x,y,\bar z)$ with
+$\psi$ a conjunction of $\Gamma$-atoms. Let $A$ have the variables $x,y,\bar z,\bar z'$
+and the atoms of $\psi(x,y,\bar z)$ and of $\psi(y,x,\bar z')$. The map $\sigma$ that
+swaps $x\leftrightarrow y$ and $z_i\leftrightarrow z_i'$ sends the first set of atoms
+onto the second and back, so it is an automorphism. $A$ is satisfiable: choose
+witnesses for $(x,y)=(0,1)$ in the first copy and for $(y,x)=(1,0)$ in the second.
+Every solution $s$ has $s(x)\ne s(y)$, while a $\sigma$-invariant one has
+$s(x)=s(\sigma x)=s(y)$. An isomorphism-invariant selector must output a
+$\sigma$-invariant set. $\square$
+
+Scope: the hypothesis holds for every language of the rows bijunctive, affine and
+NP-complete of the table in Section 0, in the polymorphism reading. It fails exactly for
+the rows that have a definable selector (0-valid, 1-valid, Horn, dual Horn). So, if
+Lemma Q and Proposition S stand, the selector column is a dichotomy: **a definable
+selector exists iff $\Gamma$ is 0-valid, 1-valid, Horn or dual Horn.** If they fall,
+the cells for rows 3 and 4 revert to "proved for $\Gamma$ that pp-defines $\ne$ without
+equalities; open for the rest of the row".
+
+Computation: `checks/S-02_selector_check.py`, log `checks/S-02_selector_check.log`.
+Part 1 checks the case analysis of Lemma Q for every non-self-dual operation of arity at
+most 4 and every witness. Part 2 checks Proposition S on the 46 single relations of
+arity at most 3 that meet the hypothesis: each has a pp-definition of $\ne$ with at most
+two atoms, and the symmetrised instance is satisfiable with no invariant solution. This
+is evidence, not a proof.
+
+## 3. Corrections to E5, cell by cell
+
+Support marks: **source** = a statement read in the full text (named); **proof** = a
+proof in this note (named; derived, not audited); **not supported**.
+
+| E5 cell | Corrected wording | Support |
+| --- | --- | --- |
+| (missing row) 0-valid, 1-valid | P (trivial); first-order definable; CPT yes; constant solution definable. "All others" must exclude these rows | Proof: Proposition T. Source: Chen Theorem 3.20 (p. 12) names the constants among the six |
+| Horn, dual Horn, 2-SAT: polynomial time "yes" | yes | Source: Chen Theorem 3.20 (p. 12), statement; the tractability half of its proof (Chen Section 4) not read |
+| Horn, dual Horn, 2-SAT: FPC "yes, by fixed points" | yes; LFP without counting suffices; the complement is in Datalog, monadic for Horn | Proof: Propositions H and B, for languages given by Horn CNFs or 2-CNFs. B uses Aspvall, Plass, Tarjan (not read). For the polymorphism form also the unread dictionary direction |
+| Horn, dual Horn, 2-SAT: CPT "yes" | yes, even CPT without counting | Source: DRR Theorem 22 (p. 43); proof: Propositions H, B |
+| (split off) a definable solution | Horn, dual Horn: least or greatest solution, in LFP. Bijunctive: no isomorphism-invariant selector | Proof: Proposition H(c); Proposition S with Lemma Q (new in this run, not audited). For $\Gamma\ni{\ne}$: the instance of 2.7, audited in the first run |
+| affine: polynomial time "yes" | yes | Source: Chen Theorem 3.20 (p. 12) |
+| affine: FPC "no" | **Not supported as worded**: affine languages that are also 0-valid ($x+y+z=0$), 1-valid ($x+y+z=1$) or bijunctive ($\{x=y,\ x\ne y\}$) are definable. Corrected: affine and in no other class: not definable in $C^\omega_{\infty\omega}$, hence not in FPC | Source: ABD Theorem 10 (p. 1672), for $E_{G,3}$, every non-trivial finite Abelian $G$. Proof: Proposition A with Lemmas M, P, for every such $\Gamma$ (polymorphism reading; the relational reading also needs the unread dictionary direction, 2.4) |
+| affine: CPT "open" | open as far as the sources read show | Source: DRR Section 9 (p. 49); Pago 2023 Section 1 (pp. 1 to 3); Bodirsky, Moorhead 2025 Section 1 (p. 3), for Maltsev CSPs as a class. These record that the question is open; they do not prove that it is. Literature after May 2025 not checked |
+| affine: a definable solution (new) | no isomorphism-invariant selector | Proof: Proposition S (not audited) |
+| all others: "NP-complete" | yes, for languages outside all six classes (0-valid and 1-valid excluded) | Source: Chen Theorem 3.20 (p. 12) with its hardness proof (pp. 17 to 18) |
+| all others: FPC "no, unconditionally" | supported; holds for $C^\omega_{\infty\omega}$ too | Proof: Proposition N, from ABD Theorems 10, 14, Lemma 19 and Chen Theorem 5.1 (all read). The general ABD Theorem 22 / Corollary 23 need a core hypothesis (2.1) |
+| all others: CPT "unknown" | "No if $\mathrm{P}\ne\mathrm{NP}$." Without that assumption: no source found after a search under the terms of 2.6. A CPT(Card) lower bound for $E_{\mathbb{Z}_2,3}$ would transfer **if** CPT(Card) is closed under Datalog-reductions | "No if P≠NP": source, DRR Section 4.4 (p. 37) with Chen Theorem 3.20. Search: 2.6. Transfer: proof (Proposition N, step 4), conditional on a closure step with no source |
+| E5 status line | ABD 2009 read in the journal text, sections used. Barto and Kozik 2014 not read and not needed | Section 5 |
 
 ## 4. Deciders against solvers
 
@@ -420,11 +530,12 @@ Every statement of the table except the last column is about the decision proble
 - A definable selector yields a definable decision in the same logic: "the selected
   set is a solution" is first-order in the selector, since $\Gamma$ is fixed
   (derived). So the negative cells (affine, NP-complete) rule out definable selectors
-  as well.
+  as well, independently of Proposition S.
 - Positive cells: 0-valid and 1-valid have a first-order selector. Horn and dual Horn
-  have an LFP selector, the least or greatest solution. 2-SAT and affine have no
-  isomorphism-invariant selector at all, by the instance $x\ne y$ of 2.3, which is
-  both bijunctive and affine. This is E6, and by test 4 it bounds nothing.
+  have an LFP selector, the least or greatest solution. Bijunctive languages have a
+  definable decision but no isomorphism-invariant selector (Proposition S; for
+  $\Gamma\ni{\ne}$ by the instance $x\ne y$). This is E6, and by test 4 it bounds
+  nothing.
 - What a symmetric solver can still define for 2-SAT (derived, not verified): the set
   of literals forced in every solution, as $\{\ell:\neg\ell\rightsquigarrow\ell\}$ on
   satisfiable instances. It relies on the same Aspvall, Plass, Tarjan step.
@@ -435,33 +546,71 @@ Every statement of the table except the last column is about the decision proble
 
 | Source | Identifier, check | Copy read | What was read |
 | --- | --- | --- | --- |
-| Atserias, Bulatov, Dawar, Affine systems of equations and counting infinitary logic, TCS 410 (2009) 1666 to 1683 | doi 10.1016/j.tcs.2008.12.049; Crossref title, first author, year match | `sources/pdf/atserias et al -- affine systems of equations and counting infinitary logic.pdf`, journal version (title page checked) | Sections: pp. 1666 to 1672 in full (Sections 1 to 3, Lemmas 7, 8, 9 with proofs, Theorem 10 with proof); p. 1675 (Feasible$_2$); Lemmas 11, 12 statements; Theorem 14 with proof (p. 1677); Theorem 18 with proof; Lemma 19 statement and first half of proof (pp. 1679 to 1680); Section 6.1 to 6.2: Lemmas 20, 21 with proofs, Theorem 22 with proof, Corollaries 23, 24 (pp. 1681 to 1682). Not read: most of Section 4, Lemma 13, Lemmas 15 to 17 |
-| Chen, A rendezvous of logic, complexity, and algebra (Logic Column 17), 2006 | arXiv cs/0611018; title, first author, year match | `sources/pdf/Chen-2006-rendezvous-logic-complexity-algebra-arXiv-cs0611018.pdf` | Theorem 3.20 (p. 11); Section 5 in full: Theorem 5.1 with proof, Lemma 5.2 with proof, proof of Theorem 3.20 (pp. 16 to 18); Examples 1.2, 1.3; statements of Theorems 3.13, 3.15. Page numbers are those printed in the arXiv copy |
+| Atserias, Bulatov, Dawar, Affine systems of equations and counting infinitary logic, TCS 410 (2009) 1666 to 1683 | doi 10.1016/j.tcs.2008.12.049; Crossref title, first author, year match | `sources/pdf/atserias et al -- affine systems of equations and counting infinitary logic.pdf`, journal version (title page checked) | Sections: pp. 1666 to 1672 in full (Sections 1 to 3, Lemmas 7, 8, 9 with proofs, Theorem 10 with proof); p. 1675 (Feasible$_2$); Lemmas 11, 12 statements; Theorem 14 with proof (p. 1677); Theorem 18 with proof, Lemma 19 statement and first half of proof (pp. 1679 to 1680); Section 6: Lemmas 20, 21 with proofs, the term condition and the quotation of [18, Theorem 7.2], Theorem 22 with proof, Corollaries 23, 24 (pp. 1681 to 1682). Not read: most of Section 4, Lemma 13, Lemmas 15 to 17 |
+| Atserias, Bulatov, Dawar, ICALP 2007 author copy, and Newton Institute preprint NI07002 (2007) | versions of the above | `sources/pdf/Atserias-Bulatov-Dawar-2007-affine-systems-ICALP-author-copy.pdf`; `sources/pdf/Atserias-Bulatov-Dawar-2007-affine-systems-Newton-preprint-NI07002.pdf` | Statements only: ICALP Theorem 15 and the first lines of its proof; NI07002 Theorem 26 (p. 18) |
+| Chen, A rendezvous of logic, complexity, and algebra (Logic Column 17), 2006 | arXiv cs/0611018; title, first author, year match | `sources/pdf/Chen-2006-rendezvous-logic-complexity-algebra-arXiv-cs0611018.pdf` | Examples 1.2, 1.3 (p. 3); Definition 3.7 (p. 8); Theorem 3.13 (p. 9) statement; Theorem 3.15 (p. 11) statement; Theorem 3.20 (p. 12); Section 5 in full: Theorem 5.1 with proof (pp. 17 to 18), Lemma 5.2 with proof, proof of Theorem 3.20 (p. 18). PDF page = printed page |
 | Dawar, Richerby, Rossman, Choiceless polynomial time, counting and the CFI graphs, APAL 152 (2008) 31 to 50 | doi 10.1016/j.apal.2007.11.011; Crossref match | `sources/pdf/dawar et al -- choiceless ptime, counting etc..pdf`, journal version | Abstract; introduction pp. 31 to 32 in part; Section 4.4 (p. 37); Theorem 22 statement (p. 43); Corollary 41 and Section 9 (p. 49) |
-| Pago, Lower bounds for CPT via symmetric XOR-circuits, 2023 | arXiv 2302.05426; title match | `sources/pdf/Pago2023-arXiv2302.05426v1.pdf` | Abstract and Section 1, pp. 1 to 2 |
+| Pago, Lower bounds for CPT via symmetric XOR-circuits, 2023 | arXiv 2302.05426; title match | `sources/pdf/Pago2023-arXiv2302.05426v1.pdf` | Abstract and Section 1, pp. 1 to 3 (the "Results" part on p. 3 in part) |
+| Bodirsky, Moorhead, Conservative Maltsev constraint satisfaction problems, 2025 | arXiv 2505.11395v1; title, authors, date match | `sources/pdf/Bodirsky-Moorhead-2025-conservative-Maltsev-CSPs-arXiv2505.11395v1.pdf` | Section 1, pp. 2 to 3 |
 | Barto, Krokhin, Willard, Polymorphisms, and how to use them, Dagstuhl Follow-Ups 7 (2017) | doi 10.4230/DFU.Vol7.15301.1; landing page title, authors, year match | `sources/pdf/Barto-Krokhin-Willard-2017-polymorphisms-how-to-use-them-DFU-Vol7.pdf` | Theorem 47 (p. 20); Section 5.5, Definitions 64, 65, Theorems 66, 67 (pp. 30 to 31); reference [14] |
 | Barto, Kozik, CSPs solvable by local consistency methods, J. ACM 61(1) (2014) | doi 10.1145/2556646; Crossref title, first author, year match | **not opened** | Through Barto, Krokhin, Willard, Theorem 67 only |
 | Dawar, Grädel, Holm, Kopczyński, Pakusa, Definability of linear equation systems over groups and rings, 2013 | arXiv 1204.3022; title, first author match | `sources/pdf/Dawar-Graedel-Holm-Kopczynski-Pakusa-2013-linear-equations-groups-rings-arXiv1204.3022.pdf` | Searched only, for CPT: no occurrence. Not used |
 | Schaefer, The complexity of satisfiability problems, STOC 1978 | doi 10.1145/800133.804350; Crossref match | not opened | Used only through Chen Theorem 3.20 |
 
-Cited and not read: Aspvall, Plass, Tarjan 1979; Larose, Zádori 2007; Hobby,
-McKenzie 1988 (tame congruence theory); Blass, Gurevich, Shelah 1999 (arXiv
-math/9705225, resolved, not read); Feder, Vardi 1998.
+Search hits named in 2.6 and not read: Pago 2024 (arXiv 2401.07147, identifier and
+title resolved); Schewe (arXiv 2005.04598, not resolved); Lichter and Pago 2024/2025
+(arXiv 2407.09097, doi 10.4230/LIPIcs.ICALP.2025.166, resolved; not read).
+Cited and not read: Aspvall, Plass, Tarjan 1979; Larose, Zádori 2007; Hobby, McKenzie
+1988; Blass, Gurevich, Shelah 1999 (arXiv math/9705225, resolved); Feder, Vardi 1998.
 
 ## 6. Not verified
 
-- **Lemmas M and P** replace an appeal to Post's lattice. They are proved here and
-  not audited. Lemma M is computed only for arities 4 to 8; the proof covers all
-  arities. Lemma P uses Chen's case analysis for arity 3 as read.
+- **Hobby and McKenzie, Theorem 7.2**, quoted on ABD p. 1682: both counterexamples of
+  2.1 depend on it (fact 3), through "admits type 1 or 2". The type of the module
+  itself (type 2) is not needed.
 - **Aspvall, Plass, Tarjan** criterion in Proposition B and in Section 4.
-- **Type 2** of the algebra in the counterexample of 2.1, and type 1 in the TCT route
-  of 2.5. The counterexample to Theorem 22 as printed does not depend on it; the one
-  to Corollary 23 does.
-- **Closure of CPT(Card) under Datalog-reductions** in 2.6.
-- **Barto and Kozik 2014**: read only as reported by a survey.
-- **The dictionary** between the relational and the polymorphism forms of the six
-  classes, in the directions Chen does not prove.
-- **State of CPT after Feb 2023**: not searched. No systematic search was made for
-  unconditional CPT lower bounds for NP-complete CSPs.
+- **The dictionary** between the relational and the polymorphism forms, in the
+  directions Chen does not prove. Which statements need it: 2.4, the D7 paragraph.
+- **Type 1** in the tame-congruence route of 2.5 (not used by the main route).
+- **Closure of CPT(Card) under Datalog-reductions** (2.6): the transfer is conditional
+  on it.
+- **Barto and Kozik 2014**: read only as reported by a survey; not sourced; no cell
+  depends on it.
+- **The repair of the Feasible$_2$ reduction** in 2.4: sketched, not written out.
+- **Lemma Q and Proposition S** are new in this run and not audited.
+- **State of CPT after May 2025**, and any systematic search for unconditional CPT
+  lower bounds for NP-complete CSPs: not done beyond the web search of 2.6.
 - The remainder of ABD Lemma 19's proof (the existential positive interpretation) was
   not read.
+
+## 7. Changes after the first audit
+
+- **D1.** 2.1 now lists the four facts behind the counterexample and says that both
+  counterexamples depend on fact 3 (ABD's quotation of Hobby and McKenzie,
+  Theorem 7.2). The type-2 classification is replaced by the weaker "type 1 or 2",
+  obtained from the term condition printed on ABD p. 1682. Section 6 is corrected.
+- **D2.** New 2.7: Lemma Q and Proposition S give the selector claim for every
+  language with no constant, $\wedge$ or $\vee$ polymorphism, which covers the
+  bijunctive, affine and NP-complete rows. They are marked not audited, and the
+  fallback wording is stated.
+- **D3.** 1.4: "never CSPs themselves", credited to ABD p. 1668, is removed. In its
+  place is what ABD say on pp. 1666 to 1668.
+- **D4.** Chen Theorem 3.20 is cited as p. 12, and Theorem 5.1 as pp. 17 to 18, after
+  extracting page by page (PDF page = printed page).
+- **D5.** 2.4: the Feasible$_2$ remark now names the unencoded binary (and unary)
+  relations, which the instances of Lemmas 7 and 9 use, and gives a repair sketch.
+- **D6.** Table, NP-complete CPT cell: "unconditionally open" is replaced by "no
+  source found after a search under ...". Correction table: the transfer is marked
+  conditional on the closure step.
+- **D7.** 2.4: the inputs that remain unverified are now listed separately for the
+  polymorphism reading and the relational reading.
+- **D8.** 1.5 restores "for every structure with at least $p$ points". The Pago read
+  depth is now Section 1, pp. 1 to 3.
+- **Chair, Barto and Kozik.** The bounded-width paragraph (2.5) is marked not sourced.
+  It names the survey and Theorem 67, marks the combined equivalence as conjectured,
+  and says that no cell depends on it.
+- **Chair, "unconditionally open".** Replaced as in D6, with the search terms (2.6).
+- **Chair, CPT transfer.** Marked derived and conditional (2.6, Section 3).
+- **Added.** Bodirsky and Moorhead 2025 for the affine CPT cell. The two 2007 versions
+  of ABD's Theorem 22 (statements read). Section 3 rewritten as a table with support
+  marks.

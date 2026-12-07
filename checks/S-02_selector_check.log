@@ -1,0 +1,3 @@
+part1: (operation, witness) pairs checked = 525348; case analysis fails = 0
+part2: relations tested = 46; pp-definition of != found = 46; symmetrised instance satisfiable with no invariant solution = 46; no small definition found for = []
+RESULT: all checks pass
