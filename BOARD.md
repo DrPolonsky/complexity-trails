@@ -10,7 +10,7 @@ Every hand-in goes to `ledger/` in the format of `ledger/README.md`.
 
 | ID | Issue | The hand-in must contain | Needs | Status |
 | --- | --- | --- | --- | --- |
-| T-01 | Audit Lemma 4.2 of Gurevich and Shelah 1996 from the full text (arXiv math/9411236) | Statement sheet for Defs 2.1.1, 2.3.1, 4.1 to 4.5, Lemmas 4.1, 4.2, 4.5, Thms 3.1, 4.1; a verdict on step 4 of Proposition U | | handed-in |
+| T-01 | Audit Lemma 4.2 of Gurevich and Shelah 1996 from the full text (arXiv math/9411236) | Statement sheet for Defs 2.1.1, 2.3.1, 4.1 to 4.5, Lemmas 4.1, 4.2, 4.5, Thms 3.1, 4.1; a verdict on step 4 of Proposition U | | audited-fail (1); reopen with the defects of `2026-12-07-T-01-auditor-1.md` |
 | T-02 | Write Proposition U in full | Definitions, the feet-system as an interpretation with its dimension and variable count, the self-reduction, the proof, the exact relation of $k$ to meagerness | T-01 | open |
 | T-03 | Audit T-02 | Verdict with reasons; a recomputation with independent code | T-02 | open |
 | T-04 | The twist note | Classification of CFI graphs and the cohomological form, both with proofs; local triviality; comparison with the 1992 paper read in full; Q9 | | running |
@@ -97,7 +97,7 @@ Builder, scout, formalizer and auditor runs count. Hand-ins are in `ledger/`.
 | 2 | H-01 | scout | `2026-12-07-H-01-scout-1.md` | sourced; five differences from E4; audit pending |
 | 3 | A-01 | scout | `2026-12-07-A-01-scout-1.md` | sourced (preprint), part 3 derived; audit pending |
 | 4 | Z-01 | scout | `2026-12-07-Z-01-scout-1.md` | partial; audit pending |
-| 5 | T-01 | auditor | | running |
+| 5 | T-01 | auditor | `2026-12-07-T-01-auditor-1.md` | fail: a hypothesis of Thm 1.1 dropped; "$k$-meager 2-multipede" not defined in the paper, a fifth change to step 4 needed |
 | 6 | H-01 | auditor | | running |
 | 7 | A-01 | auditor | | running |
 | 8 | Z-01 | auditor | | running |
