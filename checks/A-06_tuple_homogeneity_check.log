@@ -1,0 +1,7 @@
+A-06 tuple-homogeneity check. Pairs (e^0,f^0) vs (e^1,f^0), {e,f} a 2-edge cut.
+flip_maps_pair=False means: different orbits of Aut(G^T) (cycle-space flips).
+C2_equal / C3_equal = True means: same C^2- / C^3-type of the pair.
+K4-e + K4-e (control, small sides): |V|=8 |E|=12 atoms=56 cut={(0, 4),(1, 5)} flip_maps_pair=False C2_equal=True C3_equal=False (2-WL rounds=3, 0.1s)
+K33-e + K33-e: |V|=12 |E|=18 atoms=84 cut={(0, 6),(3, 9)} flip_maps_pair=False C2_equal=True C3_equal=True (2-WL rounds=3, 0.4s)
+K4-e + Petersen-e (control, one small side): |V|=14 |E|=21 atoms=98 cut={(0, 4),(1, 5)} flip_maps_pair=False C2_equal=True C3_equal=False (2-WL rounds=3, 0.7s)
+Petersen-e + Petersen-e: |V|=20 |E|=30 atoms=140 cut={(0, 10),(1, 11)} flip_maps_pair=False C2_equal=True C3_equal=True (2-WL rounds=3, 2.2s)
