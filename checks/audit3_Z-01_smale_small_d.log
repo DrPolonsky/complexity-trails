@@ -1,0 +1,3 @@
+Part A, Poly(1), no branch: worst error 0.0
+Part B, Poly(2), one branch on Im w, 70 Newton steps: 230000 inputs, no division by zero, worst error 9.930e-16
+Part C, (z-c)^d, d=1..12: 480 exact checks of -a_(d-1)/d = c; orderings = 1 iff one distinct root: ok
