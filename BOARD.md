@@ -13,7 +13,7 @@ Every hand-in goes to `ledger/` in the format of `ledger/README.md`.
 | T-01 | Audit Lemma 4.2 of Gurevich and Shelah 1996 from the full text (arXiv math/9411236) | Statement sheet for Defs 2.1.1, 2.3.1, 4.1 to 4.5, Lemmas 4.1, 4.2, 4.5, Thms 3.1, 4.1; a verdict on step 4 of Proposition U | | audited-pass on the second audit (five minor defects, listed in `2026-12-07-T-01-auditor-2.md`) |
 | T-02 | Write Proposition U in full | Definitions, the feet-system as an interpretation with its dimension and variable count, the self-reduction, the proof, the exact relation of $k$ to meagerness | T-01 | handed-in; its audit is T-03 |
 | T-03 | Audit T-02 | Verdict with reasons; a recomputation with independent code | T-02 | running |
-| T-04 | The twist note | Classification of CFI graphs and the cohomological form, both with proofs; local triviality; comparison with the 1992 paper read in full; Q9 | | audited-fail (1); reworked (run 45); second audit running (run 54) |
+| T-04 | The twist note | Classification of CFI graphs and the cohomological form, both with proofs; local triviality; comparison with the 1992 paper read in full; Q9 | | audited-pass on the second audit: its theorems are proved (six minor defects, listed in `2026-12-07-T-04-auditor-2.md`) |
 | T-05 | Novelty search for E1 and Proposition U | Search terms, sources opened, what each says; Holm's thesis, Grädel and Pakusa 2019, Dawar and others 2013 | | audited-fail (1); reworked (run 46); second audit running (run 57) |
 | T-06 | The kernel and cokernel table beyond the two-element field | A conjectured table for $\mathbb{Z}_p$, $\mathbb{Z}_{p^k}$, finite abelian groups, with evidence; the place of Lichter 2023 | T-04 | open |
 
@@ -171,12 +171,12 @@ Builder, scout, formalizer and auditor runs count. Hand-ins are in `ledger/`.
 | 46 | T-05 | scout, second run | `2026-12-07-T-05-scout-2.md` | the decision half of Proposition U is in print (later version of the paper); the first version's proof has a gap; no source found for the cohomological form of E1; second audit pending |
 | 47 | L-02 | formalizer | `2026-12-07-L-02-formalizer-1.md` | partial by design: statements written and building; step 0 done; statement review held |
 | 48 | H-05 | auditor | `2026-12-07-H-05-auditor-1.md` | pass, five minor defects: the implication from Lemma 74 to the form Lemma 80 needs is proved; Lemma 74's own proof stays derived, resting on two results not read |
-| 49 | A-04 | auditor (proofs) | | running |
+| 49 | A-04 | auditor (proofs) | `2026-12-07-A-04-auditor-1.md` | pass, seven minor defects: no error found; both lemmas and the theorem hold step by step; own implementation from the bare graph correct for dimensions 2 to 7; size polynomial. The choiceless program is not written out |
 | 50 | A-04 | auditor (independent implementation) | | running |
 | 51 | Z-01 | scout, third run | `2026-12-07-Z-01-scout-3.md` | B-003 corrected and listed as a candidate refuter of T3; minor defects answered; third audit held |
 | 52 | H-03 | builder, second run | `2026-12-07-H-03-builder-2.md` | the count corrected; no audited number changed; second audit pending |
 | 53 | H-02 | scout, second run | `2026-12-07-H-02-scout-2.md` | defects answered; one claim withdrawn; disagrees with the first audit on one quotation; second audit pending |
-| 54 | T-04 | auditor, second audit | | running |
+| 54 | T-04 | auditor, second audit | `2026-12-07-T-04-auditor-2.md` | pass, six minor defects: all defects of the first audit resolved; classification, cohomological form, local triviality and the Q9 theorems proved |
 | 55 | H-03 | auditor, second audit | `2026-12-07-H-03-auditor-2.md` | pass, seven minor defects; the count recounted by a second code; no confirmed number changed |
 | 56 | T-03 | auditor (the audit of T-02) | | running |
 | 57 | T-05 | auditor, second audit | | running |
