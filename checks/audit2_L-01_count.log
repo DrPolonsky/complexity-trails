@@ -1,0 +1,19 @@
+# L-01 second audit. Independent token count after stripping nested /- -/ comments, -- comments, string and char literals.
+# command: python3 -I checks/audit2_L-01_count.py <clone>; clones V1 at 1d31cd76, successor at 907fa6f0 (read as data, not built)
+# date: 2026-12-07 07:06:32 UTC
+root repo
+raw substring native_decide: 16
+native_decide 12 {'Complexitylib/Circuits/Encoding/Validation.lean': 2, 'Complexitylib/Classes/P/Cobham/Validation.lean': 3, 'Complexitylib/Models/TuringMachine/Repetition/Validation.lean': 4, 'Complexitylib/SAT/Tseitin/Machine/Validation.lean': 3}
+decide_native 0 {}
+ofReduceBool 0 {}
+sorry 0 {}
+admit 0 {}
+axiom_decl 0 {}
+root successor
+raw substring native_decide: 97
+native_decide 0 {}
+decide_native 0 {}
+ofReduceBool 0 {}
+sorry 0 {}
+admit 45 5 files
+axiom_decl 0 {}

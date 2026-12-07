@@ -1,0 +1,13 @@
+n=0: enumerated {'edges': 0, 'atoms': 0, 'subcubes': 1, 'blocks': 0, 'blockPairs': 0, 'gadget': None, 'sumEntries': 0}; Lean right sides {'edges': 0, 'atoms': 0, 'subcubes': 1, 'blocks': 0, 'blockPairs': 0, 'gadget': None, 'sumEntries': 0}; equal: True
+n=1: enumerated {'edges': 1, 'atoms': 2, 'subcubes': 3, 'blocks': 1, 'blockPairs': 2, 'gadget': 1, 'sumEntries': 0}; Lean right sides {'edges': 1, 'atoms': 2, 'subcubes': 3, 'blocks': 1, 'blockPairs': 2, 'gadget': 1, 'sumEntries': 0}; equal: True
+n=2: enumerated {'edges': 4, 'atoms': 8, 'subcubes': 9, 'blocks': 6, 'blockPairs': 12, 'gadget': 2, 'sumEntries': 8}; Lean right sides {'edges': 4, 'atoms': 8, 'subcubes': 9, 'blocks': 6, 'blockPairs': 12, 'gadget': 2, 'sumEntries': 8}; equal: True
+      A-04 table: subcubes 9, blocks 6, non-leaf tuples 5 (= (5^n-4^n-1)/2 + [last charge even] = 5): (True, True, True)
+n=3: enumerated {'edges': 12, 'atoms': 24, 'subcubes': 27, 'blocks': 27, 'blockPairs': 54, 'gadget': 4, 'sumEntries': 60}; Lean right sides {'edges': 12, 'atoms': 24, 'subcubes': 27, 'blocks': 27, 'blockPairs': 54, 'gadget': 4, 'sumEntries': 60}; equal: True
+      A-04 table: subcubes 27, blocks 27, non-leaf tuples 31 (= (5^n-4^n-1)/2 + [last charge even] = 31): (True, True, True)
+n=4: enumerated {'edges': 32, 'atoms': 64, 'subcubes': 81, 'blocks': 108, 'blockPairs': 216, 'gadget': 8, 'sumEntries': 368}; Lean right sides {'edges': 32, 'atoms': 64, 'subcubes': 81, 'blocks': 108, 'blockPairs': 216, 'gadget': 8, 'sumEntries': 368}; equal: True
+      A-04 table: subcubes 81, blocks 108, non-leaf tuples 184 (= (5^n-4^n-1)/2 + [last charge even] = 184): (True, True, True)
+n=5: enumerated {'edges': 80, 'atoms': 160, 'subcubes': 243, 'blocks': 405, 'blockPairs': 810, 'gadget': 16, 'sumEntries': 2100}; Lean right sides {'edges': 80, 'atoms': 160, 'subcubes': 243, 'blocks': 405, 'blockPairs': 810, 'gadget': 16, 'sumEntries': 2100}; equal: True
+      A-04 table: subcubes 243, blocks 405, non-leaf tuples 1050 (= (5^n-4^n-1)/2 + [last charge even] = 1050): (True, True, True)
+n=6: enumerated {'edges': 192, 'atoms': 384, 'subcubes': 729, 'blocks': 1458, 'blockPairs': 2916, 'gadget': 32, 'sumEntries': 11528}; Lean right sides {'edges': 192, 'atoms': 384, 'subcubes': 729, 'blocks': 1458, 'blockPairs': 2916, 'gadget': 32, 'sumEntries': 11528}; equal: True
+      A-04 table: subcubes 729, blocks 1458, non-leaf tuples 5764 (= (5^n-4^n-1)/2 + [last charge even] = 5764): (True, True, True)
+ALL OK

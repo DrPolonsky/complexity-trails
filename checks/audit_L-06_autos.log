@@ -1,0 +1,6 @@
+negative control n=3: subcubes whose entries differ (t vs t+e_v0): 8 of 27
+n=2 t=0000: atom bijections preserving the input 128; maps rho_F pi-hat with dF=t+pi t 16; equal sets False
+n=2 t=1000: atom bijections preserving the input 16; maps rho_F pi-hat with dF=t+pi t 16; equal sets True
+n=3 t=00000000: atom bijections preserving the input 1536; maps rho_F pi-hat with dF=t+pi t 1536; equal sets True
+n=3 t=10000000: atom bijections preserving the input 1536; maps rho_F pi-hat with dF=t+pi t 1536; equal sets True
+python3 -I -u audit_L-06_autos.py  2.88s user 0.01s system 99% cpu 2.904 total

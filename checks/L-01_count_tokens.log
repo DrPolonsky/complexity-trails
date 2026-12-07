@@ -1,0 +1,21 @@
+# L-01 second run. Token counts outside comments and string literals.
+# clones: V1 = SamuelSchlesinger/complexitylib(-v1) at 1d31cd76; successor = cslib-community/cslib-frontier at 907fa6f0
+# command: python3 -I checks/L-01_count_tokens.py <clone> native_decide sorry admit  (whole repository, all .lean files)
+## V1
+native_decide: 12
+   2  Complexitylib/Circuits/Encoding/Validation.lean
+   3  Complexitylib/Classes/P/Cobham/Validation.lean
+   4  Complexitylib/Models/TuringMachine/Repetition/Validation.lean
+   3  Complexitylib/SAT/Tseitin/Machine/Validation.lean
+sorry: 0
+admit: 0
+## successor
+native_decide: 0
+sorry: 0
+admit: 45
+   4  CslibFrontier/Crypto/Computational/Encryption/EncryptThenMAC.lean
+   8  CslibFrontier/Crypto/Computational/MAC.lean
+   5  CslibFrontier/Crypto/Computational/Signature.lean
+   27  CslibFrontier/Crypto/Game/Forgery/VerificationQueries.lean
+   1  guide/CslibFrontierGuide/BooleanAnalysis.lean
+# note: the 45 'admit' hits in the successor are a bound variable named admit (e.g. CslibFrontier/Crypto/Computational/MAC.lean:299) and one line of Verso prose. No use as a tactic: grep for 'admit' alone on a line, 'by admit' and '; admit' finds nothing.

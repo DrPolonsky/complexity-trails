@@ -1,0 +1,25 @@
+# L-06 proof stage run 3: python3 L-06_proofs2_decls.py BASE lean/ComplexityTrails/CFI/Hypercube
+# BASE = the five Hypercube files at the start of run 3 (the state audited in ledger/2026-12-07-L-06-auditor-2.md),
+# copied before any edit. SHA-256 of BASE:
+#   3c6d246b0d2dd3eb7de05f25fe2f44241c6b0f338f266c208c119073feaf8c61  Cube.lean
+#   9877d191dea0f4470255ed2e2c313c94e8d657e488cdcc4acdc29b11cf5e8f4e  Objects.lean
+#   5e6c7eca107166d517c72688bedfd065f00e9ec2e3cf2ce3a715cdcd8c7dd297  Points.lean
+#   f10df618a53ac4bd679944fd16b43e2cd3c4489f52e971e9c94330d1dfb94ccc  Entries.lean
+#   879261b2737866c99e21308638cac30c103ecb813b89c072e3e02062534c2489  Sizes.lean
+# SHA-256 of the files after run 3:
+#   a018c310b82c9451b685d8fcf0e7d7992fc2961796222e21c4dffe859ce3be61  Cube.lean
+#   f934aa24a767942e6b9148fc5a856825220d2a0d1d0b30cc5a26c7ca49d0a2e1  Objects.lean
+#   b23d253b388a7ca587e33b10c60ad061d8fe2e8e3e51070b5bb536a6b301dbb4  Points.lean
+#   e91b15e9bce31c2d183fae9ce06ce3ef70365e9e554c05c39e8e776272c0bed0  Entries.lean
+#   bfa90d82031bfe8ea0052686e03aab31743f33b004c07a03ee8d6d98dfdd012c  Sizes.lean
+Cube imports equal
+Cube new declarations (18): theorem Edge.mk_dir_low, theorem Edge.zmod2_cases, theorem Edge.unit_injective, theorem Edge.add_unit_add_unit, theorem Edge.toSym2_mk, theorem Edge.hammingDist_add_unit, theorem Subcube.ext', theorem CubeAut.edge_mk, theorem CubeAut.edge_injective, theorem CubeAut.bijective_edge, theorem CubeAut.exists_transport, theorem CubeAut.hammingDist_vertex, theorem CubeAut.free_subcube, theorem CubeAut.mem_free_subcube, theorem CubeAut.base_subcube_of_notMem, theorem CubeAut.dim_subcube, theorem CubeAut.outer_subcube, theorem CubeAut.subcube_half
+Objects imports equal
+Objects new declarations (2): theorem CubeAut.atom_injective, theorem nbhd_cubeAut
+Points imports equal
+Points new declarations (2): theorem splitShape_comm, theorem image_ptsAux_cubeAut
+Entries imports equal
+Entries new declarations (8): theorem zmod2_add_add_self, theorem card_filter_eq_half, theorem card_image_eq_of_iff, theorem card_filter_outer_zero, theorem card_tuplesOfValue, theorem sum_boundary_cubeAut, theorem chargeSum_cubeAut, theorem map_comp_fun
+Sizes imports equal
+Sizes new declarations (25): def SizesAux.word, def SizesAux.ofWord, theorem SizesAux.subcube_ext, def SizesAux.equivWord, theorem SizesAux.word_eq_none_iff, theorem SizesAux.word_mem_pair_iff, theorem SizesAux.card_filter_subcube, theorem SizesAux.card_filter_forall, theorem SizesAux.card_filter_at, theorem SizesAux.card_filter_prod, theorem SizesAux.zmod2_not_eq_iff, theorem SizesAux.card_filter_sum_eq, theorem SizesAux.nbhd_injective, theorem SizesAux.free_subset_of_verts_eq, theorem SizesAux.eq_of_verts_eq, def SizesAux.normal, theorem SizesAux.block_normal, theorem SizesAux.verts_subset_of_block_eq, def SizesAux.wt, theorem SizesAux.dim_le, theorem SizesAux.pow_eq_prod_wt, theorem SizesAux.sum_weight, theorem SizesAux.card_dim_zero, theorem SizesAux.card_dim_top, theorem SizesAux.sum_weight_filter
+old declarations compared: 162; changed or missing: 0

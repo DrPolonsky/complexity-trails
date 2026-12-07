@@ -1,0 +1,74 @@
+Mon Dec  7 17:13:37 EST 2026
+'ComplexityTrails.CFI.Hypercube.Edge.mk_add_unit' depends on axioms: [propext, Quot.sound]
+'ComplexityTrails.CFI.Hypercube.Edge.range_toSym2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexityTrails.CFI.Hypercube.Edge.toSym2_injective' depends on axioms: [propext, Quot.sound]
+'ComplexityTrails.CFI.Hypercube.Subcube.card_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexityTrails.CFI.Hypercube.Subcube.block_half_zero_eq_half_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ComplexityTrails.CFI.Hypercube.Subcube.pairwiseDisjoint_block' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ComplexityTrails.CFI.Hypercube.CubeAut.adj_vertex_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexityTrails.CFI.Hypercube.CubeAut.bijective_vertex' depends on axioms: [propext, Quot.sound]
+'ComplexityTrails.CFI.Hypercube.CubeAut.verts_subcube' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexityTrails.CFI.Hypercube.CubeAut.block_subcube' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexityTrails.CFI.Hypercube.PointTy.map_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexityTrails.CFI.Hypercube.PointTy.map_comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexityTrails.CFI.Hypercube.theUnique_singleton' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexityTrails.CFI.Hypercube.image_flipAtom_input' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexityTrails.CFI.Hypercube.image_cubeAut_input' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexityTrails.CFI.Hypercube.ptAux_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexityTrails.CFI.Hypercube.pt_eq_pt_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexityTrails.CFI.Hypercube.card_points' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexityTrails.CFI.Hypercube.pt_update_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexityTrails.CFI.Hypercube.points_eq_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexityTrails.CFI.Hypercube.map_flipAtom_ptAux' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexityTrails.CFI.Hypercube.image_flipAtom_ptsAux' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexityTrails.CFI.Hypercube.map_cubeAut_ptAux' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexityTrails.CFI.Hypercube.ptAux_half_zero_eq_half_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexityTrails.CFI.Hypercube.points_half_zero_eq_half_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexityTrails.CFI.Hypercube.ptAux_ne_of_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexityTrails.CFI.Hypercube.entryAux_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexityTrails.CFI.Hypercube.entryAux_eq_tuplesOfValue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexityTrails.CFI.Hypercube.splitEntry_eq_tuplesOfValue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexityTrails.CFI.Hypercube.splitEntry_eq_splitEntry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexityTrails.CFI.Hypercube.entryAux_succ_eq_splitEntry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexityTrails.CFI.Hypercube.card_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexityTrails.CFI.Hypercube.entry_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexityTrails.CFI.Hypercube.accepts_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexityTrails.CFI.Hypercube.map_flipAtom_entryAux' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexityTrails.CFI.Hypercube.map_cubeAut_entryAux' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexityTrails.CFI.Hypercube.entry_family_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexityTrails.CFI.Hypercube.image_input_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexityTrails.CFI.Hypercube.exists_eq_flipAtom_comp_cubeAut' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'ComplexityTrails.CFI.Hypercube.entry_family_invariant_of_input' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'ComplexityTrails.CFI.Hypercube.card_vertex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexityTrails.CFI.Hypercube.card_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexityTrails.CFI.Hypercube.card_atom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexityTrails.CFI.Hypercube.card_subcube' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexityTrails.CFI.Hypercube.card_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexityTrails.CFI.Hypercube.card_blockPairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexityTrails.CFI.Hypercube.card_gadget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexityTrails.CFI.Hypercube.card_splitElems' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexityTrails.CFI.Hypercube.card_splitElem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexityTrails.CFI.Hypercube.sum_card_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+SORRY 2: [ComplexityTrails.CFI.Hypercube.entry_family_invariant_of_input,
+ ComplexityTrails.CFI.Hypercube.exists_eq_flipAtom_comp_cubeAut]
+ALL AXIOMS USED UNDER ComplexityTrails.CFI.Hypercube: [propext, Quot.sound, Classical.choice, sorryAx]
+SORRY 8: [ComplexityTrails.Bridge.Examples.isCostToStructure_junta,
+ ComplexityTrails.Bridge.Examples.le_leaves_of_eval_eq_parity,
+ ComplexityTrails.Bridge.Examples.parityRecord,
+ ComplexityTrails.Bridge.Examples.parity_not_mem_junta,
+ ComplexityTrails.Bridge.isCostToStructure_iff_image_le,
+ ComplexityTrails.Bridge.isCostToStructure_ofFamily_iff,
+ ComplexityTrails.CFI.Hypercube.entry_family_invariant_of_input,
+ ComplexityTrails.CFI.Hypercube.exists_eq_flipAtom_comp_cubeAut]
+ALL AXIOMS USED UNDER ComplexityTrails: [propext, Quot.sound, Classical.choice, sorryAx]
+exit 0

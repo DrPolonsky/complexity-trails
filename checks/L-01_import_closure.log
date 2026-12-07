@@ -1,0 +1,24 @@
+# L-01 second run. Import closure inside CslibFrontier of the files relevant to L1.
+## CslibFrontier.Foundations.Combinatorics.Multigraph.CutSpace
+  cslib import: Cslib.Init
+external import roots: {'Cslib': 1, 'Mathlib': 21}
+modules in closure: 7 lines: 1421
+## CslibFrontier.Logics.Propositional.Tseitin
+  cslib import: Cslib.Foundations.Data.BitString
+  cslib import: Cslib.Init
+external import roots: {'Cslib': 2, 'Mathlib': 24, 'Std': 1}
+modules in closure: 6 lines: 1312
+## CslibFrontier.Logics.Propositional.Resolution.HypercubeTseitin
+  cslib import: Cslib.Foundations.Data.BitString
+  cslib import: Cslib.Init
+external import roots: {'Cslib': 4, 'Mathlib': 87, 'Std': 1}
+modules in closure: 23 lines: 6160
+## CslibFrontier.Foundations.Combinatorics.SimpleGraph.CFI
+  cslib import: Cslib.Init
+external import roots: {'Cslib': 1, 'Mathlib': 10}
+modules in closure: 2 lines: 982
+## all four together
+  cslib import: Cslib.Foundations.Data.BitString
+  cslib import: Cslib.Init
+external import roots: {'Cslib': 4, 'Mathlib': 111, 'Std': 1}
+modules in closure: 28 lines: 8086

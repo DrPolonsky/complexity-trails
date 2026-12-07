@@ -1,0 +1,43 @@
+# L-02 clean build, Mon Dec  7 06:45:10 EST 2026
+# lean: Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+# lake: Lake version 5.0.0-src+611c117 (Lean version 4.36.0)
+# command: cd lean && rm -rf .lake/build && lake build
+ℹ [2354/2366] Built ComplexityTrails.Bridge.Code (706ms)
+info: ComplexityTrails/Bridge/Code.lean:106:0: 'ComplexityTrails.Bridge.CodeClass.mem_image_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2356/2366] Built ComplexityTrails.Bridge.StructureClass (706ms)
+info: ComplexityTrails/Bridge/StructureClass.lean:106:0: 'ComplexityTrails.Bridge.StructureClass.ofFamily_subset' depends on axioms: [propext, Quot.sound]
+info: ComplexityTrails/Bridge/StructureClass.lean:107:0: 'ComplexityTrails.Bridge.StructureClass.not_mem_of_le' depends on axioms: [propext, Quot.sound]
+ℹ [2358/2366] Built ComplexityTrails.Sanity (900ms)
+info: ComplexityTrails/Sanity.lean:51:0: 'ComplexityTrails.Sanity.zmod_two_add_self' depends on axioms: [propext, Quot.sound]
+info: ComplexityTrails/Sanity.lean:52:0: 'ComplexityTrails.Sanity.zmod_two_add_self_decide' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [2360/2366] Built ComplexityTrails.Bridge.Record (441ms)
+warning: ComplexityTrails/Bridge/Record.lean:101:8: declaration uses `sorry`
+warning: ComplexityTrails/Bridge/Record.lean:112:8: declaration uses `sorry`
+info: ComplexityTrails/Bridge/Record.lean:165:0: 'ComplexityTrails.Bridge.isCostToStructure_iff_image_le' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+info: ComplexityTrails/Bridge/Record.lean:166:0: 'ComplexityTrails.Bridge.isCostToStructure_image' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ComplexityTrails/Bridge/Record.lean:167:0: 'ComplexityTrails.Bridge.isCostToStructure_ofFamily_iff' depends on axioms: [propext, sorryAx, Quot.sound]
+info: ComplexityTrails/Bridge/Record.lean:168:0: 'ComplexityTrails.Bridge.not_cost_le_of_not_mem' does not depend on any axioms
+info: ComplexityTrails/Bridge/Record.lean:169:0: 'ComplexityTrails.Bridge.Record.not_cost_le' depends on axioms: [propext, Quot.sound]
+info: ComplexityTrails/Bridge/Record.lean:170:0: 'ComplexityTrails.Bridge.Record.bound_lt_cost' depends on axioms: [propext, Quot.sound]
+⚠ [2362/2366] Built ComplexityTrails.Bridge.Examples.Junta (508ms)
+warning: ComplexityTrails/Bridge/Examples/Junta.lean:116:8: declaration uses `sorry`
+warning: ComplexityTrails/Bridge/Examples/Junta.lean:121:8: declaration uses `sorry`
+warning: ComplexityTrails/Bridge/Examples/Junta.lean:135:8: declaration uses `sorry`
+info: ComplexityTrails/Bridge/Examples/Junta.lean:143:0: 'ComplexityTrails.Bridge.Examples.isCostToStructure_junta' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+info: ComplexityTrails/Bridge/Examples/Junta.lean:144:0: 'ComplexityTrails.Bridge.Examples.parity_not_mem_junta' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+info: ComplexityTrails/Bridge/Examples/Junta.lean:145:0: 'ComplexityTrails.Bridge.Examples.le_leaves_of_eval_eq_parity' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+✔ [2364/2366] Built ComplexityTrails (508ms)
+Build completed successfully (2366 jobs).
+# exit: 0

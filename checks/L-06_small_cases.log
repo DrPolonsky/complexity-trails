@@ -1,0 +1,11 @@
+(true, true, true)
+(true, true)
+true
+true
+true
+true
+true
+true
+true
+(true, true, true, true, true, true)
+lake env lean ../checks/L-06_small_cases.lean  85.01s user 1.16s system 96% cpu 1:28.94 total

@@ -1,0 +1,13 @@
+# python3 -I audit_L-06_proofs_readobj.py <R>/.git 619972e6cd97c4b42ab6f035be632aee45708fde702041c4282cf1c740bc2366 lean/ComplexityTrails/CFI/Hypercube <scratch>/reviewed
+# read-only: decompresses loose objects of the object store; no git command
+commit 455
+tree a0259615660aaf903afaffbb6980ffabbf4ec8863161434384cb054d3f52deb2
+parent 0d884f02956471a360dad1894f9054c459f1f5e089a53f6e35478e46be615244
+author DrPolonsky <polonskya@appstate.edu> 1796661813 -0500
+committer DrPolonsky <polonskya@appstate.edu> 1796661813 -0500
+wrote Cube.lean e03235f292194e44a03b0093633d76d19f329de8b419f3f8a41bad9993d6bd34
+wrote Entries.lean 782e81ed3e006432ec97128c5ac4c183e0c5b55ee5d40e48c37ace8803c7d13a
+wrote Objects.lean 1fea67d8c3afb892696934dbed0bf5b7834141a77e6c479260bf9a8da5bfc698
+wrote Points.lean 7899364648bad0e6fbe85951df47c5a6b108de3bf83868e11953caa523811d1c
+wrote Sizes.lean 77491d986f29ac5a9a5aef0732f3352e8c47cd5abe334fbb0cc5805c168e8f4d
+re-extraction identical

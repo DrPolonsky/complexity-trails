@@ -1,0 +1,13 @@
+Fintype.decidableForallFintype
+ZMod.decidableEq 2
+ZMod.fintype 2
+'Fintype.decidableForallFintype' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZMod.fintype' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZMod.decidableEq' does not depend on any axioms
+'ComplexityTrails.Sanity.zmod_two_add_self_decide' depends on axioms: [propext, Classical.choice, Quot.sound]
+ChainCompletePartialOrder.instOfCompleteLattice.toPreorder
+Set.instCompleteAtomicBooleanAlgebra.toCompleteLattice
+'ChainCompletePartialOrder.instOfCompleteLattice' does not depend on any axioms
+'Set.instCompleteAtomicBooleanAlgebra' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Set.image' does not depend on any axioms
+'OrderHom.instFunLike' does not depend on any axioms

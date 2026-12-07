@@ -1,0 +1,6 @@
+n=3: |subcubes| 27 (3^n 27); block pairs 54 (2n3^(n-1) 54); blocks 27 (n3^(n-1) 27); 2*sum|nu_C| over 1<=dim<n = 60 (5^n-4^n-1 = 60); card_entry True; card_splitElems True
+n=3: map_flipAtom_entryAux holds for 3 of 3 random flips
+n=4: |subcubes| 81 (3^n 81); block pairs 216 (2n3^(n-1) 216); blocks 108 (n3^(n-1) 108); 2*sum|nu_C| over 1<=dim<n = 368 (5^n-4^n-1 = 368); card_entry True; card_splitElems True
+n=4: map_flipAtom_entryAux holds for 3 of 3 random flips
+n=3: ptAux_ne_of_ne: points shared by different blocks 0; pairs of overlapping different blocks of equal dimension 48
+n=4: ptAux_ne_of_ne: points shared by different blocks 0; pairs of overlapping different blocks of equal dimension 576

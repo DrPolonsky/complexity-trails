@@ -1,0 +1,5 @@
+# lake env lean <checks>/audit_L-06_proofs_nonvacuous.lean
+(0, 2, 1)
+(0, 4, 2)
+(0, 16, 8)
+exit 0
