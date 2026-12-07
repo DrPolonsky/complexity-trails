@@ -58,7 +58,7 @@ Every hand-in goes to `ledger/` in the format of `ledger/README.md`.
 
 | ID | Issue | The hand-in must contain | Needs | Status |
 | --- | --- | --- | --- | --- |
-| Z-01 | Catalogue setup | The template tested on three bridges: XOR-SAT against FPC, Smale 1987, the splicing lemma | | stuck (two fails; the second on B-003 only). Template accepted. Chair's ruling `2026-12-07-Z-01-chair-2.md`: narrow third attempt (run 51) |
+| Z-01 | Catalogue setup | The template tested on three bridges: XOR-SAT against FPC, Smale 1987, the splicing lemma | | stuck (two fails; the second on B-003 only). Template accepted. Chair's ruling `2026-12-07-Z-01-chair-2.md`: narrow third attempt handed in (run 51); third audit held for the usage window |
 | Z-02 | The symmetry cluster | Entries from Anderson and Dawar 2016 and Dawar and Wilsenach 2020, read in full | Z-01 | open |
 | Z-03 | The hiding cluster | Entries from Ilango 2025, Ilango ECCC TR25-190, Krajíček 2026, Krajíček arXiv 2604.04830, Rudich 1997, Ren, Wang, Zhong 2026; a search for the announced refutation of the scaled-down Rice conjecture | Z-01 | open |
 | Z-04 | The affine exception | Where linear algebra defeats a structural obstruction: FPC, bounded width, resolution, sums of squares, the overlap gap; a test of T8 (Q10) | Z-01 | open |
@@ -173,7 +173,7 @@ Builder, scout, formalizer and auditor runs count. Hand-ins are in `ledger/`.
 | 48 | H-05 | auditor | | running |
 | 49 | A-04 | auditor (proofs) | | running |
 | 50 | A-04 | auditor (independent implementation) | | running |
-| 51 | Z-01 | scout, third run | | narrow third attempt by the chair's ruling; running |
+| 51 | Z-01 | scout, third run | `2026-12-07-Z-01-scout-3.md` | B-003 corrected and listed as a candidate refuter of T3; minor defects answered; third audit held |
 | 52 | H-03 | builder, second run | `2026-12-07-H-03-builder-2.md` | the count corrected; no audited number changed; second audit pending |
 | 53 | H-02 | scout, second run | | rework after the failed audit; running |
 | 54 | T-04 | auditor, second audit | | running |
