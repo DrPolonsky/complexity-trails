@@ -1,0 +1,32 @@
+== Part A: splicing lemma ==
+n=1: exhaustive over 10 functionals, 86 separated pairs checked
+n=2: exhaustive over 10 functionals, 1410 separated pairs checked
+n=3: exhaustive over 10 functionals, 372358 separated pairs checked
+n=4: sampled, 1753 separated pairs checked
+n=5: sampled, 1777 separated pairs checked
+n=6: sampled, 1751 separated pairs checked
+n=7: sampled, 1749 separated pairs checked
+n=8: sampled, 1695 separated pairs checked
+n=9: sampled, 1753 separated pairs checked
+n=10: sampled, 1789 separated pairs checked
+Part A: 386121 cases, failures (wrong point or calls != n+2): 0
+Part A (n<=3): number of differing points covered: [1, 2, 3, 4, 5, 6, 7, 8]
+== Part B: Figure 2 of the source, O = identity, exact adversary ==
+n=2 variant=lit: pairs=240 wrong point=80 no output=0 index outside [0,2^n]=0 midpoint outside window=0
+n=2 variant=mid: pairs=240 wrong point=80 no output=0 index outside [0,2^n]=0 midpoint outside window=0
+n=2 variant=fix: pairs=240 wrong point=0 no output=0 index outside [0,2^n]=0 midpoint outside window=0 nodes visited=[3] distinct circuits evaluated=[4]
+n=3 variant=lit: pairs=65280 wrong point=24320 no output=0 index outside [0,2^n]=0 midpoint outside window=3840
+n=3 variant=mid: pairs=65280 wrong point=21760 no output=0 index outside [0,2^n]=0 midpoint outside window=0
+n=3 variant=fix: pairs=65280 wrong point=0 no output=0 index outside [0,2^n]=0 midpoint outside window=0 nodes visited=[4] distinct circuits evaluated=[5]
+n=4 variant=lit: pairs=19999 wrong point=7537 no output=0 index outside [0,2^n]=0 midpoint outside window=1280
+n=4 variant=mid: pairs=19999 wrong point=6687 no output=0 index outside [0,2^n]=0 midpoint outside window=0
+n=4 variant=fix: pairs=19999 wrong point=0 no output=0 index outside [0,2^n]=0 midpoint outside window=0 nodes visited=[5] distinct circuits evaluated=[6]
+Example, n=2, C_0=0000, C_1=0100 (differ only at x=1): stop at m=1 returns v^L=0; C_0(0)=0, C_1(0)=0
+(Nodes visited for B-fix counts the leaf call at m=0; internal nodes = n.)
+== Part C: additivity eps^L + eps^R = eps' when the adversary reads its extra circuits ==
+adversary reading the left extra circuit: additivity fails at 9042 of 21000 nodes
+adversary that checks its extra circuits: extractor as written fails on 3000 of 3000 pairs; with C_0, C_1 passed throughout it fails on 0
+== Summary ==
+Part A (lemma, n+2 calls, any number of differing points): PASS
+Part B (specialized source argument, repaired indices: one path, n+2 circuits): PASS
+Part C (repaired extra inputs restore extraction): PASS
