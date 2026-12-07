@@ -1,477 +1,744 @@
 # A-08. Novelty search for the result of A-04
 
-Scout note, 7 Dec 2026. Status: **sourced** for what the opened sources say, with the
-read depth given for each. Nothing here is audited. The search is a search, not a proof
-of absence. Rule 6 applies throughout: no sentence below says that anything is new.
+Scout note, 7 Dec 2026. Second run, after the failed first audit
+(`ledger/2026-12-07-A-08-auditor-1.md`). Status: **sourced** for what the opened sources
+say, with the read depth given for each. The arguments marked "derived" are mine and
+are not audited. The search is a search, not a proof of absence. Rule 6 applies: no
+sentence below says that anything is new.
 
-Local text was extracted page by page with Ghostscript (`txtwrite`). Page numbers are
-PDF pages unless "printed" is said. For the dissertation and the 2023 arXiv paper the
-printed and PDF page numbers coincide (checked on the table of contents and footers).
+**Method.** Local text was extracted page by page with Ghostscript (`txtwrite`). Pages
+are PDF pages unless "printed" is said. For the dissertation, the 2023 arXiv paper and
+the 2016 LIPIcs paper, printed and PDF numbers coincide. For the SIGLOG issue,
+printed = PDF − 3.
 
 ## 1. The statements searched for
 
 - **(s1)** The CFI query over hypercubes, as unordered structures, is definable in
   choiceless polynomial time (with or without counting).
-- **(s2)** Its negation; or a conjecture or belief that it fails; or its statement as an
+- **(s2)** Its negation, or a conjecture or belief that it fails, or its statement as an
   open problem.
 - **(s3)** The construction: dynamic programming over subcubes; the boundary of a subcube
   split into blocks of parallel edges; for each block two objects that stand for its two
   parities, built without an order as unions over all split directions; halves joined by
   an equality test on the shared block.
-- **(s4)** More generally: a symmetric polynomial-size representation of the parity of
-  unlabelled bits indexed by the vertices of a cube, or by another structure with a
-  symmetric recursive decomposition; algorithms for the CFI query that lie outside the
-  classes for which lower bounds are known.
+- **(s4)** More generally:
+  - a symmetric polynomial-size representation of the parity of unlabelled bits indexed
+    by the vertices of a cube, or by another structure with a symmetric recursive
+    decomposition;
+  - algorithms for the CFI query outside the classes for which lower bounds are known.
 
 ## 2. What the literature says about hypercubes and this query
 
-Short attributed quotations are given where the wording matters. "Quoted" means copied
-from the extracted text, with spacing restored.
+Short quotations are copied from the extracted text, with spacing restored.
 
 ### 2.1 Pago, CSL 2021: arXiv 2401.07147 (doi 10.4230/LIPIcs.CSL.2021.33)
 
-*Identifier.* arXiv API: title "Choiceless Computation and Symmetry: Limitations of
-Definability", sole author Benedikt Pago, posted 2024-01-13, comment "Appeared at CSL
-2021". Matches the citation. *Read:* abstract, pp. 1 to 6 (introduction, Section 3),
-p. 26 (references), in full text. Proofs (Sections 4 to 6) not read.
+**Identifier.** The arXiv API gives the title "Choiceless Computation and Symmetry:
+Limitations of Definability", sole author Benedikt Pago, posted 2024-01-13, with the
+comment "Appeared at CSL 2021". This matches the citation.
 
-- **Theorem 2 and Corollary 3 (p. 4).** For every family of ordered partitions of
-  $\{0,1\}^n$ into parts of size $O(n)$, the orbit under $\mathrm{Aut}(H_n)$ grows
-  super-polynomially in $2^n$. Hence no CPT program computes, in every hypercube, a
-  total preorder with colour classes of size $O(\log|H_n|)$.
-- **On the CFI query (abstract, p. 1).** "CFI on unordered hypercubes is a PTIME-problem
-  which provably cannot be tackled with the state-of-the-art choiceless algorithmic
-  techniques."
-- **p. 2.** "if CFI on unordered structures is solvable in CPT, entirely new choiceless
+**Read.** Pp. 1–6 and p. 26 (references) in full text. Proofs (Sections 4–6) not read.
+
+- **Theorem 2 (p. 4).** Fix, for each $n$, an ordered partition of $\{0,1\}^n$ whose
+  parts have size $O(n)$. Then the orbits of these partitions under $\mathrm{Aut}(H_n)$
+  grow super-polynomially in $2^n$.
+- **Corollary 3 (p. 4).** No CPT program computes, in every hypercube, a total preorder
+  with classes of size $O(\log|H_n|)$. This holds for any h.f. set representing such a
+  preorder.
+- **Abstract, p. 1.** "CFI on unordered hypercubes is a PTIME-problem which provably
+  cannot be tackled with the state-of-the-art choiceless algorithmic techniques."
+- **P. 2.** "if CFI on unordered structures is solvable in CPT, entirely new choiceless
   algorithmic techniques are needed to show this."
-- **p. 6.** "Our lower bound is a first piece of evidence that the CFI problem on
+- **P. 6.** "Our lower bound is a first piece of evidence that the CFI problem on
   hypercubes is hard (and maybe even unsolvable) for CPT and we believe that it deserves
-  further investigation." Also p. 5 to 6: complete graphs are not hard, because the CFI
-  query over base graphs of linear degree is CPT-definable by [15] (Pakusa, Schalthöfer,
-  Selman, TOCL).
+  further investigation."
 
-*Classification.* Open; a belief that it may be hard; the proved part excludes one
-technique (preorders with logarithmic classes).
+### 2.2 Pago 2021: arXiv 2107.03778, withdrawn
 
-### 2.2 Pago 2021: arXiv 2107.03778v1
+**Identifier and withdrawal.** The arXiv listing page (`arxiv.org/abs/2107.03778`, read
+7 Dec 2026) gives the following.
+- "This paper has been withdrawn by Benedikt Pago."
+- Title: "Choiceless Polynomial Time, Symmetric Circuits and Cai-Fürer-Immerman Graphs".
+- Submission history:
+  - "[v1] Thu, 8 Jul 2021 11:41:02 UTC (50 KB)";
+  - "[v2] Wed, 8 Feb 2023 16:05:18 UTC (1 KB) (withdrawn)".
+- Comments field: "replaced with a substantially improved and augmented version". This is
+  the only stated reason. The listing does not name the replacement.
+- License: "No license for this version due to withdrawn".
+- `arxiv.org/pdf/2107.03778v2` returns HTTP 404.
 
-*Identifier.* arXiv API: "Choiceless Polynomial Time, Symmetric Circuits and
-Cai-Fürer-Immerman Graphs", Benedikt Pago, v1 posted 2021-07-08; v2 posted 2023-02-08
-with the comment "replaced with a substantially improved and augmented version".
-(A-04 part 6 says "v2 is withdrawn"; the listing says "replaced".) Downloaded:
+arXiv 2302.05426 v1 was posted on the same day, at 16:02:39 UTC (arXiv API). That it is
+the replacement is my inference from the date and the content (2.3), not a statement of
+the listing.
+
+The first run of this note called v2 "a replacement, not a withdrawal". That was wrong;
+A-04 part 6 was right. The local copy of v1 is
 `sources/pdf/Pago-2021-CPT-symmetric-circuits-CFI-arXiv2107.03778v1.pdf`.
-*Read:* pp. 1 to 3 (abstract, introduction), Definition 3.7 (p. 11), pp. 15 to 17
-(Theorems 5.1, 5.3, 5.4, Corollary 5.5), Theorem 7.2 (p. 22), open questions (p. 32),
-in full text. Sections 6 and 7 (the proofs) not read beyond the statements.
 
-- **Definition 3.7 (p. 11), smooth sets.** For every $x\in\mathrm{tc}(\mu)$ and every
-  connected component $y$ of $x$: the flip orbit of $y$ has size 2, and an element of
-  $y$ moved by a flip that moves an even number of its own components stays in $y$.
-- **Theorem 5.3 (p. 16), the lower-bound direction.** If the CFI graphs over $G_n$ are
-  $C^{\mathrm{tw}_n}$-homogeneous and a CPT program decides the CFI query on them, then
-  an XOR circuit over the edges with the properties of Theorem 5.1 exists. Stated "under
-  the assumption that the following can be shown": (1) Theorem 5.1 holds for non-smooth
-  sets, or every CPT program for the query has an equivalent one that activates only
-  smooth sets; (2) objects over edge atoms only; (3) a support comparison.
-- **Theorem 5.4 (p. 16), the upper-bound direction.** CPT decides the parity on inputs
-  $(G^S,C)$, where $C$ is an XOR circuit **over the vertices** of the base graph with:
-  root computing $\bigoplus_{v\in V}X_v$; fan-in dimension $O(\log|G^S|)$; **$C$ a
-  tree**; path rank $O(\log|G^S|)$. The text adds that the theorem applies when such a
-  circuit is CPT-definable in the CFI graph. Corollary 5.5: preorders with
-  hierarchically partitioned colour classes of polylogarithmic size.
-- **Theorem 7.2 (p. 22).** Given an XOR circuit over the vertices with root
-  $\bigoplus_vX_v$ and fan-in dimension $O(\log|G^S|)$, CPT computes a super-symmetric
-  object. (The tree and path-rank conditions enter later, p. 24: "it is this step that
-  requires the technical imbalance condition".)
-- **Open question (1), p. 32.** "Is there a graph class (e.g. hypercubes?) where we can
-  prove super-polynomial lower bounds on the orbit-size of circuits satisfying the
-  properties from Theorem 5.3?"
+**Read (v1).** Pp. 1–3, p. 11 (Definition 3.7), p. 12, pp. 15–17, p. 22, p. 24 and
+p. 32 in full text. Sections 6–7 not read beyond the statements.
 
-*Classification.* Hypercubes appear only as the suggested class for a lower bound.
-No statement that the query over hypercubes is definable.
+**What v1 contains.**
+- **Definition 3.7 (p. 11), smooth sets.** For every $x\in\mathrm{tc}(\mu)$,
+  $\mathrm{Stab}_E(x)\neq\mathbb F_2^E$. Moreover, for every $x\in\mathrm{tc}(\mu)$ and
+  every connected component $y$ of $x$:
+  1. the flip orbit of $y$ has size 2;
+  2. if $z\in y$ and $\rho_F$ moves an even number of the components of $z$, then
+     $\rho_F(z)\in y$.
+- **Theorem 5.3 (p. 16), lower-bound direction.** It is stated under three assumptions.
+  The first is that Theorem 5.1 holds for non-smooth sets, or that every CPT program for
+  the query has an equivalent one that activates only smooth sets.
+- **Theorem 5.4 (p. 16), upper-bound direction.** CPT decides the parity on inputs
+  $(G^S,C)$, where $C$ is an XOR circuit over the vertices with:
+  - root $\bigoplus_{v}X_v$;
+  - fan-in dimension $O(\log|G^S|)$;
+  - $C$ a tree;
+  - path rank $O(\log|G^S|)$.
+
+  The text adds that the theorem applies when such a circuit is CPT-definable.
+  Corollary 5.5 (p. 17) states the case of hierarchically partitioned polylogarithmic
+  classes. Theorem 5.6 (p. 17) states linear systems of logarithmic rank.
+- **Hypercubes in v1.**
+  - P. 12: "over interesting graph classes (e.g. hypercubes), objects with large
+    support also have large CFI-support."
+  - P. 32, open question (1): "Is there a graph class (e.g. hypercubes?) where we can
+    prove super-polynomial lower bounds on the orbit-size of circuits satisfying the
+    properties from Theorem 5.3?"
+
+**What survives in the author's later work** (searched in the full texts of
+arXiv 2302.05426 and of the dissertation).
+- **The lower-bound direction survives, in changed form.**
+  - Smooth sets are replaced by CFI-symmetric sets: 2302.05426, Definition 17, p. 15;
+    Theorem 21 (translation into XOR circuits, proof p. 20); Theorem 31; Theorem 67
+    (p. 46).
+  - In the dissertation: Definition 8.2.2 (p. 147), Theorem 8.5.2 (cited p. 187),
+    Theorem 8.6.2 (p. 187).
+  - The word "smooth" occurs in neither text.
+- **The upper-bound direction does not appear.** The strings "path rank", "path-rank",
+  "logarithmic rank" and "hierarchical" occur in neither text.
+- **The dissertation's survey of positive results.** Section 6.1 (pp. 99–105, table of
+  contents p. 8) covers ordered, preordered and large-degree base graphs. Polylogarithmic
+  preorders occur only on pp. 136–137, as a possible future *lower* bound for preorders.
+- **Citations of v1.**
+  - The dissertation does not cite v1: its title does not occur anywhere in the
+    extracted text of the dissertation.
+  - Lichter and Schweitzer (2205.14003v3, ref. [28], p. 78) cite v1 only for the
+    automorphism structure of unordered CFI graphs (p. 73).
+
+**Consequence.** Theorem 5.4 is in a preprint withdrawn by its author. It is not restated
+in the later works opened here. It is not used below as an established result or as the
+nearest source.
 
 ### 2.3 Pago 2023: arXiv 2302.05426v1; MFCS 2023, doi 10.4230/LIPIcs.MFCS.2023.73
 
-*Identifier.* arXiv API: "Lower bounds for Choiceless Polynomial Time via Symmetric
-XOR-circuits", Benedikt Pago, posted 2023-02-08, only v1. The MFCS extended abstract
-(local PDF, DOI printed on p. 1) has the same title. *Read:* pp. 1 to 4 (abstract,
-results), Definition 9 (p. 11), Definition 17 context (p. 15), Theorem 67 (p. 46),
-pp. 47 to 48 (the halved-hypercube circuit), pp. 59 to 61 (conclusion), in full text of
-arXiv v1; MFCS version pp. 2, 3, 12 for the hypercube passages. Proofs not read.
+**Identifier.** Title "Lower bounds for Choiceless Polynomial Time via Symmetric
+XOR-circuits", Benedikt Pago, posted 2023-02-08, v1 only (arXiv API). OpenAlex also lists
+an RWTH record, doi 10.18154/rwth-2023-03543; I did not open it.
 
-- **p. 2.** "we come close to showing that the CFI-query over unordered hypercubes is
-  undefinable by any CPT-algorithm from the general class we are considering." (Same
-  sentence in the MFCS version, p. 3.)
-- **p. 3.** The class of Section 4 "contains all the currently known ones". The algorithms
-  of [10] (DRR) and [32] (PSS) "are based on h.f. sets which are both super-symmetric and
-  CFI-symmetric".
-- **p. 4.** It is open whether the class with symmetric bases is strictly larger than the
-  CFI-symmetric class, "but it could also be that every CPT-algorithm for the CFI-query
-  is equivalent to a CFI-symmetric one".
+**Read.** Pp. 1–4, 11, 15, 20, 46–48 and 59–61 of arXiv v1 in full text. MFCS version:
+pp. 2, 3 and 12. Proofs not read.
+
+- **P. 2.** "we come close to showing that the CFI-query over unordered hypercubes is
+  undefinable by any CPT-algorithm from the general class we are considering." The MFCS
+  version, p. 3, has the same sentence.
+- **P. 3.** The class "contains all the currently known ones".
+- **P. 4.** It is open whether the symmetric-basis class is larger, "but it could also be
+  that every CPT-algorithm for the CFI-query is equivalent to a CFI-symmetric one".
 - **Definition 9 (p. 11).** $\mu_n$ is super-symmetric if its orbit under all edge flips
-  is $\le\mathrm{poly}(|G_n^S|)$.
-- **Theorem 67 (p. 46).** If a super-symmetric **and CFI-symmetric** CPT program decides
-  the CFI query on all hypercube CFI structures, then XOR circuits over $H_n$ exist with:
-  size and orbit polynomial in $2^n$; sensitivity to $\Omega(2^n/n^{1.5})$ edges; fan-in
-  dimension $O(n)$.
-- **pp. 47 to 48.** Tree-like circuits satisfy all properties "except (maybe) the
-  orbit-size"; "we do not have a proof that tree-like circuits with the required orbit
-  size do not exist, but we suspect that trees are not symmetric enough". The
-  "halved-hypercube circuit" has orbit 1 and logarithmic degree, but every input reaches
-  the root an even number of times, so it is sensitive to no input.
-- **pp. 59 to 61 (conclusion).** "progress towards showing that no CFI-symmetric
-  CPT-algorithm defines the CFI-query over unordered hypercubes". The open question on
-  tree-like circuits with orbit above one: "We hope the answer will turn out to be
-  negative." And: "we believe that a support theorem in that strong form does not hold"
-  for poly-size circuits with hypercube symmetries.
+  is at most $\mathrm{poly}(|G^S_n|)$.
+- **Theorem 67 (p. 46).** If a super-symmetric and CFI-symmetric CPT program decides the
+  query on all hypercube CFI structures, then XOR circuits over $H_n$ exist with:
+  - size and orbit polynomial in $2^n$;
+  - sensitivity to $\Omega(2^n/n^{1.5})$ edges;
+  - fan-in dimension $O(n)$.
+- **Pp. 47–48.**
+  - Tree-like circuits: "we do not have a proof that tree-like circuits with the required
+    orbit size do not exist, but we suspect that trees are not symmetric enough."
+  - The halved-hypercube circuit has orbit 1, but every input reaches the root an even
+    number of times.
+- **Pp. 59–61.**
+  - "progress towards showing that no CFI-symmetric CPT-algorithm defines the CFI-query
+    over unordered hypercubes".
+  - On tree-like circuits: "We hope the answer will turn out to be negative."
 
-*Classification.* Open; a proved near-miss lower bound for one class (CFI-symmetric
-programs) under strengthened circuit conditions; a hope that the answer is negative.
+### 2.4 Pago, dissertation, "Limitations of choiceless computation", RWTH Aachen 2023
 
-### 2.4 Pago, dissertation, RWTH Aachen 2023
+**Identifier.** doi 10.18154/RWTH-2023-08153, resolved through the DataCite API on 7 Dec
+2026:
+- title "Limitations of choiceless computation";
+- creator "Pago, Benedikt Thomas";
+- year 2023;
+- landing page `publications.rwth-aachen.de/record/964180`.
 
-*Identifier.* "Limitations of Choiceless Computation", Benedikt Pago, RWTH Aachen,
-oral examination 12 July 2023, referees Erich Grädel and Anuj Dawar (title page, p. 1).
-Open copy: `logic.rwth-aachen.de/pub/pago/diss.pdf` (local:
-`sources/pdf/Pago-PhD-thesis-RWTH-diss-logic.rwth-aachen.de.pdf`, 257 pages). **No DOI
-or URN found** on the title pages or by a web search; the RWTH publication server
-returned a bot check, which I did not pass. *Read:* abstract (p. 3), table of contents
-(p. 8), pp. 21 to 25 (contributions), p. 136 (7.3), p. 143 (Definition 8.1.3),
-pp. 147 to 149 (Definitions 8.2.2, 8.2.4 and the discussion after them), pp. 187 to 188
-(8.7), pp. 210 to 212 (9.3), in full text. Chapters 7 to 9 proofs not read.
+The title page of the copy used (`logic.rwth-aachen.de/pub/pago/diss.pdf`, local
+`sources/pdf/Pago-PhD-thesis-RWTH-diss-logic.rwth-aachen.de.pdf`, 257 pages) gives the
+same title and author. It also gives oral examination 12 July 2023, referees Grädel and
+Dawar. That the RWTH record serves the same file was not checked: the record page
+returned a bot check, which I did not pass.
 
-- **Abstract, p. 3.** The query is CPT-definable over linearly ordered base graphs,
-  preordered ones with logarithmic classes, and unordered ones of linear degree.
-  "However, the general unordered case remains open." Chapter 8 defines "DRR-algorithms",
-  which "encompasses all the known algorithms". Lifting the Chapter 9 bound "would show
-  that no DRR-algorithm decides the CFI-query on unordered hypercubes". (The name
-  "DRR-algorithm" occurs only in the abstracts, pp. 3 and 5. The body uses
-  "CFI-symmetric", Definition 8.2.4.)
-- **p. 22.** The result of Chapter 7 "establishes the CFI-query over unordered
-  n-dimensional hypercubes as a potential candidate problem that might not be
-  CPT-definable."
-- **p. 25.** "we cannot definitely say at the moment that the CFI-query over hypercubes
-  is not definable by a CFI-symmetric algorithm. However, we conjecture that this is the
-  case". **This is the only explicit conjecture found.** It is restricted to
-  CFI-symmetric algorithms.
-- **Definition 8.1.3 (p. 143).** Super-symmetric: orbit under all edge flips
-  $\le\mathrm{poly}(|G^S|)$. Same as Definition 9 of the 2023 paper.
-- **Definition 8.2.4 (p. 148).** A program is CFI-symmetric if it activates a
-  CFI-symmetric set $\mu$ "and this set $\mu$ is necessary for deciding the CFI-query";
-  the text calls this condition "not very precise".
-- **p. 149 (not p. 148).** "for algorithms based on super-symmetric objects (which is the
-  only paradigm we know at the moment), we speculate that CFI-symmetry is no true
-  restriction, i.e. that the class of 'super-symmetric CFI-algorithms' is a subclass of
-  the CFI-symmetric ones." The first audit of A-04 cites this passage as p. 148; it
-  begins at the foot of p. 148 and the sentence is on p. 149.
-- **p. 187.** "we believe that showing the non-existence of the required circuit families
-  may be a viable approach to rule out the existence of CFI-symmetric CPT-algorithms for
-  the CFI-query on suitable unordered base graphs."
-- **pp. 211 to 212.** Tree-like circuits with logarithmic fan-in degree cannot have orbit
-  size one; the case of larger orbit is left open.
+**Read.** Pp. 3, 8, 21–25, 28–29, 96–97, 113, 136–137, 143, 147–149, 187–188 and
+210–212 in full text. Chapters 7–9 proofs not read.
 
-*Classification.* Open in general (abstract). Conjectured not definable **by
-CFI-symmetric algorithms** (p. 25). A speculation (p. 149) that super-symmetric
-algorithms are CFI-symmetric.
+- **Open.**
+  - P. 3 (abstract): "However, the general unordered case remains open."
+  - P. 113: "on CFI-structures over hypercubes, the status of the CFI-query is open and
+    the failure of the preorder-based algorithm on unordered hypercube CFI-graphs can be
+    taken as an indication that these instances are hard for CPT."
+- **Conjecture of hardness, not restricted to a class of algorithms.**
+  - P. 97 (Section 5.3, last sentence): "We will get back to hypercube CFI-structures in
+    Chapter 7 and in more detail in Chapter 9; based on our results, we conjecture that
+    the CFI-query on the structures $(H^S_n)_{n\in\mathbb N}$ is a particularly hard
+    problem for CPT."
+  - Note on wording: the conjecture says "particularly hard problem for CPT". It does not
+    say "not CPT-definable".
+- **Conjecture of non-definability, restricted to CFI-symmetric algorithms.**
+  - P. 25: "we cannot definitely say at the moment that the CFI-query over hypercubes is
+    not definable by a CFI-symmetric algorithm. However, we conjecture that this is the
+    case".
+- **Candidate.**
+  - P. 22: Chapter 7 "establishes the CFI-query over unordered n-dimensional hypercubes
+    as a potential candidate problem that might not be CPT-definable."
+  - P. 28: hypercube CFI graphs, "which we suggest as a candidate for separating CPT from
+    Ptime".
+- **Origin of the example.** P. 29 (acknowledgements): the idea to study CFI graphs over
+  hypercubes "as a hard example for CPT" is credited to Wied Pakusa.
+- **Definitions.**
+  - Definition 8.1.3 (p. 143): super-symmetric means orbit under all flips at most
+    $\mathrm{poly}(|G^S|)$.
+  - Definition 8.2.4 (p. 148): a program is CFI-symmetric if it activates a CFI-symmetric
+    $\mu$ "(and this set $\mu$ is necessary for deciding the CFI-query)". The text calls
+    this clause "not very precise".
+- **Speculation, p. 149.** "we speculate that CFI-symmetry is no true restriction, i.e.
+  that the class of 'super-symmetric CFI-algorithms' is a subclass of the CFI-symmetric
+  ones."
+- **Pp. 187, 211–212.** Belief that circuit lower bounds are a viable route. Tree-like
+  circuits with orbit above one are left open.
 
-### 2.5 Dawar and Pago, SIGLOG News 2024 (doi 10.1145/3665453.3665459)
+### 2.5 Dawar and Pago, SIGLOG News 11(2), April 2024 (doi 10.1145/3665453.3665459)
 
-*Identifier.* Semantic Scholar lists "A Logic for P: Are we Nearly There Yet?",
-A. Dawar, B. Pago, 2024, DOI 10.1145/3665453.3665459, as citing both 2401.07147 and
-2302.05426. The open copy is the full issue, ACM SIGLOG News vol. 11 no. 2, April 2024,
-downloaded from `siglog.org` (the SIG's newsletter page). The title, authors and
-affiliations were read on PDF p. 38. Saved as
-`sources/pdf/SIGLOG-News-11-2-April-2024-issue-with-Dawar-Pago-logic-for-P.pdf`.
-*Read:* the title page and printed pp. 52 to 55 (Section 6 on CPT and Section 7), in full
-text. The rest of the survey not read.
+**Copy.** The open copy is the full issue on `siglog.org`, saved as
+`sources/pdf/SIGLOG-News-11-2-April-2024-issue-with-Dawar-Pago-logic-for-P.pdf`. The
+title, authors and affiliations are on PDF p. 38.
 
-- **Theorem 6.3 (printed p. 52).** CPT defines the CFI query over base graphs that are
+**Read.** Printed pp. 52–56 (PDF pp. 55–59) in full text. The rest of the survey was not
+read.
+
+- **Printed p. 52, Theorem 6.3.** CPT defines the CFI query over base graphs that are
   linearly ordered, preordered with classes of size $O(\log|V|)$, or "contain a vertex of
-  degree $\Omega(|V|)$". All three rest on "parity-tracking" h.f. sets. "pushing this
-  idea beyond the base graphs mentioned in the above theorem, in particular to completely
-  unordered ones, seems challenging."
+  degree $\Omega(|V|)$". The text continues: "pushing this idea beyond the base graphs
+  mentioned in the above theorem, in particular to completely unordered ones, seems
+  challenging."
 - **Printed p. 54.** "this result establishes the CFI query over unordered hypercubes as
   an instance that beats the current techniques. Whether it beats CPT as a whole is
-  unknown so far." Also: the circuit translation rules out CPT sentences "at least not
-  using a 'parity-tracking' h.f. set, which is the only technique known so far".
-- **Section 7 (printed p. 55).** "For CPT, progress on size lower bounds for certain
+  unknown so far."
+- **Printed p. 55.** The circuit route rules out CPT sentences "at least not using a
+  'parity-tracking' h.f. set, which is the only technique known so far".
+- **Printed p. 56, Section 7.** "For CPT, progress on size lower bounds for certain
   symmetric circuits (or circuit-like structures), particularly over the automorphism
   group of hypercubes, would be highly useful towards a separation from P."
 
-*Classification.* **Open** ("unknown so far"), stated by both authors in 2024.
+### 2.6 Pago, ESSLLI 2025 slides
 
-### 2.6 Pago, ESSLLI 2025 lectures (slides)
+**Read.** Lectures 1–5 in full text. Lectures 1 and 5 are saved in `sources/pdf/`.
+Lectures 1–4 do not mention hypercubes.
 
-*Read:* full text of lectures 3, 4 (local) and 1, 5 (downloaded from
-`cl.cam.ac.uk/~btp26/esslli/`, saved as `Pago-2025-ESSLLI-lecture1-slides.pdf` and
-`Pago-2025-ESSLLI-lecture5-CPT-slides.pdf`). Lecture 2 was fetched and searched, not
-saved. Searched for "hypercube", "choiceless", "CPT", "open", "unordered".
-
-- Lectures 1 to 4 do not mention hypercubes or the CPT status of the CFI query. The open
-  problems of lectures 3 and 4 concern CSPs and rank logic.
-- **Lecture 5 ("Choiceless Polynomial Time"), slide 19 (PDF p. 48).** A table: linearly
-  ordered, preordered with log classes, linear degree: definable; "General unordered
-  base graphs ?".
-- **Slide 20.** The CSL 2021 theorem: "There are CFI-instances that cannot be handled
-  with any of the known CPT-algorithms."
-- **Slide 25 (PDF pp. 70 to 74).** "But: It seems plausible that CPT cannot distinguish
-  unordered CFI graphs, e.g. over n-dimensional hypercubes." Then "Open problem: Separate
-  CPT from Ptime."
-
-*Classification.* Open; a stated belief (2025) that it fails.
+Lecture 5, "Choiceless Polynomial Time":
+- **Slide 19 (PDF p. 48).** A table of the cases for which the CFI query is definable:
+  ordered (DRR 2008); preordered with log classes and linear degree (PSS 2018). The last
+  row reads "General unordered base graphs ?".
+- **Slide 25 (PDF pp. 70–74).** "But: It seems plausible that CPT cannot distinguish
+  unordered CFI graphs, e.g. over n-dimensional hypercubes."
 
 ### 2.7 Pakusa, Schalthöfer, Selman, CSL 2016 (doi 10.4230/LIPIcs.CSL.2016.19)
 
-*Identifier.* DOI printed on p. 19:1 of the local LIPIcs PDF; title "Definability of
-Cai-Fürer-Immerman Problems in Choiceless Polynomial Time". *Read:* abstract,
-introduction pp. 19:1 to 19:2, Section 8 (conclusion), in full text. Proofs not read.
-The journal version (TOCL 2018) was not opened.
+**Read.** Pp. 19:1–19:11 in full text. P. 19:10 was rendered as an image, because its
+text layer is empty. Section 7 (sequence-like objects) and the appendix not read. The
+TOCL 2018 version was not opened.
 
-- No occurrence of "hypercube" or "cube".
-- Abstract: "the CFI query over general graphs remains one of the few known examples for
-  which CPT-definability is open." Results: logarithmic colour classes; linear maximal
-  degree, with sets of constant rank.
-- Section 8: bounded-degree base graphs, "especially the possibly simpler case of
-  3-regular graphs, seem to be an important benchmark for the general case."
+- **Hypercubes.** No occurrence of "hypercube" or "cube".
+- **Abstract.** "the CFI query over general graphs remains one of the few known examples
+  for which CPT-definability is open."
+- **Theorem 1 (p. 19:7).** Connected preordered base graphs with classes of size at most
+  $\log|V|$.
+- **Theorem 15 (p. 19:10).** Maximal degree $\ge|V|/k$, with sets of constant rank.
+- The construction of these pages is compared with (s3) in Section 5, item 1.
 
-### 2.8 Other opened sources
+### 2.8 Two 2026 deposits found by the audit
 
-- **Pago, Highlights 2023 slides** (`logic.rwth-aachen.de/People/Pago/slides_Highlights2023.pdf`,
-  saved): slide 6 states Theorems 1 and 2 informally ("parity summation"). No further
-  claim. Read in full.
-- **Pago, CSL 2021 handout** (`logic.rwth-aachen.de/People/Pago/csl2021_handout.pdf`,
-  saved): slide 11 "Potential problem separating CPT from PTIME: CFI on unordered
-  hypercubes", and "Work in progress: New choiceless CFI-algorithms using other
-  'auxiliary structures', e.g. tree decompositions instead of preorders." Read in full.
-- **Lichter, Schweitzer, arXiv 2205.14003v3** ("Choiceless Polynomial Time with
-  Witnessed Symmetric Choice"; DOI 10.1145/3531130.3533348 per Semantic Scholar):
-  Corollary 64 (p. 74): for base graphs with CPT-distinguishable orbits, the extension
-  CPT+WSC defines the CFI query; Corollary 65 gives a class of coloured base graphs
-  (a cycle of cliques). No occurrence of "cube". Whether hypercubes meet the hypothesis
-  of Lemma 63 / Corollary 64 was **not checked**. This is a stronger logic than CPT.
-  Read: abstract, pp. 73 to 74.
-- **Dawar, Grädel, Kullmann, Pago, arXiv 2504.16820v1** ("Symmetric Proofs in the Ideal
-  Proof System"): the CFI equations over 3-regular base graphs have polynomial-size IPS
-  refutations symmetric under the group $\Gamma$ of edge flips with even sum at every
-  vertex (Appendix C.1, pp. 22 to 23). The symmetry group is the flip group only, not
-  the base-graph automorphisms. No occurrence of "cube". Read: abstract, pp. 22 to 23.
-- **Pago, arXiv 2206.05086v3** (CPT and the extended polynomial calculus) and **Lichter,
-  arXiv 2210.07869**: searched for "hypercube": none. Abstract and introduction lines on
-  CFI read.
-- **Dawar, Dwivedi, Pago, Seppelt, arXiv 2611.23541**: "hypercube sums" in the algebraic
-  sense (VNP) only, pp. 2, 8, 22. Not about the CFI query.
-- **Gaevoy, MFCS 2026, LIPIcs.MFCS.2026.97** (arXiv 2606.25895, "The Power of Small
-  Symmetries"; saved): resolution with small symmetries; Tseitin formulas are used; no
-  occurrence of "hypercube", "choiceless" or "CFI". Abstract and p. 1 read.
-- **Rossman, arXiv 1806.04831** ("Subspace-Invariant AC$^0$ Formulas", LMCS 15(3:3) 2019,
-  doi 10.23638/LMCS-15(3:3)2019): **abstract only**. It states that the recursive depth
-  $d+1$ formulas for PARITY of size $O(n2^{dn^{1/d}})$ are invariant under the
-  even-weight flip subspace, and proves a nearly matching lower bound for invariant
-  formulas of depth $d+1$.
-- **He, Rossman, arXiv 2211.15520**: abstract only (symmetric formulas for products of
-  permutations).
-- **Local texts with no occurrence of "hypercube":** Dawar, Richerby, Rossman 2008;
-  Rossman 2010; Blass, Gurevich, Shelah 1999 and 2002; Abu Zaid et al. 2014; the
-  "cptcan" author copy; Schweitzer, Seebach 2021 (arXiv 2101.05142, also no "cube");
-  Itsykson et al. 2022; Grädel, Grohe, Pago, Pakusa 2018; Lichter 2021; Chen, Flum, Liu
-  2025; Gkantzounis 2026; Grohe et al. 2023; Dawar, Grädel, Lichter 2021; Anderson,
-  Dawar 2014; Dawar's Beroun slides.
+#### (a) Liston, Zenodo, November 2026
 
-### 2.9 Summary of the status in the literature
+**Identifier.** "Choiceless polynomial time on graphs of maximum degree three:
+finite-field linear algebra versus canonical towers".
+- Author as given: "Matthew Liston".
+- Concept DOI 10.5281/zenodo.24048226; version DOI 10.5281/zenodo.24048227.
+- Issued 2026-11-07 (DataCite); record created 2026-11-08 (Zenodo API). Version 1,
+  CC BY 4.0.
 
-- **Open.** Dissertation abstract (2023, p. 3); Dawar and Pago (2024, printed p. 54:
-  "Whether it beats CPT as a whole is unknown so far"); ESSLLI 2025 lecture 5, slide 19.
-- **Believed or conjectured hard.**
-  - CSL 2021 p. 6: "hard (and maybe even unsolvable) for CPT".
-  - Dissertation p. 25: a conjecture, **for CFI-symmetric algorithms only**.
-  - ESSLLI 2025 slide 25: "It seems plausible that CPT cannot distinguish unordered CFI
-    graphs, e.g. over n-dimensional hypercubes."
-  - 2023 paper p. 61: "We hope the answer will turn out to be negative" (tree-like
-    circuits).
-- **Proved, restricted.** Out of reach of the preorder technique (CSL 2021). A near-miss
-  circuit lower bound for CFI-symmetric programs (2023, Theorems 67 and 68).
-- No source found that claims the query over hypercubes is CPT-definable.
+**Files.** `degree-three-cpt-v1.pdf` (local copy
+`sources/pdf/Liston-2026-CPT-max-degree-three-towers.pdf`, same size, 823839 bytes) and
+`degree-three-cpt-v1.zip`. I downloaded the zip into an isolated scratch folder and read
+it as text. I ran none of its programs.
+
+**Read.**
+- PDF: pp. 1, 12, 30, 31 and 33 in full text; pp. 9 and 32 in part.
+- Searched in the PDF text, the TeX source and every text file of the zip: "hypercube",
+  "CFI quer", "subcube".
+
+**Status as stated by the deposit (p. 1).** "The proofs in this deposit were produced by
+AI models"; "There has been no human refereeing yet, and there is no machine-checked
+formal proof."
+
+**Every passage that bears on hypercubes or on this query.**
+- **P. 30.** Pago's preorder theorem is restated: "CPT cannot compute preorders with
+  logarithmically bounded classes on every hypercube [Pag21, Thm. 2, Cor. 3], a
+  functional obstruction that the paper distinguishes from nondefinability of a Boolean
+  query".
+- **P. 33** (Section 9.3, the finite checks), on `checks/referees_0711_checks.py`: "The
+  same program also checks, in a second part, small presentations for a different result
+  of the program (the CFI query over hypercubes), which this paper does not use."
+- **`README.txt` (in the zip).** Its "second part checks small presentations for a
+  different result of the program (CFI over hypercubes), which the paper does not use."
+- **The script itself** (`checks/referees_0711_checks.py`, in the zip).
+  - Docstring, item 2: "Hypercube referee, Section 8.2: the small endpoint-matching CFI
+    presentations (m = 0..3): even and odd parities give different uncoloured graphs for
+    m <= 2, and for m = 3 configurations lie on 3 six-cycles, feet on 2."
+  - The code builds the even and odd uncoloured CFI graphs over $Q_m$, $m=0,\dots,3$, in
+    a presentation without an edge inside each pair. It counts sizes, connected
+    components, and, for $m=3$, 6-cycles per vertex.
+  - Recorded output (`referees_0711_out.txt`):
+    - $m=1$: components $[2,4]$ against $[3,3]$;
+    - $m=2$: $[12,12]$ against $[24]$;
+    - $m=3$: $[80]$ against $[80]$, 32 six-cycles each, configuration vertices on 3 and
+      "feet" on 2.
+- **Section 2.6, last open question** (read in the TeX source, line 494; the PDF page
+  was not located, because the extracted text of p. 13 is empty): "The records leave open
+  … whether CPT defines the ordinary CFI query over unordered cubic base graphs, which
+  Theorem 6 does not decide".
+
+**What the deposit says.** It names "a different result of the program (the CFI query
+over hypercubes)". The only part of that result in the deposit is the small check above
+($m\le3$), cited to a "Hypercube referee, Section 8.2".
+
+**What it does not say.**
+- It does not state the result.
+- It does not say whether the result is a definability or a non-definability result.
+- It does not say in which logic the result is.
+- It does not say whether the result is done or planned.
+- The record and the referee report it refers to are not in the deposit. Its file list
+  contains two referee reports; neither is a hypercube report, and both mention
+  hypercubes only in restating Pago's preorder theorem.
+- The deposit does not say where or when that result will be released.
+
+I found no other deposit or text of that result: the Zenodo searches in 3.1 return no
+hypercube item of this author.
+
+#### (b) OpenAI (organisation), Valency, 2026
+
+**Identifier.** "Choiceless polynomial time with counting does not capture polynomial
+time".
+- Creator as given: "OpenAI" (organisational).
+- doi 10.83295/w6f2-js7n, publisher Valency, issued 2026-10-06 (DataCite). The paper is
+  dated "September 23, 2026" on p. 1.
+- The open PDF is in the repository linked from the DOI record
+  (`github.com/openai/math`, commit `adc7f12…`, file `paper.pdf`, 34 pages). It was read
+  from there and not saved to `sources/pdf/`.
+- Not refereed: the record type is "Preprint". The deposit (a) calls it "the recent
+  OpenAI preprint", "none of them refereed by humans" (p. 1).
+
+**Read.** Pp. 1–5 in full text. "hypercube", "CFI" and "Cai" searched in all pages.
+
+**Claims.**
+- **Theorem 1 (p. 3).** A query $Q$ (consistency of a linear system over $\mathbb F_3$,
+  in a fixed vocabulary of eight binary relations) is decidable in polynomial time but
+  not definable in "full choiceless polynomial time with counting".
+- **Corollary 3 (p. 3).** $Q$ is definable in fixed-point logic with counting extended by
+  solvability over $\mathbb F_3$, and by rank over $\mathbb F_3$.
+- The witnesses are grid structures (Section 2).
+
+**Hypercubes.** They occur once, on p. 4. Pago's theorem is restated: "no such program
+constructs, on every hypercube with N vertices, a total preorder with classes of size
+O(logN)". These are called "functional obstructions, not nondefinability of a Boolean
+query". P. 4 also says that Pago's circuit "hypotheses differ, so that argument does not
+establish nondefinability for the entire restricted algorithm class."
+
+**The CFI query over hypercubes.** The paper says nothing about it.
+
+### 2.9 Lichter and Schweitzer, CPT with witnessed symmetric choice
+
+**Identifiers.** arXiv 2205.14003v3; LICS 2022, doi 10.1145/3531130.3533348; journal
+version doi 10.1145/3648104 (2024, Semantic Scholar), not opened. The logic is CPT with
+counting: Card is in the signature (p. 6).
+
+**Read.** P. 1, pp. 6, 16–17, 73–74 and 78 in full text.
+
+**The statements used.**
+- **Definition 11 (p. 16).** $K$ has $L$-distinguishable $k$-orbits if one $L$-formula
+  $\Phi(\iota,x,y)$, for every $A\in K$ and every tuple $\bar a$, defines a total preorder
+  on $k$-tuples whose classes are the $k$-orbits of $(A,\bar a)$.
+- **Lemma 14 (p. 17).** An $L$-definable complete invariant (Definition 12: a term
+  $s(\iota)$ with $s(\bar a)=s(\bar b)$ iff $(A,\bar a)\cong(B,\bar b)$) gives
+  $L$-distinguishable $k$-orbits for every $k$.
+- **Lemma 63 (p. 73).** If the base graphs have CPT-distinguishable 2-orbits, then
+  $\mathrm{CFI}(K)$ is ready for individualization in CPT.
+- **Corollary 64 (p. 74).** "For every class of possibly colored base graphs K with
+  CPT-distinguishable orbits, CPT+WSC defines the CFI-query."
+- **Corollary 65 (p. 74).** An example class: a cycle of cliques. The paper does not
+  name hypercubes.
+
+**What it gives for hypercubes (derived here, not audited).**
+
+*Claim.* For $n\ge3$, the class $\{Q_n\}$ has a CPT-definable complete invariant. So by
+Lemma 14 it has CPT-distinguishable 2-orbits, and by Corollary 64, **CPT+WSC defines the
+CFI query over hypercubes.**
+
+*Argument.*
+1. Let $\bar a=(a_1,\dots,a_k)$. For a coordinate $i$ let
+   $P_i=\{j:(a_j)_i\neq(a_1)_i\}\subseteq\{2,\dots,k\}$.
+2. Since $\mathrm{Aut}(Q_n)=\mathbb F_2^n\rtimes\mathrm{Sym}_n$,
+   $(Q_n,\bar a)\cong(Q_{n'},\bar b)$ iff $n=n'$ and the functions
+   $S\mapsto|\{i:P_i=S\}|$ agree. Proof: translate $a_1$ and $b_1$ to $0$; then a
+   permutation of coordinates must carry the columns of $\bar a$ onto those of $\bar b$.
+3. CPT computes this function.
+   - The $n$ direction classes are the transitive closure of "opposite in a 4-cycle"
+     (as in A-04 part 5).
+   - $a_j$ and $a_1$ differ in direction $D$ iff they lie in different components of
+     $Q_n$ minus the edges of $D$. This is a fixed point.
+   - The counts use Card.
+   - The function is a set of pairs (set of indices, ordinal), and the indices refer to
+     positions in $\bar a$.
+4. Lemma 14 then applies.
+
+*Caveats.*
+- I have not checked that the hypotheses of Lemma 63 hold for uncoloured hypercube CFI
+  graphs. Its proof recovers the base graph through the sets $C_u$ of vertices of origin
+  $u$. A-04 part 5 and the second audit of A-04 give first-order definitions of gadgets
+  and pairs for $n\ge3$, derived.
+- This is a result about CPT+WSC, a different logic. It says nothing about CPT.
 
 ## 3. The search
 
-### 3.1 Places
+### 3.1 Places and terms
 
-- **P1.** arXiv API (`export.arxiv.org/api/query`), metadata search: title, abstract,
-  all fields. arXiv has no full-text search; full text was searched locally (P5).
-- **P2.** Web search (general engine), 8 queries.
-- **P3.** Semantic Scholar API, citing lists of arXiv 2401.07147, 2302.05426 and
-  2107.03778 (the last returned none; the MFCS DOI was not found there).
-- **P4.** Reference lists: 2401.07147 (p. 26), 2302.05426 (pp. 61 to 63), ESSLLI
-  lecture 5 (slides 34 to 35).
-- **P5.** Extracted full text of the PDFs named in Section 2 (38 files, counted by hand), searched for "hypercube",
-  "cube", "subcube", "sub-cube", "torsor", "tree-like", "halv", "DRR-algorithm",
-  "super-symmetric", "smooth".
+**P1. arXiv API** (metadata only; arXiv has no full-text search). 23 queries:
+- `all:"choiceless polynomial time" AND all:hypercube`, and the same with `hypercubes`;
+- `all:"Cai-Furer-Immerman" AND all:hypercube`;
+- `abs:CFI AND abs:hypercube(s)`;
+- `abs:choiceless` (all hits from 2021 on listed);
+- `abs:"Cai-Furer-Immerman" OR abs:"Cai-Fürer-Immerman"`;
+- `abs:"CFI graphs" OR …` (14 hits);
+- `all:choiceless AND all:subcube(s)`;
+- `all:"choiceless polynomial time" AND all:"dynamic programming"`;
+- `all:choiceless AND all:torsor`;
+- `all:choiceless AND all:decompositions`;
+- `all:"Cai-Furer-Immerman" AND all:decompositions`;
+- `abs:"super-symmetric"`;
+- `ti:"subspace-invariant"`;
+- `ti:"symmetric formulas" OR ti:"symmetric circuits"`;
+- `abs:"symmetric" AND abs:"XOR" AND abs:circuits`;
+- `abs:Tseitin AND abs:"hypercube"`;
+- `abs:"hereditarily finite" AND abs:parity`;
+- `abs:"Weisfeiler" AND abs:"hypercube" AND abs:CFI`;
+- `abs:"symmetric circuits" AND abs:parity`.
 
-### 3.2 Terms, per statement
+**P2. Web search**, 9 queries. These include "Choiceless Polynomial Time CFI query
+hypercubes open problem"; "choiceless polynomial time Cai-Fürer-Immerman unordered
+hypercube algorithm subcubes symmetric construction"; "isomorphism-invariant algorithm
+parity hypercube 'union over all' splits dimensions recursive symmetric hereditarily
+finite sets CFI"; "symmetric polynomial-size representation parity of bits indexed by
+hypercube vertices …"; "Tseitin formulas hypercube graph symmetric proof system …";
+"Limitations of Choiceless Computation Pago dissertation … DOI".
 
-**(s1) and (s2).**
-- P1: `all:"choiceless polynomial time" AND all:hypercube`; the same with `hypercubes`;
-  `all:"Cai-Furer-Immerman" AND all:hypercube`; `abs:CFI AND abs:hypercube`;
-  `abs:CFI AND abs:hypercubes`; `abs:choiceless` (all 39 hits listed, 2021 to 2026);
-  `abs:"Cai-Furer-Immerman" OR abs:"Cai-Fürer-Immerman"` (19 hits); `abs:"CFI graphs" OR
-  abs:"CFI query" OR abs:"CFI-query" OR abs:"CFI graph" OR abs:"CFI-graphs"` (14 hits).
-  - Results: only 2302.05426 and 2401.07147 match "hypercube". Among the CFI and
-    choiceless hits from 2023 to 2026 none states (s1).
-- P2: "Choiceless Polynomial Time CFI query hypercubes open problem"; "CFI hypercubes CPT
-  definable 2025 OR 2026 lower bound symmetric circuits Pago"; "A Logic for P: Are we
-  Nearly There Yet? Dawar Pago SIGLOG News pdf".
-- P3, P4, P5 as above.
+**P3. Citing lists.** Semantic Scholar: 2401.07147, 2302.05426 and 2107.03778 (empty).
 
-**(s3).**
-- P1: `all:choiceless AND all:subcube`; `all:choiceless AND all:subcubes`;
-  `all:"choiceless polynomial time" AND all:"dynamic programming"`;
-  `all:choiceless AND all:torsor`: zero hits each.
-- P2: "choiceless polynomial time Cai-Fürer-Immerman unordered hypercube algorithm
-  subcubes symmetric construction"; "isomorphism-invariant algorithm parity hypercube
-  'union over all' splits dimensions recursive symmetric hereditarily finite sets CFI".
-- P5: "subcube", "sub-cube", "torsor": no occurrence in any local text. "cube" alone:
-  one occurrence in the dissertation (Figure 5.2, p. 96, the 4-cube).
+**P4. Reference lists.** 2401.07147, 2302.05426, ESSLLI lecture 5.
 
-**(s4).**
-- P1: `ti:"subspace-invariant"`; `ti:"symmetric formulas" OR ti:"symmetric circuits"`;
-  `abs:"symmetric" AND abs:"XOR" AND abs:circuits`; `abs:Tseitin AND abs:"hypercube"`
-  (zero); `abs:"hereditarily finite" AND abs:parity`; `abs:"Weisfeiler" AND
-  abs:"hypercube" AND abs:CFI` (zero); `abs:"symmetric circuits" AND abs:parity`.
-- P2: "symmetric polynomial-size representation parity of bits indexed by hypercube
-  vertices invariant under hypercube automorphisms"; "Tseitin formulas hypercube graph
-  symmetric proof system resolution symmetry rule lower bound".
-- P5: "tree-like", "halv", "smooth", "super-symmetric".
+**P5. Local full text** of 41 PDFs (the 38 of the first run, plus the Liston deposit,
+the OpenAI preprint and Rossman 1806.04831), and the text files of the deposit's zip.
+Strings searched: "hypercube", "cube", "subcube", "sub-cube", "torsor", "tree-like",
+"halv", "smooth", "path rank", "path-rank", "logarithmic rank", "hierarchical",
+"polylogarithmic", "DRR-algorithm", "super-symmetric", "CFI quer".
+
+**P6. Zenodo API** (added in this run), 11 queries:
+- `"choiceless polynomial time" AND hypercube(s)`;
+- `"Cai-Furer-Immerman" AND hypercube`;
+- `CFI AND hypercube AND choiceless`;
+- `choiceless AND subcube`;
+- `choiceless AND "dynamic programming"`;
+- `"choiceless polynomial time" AND decompositions`;
+- `"choiceless polynomial time"` (4 hits, all by Liston);
+- `"Cai-Fürer-Immerman"` (4 hits);
+- `"CFI query" OR "CFI-query" OR "CFI graphs"` (5 hits);
+- `Liston AND hypercube` (0).
+
+**P7. OpenAlex** (added in this run). Search: "choiceless polynomial time hypercube" (9), "Cai-Furer-
+Immerman hypercube" (23), "CFI query hypercubes choiceless" (3), "choiceless polynomial
+time subcubes" (0), "choiceless polynomial time all decompositions parity" (20).
+Full-text filter: `"choiceless" "subcube"` (0), `"CFI" "subcubes" "choiceless"` (0),
+`"choiceless polynomial time" "hypercube"` (7).
+
+**P8. DataCite** (added in this run). The dissertation DOI; `"choiceless polynomial time" AND
+hypercube*` (5, all by Pago); `"Cai-Fürer-Immerman" AND hypercube*` (5, the same);
+`choiceless AND subcube*` (0); `"choiceless polynomial time" AND decomposition*` (0).
+
+### 3.2 Hits not already in Section 2
+
+- OpenAlex and DataCite return the items of Section 2 and items without CPT content on
+  hypercubes. Examples: Ferrarotti et al. 2018; Atserias, Fijalkow 2023; Oberwolfach
+  report 2025.
+- None states (s1) or (s3).
+- Not opened, by title: Laubner's thesis (doi 10.18452/16335); Schalthöfer's thesis
+  (doi 10.18154/rwth-2020-00549).
 
 ## 4. Result per statement
 
-- **(s1).** No source found after a search under the terms of 3.2 (s1) in P1 to P5. The
-  nearest statements are positive results for other classes: Dawar and Pago 2024,
-  Theorem 6.3 (printed p. 52), and 2107.03778 Theorem 5.4 (with an XOR circuit supplied
-  or CPT-definable). Lichter and Schweitzer, Corollary 64, is for the stronger logic
-  CPT+WSC and does not name hypercubes.
+- **(s1).** No source found after a search under: the P1 to P8 terms above for (s1),
+  namely "choiceless polynomial time" with hypercube(s), Cai-Fürer-Immerman with
+  hypercube, CFI with hypercube(s), and "CFI query" with choiceless. Places: arXiv
+  metadata, web, Semantic Scholar citing lists, reference lists, local full text,
+  Zenodo, OpenAlex (metadata and full text), DataCite.
+  - The Liston deposit (10.5281/zenodo.24048226, p. 33) mentions "a different result of
+    the program (the CFI query over hypercubes)" without stating it.
+  - For the stronger logic CPT+WSC: found in Lichter, Schweitzer, arXiv 2205.14003v3,
+    Corollary 64, p. 74, which states that CPT+WSC defines the CFI query on every class
+    of base graphs with CPT-distinguishable orbits. That hypercubes have this property is
+    derived here (2.9), not in print as far as found.
 - **(s2).** Found in:
-  - Dawar and Pago, SIGLOG News 11(2) 2024, doi 10.1145/3665453.3665459, printed p. 54:
-    open ("unknown so far").
-  - Pago, dissertation 2023, p. 3: "the general unordered case remains open"; p. 25: a
-    conjecture that no **CFI-symmetric** algorithm defines it.
-  - Pago, arXiv 2401.07147 (CSL 2021), p. 6: "hard (and maybe even unsolvable)".
-  - Pago, ESSLLI 2025 lecture 5, slide 25: "seems plausible that CPT cannot".
-  - Pago, arXiv 2302.05426, pp. 2 and 59: near-miss lower bound for CFI-symmetric
-    programs.
-- **(s3).** No source found after a search under: subcube, subcubes, sub-cube,
-  "dynamic programming" with choiceless, torsor, "union over all" splits, halving,
-  recursive decomposition; in P1, P2 and P5. The nearest constructions are in Section 5.
+  - Dawar, Pago, SIGLOG News 11(2) 2024, doi 10.1145/3665453.3665459, printed p. 54,
+    which states: "Whether it beats CPT as a whole is unknown so far." This is a
+    statement that the question is **open**.
+  - Pago, dissertation, doi 10.18154/RWTH-2023-08153:
+    - p. 3: "the general unordered case remains open";
+    - p. 113: "the status of the CFI-query is open";
+    - p. 97: "we conjecture that the CFI-query on the structures $(H^S_n)$ is a
+      particularly hard problem for CPT" (**conjecture of hardness for CPT**, no class
+      restriction);
+    - p. 25: "we conjecture that this is the case", that is, not definable by a
+      **CFI-symmetric** algorithm.
+  - Pago, arXiv 2401.07147 (CSL 2021), p. 6, which states the problem is "hard (and
+    maybe even unsolvable) for CPT" (**belief**).
+  - Pago, ESSLLI 2025 lecture 5, slide 25, which states: "It seems plausible that CPT
+    cannot distinguish unordered CFI graphs, e.g. over n-dimensional hypercubes"
+    (**belief**). Slide 19 lists "General unordered base graphs ?".
+  - Pago, arXiv 2302.05426, Theorem 67 (p. 46) with pp. 2 and 59. These state a
+    conditional circuit lower bound for super-symmetric and CFI-symmetric programs, which
+    "come close" to non-definability for that class.
+- **(s3), the device of two parity objects built over all decompositions.** Found in:
+  - Pakusa, Schalthöfer, Selman, CSL 2016, doi 10.4230/LIPIcs.CSL.2016.19,
+    Definition 4 (p. 19:8). It defines $\mu_M=\{\mu_{N,w}:N\in\mathcal M,\ N\uplus\{w\}=M\}$
+    and $\tilde\mu_M$ alike, over all one-vertex decompositions.
+  - The same paper, Section 6, p. 19:11. It states: "Since the choice of N and v does not
+    affect the resulting sets, $\mu_M$ can be computed by simultaneously using all these
+    decompositions of M."
+- **(s3), the rest of the construction.** For the subcube index family, blocks of
+  parallel edges with two point objects each, halving splits, and the equality join on
+  the shared block: no source found after a search under: subcube(s), sub-cube,
+  "dynamic programming" with choiceless, torsor, decompositions with choiceless or
+  Cai-Fürer-Immerman, "union over all" splits, halving. Places: arXiv metadata, web,
+  local full text (41 PDFs), Zenodo, OpenAlex (metadata and full text), DataCite.
 - **(s4).**
-  - Found, in a different setting: Rossman, arXiv 1806.04831 (abstract): recursive
-    PARITY formulas invariant under the even-weight flip subspace; the inputs are
-    labelled, there is no symmetry of the index set.
-  - Found, in a different setting: Dawar, Grädel, Kullmann, Pago, arXiv 2504.16820,
-    Appendix C.1: polynomial-size flip-symmetric IPS refutations of the CFI equations
-    over 3-regular graphs, symmetric under flips only.
-  - For a representation symmetric under $\mathrm{Aut}(Q_n)$ (the full group, flips
-    and $\mathrm{Sym}_n$): no source found after a search under the terms of 3.2 (s4).
-  - Algorithms outside the classes with lower bounds: no source found that gives a CPT
-    algorithm for an unordered base-graph family outside Theorem 6.3 of the survey and
-    Theorem 5.4 of 2107.03778.
+  - Found in: Rossman, arXiv 1806.04831v4 (LMCS 15(3:3) 2019), p. 3, §1, which states
+    "a well-known recursive construction of depth d + 1 circuits for $\mathrm{parity}_n$"
+    on "disjoint blocks of variables", and (abstract, p. 1) that these formulas are
+    invariant under the even-weight flip subspace. The inputs are labelled; there is no
+    symmetry of the index set. §2.3 was not read.
+  - Found in: Dawar, Grädel, Kullmann, Pago, arXiv 2504.16820v1, Definition 14 and
+    Appendix C.1 (pp. 22–23), which state polynomial-size IPS refutations of the CFI
+    equations over 3-regular graphs, symmetric under the flip group $\Gamma$ only.
+  - For a parity representation symmetric under all of $\mathrm{Aut}(Q_n)$, and for a
+    CPT algorithm for the CFI query on an unordered family outside DRR 2008 and PSS
+    2016: no source found after a search under the (s4) terms of 3.1 in P1, P2, P5, P7.
 
-## 5. The nearest constructions and how each differs from (s3)
+## 5. The nearest constructions, and how each differs from (s3)
 
-1. **DRR 2008 (ordered base graphs).** One nested object built edge by edge along a
-   linear order; read out by substitution along that order (A-01). Differs: (s3) uses
-   no order; it indexes by subcubes and takes the union over all split directions.
-2. **PSS 2016 / TOCL 2018 (preorders with logarithmic classes; linear degree).** Labels
-   each cut by the gadget vertices of one colour class at once. Differs: (s3) never
-   labels a cut. A-04 part 3.1 shows a labelling of a subcube cut has orbit at least
-   $2^{2^{d-1}-1}$. CSL 2021 shows the preorder itself is not CPT-definable on $Q_n$.
-3. **Pago, arXiv 2107.03778 Theorem 5.4 (closest).** Recursion along a **given** XOR
-   circuit over the vertices, which must be a **tree** with logarithmic fan-in dimension
-   and path rank. A subcube recursion with one fixed split per subcube is such a tree.
-   Differs:
-   - In 2107.03778 the tree is supplied or must be CPT-definable. A fixed split for every
-     subcube breaks the $\mathrm{Sym}_n$ symmetry. This is not checked here.
-   - (s3) uses all splits at once. Taken as an XOR circuit, the union over $d$ splits
-     would count each vertex $d$ times. (s3) avoids this by a set union whose members
-     agree (TheUnique), not by an XOR gate.
-   - Path rank was not computed for the subcube tree.
-4. **Pago 2023, pp. 47 to 48: the halved-hypercube circuit.** The opposite extreme: a
-   fully symmetric DAG in which every input cancels. Differs: (s3) is also a DAG with
-   orbit 1 under $\mathrm{Sym}_n$, but its multi-path node is a consensus union, not an
-   XOR. By the first audit of A-04 this is where (s3) fails Definition 17(1) and
-   smoothness (2107.03778, Definition 3.7, condition 2). I verified the definition texts.
-   I did not recheck their application to the block points.
-5. **Tree-like symmetric circuits** (2023 p. 61; dissertation pp. 211 to 212). The source
-   leaves open whether trees with orbit above one exist. Differs: (s3) is not a tree;
-   each subcube is reached through all its splits.
-6. **Union over all choices as a symmetrisation device.**
-   - [PSS] Theorem 1 takes a union over all splits to avoid a choice (A-02 §2.1, as
-     reported in A-04 part 3.1; not reread here).
-   - No source found that uses a union over all splits of a cube whose members are
-     equal objects, read out by TheUnique.
-7. **Flip-symmetric parity objects.**
-   - Rossman 1806.04831: formulas invariant under even flips, over labelled inputs.
-   - Dawar, Grädel, Kullmann, Pago 2504.16820: IPS refutations symmetric under flips.
+### 1. Pakusa, Schalthöfer, Selman 2016: the nearest source for the device
 
-   Both are symmetric under the flip group only. (s3) is symmetric under flips and
-   $\mathrm{Sym}_n$ together.
-8. **Proof systems with symmetry for Tseitin formulas over hypercubes or grids.**
-   - Schweitzer and Seebach 2021: no "cube" in the text.
-   - Gaevoy 2026: small symmetries, Tseitin formulas; no hypercube.
-   - No source found on Tseitin formulas over hypercubes in a symmetric proof system
-     (terms in 3.2 (s4)).
+**Read:** pp. 19:6–19:11, full text.
+
+*The same.*
+- Two parity objects are defined over all decompositions, with no decomposition chosen.
+  PSS Definition 4: $\mu_M$ is the set of the objects $\mu_{N,w}$ over all
+  $N\uplus\{w\}=M$, and each $\mu_{N,w}$ pairs the pair of objects of $N$ with the pair of the added vertex
+  ($\{\langle\mu_N,\tau_w\rangle,\langle\tilde\mu_N,\tilde\tau_w\rangle\}$).
+  - A-04's block point $\mathrm{pt}_{S,j}=\{x_i:i\in D(S)\}$, with
+    $x_i=\{\{a,b\},\{\bar a,\bar b\}\}$, is this device. Halves play the role of
+    $(N,\{w\})$.
+- Results that do not depend on the decomposition are computed through all
+  decompositions at once (PSS p. 19:11). A-04's entry
+  $\nu_C=\mathrm{TheUnique}\{\nu^{(i)}_C\}$ is this device, made explicit by TheUnique.
+- The entry as the set of all combinations of the right parity.
+  - PSS §6: $\mu_M$ is the set of sets of $\tau_v,\tilde\tau_v$ with an even number of
+    $\tilde\tau_v$ (p. 19:11).
+  - A-04 Lemma B: $\nu_C$ is the set of all tuples of block points of the right value.
+- The proofs are by induction on the index set (PSS Lemma 10; A-04 Lemmas A and B).
+
+*Different.*
+- **Index family.**
+  - PSS: the sets $M$ between consecutive unions of colour classes (Definition 3, which
+    needs a preorder), or all subsets of $V$ (§6). Neither is closed under
+    $\mathrm{Aut}(Q_n)$ with polynomial size.
+  - A-04: the $3^n$ subcubes of $Q_n$, a family closed under $\mathrm{Aut}(Q_n)$.
+- **Decomposition.**
+  - PSS splits off one vertex, $M=N\uplus\{w\}$, an asymmetric split. It uses ordered
+    pairs $\langle\mu_N,\tau_w\rangle$.
+  - A-04 splits a subcube into two halves along a direction, a symmetric split. It uses
+    unordered pairs.
+- **What is combined.**
+  - PSS combines vertex-gadget objects $\tau_v$ (neighbourhoods with a parity bit,
+    Definition 2).
+  - A-04's block points combine edge atoms $e^0,e^1$ of a block of parallel edges. Its
+    entries combine one block point per outside direction. Its leaves are the gadget
+    neighbourhoods $\tau^t_v$, as in DRR.
+- **Cuts.**
+  - PSS labels the edges of each cut $(N,\{v\})$ during the construction. The map
+    $B_{v,N}$ is applied through all gadget vertices $v^X$ at once (Lemma 7, p. 19:9;
+    Definition 8). The parity is read off a set over $\{0,1\}$ (Definition 12,
+    Lemma 13, p. 19:10).
+  - A-04 never labels. The boundary of a subcube stays over atoms, grouped into at most
+    $n$ blocks with two point objects each. The halves of a split share one block, and
+    the join is an equality test on its point. The read-out is $\nu_V\neq\emptyset$.
+  - A-04 part 3.1, Proposition 3.1 (derived, audited as a statement about orbits)
+    explains why the PSS labelling does not transfer to halving splits. A labelling of a
+    halving cut of a $d$-subcube has orbit at least $2^{2^{d-1}-1}$.
+
+*Can (s3) be obtained from the PSS theorems by a short argument? I see none (derived).*
+- PSS Theorem 1 needs a preorder with classes of size at most $\log|V|$. For $Q_n$ no
+  such preorder is CPT-definable (2401.07147, Corollary 3).
+- PSS Theorem 15 needs maximal degree $\ge|V|/k$. $Q_n$ has degree $n=\log_2|V|$.
+- PSS Definition 4 with the subcube family is not defined: subcubes are not closed under
+  removing one vertex, and a halving cut has no single gadget that labels it.
+- So the note of A-04 should cite PSS Definition 4 and p. 19:11 for the device. It should
+  not present the scheme as an instance of a PSS theorem.
+
+### 2. DRR 2008 (ordered base graphs)
+
+One nested object is built along a linear order of the vertices, and read out by
+substitution along that order (PSS p. 19:7 restates it; A-01). (s3) uses no order.
+
+### 3. Pago, arXiv 2107.03778v1, Theorem 5.4, in a withdrawn preprint (2.2)
+
+Recursion along a supplied or CPT-definable tree XOR circuit over the vertices. A
+subcube recursion with one fixed split per node is such a tree, but it uses one split
+per node, which (s3) avoids. The first audit sketches (derived, not audited, not checked
+here) that such trees have orbit at least $n!/2^n$ under $\mathrm{Aut}(Q_n)$. Because
+the preprint is withdrawn and its upper bound is not restated later, this is recorded
+for completeness only.
+
+### 4. Pago 2023, pp. 47–48: the halved-hypercube circuit
+
+A fully symmetric XOR DAG in which inputs cancel. (s3) is also a DAG of orbit 1 under
+$\mathrm{Sym}_n$, but its multi-path node is a set over all splits whose members agree,
+not an XOR gate.
+- The first audit of A-04 states that the block points of even dimension $d\ge2$ fail
+  Definition 17(1) of 2302.05426, and fail condition 2 of Definition 3.7 of 2107.03778v1.
+- I read both definitions (2.2, 2.3). I did not re-derive their application.
+
+### 5. Flip-symmetric parity objects
+
+Both are symmetric under flips only. (s3) is symmetric under flips and $\mathrm{Sym}_n$.
+- Rossman 1806.04831: invariant formulas over labelled inputs, fixed disjoint blocks.
+- Dawar, Grädel, Kullmann, Pago 2504.16820: IPS refutations symmetric under flips.
+
+### 6. Proof systems with symmetry for Tseitin formulas over hypercubes or grids
+
+- Schweitzer, Seebach 2021: no "cube" in the text.
+- Gaevoy 2026 (MFCS 2026, LIPIcs 97): small symmetries, Tseitin formulas, no hypercube.
+- No source found on Tseitin formulas over hypercubes in a symmetric proof system, after
+  a search under `abs:Tseitin AND abs:"hypercube"` (arXiv) and "Tseitin formulas
+  hypercube graph symmetric proof system resolution symmetry rule lower bound" (web).
+
+### 7. Lichter, Schweitzer, Corollary 64
+
+Not a construction of (s3)'s kind. It decides the query in the stronger logic CPT+WSC
+by witnessed choice and canonisation. For hypercubes it applies if the derived argument
+of 2.9 is right.
 
 ## 6. What an expert should be asked, if the owner decides to ask one
 
-Questions, in order:
-1. Is a CPT algorithm for the CFI query over unordered hypercubes known, in print or in
-   circulation? Is the construction of A-04 part 3.2 known under another name: subcube
-   recursion, consensus over all splits, equality join on a shared edge block?
-2. Is the A-04 program CFI-symmetric in the sense of Definition 8.2.4 of the
-   dissertation? That definition contains the clause "this set $\mu$ is necessary",
-   which its text calls "not very precise". If the program is not CFI-symmetric, does it
-   contradict the speculation on p. 149?
-3. Does the program fall under the "symmetric basis" theorems (2023, Theorems 32 and 33;
-   dissertation 8.6)? If it does, the circuits of Theorem 8.6.2 exist for hypercubes.
-   How do they escape Theorem 68?
-4. Is the A-04 subcube recursion a CPT-definable instance of the tree circuits of
-   2107.03778 Theorem 5.4? Or is it a new kind of input-free auxiliary structure?
-5. Does the construction extend to other base graphs with a symmetric recursive
-   decomposition, such as Hamming graphs, products, or Cayley graphs of
-   $\mathbb{Z}_2^n$ with other generating sets? Would that change the status of the
-   CFI query as a candidate to separate CPT from P?
+Asked in this order.
 
-Who has written on exactly this, as authors of the cited papers:
-- Benedikt Pago: arXiv 2401.07147, 2107.03778 and 2302.05426, the dissertation, the
-  ESSLLI 2025 lectures.
-- Anuj Dawar: with Pago, SIGLOG News 2024; with Richerby and Rossman, DRR 2008.
-- Erich Grädel: referee of the dissertation; co-author of 2504.16820.
-- Wied Pakusa, Svenja Schalthöfer and Erkal Selman: CSL 2016 / TOCL 2018.
-- Benjamin Rossman: DRR 2008; 1806.04831.
-- Moritz Lichter and Pascal Schweitzer: CPT+WSC and the CFI query.
+1. **Correctness.**
+   - Is the program of A-04 part 3.2 correct?
+   - Does it run within the step and object bounds of CPT without counting, including
+     the preprocessing of part 5 on the uncoloured CFI graph?
+2. **Consistency with lower bounds.** Is there a known lower bound that it would
+   contradict?
+   - For example 2302.05426, Theorems 67 and 68.
+   - Or the support lower bound of DRR 2008, as used in dissertation Theorem 6.2.7.
+3. **Known or not.** Is this program, or a CPT algorithm for the CFI query over unordered
+   hypercubes, known to the expert, in print or not?
+4. **The PSS device.**
+   - Is the use of the set over all decompositions (PSS 2016, Definition 4 and p. 19:11)
+     with subcubes, unlabelled edge blocks and an equality join a known variant?
+   - Is it covered by an argument the expert knows?
+5. **The withdrawn preprint.** arXiv 2107.03778 was withdrawn on 8 Feb 2023, with the
+   comment "replaced with a substantially improved and augmented version". Is its
+   tree-circuit upper bound (v1, Theorem 5.4) still held to be correct? Where, if
+   anywhere, is it stated now?
+6. **Class membership.**
+   - Is the A-04 program CFI-symmetric in the sense of dissertation Definition 8.2.4,
+     given its "necessary" clause?
+   - If it is not, does it bear on the speculation of dissertation p. 149?
+   - Does it have the symmetric basis property of 2302.05426, Theorems 32 and 33?
+7. **CPT+WSC.** Do hypercubes satisfy the hypothesis of Lichter, Schweitzer,
+   Corollary 64, so that CPT+WSC already defines the query?
+
+**Who has written on exactly this**, as authors of the cited sources:
+- Benedikt Pago: 2401.07147, 2302.05426, the withdrawn 2107.03778, the dissertation,
+  ESSLLI 2025.
+- Anuj Dawar: SIGLOG 2024; DRR 2008.
+- Wied Pakusa, Svenja Schalthöfer, Erkal Selman: CSL 2016. Pakusa is also credited with
+  proposing hypercubes (dissertation p. 29).
+- Moritz Lichter and Pascal Schweitzer: CPT+WSC.
+- Benjamin Rossman: DRR 2008.
+- Matthew Liston: the Zenodo deposit that mentions an unreleased hypercube result.
+
+Any contact is the owner's decision.
 
 ## 7. Not opened, or not verified
 
-**Not opened:**
-- Pakusa, dissertation, RWTH 2015: the file
-  `sources/pdf/Pakusa-2015-PhD-thesis-linear-equation-systems-RWTH-publications-567588.pdf`
-  is not a PDF. It is a 248-byte HTML bot-check page. The thesis was not searched.
-- Pakusa, Schalthöfer, Selman, TOCL 2018, the journal version: not attempted.
-- Schalthöfer, dissertation, RWTH 2019/2020 (publications.rwth-aachen.de record 780280):
-  the server returned a bot check, which I did not pass.
-- Grädel and Grohe, "Is Polynomial Time Choiceless?", Fields of Logic and Computation
-  II, LNCS 9300, 2015: not attempted.
-- The ACM Digital Library page of the SIGLOG survey: not needed, because the issue is
-  open on siglog.org.
+**Not opened.**
+- Pakusa's thesis, RWTH 2015: the local file is a 248-byte HTML bot-check page.
+- Schalthöfer's thesis, doi 10.18154/RWTH-2020-00549: RWTH bot check. By the first
+  audit, its Chapter 5 contains the PSS results, so the device of 5.1 is likely there too.
+- Lichter's thesis, TU Darmstadt 2023, doi 10.26083/tuprints-00024244: not attempted.
+- PSS, TOCL 2018: not attempted.
+- Grädel, Grohe 2015 (doi 10.1007/978-3-319-23534-9_11): not attempted.
+- The journal version of Lichter, Schweitzer (doi 10.1145/3648104): not attempted.
+- The "Hypercube referee" record cited by the Liston deposit: not in the deposit.
 
-**Search limits:**
-- Google Scholar citation lists: not used.
-- The Semantic Scholar citing lists may be incomplete. That for 2107.03778 came back
-  empty.
-- arXiv was searched by metadata only, not full text.
+**Not used.** Google Scholar and dblp.
 
-**Not verified:**
-- That the A-04 block points fail Definition 17(1) and smoothness. I read the
-  definitions; the application is the auditors' and the builder's (check 7).
-- Whether hypercubes satisfy the hypothesis of Lichter and Schweitzer, Corollary 64.
-- Rossman 1806.04831 and He, Rossman 2211.15520 are cited from the abstracts only.
-- The dissertation has no resolved identifier (rule 5). It is cited by its URL and its
-  title page.
+**Not verified.**
+- The derived argument of 2.9 (hypercubes and CPT-distinguishable orbits), and that
+  Lemma 63 applies to uncoloured hypercube CFI graphs.
+- The "no short argument from PSS" in 5.1 is my reading, not audited.
+- The first audit's orbit remark on subcube trees.
+- That the RWTH record 964180 serves the same file as `logic.rwth-aachen.de/pub/pago/diss.pdf`.
+
+## 8. Changes after the first audit
+
+- **D1.** 2107.03778 recorded as withdrawn (8 Feb 2023, stated comment "replaced with a
+  substantially improved and augmented version"). It is removed as nearest source and as
+  a positive result. What survives in 2302.05426 and the dissertation is given with pages
+  (2.2).
+- **D2.** Dissertation p. 97 conjecture of hardness for CPT, without class restriction,
+  added beside the p. 25 conjecture for CFI-symmetric algorithms. Pp. 28 and 113 added.
+  2.4 and 4 (s2) restated.
+- **D3.** PSS 2016 Definition 4 (p. 19:8) and §6 p. 19:11 read in full text. They are
+  listed as "found in" for the device of (s3), with an exact comparison (5.1) and the
+  question of a short derivation.
+- **D4.** Dissertation identifier: doi 10.18154/RWTH-2023-08153, resolved through
+  DataCite.
+- **D5.** SIGLOG pages corrected: "only technique known so far" on printed p. 55;
+  Section 7 on printed p. 56. The read depth now covers printed pp. 52–56.
+- **D6.** 2107.03778 p. 12 hypercube remark added. Definition 3.7 now states its first
+  clause.
+- **D7.** The word "new" removed from the expert questions. Every "no source found" now
+  names its terms and places.
+- **D8.** Expert questions redrafted: correctness first, then lower bounds, then known
+  or not, the PSS device, the withdrawal, class membership, CPT+WSC.
+- **D9.** Rossman 1806.04831 now read on pp. 1 and 3 in full text, and quoted from p. 3.
+  §2.3 is still unread.
+- **D10.** Zenodo, OpenAlex (metadata and full text) and DataCite searched. The Liston
+  deposit and the OpenAI preprint were read and reported (2.8). The theses of Lichter and
+  Schalthöfer are named with DOIs as not opened.
