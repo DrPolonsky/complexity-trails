@@ -1,0 +1,14 @@
+A-02_pss_counts.py, run 2026-12-07 02:04 EST, python3 3.15.2, seed 20261207
+Legend: *fail = number of instances or entries where the stated formula failed; gt_ci = entries with |mu_M| > |C_i| for some i with M in M_i (the first run's false bound).
+inst                                                       80
+famfail                                                    0
+decfail                                                    0
+objfail                                                    0
+sizetests                                                  648
+sizefail                                                   0
+prefixtests                                                195
+singletests                                                189
+singlefail                                                 0
+gt_ci                                                      65
+one edge, one class {0,1}, T empty: tau_0 == tau_1: True ; |mu_{0,1}| = 1 (formula |M cap C_t| = 2)
+one edge, one class {0,1}, T = {0}: tau_0 == tau_1: False ; tau_0 == taut_1: True ; |mu_{0,1}| = 1

@@ -1,0 +1,17 @@
+audit A-07: independent run of the program text (note part 4)
+n N parity steps formula clashes unique_fail preproc_vs_coords output_ok agree_A04aud active active/N^2 trace_ok
+3 56 0 31 31 0 0 ok True True 482 0.1537 True
+3 56 0 31 31 0 0 ok True True 482 0.1537 True
+3 56 0 31 31 0 0 ok True True 482 0.1537 True
+3 56 1 31 31 0 0 ok True True 488 0.1556 True
+3 56 1 31 31 0 0 ok True True 488 0.1556 True
+3 56 1 31 31 0 0 ok True True 488 0.1556 True
+4 192 0 37 37 0 0 ok True True 2250 0.061 True
+4 192 0 37 37 0 0 ok True True 2250 0.061 True
+4 192 1 37 37 0 0 ok True True 2258 0.0613 True
+4 192 1 37 37 0 0 ok True True 2258 0.0613 True
+5 672 0 42 42 0 0 ok True True 10092 0.0223 True
+5 672 1 42 42 0 0 ok True True 10102 0.0224 True
+6 2432 0 48 48 0 0 ok True True 44400 0.0075 True
+6 2432 1 48 48 0 0 ok True True 44412 0.0075 True
+python3 -I checks/audit_A-07_program_rerun.py 3 4 5 6  37.74s user 0.16s system 98% cpu 38.412 total

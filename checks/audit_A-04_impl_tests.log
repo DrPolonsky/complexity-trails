@@ -1,0 +1,68 @@
+A-04 audit, independent implementation. seed 20261207
+n=2 t=[0, 0, 0, 0]: procedure stops: preprocessing: CFI graph not bipartite between edge atoms and gadget vertices
+n=2 t=[0, 0, 0, 0]: degree set of the CFI graph [2] (edge atoms and gadget vertices both degree 2)
+n=2 t=[1, 0, 0, 0]: procedure stops: preprocessing: CFI graph not bipartite between edge atoms and gadget vertices
+n=2 t=[1, 0, 0, 0]: degree set of the CFI graph [2] (edge atoms and gadget vertices both degree 2)
+n=3 correctness: 256/256 charges correct (all), 0.2s
+n=4 correctness: 16/16 charges correct (random, both parities), 0.1s
+n=5 correctness: 8/8 charges correct (random, both parities), 0.3s
+n=6 correctness: 4/4 charges correct (random, both parities), 1.4s
+n=7 correctness: 2/2 charges correct (random, both parities), 7.4s
+
+growth table: n, N, |built|, |tc(built)| (distinct objects incl. atoms), sum of |x| over built, max |x|, max |tc(nu_C)|, |tc|/N
+n=3 par=0 renaming test: family equal to image: True; output True/True
+n=3 par=0 renaming test: family equal to image: True; output True/True
+n=3 par=0 automorphism test: phi preserves R: True; family closed under phi: True
+n=3 par=0 automorphism test: phi preserves R: True; family closed under phi: True
+n=3 par=0 automorphism test: phi preserves R: True; family closed under phi: True
+GROWTH n=3 N=56 |built|=331 |tc|=415 sum|x|=769 max|x|=12 max|tc(nu_facet)|=49 |tc|/N=7.41
+n=3 par=1 renaming test: family equal to image: True; output False/False
+n=3 par=1 renaming test: family equal to image: True; output False/False
+n=3 par=1 automorphism test: phi preserves R: True; family closed under phi: True
+n=3 par=1 automorphism test: phi preserves R: True; family closed under phi: True
+n=3 par=1 automorphism test: phi preserves R: True; family closed under phi: True
+n=3 degeneracy: outputs True/False; block points identical: True; entries differ at 8 subcubes, subcubes containing w: 8, sets equal: True; lowest dimension where they differ: 0
+n=4 par=0 renaming test: family equal to image: True; output True/True
+n=4 par=0 renaming test: family equal to image: True; output True/True
+n=4 par=0 automorphism test: phi preserves R: True; family closed under phi: True
+n=4 par=0 automorphism test: phi preserves R: True; family closed under phi: True
+n=4 par=0 automorphism test: phi preserves R: True; family closed under phi: True
+GROWTH n=4 N=192 |built|=1663 |tc|=2335 sum|x|=4617 max|x|=32 max|tc(nu_facet)|=208 |tc|/N=12.16
+n=4 par=1 renaming test: family equal to image: True; output False/False
+n=4 par=1 renaming test: family equal to image: True; output False/False
+n=4 par=1 automorphism test: phi preserves R: True; family closed under phi: True
+n=4 par=1 automorphism test: phi preserves R: True; family closed under phi: True
+n=4 par=1 automorphism test: phi preserves R: True; family closed under phi: True
+n=4 degeneracy: outputs True/False; block points identical: True; entries differ at 16 subcubes, subcubes containing w: 16, sets equal: True; lowest dimension where they differ: 0
+n=5 par=0 renaming test: family equal to image: True; output True/True
+n=5 par=0 renaming test: family equal to image: True; output True/True
+n=5 par=0 automorphism test: phi preserves R: True; family closed under phi: True
+n=5 par=0 automorphism test: phi preserves R: True; family closed under phi: True
+n=5 par=0 automorphism test: phi preserves R: True; family closed under phi: True
+GROWTH n=5 N=672 |built|=7803 |tc|=12363 sum|x|=25117 max|x|=80 max|tc(nu_facet)|=799 |tc|/N=18.40
+n=5 par=1 renaming test: family equal to image: True; output False/False
+n=5 par=1 renaming test: family equal to image: True; output False/False
+n=5 par=1 automorphism test: phi preserves R: True; family closed under phi: True
+n=5 par=1 automorphism test: phi preserves R: True; family closed under phi: True
+n=5 par=1 automorphism test: phi preserves R: True; family closed under phi: True
+n=5 degeneracy: outputs True/False; block points identical: True; entries differ at 32 subcubes, subcubes containing w: 32, sets equal: True; lowest dimension where they differ: 0
+n=6 par=0 renaming test: family equal to image: True; output True/True
+n=6 par=0 automorphism test: phi preserves R: True; family closed under phi: True
+n=6 par=0 automorphism test: phi preserves R: True; family closed under phi: True
+GROWTH n=6 N=2432 |built|=34893 |tc|=61389 sum|x|=128501 max|x|=192 max|tc(nu_facet)|=2902 |tc|/N=25.24
+n=6 par=1 renaming test: family equal to image: True; output False/False
+n=6 par=1 automorphism test: phi preserves R: True; family closed under phi: True
+n=6 par=1 automorphism test: phi preserves R: True; family closed under phi: True
+n=6 degeneracy: outputs True/False; block points identical: True; entries differ at 64 subcubes, subcubes containing w: 64, sets equal: True; lowest dimension where they differ: 0
+n=7 par=0 renaming test: family equal to image: True; output True/True
+n=7 par=0 automorphism test: phi preserves R: True; family closed under phi: True
+n=7 par=0 automorphism test: phi preserves R: True; family closed under phi: True
+GROWTH n=7 N=9088 |built|=151199 |tc|=288623 sum|x|=633745 max|x|=448 max|tc(nu_facet)|=10189 |tc|/N=31.76
+n=7 par=1 renaming test: family equal to image: True; output False/False
+n=7 par=1 automorphism test: phi preserves R: True; family closed under phi: True
+n=7 par=1 automorphism test: phi preserves R: True; family closed under phi: True
+n=7 degeneracy: outputs True/False; block points identical: True; entries differ at 128 subcubes, subcubes containing w: 128, sets equal: True; lowest dimension where they differ: 0
+NEGATIVE CONTROL n=3 (one split chosen by iteration order): output True; family closed under 5 random automorphisms: [False, False, False, False, False]
+NEGATIVE CONTROL n=4 (one split chosen by iteration order): output True; family closed under 5 random automorphisms: [True, False, False, False, False]
+total time 124.1s
+timeout 1200 python3 -I checks/audit_A-04_impl_tests.py 7  123.54s user 0.46s system 99% cpu 2:04.28 total

@@ -1,0 +1,14 @@
+P2           n= 2 m= 1 T tested=  4 |TC(mu_n)|=    9 (note's bound sum 2^deg*deg+n = 6)  failures=0 
+P4           n= 4 m= 3 T tested= 16 |TC(mu_n)|=   41 (note's bound sum 2^deg*deg+n = 24)  failures=0 
+K1,3         n= 4 m= 3 T tested= 16 |TC(mu_n)|=   43 (note's bound sum 2^deg*deg+n = 34)  failures=0 
+C4           n= 4 m= 4 T tested= 16 |TC(mu_n)|=   47 (note's bound sum 2^deg*deg+n = 36)  failures=0 
+K4           n= 4 m= 6 T tested= 16 |TC(mu_n)|=   67 (note's bound sum 2^deg*deg+n = 100)  failures=0 
+2tri+bridge  n= 6 m= 7 T tested= 64 |TC(mu_n)|=   85 (note's bound sum 2^deg*deg+n = 86)  failures=0 
+K5           n= 5 m=10 T tested= 32 |TC(mu_n)|=  131 (note's bound sum 2^deg*deg+n = 325)  failures=0 
+K2,3         n= 5 m= 6 T tested= 32 |TC(mu_n)|=   71 (note's bound sum 2^deg*deg+n = 77)  failures=0 
+Q3           n= 8 m=12 T tested= 12 |TC(mu_n)|=  143 (note's bound sum 2^deg*deg+n = 200)  failures=0 
+Petersen     n=10 m=15 T tested= 12 |TC(mu_n)|=  181 (note's bound sum 2^deg*deg+n = 250)  failures=0 
+rand0        n= 6 m= 8 T tested= 64 |TC(mu_n)|=  113 (note's bound sum 2^deg*deg+n = 232)  failures=0 
+rand1        n= 7 m=10 T tested= 12 |TC(mu_n)|=  135 (note's bound sum 2^deg*deg+n = 263)  failures=0 
+rand2        n= 8 m=12 T tested= 12 |TC(mu_n)|=  163 (note's bound sum 2^deg*deg+n = 328)  failures=0 
+TOTAL failures: 0
