@@ -1,0 +1,27 @@
+A1 L=2, total charge 0: |A_b| = 55404, Lemma 4 formula = 55404
+A1 L=2, total charge 1: |A_b| = 55404, Lemma 4 formula = 55404
+A2 associativity and formula (7): 7200 random checks, 0 failures
+A3 z -> z + k maps A_b onto A_(b + dk) and preserves Z_delta and the blocks: 6 random k (charges 0 and 1), 0 failures
+A3' the unit charge at (0,0,0) moves to each of the 8 vertices by some k: 8/8
+A4 L=2: |V|=8, |E|=12, rank d = 7, dim coker d = 1
+A4 L=3: |V|=27, |E|=54, rank d = 26, dim coker d = 1
+A4 L=4: |V|=64, |E|=144, rank d = 63, dim coker d = 1
+A5 Lemma 6, three random (a, k), k in ker d: blocks of both structures mapped onto themselves and Z_delta preserved: 0 failures
+A6 the A_(b^0) solution of Prop. 5 satisfies all equations (4): 0 failures
+B Bodirsky-Rydval-2020-temporal-CSP-descri... | /all known decision/ | PDF pages [2] | numbers at page head/foot [['2', '2', '5']]
+B Bodirsky-Rydval-2020-temporal-CSP-descri... | /unclear whether there exists an FP-reduction/ | PDF pages [4] | numbers at page head/foot [['4']]
+B Bodirsky-Rydval-2020-temporal-CSP-descri... | /which have at most one solution/ | PDF pages [4] | numbers at page head/foot [['4']]
+B Pakusa-2015-PhD-thesis-linear-equation-s... | /most of the known examples which separate FPC from Ptime/ | PDF pages [77] | numbers at page head/foot [['4', '69']]
+B Pakusa-2015-PhD-thesis-linear-equation-s... | /most of the known examples which separate FPR and FPC/ | PDF pages [81] | numbers at page head/foot [['73']]
+B Pakusa-2015-PhD-thesis-linear-equation-s... | /very interesting to prove a separation/ | PDF pages [75] | numbers at page head/foot [['67']]
+B OpenAI-2026-CPT-with-counting-does-not-c... | /is not definable in\s+full choiceless/ | PDF pages [3] | numbers at page head/foot [['3']]
+B OpenAI-2026-CPT-with-counting-does-not-c... | /Proposition 5\./ | PDF pages [9] | numbers at page head/foot [['9']]
+B OpenAI-2026-CPT-with-counting-does-not-c... | /Lemma 6\./ | PDF pages [11, 15] | numbers at page head/foot [['11'], ['3', '15']]
+B OpenAI-2026-CPT-with-counting-does-not-c... | /charge discrepancy can be moved/ | PDF pages [6] | numbers at page head/foot [['6']]
+B OpenAI-2026-witnessed-symmetric-choice-s... | /Theorem 1\.1\./ | PDF pages [2, 6, 44] | numbers at page head/foot [['2'], ['6'], ['13', '44']]
+B OpenAI-2026-witnessed-symmetric-choice-s... | /respectively 0/ | PDF pages [8] | numbers at page head/foot [['1', '2', '8']]
+B Liston-2026-CPT-max-degree-three-towers.... | /There has been no human refereeing/ | PDF pages [1] | numbers at page head/foot [['1', '1']]
+B Liston-2026-CPT-max-degree-three-towers.... | /Theorem 7 \(\[D1/ | PDF pages [11] | numbers at page head/foot [['11']]
+B Liston-2026-CPT-max-degree-three-towers.... | /total charges 0 and 1/ | PDF pages [14] | numbers at page head/foot [['14']]
+B Pago-2021-choiceless-computation-symmetr... | /cannot compute a preorder/ | PDF pages [1] | numbers at page head/foot [[]]
+B Pago-2021-choiceless-computation-symmetr... | /10\.4230/LIPIcs\.CSL\.2021\.33/ | PDF pages [1] | numbers at page head/foot [[]]
