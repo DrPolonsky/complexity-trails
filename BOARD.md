@@ -10,7 +10,7 @@ Every hand-in goes to `ledger/` in the format of `ledger/README.md`.
 
 | ID | Issue | The hand-in must contain | Needs | Status |
 | --- | --- | --- | --- | --- |
-| T-01 | Audit Lemma 4.2 of Gurevich and Shelah 1996 from the full text (arXiv math/9411236) | Statement sheet for Defs 2.1.1, 2.3.1, 4.1 to 4.5, Lemmas 4.1, 4.2, 4.5, Thms 3.1, 4.1; a verdict on step 4 of Proposition U | | audited-fail (1); reopen with the defects of `2026-12-07-T-01-auditor-1.md` |
+| T-01 | Audit Lemma 4.2 of Gurevich and Shelah 1996 from the full text (arXiv math/9411236) | Statement sheet for Defs 2.1.1, 2.3.1, 4.1 to 4.5, Lemmas 4.1, 4.2, 4.5, Thms 3.1, 4.1; a verdict on step 4 of Proposition U | | audited-fail (1); rework running (run 17), defects in `2026-12-07-T-01-auditor-1.md` |
 | T-02 | Write Proposition U in full | Definitions, the feet-system as an interpretation with its dimension and variable count, the self-reduction, the proof, the exact relation of $k$ to meagerness | T-01 | open |
 | T-03 | Audit T-02 | Verdict with reasons; a recomputation with independent code | T-02 | open |
 | T-04 | The twist note | Classification of CFI graphs and the cohomological form, both with proofs; local triviality; comparison with the 1992 paper read in full; Q9 | | running |
@@ -21,9 +21,9 @@ Every hand-in goes to `ledger/` in the format of `ledger/README.md`.
 
 | ID | Issue | The hand-in must contain | Needs | Status |
 | --- | --- | --- | --- | --- |
-| H-01 | Read Pago 2023 in full | Statement sheet: Defs 6, 8, 9, 17, 19; Thms 1, 2, 31, 67, 75; the open questions with their dependencies | | handed-in |
-| H-02 | Subgroups of small index in the symmetric and hyperoctahedral groups | Precise statements with sources; what a polynomial orbit allows over $Q_n$ | H-01 | open |
-| H-03 | Computation over small hypercubes | For $n\le 5$: orbits of vectors of the edge space, invariant subspaces, fan-in dimension of symmetric XOR-circuits; script and log in `checks/` | H-01 | open |
+| H-01 | Read Pago 2023 in full | Statement sheet: Defs 6, 8, 9, 17, 19; Thms 1, 2, 31, 67, 75; the open questions with their dependencies | | audited-pass (six minor defects; corrections in run 18) |
+| H-02 | Subgroups of small index in the symmetric and hyperoctahedral groups | Precise statements with sources; what a polynomial orbit allows over $Q_n$ | H-01 | running |
+| H-03 | Computation over small hypercubes | For $n\le 5$: orbits of vectors of the edge space, invariant subspaces, fan-in dimension of symmetric XOR-circuits; script and log in `checks/` | H-01 | running |
 | H-04 | Rank the open questions | A proposal for gate 1 with reasons | H-01 to H-03 | open |
 
 ## Team A: algorithms
@@ -31,7 +31,7 @@ Every hand-in goes to `ledger/` in the format of `ledger/README.md`.
 | ID | Issue | The hand-in must contain | Needs | Status |
 | --- | --- | --- | --- | --- |
 | A-01 | Read Dawar, Richerby, Rossman 2008 in full | The algorithm restated as a computation of the class by flip-invariant sets; where the order is used | | handed-in |
-| A-02 | Read Pakusa, Schalthöfer, Selman 2018 and Abu Zaid and others 2014 | What a preorder with small classes pays for; the view by dynamic programming over subsets | | running |
+| A-02 | Read Pakusa, Schalthöfer, Selman 2018 and Abu Zaid and others 2014 | What a preorder with small classes pays for; the view by dynamic programming over subsets | | handed-in |
 | A-03 | Unique-solution systems without an order | A choiceless algorithm, or the reason the known methods fail (Q3) | A-02, T-02 | open |
 | A-04 | CFI over hypercubes by dynamic programming over subsets of directions | An algorithm, or an obstruction | A-01, H-01 | open |
 
@@ -98,14 +98,22 @@ Builder, scout, formalizer and auditor runs count. Hand-ins are in `ledger/`.
 | 3 | A-01 | scout | `2026-12-07-A-01-scout-1.md` | sourced (preprint), part 3 derived; audit pending |
 | 4 | Z-01 | scout | `2026-12-07-Z-01-scout-1.md` | partial; audit pending |
 | 5 | T-01 | auditor | `2026-12-07-T-01-auditor-1.md` | fail: a hypothesis of Thm 1.1 dropped; "$k$-meager 2-multipede" not defined in the paper, a fifth change to step 4 needed |
-| 6 | H-01 | auditor | | running |
+| 6 | H-01 | auditor | `2026-12-07-H-01-auditor-1.md` | pass, six minor defects |
 | 7 | A-01 | auditor | | running |
 | 8 | Z-01 | auditor | | running |
 | 9 | T-04 | builder | | running |
 | 10 | T-05 | scout | | running |
-| 11 | A-02 | scout | | running |
+| 11 | A-02 | scout | `2026-12-07-A-02-scout-1.md` | sourced (conference version and an authors' copy), part 4 derived; audit pending |
 | 12 | S-01 | builder | | running |
 | 13 | S-02 | scout | | running |
 | 14 | S-05 | builder | | running |
 | 15 | L-01 | formalizer | `2026-12-07-L-01-formalizer-1.md` | checked (build); audit pending |
-| 16 | L-01 | auditor | | stopped by the chair after two minutes (window at 98 percent); to resume after the 01:40 reset |
+| 16 | L-01 | auditor | | stopped by the chair at 01:10 to save the window; resumed 01:42 |
+| 17 | T-01 | scout, second run | | rework after the failed audit; running |
+| 18 | H-01 | scout, second run | | corrections after the passed audit; running |
+| 19 | H-02 | scout | | running |
+| 20 | H-03 | builder | | running |
+| 21 | A-02 | auditor | | running |
+
+Runs 7 to 10, 12 to 14 were cut off by the five-hour usage window at about 01:12 and
+resumed from their saved state at 01:42.
