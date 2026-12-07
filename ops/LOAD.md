@@ -1,4 +1,4 @@
-profile: burst
+profile: standard
 
 # Load
 
@@ -68,6 +68,18 @@ number here.
 - **Gates (owner, about 01:12):** at a gate the chair writes the gate file,
   checkpoints and pushes, and stops only the gated lines. The other lines keep
   running while the owner decides.
+
+### Owner's change of 7 Dec 2026, about 11:40 EST
+
+- The first line now reads `standard`: Team T and two others in rotation, about 9
+  runs a day, up to 4 agents at once.
+- The chair applies it from the window reset at 11:40. The four runs that the window
+  cut off at about 07:55 are resumed first (the rework of H-04, the rework of A-07,
+  the second audit of A-08, the statement review of L-06). The teams in rotation are
+  H and A until gate 1 is prepared, with Team T's open issue T-06 next.
+- **Measured over two windows:** a five-hour window carried about 35 runs the first
+  time and about 30 run-equivalents the second (reworks and resumed runs counted as
+  parts), the chair included. Plan on 3 to 3.5 percent of a window per run.
 
 ### Second reading, about 01:12 EST
 

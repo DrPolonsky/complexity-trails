@@ -114,6 +114,10 @@ The first four runs are T-01, H-01, A-01 and Z-01.
 - **Window exhausted, 7 Dec, about 02:14.** Runs 43 to 51 and the audits 37 and 42
   were in flight and are cut off; each resumes from its saved state after the reset
   at about 06:40. See checkpoint 1.
+- **Profile standard from 7 Dec, 11:40** (the owner's edit of `ops/LOAD.md`). The
+  window ran out again at about 07:55; runs 70 to 73 were cut off and are resumed
+  first. Up to 4 agents at once, about 9 runs a day. In rotation: H and A until
+  gate 1 is prepared, then T-06. Everything listed as held stays held.
 - **Ruling on partial credit.** When an audit fails a hand-in but confirms some of
   its statements, no status changes yet. The confirmed statements take their status
   when the reworked hand-in passes.
