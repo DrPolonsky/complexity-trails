@@ -1,0 +1,21 @@
+Y1: Lemma S on non-split presentations; squarefree case via F_p ranks
+   CRT maps are isomorphisms: True
+   solvability, |ker|, |coker| over G = those of the cyclic coordinates: 875/875
+   squarefree exponent (Z6, Z10, Z30, Z2xZ6): G-solvability = rank test on F_p coordinates: 500/500
+Y2: row test over Z_{p^e} by rk_p(A mod p) (Lemma A and Nakayama)
+   ker trivial iff rk = |J|, coker trivial iff rk = |I|: 19831/19831
+Y3: the embedding iota: Z_{p^e} -> Z_{p^e} + H (section 4.9, 'Only if')
+   solvability equal, |ker| and |coker| multiply by the H-part: 640/640; row-3 sources 258, all mapped to row 3
+Y4: Pakusa's system and T_p over Z_{p^k} (Proposition O; new cell 3.2 R3)
+   K3, F_2 -> Z_4: |ker_Fp| = 8 (p^|E| = 8), coker_Fp > 1: True; |ker T_p| = 8, coker T_p > 1: True; solvable iff z = sum d: True
+   K3, F_2 -> Z_8: |ker_Fp| = 8 (p^|E| = 8), coker_Fp > 1: True; |ker T_p| = 8, coker T_p > 1: True; solvable iff z = sum d: True
+   K3, F_3 -> Z_9: |ker_Fp| = 27 (p^|E| = 27), coker_Fp > 1: True; |ker T_p| = 27, coker T_p > 1: True; solvable iff z = sum d: True
+   C4, F_2 -> Z_4: |ker_Fp| = 16 (p^|E| = 16), coker_Fp > 1: True; |ker T_p| = 16, coker T_p > 1: True; solvable iff z = sum d: True
+   C4, F_2 -> Z_8: |ker_Fp| = 16 (p^|E| = 16), coker_Fp > 1: True; |ker T_p| = 16, coker T_p > 1: True; solvable iff z = sum d: True
+   C4, F_3 -> Z_9: |ker_Fp| = 81 (p^|E| = 81), coker_Fp > 1: True; |ker T_p| = 81, coker T_p > 1: True; solvable iff z = sum d: True
+   K4, F_2 -> Z_4: |ker_Fp| = 64 (p^|E| = 64), coker_Fp > 1: True; |ker T_p| = 64, coker T_p > 1: True; solvable iff z = sum d: True
+   K4, F_2 -> Z_8: |ker_Fp| = 64 (p^|E| = 64), coker_Fp > 1: True; |ker T_p| = 64, coker T_p > 1: True; solvable iff z = sum d: True
+Y5: T_p on F_p systems of every row (brute force)
+   |ker| preserved and row 3 -> row 3: 450/450
+   observed row transitions F_p -> Z_(p^k): {'row4': ['row3'], 'row3': ['row3'], 'row2': ['row2'], 'row1': ['row2']}  (the cokernel of T_p is never 0)
+SUMMARY {'y1': True, 'y2': True, 'y3': True, 'y4': True, 'y5': True} ALL PASS
