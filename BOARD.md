@@ -357,5 +357,6 @@ cannot see the meter, and this window had begun at 11:40. Runs 84, 85, 88, 91 an
 | 133 | A-11 | builder | `2026-12-07-A-11-builder-1.md` | running |
 | 134 | L-07 | formalizer | `2026-12-07-L-07-formalizer-1.md` | running |
 | 135 | T-08, T-06 | builder (wording corrections) | `2026-12-07-T-08-builder-2.md` | all listed defects corrected in T-08, T-02 and T-06; no proof step or statement changed; the note headers updated to the audits and the ruling (accepted by the chair) |
-| 136 | S-02, S-01, S-05 | builder (wording corrections; text proposed for E5, E6) | `2026-12-07-S-02-scout-3.md` | running |
+| 136 | S-02, S-01, S-05 | builder (wording corrections; text proposed for E5, E6) | `2026-12-07-S-02-scout-3.md` | every listed defect corrected; one proof step of S-05 spelled out as asked; the replacement text for E5 and E6 written. Check of the diff and of the proposed text running (run 137) |
+| 137 | S-02, S-01, S-05 | auditor (the diff and the proposed text) | `2026-12-07-S-02-auditor-3.md` | running |
 
