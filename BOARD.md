@@ -10,8 +10,8 @@ Every hand-in goes to `ledger/` in the format of `ledger/README.md`.
 
 | ID | Issue | The hand-in must contain | Needs | Status |
 | --- | --- | --- | --- | --- |
-| T-01 | Audit Lemma 4.2 of Gurevich and Shelah 1996 from the full text (arXiv math/9411236) | Statement sheet for Defs 2.1.1, 2.3.1, 4.1 to 4.5, Lemmas 4.1, 4.2, 4.5, Thms 3.1, 4.1; a verdict on step 4 of Proposition U | | audited-fail (1); reworked (run 17); second audit running (run 31) |
-| T-02 | Write Proposition U in full | Definitions, the feet-system as an interpretation with its dimension and variable count, the self-reduction, the proof, the exact relation of $k$ to meagerness | T-01 | open |
+| T-01 | Audit Lemma 4.2 of Gurevich and Shelah 1996 from the full text (arXiv math/9411236) | Statement sheet for Defs 2.1.1, 2.3.1, 4.1 to 4.5, Lemmas 4.1, 4.2, 4.5, Thms 3.1, 4.1; a verdict on step 4 of Proposition U | | audited-pass on the second audit (five minor defects, listed in `2026-12-07-T-01-auditor-2.md`) |
+| T-02 | Write Proposition U in full | Definitions, the feet-system as an interpretation with its dimension and variable count, the self-reduction, the proof, the exact relation of $k$ to meagerness | T-01 | running |
 | T-03 | Audit T-02 | Verdict with reasons; a recomputation with independent code | T-02 | open |
 | T-04 | The twist note | Classification of CFI graphs and the cohomological form, both with proofs; local triviality; comparison with the 1992 paper read in full; Q9 | | handed-in |
 | T-05 | Novelty search for E1 and Proposition U | Search terms, sources opened, what each says; Holm's thesis, Grädel and Pakusa 2019, Dawar and others 2013 | | handed-in |
@@ -43,7 +43,7 @@ Every hand-in goes to `ledger/` in the format of `ledger/README.md`.
 | S-02 | Schaefer's classes under symmetric solvers | Statements with proofs or with sources read in full | | audited-fail (1); rework running (run 40); defects in `2026-12-07-S-02-auditor-1.md` |
 | S-03 | The symmetric Rice question | A query model for FPC analysts, examples, then a proof or a counterexample (Q7) | S-02 | open |
 | S-04 | Operations in place of selectors | Polymorphisms and the adjoint triple; Börner and others 2009 read in full | S-01 | open |
-| S-05 | Name-parametric terms | A calculus sketch with names and finite sets, the free theorem, a comparison with CPT (Q8); Beeri, Milo, Ta-Shma 1996; Bojańczyk and others 2013; Buneman and others 1995 | | handed-in |
+| S-05 | Name-parametric terms | A calculus sketch with names and finite sets, the free theorem, a comparison with CPT (Q8); Beeri, Milo, Ta-Shma 1996; Bojańczyk and others 2013; Buneman and others 1995 | | audited-fail (1); rework running (run 44); defects in `2026-12-07-S-05-auditor-1.md` |
 
 ## Team L: Lean
 
@@ -141,8 +141,8 @@ Builder, scout, formalizer and auditor runs count. Hand-ins are in `ledger/`.
 | 27 | A-06 | builder | `2026-12-07-A-06-builder-1.md` | derived: the gap is real; a computed counterexample for pairs; a repair sketch; audit pending |
 | 28 | T-04 | auditor | | running |
 | 29 | T-05 | auditor | | running |
-| 30 | S-05 | auditor | | running |
-| 31 | T-01 | auditor, second audit | | running |
+| 30 | S-05 | auditor | `2026-12-07-S-05-auditor-1.md` | fail: the free theorem holds only if names are atoms apart from all other values, which the note omits; three source statements misreported |
+| 31 | T-01 | auditor, second audit | `2026-12-07-T-01-auditor-2.md` | pass, five minor defects; step 4 stands after five changes, conditional on two unsourced results |
 | 32 | L-01 | formalizer, second run | `2026-12-07-L-01-formalizer-2.md` | nine defects corrected; names and licence applied; clean build; second audit pending |
 | 33 | Z-01 | auditor, second audit | | running |
 | 34 | A-01 | auditor, second audit (the proofs of part 3) | | running |
@@ -154,6 +154,8 @@ Builder, scout, formalizer and auditor runs count. Hand-ins are in `ledger/`.
 | 40 | S-02 | scout, second run | | rework after the failed audit; running |
 | 41 | S-01 | builder, second run | | rework after the failed audit; running |
 | 42 | A-06 | auditor | | running |
+| 43 | T-02 | builder | | running |
+| 44 | S-05 | builder, second run | | rework after the failed audit; running |
 
 Runs 7 to 10, 12 to 14 were cut off by the five-hour usage window at about 01:12 and
 resumed from their saved state at 01:42.
