@@ -33,14 +33,14 @@ Every hand-in goes to `ledger/` in the format of `ledger/README.md`.
 | A-01 | Read Dawar, Richerby, Rossman 2008 in full | The algorithm restated as a computation of the class by flip-invariant sets; where the order is used | | audited-pass; corrected in run 23; part 3 now written as proofs, their audit running (run 34) |
 | A-02 | Read Pakusa, Schalthöfer, Selman 2018 and Abu Zaid and others 2014 | What a preorder with small classes pays for; the view by dynamic programming over subsets | | audited-fail (1); reworked (run 38); second audit held for the usage window |
 | A-03 | Unique-solution systems without an order | A choiceless algorithm, or the reason the known methods fail (Q3) | A-02, T-02 | open |
-| A-04 | CFI over hypercubes by dynamic programming over subsets of directions | An algorithm, or an obstruction | A-01, H-01 | running |
+| A-04 | CFI over hypercubes by dynamic programming over subsets of directions | An algorithm, or an obstruction | A-01, H-01 | handed-in: claims an algorithm. No status before two independent audits (runs 49, 50) |
 
 ## Team S: solvers
 
 | ID | Issue | The hand-in must contain | Needs | Status |
 | --- | --- | --- | --- | --- |
 | S-01 | "SAT as augmentation" in full | From the analysis record, Round 19: contexts, the solution functor, the adjoint triple, the augmented simplicial object, the extra degeneracy | reference export | audited-fail (1); rework running (run 41); defects in `2026-12-07-S-01-auditor-1.md` |
-| S-02 | Schaefer's classes under symmetric solvers | Statements with proofs or with sources read in full | | audited-fail (1); rework running (run 40); defects in `2026-12-07-S-02-auditor-1.md` |
+| S-02 | Schaefer's classes under symmetric solvers | Statements with proofs or with sources read in full | | audited-fail (1); reworked (run 40); second audit held for the usage window |
 | S-03 | The symmetric Rice question | A query model for FPC analysts, examples, then a proof or a counterexample (Q7) | S-02 | open |
 | S-04 | Operations in place of selectors | Polymorphisms and the adjoint triple; Börner and others 2009 read in full | S-01 | open |
 | S-05 | Name-parametric terms | A calculus sketch with names and finite sets, the free theorem, a comparison with CPT (Q8); Beeri, Milo, Ta-Shma 1996; Bojańczyk and others 2013; Buneman and others 1995 | | audited-fail (1); rework running (run 44); defects in `2026-12-07-S-05-auditor-1.md` |
@@ -58,7 +58,7 @@ Every hand-in goes to `ledger/` in the format of `ledger/README.md`.
 
 | ID | Issue | The hand-in must contain | Needs | Status |
 | --- | --- | --- | --- | --- |
-| Z-01 | Catalogue setup | The template tested on three bridges: XOR-SAT against FPC, Smale 1987, the splicing lemma | | audited-fail (1); reworked (run 22) with the template revised by `2026-12-07-Z-01-chair-1.md`; second audit running (run 33) |
+| Z-01 | Catalogue setup | The template tested on three bridges: XOR-SAT against FPC, Smale 1987, the splicing lemma | | stuck (two fails; the second on B-003 only). Template accepted. Chair's ruling `2026-12-07-Z-01-chair-2.md`: narrow third attempt (run 51) |
 | Z-02 | The symmetry cluster | Entries from Anderson and Dawar 2016 and Dawar and Wilsenach 2020, read in full | Z-01 | open |
 | Z-03 | The hiding cluster | Entries from Ilango 2025, Ilango ECCC TR25-190, Krajíček 2026, Krajíček arXiv 2604.04830, Rudich 1997, Ren, Wang, Zhong 2026; a search for the announced refutation of the scaled-down Rice conjecture | Z-01 | open |
 | Z-04 | The affine exception | Where linear algebra defeats a structural obstruction: FPC, bounded width, resolution, sums of squares, the overlap gap; a test of T8 (Q10) | Z-01 | open |
@@ -77,7 +77,7 @@ audits of Z-01, A-01, H-01 and L-01.
 | Z-09 | Catalogue entry for Dawar, Richerby, Rossman 2008, Thm 23 with Thm 33 | One entry in the revised template | Z-01, A-01 | open |
 | S-06 | Novelty search for the splicing lemma | Search terms, sources opened, what each says | Z-01 | open |
 | A-05 | Compare the restatement of A-01 with the preorder algorithm of A-02 | One note: what the two share and where they part | A-01, A-02 | open |
-| H-05 | The strong form of Theorem 75 of Pago 2023 | Whether the form that Lemma 80 needs follows; the proof of Lemma 74 and its appendix read in full | H-01 | running |
+| H-05 | The strong form of Theorem 75 of Pago 2023 | Whether the form that Lemma 80 needs follows; the proof of Lemma 74 and its appendix read in full | H-01 | handed-in |
 | A-06 | The gap in the proof of Thm 40 of Dawar, Richerby, Rossman 2008, found by the audit of A-01 | The gap stated exactly; a repair or a counterexample; the effect on Theorem 29 of Pago 2023, which rests on that proof | A-01, H-01 | handed-in |
 | L-05 | Read `leanprover/cslib` at the tag that matches our mathlib | What it provides; a recommendation on depending on it | L-01 | open |
 
@@ -143,7 +143,7 @@ Builder, scout, formalizer and auditor runs count. Hand-ins are in `ledger/`.
 | 21 | A-02 | auditor | `2026-12-07-A-02-auditor-1.md` | fail: statements transcribed correctly; a count off by one, an entry bound false, part 4 fails, part 5 unclear |
 | 22 | Z-01 | scout, second run | `2026-12-07-Z-01-scout-2.md` | entries reworked, template revised, B-001 in the revised form; second audit pending |
 | 23 | A-01 | scout, second run | `2026-12-07-A-01-scout-2.md` | defects corrected; part 3 written as proofs; agrees that Thm 40 has a gap |
-| 24 | A-04 | builder | | running |
+| 24 | A-04 | builder | `2026-12-07-A-04-builder-1.md` | derived and computed for dimensions 2 to 7: a scheme over subcubes that the builder could not break. Unaudited; two audits running |
 | 25 | S-01 | auditor | `2026-12-07-S-01-auditor-1.md` | fail: the written proof of one identity is wrong (the identity is true); one correction to the record is false; most propositions can count as proved |
 | 26 | S-02 | auditor | `2026-12-07-S-02-auditor-1.md` | fail: lemmas and propositions hold; one statement too wide, one claim not in its source; seven corrections to E5 stand |
 | 27 | A-06 | builder | `2026-12-07-A-06-builder-1.md` | derived: the gap is real; a computed counterexample for pairs; a repair sketch; audit pending |
@@ -152,14 +152,14 @@ Builder, scout, formalizer and auditor runs count. Hand-ins are in `ledger/`.
 | 30 | S-05 | auditor | `2026-12-07-S-05-auditor-1.md` | fail: the free theorem holds only if names are atoms apart from all other values, which the note omits; three source statements misreported |
 | 31 | T-01 | auditor, second audit | `2026-12-07-T-01-auditor-2.md` | pass, five minor defects; step 4 stands after five changes, conditional on two unsourced results |
 | 32 | L-01 | formalizer, second run | `2026-12-07-L-01-formalizer-2.md` | nine defects corrected; names and licence applied; clean build; second audit pending |
-| 33 | Z-01 | auditor, second audit | | running |
+| 33 | Z-01 | auditor, second audit | `2026-12-07-Z-01-auditor-2.md` | fail on B-003 (one answer false); template, B-001, B-002, B-004 pass; both small-degree arguments on the source stand |
 | 34 | A-01 | auditor, second audit (the proofs of part 3) | | running |
-| 35 | H-05 | builder | | running |
+| 35 | H-05 | builder | `2026-12-07-H-05-builder-1.md` | derived: the needed form follows from Lemma 74; one step of the appendix not confirmed; audit running (run 48) |
 | 36 | L-01 | auditor, second audit | `2026-12-07-L-01-auditor-2.md` | fail on one sentence about the source of an axiom; build, licence and eight earlier defects confirmed |
 | 37 | H-02 | auditor | | running |
 | 38 | A-02 | scout, second run | `2026-12-07-A-02-scout-2.md` | all defects answered; part 4 rewritten; second audit held |
 | 39 | H-03 | auditor | | running |
-| 40 | S-02 | scout, second run | | rework after the failed audit; running |
+| 40 | S-02 | scout, second run | `2026-12-07-S-02-scout-2.md` | defects answered; a new lemma and proposition on selectors for whole rows; second audit held |
 | 41 | S-01 | builder, second run | | rework after the failed audit; running |
 | 42 | A-06 | auditor | | running |
 | 43 | T-02 | builder | | running |
@@ -167,6 +167,10 @@ Builder, scout, formalizer and auditor runs count. Hand-ins are in `ledger/`.
 | 45 | T-04 | builder, second run | | rework after the failed audit; running |
 | 46 | T-05 | scout, second run | | rework after the failed audit; running |
 | 47 | L-02 | formalizer | | running; first step is the third attempt on L-01 |
+| 48 | H-05 | auditor | | running |
+| 49 | A-04 | auditor (proofs) | | running |
+| 50 | A-04 | auditor (independent implementation) | | running |
+| 51 | Z-01 | scout, third run | | narrow third attempt by the chair's ruling; running |
 
 Runs 7 to 10, 12 to 14 were cut off by the five-hour usage window at about 01:12 and
 resumed from their saved state at 01:42.
