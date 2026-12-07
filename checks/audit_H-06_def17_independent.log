@@ -1,0 +1,498 @@
+audit_H-06: independent Def 17 (Pago 2023) on the active objects of Pi_lit (A-10 3.5)
+  reference A-10_literature_convention.py md5 18203d604a1abf2a8ad236bbce69ab12
+  reference A-07_bgs_program.py md5 0dc67edf95f8c62d88781224e447f541
+  reference audit_A-04_impl_procedure.py md5 deff6b154622f63f58fc09f4613bccf0
+  builder log rows parsed for (n, parity): [(3, 'even'), (3, 'odd'), (4, 'even'), (4, 'odd'), (5, 'even'), (5, 'odd'), (6, 'even'), (6, 'odd'), (7, 'even'), (7, 'odd')]
+=== n=3 |S|=4 (even) output=True steps=32 active objects=481 (A-07 marks 480, +mode 15: True) |E|=12 HF(E^) nodes=449  run 0.0s, LA 0.0s, Def17 0.0s
+  kind | count | (1) | (2) | CFI-sym | |sup| | log2|Orb| || literal: (1) (2) sym || builder row
+  atom: edge atom                              |     24 |     24 |     24 |     24 | [1] | [1] || 0 24 0 || agrees
+  atom: gadget vertex (as its neighbourhood)   |     32 |      0 |     32 |      0 | [3] | [3] || 0 0 0 || agrees
+  blocks                                       |     27 |     27 |      0 |      0 | [0] | [0] || 27 0 0 || agrees
+  constants and modes (ordinals 0..15)         |     16 |     16 |      1 |      1 | [0] | [0] || 16 1 1 || agrees
+  directions (elements of Dirs)                |      3 |      3 |      0 |      0 | [0] | [0] || 3 0 0 || agrees
+  entries nu_C, dim C=0                        |      8 |      8 |      8 |      8 | [3] | [1] || 8 0 0 || agrees
+  entries nu_C, dim C=1                        |     12 |     12 |     12 |     12 | [4] | [1] || 12 0 0 || agrees
+  entries nu_C, dim C=2                        |      3 |      3 |      0 |      0 | [4] | [1] || 3 0 0 || agrees
+  entries nu_C, dim C=3                        |      1 |      1 |      0 |      0 | [0] | [0] || 1 0 0 || agrees
+  gadget sets tau_v                            |      8 |      8 |      8 |      8 | [3] | [1] || 8 0 0 || agrees
+  half-block 2-sets hv                         |     18 |     18 |      0 |      0 | [0] | [0] || 18 0 0 || agrees
+  leaf tuples N(g)                             |     32 |      0 |     32 |      0 | [3] | [3] || 0 0 0 || agrees
+  non-leaf tuples, dim C=1                     |     24 |      0 |     24 |      0 | [4] | [2] || 0 0 0 || agrees
+  non-leaf tuples, dim C=2                     |      3 |      3 |      0 |      0 | [4] | [1] || 3 0 0 || agrees
+  non-leaf tuples, dim C=3                     |      1 |      1 |      1 |      1 | [0] | [0] || 1 1 1 || agrees
+  pairs e*                                     |     12 |     12 |      0 |      0 | [0] | [0] || 12 0 0 || agrees
+  pairs in split elements, block d=1           |     48 |      0 |     48 |      0 | [2] | [2] || 0 0 0 || agrees
+  pairs in split elements, block d=2           |     24 |      0 |     24 |      0 | [4] | [2] || 0 0 0 || agrees
+  points, block d=0                            |     24 |     24 |     24 |     24 | [1] | [1] || 0 24 0 || agrees
+  points, block d=1                            |     24 |     24 |     24 |     24 | [2] | [1] || 24 0 0 || agrees
+  points, block d=2                            |      6 |      0 |      6 |      0 | [4] | [1] || 0 0 0 || agrees
+  pts(beta), d=0                               |     12 |     12 |      0 |      0 | [0] | [0] || 12 0 0 || agrees
+  pts(beta), d=1                               |     12 |     12 |      0 |      0 | [0] | [0] || 12 0 0 || agrees
+  pts(beta), d=2                               |      3 |      3 |      0 |      0 | [0] | [0] || 3 0 0 || agrees
+  se(beta), d=1                                |     12 |     12 |      0 |      0 | [0] | [0] || 12 0 0 || agrees
+  se(beta), d=2                                |      3 |      3 |      0 |      0 | [0] | [0] || 3 0 0 || agrees
+  split elements, block d=1                    |     24 |     24 |     24 |     24 | [2] | [1] || 24 0 0 || agrees
+  split elements, block d=2                    |     12 |     12 |     12 |     12 | [4] | [1] || 12 0 0 || agrees
+  stars                                        |      8 |      8 |      0 |      0 | [0] | [0] || 8 0 0 || agrees
+  stored set BL                                |      1 |      1 |      0 |      0 | [0] | [0] || 1 0 0 || agrees
+  stored set Dirs                              |      1 |      1 |      0 |      0 | [0] | [0] || 1 0 0 || agrees
+  stored set EA                                |      1 |      1 |      0 |      0 | [0] | [0] || 1 0 0 || agrees
+  stored set EA0                               |      1 |      1 |      0 |      0 | [0] | [0] || 1 0 0 || agrees
+  stored set GV                                |      1 |      0 |      1 |      0 | [12] | [7] || 0 0 0 || agrees
+  stored set P                                 |      1 |      1 |      0 |      0 | [0] | [0] || 1 0 0 || agrees
+  stored set SC                                |      1 |      1 |      0 |      0 | [0] | [0] || 1 0 0 || agrees
+  stored set Vb                                |      1 |      1 |      0 |      0 | [0] | [0] || 1 0 0 || agrees
+  subcubes                                     |     27 |     27 |      0 |      0 | [0] | [0] || 27 0 0 || agrees
+  subsets of directions                        |      8 |      8 |      1 |      1 | [0] | [0] || 8 1 1 || agrees
+  values of PD                                 |      4 |      4 |      0 |      0 | [0] | [0] || 4 0 0 || agrees
+  values of R4                                 |     67 |     67 |      0 |      0 | [0] | [0] || 67 0 0 || agrees
+  values of cl                                 |     15 |     15 |      0 |      0 | [0] | [0] || 15 0 0 || agrees
+  active objects without a kind: 0
+  rows differing from the builder's log: 0
+  CFI-symmetric (atom convention) active objects: 105; largest |sup_CFI| 4 (2(n-1) = 4); kinds attaining: ['entries nu_C, dim C=1', 'split elements, block d=2']
+  CFI-symmetric (literal, atoms without components) active objects: 1; their kinds: ['constants and modes (ordinals 0..15)', 'non-leaf tuples, dim C=3', 'subsets of directions']; largest |sup| 0
+  undecided identity checks so far: 0
+  LA self-test (random objects, random flips): 300/300
+  brute force (conv, support <= 12 edges): compared 481 active objects, agree 481, skipped 0
+  brute force (lit, support <= 12 edges): compared 481 active objects, agree 481, skipped 0
+  brute force time 1.6s
+=== n=3 |S|=5 (odd) output=False steps=32 active objects=487 (A-07 marks 486, +mode 15: True) |E|=12 HF(E^) nodes=455  run 0.0s, LA 0.0s, Def17 0.0s
+  kind | count | (1) | (2) | CFI-sym | |sup| | log2|Orb| || literal: (1) (2) sym || builder row
+  atom: edge atom                              |     24 |     24 |     24 |     24 | [1] | [1] || 0 24 0 || agrees
+  atom: gadget vertex (as its neighbourhood)   |     32 |      0 |     32 |      0 | [3] | [3] || 0 0 0 || agrees
+  blocks                                       |     27 |     27 |      0 |      0 | [0] | [0] || 27 0 0 || agrees
+  constants and modes (ordinals 0..15)         |     16 |     16 |      1 |      1 | [0] | [0] || 16 1 1 || agrees
+  directions (elements of Dirs)                |      3 |      3 |      0 |      0 | [0] | [0] || 3 0 0 || agrees
+  entries nu_C, dim C=0                        |      8 |      8 |      8 |      8 | [3] | [1] || 8 0 0 || agrees
+  entries nu_C, dim C=1                        |     12 |     12 |     12 |     12 | [4] | [1] || 12 0 0 || agrees
+  entries nu_C, dim C=2                        |      6 |      6 |      0 |      0 | [4] | [1] || 6 0 0 || agrees
+  entries nu_C, dim C=3                        |      1 |      1 |      1 |      1 | [0] | [0] || 1 1 1 || agrees
+  gadget sets tau_v                            |      8 |      8 |      8 |      8 | [3] | [1] || 8 0 0 || agrees
+  half-block 2-sets hv                         |     18 |     18 |      0 |      0 | [0] | [0] || 18 0 0 || agrees
+  leaf tuples N(g)                             |     32 |      0 |     32 |      0 | [3] | [3] || 0 0 0 || agrees
+  non-leaf tuples, dim C=1                     |     24 |      0 |     24 |      0 | [4] | [2] || 0 0 0 || agrees
+  non-leaf tuples, dim C=2                     |      6 |      6 |      0 |      0 | [4] | [1] || 6 0 0 || agrees
+  pairs e*                                     |     12 |     12 |      0 |      0 | [0] | [0] || 12 0 0 || agrees
+  pairs in split elements, block d=1           |     48 |      0 |     48 |      0 | [2] | [2] || 0 0 0 || agrees
+  pairs in split elements, block d=2           |     24 |      0 |     24 |      0 | [4] | [2] || 0 0 0 || agrees
+  points, block d=0                            |     24 |     24 |     24 |     24 | [1] | [1] || 0 24 0 || agrees
+  points, block d=1                            |     24 |     24 |     24 |     24 | [2] | [1] || 24 0 0 || agrees
+  points, block d=2                            |      6 |      0 |      6 |      0 | [4] | [1] || 0 0 0 || agrees
+  pts(beta), d=0                               |     12 |     12 |      0 |      0 | [0] | [0] || 12 0 0 || agrees
+  pts(beta), d=1                               |     12 |     12 |      0 |      0 | [0] | [0] || 12 0 0 || agrees
+  pts(beta), d=2                               |      3 |      3 |      0 |      0 | [0] | [0] || 3 0 0 || agrees
+  se(beta), d=1                                |     12 |     12 |      0 |      0 | [0] | [0] || 12 0 0 || agrees
+  se(beta), d=2                                |      3 |      3 |      0 |      0 | [0] | [0] || 3 0 0 || agrees
+  split elements, block d=1                    |     24 |     24 |     24 |     24 | [2] | [1] || 24 0 0 || agrees
+  split elements, block d=2                    |     12 |     12 |     12 |     12 | [4] | [1] || 12 0 0 || agrees
+  stars                                        |      8 |      8 |      0 |      0 | [0] | [0] || 8 0 0 || agrees
+  stored set BL                                |      1 |      1 |      0 |      0 | [0] | [0] || 1 0 0 || agrees
+  stored set Dirs                              |      1 |      1 |      0 |      0 | [0] | [0] || 1 0 0 || agrees
+  stored set EA                                |      1 |      1 |      0 |      0 | [0] | [0] || 1 0 0 || agrees
+  stored set EA0                               |      1 |      1 |      0 |      0 | [0] | [0] || 1 0 0 || agrees
+  stored set GV                                |      1 |      0 |      1 |      0 | [12] | [7] || 0 0 0 || agrees
+  stored set P                                 |      1 |      1 |      0 |      0 | [0] | [0] || 1 0 0 || agrees
+  stored set SC                                |      1 |      1 |      0 |      0 | [0] | [0] || 1 0 0 || agrees
+  stored set Vb                                |      1 |      1 |      0 |      0 | [0] | [0] || 1 0 0 || agrees
+  subcubes                                     |     27 |     27 |      0 |      0 | [0] | [0] || 27 0 0 || agrees
+  subsets of directions                        |      8 |      8 |      1 |      1 | [0] | [0] || 8 1 1 || agrees
+  values of PD                                 |      4 |      4 |      0 |      0 | [0] | [0] || 4 0 0 || agrees
+  values of R4                                 |     67 |     67 |      0 |      0 | [0] | [0] || 67 0 0 || agrees
+  values of cl                                 |     15 |     15 |      0 |      0 | [0] | [0] || 15 0 0 || agrees
+  active objects without a kind: 0
+  rows differing from the builder's log: 0
+  CFI-symmetric (atom convention) active objects: 105; largest |sup_CFI| 4 (2(n-1) = 4); kinds attaining: ['entries nu_C, dim C=1', 'split elements, block d=2']
+  CFI-symmetric (literal, atoms without components) active objects: 1; their kinds: ['constants and modes (ordinals 0..15)', 'entries nu_C, dim C=3', 'subsets of directions']; largest |sup| 0
+  undecided identity checks so far: 0
+  LA self-test (random objects, random flips): 300/300
+  brute force (conv, support <= 12 edges): compared 487 active objects, agree 487, skipped 0
+  brute force (lit, support <= 12 edges): compared 487 active objects, agree 487, skipped 0
+  brute force time 1.6s
+=== n=4 |S|=12 (even) output=True steps=38 active objects=2249 (A-07 marks 2248, +mode 15: True) |E|=32 HF(E^) nodes=2121  run 0.1s, LA 0.0s, Def17 0.0s
+  kind | count | (1) | (2) | CFI-sym | |sup| | log2|Orb| || literal: (1) (2) sym || builder row
+  atom: edge atom                              |     64 |     64 |     64 |     64 | [1] | [1] || 0 64 0 || agrees
+  atom: gadget vertex (as its neighbourhood)   |    128 |      0 |    128 |      0 | [4] | [4] || 0 0 0 || agrees
+  blocks                                       |    108 |    108 |      0 |      0 | [0] | [0] || 108 0 0 || agrees
+  constants and modes (ordinals 0..15)         |     16 |     16 |      1 |      1 | [0] | [0] || 16 1 1 || agrees
+  directions (elements of Dirs)                |      4 |      4 |      0 |      0 | [0] | [0] || 4 0 0 || agrees
+  entries nu_C, dim C=0                        |     16 |     16 |     16 |     16 | [4] | [1] || 16 0 0 || agrees
+  entries nu_C, dim C=1                        |     32 |     32 |     32 |     32 | [6] | [1] || 32 0 0 || agrees
+  entries nu_C, dim C=2                        |     24 |     24 |      0 |      0 | [8] | [1] || 24 0 0 || agrees
+  entries nu_C, dim C=3                        |      4 |      4 |      0 |      0 | [8] | [1] || 4 0 0 || agrees
+  entries nu_C, dim C=4                        |      1 |      1 |      0 |      0 | [0] | [0] || 1 0 0 || agrees
+  gadget sets tau_v                            |     16 |     16 |     16 |     16 | [4] | [1] || 16 0 0 || agrees
+  half-block 2-sets hv                         |    108 |    108 |      0 |      0 | [0] | [0] || 108 0 0 || agrees
+  leaf tuples N(g)                             |    128 |      0 |    128 |      0 | [4] | [4] || 0 0 0 || agrees
+  non-leaf tuples, dim C=1                     |    128 |      0 |    128 |      0 | [6] | [3] || 0 0 0 || agrees
+  non-leaf tuples, dim C=2                     |     48 |      0 |      0 |      0 | [8] | [2] || 0 0 0 || agrees
+  non-leaf tuples, dim C=3                     |      4 |      4 |      0 |      0 | [8] | [1] || 4 0 0 || agrees
+  non-leaf tuples, dim C=4                     |      1 |      1 |      1 |      1 | [0] | [0] || 1 1 1 || agrees
+  pairs e*                                     |     32 |     32 |      0 |      0 | [0] | [0] || 32 0 0 || agrees
+  pairs in split elements, block d=1           |    192 |      0 |    192 |      0 | [2] | [2] || 0 0 0 || agrees
+  pairs in split elements, block d=2           |    192 |      0 |    192 |      0 | [4] | [2] || 0 0 0 || agrees
+  pairs in split elements, block d=3           |     48 |      0 |      0 |      0 | [8] | [2] || 0 0 0 || agrees
+  points, block d=0                            |     64 |     64 |     64 |     64 | [1] | [1] || 0 64 0 || agrees
+  points, block d=1                            |     96 |     96 |     96 |     96 | [2] | [1] || 96 0 0 || agrees
+  points, block d=2                            |     48 |      0 |     48 |      0 | [4] | [1] || 0 0 0 || agrees
+  points, block d=3                            |      8 |      8 |      0 |      0 | [8] | [1] || 8 0 0 || agrees
+  pts(beta), d=0                               |     32 |     32 |      0 |      0 | [0] | [0] || 32 0 0 || agrees
+  pts(beta), d=1                               |     48 |     48 |      0 |      0 | [0] | [0] || 48 0 0 || agrees
+  pts(beta), d=2                               |     24 |     24 |      0 |      0 | [0] | [0] || 24 0 0 || agrees
+  pts(beta), d=3                               |      4 |      4 |      0 |      0 | [0] | [0] || 4 0 0 || agrees
+  se(beta), d=1                                |     48 |     48 |      0 |      0 | [0] | [0] || 48 0 0 || agrees
+  se(beta), d=2                                |     24 |     24 |      0 |      0 | [0] | [0] || 24 0 0 || agrees
+  se(beta), d=3                                |      4 |      4 |      0 |      0 | [0] | [0] || 4 0 0 || agrees
+  split elements, block d=1                    |     96 |     96 |     96 |     96 | [2] | [1] || 96 0 0 || agrees
+  split elements, block d=2                    |     96 |     96 |     96 |     96 | [4] | [1] || 96 0 0 || agrees
+  split elements, block d=3                    |     24 |     24 |      0 |      0 | [8] | [1] || 24 0 0 || agrees
+  stars                                        |     16 |     16 |      0 |      0 | [0] | [0] || 16 0 0 || agrees
+  stored set BL                                |      1 |      1 |      0 |      0 | [0] | [0] || 1 0 0 || agrees
+  stored set Dirs                              |      1 |      1 |      0 |      0 | [0] | [0] || 1 0 0 || agrees
+  stored set EA                                |      1 |      1 |      0 |      0 | [0] | [0] || 1 0 0 || agrees
+  stored set EA0                               |      1 |      1 |      0 |      0 | [0] | [0] || 1 0 0 || agrees
+  stored set GV                                |      1 |      0 |      1 |      0 | [32] | [15] || 0 0 0 || agrees
+  stored set P                                 |      1 |      1 |      0 |      0 | [0] | [0] || 1 0 0 || agrees
+  stored set SC                                |      1 |      1 |      0 |      0 | [0] | [0] || 1 0 0 || agrees
+  stored set Vb                                |      1 |      1 |      0 |      0 | [0] | [0] || 1 0 0 || agrees
+  subcubes                                     |     81 |     81 |      0 |      0 | [0] | [0] || 81 0 0 || agrees
+  subsets of directions                        |     16 |     16 |      1 |      1 | [0] | [0] || 16 1 1 || agrees
+  values of PD                                 |      5 |      5 |      0 |      0 | [0] | [0] || 5 0 0 || agrees
+  values of R4                                 |    353 |    353 |      0 |      0 | [0] | [0] || 353 0 0 || agrees
+  values of cl                                 |     68 |     68 |      0 |      0 | [0] | [0] || 68 0 0 || agrees
+  active objects without a kind: 0
+  rows differing from the builder's log: 0
+  CFI-symmetric (atom convention) active objects: 401; largest |sup_CFI| 6 (2(n-1) = 6); kinds attaining: ['entries nu_C, dim C=1']
+  CFI-symmetric (literal, atoms without components) active objects: 1; their kinds: ['constants and modes (ordinals 0..15)', 'non-leaf tuples, dim C=4', 'subsets of directions']; largest |sup| 0
+  undecided identity checks so far: 0
+  LA self-test (random objects, random flips): 300/300
+  brute force (conv, support <= 12 edges): compared 2044 active objects, agree 2044, skipped 205
+  brute force (lit, support <= 12 edges): compared 2044 active objects, agree 2044, skipped 205
+  brute force time 2.2s
+=== n=4 |S|=11 (odd) output=False steps=38 active objects=2257 (A-07 marks 2256, +mode 15: True) |E|=32 HF(E^) nodes=2129  run 0.1s, LA 0.0s, Def17 0.0s
+  kind | count | (1) | (2) | CFI-sym | |sup| | log2|Orb| || literal: (1) (2) sym || builder row
+  atom: edge atom                              |     64 |     64 |     64 |     64 | [1] | [1] || 0 64 0 || agrees
+  atom: gadget vertex (as its neighbourhood)   |    128 |      0 |    128 |      0 | [4] | [4] || 0 0 0 || agrees
+  blocks                                       |    108 |    108 |      0 |      0 | [0] | [0] || 108 0 0 || agrees
+  constants and modes (ordinals 0..15)         |     16 |     16 |      1 |      1 | [0] | [0] || 16 1 1 || agrees
+  directions (elements of Dirs)                |      4 |      4 |      0 |      0 | [0] | [0] || 4 0 0 || agrees
+  entries nu_C, dim C=0                        |     16 |     16 |     16 |     16 | [4] | [1] || 16 0 0 || agrees
+  entries nu_C, dim C=1                        |     32 |     32 |     32 |     32 | [6] | [1] || 32 0 0 || agrees
+  entries nu_C, dim C=2                        |     24 |     24 |      0 |      0 | [8] | [1] || 24 0 0 || agrees
+  entries nu_C, dim C=3                        |      8 |      8 |      0 |      0 | [8] | [1] || 8 0 0 || agrees
+  entries nu_C, dim C=4                        |      1 |      1 |      1 |      1 | [0] | [0] || 1 1 1 || agrees
+  gadget sets tau_v                            |     16 |     16 |     16 |     16 | [4] | [1] || 16 0 0 || agrees
+  half-block 2-sets hv                         |    108 |    108 |      0 |      0 | [0] | [0] || 108 0 0 || agrees
+  leaf tuples N(g)                             |    128 |      0 |    128 |      0 | [4] | [4] || 0 0 0 || agrees
+  non-leaf tuples, dim C=1                     |    128 |      0 |    128 |      0 | [6] | [3] || 0 0 0 || agrees
+  non-leaf tuples, dim C=2                     |     48 |      0 |      0 |      0 | [8] | [2] || 0 0 0 || agrees
+  non-leaf tuples, dim C=3                     |      8 |      8 |      0 |      0 | [8] | [1] || 8 0 0 || agrees
+  pairs e*                                     |     32 |     32 |      0 |      0 | [0] | [0] || 32 0 0 || agrees
+  pairs in split elements, block d=1           |    192 |      0 |    192 |      0 | [2] | [2] || 0 0 0 || agrees
+  pairs in split elements, block d=2           |    192 |      0 |    192 |      0 | [4] | [2] || 0 0 0 || agrees
+  pairs in split elements, block d=3           |     48 |      0 |      0 |      0 | [8] | [2] || 0 0 0 || agrees
+  points, block d=0                            |     64 |     64 |     64 |     64 | [1] | [1] || 0 64 0 || agrees
+  points, block d=1                            |     96 |     96 |     96 |     96 | [2] | [1] || 96 0 0 || agrees
+  points, block d=2                            |     48 |      0 |     48 |      0 | [4] | [1] || 0 0 0 || agrees
+  points, block d=3                            |      8 |      8 |      0 |      0 | [8] | [1] || 8 0 0 || agrees
+  pts(beta), d=0                               |     32 |     32 |      0 |      0 | [0] | [0] || 32 0 0 || agrees
+  pts(beta), d=1                               |     48 |     48 |      0 |      0 | [0] | [0] || 48 0 0 || agrees
+  pts(beta), d=2                               |     24 |     24 |      0 |      0 | [0] | [0] || 24 0 0 || agrees
+  pts(beta), d=3                               |      4 |      4 |      0 |      0 | [0] | [0] || 4 0 0 || agrees
+  se(beta), d=1                                |     48 |     48 |      0 |      0 | [0] | [0] || 48 0 0 || agrees
+  se(beta), d=2                                |     24 |     24 |      0 |      0 | [0] | [0] || 24 0 0 || agrees
+  se(beta), d=3                                |      4 |      4 |      0 |      0 | [0] | [0] || 4 0 0 || agrees
+  split elements, block d=1                    |     96 |     96 |     96 |     96 | [2] | [1] || 96 0 0 || agrees
+  split elements, block d=2                    |     96 |     96 |     96 |     96 | [4] | [1] || 96 0 0 || agrees
+  split elements, block d=3                    |     24 |     24 |      0 |      0 | [8] | [1] || 24 0 0 || agrees
+  stars                                        |     16 |     16 |      0 |      0 | [0] | [0] || 16 0 0 || agrees
+  stored set BL                                |      1 |      1 |      0 |      0 | [0] | [0] || 1 0 0 || agrees
+  stored set Dirs                              |      1 |      1 |      0 |      0 | [0] | [0] || 1 0 0 || agrees
+  stored set EA                                |      1 |      1 |      0 |      0 | [0] | [0] || 1 0 0 || agrees
+  stored set EA0                               |      1 |      1 |      0 |      0 | [0] | [0] || 1 0 0 || agrees
+  stored set GV                                |      1 |      0 |      1 |      0 | [32] | [15] || 0 0 0 || agrees
+  stored set P                                 |      1 |      1 |      0 |      0 | [0] | [0] || 1 0 0 || agrees
+  stored set SC                                |      1 |      1 |      0 |      0 | [0] | [0] || 1 0 0 || agrees
+  stored set Vb                                |      1 |      1 |      0 |      0 | [0] | [0] || 1 0 0 || agrees
+  subcubes                                     |     81 |     81 |      0 |      0 | [0] | [0] || 81 0 0 || agrees
+  subsets of directions                        |     16 |     16 |      1 |      1 | [0] | [0] || 16 1 1 || agrees
+  values of PD                                 |      5 |      5 |      0 |      0 | [0] | [0] || 5 0 0 || agrees
+  values of R4                                 |    353 |    353 |      0 |      0 | [0] | [0] || 353 0 0 || agrees
+  values of cl                                 |     68 |     68 |      0 |      0 | [0] | [0] || 68 0 0 || agrees
+  active objects without a kind: 0
+  rows differing from the builder's log: 0
+  CFI-symmetric (atom convention) active objects: 401; largest |sup_CFI| 6 (2(n-1) = 6); kinds attaining: ['entries nu_C, dim C=1']
+  CFI-symmetric (literal, atoms without components) active objects: 1; their kinds: ['constants and modes (ordinals 0..15)', 'entries nu_C, dim C=4', 'subsets of directions']; largest |sup| 0
+  undecided identity checks so far: 0
+  LA self-test (random objects, random flips): 300/300
+  brute force (conv, support <= 12 edges): compared 2052 active objects, agree 2052, skipped 205
+  brute force (lit, support <= 12 edges): compared 2052 active objects, agree 2052, skipped 205
+  brute force time 2.2s
+=== n=5 |S|=20 (even) output=True steps=43 active objects=10091 (A-07 marks 10090, +mode 15: True) |E|=80 HF(E^) nodes=9579  run 1.1s, LA 0.2s, Def17 0.1s
+  kind | count | (1) | (2) | CFI-sym | |sup| | log2|Orb| || literal: (1) (2) sym || builder row
+  atom: edge atom                              |    160 |    160 |    160 |    160 | [1] | [1] || 0 160 0 || agrees
+  atom: gadget vertex (as its neighbourhood)   |    512 |      0 |    512 |      0 | [5] | [5] || 0 0 0 || agrees
+  blocks                                       |    405 |    405 |      0 |      0 | [0] | [0] || 405 0 0 || agrees
+  constants and modes (ordinals 0..15)         |     16 |     16 |      1 |      1 | [0] | [0] || 16 1 1 || agrees
+  directions (elements of Dirs)                |      5 |      5 |      0 |      0 | [0] | [0] || 5 0 0 || agrees
+  entries nu_C, dim C=0                        |     32 |     32 |     32 |     32 | [5] | [1] || 32 0 0 || agrees
+  entries nu_C, dim C=1                        |     80 |     80 |     80 |     80 | [8] | [1] || 80 0 0 || agrees
+  entries nu_C, dim C=2                        |     80 |     80 |      0 |      0 | [12] | [1] || 80 0 0 || agrees
+  entries nu_C, dim C=3                        |     40 |     40 |      0 |      0 | [16] | [1] || 40 0 0 || agrees
+  entries nu_C, dim C=4                        |      5 |      5 |      0 |      0 | [16] | [1] || 5 0 0 || agrees
+  entries nu_C, dim C=5                        |      1 |      1 |      0 |      0 | [0] | [0] || 1 0 0 || agrees
+  gadget sets tau_v                            |     32 |     32 |     32 |     32 | [5] | [1] || 32 0 0 || agrees
+  half-block 2-sets hv                         |    540 |    540 |      0 |      0 | [0] | [0] || 540 0 0 || agrees
+  leaf tuples N(g)                             |    512 |      0 |    512 |      0 | [5] | [5] || 0 0 0 || agrees
+  non-leaf tuples, dim C=1                     |    640 |      0 |    640 |      0 | [8] | [4] || 0 0 0 || agrees
+  non-leaf tuples, dim C=2                     |    320 |      0 |      0 |      0 | [12] | [3] || 0 0 0 || agrees
+  non-leaf tuples, dim C=3                     |     80 |      0 |      0 |      0 | [16] | [2] || 0 0 0 || agrees
+  non-leaf tuples, dim C=4                     |      5 |      5 |      0 |      0 | [16] | [1] || 5 0 0 || agrees
+  non-leaf tuples, dim C=5                     |      1 |      1 |      1 |      1 | [0] | [0] || 1 1 1 || agrees
+  pairs e*                                     |     80 |     80 |      0 |      0 | [0] | [0] || 80 0 0 || agrees
+  pairs in split elements, block d=1           |    640 |      0 |    640 |      0 | [2] | [2] || 0 0 0 || agrees
+  pairs in split elements, block d=2           |    960 |      0 |    960 |      0 | [4] | [2] || 0 0 0 || agrees
+  pairs in split elements, block d=3           |    480 |      0 |      0 |      0 | [8] | [2] || 0 0 0 || agrees
+  pairs in split elements, block d=4           |     80 |      0 |      0 |      0 | [16] | [2] || 0 0 0 || agrees
+  points, block d=0                            |    160 |    160 |    160 |    160 | [1] | [1] || 0 160 0 || agrees
+  points, block d=1                            |    320 |    320 |    320 |    320 | [2] | [1] || 320 0 0 || agrees
+  points, block d=2                            |    240 |      0 |    240 |      0 | [4] | [1] || 0 0 0 || agrees
+  points, block d=3                            |     80 |     80 |      0 |      0 | [8] | [1] || 80 0 0 || agrees
+  points, block d=4                            |     10 |      0 |      0 |      0 | [16] | [1] || 0 0 0 || agrees
+  pts(beta), d=0                               |     80 |     80 |      0 |      0 | [0] | [0] || 80 0 0 || agrees
+  pts(beta), d=1                               |    160 |    160 |      0 |      0 | [0] | [0] || 160 0 0 || agrees
+  pts(beta), d=2                               |    120 |    120 |      0 |      0 | [0] | [0] || 120 0 0 || agrees
+  pts(beta), d=3                               |     40 |     40 |      0 |      0 | [0] | [0] || 40 0 0 || agrees
+  pts(beta), d=4                               |      5 |      5 |      0 |      0 | [0] | [0] || 5 0 0 || agrees
+  se(beta), d=1                                |    160 |    160 |      0 |      0 | [0] | [0] || 160 0 0 || agrees
+  se(beta), d=2                                |    120 |    120 |      0 |      0 | [0] | [0] || 120 0 0 || agrees
+  se(beta), d=3                                |     40 |     40 |      0 |      0 | [0] | [0] || 40 0 0 || agrees
+  se(beta), d=4                                |      5 |      5 |      0 |      0 | [0] | [0] || 5 0 0 || agrees
+  split elements, block d=1                    |    320 |    320 |    320 |    320 | [2] | [1] || 320 0 0 || agrees
+  split elements, block d=2                    |    480 |    480 |    480 |    480 | [4] | [1] || 480 0 0 || agrees
+  split elements, block d=3                    |    240 |    240 |      0 |      0 | [8] | [1] || 240 0 0 || agrees
+  split elements, block d=4                    |     40 |     40 |      0 |      0 | [16] | [1] || 40 0 0 || agrees
+  stars                                        |     32 |     32 |      0 |      0 | [0] | [0] || 32 0 0 || agrees
+  stored set BL                                |      1 |      1 |      0 |      0 | [0] | [0] || 1 0 0 || agrees
+  stored set Dirs                              |      1 |      1 |      0 |      0 | [0] | [0] || 1 0 0 || agrees
+  stored set EA                                |      1 |      1 |      0 |      0 | [0] | [0] || 1 0 0 || agrees
+  stored set EA0                               |      1 |      1 |      0 |      0 | [0] | [0] || 1 0 0 || agrees
+  stored set GV                                |      1 |      0 |      1 |      0 | [80] | [31] || 0 0 0 || agrees
+  stored set P                                 |      1 |      1 |      0 |      0 | [0] | [0] || 1 0 0 || agrees
+  stored set SC                                |      1 |      1 |      0 |      0 | [0] | [0] || 1 0 0 || agrees
+  stored set Vb                                |      1 |      1 |      0 |      0 | [0] | [0] || 1 0 0 || agrees
+  subcubes                                     |    243 |    243 |      0 |      0 | [0] | [0] || 243 0 0 || agrees
+  subsets of directions                        |     32 |     32 |      1 |      1 | [0] | [0] || 32 1 1 || agrees
+  values of PD                                 |      6 |      6 |      0 |      0 | [0] | [0] || 6 0 0 || agrees
+  values of R4                                 |   1811 |   1811 |      0 |      0 | [0] | [0] || 1811 0 0 || agrees
+  values of cl                                 |    165 |    165 |      0 |      0 | [0] | [0] || 165 0 0 || agrees
+  active objects without a kind: 0
+  rows differing from the builder's log: 0
+  CFI-symmetric (atom convention) active objects: 1393; largest |sup_CFI| 8 (2(n-1) = 8); kinds attaining: ['entries nu_C, dim C=1']
+  CFI-symmetric (literal, atoms without components) active objects: 1; their kinds: ['constants and modes (ordinals 0..15)', 'non-leaf tuples, dim C=5', 'subsets of directions']; largest |sup| 0
+  undecided identity checks so far: 0
+  LA self-test (random objects, random flips): 300/300
+=== n=5 |S|=15 (odd) output=False steps=43 active objects=10101 (A-07 marks 10100, +mode 15: True) |E|=80 HF(E^) nodes=9589  run 1.1s, LA 0.2s, Def17 0.1s
+  kind | count | (1) | (2) | CFI-sym | |sup| | log2|Orb| || literal: (1) (2) sym || builder row
+  atom: edge atom                              |    160 |    160 |    160 |    160 | [1] | [1] || 0 160 0 || agrees
+  atom: gadget vertex (as its neighbourhood)   |    512 |      0 |    512 |      0 | [5] | [5] || 0 0 0 || agrees
+  blocks                                       |    405 |    405 |      0 |      0 | [0] | [0] || 405 0 0 || agrees
+  constants and modes (ordinals 0..15)         |     16 |     16 |      1 |      1 | [0] | [0] || 16 1 1 || agrees
+  directions (elements of Dirs)                |      5 |      5 |      0 |      0 | [0] | [0] || 5 0 0 || agrees
+  entries nu_C, dim C=0                        |     32 |     32 |     32 |     32 | [5] | [1] || 32 0 0 || agrees
+  entries nu_C, dim C=1                        |     80 |     80 |     80 |     80 | [8] | [1] || 80 0 0 || agrees
+  entries nu_C, dim C=2                        |     80 |     80 |      0 |      0 | [12] | [1] || 80 0 0 || agrees
+  entries nu_C, dim C=3                        |     40 |     40 |      0 |      0 | [16] | [1] || 40 0 0 || agrees
+  entries nu_C, dim C=4                        |     10 |     10 |      0 |      0 | [16] | [1] || 10 0 0 || agrees
+  entries nu_C, dim C=5                        |      1 |      1 |      1 |      1 | [0] | [0] || 1 1 1 || agrees
+  gadget sets tau_v                            |     32 |     32 |     32 |     32 | [5] | [1] || 32 0 0 || agrees
+  half-block 2-sets hv                         |    540 |    540 |      0 |      0 | [0] | [0] || 540 0 0 || agrees
+  leaf tuples N(g)                             |    512 |      0 |    512 |      0 | [5] | [5] || 0 0 0 || agrees
+  non-leaf tuples, dim C=1                     |    640 |      0 |    640 |      0 | [8] | [4] || 0 0 0 || agrees
+  non-leaf tuples, dim C=2                     |    320 |      0 |      0 |      0 | [12] | [3] || 0 0 0 || agrees
+  non-leaf tuples, dim C=3                     |     80 |      0 |      0 |      0 | [16] | [2] || 0 0 0 || agrees
+  non-leaf tuples, dim C=4                     |     10 |     10 |      0 |      0 | [16] | [1] || 10 0 0 || agrees
+  pairs e*                                     |     80 |     80 |      0 |      0 | [0] | [0] || 80 0 0 || agrees
+  pairs in split elements, block d=1           |    640 |      0 |    640 |      0 | [2] | [2] || 0 0 0 || agrees
+  pairs in split elements, block d=2           |    960 |      0 |    960 |      0 | [4] | [2] || 0 0 0 || agrees
+  pairs in split elements, block d=3           |    480 |      0 |      0 |      0 | [8] | [2] || 0 0 0 || agrees
+  pairs in split elements, block d=4           |     80 |      0 |      0 |      0 | [16] | [2] || 0 0 0 || agrees
+  points, block d=0                            |    160 |    160 |    160 |    160 | [1] | [1] || 0 160 0 || agrees
+  points, block d=1                            |    320 |    320 |    320 |    320 | [2] | [1] || 320 0 0 || agrees
+  points, block d=2                            |    240 |      0 |    240 |      0 | [4] | [1] || 0 0 0 || agrees
+  points, block d=3                            |     80 |     80 |      0 |      0 | [8] | [1] || 80 0 0 || agrees
+  points, block d=4                            |     10 |      0 |      0 |      0 | [16] | [1] || 0 0 0 || agrees
+  pts(beta), d=0                               |     80 |     80 |      0 |      0 | [0] | [0] || 80 0 0 || agrees
+  pts(beta), d=1                               |    160 |    160 |      0 |      0 | [0] | [0] || 160 0 0 || agrees
+  pts(beta), d=2                               |    120 |    120 |      0 |      0 | [0] | [0] || 120 0 0 || agrees
+  pts(beta), d=3                               |     40 |     40 |      0 |      0 | [0] | [0] || 40 0 0 || agrees
+  pts(beta), d=4                               |      5 |      5 |      0 |      0 | [0] | [0] || 5 0 0 || agrees
+  se(beta), d=1                                |    160 |    160 |      0 |      0 | [0] | [0] || 160 0 0 || agrees
+  se(beta), d=2                                |    120 |    120 |      0 |      0 | [0] | [0] || 120 0 0 || agrees
+  se(beta), d=3                                |     40 |     40 |      0 |      0 | [0] | [0] || 40 0 0 || agrees
+  se(beta), d=4                                |      5 |      5 |      0 |      0 | [0] | [0] || 5 0 0 || agrees
+  split elements, block d=1                    |    320 |    320 |    320 |    320 | [2] | [1] || 320 0 0 || agrees
+  split elements, block d=2                    |    480 |    480 |    480 |    480 | [4] | [1] || 480 0 0 || agrees
+  split elements, block d=3                    |    240 |    240 |      0 |      0 | [8] | [1] || 240 0 0 || agrees
+  split elements, block d=4                    |     40 |     40 |      0 |      0 | [16] | [1] || 40 0 0 || agrees
+  stars                                        |     32 |     32 |      0 |      0 | [0] | [0] || 32 0 0 || agrees
+  stored set BL                                |      1 |      1 |      0 |      0 | [0] | [0] || 1 0 0 || agrees
+  stored set Dirs                              |      1 |      1 |      0 |      0 | [0] | [0] || 1 0 0 || agrees
+  stored set EA                                |      1 |      1 |      0 |      0 | [0] | [0] || 1 0 0 || agrees
+  stored set EA0                               |      1 |      1 |      0 |      0 | [0] | [0] || 1 0 0 || agrees
+  stored set GV                                |      1 |      0 |      1 |      0 | [80] | [31] || 0 0 0 || agrees
+  stored set P                                 |      1 |      1 |      0 |      0 | [0] | [0] || 1 0 0 || agrees
+  stored set SC                                |      1 |      1 |      0 |      0 | [0] | [0] || 1 0 0 || agrees
+  stored set Vb                                |      1 |      1 |      0 |      0 | [0] | [0] || 1 0 0 || agrees
+  subcubes                                     |    243 |    243 |      0 |      0 | [0] | [0] || 243 0 0 || agrees
+  subsets of directions                        |     32 |     32 |      1 |      1 | [0] | [0] || 32 1 1 || agrees
+  values of PD                                 |      6 |      6 |      0 |      0 | [0] | [0] || 6 0 0 || agrees
+  values of R4                                 |   1811 |   1811 |      0 |      0 | [0] | [0] || 1811 0 0 || agrees
+  values of cl                                 |    165 |    165 |      0 |      0 | [0] | [0] || 165 0 0 || agrees
+  active objects without a kind: 0
+  rows differing from the builder's log: 0
+  CFI-symmetric (atom convention) active objects: 1393; largest |sup_CFI| 8 (2(n-1) = 8); kinds attaining: ['entries nu_C, dim C=1']
+  CFI-symmetric (literal, atoms without components) active objects: 1; their kinds: ['constants and modes (ordinals 0..15)', 'entries nu_C, dim C=5', 'subsets of directions']; largest |sup| 0
+  undecided identity checks so far: 0
+  LA self-test (random objects, random flips): 300/300
+=== n=6 |S|=30 (even) output=True steps=49 active objects=44399 (A-07 marks 44398, +mode 15: True) |E|=192 HF(E^) nodes=42351  run 18.6s, LA 1.2s, Def17 0.4s
+  kind | count | (1) | (2) | CFI-sym | |sup| | log2|Orb| || literal: (1) (2) sym || builder row
+  atom: edge atom                              |    384 |    384 |    384 |    384 | [1] | [1] || 0 384 0 || agrees
+  atom: gadget vertex (as its neighbourhood)   |   2048 |      0 |   2048 |      0 | [6] | [6] || 0 0 0 || agrees
+  blocks                                       |   1458 |   1458 |      0 |      0 | [0] | [0] || 1458 0 0 || agrees
+  constants and modes (ordinals 0..15)         |     16 |     16 |      1 |      1 | [0] | [0] || 16 1 1 || agrees
+  directions (elements of Dirs)                |      6 |      6 |      0 |      0 | [0] | [0] || 6 0 0 || agrees
+  entries nu_C, dim C=0                        |     64 |     64 |     64 |     64 | [6] | [1] || 64 0 0 || agrees
+  entries nu_C, dim C=1                        |    192 |    192 |    192 |    192 | [10] | [1] || 192 0 0 || agrees
+  entries nu_C, dim C=2                        |    240 |    240 |      0 |      0 | [16] | [1] || 240 0 0 || agrees
+  entries nu_C, dim C=3                        |    160 |    160 |      0 |      0 | [24] | [1] || 160 0 0 || agrees
+  entries nu_C, dim C=4                        |     60 |     60 |      0 |      0 | [32] | [1] || 60 0 0 || agrees
+  entries nu_C, dim C=5                        |      6 |      6 |      0 |      0 | [32] | [1] || 6 0 0 || agrees
+  entries nu_C, dim C=6                        |      1 |      1 |      0 |      0 | [0] | [0] || 1 0 0 || agrees
+  gadget sets tau_v                            |     64 |     64 |     64 |     64 | [6] | [1] || 64 0 0 || agrees
+  half-block 2-sets hv                         |   2430 |   2430 |      0 |      0 | [0] | [0] || 2430 0 0 || agrees
+  leaf tuples N(g)                             |   2048 |      0 |   2048 |      0 | [6] | [6] || 0 0 0 || agrees
+  non-leaf tuples, dim C=1                     |   3072 |      0 |   3072 |      0 | [10] | [5] || 0 0 0 || agrees
+  non-leaf tuples, dim C=2                     |   1920 |      0 |      0 |      0 | [16] | [4] || 0 0 0 || agrees
+  non-leaf tuples, dim C=3                     |    640 |      0 |      0 |      0 | [24] | [3] || 0 0 0 || agrees
+  non-leaf tuples, dim C=4                     |    120 |      0 |      0 |      0 | [32] | [2] || 0 0 0 || agrees
+  non-leaf tuples, dim C=5                     |      6 |      6 |      0 |      0 | [32] | [1] || 6 0 0 || agrees
+  non-leaf tuples, dim C=6                     |      1 |      1 |      1 |      1 | [0] | [0] || 1 1 1 || agrees
+  pairs e*                                     |    192 |    192 |      0 |      0 | [0] | [0] || 192 0 0 || agrees
+  pairs in split elements, block d=1           |   1920 |      0 |   1920 |      0 | [2] | [2] || 0 0 0 || agrees
+  pairs in split elements, block d=2           |   3840 |      0 |   3840 |      0 | [4] | [2] || 0 0 0 || agrees
+  pairs in split elements, block d=3           |   2880 |      0 |      0 |      0 | [8] | [2] || 0 0 0 || agrees
+  pairs in split elements, block d=4           |    960 |      0 |      0 |      0 | [16] | [2] || 0 0 0 || agrees
+  pairs in split elements, block d=5           |    120 |      0 |      0 |      0 | [32] | [2] || 0 0 0 || agrees
+  points, block d=0                            |    384 |    384 |    384 |    384 | [1] | [1] || 0 384 0 || agrees
+  points, block d=1                            |    960 |    960 |    960 |    960 | [2] | [1] || 960 0 0 || agrees
+  points, block d=2                            |    960 |      0 |    960 |      0 | [4] | [1] || 0 0 0 || agrees
+  points, block d=3                            |    480 |    480 |      0 |      0 | [8] | [1] || 480 0 0 || agrees
+  points, block d=4                            |    120 |      0 |      0 |      0 | [16] | [1] || 0 0 0 || agrees
+  points, block d=5                            |     12 |     12 |      0 |      0 | [32] | [1] || 12 0 0 || agrees
+  pts(beta), d=0                               |    192 |    192 |      0 |      0 | [0] | [0] || 192 0 0 || agrees
+  pts(beta), d=1                               |    480 |    480 |      0 |      0 | [0] | [0] || 480 0 0 || agrees
+  pts(beta), d=2                               |    480 |    480 |      0 |      0 | [0] | [0] || 480 0 0 || agrees
+  pts(beta), d=3                               |    240 |    240 |      0 |      0 | [0] | [0] || 240 0 0 || agrees
+  pts(beta), d=4                               |     60 |     60 |      0 |      0 | [0] | [0] || 60 0 0 || agrees
+  pts(beta), d=5                               |      6 |      6 |      0 |      0 | [0] | [0] || 6 0 0 || agrees
+  se(beta), d=1                                |    480 |    480 |      0 |      0 | [0] | [0] || 480 0 0 || agrees
+  se(beta), d=2                                |    480 |    480 |      0 |      0 | [0] | [0] || 480 0 0 || agrees
+  se(beta), d=3                                |    240 |    240 |      0 |      0 | [0] | [0] || 240 0 0 || agrees
+  se(beta), d=4                                |     60 |     60 |      0 |      0 | [0] | [0] || 60 0 0 || agrees
+  se(beta), d=5                                |      6 |      6 |      0 |      0 | [0] | [0] || 6 0 0 || agrees
+  split elements, block d=1                    |    960 |    960 |    960 |    960 | [2] | [1] || 960 0 0 || agrees
+  split elements, block d=2                    |   1920 |   1920 |   1920 |   1920 | [4] | [1] || 1920 0 0 || agrees
+  split elements, block d=3                    |   1440 |   1440 |      0 |      0 | [8] | [1] || 1440 0 0 || agrees
+  split elements, block d=4                    |    480 |    480 |      0 |      0 | [16] | [1] || 480 0 0 || agrees
+  split elements, block d=5                    |     60 |     60 |      0 |      0 | [32] | [1] || 60 0 0 || agrees
+  stars                                        |     64 |     64 |      0 |      0 | [0] | [0] || 64 0 0 || agrees
+  stored set BL                                |      1 |      1 |      0 |      0 | [0] | [0] || 1 0 0 || agrees
+  stored set Dirs                              |      1 |      1 |      0 |      0 | [0] | [0] || 1 0 0 || agrees
+  stored set EA                                |      1 |      1 |      0 |      0 | [0] | [0] || 1 0 0 || agrees
+  stored set EA0                               |      1 |      1 |      0 |      0 | [0] | [0] || 1 0 0 || agrees
+  stored set GV                                |      1 |      0 |      1 |      0 | [192] | [63] || 0 0 0 || agrees
+  stored set P                                 |      1 |      1 |      0 |      0 | [0] | [0] || 1 0 0 || agrees
+  stored set SC                                |      1 |      1 |      0 |      0 | [0] | [0] || 1 0 0 || agrees
+  stored set Vb                                |      1 |      1 |      0 |      0 | [0] | [0] || 1 0 0 || agrees
+  subcubes                                     |    729 |    729 |      0 |      0 | [0] | [0] || 729 0 0 || agrees
+  subsets of directions                        |     64 |     64 |      1 |      1 | [0] | [0] || 64 1 1 || agrees
+  values of PD                                 |      7 |      7 |      0 |      0 | [0] | [0] || 7 0 0 || agrees
+  values of R4                                 |   8985 |   8985 |      0 |      0 | [0] | [0] || 8985 0 0 || agrees
+  values of cl                                 |    582 |    582 |      0 |      0 | [0] | [0] || 582 0 0 || agrees
+  active objects without a kind: 0
+  rows differing from the builder's log: 0
+  CFI-symmetric (atom convention) active objects: 4481; largest |sup_CFI| 10 (2(n-1) = 10); kinds attaining: ['entries nu_C, dim C=1']
+  CFI-symmetric (literal, atoms without components) active objects: 1; their kinds: ['constants and modes (ordinals 0..15)', 'non-leaf tuples, dim C=6', 'subsets of directions']; largest |sup| 0
+  undecided identity checks so far: 0
+  LA self-test (random objects, random flips): 120/120
+=== n=6 |S|=27 (odd) output=False steps=49 active objects=44411 (A-07 marks 44410, +mode 15: True) |E|=192 HF(E^) nodes=42363  run 19.4s, LA 1.6s, Def17 0.4s
+  kind | count | (1) | (2) | CFI-sym | |sup| | log2|Orb| || literal: (1) (2) sym || builder row
+  atom: edge atom                              |    384 |    384 |    384 |    384 | [1] | [1] || 0 384 0 || agrees
+  atom: gadget vertex (as its neighbourhood)   |   2048 |      0 |   2048 |      0 | [6] | [6] || 0 0 0 || agrees
+  blocks                                       |   1458 |   1458 |      0 |      0 | [0] | [0] || 1458 0 0 || agrees
+  constants and modes (ordinals 0..15)         |     16 |     16 |      1 |      1 | [0] | [0] || 16 1 1 || agrees
+  directions (elements of Dirs)                |      6 |      6 |      0 |      0 | [0] | [0] || 6 0 0 || agrees
+  entries nu_C, dim C=0                        |     64 |     64 |     64 |     64 | [6] | [1] || 64 0 0 || agrees
+  entries nu_C, dim C=1                        |    192 |    192 |    192 |    192 | [10] | [1] || 192 0 0 || agrees
+  entries nu_C, dim C=2                        |    240 |    240 |      0 |      0 | [16] | [1] || 240 0 0 || agrees
+  entries nu_C, dim C=3                        |    160 |    160 |      0 |      0 | [24] | [1] || 160 0 0 || agrees
+  entries nu_C, dim C=4                        |     60 |     60 |      0 |      0 | [32] | [1] || 60 0 0 || agrees
+  entries nu_C, dim C=5                        |     12 |     12 |      0 |      0 | [32] | [1] || 12 0 0 || agrees
+  entries nu_C, dim C=6                        |      1 |      1 |      1 |      1 | [0] | [0] || 1 1 1 || agrees
+  gadget sets tau_v                            |     64 |     64 |     64 |     64 | [6] | [1] || 64 0 0 || agrees
+  half-block 2-sets hv                         |   2430 |   2430 |      0 |      0 | [0] | [0] || 2430 0 0 || agrees
+  leaf tuples N(g)                             |   2048 |      0 |   2048 |      0 | [6] | [6] || 0 0 0 || agrees
+  non-leaf tuples, dim C=1                     |   3072 |      0 |   3072 |      0 | [10] | [5] || 0 0 0 || agrees
+  non-leaf tuples, dim C=2                     |   1920 |      0 |      0 |      0 | [16] | [4] || 0 0 0 || agrees
+  non-leaf tuples, dim C=3                     |    640 |      0 |      0 |      0 | [24] | [3] || 0 0 0 || agrees
+  non-leaf tuples, dim C=4                     |    120 |      0 |      0 |      0 | [32] | [2] || 0 0 0 || agrees
+  non-leaf tuples, dim C=5                     |     12 |     12 |      0 |      0 | [32] | [1] || 12 0 0 || agrees
+  pairs e*                                     |    192 |    192 |      0 |      0 | [0] | [0] || 192 0 0 || agrees
+  pairs in split elements, block d=1           |   1920 |      0 |   1920 |      0 | [2] | [2] || 0 0 0 || agrees
+  pairs in split elements, block d=2           |   3840 |      0 |   3840 |      0 | [4] | [2] || 0 0 0 || agrees
+  pairs in split elements, block d=3           |   2880 |      0 |      0 |      0 | [8] | [2] || 0 0 0 || agrees
+  pairs in split elements, block d=4           |    960 |      0 |      0 |      0 | [16] | [2] || 0 0 0 || agrees
+  pairs in split elements, block d=5           |    120 |      0 |      0 |      0 | [32] | [2] || 0 0 0 || agrees
+  points, block d=0                            |    384 |    384 |    384 |    384 | [1] | [1] || 0 384 0 || agrees
+  points, block d=1                            |    960 |    960 |    960 |    960 | [2] | [1] || 960 0 0 || agrees
+  points, block d=2                            |    960 |      0 |    960 |      0 | [4] | [1] || 0 0 0 || agrees
+  points, block d=3                            |    480 |    480 |      0 |      0 | [8] | [1] || 480 0 0 || agrees
+  points, block d=4                            |    120 |      0 |      0 |      0 | [16] | [1] || 0 0 0 || agrees
+  points, block d=5                            |     12 |     12 |      0 |      0 | [32] | [1] || 12 0 0 || agrees
+  pts(beta), d=0                               |    192 |    192 |      0 |      0 | [0] | [0] || 192 0 0 || agrees
+  pts(beta), d=1                               |    480 |    480 |      0 |      0 | [0] | [0] || 480 0 0 || agrees
+  pts(beta), d=2                               |    480 |    480 |      0 |      0 | [0] | [0] || 480 0 0 || agrees
+  pts(beta), d=3                               |    240 |    240 |      0 |      0 | [0] | [0] || 240 0 0 || agrees
+  pts(beta), d=4                               |     60 |     60 |      0 |      0 | [0] | [0] || 60 0 0 || agrees
+  pts(beta), d=5                               |      6 |      6 |      0 |      0 | [0] | [0] || 6 0 0 || agrees
+  se(beta), d=1                                |    480 |    480 |      0 |      0 | [0] | [0] || 480 0 0 || agrees
+  se(beta), d=2                                |    480 |    480 |      0 |      0 | [0] | [0] || 480 0 0 || agrees
+  se(beta), d=3                                |    240 |    240 |      0 |      0 | [0] | [0] || 240 0 0 || agrees
+  se(beta), d=4                                |     60 |     60 |      0 |      0 | [0] | [0] || 60 0 0 || agrees
+  se(beta), d=5                                |      6 |      6 |      0 |      0 | [0] | [0] || 6 0 0 || agrees
+  split elements, block d=1                    |    960 |    960 |    960 |    960 | [2] | [1] || 960 0 0 || agrees
+  split elements, block d=2                    |   1920 |   1920 |   1920 |   1920 | [4] | [1] || 1920 0 0 || agrees
+  split elements, block d=3                    |   1440 |   1440 |      0 |      0 | [8] | [1] || 1440 0 0 || agrees
+  split elements, block d=4                    |    480 |    480 |      0 |      0 | [16] | [1] || 480 0 0 || agrees
+  split elements, block d=5                    |     60 |     60 |      0 |      0 | [32] | [1] || 60 0 0 || agrees
+  stars                                        |     64 |     64 |      0 |      0 | [0] | [0] || 64 0 0 || agrees
+  stored set BL                                |      1 |      1 |      0 |      0 | [0] | [0] || 1 0 0 || agrees
+  stored set Dirs                              |      1 |      1 |      0 |      0 | [0] | [0] || 1 0 0 || agrees
+  stored set EA                                |      1 |      1 |      0 |      0 | [0] | [0] || 1 0 0 || agrees
+  stored set EA0                               |      1 |      1 |      0 |      0 | [0] | [0] || 1 0 0 || agrees
+  stored set GV                                |      1 |      0 |      1 |      0 | [192] | [63] || 0 0 0 || agrees
+  stored set P                                 |      1 |      1 |      0 |      0 | [0] | [0] || 1 0 0 || agrees
+  stored set SC                                |      1 |      1 |      0 |      0 | [0] | [0] || 1 0 0 || agrees
+  stored set Vb                                |      1 |      1 |      0 |      0 | [0] | [0] || 1 0 0 || agrees
+  subcubes                                     |    729 |    729 |      0 |      0 | [0] | [0] || 729 0 0 || agrees
+  subsets of directions                        |     64 |     64 |      1 |      1 | [0] | [0] || 64 1 1 || agrees
+  values of PD                                 |      7 |      7 |      0 |      0 | [0] | [0] || 7 0 0 || agrees
+  values of R4                                 |   8985 |   8985 |      0 |      0 | [0] | [0] || 8985 0 0 || agrees
+  values of cl                                 |    582 |    582 |      0 |      0 | [0] | [0] || 582 0 0 || agrees
+  active objects without a kind: 0
+  rows differing from the builder's log: 0
+  CFI-symmetric (atom convention) active objects: 4481; largest |sup_CFI| 10 (2(n-1) = 10); kinds attaining: ['entries nu_C, dim C=1']
+  CFI-symmetric (literal, atoms without components) active objects: 1; their kinds: ['constants and modes (ordinals 0..15)', 'entries nu_C, dim C=6', 'subsets of directions']; largest |sup| 0
+  undecided identity checks so far: 0
+  LA self-test (random objects, random flips): 120/120
+python3 -I checks/audit_H-06_def17_independent.py 3 4 5 6  52.17s user 0.22s system 99% cpu 52.599 total
