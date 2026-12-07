@@ -22,8 +22,8 @@ Every hand-in goes to `ledger/` in the format of `ledger/README.md`.
 | ID | Issue | The hand-in must contain | Needs | Status |
 | --- | --- | --- | --- | --- |
 | H-01 | Read Pago 2023 in full | Statement sheet: Defs 6, 8, 9, 17, 19; Thms 1, 2, 31, 67, 75; the open questions with their dependencies | | audited-pass; sheet corrected in run 18 |
-| H-02 | Subgroups of small index in the symmetric and hyperoctahedral groups | Precise statements with sources; what a polynomial orbit allows over $Q_n$ | H-01 | handed-in |
-| H-03 | Computation over small hypercubes | For $n\le 5$: orbits of vectors of the edge space, invariant subspaces, fan-in dimension of symmetric XOR-circuits; script and log in `checks/` | H-01 | audited-fail (1) on one mislabelled count; rework not yet dispatched; defects in `2026-12-07-H-03-auditor-1.md` |
+| H-02 | Subgroups of small index in the symmetric and hyperoctahedral groups | Precise statements with sources; what a polynomial orbit allows over $Q_n$ | H-01 | audited-fail (1); rework running (run 53); defects in `2026-12-07-H-02-auditor-1.md` |
+| H-03 | Computation over small hypercubes | For $n\le 5$: orbits of vectors of the edge space, invariant subspaces, fan-in dimension of symmetric XOR-circuits; script and log in `checks/` | H-01 | audited-fail (1) on one mislabelled count; rework running (run 52) |
 | H-04 | Rank the open questions | A proposal for gate 1 with reasons | H-01 to H-03 | open |
 
 ## Team A: algorithms
@@ -159,7 +159,7 @@ Builder, scout, formalizer and auditor runs count. Hand-ins are in `ledger/`.
 | 34 | A-01 | auditor, second audit (the proofs of part 3) | `2026-12-07-A-01-auditor-2.md` | pass: part 3 proved, checked step by step and by independent code; eight minor defects |
 | 35 | H-05 | builder | `2026-12-07-H-05-builder-1.md` | derived: the needed form follows from Lemma 74; one step of the appendix not confirmed; audit running (run 48) |
 | 36 | L-01 | auditor, second audit | `2026-12-07-L-01-auditor-2.md` | fail on one sentence about the source of an axiom; build, licence and eight earlier defects confirmed |
-| 37 | H-02 | auditor | | running |
+| 37 | H-02 | auditor | `2026-12-07-H-02-auditor-1.md` | fail: the range of a classical theorem misdescribed in two of three quotations; the search not recorded as the protocol asks; one derived claim not confirmed. Orbit sizes and examples recomputed and confirmed |
 | 38 | A-02 | scout, second run | `2026-12-07-A-02-scout-2.md` | all defects answered; part 4 rewritten; second audit held |
 | 39 | H-03 | auditor | `2026-12-07-H-03-auditor-1.md` | fail on one defect (pairs printed as gates); orbits, lattice and all nine circuit families confirmed by independent code |
 | 40 | S-02 | scout, second run | `2026-12-07-S-02-scout-2.md` | defects answered; a new lemma and proposition on selectors for whole rows; second audit held |
@@ -174,6 +174,11 @@ Builder, scout, formalizer and auditor runs count. Hand-ins are in `ledger/`.
 | 49 | A-04 | auditor (proofs) | | running |
 | 50 | A-04 | auditor (independent implementation) | | running |
 | 51 | Z-01 | scout, third run | | narrow third attempt by the chair's ruling; running |
+| 52 | H-03 | builder, second run | | rework after the failed audit; running |
+| 53 | H-02 | scout, second run | | rework after the failed audit; running |
+
+The window reset at 06:40. Runs 37, 42 to 51 were resumed from their saved state at
+06:42.
 
 Runs 7 to 10, 12 to 14 were cut off by the five-hour usage window at about 01:12 and
 resumed from their saved state at 01:42.
