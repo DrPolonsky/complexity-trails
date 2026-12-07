@@ -83,7 +83,7 @@ audits of Z-01, A-01, H-01 and L-01.
 | A-08 | Novelty search for the result of A-04 | Search terms, sources opened, what each says: is the CFI query over hypercubes known to be definable or not definable in choiceless polynomial time; is the construction in print | A-04 | audited-pass on the second audit (one moderate and seven minor defects; corrections in run 76) |
 | A-10 | The scheme of A-04 and its program in the other convention for the CFI graph, the one the literature uses, with an edge between the two atoms of a pair | The preprocessing, the program and the theorem restated for that convention, or the step that fails | A-07 | audited-pass (two moderate and five minor defects); conditional on A-07; corrections owed |
 | A-09 | Which base graphs admit the scheme of A-04 | The property used, stated without hypercubes; examples and non-examples | A-07 | open |
-| L-06 | Lean statements for the scheme of A-04 | Statements of the lemmas and the theorem; then proofs | A-04 (twice audited) | statements reviewed: pass. Proof stage, first run handed in: 30 of 50 proved, among them the main theorem; 20 not reached. Audit of the build owed (held: the day's runs are spent) |
+| L-06 | Lean statements for the scheme of A-04 | Statements of the lemmas and the theorem; then proofs | A-04 (twice audited) | statements reviewed: pass. Proof stage: 30 of 50 checked, among them the main theorem (build audited, run 83: pass); 20 open: cube automorphisms, one clause of Lemma A, the count of Lemma B, most sizes |
 | L-05 | Read `leanprover/cslib` at the tag that matches our mathlib | What it provides; a recommendation on depending on it | L-01 | open |
 | T-07 | A primary source for the inclusion of fixed-point logic with counting in $C^\omega_{\infty\omega}$ on finite structures | The statement and its proof read in the full text; the definition of the logic used; whether it is the one T-02 needs; the sentence Proposition U may then carry | T-02 | running (run 84) |
 | H-08 | Dixon and Mortimer, Section 5.2, from the owner's book scan | Theorems 5.2A and 5.2B as the book states them; what changes in H-02 | H-02 | running (run 92) |
@@ -255,7 +255,7 @@ resumed from their saved state at 01:42.
 | --- | --- | --- | --- | --- |
 | 81 | A-07 | builder, third run (defects A1, A3) | `2026-12-07-A-07-builder-3.md` | running |
 | 82 | A-10 | builder, second run (corrections; three presentations) | `2026-12-07-A-10-builder-2.md` | running |
-| 83 | L-06 | auditor (the Lean build) | `2026-12-07-L-06-auditor-2.md` | running |
+| 83 | L-06 | auditor (the Lean build) | `2026-12-07-L-06-auditor-2.md` | pass, three minor defects: clean build; 30 of 50 statements free of `sorryAx`; the main theorem, for every dimension and charge, rests on the three standard axioms only; statements unchanged since the review. Not covered: the program of A-07, cube automorphisms, the sizes |
 | 84 | T-07 | scout | `2026-12-07-T-07-scout-1.md` | running |
 | 85 | A-02 | auditor, second audit | `2026-12-07-A-02-auditor-2.md` | running |
 | 86 | S-01 | auditor, second audit | `2026-12-07-S-01-auditor-2.md` | running |
