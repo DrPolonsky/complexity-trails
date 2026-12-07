@@ -1,0 +1,33 @@
+python 3.15.2
+== 1. Lemma M by truth-table second differences
+n=3: dim of space of f with all minors affine = 5; n+1 = 4
+n=4: dim of space of f with all minors affine = 5; n+1 = 5
+n=5: dim of space of f with all minors affine = 6; n+1 = 6
+n=6: dim of space of f with all minors affine = 7; n+1 = 7
+n=7: dim of space of f with all minors affine = 8; n+1 = 8
+n=8: dim of space of f with all minors affine = 9; n+1 = 9
+== 2. Lemma P / Chen m=3
+arity 2: idempotent non-affine ops = 2; not generating AND/OR/MAJ = 0
+arity 3: idempotent non-affine ops = 60; not generating AND/OR/MAJ = 0
+arity 4: idempotent non-affine ops = 16376; with all ternary minors affine = 0
+== 3. Pol({0,1}; x+y+z=0) up to arity 3
+arity 1: #Pol = 2; equals linear maps (2^k = 2): True
+arity 2: #Pol = 4; equals linear maps (2^k = 4): True
+arity 3: #Pol = 8; equals linear maps (2^k = 8): True
+== 4. odd sums preserve R^j_a of E_{Z2,3}
+odd sums (arity <= 4) preserve all R^j_a: True
+== 5. Proposition N examples
+1-in-3 arity 1: #Pol = 1, proj
+1-in-3 arity 2: #Pol = 2, proj
+1-in-3 arity 3: #Pol = 3, proj
+NAE arity 1: #Pol = 2, proj+neg
+NAE arity 2: #Pol = 4, proj+neg
+NAE arity 3: #Pol = 6, proj+neg
+== 6. Horn and 2-SAT procedures against brute force (random)
+Horn mismatches = 0; 2-SAT criterion mismatches = 0 (3000 random trials each)
+== 7. selector beyond Gamma = {!=}
+{OR,NAND}, instance OR(x,y),OR(y,x),NAND(x,y),NAND(y,x): (#sol, #aut, #invariant sol) = (2, 2, 0)
+{x+y+z=1,{0}}, instance R(x,y,z),R(y,x,z),U(z): (#sol, #aut, #invariant sol) = (2, 2, 0)
+{OR,NAND}: const0 False, const1 False, AND False, OR False, MAJ True, MINORITY False
+{x+y+z=1,{0}}: const0 False, const1 False, AND False, OR False, MAJ False, MINORITY True
+RESULT: all checks agree with the note
