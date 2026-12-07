@@ -1,0 +1,5 @@
+A-10 audit, independent check. seed 20261207
+route (a) n=7: output right 4/4; renaming exact 4/4  [137.3s]
+n=2 route (a): EA' empty on all 16 charge sets (asserted)
+n=2 route (b), reference procedure with I1/I2 replaced: output right 16/16; renaming exact 16/16; Fail []
+n=2 reference procedure on E1: Fail (preprocessing: CFI graph not bipartite between edge atoms and gadget vertices)
