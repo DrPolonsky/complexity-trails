@@ -14,7 +14,7 @@ Every hand-in goes to `ledger/` in the format of `ledger/README.md`.
 | T-02 | Write Proposition U in full | Definitions, the feet-system as an interpretation with its dimension and variable count, the self-reduction, the proof, the exact relation of $k$ to meagerness | T-01 | running |
 | T-03 | Audit T-02 | Verdict with reasons; a recomputation with independent code | T-02 | open |
 | T-04 | The twist note | Classification of CFI graphs and the cohomological form, both with proofs; local triviality; comparison with the 1992 paper read in full; Q9 | | audited-fail (1); rework running (run 45); defects in `2026-12-07-T-04-auditor-1.md` |
-| T-05 | Novelty search for E1 and Proposition U | Search terms, sources opened, what each says; Holm's thesis, Grädel and Pakusa 2019, Dawar and others 2013 | | handed-in |
+| T-05 | Novelty search for E1 and Proposition U | Search terms, sources opened, what each says; Holm's thesis, Grädel and Pakusa 2019, Dawar and others 2013 | | audited-fail (1); rework running (run 46); defects in `2026-12-07-T-05-auditor-1.md` |
 | T-06 | The kernel and cokernel table beyond the two-element field | A conjectured table for $\mathbb{Z}_p$, $\mathbb{Z}_{p^k}$, finite abelian groups, with evidence; the place of Lichter 2023 | T-04 | open |
 
 ## Team H: hypercubes
@@ -143,7 +143,7 @@ Builder, scout, formalizer and auditor runs count. Hand-ins are in `ledger/`.
 | 26 | S-02 | auditor | `2026-12-07-S-02-auditor-1.md` | fail: lemmas and propositions hold; one statement too wide, one claim not in its source; seven corrections to E5 stand |
 | 27 | A-06 | builder | `2026-12-07-A-06-builder-1.md` | derived: the gap is real; a computed counterexample for pairs; a repair sketch; audit pending |
 | 28 | T-04 | auditor | `2026-12-07-T-04-auditor-1.md` | fail: the main theorems are proved step by step and recomputed; two remarks wrong, two conjectures ill-posed or already settled, two source statements misreported, the 1992 paper not read in full |
-| 29 | T-05 | auditor | | running |
+| 29 | T-05 | auditor | `2026-12-07-T-05-auditor-1.md` | fail: an earlier, nearer source for Proposition U missed (Bodirsky, Pakusa, Rydval 2020, arXiv 2002.09451v1, Prop. 4.10); the "defines the solution" half follows from the decision half; no source found for the cohomological form of E1 |
 | 30 | S-05 | auditor | `2026-12-07-S-05-auditor-1.md` | fail: the free theorem holds only if names are atoms apart from all other values, which the note omits; three source statements misreported |
 | 31 | T-01 | auditor, second audit | `2026-12-07-T-01-auditor-2.md` | pass, five minor defects; step 4 stands after five changes, conditional on two unsourced results |
 | 32 | L-01 | formalizer, second run | `2026-12-07-L-01-formalizer-2.md` | nine defects corrected; names and licence applied; clean build; second audit pending |
@@ -160,6 +160,7 @@ Builder, scout, formalizer and auditor runs count. Hand-ins are in `ledger/`.
 | 43 | T-02 | builder | | running |
 | 44 | S-05 | builder, second run | | rework after the failed audit; running |
 | 45 | T-04 | builder, second run | | rework after the failed audit; running |
+| 46 | T-05 | scout, second run | | rework after the failed audit; running |
 
 Runs 7 to 10, 12 to 14 were cut off by the five-hour usage window at about 01:12 and
 resumed from their saved state at 01:42.
