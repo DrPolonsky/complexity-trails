@@ -10,28 +10,28 @@ Every hand-in goes to `ledger/` in the format of `ledger/README.md`.
 
 | ID | Issue | The hand-in must contain | Needs | Status |
 | --- | --- | --- | --- | --- |
-| T-01 | Audit Lemma 4.2 of Gurevich and Shelah 1996 from the full text (arXiv math/9411236) | Statement sheet for Defs 2.1.1, 2.3.1, 4.1 to 4.5, Lemmas 4.1, 4.2, 4.5, Thms 3.1, 4.1; a verdict on step 4 of Proposition U | | open |
+| T-01 | Audit Lemma 4.2 of Gurevich and Shelah 1996 from the full text (arXiv math/9411236) | Statement sheet for Defs 2.1.1, 2.3.1, 4.1 to 4.5, Lemmas 4.1, 4.2, 4.5, Thms 3.1, 4.1; a verdict on step 4 of Proposition U | | audited-fail (1); rework running (run 17), defects in `2026-12-07-T-01-auditor-1.md` |
 | T-02 | Write Proposition U in full | Definitions, the feet-system as an interpretation with its dimension and variable count, the self-reduction, the proof, the exact relation of $k$ to meagerness | T-01 | open |
 | T-03 | Audit T-02 | Verdict with reasons; a recomputation with independent code | T-02 | open |
-| T-04 | The twist note | Classification of CFI graphs and the cohomological form, both with proofs; local triviality; comparison with the 1992 paper read in full; Q9 | | open |
-| T-05 | Novelty search for E1 and Proposition U | Search terms, sources opened, what each says; Holm's thesis, Grädel and Pakusa 2019, Dawar and others 2013 | | open |
+| T-04 | The twist note | Classification of CFI graphs and the cohomological form, both with proofs; local triviality; comparison with the 1992 paper read in full; Q9 | | running |
+| T-05 | Novelty search for E1 and Proposition U | Search terms, sources opened, what each says; Holm's thesis, Grädel and Pakusa 2019, Dawar and others 2013 | | running |
 | T-06 | The kernel and cokernel table beyond the two-element field | A conjectured table for $\mathbb{Z}_p$, $\mathbb{Z}_{p^k}$, finite abelian groups, with evidence; the place of Lichter 2023 | T-04 | open |
 
 ## Team H: hypercubes
 
 | ID | Issue | The hand-in must contain | Needs | Status |
 | --- | --- | --- | --- | --- |
-| H-01 | Read Pago 2023 in full | Statement sheet: Defs 6, 8, 9, 17, 19; Thms 1, 2, 31, 67, 75; the open questions with their dependencies | | open |
-| H-02 | Subgroups of small index in the symmetric and hyperoctahedral groups | Precise statements with sources; what a polynomial orbit allows over $Q_n$ | H-01 | open |
-| H-03 | Computation over small hypercubes | For $n\le 5$: orbits of vectors of the edge space, invariant subspaces, fan-in dimension of symmetric XOR-circuits; script and log in `checks/` | H-01 | open |
+| H-01 | Read Pago 2023 in full | Statement sheet: Defs 6, 8, 9, 17, 19; Thms 1, 2, 31, 67, 75; the open questions with their dependencies | | audited-pass (six minor defects; corrections in run 18) |
+| H-02 | Subgroups of small index in the symmetric and hyperoctahedral groups | Precise statements with sources; what a polynomial orbit allows over $Q_n$ | H-01 | running |
+| H-03 | Computation over small hypercubes | For $n\le 5$: orbits of vectors of the edge space, invariant subspaces, fan-in dimension of symmetric XOR-circuits; script and log in `checks/` | H-01 | running |
 | H-04 | Rank the open questions | A proposal for gate 1 with reasons | H-01 to H-03 | open |
 
 ## Team A: algorithms
 
 | ID | Issue | The hand-in must contain | Needs | Status |
 | --- | --- | --- | --- | --- |
-| A-01 | Read Dawar, Richerby, Rossman 2008 in full | The algorithm restated as a computation of the class by flip-invariant sets; where the order is used | | open |
-| A-02 | Read Pakusa, Schalthöfer, Selman 2018 and Abu Zaid and others 2014 | What a preorder with small classes pays for; the view by dynamic programming over subsets | | open |
+| A-01 | Read Dawar, Richerby, Rossman 2008 in full | The algorithm restated as a computation of the class by flip-invariant sets; where the order is used | | handed-in |
+| A-02 | Read Pakusa, Schalthöfer, Selman 2018 and Abu Zaid and others 2014 | What a preorder with small classes pays for; the view by dynamic programming over subsets | | handed-in |
 | A-03 | Unique-solution systems without an order | A choiceless algorithm, or the reason the known methods fail (Q3) | A-02, T-02 | open |
 | A-04 | CFI over hypercubes by dynamic programming over subsets of directions | An algorithm, or an obstruction | A-01, H-01 | open |
 
@@ -39,17 +39,17 @@ Every hand-in goes to `ledger/` in the format of `ledger/README.md`.
 
 | ID | Issue | The hand-in must contain | Needs | Status |
 | --- | --- | --- | --- | --- |
-| S-01 | "SAT as augmentation" in full | From the analysis record, Round 19: contexts, the solution functor, the adjoint triple, the augmented simplicial object, the extra degeneracy | reference export | open |
-| S-02 | Schaefer's classes under symmetric solvers | Statements with proofs or with sources read in full | | open |
+| S-01 | "SAT as augmentation" in full | From the analysis record, Round 19: contexts, the solution functor, the adjoint triple, the augmented simplicial object, the extra degeneracy | reference export | running |
+| S-02 | Schaefer's classes under symmetric solvers | Statements with proofs or with sources read in full | | running |
 | S-03 | The symmetric Rice question | A query model for FPC analysts, examples, then a proof or a counterexample (Q7) | S-02 | open |
 | S-04 | Operations in place of selectors | Polymorphisms and the adjoint triple; Börner and others 2009 read in full | S-01 | open |
-| S-05 | Name-parametric terms | A calculus sketch with names and finite sets, the free theorem, a comparison with CPT (Q8); Beeri, Milo, Ta-Shma 1996; Bojańczyk and others 2013; Buneman and others 1995 | | open |
+| S-05 | Name-parametric terms | A calculus sketch with names and finite sets, the free theorem, a comparison with CPT (Q8); Beeri, Milo, Ta-Shma 1996; Bojańczyk and others 2013; Buneman and others 1995 | | running |
 
 ## Team L: Lean
 
 | ID | Issue | The hand-in must contain | Needs | Status |
 | --- | --- | --- | --- | --- |
-| L-01 | Initialize the Lean project | Current Lean 4 and mathlib; a reading of Complexitylib's code and a decision on depending on it; a passing build | | open |
+| L-01 | Initialize the Lean project | Current Lean 4 and mathlib; a reading of Complexitylib's code and a decision on depending on it; a passing build | | handed-in |
 | L-02 | The graded interface L0 | A statement file: codes with cost, semantics, the record of a bridge | L-01 | open |
 | L-03 | Library step L1 | Statements for the boundary map, the cycle space, the CFI graph, the classification; then proofs | L-01, T-04 | open |
 | L-04 | Library step L2 | Statements for contexts, the solution functor, the no-selector lemma; then proofs | L-01, S-01 | open |
@@ -58,13 +58,78 @@ Every hand-in goes to `ledger/` in the format of `ledger/README.md`.
 
 | ID | Issue | The hand-in must contain | Needs | Status |
 | --- | --- | --- | --- | --- |
-| Z-01 | Catalogue setup | The template tested on three bridges: XOR-SAT against FPC, Smale 1987, the splicing lemma | | open |
+| Z-01 | Catalogue setup | The template tested on three bridges: XOR-SAT against FPC, Smale 1987, the splicing lemma | | audited-fail (1); rework running (run 22); defects in `2026-12-07-Z-01-auditor-1.md`, ruling in `2026-12-07-Z-01-chair-1.md` |
 | Z-02 | The symmetry cluster | Entries from Anderson and Dawar 2016 and Dawar and Wilsenach 2020, read in full | Z-01 | open |
 | Z-03 | The hiding cluster | Entries from Ilango 2025, Ilango ECCC TR25-190, Krajíček 2026, Krajíček arXiv 2604.04830, Rudich 1997, Ren, Wang, Zhong 2026; a search for the announced refutation of the scaled-down Rice conjecture | Z-01 | open |
 | Z-04 | The affine exception | Where linear algebra defeats a structural obstruction: FPC, bounded width, resolution, sums of squares, the overlap gap; a test of T8 (Q10) | Z-01 | open |
 | Z-05 | Positioning | A memo against "Structure and Power" (Abramsky 2022) and game comonads | Z-01 | open |
 | Z-06 | Bridges for unrestricted Boolean code | The table of `STATE.md` E9 verified from the sources | Z-01 | open |
 
+## Follow-up issues
+
+Proposed by hand-ins and added by the chair. Sources of the proposals: the hand-ins and
+audits of Z-01, A-01, H-01 and L-01.
+
+| ID | Issue | The hand-in must contain | Needs | Status |
+| --- | --- | --- | --- | --- |
+| Z-07 | Read Hella 1996 in full (doi 10.1006/inco.1996.0070) | The cost-to-structure lemma of B-001 and B-002 as its source states it, with read depth | an open copy, or one from the owner | open |
+| Z-08 | Read Fuchs 1970, the source of the relations that Smale 1987 quotes on p. 88 | The relations as stated; the cup length; what it means for the bound of B-003 | Z-01 | open |
+| Z-09 | Catalogue entry for Dawar, Richerby, Rossman 2008, Thm 23 with Thm 33 | One entry in the revised template | Z-01, A-01 | open |
+| S-06 | Novelty search for the splicing lemma | Search terms, sources opened, what each says | Z-01 | open |
+| A-05 | Compare the restatement of A-01 with the preorder algorithm of A-02 | One note: what the two share and where they part | A-01, A-02 | open |
+| H-05 | The strong form of Theorem 75 of Pago 2023 | Whether the form that Lemma 80 needs follows; the proof of Lemma 74 and its appendix read in full | H-01 | open |
+| L-05 | Read `leanprover/cslib` at the tag that matches our mathlib | What it provides; a recommendation on depending on it | L-01 | open |
+
 ## Calibration block
 
 The first four runs are T-01, H-01, A-01 and Z-01.
+
+## Chair's notes
+
+- **Layout.** Each team works in a git worktree `.wt/<team>` on branch `team/<x>`.
+  The folder `.wt/` is excluded locally and is not in the repository. Agents do not
+  run git. The chair commits each hand-in to the team branch and merges to `main`
+  after a passed audit.
+- **Sources.** Downloaded PDFs go to `sources/pdf/` of the main checkout. All teams
+  share it. Git ignores it.
+- **T-03** is the audit of T-02. Its hand-in is not audited again.
+- **Role files.** `.claude/agents/` and `.gitignore` were missing from the bootstrap
+  commit. They were restored unchanged from the kit archive on 7 Dec 2026.
+- **Owner's decisions of 7 Dec 2026** (details in `ops/LOAD.md`).
+  - Full throttle for 72 hours. 60 runs is not a hard limit. The five-hour usage
+    window still binds: the chair throttles near its end.
+  - At a gate only the gated lines stop. The other lines keep running.
+  - Lean library: package `complexity-trails`, root namespace `ComplexityTrails`.
+  - Licence of the Lean library: Apache 2.0. To be applied by L-02.
+
+## Run log, block 1 (burst; 60 runs planned, not a hard limit by the owner's word of 7 Dec)
+
+Builder, scout, formalizer and auditor runs count. Hand-ins are in `ledger/`.
+
+| # | Issue | Role | Hand-in | Result |
+| --- | --- | --- | --- | --- |
+| 1 | T-01 | scout | `2026-12-07-T-01-scout-1.md` | sourced; step 4 "yes after four changes"; audit pending |
+| 2 | H-01 | scout | `2026-12-07-H-01-scout-1.md` | sourced; five differences from E4; audit pending |
+| 3 | A-01 | scout | `2026-12-07-A-01-scout-1.md` | sourced (preprint), part 3 derived; audit pending |
+| 4 | Z-01 | scout | `2026-12-07-Z-01-scout-1.md` | partial; audit pending |
+| 5 | T-01 | auditor | `2026-12-07-T-01-auditor-1.md` | fail: a hypothesis of Thm 1.1 dropped; "$k$-meager 2-multipede" not defined in the paper, a fifth change to step 4 needed |
+| 6 | H-01 | auditor | `2026-12-07-H-01-auditor-1.md` | pass, six minor defects |
+| 7 | A-01 | auditor | | running |
+| 8 | Z-01 | auditor | `2026-12-07-Z-01-auditor-1.md` | fail: B-002 pass, B-003 and B-004 fail |
+| 9 | T-04 | builder | | running |
+| 10 | T-05 | scout | | running |
+| 11 | A-02 | scout | `2026-12-07-A-02-scout-1.md` | sourced (conference version and an authors' copy), part 4 derived; audit pending |
+| 12 | S-01 | builder | | running |
+| 13 | S-02 | scout | | running |
+| 14 | S-05 | builder | | running |
+| 15 | L-01 | formalizer | `2026-12-07-L-01-formalizer-1.md` | checked (build); audit pending |
+| 16 | L-01 | auditor | | stopped by the chair at 01:10 to save the window; resumed 01:42 |
+| 17 | T-01 | scout, second run | | rework after the failed audit; running |
+| 18 | H-01 | scout, second run | | corrections after the passed audit; running |
+| 19 | H-02 | scout | | running |
+| 20 | H-03 | builder | | running |
+| 21 | A-02 | auditor | | running |
+| 22 | Z-01 | scout, second run | | rework after the failed audit, with the template revision; running |
+
+Runs 7 to 10, 12 to 14 were cut off by the five-hour usage window at about 01:12 and
+resumed from their saved state at 01:42.
