@@ -1,0 +1,14 @@
+[C] old 459 lines, new 460 lines; unmatched tail old 0, new 0
+[C] P2 lines differing only in label, pair count unchanged: 72; mismatched: 0
+[C] summary rows with old 13 columns unchanged and 3 columns added: 36; mismatched: 0
+[C] header line 422 changed: old "...arents/orbit Aut | P2 exceptions (Sym_n)" new "...it Aut | P2 pairs Sym_n | P2 gates Sym_n | P2 pairs Aut | P2 gates Aut"
+[C] added line 423: (P2 pairs: pairs (gate h, child orbit O of h) with |O| > fan-in dim of h; P2 gates: gates h with at least one such O)
+[S] 6 differing lines (- old, + new):
+[S]   +   every nonzero submodule contains one of the minimal ones listed: True
+[S]   +   every nonzero submodule contains one of the minimal ones listed: True
+[S]   +   every nonzero submodule contains one of the minimal ones listed: True
+[S]   +   every nonzero submodule contains one of the minimal ones listed: True
+[S]   -   time 11.3s
+[S]   +   time 11.5s
+[O] 0 differing lines (- old, + new):
+[R] rows of the builder summary compared with the independent recount: 32 (13 fields each); mismatches: 0
