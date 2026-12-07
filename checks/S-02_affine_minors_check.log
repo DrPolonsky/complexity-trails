@@ -1,0 +1,10 @@
+python 3.15.2
+method1 n=3: dim kernel = 5, dim affine = 4, equal = False
+method1 n=4: dim kernel = 5, dim affine = 5, equal = True
+method1 n=5: dim kernel = 6, dim affine = 6, equal = True
+method1 n=6: dim kernel = 7, dim affine = 7, equal = True
+method1 n=7: dim kernel = 8, dim affine = 8, equal = True
+method1 n=8: dim kernel = 9, dim affine = 9, equal = True
+method2 n=3: functions with all minors affine = 32; of these non-affine = 16; examples (truth-table ints) = [23, 24, 36]
+method2 n=4: functions with all minors affine = 32; of these non-affine = 0; examples (truth-table ints) = []
+RESULT: claim holds for n = 4..8 (method 1) and n = 4 (method 2); fails for n = 3 as expected
