@@ -1,8 +1,10 @@
 # S-05. Name-parametric terms
 
-Builder note, 7 Dec 2026. Status of everything argued here: **derived** (not audited).
-Inside the note, "proved here" means that a complete proof is written below and awaits
-audit. Source statements carry their read depth. Check script:
+Builder note, 7 Dec 2026; revised the same day after the first audit
+(`ledger/2026-12-07-S-05-auditor-1.md`; changes listed in Section 6). Status of
+everything argued here: **derived**. Inside the note, "proved here" means that a
+complete proof is written below and awaits audit; it is not a protocol status.
+Source statements carry their read depth. Check script:
 `checks/S05_partial_injection_check.py` with its log.
 
 ## 0. Summary
@@ -10,20 +12,23 @@ audit. Source statements carry their read depth. Check script:
 - A first-order calculus $\mathcal N$ with a type of names $\alpha$ (equality only),
   finite sets, products, booleans, numbers, a cardinality primitive and a while
   loop, with a cost model and an explicit polynomial clock (Section 2).
-- Sources (Section 1): BMT 1996 read in the sections that matter (copy of unrecorded
-  URL, flagged); BKLT 2013 read in full; BNTW 1995 read in part by me and in full by
-  a delegated reader. What each proves about name-independent terms is stated there.
+- Sources (Section 1): BMT 1996 read in the sections that matter (author preprint
+  from T. Milo's page, URL recorded); BKLT 2013 read in full; BNTW 1995 read in part
+  by me and in full by a delegated reader. What each proves about name-independent
+  terms is stated there.
 - The free theorem holds for **partial injections** of names, and partial injections
   are the largest class of relations that the equality test and the cardinality
-  primitive preserve (Section 3). Proved here for the sketch, by a logical relation.
+  primitive preserve (Section 3). It needs hypothesis (H) of 2.3: names are atoms,
+  distinct from numbers, booleans, the unit value, pairs and sets. Proved here for the
+  sketch, under (H), by a logical relation.
   Corollary: every term from CNF formulas to assignments is natural, and none is a
   selector, at any cost (E6 as a free theorem).
 - On Q8 (Section 4): $\mathcal N$ has types of bounded depth, so its programs compile
   to CPT(Card) programs that activate sets of bounded rank. By Dawar, Richerby,
   Rossman 2008 (Thm 17, Cor 41) such programs miss a query that CPT defines. So
-  $\mathcal N$-PTIME is strictly inside CPT(Card) (derived; the compilation, gaps G1
-  to G3, is described, not written out). With an inductive type of hereditarily finite sets over $\alpha$ the
-  calculus $\mathcal N^{\mathrm{hf}}$ matches CPT(Card) (derived sketch, gaps named),
+  $\mathcal N$-PTIME is strictly inside CPT(Card). This is derived and **conditional
+  on the three compilation steps G1 to G3**, which are asserted, not written out.
+  With an inductive type of hereditarily finite sets over $\alpha$ the calculus $\mathcal N^{\mathrm{hf}}$ matches CPT(Card) (derived sketch, gaps named),
   and the free theorem survives. The typed view adds no answer to whether CPT(Card)
   is all of P.
 
@@ -37,14 +42,19 @@ audit. Source statements carry their read depth. Check script:
 - **Copy read.** A 13-page PostScript file titled "On Genericity and Parametricity,
   Extended Abstract", authors Beeri (Hebrew University), Milo (Tel-Aviv University),
   Ta-Shma (Hebrew University), produced by dvips on 1 March 1996 (a pre-proceedings
-  version; 13 pages, as the proceedings pages 104 to 116). It was downloaded by a
-  helper search of this run from an open page and converted to PDF with Ghostscript;
-  **the source URL was not recorded** (the helper was cut off before reporting), and
-  four guessed author-page URLs return 404. Saved as
+  version; 13 pages, as the proceedings pages 104 to 116). **Origin (recorded after
+  the first audit, D8):** T. Milo's publication page at Tel Aviv University,
+  `https://www.cs.tau.ac.il/~milo/publications.php`, links
+  `https://www.cs.tau.ac.il/~milo/projects/query_languages/papers/pods96.ps`. I
+  fetched both on 7 Dec 2026 (HTTP 200, application/postscript, 238650 bytes). The
+  fetched file is byte-identical to the PostScript the helper search had downloaded
+  (sha256 prefix b15b0153 for both); the helper converted that file to PDF with
+  Ghostscript, saved as
   `sources/pdf/Beeri-Milo-TaShma-1996-genericity-parametricity.pdf`
-  (sha256 cd9ba87e...). The ACM page answered a scripted request with a bot
-  challenge and was not retried, so this copy was **not compared** with the
-  published version.
+  (sha256 cd9ba87e...). **Version read: this author preprint**; page numbers below
+  are its pages 1 to 13, not the proceedings pages. The ACM page answered a scripted
+  request with a bot challenge and was not retried, so the preprint was **not
+  compared** with the published text.
 - **Read depth: sections.** Read from page images: pp. 2 to 5 (Section 2:
   Definitions 2.1, 2.3 to 2.5, 2.7, 2.9, Propositions 2.8, 2.10, 2.11, 2.13,
   Lemma 2.12), p. 7 (Theorem 3.9, start of Section 4), pp. 8 to 12 (Section 4 in
@@ -134,19 +144,27 @@ Statements that bear on this issue:
    ignores all but $k$ triangles, $k$ depending only on the algebra. Its proof uses
    equation (5) (p. 7): if $S$ supports all operations and the valuation's value,
    then $t[\pi(\mathrm{val})]=t[\mathrm{val}]$ for every $S$-automorphism $\pi$. This
-   is equivariance of terms, proved by induction on the term. The bound $k$ comes
-   from $k_2$, the maximal size of a least support of an element of the universe:
-   **every value has bounded support**.
+   is equivariance of terms, proved by induction on the term. The bound is
+   $k=m^2$ with $m=2(k_1+k_2)$, where $k_1$ is the size of the least support of all
+   (finitely many) operations of the algebra and $k_2$ the maximal size of a least
+   support of an element of its universe (p. 7; corrected after the audit, D6).
+   Since the universe is orbit-finite, $k_2$ is finite: **every value has bounded
+   support**.
 6. **Theorem IV.1 and IV.2** (p. 8). For an orbit-finite alphabet, recognizability by
    a nondeterministic machine with atoms equals recognizability of the encoded
    language by a classical machine, and equals recognizability by a program of the
    functional language N$\lambda$ (Bojańczyk, Braud, Klin, Lasota, POPL 2012) and by
    while programs with atoms (Bojańczyk, Toruńczyk, FSTTCS 2012). These are
    statements about computability, not about time.
-7. **Propositions V.1, V.2, Corollary V.3** (pp. 8 to 9). A deterministic machine with
-   a fresh-atom oracle, or with a bounded number of calls to a choice oracle, is
-   simulated by a deterministic machine with the same supports, within a constant
-   factor of time and space.
+7. **Propositions V.1 and V.2** (pp. 8 to 9). A deterministic machine with a
+   fresh-atom oracle (V.1), or with a choice oracle called at most $n$ times in every
+   run (V.2), is simulated by a deterministic machine without the oracle that
+   accepts the same words, has the same supports, and uses the same time and space up
+   to a constant factor. **Corollary V.3** (p. 9): for an orbit-finite index set $I$
+   and a family $\{M_i\}_{i\in I}$ of deterministic machines over a common input
+   alphabet, the union $\bigcup_{i\in I}L(M_i)$ is recognized by a deterministic
+   machine. Corollary V.3 says nothing about time or space (corrected after the
+   audit, D3).
 8. **Theorems VI.1, VI.3** (p. 9): each alphabet is standard (determinization works)
    or nonstandard. **Theorem VII.1** (p. 10): with ordered atoms $(\mathbb Q,\le)$
    determinization works and P = NP has its classical answer. **Theorem VII.2**
@@ -174,8 +192,9 @@ word, so the letters of the input are ordered; only the atoms inside a letter ar
 - **Read depth.** All 46 pages were read from page images by a delegated reader, who
   reported statements with pages. I read myself, in the page images: pp. 1, 2, 20,
   25, 32, 33 (Theorem 4.4, Theorem 5.1 with its setting, Section 6.2 and
-  Theorem 6.1 with the remarks after it). The other items below are from the
-  delegated reading and are marked (d).
+  Theorem 6.1 with the remarks after it), and in the second run pp. 18 (Section 4.2,
+  Theorem 4.2 and its proof), 36 (Section 7.2) and 39 (references [36] to [52]). The
+  other items below are from the delegated reading and are marked (d).
 
 Statements that bear on this issue:
 
@@ -184,8 +203,14 @@ Statements that bear on this issue:
    pairs, projections, singleton, and the big union
    $\bigcup\{T\mid x\in S\}=\mathrm{ext}(\lambda x.T)(S)$. Variables range over
    complex objects only. Extensions: empty set and union (Section 4.1, p. 17);
-   equality at every type (p. 18); conditional (Section 4.4, p. 23). Base types carry
-   equality only; no order appears anywhere (d).
+   equality at every type (p. 18); conditional (Section 4.4, p. 23). Base types are
+   examples such as integers or strings (p. 10) and the only primitive added on them
+   in the pages read is equality. *Corrected after the audit (D7):* the earlier
+   sentence "no order appears anywhere" is withdrawn. The proof of Theorem 4.2
+   (p. 18, read by me) defines an ordering $\preceq^\sigma$ on complex objects, the
+   identity at base types, as a device to show monotonicity; it is not a primitive
+   of the language. Whether an order primitive appears on pages I did not open was
+   not checked.
 2. **Structural recursion** (Sections 2.2, 2.3, pp. 6 to 9) (d). On sets, the insert
    and union forms of structural recursion are well defined only if the step
    functions satisfy commutativity and idempotence conditions (table, p. 8). Whether
@@ -204,21 +229,30 @@ Statements that bear on this issue:
    expression of type $\{\alpha\}\to\mathbb N$ that counts at every instance of the
    type variable $\alpha$.
 6. **Section 6.2 and Theorem 6.1, Naturality** (pp. 32 to 33, read). Type
-   expressions with type variables are functors $SET^n\to SET$. For a polymorphic
-   expression $f:\theta_1\to\theta_2$ of A&B **without eq**, and **any** functions
-   $g_i$, $f[\vec\tau/\vec\alpha]\circ\theta_1(\vec g)=\theta_2(\vec g)\circ
-   f[\vec\sigma/\vec\alpha]$; it is provable in the equational theory. After the
-   theorem (p. 33): if the $g_i$ are **injective**, the equation holds semantically
-   for all of A&B, equality included; with bijections, every A&B query is generic.
-   These remarks are stated without proof.
+   expressions with type variables are functors $SET^n\to SET$, and their action on
+   morphisms is defined inside the language $\mathcal M$ (p. 32). For a polymorphic
+   expression $f:\theta_1\to\theta_2$ of A&B **without eq**, and morphisms
+   $g_i:\sigma_i\to\tau_i$ of the language (corrected after the audit, D5: not
+   arbitrary functions), the equation $f[\vec\tau/\vec\alpha]\circ\theta_1(\vec g)=
+   \theta_2(\vec g)\circ f[\vec\sigma/\vec\alpha]$ "is true, and is in fact provable"
+   from the equational theory of appendix A with naturality axioms for emptyset,
+   union, cond and powerset (p. 33). After the theorem (p. 33): if the meanings of the
+   $g_i$ are **injective** functions, the theorem holds semantically for all of A&B,
+   equality included; with bijections, every A&B query is generic. These remarks are
+   stated without proof.
 
-What it already proves about terms that cannot depend on names: naturality under all
-functions for the equality-free fragment (Thm 6.1), and, stated without proof, under
-injections with equality. Polynomial time for the nested relational algebra
-(Thm 4.4). It shows two design constraints for a calculus over abstract finite sets:
-a fold over sets cannot be offered with a typing guarantee (item 2), and counting is
-not polymorphically definable (item 5), so it must be a primitive. The word
-"parametricity" does not occur (d).
+What it already proves about terms that cannot depend on names: naturality under the
+morphisms of the language for the equality-free fragment (Thm 6.1), and, stated
+without proof, semantic naturality under injective functions with equality.
+Polynomial time for the nested relational algebra (Thm 4.4). It shows two design
+constraints for a calculus over abstract finite sets: a fold over sets cannot be
+offered with a typing guarantee (item 2), and counting is not polymorphically
+definable (item 5), so it must be a primitive. *Withdrawn after the audit (D7):* the
+earlier remark that the word "parametricity" does not occur; the scan has no text
+layer and this cannot be checked. "Parametric" occurs on p. 25 (read).
+
+The statements marked (d) were confirmed by the auditor in page images (audit,
+Evidence 2), not by me; I keep the mark.
 
 ### 1.4 Other sources used
 
@@ -297,18 +331,31 @@ emptiness is $\mathsf{eq}(s,\emptyset)$.
 
 ### 2.3 Semantics and cost
 
-Fix a finite set $A$ of names. Values: $V_A(\alpha)=A$, $V_A(\mathsf{unit})=\{()\}$,
-$V_A(\mathsf{bool})=\{\mathsf{tt},\mathsf{ff}\}$, $V_A(\mathsf{nat})=\mathbb N$,
-$V_A(\sigma\times\tau)=V_A(\sigma)\times V_A(\tau)$,
-$V_A(\{\tau\})=\mathcal P_{\mathrm{fin}}(V_A(\tau))$. The names of a value,
-$\mathrm{nm}(v)\subseteq A$, are those occurring in it hereditarily.
+**Hypothesis (H), names are atoms.** The values live in one universe $\mathcal U$
+built from four disjoint sorts of basic objects: a fixed infinite set $\mathbb A$ of
+*atoms*, the numbers $\mathbb N$, the booleans $\mathsf{tt},\mathsf{ff}$, and the unit
+value $()$; and two constructors, *formal* pairs $(v,w)$ and finite sets $X$. Atoms are
+urelements: an atom is not a number, a boolean, the unit value, a pair or a set.
+Pairs are formal (tagged), not Kuratowski sets, so no pair is a set. Every object of
+$\mathcal U$ thus has exactly one reading as an atom, a number, a boolean, $()$, a pair
+or a set. Names are atoms: $A\subseteq\mathbb A$.
+
+Fix a finite set $A\subseteq\mathbb A$ of names. Values: $V_A(\alpha)=A$,
+$V_A(\mathsf{unit})=\{()\}$, $V_A(\mathsf{bool})=\{\mathsf{tt},\mathsf{ff}\}$,
+$V_A(\mathsf{nat})=\mathbb N$, $V_A(\sigma\times\tau)=V_A(\sigma)\times V_A(\tau)$
+(formal pairs), $V_A(\{\tau\})=\mathcal P_{\mathrm{fin}}(V_A(\tau))$. The names of a
+value, $\mathrm{nm}(v)\subseteq A$, are the atoms occurring in it hereditarily; by (H)
+this is well defined. Without (H) the free theorem below is false: if the name $0$ is
+also the number $0$, renaming it changes the size of $(0,0)$ (audit, D2).
 
 Size counts distinct hereditary components (sharing counted once, as in the
-transitive closure used by CPT): $\mathrm{sub}(a)=\{a\}$, $\mathrm{sub}(n)=\{0,\dots,n\}$,
-$\mathrm{sub}(b)=\{b\}$, $\mathrm{sub}((v,w))=\{(v,w)\}\cup\mathrm{sub}(v)\cup\mathrm{sub}(w)$,
+transitive closure used by CPT): $\mathrm{sub}(a)=\{a\}$ for an atom,
+$\mathrm{sub}(n)=\{0,\dots,n\}$, $\mathrm{sub}(b)=\{b\}$ for a boolean,
+$\mathrm{sub}(())=\{()\}$,
+$\mathrm{sub}((v,w))=\{(v,w)\}\cup\mathrm{sub}(v)\cup\mathrm{sub}(w)$,
 $\mathrm{sub}(X)=\{X\}\cup\bigcup_{u\in X}\mathrm{sub}(u)$, and
-$|v|=|\mathrm{sub}(v)|$. Numbers count in unary, so arithmetic cannot outrun the
-clock.
+$|v|=|\mathrm{sub}(v)|$. By (H) the clauses do not overlap, so $\mathrm{sub}$ is well
+defined. Numbers count in unary, so arithmetic cannot outrun the clock.
 
 Big-step evaluation $\rho\vdash t\Downarrow_c v$, with $\rho$ an environment and $c$ a
 cost. Each rule has the obvious value and the cost
@@ -366,9 +413,20 @@ $R\subseteq A\times B$ that are graphs of injective partial functions. The reaso
    nominal argument needs. Partial injections are the injective maps of contexts,
    with deletion of unused variables.
 3. *Surjections are excluded.* Identifying two variables changes the value of
-   $\mathsf{eq}_\alpha$. Without $\mathsf{eq}$, $\mathsf{card}$ and $\mathsf{case}$
-   all relations work; that is the equality-free case of BNTW Theorem 6.1, which
-   proves naturality under all functions.
+   $\mathsf{eq}_\alpha$. *Corrected after the first audit (D1).* For **clocked**
+   programs no relation other than a partial injection works, even without
+   $\mathsf{eq}$, $\mathsf{card}$ and $\mathsf{case}$: a non-injective relation can
+   relate values of different sizes, hence of different costs. Counterexample (from
+   the audit, rechecked in check 6): $x:\{\alpha\}\vdash x$, $p\equiv3$,
+   $R=\{(a,b),(a',b)\}$; the input $\{a,a'\}$ has cost $1+3=4>3$ and gives $\bot$,
+   the related input $\{b\}$ has cost $3$ and gives $\{b\}$. For **unclocked**
+   evaluation, Lemma 2′ in 3.2 gives a weaker statement for every relation, for the
+   fragment without $\mathsf{eq}$, $\mathsf{card}$ and $\mathsf{case}$ at types that
+   contain $\alpha$; values are related, costs are not. The sources do not state
+   this for $\mathcal N$: BNTW Theorem 6.1 (pp. 32 to 33) is naturality under
+   *morphisms of their language* $g_i$, for the algebra A&B without eq, which has no
+   loop and no clock; BMT Corollary 4.5 (p. 9) is invariance under all mappings for
+   list functions of polymorphic type in the second-order $\lambda$-calculus.
 
 ### 3.2 The logical relation
 
@@ -378,23 +436,44 @@ $[\![\alpha]\!]_R=R$; identity on $\mathsf{unit},\mathsf{bool},\mathsf{nat}$;
 componentwise on products; and for sets the Egli–Milner lifting
 $$X\,[\![\{\tau\}]\!]_R\,Y\iff \forall x\in X\,\exists y\in Y\ x[\![\tau]\!]_Ry\ \wedge\ \forall y\in Y\,\exists x\in X\ x[\![\tau]\!]_Ry.$$
 Let $R_\tau$ be the partial map on values induced by renaming: defined on $v$ iff
-$\mathrm{nm}(v)\subseteq\mathrm{dom}R$, and then it replaces each name $a$ by $R(a)$.
+$\mathrm{nm}(v)\subseteq\mathrm{dom}R$, and then it replaces each name $a$ by $R(a)$
+and leaves numbers, booleans and $()$ fixed. Formally, $\hat R$ is defined on all of
+$\mathcal U$ by recursion on the unique reading (H): $\hat R(a)=R(a)$ for an atom in
+$\mathrm{dom}R$, undefined for other atoms; $\hat R(n)=n$, $\hat R(b)=b$,
+$\hat R(())=()$; $\hat R((v,w))=(\hat Rv,\hat Rw)$; $\hat R(X)=\hat R[X]$. Then
+$R_\tau$ is $\hat R$ restricted to $V_A(\tau)$.
 
-**Lemma 1 (proved here).** For every $\tau$: $[\![\tau]\!]_R$ is the graph of
-$R_\tau$; $R_\tau$ is injective; it preserves size, $|R_\tau v|=|v|$; on sets it
+**Lemma 1 (proved here, under (H)).** For every $\tau$: $[\![\tau]\!]_R$ is the graph
+of $R_\tau$; $R_\tau$ is injective; it preserves size, $|R_\tau v|=|v|$; on sets it
 preserves cardinality; and $[\![\tau]\!]_{R^{-1}}=([\![\tau]\!]_R)^{-1}$.
 
-*Proof.* Induction on $\tau$. Base types and products are immediate. For sets, let
-$g=R_\tau$, by induction the relation $[\![\tau]\!]_R$. Then $X[\![\{\tau\}]\!]_RY$
-iff every $x\in X$ lies in $\mathrm{dom}\,g$ with $g(x)\in Y$ and every $y\in Y$ is
-some $g(x)$, that is, iff $X\subseteq\mathrm{dom}\,g$ and $Y=g[X]$; this is the
-graph of $R_{\{\tau\}}$. If $g[X]=g[X']$ with $X,X'\subseteq\mathrm{dom}\,g$ then
-$X=X'$ because $g$ is injective; and $|g[X]|=|X|$. Renaming by an injective map is a
-bijection from $\mathrm{sub}(v)$ onto $\mathrm{sub}(R_\tau v)$, so sizes agree.
-Inverse: the Egli–Milner lifting commutes with taking converses. $\square$
+*Proof.* First, under (H), $\hat R$ is injective where defined, and
+$\mathrm{sub}(\hat Rv)=\hat R[\mathrm{sub}(v)]$. Both by induction on the
+construction of $v$. [Use of (H): $\hat R$ is well defined because each object has
+one reading; injectivity holds because $\hat R$ maps atoms to atoms and fixes the
+other basic objects, so objects of different sorts never get the same image, and
+an atom is never sent to a number, boolean or $()$; the equation for $\mathrm{sub}$
+holds because $\hat R$ commutes with the clauses of $\mathrm{sub}$, which do not
+overlap.] Hence $\hat R$ restricted to $\mathrm{sub}(v)$ is a bijection onto
+$\mathrm{sub}(\hat Rv)$ and $|\hat Rv|=|v|$. This is the step that fails without
+(H) (audit D2: $(0,0)$ with the name $0$ equal to the number $0$).
+
+Then induction on $\tau$. At $\alpha$ the relation is $R$, the graph of
+$\hat R$ on $A$. At $\mathsf{unit},\mathsf{bool},\mathsf{nat}$ the relation is the
+identity, which is the graph of $\hat R$ there because these values contain no atom
+[use of (H): a number or boolean is not a name]. Products are componentwise. For
+sets, let $g=R_\tau$, by induction the relation $[\![\tau]\!]_R$. Then
+$X[\![\{\tau\}]\!]_RY$ iff every $x\in X$ lies in $\mathrm{dom}\,g$ with $g(x)\in Y$
+and every $y\in Y$ is some $g(x)$, that is, iff $X\subseteq\mathrm{dom}\,g$ and
+$Y=g[X]$; this is the graph of $R_{\{\tau\}}$. If $g[X]=g[X']$ with
+$X,X'\subseteq\mathrm{dom}\,g$ then $X=X'$ because $g$ is injective; and
+$|g[X]|=|X|$. Inverse: $\widehat{R^{-1}}$ inverts $\hat R$, and the Egli–Milner
+lifting commutes with taking converses. $\square$
 (Checked for $|A|,|B|\le3$ and the types $\{\alpha\}$, $\mathsf{Lit}$,
 $\{\mathsf{Lit}\}$, and $\mathsf{Cnf}$ restricted to at most two clauses with
-$|A|,|B|\le 2$: check 3.)
+$|A|,|B|\le 2$: check 3. The size part under (H), with tagged atoms, on six types
+including $\alpha\times\mathsf{nat}$ and $\alpha\times\mathsf{unit}$, 1746 renamed
+values, 0 changes; and its failure without (H): check 5.)
 
 Environments: $\rho[\![\Gamma]\!]_R\rho'$ iff $\rho(x)[\![\Gamma(x)]\!]_R\rho'(x)$
 for every $x$.
@@ -435,14 +514,48 @@ cost of the new derivation is $1$ plus the same premise costs plus $|v'|=|v|$
   the body gives related $v_{i+1},v_{i+1}'$ with equal costs. Both loops stop at the
   same round. $\square$
 
+*Where (H) is used in Lemma 2.* Only through Lemma 1. (i) The equality of costs in
+every case uses $|v'|=|v|$, the size part of Lemma 1. (ii) The cases big union
+(bijection between $S$ and $S'$), $\mathsf{case}$ and $\mathsf{card}$ (equal
+cardinalities) and $\mathsf{eq}_\tau$ (injectivity of $R_\tau$) use the injectivity
+part. (iii) The cases variable, constants, arithmetic, $\mathsf{if}$, pairs,
+projections, $\emptyset$, singleton, union and $\mathsf{iter}$ use only the clauses of
+the relation for their values; they need (H) only for the cost.
+
+**Lemma 2′ (unclocked, all relations; derived, added after the first audit).** Let
+$R\subseteq A\times B$ be any relation and define $[\![\tau]\!]_R$ by the same
+clauses as above. Let $t$ use $\mathsf{eq}_\tau$, $\mathsf{card}$ and $\mathsf{case}$
+only at types that do not contain $\alpha$. If $\rho[\![\Gamma]\!]_R\rho'$ and
+$\rho\vdash t\Downarrow v$ then $\rho'\vdash t\Downarrow v'$ for some $v'$ with
+$v[\![\tau]\!]_Rv'$. Costs may differ.
+
+*Proof sketch.* At a type without $\alpha$ the relation is the identity (induction on
+the type), so $\mathsf{eq}$, $\mathsf{card}$ and $\mathsf{case}$ at such types, the
+conditions of $\mathsf{if}$ and $\mathsf{iter}$, and arithmetic see equal arguments.
+The other cases are those of Lemma 2 without costs, except the big union: for
+$u'\in S'$ choose $u\in S$ related to it (Egli–Milner); the premise for $u$ and the
+induction hypothesis give a derivation for $u'$ with $W_u$ related to $W'_{u'}$;
+then every $w\in W_u$ has a partner in some $W'_{u'}$ and conversely, so the unions
+are related. The induction is on the derivation on the left, and it builds the
+derivation on the right; the converse direction follows with $R^{-1}$, since
+$[\![\tau]\!]_{R^{-1}}=([\![\tau]\!]_R)^{-1}$ clause by clause. (H) is not needed for
+the values here. The proof is a sketch: written case by case only for the big union.
+Check 7 tests it: 18933 random well-typed terms of the fragment with random related
+inputs, 17849 of them under relations that are not partial injections; 0 mismatches
+in definedness and 0 unrelated outputs. A loop that runs 12 rounds is treated as
+divergent on both sides. Power check: with an equality test on names added, the same
+test finds 28 failures in 3495 trials.
+
 ### 3.3 The theorem
 
-**Theorem (free theorem for $\mathcal N$; proved here).** Let $(t,p)$ be a program of
-type $\sigma\to\tau$. Let $f:A\rightharpoonup B$ be an injective partial map of
-finite name sets and $v\in V_A(\sigma)$ with $\mathrm{nm}(v)\subseteq\mathrm{dom}f$.
-Then $[\![t,p]\!]_B(f_\sigma v)=f_\tau([\![t,p]\!]_A v)$, where $f_\tau\bot=\bot$.
+**Theorem (free theorem for $\mathcal N$; proved here, under (H)).** Let $(t,p)$ be a
+program of type $\sigma\to\tau$. Let $f:A\rightharpoonup B$ be an injective partial
+map of finite sets of atoms and $v\in V_A(\sigma)$ with
+$\mathrm{nm}(v)\subseteq\mathrm{dom}f$. Then
+$[\![t,p]\!]_B(f_\sigma v)=f_\tau([\![t,p]\!]_A v)$, where $f_\tau\bot=\bot$.
 
-*Proof.* $v[\![\sigma]\!]_ff_\sigma v$ and $|f_\sigma v|=|v|$. If $v$ evaluates with
+*Proof.* $v[\![\sigma]\!]_ff_\sigma v$ and $|f_\sigma v|=|v|$ (Lemma 1; this uses (H),
+and so does the comparison of $p(|v|)$ with $p(|f_\sigma v|)$). If $v$ evaluates with
 cost $c\le p(|v|)$ to $w$, Lemma 2 gives the same cost and a related value, which is
 $f_\tau w$ by Lemma 1. If $v$ has no derivation with cost $\le p(|v|)$, neither has
 $f_\sigma v$: otherwise Lemma 2 applied to $f^{-1}$ (Lemma 1: the relation at
@@ -457,7 +570,8 @@ $\mathrm{nm}(v)$.
 (d) *Genericity:* a program of type $\mathsf{Str}\to\mathsf{bool}$ gives the same
 answer on isomorphic structures, so it defines an isomorphism-closed class.
 The theorem also holds without the clock, for the partial function defined by
-evaluation.
+evaluation. All four consequences inherit (H) from the theorem; (b) also needs (H)
+for $\mathrm{nm}$ to be well defined.
 
 *Relation to the sources.* The relation of 3.2 is the rel extension of BMT
 Definition 2.5 restricted to partial injections. BMT obtain parametricity for sets
@@ -470,17 +584,25 @@ claim is made that the theorem is not known in this or another form.
 
 ### 3.4 The corollary of E6
 
-**Corollary (proved here).** Let $(t,p)$ be a program of type
+**Corollary (proved here, under (H)).** Let $(t,p)$ be a program of type
 $\mathsf{Cnf}\to\mathsf{Asg}$, or $t$ alone without a clock. For every formula
 $\varphi$ and every permutation $\pi$ of names with $\pi\varphi=\varphi$, the output
-satisfies $\pi\,t(\varphi)=t(\varphi)$. So every such term is a symmetric solver in
-the sense of E6, by typing alone. For
+satisfies $\pi\,t(\varphi)=t(\varphi)$. So every such term is a natural
+(equivariant) map from formulas to assignments, by typing alone: it is symmetric in
+the sense of E6, but it need not solve anything (wording corrected after the audit,
+D13). For
 $\varphi=x\oplus y=\{\{(x,\mathsf{tt}),(y,\mathsf{tt})\},\{(x,\mathsf{ff}),(y,\mathsf{ff})\}\}$
 the swap of $x$ and $y$ fixes $\varphi$. The models over any name set containing
 $x,y$ are the sets containing exactly one of $x,y$, and none is fixed by the swap.
 So $t(\varphi)$ is not a model, and **no term of this type is a selector**, whatever
 its cost. (Check 4 lists the models over $\{x,y\}$ and $\{x,y,z\}$.) By (b) the
-output also names only variables of $\varphi$.
+output names only variables of $\varphi$, so it is $\emptyset$, $\{x,y\}$ or $\bot$.
+*Use of (H):* through (a) and (b), that is, through the theorem; the swap acts on the
+atoms $x,y$ and fixes the booleans in the literals, which needs the booleans not to
+be names. *What it does not exclude* (from the audit, agreed): deciders of type
+$\mathsf{Cnf}\to\mathsf{bool}$, terms returning sets of models, selectors that
+succeed only on formulas without such symmetric pairs, and selectors given an order
+or labelling of the variables. It bounds nothing (charter test 4).
 
 ### 3.5 Where the proof would need more
 
@@ -497,10 +619,13 @@ output also names only variables of $\varphi$.
   Proposition V.1 shows that a fresh-atom oracle adds nothing to deterministic
   machines with atoms. **Not done** for the calculus.
 - *Implicit complexity.* With a soft or light linear type system in place of the
-  clock, the logical relation must also be defined on the modal types. The known
-  characterizations of polynomial time in such systems work on encoded, hence
-  ordered, data; over abstract finite sets a fold is not available (BNTW p. 9, item 2
-  above). **Open.**
+  clock, the logical relation must also be defined on the modal types. Over
+  abstract finite sets a fold is not available (BNTW p. 9, item 2 above). *Corrected
+  after the audit (D12):* the earlier sentence that the known characterizations of
+  polynomial time in such systems work on encoded, hence ordered, data had no source
+  and is withdrawn. The one related instance seen in this run is Hillebrand,
+  Kanellakis, Mairson (4.6, item 4), whose database is coded as a list of tuples,
+  according to the audit's reading of its abstract; I did not read it. **Open.**
 
 ## 4. Comparison with CPT (Q8)
 
@@ -530,7 +655,10 @@ Facts from DRR used below (statements read, proofs not read):
 - **Theorem 22** (p. 21): every formula of fixed-point logic with counting translates
   into a CPT(Card) program that uses sets of rank at most 1.
 
-### 4.2 $\mathcal N$-PTIME is inside CPT(Card) of bounded rank (derived)
+### 4.2 $\mathcal N$-PTIME is inside CPT(Card) of bounded rank (derived, conditional on G1 to G3)
+
+The inclusion stated here is conditional on the compilation steps G1, G2, G3 named at
+the end of this subsection; they are asserted, not written out.
 
 Encode values as objects: a name as itself, $\mathsf{tt},\mathsf{ff}$ as
 $\{\emptyset\},\emptyset$, a number as an element of $N$, a pair as the Kuratowski
@@ -542,7 +670,9 @@ $\mathrm{Card}$; $\mathsf{eq}$ is equality; $\mathsf{case}$ uses $\mathrm{TheUni
 and a test that a set is a singleton; $\mathsf{if}$ on terms is
 $\mathrm{TheUnique}$ of the union of two guarded singletons; $\mathsf{succ}$ and $+$
 on $N$ are definable from the order by comprehension. The input structure is read by
-comprehension over $\mathrm{Atoms}$.
+comprehension over $\mathrm{Points}=\{a:a\in\mathrm{Atoms}:\neg(a\le_Na)\}$, since in
+CPT(Card) $\mathrm{Atoms}$ denotes $|I|\cup N$ (DRR §4.2, p. 10 of the copy;
+corrected after the audit, D10).
 
 A loop becomes the outer iteration of CPT. A loop that occurs inside a big union runs
 once for each element; CPT runs all copies in parallel, with a dynamic function
@@ -560,7 +690,11 @@ depends on G1. (G3) The match between the $\mathcal N$ clock and the CPT bounds
 (the compiled program must halt, not run out, when the $\mathcal N$ clock expires) is
 by choosing the CPT bounds larger than a polynomial in $p$; not written out.
 
-### 4.3 The inclusion is strict (derived, conditional on 4.2)
+### 4.3 The inclusion is strict (derived, conditional on G1 to G3)
+
+**Conditional claim.** Everything in this subsection is conditional on the three
+compilation steps G1, G2, G3 of 4.2, which are asserted and not written out. It is
+derived, not proved.
 
 By 4.2 every query in $\mathcal N$-PTIME is defined by a CPT(Card) program that
 activates sets of rank at most a constant $r$. By DRR Corollary 41 no such program
@@ -616,9 +750,9 @@ of I"). It says nothing about whether CPT(Card) captures polynomial time.
 
 - **BNTW 1995** settles the design: big union instead of a fold (fold conditions
   undecidable, p. 9); counting as a primitive (Thm 5.1); naturality for the
-  equality-free fragment under all functions (Thm 6.1), and under injections with
-  equality (p. 33, stated without proof; Lemma 2 above gives a proof for
-  $\mathcal N$). Its loop-free fragment is in polynomial time (Thm 4.4). It says
+  equality-free fragment under morphisms of the language (Thm 6.1), and under
+  injective functions with equality (p. 33, stated without proof; Lemma 2 above
+  gives a proof for $\mathcal N$, under (H)). Its loop-free fragment is in polynomial time (Thm 4.4). It says
   nothing about CPT.
 - **BKLT 2013** settles that equivariance alone does not give the power of
   nondeterminism when values have bounded support (Lemma III.5, Thm III.1). Its
@@ -658,14 +792,18 @@ Found, with identifiers resolved at Crossref (title, first author, year compared
 1. **Blass, Gurevich, Van den Bussche 2002**, "Abstract state machines and
    computationally complete query languages", Information and Computation 174,
    pages 20 to 36, doi 10.1006/inco.2001.3067 (conference version LNCS 1912, doi
-   10.1007/3-540-44518-8_3). **Read depth: a search-engine summary of the abstract;
-   the abstract itself was not opened** (the publisher's and the research lab's pages
-   were not readable by script). As reported there: for polynomial-time computation
-   the ASM model of CPT is strictly stronger than the query languages QL and
-   while$_{\mathrm{new}}$; while$_{\mathrm{new}}$ with duplicate elimination, or with
-   set-based invention, becomes polynomial-time equivalent to it. If this holds as
-   reported, it is the nearest existing language to $\mathcal N^{\mathrm{hf}}$: a
-   database language with object creation matched to CPT. **Unverified.**
+   10.1007/3-540-44518-8_3). **Read depth: not read by me**; I saw a search-engine
+   summary, and the research lab's page did not answer a scripted request.
+   *Corrected after the audit (D11):* the auditor read the abstract on the open
+   Microsoft Research page (audit, Evidence 7). As quoted there: the BGS model is
+   "strictly more powerful than both QL and while new" for polynomial-time
+   computations, and with duplicate elimination "polynomial-time simulations
+   between the language and BGS become possible". Polynomial-time *equivalence* is
+   said of set-based invention, and only in the introduction of the preprint
+   (MSR-TR-99-95), as read by the audit's helper, not by the auditor or me. If this
+   holds, it is the nearest existing language to $\mathcal N^{\mathrm{hf}}$: a
+   database language with object creation matched to CPT. **Unverified; not
+   sourced.**
 2. **Grädel, Kaiser, Pakusa, Schalthöfer 2015**, "Characterising Choiceless Polynomial
    Time with First-Order Interpretations", LICS 2015, doi 10.1109/LICS.2015.68.
    **Read: abstract and first page** (open copy from the RWTH logic group). Main
@@ -678,24 +816,37 @@ Found, with identifiers resolved at Crossref (title, first author, year compared
    its language N$\lambda$ recognizes exactly what nondeterministic machines with
    atoms recognize (computability, not time).
 4. **Hillebrand, Kanellakis, Mairson 1996**, "Database query languages embedded in the
-   typed lambda calculus", Information and Computation, pages 117 to 144, doi
-   10.1006/inco.1996.0055. Not read. From memory, unverified: typed
-   $\lambda$-terms of low order over Church-encoded relations express exactly the
-   polynomial-time queries; the input encoding is a list, hence ordered.
-5. **Suciu 1997**, "Bounded fixpoints for complex objects", TCS, doi
-   10.1016/S0304-3975(96)00293-9. Not read; BNTW p. 36 cite it (delegated reading)
-   for a bounded fixpoint added to the nested relational algebra.
+   typed lambda calculus", Information and Computation 127(2), pages 117 to 144, doi
+   10.1006/inco.1996.0055. Not read. *Corrected after the audit (D11):* the earlier
+   memory claim ("express exactly the polynomial-time queries") is withdrawn. The
+   auditor read the abstract of the Brown technical report CS-93-06 (revised Dec
+   1995): the database is "a lambda-term coding a list of tuples", and every PTIME
+   query has an embedding in the order-3 typed $\lambda$-calculus with equality
+   (audit, Evidence 7). I did not read it. Not sourced.
+5. **Suciu**, bounded fixpoints. *Corrected after the audit (D4):* BNTW p. 36 (read by
+   me) says that [52] shows that adding a bounded fixed-point construct to
+   $\mathcal R(=,\mathrm{cond})$ gives, at relational types, inflationary datalog; and
+   p. 39 (read by me) gives [52] as D. Suciu, "Fixpoints and bounded fixpoints for
+   complex objects", Proceedings of the 4th International Workshop on Database
+   Programming Languages, pp. 263 to 281, Manhattan, New York, August 1993. That
+   workshop paper has no DOI recorded here and was not read. The journal article
+   Suciu, "Bounded fixpoints for complex objects", TCS 1997, doi
+   10.1016/S0304-3975(96)00293-9 (resolved), is a different, later publication; BNTW
+   do not cite it. Not read.
 6. **Beeri, Milo, Ta-Shma 1998**, "Towards a language for the fully generic queries",
    DBPL 1997, LNCS, doi 10.1007/3-540-64823-2_14 (resolved). Copy: a 21-page
-   PostScript preprint dated 8 Oct 1997, saved by the helper search from an
-   unrecorded URL, now at
+   PostScript preprint dated 8 Oct 1997. *Origin recorded after the audit (D8):*
+   linked from T. Milo's page `https://www.cs.tau.ac.il/~milo/publications.php` as
+   `https://www.cs.tau.ac.il/~milo/projects/query_languages/papers/dbpl97.ps`; I
+   fetched it on 7 Dec 2026 (HTTP 200, 223336 bytes) and it is byte-identical to the
+   helper's download (sha256 prefix e4c70dcc for both), which was converted to
    `sources/pdf/Beeri-Milo-TaShma-1998-towards-language-fully-generic-queries-DBPL97-preprint.pdf`
-   (sha256 01f3d7a6...). **Read: introduction (pp. 1 to 2), from a text
-   extraction.** It calls a query *fully generic* if it is invariant under all
+   (sha256 01f3d7a6...). **Version read: this author preprint. Read: introduction
+   (pp. 1 to 2), from a text extraction.** It calls a query *fully generic* if it is invariant under all
    many-to-many mappings of the domain, so that it cannot use equality, and states
    that it gives a language complete for the fully generic queries over relational
    databases, and at certain complex-value types. This is the equality-free side of
-   3.1, item 3, at the level of computability, not of time.
+   3.1, item 3 (Lemma 2′), at the level of computability, not of time.
 7. Found by title only, not resolved or read: Lichter and Schweitzer, "Choiceless
    polynomial time with witnessed symmetric choice", arXiv 2205.14003; Bojańczyk,
    notes on "slightly infinite sets" (author page).
@@ -716,16 +867,58 @@ repository.
 
 ## 5. Claims
 
+Statuses are those of `ops/PROTOCOL.md`. "Complete proof written" marks a derived
+claim whose proof is written out in full and awaits audit (corrected after the
+audit, D9: the column used to say "proved here").
+
 | Claim | Status |
 | --- | --- |
-| Partial injections are the largest class preserved by $\mathsf{eq}_\alpha$ and by $\mathsf{card}$ (3.1) | proved here; computed for $\lvert A\rvert,\lvert B\rvert\le3$ |
-| Lemma 1, Lemma 2, the free theorem, consequences (a) to (d) (3.2, 3.3) | proved here, for the sketch calculus |
-| Corollary of E6: no term $\mathsf{Cnf}\to\mathsf{Asg}$ is a selector (3.4) | proved here |
+| Partial injections are the largest class preserved by $\mathsf{eq}_\alpha$ and by $\mathsf{card}$ (3.1, item 1) | derived (complete proof written; the first audit confirmed the proof); computed for $\lvert A\rvert,\lvert B\rvert\le3$ (checks 1, 2) |
+| For clocked programs, non-injective relations fail even without eq, card, case (3.1, item 3) | derived (counterexample); computed (check 6) |
+| Lemma 1, Lemma 2, the free theorem, consequences (a) to (d) (3.2, 3.3), all under (H) | derived (complete proof written; steps confirmed by the first audit given (H)); Lemma 1 computed on small types (checks 3, 5) |
+| Lemma 2′, unclocked, all relations, fragment without eq, card, case at types with $\alpha$ (3.2) | derived (proof sketch); computed on random terms (check 7) |
+| Corollary of E6: no term $\mathsf{Cnf}\to\mathsf{Asg}$ is a selector (3.4), under (H) | derived (complete proof written) |
 | Extensions to function types, inductive types, fresh names (3.5) | derived for $\mathsf{hf}$; not done for the others |
-| $\mathcal N$-PTIME $\subseteq$ CPT(Card) of bounded rank (4.2) | derived, gaps G1 to G3 |
-| $\mathcal N$-PTIME $\subsetneq$ CPT(Card) (4.3) | derived; rests on 4.2 and DRR Thm 17, Cor 41 (statements read) |
-| $\mathcal N$-PTIME $=$ CPT(Card) of bounded rank; FPC inside (4.3) | derived sketch, gaps G1 to G4 |
-| $\mathcal N^{\mathrm{hf}}$-PTIME $=$ CPT(Card) (4.4) | derived sketch, gaps G1 to G4 |
+| $\mathcal N$-PTIME $\subseteq$ CPT(Card) of bounded rank (4.2) | derived, conditional on G1 to G3 (asserted, not written out) |
+| $\mathcal N$-PTIME $\subsetneq$ CPT(Card) (4.3) | derived, conditional on G1 to G3; uses DRR Thm 17, Cor 41 (statements sourced, proofs not read) |
+| $\mathcal N$-PTIME $=$ CPT(Card) of bounded rank; FPC inside (4.3) | derived sketch, conditional on G1 to G4 |
+| $\mathcal N^{\mathrm{hf}}$-PTIME $=$ CPT(Card) (4.4) | derived sketch, conditional on G1 to G4 |
 | BKLT language $L$ on tori is in CPT (4.5) | conjectured |
-| Source statements of 1.1, 1.2, 1.3, 4.1 | sourced, with the read depths given there; the BMT copy has an unrecorded URL |
-| Statements on the works of 4.6 | abstract, summary or memory only, as marked there; not sourced |
+| Source statements of 1.1 (author preprint, URL recorded), 1.2, 1.3, 4.1 | sourced, with the read depths given there; BNTW items marked (d) read by a delegated reader and the auditor |
+| Statements on the works of 4.6 | not sourced: abstract or audit reading only, as marked there |
+
+## 6. Changes after the first audit
+
+Audit: `ledger/2026-12-07-S-05-auditor-1.md` (verdict fail). One line per defect.
+Numbering of statements is unchanged; Lemma 2′ and checks 5 to 7 are additions.
+
+- **D1** (3.1 item 3): claim withdrawn for clocked programs, with the counterexample
+  (check 6); replaced by Lemma 2′ (3.2), for unclocked evaluation only, derived with a
+  proof sketch and tested (check 7); the credit to BNTW Thm 6.1 corrected (morphisms of
+  the language, no loop, no clock) and BMT Cor. 4.5 named.
+- **D2** (2.3, 3.2 to 3.4): hypothesis (H) stated in the semantics; $\mathrm{sub}(())$
+  defined; renaming $\hat R$ defined on the whole universe; the uses of (H) marked in
+  Lemma 1, Lemma 2, the theorem, the consequences and the corollary; checked in check 5.
+- **D3** (1.2 item 7): BKLT Cor. V.3 restated as it stands (orbit-finite unions of
+  deterministic languages, p. 9); the time and space clause given to Props V.1, V.2.
+- **D4** (4.6 item 5): BNTW p. 36 cites [52] = Suciu, "Fixpoints and bounded fixpoints
+  for complex objects", DBPL-4, 1993, pp. 263 to 281 (p. 39); the 1997 TCS article is
+  separated from it.
+- **D5** (1.3 item 6, 4.5): BNTW Thm 6.1 is for morphisms $g_i$ of the language and
+  is provable in the equational theory (pp. 32 to 33).
+- **D6** (1.2 item 5): BKLT Lemma III.5: $k=m^2$, $m=2(k_1+k_2)$ (p. 7).
+- **D7** (1.3 item 1 and closing paragraph): "no order appears anywhere" and "the word
+  parametricity does not occur" withdrawn; the ordering in the proof of Thm 4.2 (p. 18)
+  described as a proof device.
+- **D8** (1.1, 4.6 item 6): URLs of both BMT preprints recorded from T. Milo's page;
+  my fetches are byte-identical to the copies read; the version read is named.
+- **D9** (5, and the summary): status column uses protocol statuses; "proved here"
+  explained as "complete proof written, derived until audited".
+- **D10** (4.2): input read over $\mathrm{Points}$, not $\mathrm{Atoms}$.
+- **D11** (4.6 items 1 and 4): paraphrases replaced by the audit's quotations, marked
+  as the audit's reading; HKM volume 127(2) added; the memory claim withdrawn.
+- **D12** (3.5): unsourced sentence on implicit complexity withdrawn.
+- **D13** (3.4): "symmetric solver" replaced by "natural (equivariant) map"; what the
+  corollary does not exclude is listed.
+- **Chair item 5** (0, 4.2, 4.3, 5): the CPT comparison is stated as conditional on G1
+  to G3 where it is made.

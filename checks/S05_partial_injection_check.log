@@ -5,4 +5,9 @@ check 2b: relations that are not partial injections: 599 ; of these, card not pr
 check 3 (lifting of a partial injection is the graph of the induced partial injection): failures = 0
 check 4: names ['x', 'y'] ; swap is automorphism: True ; models: [['x'], ['y']] ; models fixed by swap: 0
 check 4: names ['x', 'y', 'z'] ; swap is automorphism: True ; models: [['x'], ['x', 'z'], ['y'], ['y', 'z']] ; models fixed by swap: 0
+check 5 (H): partial injections: 34 ; values renamed: 1746 ; size changes: 0
+check 5 without (H): v = (0,0) with the name 0 equal to the number 0: |v| = 2 ; |f v| = 3 (size changes: True )
+check 6 (clock, non-injective R): inputs related: True ; costs: 4 3 ; outputs: None [('atom', 10)] ; counterexample confirmed: True
+check 7 (Lemma 2', unclocked, all relations, fragment without eq/card/case): {'trials': 18933, 'both': 16289, 'both_div': 2644, 'def_mismatch': 0, 'unrelated': 0, 'nonpi': 17849, 'gen_fail': 65470}
+check 7 power (same test with eq on names added; failures expected): {'trials': 3495, 'both': 3025, 'both_div': 454, 'def_mismatch': 16, 'unrelated': 12, 'nonpi': 3278, 'gen_fail': 13702}
 ALL CHECKS PASS
