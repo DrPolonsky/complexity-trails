@@ -131,3 +131,44 @@ running. Gate 1 awaits the owner (`notes/gates/gate-1.md`, with an addendum).
   The weekly figure was last read at 29 percent on 7 Dec at 01:02; two five-hour
   windows and part of a third were used after that.
 
+
+## Checkpoint 4: the usage limit is reached, 7 Dec 2026, 17:40 EST
+
+Profile `burst` since 16:15. The limit was reached without a throttle: the chair
+cannot read the meter, and 34 runs were started or resumed in this window, which began
+at 16:40.
+
+- **Runs.** 124 dispatched since kickoff; 44 in this session (81 to 124).
+- **Rulings of this session.**
+  - Gate 1 decided by the owner: the chair's plan.
+  - **Proposition U: proved**, conditional on one sourced theorem (Gurevich and Shelah,
+    Thm 3.1): `ledger/2026-12-07-T-02-chair-1.md`.
+  - **The Theorem of A-07: proved**; Theorem A of A-10 with it:
+    `ledger/2026-12-07-A-07-chair-1.md`. This answers Q4 for hypercubes of dimension at
+    least 3. Nothing has left the repository.
+  - **Lemma 74 of Pago 2023: proved** (H-10). Two rulings on background.
+- **Verdicts.** Pass: L-06 build (twice; 48 of 50 checked), S-01, S-02, S-05, A-02,
+  Z-01 (third), A-10 (second), A-07 (third), H-08, H-09, H-10, T-07, T-08, T-06
+  (second), Z-07 (second), A-08 (fourth). Fail, then reworked and passed: T-06, Z-07,
+  A-08 (section 10).
+- **In flight when the limit was reached; resume first.** H-06 (run 123) and A-09
+  (run 124). Their state is saved; a message to each agent continues it.
+- **Handed in, audit owed.** Z-02, Z-04, Z-06, S-06.
+- **Owed, small.** The wording defects of the audits of T-08, S-02, H-10, L-06; the
+  corrections of Z-06 and S-02 into `STATE.md` E9 and E5; a note in H-05 that H-10
+  supersedes one row; the listing of the scouts' downloads in `sources/README.md`.
+- **Saved.** `main` holds the board, the rulings, `STATE.md` with the updates after
+  block 2, and the load file. **The team branches hold all hand-ins of this session and
+  are not merged to `main` and not pushed.** The chair's push is blocked in this
+  session; the owner pushes.
+- **For the owner.** Whether to ask an expert about the hypercube result (both
+  conditions are met; the questions are in `notes/a/A-08-novelty-search.md`, §6). The
+  wording of the refuter column of T3. The findings about published texts, now also:
+  Hella 1996 (Def. 3.1 against Prop. 5.11), Pago 2023 (one bound in the proof of Lemma
+  74), Babai 2015 and Harman and Kalinov (a quotation that omits a case), Atserias,
+  Bulatov, Dawar (a missing hypothesis, with a counterexample). Sources not held:
+  Babai, Cameron, Pálfy 1982; Karp and Lipton 1980; Kannan 1982; the Dahan dissertation.
+- **Next.** Resume H-06 and A-09. Merge the team branches after their audits. The four
+  owed audits. H-07. Z-03, Z-05, L-05, A-03, S-03, S-04.
+- **Budget.** About 2.5 percent of a five-hour window per run, the chair included. The
+  window resets at 21:39. Week, all models: 81 percent at 17:14.

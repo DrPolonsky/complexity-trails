@@ -163,10 +163,10 @@ The first four runs are T-01, H-01, A-01 and Z-01.
   Lemma 4.2 read for the segment hypergraph, which two audits followed in the journal
   but which is not written out here. T-08 writes it out. When T-08 passes its audit the
   chair rules Proposition U proved, on one sourced theorem.
-- **Ruling on Proposition U, second part, 7 Dec, about 17:45.** Proved, for
+- **Ruling on Proposition U, second part, 7 Dec, 17:39.** Proved, for
   $C^\omega_{\infty\omega}$ and for fixed-point logic with counting, conditional on
   Theorem 3.1 of Gurevich and Shelah alone: `ledger/2026-12-07-T-02-chair-1.md`.
-- **Ruling on Lemma 74, second part, 7 Dec, about 17:35.** On the audit of H-10 (pass)
+- **Ruling on Lemma 74, second part, 7 Dec, about 17:30.** On the audit of H-10 (pass)
   Lemma 74 of Pago 2023 is proved, in the form of `notes/h/H-10-lemma74-proof.md`. With
   H-05 the form that Lemma 80 needs is proved. Row L88-1c(i) of the H-05 note carries a
   bound that is unjustified in general; H-10 supersedes it, and the H-05 note is to say
