@@ -1,0 +1,55 @@
+# python3 -I audit_L-06_proofs_decls.py <reviewed files of 619972e> <R>/.wt/l/lean/ComplexityTrails/CFI/Hypercube
+# theorems: text up to ':=' compared; other declarations: full text compared (comments and whitespace removed)
+Cube reviewed decls: 39 current decls: 55 new: ['theorem mk_eq_mk_of_eq_off', 'theorem mk_eq_mk_iff', 'theorem mem_verts', 'theorem mem_block', 'theorem base_mem_verts', 'theorem verts_half', 'theorem eq_zero_or_eq_one', 'theorem verts_eq_union_half', 'theorem block_eq_union_half', 'theorem disjoint_block_half', 'theorem verts_of_dim_zero', 'theorem block_half_ne', 'theorem dir_of_mem_block', 'theorem low_of_mem_block_half', 'theorem outer_half', 'theorem sum_boundary']
+Objects reviewed decls: 20 current decls: 25 new: ['theorem splitElems_ofSplitElems', 'theorem ofSplitElems_splitElems', 'theorem map_succ', 'theorem flipAtom_injective', 'theorem image_splitShape']
+Points reviewed decls: 16 current decls: 36 new: ['def pointSupport', 'theorem pointSupport_succ', 'theorem mem_ptsAux', 'theorem ptAux_mem_ptsAux', 'theorem mem_splitElem', 'theorem dim_half', 'theorem not_mem_free_half', 'theorem free_nonempty', 'theorem pointSupport_ptAux', 'theorem eq_of_ptsAux_half_eq', 'theorem zmod2_add_eq_add', 'theorem zmod2_eq_of_ne_of_ne', 'theorem sum_block_half', 'theorem sum_update_add_one', 'theorem mk_base_mem_block', 'theorem ptAux_eq_ptAux_iff', 'theorem ptsAux_eq_pair', 'theorem zmod2_add_one_ne', 'theorem image_ptsAux_eq', 'theorem ptAux_congr']
+Entries reviewed decls: 22 current decls: 35 new: ['theorem ptAux_eq_of_eqOn', 'theorem tuple_inter_ptsAux', 'theorem exists_pair_mem_iff', 'theorem ptsAux_half_zero_eq_half_one', 'theorem joinTuple_eq', 'theorem exists_common_iff', 'theorem zmod2_cancel', 'theorem zmod2_add_one_of_ne', 'theorem zmod2_transfer', 'theorem chargeSum_half', 'theorem sum_boundary_half', 'theorem join_tuplesOfValue', 'theorem chargeSum_bdry']
+Sizes reviewed decls: 10 current decls: 10 new: []
+checked 107 reviewed declarations; 0 differences
+# removed lines, reviewed -> current:
+## Cube
+< Issue L-06. Statements, under review. The status is set by an audit and recorded in
+< theorem mk_add_unit (j : Fin n) (x : Vertex n) : mk j (x + unit j) = mk j x := by
+<   sorry
+<   sorry
+<   sorry
+<   sorry
+## Objects
+< Issue L-06. Statements, under review. The status is set by an audit and recorded in
+<   sorry
+<   sorry
+<   sorry
+## Points
+< * `image_flipAtom_points`: the 2-set of points of a block is fixed by every flip.
+< Issue L-06. Statements, under review. The status is set by an audit and recorded in
+<     pt S j ℓ = pt S j ℓ' ↔ ∑ e ∈ S.block j, ℓ e = ∑ e ∈ S.block j, ℓ' e := by
+<   sorry
+<   sorry
+<   sorry
+<   sorry
+<   sorry
+<     (ptsAux d S j).image (PointTy.map (flipAtom F) d) = ptsAux d S j := by
+<   sorry
+<     ptAux d (C.half i 0) i ℓ = ptAux d (C.half i 1) i ℓ := by
+<   sorry
+<   sorry
+< /-- Points of different blocks are different. -/
+<   sorry
+## Entries
+< Issue L-06. Statements, under review. The status is set by an audit and recorded in
+<   sorry
+<   sorry
+<   sorry
+<   sorry
+<   sorry
+<   sorry
+<   sorry
+< attaches. It fails for $n = 1$ and $n = 2$. -/
+< subcube of the same dimension. -/
+## Sizes
+< Issue L-06. Statements, under review. The status is set by an audit and recorded in
+<   sorry
+<   sorry
+<   sorry
+# added top-level commands other than declarations (attribute, set_option, instance, notation, macro, open, variable, import ...):
+Points: > public import Mathlib.Algebra.BigOperators.Group.Finset.Piecewise
