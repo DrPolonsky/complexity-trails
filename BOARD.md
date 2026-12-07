@@ -33,7 +33,7 @@ Every hand-in goes to `ledger/` in the format of `ledger/README.md`.
 | A-01 | Read Dawar, Richerby, Rossman 2008 in full | The algorithm restated as a computation of the class by flip-invariant sets; where the order is used | | audited-pass twice; the propositions of part 3 are proved (audit of run 34; eight minor defects listed there) |
 | A-02 | Read Pakusa, Schalthöfer, Selman 2018 and Abu Zaid and others 2014 | What a preorder with small classes pays for; the view by dynamic programming over subsets | | audited-pass on the second audit (run 85; nine minor defects). Statuses per statement in `2026-12-07-A-02-auditor-2.md` |
 | A-03 | Unique-solution systems without an order | A choiceless algorithm, or the reason the known methods fail (Q3) | A-02, T-02 | open |
-| A-04 | CFI over hypercubes by dynamic programming over subsets of directions | An algorithm, or an obstruction | A-01, H-01 | audited-pass twice. The lemmas and the theorem are proved; the size is polynomial; holds for dimension at least 3. "Definable in choiceless polynomial time" stays derived until the program is written out (A-07) |
+| A-04 | CFI over hypercubes by dynamic programming over subsets of directions | An algorithm, or an obstruction | A-01, H-01 | audited-pass twice. The lemmas and the theorem are proved; the size is polynomial; holds for dimension at least 3. Definable in choiceless polynomial time: proved, by the ruling on A-07 |
 
 ## Team S: solvers
 
@@ -79,10 +79,10 @@ audits of Z-01, A-01, H-01 and L-01.
 | A-05 | Compare the restatement of A-01 with the preorder algorithm of A-02 | One note: what the two share and where they part | A-01, A-02 | open |
 | H-05 | The strong form of Theorem 75 of Pago 2023 | Whether the form that Lemma 80 needs follows; the proof of Lemma 74 and its appendix read in full | H-01 | audited-pass (five minor defects, listed in `2026-12-07-H-05-auditor-1.md`) |
 | A-06 | The gap in the proof of Thm 40 of Dawar, Richerby, Rossman 2008, found by the audit of A-01 | The gap stated exactly; a repair or a counterexample; the effect on Theorem 29 of Pago 2023, which rests on that proof | A-01, H-01 | audited-pass; corrected in run 58. The repair stays derived; one new remark of the builder on Thm 29 is not audited |
-| A-07 | The choiceless program for the scheme of A-04, written out | The program in the model of the source, with the preprocessing defined without choices, the bounds on steps and active objects, and the defects of both audits of A-04 corrected | A-04 | audited-pass on the second audit. Not yet ruled proved: two lemmas cite each other and must be restated as one induction (defect A1), and one initial condition must be stated (A3). Correction run and a check of its diff owed (held: the day's runs are spent) |
+| A-07 | The choiceless program for the scheme of A-04, written out | The program in the model of the source, with the preprocessing defined without choices, the bounds on steps and active objects, and the defects of both audits of A-04 corrected | A-04 | **proved** by the chair's ruling `2026-12-07-A-07-chair-1.md`, after three audits (fail, pass, pass) and a check of the last diff |
 | A-08 | Novelty search for the result of A-04 | Search terms, sources opened, what each says: is the CFI query over hypercubes known to be definable or not definable in choiceless polynomial time; is the construction in print | A-04 | audited-pass on the second audit (one moderate and seven minor defects; corrections in run 76). Sections 10 to 13: audited-pass on the fourth audit (run 112; seven minor defects, corrections in run 121) |
-| A-10 | The scheme of A-04 and its program in the other convention for the CFI graph, the one the literature uses, with an edge between the two atoms of a pair | The preprocessing, the program and the theorem restated for that convention, or the step that fails | A-07 | audited-pass twice (runs 80, 96; four minor defects of wording left). Its theorems take the status of the A-07 Theorem once that is ruled |
-| A-09 | Which base graphs admit the scheme of A-04 | The property used, stated without hypercubes; examples and non-examples | A-07 | open |
+| A-10 | The scheme of A-04 and its program in the other convention for the CFI graph, the one the literature uses, with an edge between the two atoms of a pair | The preprocessing, the program and the theorem restated for that convention, or the step that fails | A-07 | audited-pass twice (runs 80, 96; four minor defects of wording left). Theorem A: proved, by the ruling on A-07 |
+| A-09 | Which base graphs admit the scheme of A-04 | The property used, stated without hypercubes; examples and non-examples | A-07 | running (run 124) |
 | L-06 | Lean statements for the scheme of A-04 | Statements of the lemmas and the theorem; then proofs | A-04 (twice audited) | statements reviewed: pass. Proof stage: 30 of 50 checked, among them the main theorem (build audited, run 83: pass); 20 open: cube automorphisms, one clause of Lemma A, the count of Lemma B, most sizes |
 | L-05 | Read `leanprover/cslib` at the tag that matches our mathlib | What it provides; a recommendation on depending on it | L-01 | open |
 | T-07 | A primary source for the inclusion of fixed-point logic with counting in $C^\omega_{\infty\omega}$ on finite structures | The statement and its proof read in the full text; the definition of the logic used; whether it is the one T-02 needs; the sentence Proposition U may then carry | T-02 | audited-pass (run 101); the inclusion is sourced and proved for inflationary and least fixed points; corrections to the note running (run 107) |
@@ -90,7 +90,7 @@ audits of Z-01, A-01, H-01 and L-01.
 | H-08 | Dixon and Mortimer, Section 5.2, from the owner's book scan | Theorems 5.2A and 5.2B as the book states them; what changes in H-02 | H-02 | audited-pass (run 99); edits applied to H-02 (run 104) |
 | H-09 | The unread inputs of Lemma 74 of Pago 2023 | Which results the proof needs; each read in full or listed for the owner; the unstated fact proved or sourced | H-05 | audited-pass (run 98; five minor defects) |
 | H-10 | Lemma 74 of Pago 2023 written as one proof | One note with the statement and the complete proof, each outside input cited to the page read; the defects of the audit of H-09 corrected | H-05, H-09 | handed-in (run 105); audit running (run 113) |
-| H-06 | Definition 19 of Pago 2023 on the sets that the program of A-07 activates | Which activated sets are CFI-symmetric, with what CFI-support; proof or computation | A-07 ruled proved | open; waits for the ruling on A-07 |
+| H-06 | Definition 19 of Pago 2023 on the sets that the program of A-07 activates | Which activated sets are CFI-symmetric, with what CFI-support; proof or computation | A-07 ruled proved | running (run 123) |
 | H-07 | Symmetric bases and Theorems 32 and 33 of Pago 2023 on the same sets | Whether the paper's theorems reach the scheme | H-06 | open |
 
 ## Calibration block
@@ -151,6 +151,10 @@ The first four runs are T-01, H-01, A-01 and Z-01.
 - **Sources from the owner, 7 Dec, 15:45 and 16:15.** Ten files; listed in
   `sources/README.md`. The J. Algebra file is Pálfy 1982, not Babai, Cameron, Pálfy
   1982; H-09 decides whether it serves.
+- **Ruling on A-07, 7 Dec, about 19:00.** The Theorem of the choiceless program is
+  proved: `ledger/2026-12-07-A-07-chair-1.md`. With it Theorem A of A-10 is proved. This
+  answers Q4 of `STATE.md` for hypercubes of dimension at least 3. Nothing leaves the
+  repository without the owner.
 - **Ruling on Proposition U, 7 Dec, about 17:25.** After the audit of T-07 the
   proposition holds for fixed-point logic with counting (inflationary or monotone least
   fixed points, number ranges fixed by the size) on the same footing as for
@@ -271,7 +275,9 @@ resumed from their saved state at 01:42.
 | --- | --- | --- | --- | --- |
 | 81 | A-07 | builder, third run (defects A1, A3) | `2026-12-07-A-07-builder-3.md` | derived: A1 to A8 corrected; Lemmas 7 and 8 written as one induction on the step number over an explicit schedule; the initial condition stated; no new mathematics; one sentence the audit suggested is not literally true and was reworded. Check of the diff running (run 97) |
 | 97 | A-07 | auditor, third audit (the diff) | `2026-12-07-A-07-auditor-3.md` | pass, six minor defects: no error; Lemmas 7 and 8 as one induction are correct and not circular; the schedule is right for every dimension at least 3 and matches two runners step by step for dimensions 3 to 7. One sentence owed before the ruling (B5: fix the mode constants as the von Neumann ordinals). Correction running (run 118) |
-| 118 | A-07 | builder, fourth run (B1 to B5) | `2026-12-07-A-07-builder-4.md` | running |
+| 118 | A-07 | builder, fourth run (B1 to B5) | `2026-12-07-A-07-builder-4.md` | B1 to B5 corrected; no program text, bound or statement changed. The chair read the diff and ruled: `2026-12-07-A-07-chair-1.md` |
+| 123 | H-06 | builder | `2026-12-07-H-06-builder-1.md` | running |
+| 124 | A-09 | builder | `2026-12-07-A-09-builder-1.md` | running |
 | 119 | A-10 | builder, third run (E1 to E4) | `2026-12-07-A-10-builder-3.md` | running |
 | 82 | A-10 | builder, second run (corrections; three presentations) | `2026-12-07-A-10-builder-2.md` | derived: seven defects corrected; the structures of the two algorithm papers, without their preorder, are those of E1 and are covered for dimension at least 3; the 2024 survey fixes no presentation for unordered base graphs; Theorem B holds for Pago's convention only. Audit running (run 96) |
 | 96 | A-10 | auditor, second audit (the changes) | `2026-12-07-A-10-auditor-2.md` | pass, four minor defects: no error found; without their preorder the graphs of the two algorithm papers are the E1 graph exactly; Theorem A covers Pago's graphs and the E1 graphs for dimension at least 3; Theorem B covers Pago's graphs only, from dimension 2; not covered: the survey's presentation (ordered only) and the 1992-style presentation. All conditional on the A-07 Theorem |
