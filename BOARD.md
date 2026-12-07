@@ -59,11 +59,11 @@ Every hand-in goes to `ledger/` in the format of `ledger/README.md`.
 | ID | Issue | The hand-in must contain | Needs | Status |
 | --- | --- | --- | --- | --- |
 | Z-01 | Catalogue setup | The template tested on three bridges: XOR-SAT against FPC, Smale 1987, the splicing lemma | | stuck (two fails; the second on B-003 only). Template accepted. Chair's ruling `2026-12-07-Z-01-chair-2.md`: narrow third attempt handed in (run 51); audited-pass on the third audit (run 89; eight minor defects, corrections owed) |
-| Z-02 | The symmetry cluster | Entries from Anderson and Dawar 2016 and Dawar and Wilsenach 2020, read in full | Z-01 | open |
+| Z-02 | The symmetry cluster | Entries from Anderson and Dawar 2016 and Dawar and Wilsenach 2020, read in full | Z-01 | running (run 114) |
 | Z-03 | The hiding cluster | Entries from Ilango 2025, Ilango ECCC TR25-190, Krajíček 2026, Krajíček arXiv 2604.04830, Rudich 1997, Ren, Wang, Zhong 2026; a search for the announced refutation of the scaled-down Rice conjecture | Z-01 | open |
-| Z-04 | The affine exception | Where linear algebra defeats a structural obstruction: FPC, bounded width, resolution, sums of squares, the overlap gap; a test of T8 (Q10) | Z-01 | open |
+| Z-04 | The affine exception | Where linear algebra defeats a structural obstruction: FPC, bounded width, resolution, sums of squares, the overlap gap; a test of T8 (Q10) | Z-01 | running (run 115) |
 | Z-05 | Positioning | A memo against "Structure and Power" (Abramsky 2022) and game comonads | Z-01 | open |
-| Z-06 | Bridges for unrestricted Boolean code | The table of `STATE.md` E9 verified from the sources | Z-01 | open |
+| Z-06 | Bridges for unrestricted Boolean code | The table of `STATE.md` E9 verified from the sources | Z-01 | running (run 116) |
 
 ## Follow-up issues
 
@@ -75,7 +75,7 @@ audits of Z-01, A-01, H-01 and L-01.
 | Z-07 | Read Hella 1996 in full (doi 10.1006/inco.1996.0070) | The cost-to-structure lemma of B-001 and B-002 as its source states it, with read depth | an open copy, or one from the owner | audited-pass on the second audit (run 111; seven minor defects). B-001 and B-002 rest on Otto 1997 and one step proved here |
 | Z-08 | Read Fuchs 1970, the source of the relations that Smale 1987 quotes on p. 88 | The relations as stated; the cup length; what it means for the bound of B-003 | Z-01 | open |
 | Z-09 | Catalogue entry for Dawar, Richerby, Rossman 2008, Thm 23 with Thm 33 | One entry in the revised template | Z-01, A-01 | open |
-| S-06 | Novelty search for the splicing lemma | Search terms, sources opened, what each says | Z-01 | open |
+| S-06 | Novelty search for the splicing lemma | Search terms, sources opened, what each says | Z-01 | running (run 117) |
 | A-05 | Compare the restatement of A-01 with the preorder algorithm of A-02 | One note: what the two share and where they part | A-01, A-02 | open |
 | H-05 | The strong form of Theorem 75 of Pago 2023 | Whether the form that Lemma 80 needs follows; the proof of Lemma 74 and its appendix read in full | H-01 | audited-pass (five minor defects, listed in `2026-12-07-H-05-auditor-1.md`) |
 | A-06 | The gap in the proof of Thm 40 of Dawar, Richerby, Rossman 2008, found by the audit of A-01 | The gap stated exactly; a repair or a counterexample; the effect on Theorem 29 of Pago 2023, which rests on that proof | A-01, H-01 | audited-pass; corrected in run 58. The repair stays derived; one new remark of the builder on Thm 29 is not audited |
@@ -301,6 +301,11 @@ resumed from their saved state at 01:42.
 | 100 | A-08 | auditor, third audit (section 10) | `2026-12-07-A-08-auditor-3.md` | fail on three moderate defects; the core sentence stands: every theorem on the query in the three sources was read in full text and none covers unordered hypercubes. Defects: Pago's Corollary 3 is about the hypercube as input, not the CFI graph; the hyperterm device has a published source (Abu Zaid and others 2014) and is nearer to the scheme's block points than the note says; two works that pose the question do not use Pago's convention. The second Zenodo record says nothing on the query; one 2025 dissertation not openable. Rework running (run 106) |
 | 106 | A-08 | scout, fifth run | `2026-12-07-A-08-scout-5.md` | reworked: the hyperterms of Abu Zaid and others 2014 (Def. 8, Lemma 10) are the nearest published source for the block points, and their addition over $\mathbb Z_2$ is the scheme's split step; they differ by ordered pairs and one bracketing fixed by the preorder; no source found for the union over bracketings, the gluing, the table over subcubes and the equality join. Fourth audit running (run 112) |
 | 112 | A-08 | auditor, fourth audit (the rework) | `2026-12-07-A-08-auditor-4.md` | running |
+| 110 | L-06 | formalizer, proof stage, second run (the remaining 20) | `2026-12-07-L-06-formalizer-3.md` | running |
+| 114 | Z-02 | scout | `2026-12-07-Z-02-scout-1.md` | running |
+| 115 | Z-04 | scout | `2026-12-07-Z-04-scout-1.md` | running |
+| 116 | Z-06 | scout | `2026-12-07-Z-06-scout-1.md` | running |
+| 117 | S-06 | scout | `2026-12-07-S-06-scout-1.md` | running |
 
 The usage window ran out at about 16:35, without a reading at 97 percent: the chair
 cannot see the meter, and this window had begun at 11:40. Runs 84, 85, 88, 91 and 95 to
