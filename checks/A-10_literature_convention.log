@@ -1,0 +1,23 @@
+A-10: literature convention (edge e_0 e_1 present), translated to E1, input (U,R') only
+n=2: N=16  degrees: edge atoms [3], gadget vertices [2]; |EA0|=0 (edge atoms: 8) -> route (a), M0 fails at n=2
+   route (b) at n=2: EA = edge atoms 16/16; right output 16/16 (all charge sets S); steps [25] (5n+ceil(log2(n-1))+15 = 25); TheUnique failures 0; clashes 0; renaming: nu objects mapped exactly 16/16; active objects [106, 110] (20N^2 = 5120)
+n=3: N=56  charges=8 (both parities)  degrees in R': edge atoms [5], gadget vertices [3]
+   C1 translation exact 8/8   C2 right output 8/8   C3 objects = reference on E1 graph 8/8
+   C4 A-07 program with M0: right and objects equal 8/8; steps [32] (A-07 formula 31, +1 = 32); TheUnique failures 0; clashes 0
+   C4 active objects (literature input, with M0) [480, 486, 480, 486, 480, 486, 480, 486]; A-07 on E1 input [480, 486, 480, 486, 480, 486, 480, 486]; differences [0, 0, 0, 0, 0, 0, 0, 0]; max/N^2 0.1550
+   C5 renaming invariance 8/8   C6 reverse translation exact 8/8   C7 route (b): right, objects equal to reference, steps = A-07 formula, active = A-07, no failure 8/8   time 0.2s
+n=4: N=192  charges=4 (both parities)  degrees in R': edge atoms [9], gadget vertices [4]
+   C1 translation exact 4/4   C2 right output 4/4   C3 objects = reference on E1 graph 4/4
+   C4 A-07 program with M0: right and objects equal 4/4; steps [38] (A-07 formula 37, +1 = 38); TheUnique failures 0; clashes 0
+   C4 active objects (literature input, with M0) [2248, 2256, 2248, 2256]; A-07 on E1 input [2248, 2256, 2248, 2256]; differences [0, 0, 0, 0]; max/N^2 0.0612
+   C5 renaming invariance 4/4   C6 reverse translation exact 4/4   C7 route (b): right, objects equal to reference, steps = A-07 formula, active = A-07, no failure 4/4   time 2.1s
+n=5: N=672  charges=2 (both parities)  degrees in R': edge atoms [17], gadget vertices [5]
+   C1 translation exact 2/2   C2 right output 2/2   C3 objects = reference on E1 graph 2/2
+   C4 A-07 program with M0: right and objects equal 2/2; steps [43] (A-07 formula 42, +1 = 43); TheUnique failures 0; clashes 0
+   C4 active objects (literature input, with M0) [10090, 10100]; A-07 on E1 input [10090, 10100]; differences [0, 0]; max/N^2 0.0224
+   C5 renaming invariance 2/2   C6 reverse translation exact 2/2   C7 route (b): right, objects equal to reference, steps = A-07 formula, active = A-07, no failure 2/2   time 10.5s
+n=6: N=2432  charges=2 (both parities)  degrees in R': edge atoms [33], gadget vertices [6]
+   C1 translation exact 2/2   C2 right output 2/2   C3 objects = reference on E1 graph 2/2
+   C4 A-07 program with M0: right and objects equal 2/2; steps [49] (A-07 formula 48, +1 = 49); TheUnique failures 0; clashes 0
+   C4 active objects (literature input, with M0) [44398, 44410]; A-07 on E1 input [44398, 44410]; differences [0, 0]; max/N^2 0.0075
+   C5 renaming invariance 0/0   C6 reverse translation exact 2/2   C7 route (b): right, objects equal to reference, steps = A-07 formula, active = A-07, no failure 2/2   time 132.1s

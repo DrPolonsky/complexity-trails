@@ -1,0 +1,19 @@
+A-07 audit 2: interpreter of the program text, strict clash rule (BGS 4.6)
+self-test of the clash rule: pass
+n N parity steps formula trace_ok clashes TheUnique_nonsingleton output_ok agree_ref active(vn) active(chain) joinpairs 2n9^(n-1) secs [full-evaluation run of Cls: TheUnique on non-singletons, same output and pts]
+3 56 0 31 31 True 0 0 True True 480 482 486 486 0.0 [full: {'sp': 1152}, same=True]
+3 56 0 31 31 True 0 0 True True 480 482 486 486 0.0 [full: {'sp': 1152}, same=True]
+3 56 0 31 31 True 0 0 True True 480 482 486 486 0.0 [full: {'sp': 1152}, same=True]
+3 56 0 31 31 True 0 0 True True 480 482 486 486 0.0 [full: {'sp': 1152}, same=True]
+3 56 1 31 31 True 0 0 True True 486 488 486 486 0.0 [full: {'sp': 1152}, same=True]
+3 56 1 31 31 True 0 0 True True 486 488 486 486 0.0 [full: {'sp': 1152}, same=True]
+3 56 1 31 31 True 0 0 True True 486 488 486 486 0.0 [full: {'sp': 1152}, same=True]
+3 56 1 31 31 True 0 0 True True 486 488 486 486 0.0 [full: {'sp': 1152}, same=True]
+4 192 0 37 37 True 0 0 True True 2248 2250 5832 5832 0.3 [full: {'sp': 6912}, same=True]
+4 192 0 37 37 True 0 0 True True 2248 2250 5832 5832 0.3 [full: {'sp': 6912}, same=True]
+4 192 1 37 37 True 0 0 True True 2256 2258 5832 5832 0.3 [full: {'sp': 6912}, same=True]
+4 192 1 37 37 True 0 0 True True 2256 2258 5832 5832 0.3 [full: {'sp': 6912}, same=True]
+5 672 0 42 42 True 0 0 True True 10090 - 65610 65610 2.4 [full: {'sp': 34560}, same=True]
+5 672 1 42 42 True 0 0 True True 10100 - 65610 65610 2.3 [full: {'sp': 34560}, same=True]
+6 2432 0 48 48 True 0 0 True True 44398 - 708588 708588 16.8 
+6 2432 1 48 48 True 0 0 True True 44410 - 708588 708588 19.0 

@@ -1,0 +1,5 @@
+A-07 audit 2: interpreter of the program text, strict clash rule (BGS 4.6)
+self-test of the clash rule: pass
+n N parity steps formula trace_ok clashes TheUnique_nonsingleton output_ok agree_ref active(vn) active(chain) joinpairs 2n9^(n-1) secs [full-evaluation run of Cls: TheUnique on non-singletons, same output and pts]
+7 9088 0 53 53 True 0 0 True True 190836 - 7440174 7440174 248.5 
+7 9088 1 53 53 True 0 0 True True 190850 - 7440174 7440174 294.0 

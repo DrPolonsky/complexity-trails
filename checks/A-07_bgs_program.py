@@ -22,6 +22,7 @@ Checks, per run:
 Run: python3 -I checks/A-07_bgs_program.py > checks/A-07_bgs_program.log
 """
 import importlib.util
+import itertools
 import math
 import os
 import random
@@ -35,6 +36,22 @@ _spec.loader.exec_module(_aud)
 
 FS = frozenset
 EMPTY = FS()
+TRUE = FS([EMPTY])          # BGS: true is 1 = {0}, false is 0 = {} (section 4.2)
+FALSE = EMPTY
+
+
+def _ordinal(k):
+    x = EMPTY
+    for _ in range(k):
+        x = x | FS([x])
+    return x
+
+
+# modes as von Neumann ordinals (HF sets built from the empty set); M1 is the initial 0
+_MODES = ["M1", "M2", "M3", "M4", "M5", "M6", "M7", "M8", "M9", "M10", "M11", "M12",
+          "M13a", "M13b", "M14"]
+MODE = {name: _ordinal(k) for k, name in enumerate(_MODES)}
+MODENAME = {v: k for k, v in MODE.items()}
 
 
 class Atom:
@@ -73,6 +90,7 @@ class Run:
         self.steps = 0
         self.active = set()    # objects active at some state (BGS 5.1)
         self.unique_fail = 0
+        self.clashes = 0
         self.join_pairs = 0
         self._memo = {}        # memo of pure terms over stored data; changes no value
 
@@ -91,11 +109,22 @@ class Run:
 
     # --- one step: collect updates from the old state, then fire
     def fire(self, updates):
+        """BGS 4.6: an action is a set of updates; if two updates of it have the same
+        location and different values it is inconsistent and does nothing."""
+        act = {}
         for (name, args, val) in updates:
+            loc = (name, args)
+            if loc in act and act[loc] != val:
+                self.clashes += 1
+                self.steps += 1
+                return
+            act[loc] = val
+        for (name, args), val in act.items():
             self.f.setdefault(name, {})[args] = val
-            self.mark(val)
-            for a in args:
-                self.mark(a)
+            if val != EMPTY:      # BGS 5.1: values, and components of locations with a value
+                self.mark(val)
+                for a in args:
+                    self.mark(a)
         self.steps += 1
 
     def mark(self, x):
@@ -165,49 +194,50 @@ class Run:
 
     # --- the rule, by mode
     def step(self):
-        mode = self.get("mode")
+        mode = MODENAME[self.get("mode")]
         U, up = self.U, []
-        if mode == EMPTY:                                   # M1: edge atoms (I1)
+        if mode == "M1":                                    # M1: edge atoms (I1)
             def i1(x):
                 Nx = self.N(x)
-                if len(Nx) < 4:      # "x has four distinct neighbours": an existential formula
+                # Four(x): "there are four pairwise distinct neighbours" (existential)
+                if next(itertools.combinations(Nx, 4), None) is None:
                     return False
                 return any(y != z and (self.N(y) & self.N(z)) == FS([x]) for y in Nx for z in Nx)
             up.append(("EA", (), FS(x for x in U if i1(x))))
-            up.append(("mode", (), "M2"))
+            up.append(("mode", (), MODE["M2"]))
         elif mode == "M2":                                  # M2: pairs (I2), gadget vertices
             EA = self.get("EA")
 
             Mx = {x: FS(w for g in self.N(x) for w in self.N(g) if w != x) for x in EA}
             P = FS(FS([x, y]) for x in EA for y in EA if x != y and Mx[x] == Mx[y])
-            up += [("P", (), P), ("GV", (), U - EA), ("mode", (), "M3")]
+            up += [("P", (), P), ("GV", (), U - EA), ("mode", (), MODE["M3"])]
         elif mode == "M3":                                  # M3: pair of an edge atom
             P = self.get("P")
             for a in FS().union(*P):
                 up.append(("pr", (a,), self.unique(FS(p for p in P if a in p))))
-            up.append(("mode", (), "M4"))
+            up.append(("mode", (), MODE["M4"]))
         elif mode == "M4":                                  # M4: stars
             for g in self.get("GV"):
                 up.append(("st", (g,), FS(self.get("pr", a) for a in self.N(g))))
-            up.append(("mode", (), "M5"))
+            up.append(("mode", (), MODE["M5"]))
         elif mode == "M5":                                  # M5: base vertices, gadgets
             GV = self.get("GV")
             Vb = FS(self.get("st", g) for g in GV)
             up.append(("Vb", (), Vb))
             for v in Vb:
                 up.append(("tau", (v,), FS(self.N(g) for g in GV if self.get("st", g) == v)))
-            up.append(("mode", (), "M6"))
+            up.append(("mode", (), MODE["M6"]))
         elif mode == "M6":                                  # M6: initial direction sets
             P = self.get("P")
             for p in P:
                 up.append(("cl", (p,), FS([p]) | FS(q for q in P if q != p and self.opp(p, q))))
-            up.append(("mode", (), "M7"))
+            up.append(("mode", (), MODE["M7"]))
         elif mode == "M7":                                  # M7: closure by squaring
             P = self.get("P")
             new = {p: FS().union(*(self.get("cl", q) for q in self.get("cl", p))) for p in P}
             if all(new[p] == self.get("cl", p) for p in P):
                 up += [("Dirs", (), FS(self.get("cl", p) for p in P)),
-                       ("PD", (), FS([EMPTY])), ("mode", (), "M8")]
+                       ("PD", (), FS([EMPTY])), ("mode", (), MODE["M8"])]
             else:
                 up += [("cl", (p,), new[p]) for p in P]
         elif mode == "M8":                                  # M8: subsets of directions
@@ -215,7 +245,7 @@ class Run:
             PD2 = PD | FS(A | FS([D]) for A in PD for D in Dirs)
             if PD2 == PD:
                 up += [("R4", (v, A), FS([v])) for v in self.get("Vb") for A in PD]
-                up.append(("mode", (), "M9"))
+                up.append(("mode", (), MODE["M9"]))
             else:
                 up.append(("PD", (), PD2))
         elif mode == "M9":                                  # M9: subcubes by reachability
@@ -231,16 +261,16 @@ class Run:
                         stable = False
                         up.append(("R4", (v, A), nxt))
             if stable:
-                up = [("SC", (), FS(self.get("R4", v, A) for v in Vb for A in PD)), ("mode", (), "M10")]
+                up = [("SC", (), FS(self.get("R4", v, A) for v in Vb for A in PD)), ("mode", (), MODE["M10"])]
         elif mode == "M10":                                 # M10: free directions
             Dirs = self.get("Dirs")
             for C in self.get("SC"):
                 up.append(("fr", (C,), FS(D for D in Dirs if any(self.ends(p) <= C for p in D))))
-            up.append(("mode", (), "M11"))
+            up.append(("mode", (), MODE["M11"]))
         elif mode == "M11":                                 # M11: blocks
             Dirs = self.get("Dirs")
             BL = FS(self.blk(C, D) for C in self.get("SC") for D in Dirs - self.get("fr", C))
-            up += [("BL", (), BL), ("mode", (), "M12")]
+            up += [("BL", (), BL), ("mode", (), MODE["M12"])]
         elif mode == "M12":                                 # M12: direction, extent, halves of blocks
             Dirs, SC = self.get("Dirs"), self.get("SC")
             for beta in self.get("BL"):
@@ -251,11 +281,11 @@ class Run:
                 for m in ex:
                     Hs = self.halves(K, m)
                     up.append(("hv", (beta, m), FS(FS(p for p in beta if self.ends(p) <= H) for H in Hs)))
-            up.append(("mode", (), "M13a"))
+            up.append(("mode", (), MODE["M13a"]))
         elif mode == "M13a":                                # M13a: points, part 1
             BL = self.get("BL")
             if all(self.get("pts", b) != EMPTY for b in BL):
-                up.append(("mode", (), "M14"))
+                up.append(("mode", (), MODE["M14"]))
             else:
                 for beta in BL:
                     if self.get("pts", beta) != EMPTY or self.get("se", beta) != EMPTY:
@@ -274,7 +304,7 @@ class Run:
                             allse |= S
                             up += [("sd", (X,), m) for X in S]
                         up.append(("se", (beta,), FS(allse)))
-                up.append(("mode", (), "M13b"))
+                up.append(("mode", (), MODE["M13b"]))
         elif mode == "M13b":                                # M13b: points, part 2 (gluing)
             for beta in self.get("BL"):
                 se = self.get("se", beta)
@@ -288,13 +318,13 @@ class Run:
                 pts = FS(cls)
                 up.append(("pts", (beta,), pts))
                 up += [("pb", (q,), beta) for q in pts]
-            up.append(("mode", (), "M13a"))
+            up.append(("mode", (), MODE["M13a"]))
         elif mode == "M14":                                 # M14: entries
             SC, Dirs = self.get("SC"), self.get("Dirs")
             if all(self.get("done", C) != EMPTY for C in SC):
                 top = self.unique(FS(C for C in SC if self.get("fr", C) == Dirs))
-                out = "true" if self.get("nu", top) != EMPTY else "false"
-                up += [("Output", (), out), ("Halt", (), "true")]
+                out = TRUE if self.get("nu", top) != EMPTY else FALSE
+                up += [("Output", (), out), ("Halt", (), TRUE)]
             else:
                 for C in SC:
                     if self.get("done", C) != EMPTY:
@@ -320,23 +350,29 @@ class Run:
                                                    for D in Dirs - fC))
                             cands.add(FS(res))
                         val = self.unique(FS(cands))
-                    up += [("nu", (C,), val), ("done", (C,), "true")]
+                    up += [("nu", (C,), val), ("done", (C,), TRUE)]
         self.fire(up)
 
     def run(self, max_steps=10 ** 6):
         self.mark(EMPTY)
+        self.mark(TRUE)
         for a in self.U:
             self.mark(a)
-        while self.get("Halt") != "true" and self.steps < max_steps:
+        while self.get("Halt") != TRUE and self.steps < max_steps:
             self.step()
-        return self.get("Output") == "true"
+        return self.get("Output") == TRUE
 
 
 def main():
     rng = random.Random(20261207)
     print("A-07 BGS-program run (E1 convention, input (U,R) only)")
-    print("n  N  charges  correct  agree_with_auditor2  steps  5n+ceil(log2(n-1))+15  active  active/N^2  "
-          "join_pairs  join_formula  TheUnique_fail")
+    # self-test of the clash rule (BGS 4.6): an inconsistent action must change nothing
+    t = Run(FS(), FS())
+    t.fire([("f", (), TRUE), ("g", (), TRUE), ("f", (), FALSE)])
+    print("self-test: inconsistent action refused:", t.f == {} and t.clashes == 1)
+    print("columns: n  N  charges  correct(halted and right)  agree_with_auditor2  steps(all runs)  "
+          "5n+ceil(log2(n-1))+15  active(each run, BGS 5.1)  max_active/N^2  join_pairs(last run)  "
+          "2n*9^(n-1)  TheUnique_fail(all runs)  clashes(all runs)")
     for n in [int(x) for x in (sys.argv[1:] or ["3", "4", "5", "6"])]:
         V = 1 << n
         N = V * (n + V // 2)
@@ -350,17 +386,22 @@ def main():
             U, R = make_input(n, t, rng)
             r = Run(U, R)
             acc = r.run()
-            correct += (acc == (sum(t) % 2 == 0))
+            halted = (r.get("Halt") == TRUE)   # a clash would freeze the mode and prevent halting
+            correct += (halted and acc == (sum(t) % 2 == 0))
             acc2, built, info = _aud.procedure(U, R, record=False)
             same = (acc2 == acc and info["nu"] == {key[0]: v for key, v in r.f["nu"].items()}
                     and all(info["pts"][b] == r.f["pts"][(b,)] for b in info["pts"]))
             agree += same
             rows.append(r)
         r = rows[-1]
+        steps_all = sorted(set(x.steps for x in rows))
+        clashes_all = sum(x.clashes for x in rows)
+        unique_all = sum(x.unique_fail for x in rows)
         bound = 5 * n + math.ceil(math.log2(n - 1)) + 15   # exact count claimed in note 5.1
         formula = 2 * n * 9 ** (n - 1)   # sum_d C(n,d) 2^(n-d) * 2d * (2^(n-d))^2
-        print(f"{n}  {N}  {k}  {correct}/{k}  {agree}/{k}  {r.steps}  {bound}  {len(r.active)}  "
-              f"{len(r.active) / N ** 2:.4f}  {r.join_pairs}  {formula}  {r.unique_fail}")
+        print(f"{n}  {N}  {k}  {correct}/{k}  {agree}/{k}  {steps_all}  {bound}  "
+              f"{[len(x.active) for x in rows]}  {max(len(x.active) for x in rows) / N ** 2:.4f}  "
+              f"{r.join_pairs}  {formula}  {unique_all}  {clashes_all}")
 
 
 if __name__ == "__main__":

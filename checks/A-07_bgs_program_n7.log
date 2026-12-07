@@ -1,3 +1,4 @@
 A-07 BGS-program run (E1 convention, input (U,R) only)
-n  N  charges  correct  agree_with_auditor2  steps  5n+ceil(log2(n-1))+15  active  active/N^2  join_pairs  join_formula  TheUnique_fail
-7  9088  2  2/2  2/2  53  53  190853  0.0023  7440174  7440174  0
+self-test: inconsistent action refused: True
+columns: n  N  charges  correct(halted and right)  agree_with_auditor2  steps(all runs)  5n+ceil(log2(n-1))+15  active(each run, BGS 5.1)  max_active/N^2  join_pairs(last run)  2n*9^(n-1)  TheUnique_fail(all runs)  clashes(all runs)
+7  9088  2  2/2  2/2  [53]  53  [190836, 190850]  0.0023  7440174  7440174  0  0

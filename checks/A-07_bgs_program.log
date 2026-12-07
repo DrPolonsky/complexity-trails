@@ -1,6 +1,7 @@
 A-07 BGS-program run (E1 convention, input (U,R) only)
-n  N  charges  correct  agree_with_auditor2  steps  5n+ceil(log2(n-1))+15  active  active/N^2  join_pairs  join_formula  TheUnique_fail
-3  56  8  8/8  8/8  31  31  489  0.1559  486  486  0
-4  192  4  4/4  4/4  37  37  2259  0.0613  5832  5832  0
-5  672  2  2/2  2/2  42  42  10103  0.0224  65610  65610  0
-6  2432  2  2/2  2/2  48  48  44413  0.0075  708588  708588  0
+self-test: inconsistent action refused: True
+columns: n  N  charges  correct(halted and right)  agree_with_auditor2  steps(all runs)  5n+ceil(log2(n-1))+15  active(each run, BGS 5.1)  max_active/N^2  join_pairs(last run)  2n*9^(n-1)  TheUnique_fail(all runs)  clashes(all runs)
+3  56  8  8/8  8/8  [31]  31  [480, 486, 480, 486, 480, 486, 480, 486]  0.1550  486  486  0  0
+4  192  4  4/4  4/4  [37]  37  [2248, 2256, 2248, 2256]  0.0612  5832  5832  0  0
+5  672  2  2/2  2/2  [42]  42  [10090, 10100]  0.0224  65610  65610  0  0
+6  2432  2  2/2  2/2  [48]  48  [44398, 44410]  0.0075  708588  708588  0  0
