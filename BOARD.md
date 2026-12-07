@@ -78,7 +78,7 @@ audits of Z-01, A-01, H-01 and L-01.
 | S-06 | Novelty search for the splicing lemma | Search terms, sources opened, what each says | Z-01 | open |
 | A-05 | Compare the restatement of A-01 with the preorder algorithm of A-02 | One note: what the two share and where they part | A-01, A-02 | open |
 | H-05 | The strong form of Theorem 75 of Pago 2023 | Whether the form that Lemma 80 needs follows; the proof of Lemma 74 and its appendix read in full | H-01 | handed-in |
-| A-06 | The gap in the proof of Thm 40 of Dawar, Richerby, Rossman 2008, found by the audit of A-01 | The gap stated exactly; a repair or a counterexample; the effect on Theorem 29 of Pago 2023, which rests on that proof | A-01, H-01 | handed-in |
+| A-06 | The gap in the proof of Thm 40 of Dawar, Richerby, Rossman 2008, found by the audit of A-01 | The gap stated exactly; a repair or a counterexample; the effect on Theorem 29 of Pago 2023, which rests on that proof | A-01, H-01 | audited-pass (eight defects; corrections in run 58). The repair stays derived |
 | L-05 | Read `leanprover/cslib` at the tag that matches our mathlib | What it provides; a recommendation on depending on it | L-01 | open |
 
 ## Calibration block
@@ -164,7 +164,7 @@ Builder, scout, formalizer and auditor runs count. Hand-ins are in `ledger/`.
 | 39 | H-03 | auditor | `2026-12-07-H-03-auditor-1.md` | fail on one defect (pairs printed as gates); orbits, lattice and all nine circuit families confirmed by independent code |
 | 40 | S-02 | scout, second run | `2026-12-07-S-02-scout-2.md` | defects answered; a new lemma and proposition on selectors for whole rows; second audit held |
 | 41 | S-01 | builder, second run | `2026-12-07-S-01-builder-2.md` | both major defects answered; E6 shown to need extensionality, with an example; second audit held |
-| 42 | A-06 | auditor | | running |
+| 42 | A-06 | auditor | `2026-12-07-A-06-auditor-1.md` | pass, eight defects: both defects of the published proof are real; the counterexample to homogeneity for pairs confirmed by independent code; Pago's Thm 29 inherits one defect and has one of its own; the repair stays derived |
 | 43 | T-02 | builder | `2026-12-07-T-02-builder-1.md` | derived: both halves with proofs; a formula with $k_0$ variables needs a $(3k_0+2)$-meager hypergraph; the decision half is a corollary of a proposition in print; one inclusion sourced only at second hand |
 | 44 | S-05 | builder, second run | `2026-12-07-S-05-builder-2.md` | all thirteen defects answered; the hypothesis on names stated; second audit held |
 | 45 | T-04 | builder, second run | `2026-12-07-T-04-builder-2.md` | all eight defects answered; a new proposition and a new corollary with proofs; the 1992 paper read in full; second audit pending |
@@ -180,6 +180,7 @@ Builder, scout, formalizer and auditor runs count. Hand-ins are in `ledger/`.
 | 55 | H-03 | auditor, second audit | | running |
 | 56 | T-03 | auditor (the audit of T-02) | | running |
 | 57 | T-05 | auditor, second audit | | running |
+| 58 | A-06 | builder, second run | | corrections after the passed audit; running |
 
 The window reset at 06:40. Runs 37, 42 to 51 were resumed from their saved state at
 06:42.
