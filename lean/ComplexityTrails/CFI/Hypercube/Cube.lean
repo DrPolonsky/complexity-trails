@@ -60,7 +60,9 @@ Note `notes/a/A-04-hypercube-dp.md` of Team A, parts 1 and 2, read in full.
 
 ## Status
 
-Issue L-06. Statements, under review. The status is set by an audit and recorded in
+Issue L-06. Statements reviewed (`ledger/2026-12-07-L-06-auditor-1.md`, pass); proof stage
+in progress (run 2), some proofs open (`sorry`). Auxiliary lemmas marked "added at the proof
+stage" are not part of the review. The status is set by an audit and recorded in
 `ledger/`, not here.
 -/
 
@@ -111,9 +113,27 @@ def mk (j : Fin n) (x : Vertex n) : Edge n :=
 /-- The edge as an unordered pair of vertices. -/
 def toSym2 (e : Edge n) : Sym2 (Vertex n) := s(e.low, e.high)
 
+/-- Two vertices that agree outside coordinate `j` name the same edge of direction `j`.
+Added at the proof stage. -/
+theorem mk_eq_mk_of_eq_off {j : Fin n} {x y : Vertex n} (h : ∀ k, k ≠ j → x k = y k) :
+    mk j x = mk j y := by
+  simp only [mk, Subtype.mk.injEq, Prod.mk.injEq, true_and]
+  funext k
+  by_cases hk : k = j
+  · simp [hk]
+  · simp [hk, h k hk]
+
+/-- Two vertices name the same edge of direction `j` iff they agree outside `j`.
+Added at the proof stage. -/
+theorem mk_eq_mk_iff {j : Fin n} {x y : Vertex n} :
+    mk j x = mk j y ↔ ∀ k, k ≠ j → x k = y k := by
+  refine ⟨fun h k hk => ?_, mk_eq_mk_of_eq_off⟩
+  have h2 := congrArg (fun e : Edge n => e.1.2 k) h
+  simpa [mk, Function.update_of_ne hk] using h2
+
 /-- Both endpoints name the same edge: $\{x+e_j, x\} = \{x, x+e_j\}$. -/
-theorem mk_add_unit (j : Fin n) (x : Vertex n) : mk j (x + unit j) = mk j x := by
-  sorry
+theorem mk_add_unit (j : Fin n) (x : Vertex n) : mk j (x + unit j) = mk j x :=
+  mk_eq_mk_of_eq_off fun k hk => by simp [unit, hk]
 
 /-- The edges are exactly the edges of `cubeGraph n`, each once. -/
 theorem range_toSym2 : Set.range (toSym2 (n := n)) = (cubeGraph n).edgeSet := by
@@ -186,16 +206,160 @@ theorem card_half (S : Subcube n) {i : Fin n} (hi : i ∈ S.free) (b : ZMod 2) :
     (S.half i b).dim + 1 = S.dim :=
   Finset.card_erase_add_one hi
 
+/-! ### Auxiliary lemmas, added at the proof stage -/
+
+theorem mem_verts {S : Subcube n} {x : Vertex n} :
+    x ∈ S.verts ↔ ∀ i, i ∉ S.free → x i = S.base i := by
+  simp [verts]
+
+theorem mem_block {S : Subcube n} {j : Fin n} {e : Edge n} :
+    e ∈ S.block j ↔ ∃ x ∈ S.verts, Edge.mk j x = e := by
+  simp [block]
+
+theorem base_mem_verts (S : Subcube n) : S.base ∈ S.verts :=
+  mem_verts.2 fun _ _ => rfl
+
+/-- The vertices of a half. -/
+theorem verts_half {S : Subcube n} {i : Fin n} (hi : i ∈ S.free) (b : ZMod 2) :
+    (S.half i b).verts = S.verts.filter fun x => x i = b := by
+  ext x
+  simp only [mem_verts, Finset.mem_filter, half, Finset.mem_erase, not_and_or, ne_eq,
+    not_not]
+  constructor
+  · intro h
+    refine ⟨fun k hk => ?_, ?_⟩
+    · have hki : k ≠ i := fun h' => hk (h' ▸ hi)
+      rw [h k (Or.inr hk), Function.update_of_ne hki]
+    · rw [h i (Or.inl rfl), Function.update_self]
+  · rintro ⟨h, hb⟩ k hk
+    by_cases hki : k = i
+    · subst hki; rw [Function.update_self, hb]
+    · rw [Function.update_of_ne hki]
+      exact h k (hk.resolve_left hki)
+
+theorem eq_zero_or_eq_one (a : ZMod 2) : a = 0 ∨ a = 1 := by
+  revert a; decide
+
+/-- A point of the cube lies in one of the two halves. -/
+theorem verts_eq_union_half {S : Subcube n} {i : Fin n} (hi : i ∈ S.free) :
+    S.verts = (S.half i 0).verts ∪ (S.half i 1).verts := by
+  rw [verts_half hi, verts_half hi, ← Finset.filter_or]
+  ext x
+  simp [eq_zero_or_eq_one (x i)]
+
+/-- The block of a subcube is the union of the blocks of its two halves. -/
+theorem block_eq_union_half (S : Subcube n) {i : Fin n} (hi : i ∈ S.free) (j : Fin n) :
+    S.block j = (S.half i 0).block j ∪ (S.half i 1).block j := by
+  simp only [block]
+  rw [verts_eq_union_half hi, Finset.image_union]
+
+/-- The two blocks of the halves are disjoint. -/
+theorem disjoint_block_half (S : Subcube n) {i j : Fin n} (hi : i ∈ S.free)
+    (hj : j ∉ S.free) : Disjoint ((S.half i 0).block j) ((S.half i 1).block j) := by
+  rw [Finset.disjoint_left]
+  intro e he0 he1
+  obtain ⟨x, hx, rfl⟩ := mem_block.1 he0
+  obtain ⟨y, hy, hxy⟩ := mem_block.1 he1
+  rw [verts_half hi, Finset.mem_filter] at hx hy
+  have hij : i ≠ j := fun h => hj (h ▸ hi)
+  have := Edge.mk_eq_mk_iff.1 hxy i hij
+  rw [hx.2, hy.2] at this
+  exact absurd this (by decide)
+
+/-- A vertex of a 0-dimensional subcube is its base. -/
+theorem verts_of_dim_zero {S : Subcube n} (h : S.dim = 0) : S.verts = {S.base} := by
+  have hf : S.free = ∅ := Finset.card_eq_zero.1 h
+  ext x
+  simp only [mem_verts, hf, Finset.notMem_empty, not_false_eq_true, forall_const,
+    Finset.mem_singleton]
+  exact ⟨fun h => funext h, fun h k => h ▸ rfl⟩
+
+/-- The blocks of different halves of the same subcube are different. -/
+theorem block_half_ne {S : Subcube n} {i i' : Fin n} (hi : i ∈ S.free) (hi' : i' ∈ S.free)
+    {j : Fin n} (hj : j ∉ S.free) {c c' : ZMod 2} (hne : (i, c) ≠ (i', c')) :
+    (S.half i c).block j ≠ (S.half i' c').block j := by
+  intro hb
+  have hi'j : i' ≠ j := fun h => hj (h ▸ hi')
+  -- a vertex of `S.half i c` whose coordinate `i'` is not `c'`
+  obtain ⟨x, hx, hxi'⟩ : ∃ x ∈ (S.half i c).verts, x i' ≠ c' := by
+    by_cases hii : i = i'
+    · subst hii
+      have hcc : c ≠ c' := fun h => hne (by rw [h])
+      refine ⟨Function.update S.base i c, ?_, by simpa using hcc⟩
+      rw [verts_half hi, Finset.mem_filter, mem_verts]
+      refine ⟨fun k hk => ?_, by simp⟩
+      rw [Function.update_of_ne (fun h : k = i => hk (h ▸ hi))]
+    · refine ⟨Function.update (Function.update S.base i c) i' (c' + 1), ?_, by simp⟩
+      rw [verts_half hi, Finset.mem_filter, mem_verts]
+      refine ⟨fun k hk => ?_, ?_⟩
+      · rw [Function.update_of_ne (fun h : k = i' => hk (h ▸ hi')),
+          Function.update_of_ne (fun h : k = i => hk (h ▸ hi))]
+      · rw [Function.update_of_ne hii, Function.update_self]
+  have he : Edge.mk j x ∈ (S.half i' c').block j := hb ▸ mem_block.2 ⟨x, hx, rfl⟩
+  obtain ⟨y, hy, hxy⟩ := mem_block.1 he
+  rw [verts_half hi', Finset.mem_filter] at hy
+  exact hxi' ((Edge.mk_eq_mk_iff.1 hxy i' hi'j).symm.trans hy.2)
+
 /-- The two halves of a split share their block in the split direction:
 $E_i(C^0_i) = E_i(C^1_i)$. -/
 theorem block_half_zero_eq_half_one (S : Subcube n) (i : Fin n) :
     (S.half i 0).block i = (S.half i 1).block i := by
-  sorry
+  have key : ∀ (b : ZMod 2) (x : Vertex n), x ∈ (S.half i b).verts →
+      x + unit i ∈ (S.half i (b + 1)).verts := by
+    intro b x hx
+    rw [mem_verts] at hx ⊢
+    intro k hk
+    have hxk := hx k hk
+    by_cases hki : k = i
+    · subst hki
+      simp only [half, Function.update_self] at hxk ⊢
+      simp [unit, hxk]
+    · simp only [half, Function.update_of_ne hki] at hxk ⊢
+      simp [unit, hki, hxk]
+  ext e
+  simp only [mem_block]
+  constructor
+  · rintro ⟨x, hx, rfl⟩
+    exact ⟨x + unit i, by simpa using key 0 x hx, Edge.mk_add_unit i x⟩
+  · rintro ⟨x, hx, rfl⟩
+    have h11 : (1 : ZMod 2) + 1 = 0 := by decide
+    exact ⟨x + unit i, by simpa [h11] using key 1 x hx, Edge.mk_add_unit i x⟩
+
+/-- The edges of a block have its direction. Added at the proof stage. -/
+theorem dir_of_mem_block {S : Subcube n} {j : Fin n} {e : Edge n} (he : e ∈ S.block j) :
+    e.dir = j := by
+  obtain ⟨x, -, rfl⟩ := mem_block.1 he
+  rfl
+
+/-- The low endpoint of an edge of a block of a half, in a direction other than the split.
+Added at the proof stage. -/
+theorem low_of_mem_block_half {S : Subcube n} {i j : Fin n} (hi : i ∈ S.free) (hij : i ≠ j)
+    {b : ZMod 2} {e : Edge n} (he : e ∈ (S.half i b).block j) : e.low i = b := by
+  obtain ⟨x, hx, rfl⟩ := mem_block.1 he
+  rw [verts_half hi, Finset.mem_filter] at hx
+  simp [Edge.low, Edge.mk, Function.update_of_ne hij, hx.2]
+
+/-- The outer directions of a half. Added at the proof stage. -/
+theorem outer_half {S : Subcube n} {i : Fin n} (hi : i ∈ S.free) (b : ZMod 2) :
+    (S.half i b).outer = insert i S.outer := by
+  ext k
+  simp only [outer, half, Finset.mem_compl, Finset.mem_erase, Finset.mem_insert]
+  by_cases hk : k = i
+  · subst hk; simp [hi]
+  · simp [hk]
 
 /-- The blocks of the boundary are pairwise disjoint. -/
 theorem pairwiseDisjoint_block (S : Subcube n) :
     (S.outer : Set (Fin n)).PairwiseDisjoint S.block := by
-  sorry
+  intro j _ k _ hjk
+  rw [Function.onFun, Finset.disjoint_left]
+  intro e hj hk
+  exact hjk ((dir_of_mem_block hj).symm.trans (dir_of_mem_block hk))
+
+/-- The sum over the boundary, block by block. Added at the proof stage. -/
+theorem sum_boundary (S : Subcube n) (ℓ : Edge n → ZMod 2) :
+    ∑ e ∈ S.boundary, ℓ e = ∑ j ∈ S.outer, ∑ e ∈ S.block j, ℓ e :=
+  Finset.sum_biUnion S.pairwiseDisjoint_block
 
 end Subcube
 
@@ -238,7 +402,15 @@ theorem adj_vertex_iff (π : CubeAut n) (x y : Vertex n) :
 
 /-- The action on vertices is a bijection. -/
 theorem bijective_vertex (π : CubeAut n) : Function.Bijective π.vertex := by
-  sorry
+  constructor
+  · intro x y h
+    funext k
+    have := congrFun h (π.perm k)
+    simpa [CubeAut.vertex] using this
+  · intro y
+    refine ⟨fun k => y (π.perm k) - π.shift (π.perm k), ?_⟩
+    funext k
+    simp [CubeAut.vertex]
 
 /-- The action on subcubes maps vertex sets to vertex sets. -/
 theorem verts_subcube (π : CubeAut n) (S : Subcube n) :

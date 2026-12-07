@@ -73,7 +73,9 @@ of Team A, read in full.
 
 ## Status
 
-Issue L-06. Statements, under review. The status is set by an audit and recorded in
+Issue L-06. Statements reviewed (`ledger/2026-12-07-L-06-auditor-1.md`, pass); proof stage
+in progress (run 2), some proofs open (`sorry`). Auxiliary lemmas marked "added at the proof
+stage" are not part of the review. The status is set by an audit and recorded in
 `ledger/`, not here.
 -/
 
@@ -137,28 +139,322 @@ theorem entryAux_succ (t : Charge n) (d : ℕ) (C : Subcube n) :
     entryAux t (d + 1) C = theUnique (C.free.image fun i => splitEntry t d C i) :=
   rfl
 
+/-! ### Auxiliary lemmas for Lemma B, added at the proof stage -/
+
+theorem ptAux_eq_of_eqOn {d : ℕ} {S : Subcube n} (hd : S.dim = d) {j : Fin n}
+    (hj : j ∉ S.free) {ℓ ℓ' : Labelling n} (h : ∀ e ∈ S.block j, ℓ e = ℓ' e) :
+    ptAux d S j ℓ = ptAux d S j ℓ' :=
+  (ptAux_eq_ptAux_iff d hd hj ℓ ℓ').2 (Finset.sum_congr rfl h)
+
+/-- A tuple meets the points of one of its blocks in exactly its component there. -/
+theorem tuple_inter_ptsAux {d : ℕ} {T : Subcube n} (hd : T.dim = d) {j : Fin n}
+    (hj : j ∈ T.outer) (m : Labelling n) :
+    (T.outer.image fun k => ptAux d T k m) ∩ ptsAux d T j = {ptAux d T j m} := by
+  ext r
+  simp only [Finset.mem_inter, Finset.mem_image, Finset.mem_singleton]
+  constructor
+  · rintro ⟨⟨k, hk, rfl⟩, hr⟩
+    obtain ⟨m', hm'⟩ := mem_ptsAux.1 hr
+    have hk' : k ∉ T.free := Finset.mem_compl.1 hk
+    have hj' : j ∉ T.free := Finset.mem_compl.1 hj
+    have := congrArg (pointSupport d) hm'
+    rw [pointSupport_ptAux d hd hj', pointSupport_ptAux d hd hk'] at this
+    have hkj : k = j := by
+      have he := mk_base_mem_block T k
+      rw [← this] at he
+      exact Subcube.dir_of_mem_block he
+    subst hkj
+    rfl
+  · rintro rfl
+    exact ⟨⟨j, hj, rfl⟩, ptAux_mem_ptsAux _ _ _ _⟩
+
+/-- The pair of points of `ℓ` on the two halves lies in a split element of the point of `m`
+iff `ℓ` and `m` have the same sum on the block. -/
+theorem exists_pair_mem_iff {d : ℕ} {C : Subcube n} (hd : C.dim = d + 1) {j i : Fin n}
+    (hj : j ∉ C.free) (hi : i ∈ C.free) (m ℓ : Labelling n) :
+    (∃ x ∈ PointTy.splitElems (ptAux (d + 1) C j m),
+      ({ptAux d (C.half i 0) j ℓ, ptAux d (C.half i 1) j ℓ} : Finset (PointTy (Atom n) d)) ∈ x)
+      ↔ ∑ e ∈ C.block j, m e = ∑ e ∈ C.block j, ℓ e := by
+  have hIH : ∀ i ∈ C.free, ∀ b (m m' : Labelling n),
+      ptAux d (C.half i b) j m = ptAux d (C.half i b) j m' ↔
+        ∑ e ∈ (C.half i b).block j, m e = ∑ e ∈ (C.half i b).block j, m' e :=
+    fun i hi b => ptAux_eq_ptAux_iff d (dim_half hd hi b) (not_mem_free_half hj i b)
+  constructor
+  · rintro ⟨x, hx, hab⟩
+    rw [ptAux_succ, PointTy.splitElems_ofSplitElems, Finset.mem_image] at hx
+    obtain ⟨i', hi', rfl⟩ := hx
+    obtain ⟨p, hp, q, hq, hpq, hcase⟩ := mem_splitElem.1 hab
+    have ha : ptAux d (C.half i 0) j ℓ ∈ ({p, q} : Finset _) := hpq ▸ by simp
+    have hb : ptAux d (C.half i 1) j ℓ ∈ ({p, q} : Finset _) := hpq ▸ by simp
+    simp only [Finset.mem_insert, Finset.mem_singleton] at ha hb
+    have hp0 : ptAux d (C.half i 0) j ℓ = p ∧ i' = i := by
+      rcases ha with ha | ha
+      · have := eq_of_ptsAux_half_eq hd hj hi hi' (ptAux_mem_ptsAux _ _ _ _) hp ha
+        exact ⟨ha, (Prod.mk.inj this).1.symm⟩
+      · have := eq_of_ptsAux_half_eq hd hj hi hi' (ptAux_mem_ptsAux _ _ _ _) hq ha
+        exact absurd (Prod.mk.inj this).2 (by decide)
+    obtain ⟨hap, rfl⟩ := hp0
+    have hbq : ptAux d (C.half i' 1) j ℓ = q := by
+      rcases hb with hb | hb
+      · have := eq_of_ptsAux_half_eq hd hj hi' hi' (ptAux_mem_ptsAux _ _ _ _) hp hb
+        exact absurd (Prod.mk.inj this).2 (by decide)
+      · exact hb
+    subst hap hbq
+    rw [sum_block_half hi' hj m, sum_block_half hi' hj ℓ]
+    rcases hcase with ⟨h0, h1⟩ | ⟨h0, h1⟩
+    · rw [(hIH i' hi' 0 _ _).1 h0, (hIH i' hi' 1 _ _).1 h1]
+    · exact zmod2_add_eq_add (fun h => h0 ((hIH i' hi' 0 _ _).2 h.symm))
+        (fun h => h1 ((hIH i' hi' 1 _ _).2 h.symm))
+  · intro h
+    rw [(ptAux_eq_ptAux_iff (d + 1) hd hj m ℓ).2 h]
+    refine ⟨splitElem d C j i ℓ, ?_, by simp [splitElem]⟩
+    rw [ptAux_succ, PointTy.splitElems_ofSplitElems]
+    exact Finset.mem_image_of_mem _ hi
+
+theorem ptsAux_half_zero_eq_half_one (d : ℕ) (C : Subcube n) (i : Fin n) :
+    ptsAux d (C.half i 0) i = ptsAux d (C.half i 1) i := by
+  unfold ptsAux
+  simp only [ptAux_half_zero_eq_half_one]
+
+/-- The joined tuple of two tuples of labellings `m₀`, `m₁` is the tuple of a labelling `ℓ`
+that agrees with `m₀` on the blocks of the half `0` and with `m₁` on those of the half `1`. -/
+theorem joinTuple_eq {d : ℕ} {C : Subcube n} (hd : C.dim = d + 1) {i : Fin n}
+    (hi : i ∈ C.free) (m₀ m₁ ℓ : Labelling n)
+    (h₀ : ∀ j ∈ C.outer, ∀ e ∈ (C.half i 0).block j, m₀ e = ℓ e)
+    (h₁ : ∀ j ∈ C.outer, ∀ e ∈ (C.half i 1).block j, m₁ e = ℓ e) :
+    joinTuple d C i ((C.half i 0).outer.image fun k => ptAux d (C.half i 0) k m₀)
+        ((C.half i 1).outer.image fun k => ptAux d (C.half i 1) k m₁) =
+      C.outer.image fun j => ptAux (d + 1) C j ℓ := by
+  ext q
+  simp only [joinTuple, Finset.mem_biUnion, Finset.mem_filter, Finset.mem_image]
+  apply exists_congr
+  intro j
+  apply and_congr_right
+  intro hj
+  have hj' : j ∉ C.free := Finset.mem_compl.1 hj
+  have hj0 : j ∈ (C.half i 0).outer := by
+    rw [Subcube.outer_half hi]; exact Finset.mem_insert_of_mem hj
+  have hj1 : j ∈ (C.half i 1).outer := by
+    rw [Subcube.outer_half hi]; exact Finset.mem_insert_of_mem hj
+  rw [tuple_inter_ptsAux (dim_half hd hi 0) hj0, tuple_inter_ptsAux (dim_half hd hi 1) hj1,
+    ptAux_eq_of_eqOn (dim_half hd hi 0) (not_mem_free_half hj' i 0) (h₀ j hj),
+    ptAux_eq_of_eqOn (dim_half hd hi 1) (not_mem_free_half hj' i 1) (h₁ j hj)]
+  simp only [Finset.mem_singleton, exists_eq_left]
+  constructor
+  · rintro ⟨hq, hx⟩
+    obtain ⟨m, rfl⟩ := mem_ptsAux.1 hq
+    exact ((ptAux_eq_ptAux_iff (d + 1) hd hj' _ _).2
+      ((exists_pair_mem_iff hd hj' hi m ℓ).1 hx)).symm
+  · rintro rfl
+    exact ⟨ptAux_mem_ptsAux _ _ _ _, (exists_pair_mem_iff hd hj' hi ℓ ℓ).2 rfl⟩
+
+/-- The equality test of the join, on tuples of labellings. -/
+theorem exists_common_iff {d : ℕ} {C : Subcube n} (hd : C.dim = d + 1) {i : Fin n}
+    (hi : i ∈ C.free) (m₀ m₁ : Labelling n) :
+    (∃ p ∈ ptsAux d (C.half i 0) i,
+        p ∈ ((C.half i 0).outer.image fun k => ptAux d (C.half i 0) k m₀) ∧
+        p ∈ ((C.half i 1).outer.image fun k => ptAux d (C.half i 1) k m₁)) ↔
+      ptAux d (C.half i 0) i m₀ = ptAux d (C.half i 0) i m₁ := by
+  have hi0 : i ∈ (C.half i 0).outer := by rw [Subcube.outer_half hi]; simp
+  have hi1 : i ∈ (C.half i 1).outer := by rw [Subcube.outer_half hi]; simp
+  constructor
+  · rintro ⟨p, hp, h0, h1⟩
+    have e0 : p ∈ (C.half i 0).outer.image (fun k => ptAux d (C.half i 0) k m₀) ∩
+        ptsAux d (C.half i 0) i := Finset.mem_inter.2 ⟨h0, hp⟩
+    rw [ptsAux_half_zero_eq_half_one] at hp
+    have e1 : p ∈ (C.half i 1).outer.image (fun k => ptAux d (C.half i 1) k m₁) ∩
+        ptsAux d (C.half i 1) i := Finset.mem_inter.2 ⟨h1, hp⟩
+    rw [tuple_inter_ptsAux (dim_half hd hi 0) hi0, Finset.mem_singleton] at e0
+    rw [tuple_inter_ptsAux (dim_half hd hi 1) hi1, Finset.mem_singleton] at e1
+    rw [← e0, e1, ptAux_half_zero_eq_half_one]
+  · intro h
+    refine ⟨ptAux d (C.half i 0) i m₀, ptAux_mem_ptsAux _ _ _ _,
+      Finset.mem_image_of_mem _ hi0, ?_⟩
+    rw [h, ptAux_half_zero_eq_half_one]
+    exact Finset.mem_image_of_mem _ hi1
+
+theorem zmod2_cancel (c a b : ZMod 2) : c + a + (c + b) = a + b := by
+  revert c a b; decide
+
+theorem zmod2_add_one_of_ne {x y : ZMod 2} (h : x ≠ y) : x + 1 = y := by
+  revert x y; decide
+
+theorem zmod2_transfer {x a₀ a₁ s₀ s₁ : ZMod 2} (h₀ : x + a₀ = s₀) (h : a₀ + a₁ = s₀ + s₁) :
+    x + a₁ = s₁ := by
+  revert x a₀ a₁ s₀ s₁; decide
+
+theorem chargeSum_half (t : Charge n) {C : Subcube n} {i : Fin n} (hi : i ∈ C.free) :
+    chargeSum t C = chargeSum t (C.half i 0) + chargeSum t (C.half i 1) := by
+  unfold chargeSum
+  rw [Subcube.verts_eq_union_half hi, Finset.sum_union]
+  rw [Finset.disjoint_left]
+  intro x h0 h1
+  rw [Subcube.verts_half hi, Finset.mem_filter] at h0 h1
+  exact absurd (h0.2.symm.trans h1.2) (by decide)
+
+theorem sum_boundary_half {C : Subcube n} {i : Fin n} (hi : i ∈ C.free) (b : ZMod 2)
+    (m : Labelling n) :
+    ∑ e ∈ (C.half i b).boundary, m e =
+      ∑ e ∈ (C.half i b).block i, m e + ∑ j ∈ C.outer, ∑ e ∈ (C.half i b).block j, m e := by
+  rw [Subcube.sum_boundary, Subcube.outer_half hi, Finset.sum_insert]
+  simp [Subcube.outer, hi]
+
+/-- The join of the right-hand sides of Lemma B is the right-hand side of Lemma B. -/
+theorem join_tuplesOfValue (t : Charge n) {d : ℕ} {C : Subcube n} (hd : C.dim = d + 1)
+    {i : Fin n} (hi : i ∈ C.free) :
+    join d C i (tuplesOfValue t d (C.half i 0)) (tuplesOfValue t d (C.half i 1)) =
+      tuplesOfValue t (d + 1) C := by
+  have hiC : i ∉ C.outer := by simp [Subcube.outer, hi]
+  have hblock : ∀ j ∈ C.outer, j ≠ i := fun j hj h => hiC (h ▸ hj)
+  ext τ
+  simp only [join, tuplesOfValue, Finset.mem_image, Finset.mem_filter, Finset.mem_product,
+    Finset.mem_univ, true_and, Prod.exists]
+  constructor
+  · rintro ⟨τ₀, τ₁, ⟨⟨⟨m₀, hm₀, rfl⟩, ⟨m₁, hm₁, rfl⟩⟩, hp⟩, rfl⟩
+    rw [exists_common_iff hd hi] at hp
+    let ℓ : Labelling n := fun e => if e.low i = 0 then m₀ e else m₁ e
+    have h₀ : ∀ j ∈ C.outer, ∀ e ∈ (C.half i 0).block j, m₀ e = ℓ e := by
+      intro j hj e he
+      have := Subcube.low_of_mem_block_half hi (hblock j hj).symm he
+      simp [ℓ, this]
+    have h₁ : ∀ j ∈ C.outer, ∀ e ∈ (C.half i 1).block j, m₁ e = ℓ e := by
+      intro j hj e he
+      have := Subcube.low_of_mem_block_half hi (hblock j hj).symm he
+      simp [ℓ, this]
+    refine ⟨ℓ, ?_, (joinTuple_eq hd hi m₀ m₁ ℓ h₀ h₁).symm⟩
+    have hcut := (ptAux_eq_ptAux_iff d (dim_half hd hi 0) (by simp [Subcube.half]) m₀ m₁).1 hp
+    rw [Subcube.block_half_zero_eq_half_one] at hcut
+    rw [sum_boundary_half hi 0, Subcube.block_half_zero_eq_half_one] at hm₀
+    rw [sum_boundary_half hi 1] at hm₁
+    rw [Subcube.sum_boundary, chargeSum_half t hi, ← hm₀, ← hm₁, hcut, zmod2_cancel,
+      ← Finset.sum_add_distrib]
+    apply Finset.sum_congr rfl
+    intro j hj
+    rw [sum_block_half hi (Finset.mem_compl.1 hj),
+      Finset.sum_congr rfl (h₀ j hj), Finset.sum_congr rfl (h₁ j hj)]
+  · rintro ⟨ℓ, hℓ, rfl⟩
+    -- correct `ℓ` on the cut block so that both halves get their own charge
+    set c := ∑ e ∈ (C.half i 0).block i, ℓ e
+    set A₀ := ∑ j ∈ C.outer, ∑ e ∈ (C.half i 0).block j, ℓ e
+    set A₁ := ∑ j ∈ C.outer, ∑ e ∈ (C.half i 1).block j, ℓ e
+    have e₀ := mk_base_mem_block (C.half i 0) i
+    let ℓ' : Labelling n :=
+      if c + A₀ = chargeSum t (C.half i 0) then ℓ
+      else Function.update ℓ (Edge.mk i (C.half i 0).base)
+        (ℓ (Edge.mk i (C.half i 0).base) + 1)
+    have hoff : ∀ j ∈ C.outer, ∀ b, ∀ e ∈ (C.half i b).block j, ℓ' e = ℓ e := by
+      intro j hj b e he
+      simp only [ℓ']
+      split_ifs
+      · rfl
+      · rw [Function.update_of_ne]
+        intro h
+        have h1 := Subcube.dir_of_mem_block he
+        rw [h] at h1
+        exact hblock j hj (h1.symm.trans rfl)
+    have hc' : ∑ e ∈ (C.half i 0).block i, ℓ' e + A₀ = chargeSum t (C.half i 0) := by
+      simp only [ℓ']
+      split_ifs with h
+      · exact h
+      · rw [sum_update_add_one e₀, add_right_comm]
+        exact zmod2_add_one_of_ne h
+    have hA : A₀ + A₁ = chargeSum t (C.half i 0) + chargeSum t (C.half i 1) := by
+      rw [← chargeSum_half t hi, ← hℓ, Subcube.sum_boundary, ← Finset.sum_add_distrib]
+      apply Finset.sum_congr rfl
+      intro j hj
+      rw [sum_block_half hi (Finset.mem_compl.1 hj)]
+    have hA₀ : ∑ j ∈ C.outer, ∑ e ∈ (C.half i 0).block j, ℓ' e = A₀ :=
+      Finset.sum_congr rfl fun j hj => Finset.sum_congr rfl (hoff j hj 0)
+    have hA₁ : ∑ j ∈ C.outer, ∑ e ∈ (C.half i 1).block j, ℓ' e = A₁ :=
+      Finset.sum_congr rfl fun j hj => Finset.sum_congr rfl (hoff j hj 1)
+    have h0sum : ∑ e ∈ (C.half i 0).boundary, ℓ' e = chargeSum t (C.half i 0) := by
+      rw [sum_boundary_half hi 0, hA₀, hc']
+    have h1sum : ∑ e ∈ (C.half i 1).boundary, ℓ' e = chargeSum t (C.half i 1) := by
+      rw [sum_boundary_half hi 1, hA₁, ← Subcube.block_half_zero_eq_half_one]
+      exact zmod2_transfer hc' hA
+    exact ⟨_, _, ⟨⟨⟨ℓ', h0sum, rfl⟩, ⟨ℓ', h1sum, rfl⟩⟩, (exists_common_iff hd hi ℓ' ℓ').2 rfl⟩,
+      joinTuple_eq hd hi ℓ' ℓ' ℓ (fun j hj e he => hoff j hj 0 e he)
+        (fun j hj e he => hoff j hj 1 e he)⟩
+
+/-- The sum of $\partial F$ over a subcube is the sum of `F` over its boundary (inner edges
+count twice). Added at the proof stage. -/
+theorem chargeSum_bdry (F : Edge n → ZMod 2) {d : ℕ} {C : Subcube n} (hd : C.dim = d) :
+    chargeSum (bdry F) C = ∑ e ∈ C.boundary, F e := by
+  induction d generalizing C with
+  | zero =>
+    have hf : C.free = ∅ := Finset.card_eq_zero.1 hd
+    have hout : C.outer = univ := by simp [Subcube.outer, hf]
+    have hv := Subcube.verts_of_dim_zero hd
+    rw [Subcube.sum_boundary, hout]
+    simp [chargeSum, hv, bdry, Subcube.block]
+  | succ d ih =>
+    obtain ⟨i, hi⟩ := free_nonempty hd
+    rw [chargeSum_half _ hi, ih (dim_half hd hi 0), ih (dim_half hd hi 1),
+      sum_boundary_half hi 0, sum_boundary_half hi 1,
+      Subcube.block_half_zero_eq_half_one, zmod2_cancel, ← Finset.sum_add_distrib,
+      Subcube.sum_boundary]
+    apply Finset.sum_congr rfl
+    intro j hj
+    rw [sum_block_half hi (Finset.mem_compl.1 hj)]
+
 /-- **Lemma B**, for the entry. -/
 theorem entryAux_eq_tuplesOfValue (t : Charge n) (d : ℕ) (C : Subcube n) (hd : C.dim = d) :
     entryAux t d C = tuplesOfValue t d C := by
-  sorry
+  induction d generalizing C with
+  | zero =>
+    have hf : C.free = ∅ := Finset.card_eq_zero.1 hd
+    have hout : C.outer = univ := by simp [Subcube.outer, hf]
+    have hv := Subcube.verts_of_dim_zero hd
+    have hblk : ∀ j, C.block j = {Edge.mk j C.base} := by simp [Subcube.block, hv]
+    have hsum : ∀ ℓ : Labelling n, ∑ e ∈ C.boundary, ℓ e = ∑ j, ℓ (Edge.mk j C.base) := by
+      intro ℓ
+      rw [Subcube.sum_boundary, hout]
+      simp [hblk]
+    have hcs : chargeSum t C = t C.base := by simp [chargeSum, hv]
+    show gadget t C.base = tuplesOfValue t 0 C
+    unfold gadget tuplesOfValue nbhd
+    apply Finset.Subset.antisymm
+    · intro τ hτ
+      obtain ⟨g, hg, rfl⟩ := Finset.mem_image.1 hτ
+      rw [Finset.mem_filter] at hg
+      apply Finset.mem_image.2
+      refine ⟨fun e => g e.dir, Finset.mem_filter.2 ⟨Finset.mem_univ _, ?_⟩, ?_⟩
+      · rw [hsum, hcs]; exact hg.2
+      · rw [hout]; rfl
+    · intro τ hτ
+      obtain ⟨ℓ, hℓ, rfl⟩ := Finset.mem_image.1 hτ
+      rw [Finset.mem_filter, hsum, hcs] at hℓ
+      apply Finset.mem_image.2
+      refine ⟨fun j => ℓ (Edge.mk j C.base), Finset.mem_filter.2 ⟨Finset.mem_univ _, hℓ.2⟩, ?_⟩
+      rw [hout]; rfl
+  | succ d ih =>
+    obtain ⟨i0, hi0⟩ := free_nonempty hd
+    have hs : ∀ i ∈ C.free, splitEntry t d C i = tuplesOfValue t (d + 1) C := by
+      intro i hi
+      unfold splitEntry
+      rw [ih _ (dim_half hd hi 0), ih _ (dim_half hd hi 1), join_tuplesOfValue t hd hi]
+    rw [entryAux_succ, Finset.image_congr (g := fun _ => tuplesOfValue t (d + 1) C) hs,
+      Finset.image_const ⟨i0, hi0⟩, theUnique_singleton]
 
 /-- **Lemma B**, for every split: $\nu^{(i)}_C$ is the set of tuples of the right value. -/
 theorem splitEntry_eq_tuplesOfValue (t : Charge n) (d : ℕ) (C : Subcube n)
     (hd : C.dim = d + 1) {i : Fin n} (hi : i ∈ C.free) :
     splitEntry t d C i = tuplesOfValue t (d + 1) C := by
-  sorry
+  unfold splitEntry
+  rw [entryAux_eq_tuplesOfValue t d _ (dim_half hd hi 0),
+    entryAux_eq_tuplesOfValue t d _ (dim_half hd hi 1), join_tuplesOfValue t hd hi]
 
 /-- The entry does not depend on the split. -/
 theorem splitEntry_eq_splitEntry (t : Charge n) (d : ℕ) (C : Subcube n)
     (hd : C.dim = d + 1) {i i' : Fin n} (hi : i ∈ C.free) (hi' : i' ∈ C.free) :
     splitEntry t d C i = splitEntry t d C i' := by
-  sorry
+  rw [splitEntry_eq_tuplesOfValue t d C hd hi, splitEntry_eq_tuplesOfValue t d C hd hi']
 
 /-- TheUnique succeeds: the entry is the split entry of every split. -/
 theorem entryAux_succ_eq_splitEntry (t : Charge n) (d : ℕ) (C : Subcube n)
     (hd : C.dim = d + 1) {i : Fin n} (hi : i ∈ C.free) :
     entryAux t (d + 1) C = splitEntry t d C i := by
-  sorry
+  rw [entryAux_eq_tuplesOfValue t (d + 1) C hd, splitEntry_eq_tuplesOfValue t d C hd hi]
 
 /-- **Lemma B**, size: $|\nu_C| = 2^{k-1}$ when $k = |O(C)| \ge 1$. -/
 theorem card_entry (t : Charge n) (C : Subcube n) (hC : C.dim < n) :
@@ -169,20 +465,55 @@ theorem card_entry (t : Charge n) (C : Subcube n) (hC : C.dim < n) :
 otherwise. -/
 theorem entry_top (t : Charge n) :
     entry t (Subcube.top n) = if ∑ v, t v = 0 then {∅} else ∅ := by
-  sorry
+  unfold entry
+  rw [entryAux_eq_tuplesOfValue t _ _ rfl]
+  have hout : (Subcube.top n).outer = ∅ := by simp [Subcube.outer, Subcube.top]
+  have hbd : (Subcube.top n).boundary = ∅ := by simp [Subcube.boundary, hout]
+  have hcs : chargeSum t (Subcube.top n) = ∑ v, t v := by
+    simp [chargeSum, Subcube.verts, Subcube.top]
+  unfold tuplesOfValue
+  ext τ
+  simp only [Finset.mem_image, Finset.mem_filter, Finset.mem_univ, true_and, hout, hbd, hcs,
+    Finset.sum_empty, Finset.image_empty]
+  split_ifs with h
+  · simp [h, eq_comm]
+  · simp [Ne.symm h]
 
 /-- **Theorem.** The procedure accepts iff the total charge is even. No bound on `n` is
 needed for the table; the bound $n \ge 3$ of the note concerns reading the cube off the
 unordered input, which is not formalized here. -/
 theorem accepts_iff (t : Charge n) : accepts t ↔ ∑ v, t v = 0 := by
-  sorry
+  unfold accepts
+  rw [entry_top]
+  split_ifs with h
+  · simp [h]
+  · simp [h]
 
 /-- Equivariance of the entries under a flip: $\rho_F\,\nu^t_C = \nu^{t+\partial F}_C$. -/
 theorem map_flipAtom_entryAux (F : Edge n → ZMod 2) (t : Charge n) (d : ℕ) (C : Subcube n)
     (hd : C.dim = d) :
     (entryAux t d C).image (fun τ => τ.image (PointTy.map (flipAtom F) d)) =
       entryAux (t + bdry F) d C := by
-  sorry
+  rw [entryAux_eq_tuplesOfValue t d C hd, entryAux_eq_tuplesOfValue (t + bdry F) d C hd]
+  unfold tuplesOfValue
+  rw [Finset.image_image]
+  have hcs : chargeSum (t + bdry F) C = chargeSum t C + ∑ e ∈ C.boundary, F e := by
+    unfold chargeSum
+    rw [← chargeSum_bdry F hd]
+    simp only [Pi.add_apply, Finset.sum_add_distrib, chargeSum]
+  ext τ
+  simp only [Finset.mem_image, Finset.mem_filter, Finset.mem_univ, true_and,
+    Function.comp_def, Finset.image_image, map_flipAtom_ptAux, hcs]
+  constructor
+  · rintro ⟨ℓ, hℓ, rfl⟩
+    refine ⟨ℓ + F, ?_, rfl⟩
+    simp only [Pi.add_apply, Finset.sum_add_distrib, hℓ]
+  · rintro ⟨ℓ, hℓ, rfl⟩
+    refine ⟨ℓ - F, ?_, by simp⟩
+    have h2 : ∑ e ∈ C.boundary, (ℓ - F) e =
+        ∑ e ∈ C.boundary, ℓ e - ∑ e ∈ C.boundary, F e := by
+      simp [Finset.sum_sub_distrib]
+    rw [h2, hℓ, add_sub_cancel_right]
 
 /-- Equivariance of the entries under a lifted cube automorphism:
 $\hat\pi\,\nu^t_C = \nu^{\pi t}_{\pi C}$, where $(\pi t)(\pi v) = t(v)$. -/
@@ -214,7 +545,8 @@ theorem image_input_self (π : CubeAut n) (F : Edge n → ZMod 2) (t : Charge n)
 $\partial F = t + \pi t$ (note part 1: sourced there from Pago 2023, Section 3, through the
 sheet H-01; and A-07 Lemma 1 for $n \ge 3$). This is **not** one of the lemmas that the
 A-04 audits confirmed: it belongs to the model of the input, where the preprocessing
-attaches. It fails for $n = 1$ and $n = 2$. -/
+attaches. It fails for $n = 1$, and for some charges at $n = 2$ (for $t = 0$, not for
+$t = \delta_0$; computed in the statement review). -/
 theorem exists_eq_flipAtom_comp_cubeAut (hn : 3 ≤ n) (t : Charge n) (φ : Atom n ≃ Atom n)
     (hφ : (input t).image (fun X => X.image φ) = input t) :
     ∃ (π : CubeAut n) (F : Edge n → ZMod 2), ⇑φ = flipAtom F ∘ π.atom ∧
@@ -223,7 +555,9 @@ theorem exists_eq_flipAtom_comp_cubeAut (hn : 3 ≤ n) (t : Charge n) (φ : Atom
 
 /-- **No order, no choice**, for every automorphism of the input ($n \ge 3$): every
 bijection of the atoms that maps the input to itself maps each entry to an entry of a
-subcube of the same dimension. -/
+subcube of the same dimension. Weaker than the note: the note's form names the subcube,
+$C' = \pi C$ with $\pi$ the cube part of the bijection; that form follows from
+`entry_family_invariant` and `exists_eq_flipAtom_comp_cubeAut`. -/
 theorem entry_family_invariant_of_input (hn : 3 ≤ n) (t : Charge n) (φ : Atom n ≃ Atom n)
     (hφ : (input t).image (fun X => X.image φ) = input t) (d : ℕ) (C : Subcube n)
     (hd : C.dim = d) :

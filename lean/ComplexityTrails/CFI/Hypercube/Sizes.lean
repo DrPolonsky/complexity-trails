@@ -36,7 +36,9 @@ Note `notes/a/A-04-hypercube-dp.md` of Team A, part 3.2 ("Sizes"); audit
 
 ## Status
 
-Issue L-06. Statements, under review. The status is set by an audit and recorded in
+Issue L-06. Statements reviewed (`ledger/2026-12-07-L-06-auditor-1.md`, pass); proof stage
+in progress (run 2), some proofs open (`sorry`). Auxiliary lemmas marked "added at the proof
+stage" are not part of the review. The status is set by an audit and recorded in
 `ledger/`, not here.
 -/
 
@@ -50,7 +52,7 @@ variable {n : ℕ}
 
 /-- $|V| = 2^n$. -/
 theorem card_vertex : Fintype.card (Vertex n) = 2 ^ n := by
-  sorry
+  simp [Vertex, ZMod.card]
 
 /-- $|E| = n 2^{n-1}$. -/
 theorem card_edge : Fintype.card (Edge n) = n * 2 ^ (n - 1) := by
@@ -85,13 +87,56 @@ theorem card_gadget (hn : 1 ≤ n) (t : Charge n) (v : Vertex n) :
 theorem card_splitElems (d : ℕ) (S : Subcube n) (hd : S.dim = d + 1) {j : Fin n}
     (hj : j ∉ S.free) (ℓ : Labelling n) :
     (PointTy.splitElems (ptAux (d + 1) S j ℓ)).card = d + 1 := by
-  sorry
+  rw [ptAux_succ, PointTy.splitElems_ofSplitElems, Finset.card_image_of_injOn]
+  · exact hd
+  intro i hi i' hi' h
+  simp only at h
+  have hab : ({ptAux d (S.half i 0) j ℓ, ptAux d (S.half i 1) j ℓ} :
+      Finset (PointTy (Atom n) d)) ∈ splitElem d S j i' ℓ := by
+    rw [← h]; simp [splitElem]
+  obtain ⟨p, hp, q, hq, hpq, -⟩ := mem_splitElem.1 hab
+  have ha : ptAux d (S.half i 0) j ℓ ∈ ({p, q} : Finset _) := hpq ▸ by simp
+  rw [Finset.mem_insert, Finset.mem_singleton] at ha
+  rcases ha with ha | ha
+  · exact (Prod.mk.inj (eq_of_ptsAux_half_eq hd hj hi hi' (ptAux_mem_ptsAux _ _ _ _) hp ha)).1
+  · exact absurd (Prod.mk.inj (eq_of_ptsAux_half_eq hd hj hi hi' (ptAux_mem_ptsAux _ _ _ _)
+      hq ha)).2 (by decide)
 
 /-- A split element has two pairs. -/
 theorem card_splitElem (d : ℕ) (S : Subcube n) (hd : S.dim = d + 1) {j i : Fin n}
     (hj : j ∉ S.free) (hi : i ∈ S.free) (ℓ : Labelling n) :
     (splitElem d S j i ℓ).card = 2 := by
-  sorry
+  have h0 := mk_base_mem_block (S.half i 0) j
+  have h1 := mk_base_mem_block (S.half i 1) j
+  set e0 := Edge.mk j (S.half i 0).base
+  set e1 := Edge.mk j (S.half i 1).base
+  have s0 : ∑ e ∈ (S.half i 0).block j, ℓ e ≠
+      ∑ e ∈ (S.half i 0).block j, Function.update ℓ e0 (ℓ e0 + 1) e := by
+    rw [sum_update_add_one h0]; exact fun h => zmod2_add_one_ne _ h.symm
+  have s1 : ∑ e ∈ (S.half i 1).block j, ℓ e ≠
+      ∑ e ∈ (S.half i 1).block j, Function.update ℓ e1 (ℓ e1 + 1) e := by
+    rw [sum_update_add_one h1]; exact fun h => zmod2_add_one_ne _ h.symm
+  have ne0 := fun h => s0 ((ptAux_eq_ptAux_iff d (dim_half hd hi 0)
+    (not_mem_free_half hj i 0) _ _).1 h)
+  have ne1 := fun h => s1 ((ptAux_eq_ptAux_iff d (dim_half hd hi 1)
+    (not_mem_free_half hj i 1) _ _).1 h)
+  simp only [splitElem]
+  rw [ptsAux_eq_pair d (dim_half hd hi 0) (not_mem_free_half hj i 0) s0,
+    ptsAux_eq_pair d (dim_half hd hi 1) (not_mem_free_half hj i 1) s1,
+    Finset.erase_insert_eq_erase, Finset.erase_insert_eq_erase,
+    Finset.erase_eq_of_notMem (by simpa using ne0), Finset.erase_eq_of_notMem (by simpa using ne1)]
+  simp only [Finset.singleton_product_singleton, Finset.image_singleton]
+  rw [Finset.card_pair]
+  intro h
+  have hm : ptAux d (S.half i 0) j ℓ ∈
+      ({ptAux d (S.half i 0) j (Function.update ℓ e0 (ℓ e0 + 1)),
+        ptAux d (S.half i 1) j (Function.update ℓ e1 (ℓ e1 + 1))} : Finset _) := h ▸ by simp
+  rw [Finset.mem_insert, Finset.mem_singleton] at hm
+  rcases hm with hm | hm
+  · exact ne0 hm
+  · have := eq_of_ptsAux_half_eq hd hj hi hi (ptAux_mem_ptsAux _ _ _ _)
+      (ptAux_mem_ptsAux _ _ _ _) hm
+    exact absurd (Prod.mk.inj this).2 (by decide)
 
 /-- The tuples of the entries of dimension between $1$ and $n - 1$ number
 $\frac12(5^n - 4^n - 1)$. With the $2^n \cdot 2^{n-1}$ leaf tuples and the one top tuple of an

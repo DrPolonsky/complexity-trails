@@ -78,7 +78,9 @@ Note `notes/a/A-04-hypercube-dp.md` of Team A, part 1 and part 3.2, read in full
 
 ## Status
 
-Issue L-06. Statements, under review. The status is set by an audit and recorded in
+Issue L-06. Statements reviewed (`ledger/2026-12-07-L-06-auditor-1.md`, pass); proof stage
+in progress (run 2), some proofs open (`sorry`). Auxiliary lemmas marked "added at the proof
+stage" are not part of the review. The status is set by an audit and recorded in
 `ledger/`, not here.
 -/
 
@@ -148,23 +150,73 @@ def splitElems {A : Type} {d : ℕ} (q : PointTy A (d + 1)) :
 def ofSplitElems {A : Type} {d : ℕ} (x : Finset (Finset (Finset (PointTy A d)))) :
     PointTy A (d + 1) := x
 
+/-- Added at the proof stage. -/
+theorem splitElems_ofSplitElems {A : Type} {d : ℕ} (x : Finset (Finset (Finset (PointTy A d)))) :
+    splitElems (ofSplitElems x) = x :=
+  rfl
+
+/-- Added at the proof stage. -/
+theorem ofSplitElems_splitElems {A : Type} {d : ℕ} (q : PointTy A (d + 1)) :
+    ofSplitElems (splitElems q) = q :=
+  rfl
+
 /-- The action of a map of atoms on point objects: `f` on atoms, `Finset.image` above. -/
 def map {A B : Type} [DecidableEq B] (f : A → B) : (d : ℕ) → PointTy A d → PointTy B d
   | 0, a => f a
   | d + 1, q => ofSplitElems <|
       (splitElems q).image fun x => x.image fun p => p.image (map f d)
 
+/-- The action at `d + 1`, through `splitElems`. Added at the proof stage. -/
+theorem map_succ {A B : Type} [DecidableEq B] (f : A → B) (d : ℕ) (q : PointTy A (d + 1)) :
+    map f (d + 1) q = ofSplitElems
+      ((splitElems q).image fun x => x.image fun p => p.image (map f d)) :=
+  rfl
+
 /-- An injective map of atoms acts injectively. -/
 theorem map_injective {A B : Type} [DecidableEq B] {f : A → B}
     (hf : Function.Injective f) (d : ℕ) : Function.Injective (map f d) := by
-  sorry
+  induction d with
+  | zero => exact hf
+  | succ d ih =>
+    intro x y h
+    exact Finset.image_injective (Finset.image_injective (Finset.image_injective ih)) h
 
 /-- The action is functorial. -/
 theorem map_comp {A B C : Type} [DecidableEq B] [DecidableEq C] (f : A → B) (g : B → C)
     (d : ℕ) (q : PointTy A d) : map g d (map f d q) = map (g ∘ f) d q := by
-  sorry
+  induction d with
+  | zero => rfl
+  | succ d ih =>
+    rw [map_succ, map_succ, map_succ]
+    simp only [splitElems_ofSplitElems, Finset.image_image, Function.comp_def, ih]
 
 end PointTy
+
+/-- A flip is injective on atoms. Added at the proof stage. -/
+theorem flipAtom_injective (F : Edge n → ZMod 2) : Function.Injective (flipAtom F) := by
+  rintro ⟨e, b⟩ ⟨e', b'⟩ h
+  simp only [flipAtom, Prod.mk.injEq] at h
+  obtain ⟨rfl, h⟩ := h
+  simp only [add_left_inj] at h
+  rw [h]
+
+/-- The image of a set of the shape of a split element under an injective map.
+Added at the proof stage. -/
+theorem image_splitShape {α β : Type} [DecidableEq α] [DecidableEq β] {g : α → β}
+    (hg : Function.Injective g) (a b : α) (P Q : Finset α) :
+    (insert ({a, b} : Finset α)
+        (((P.erase a) ×ˢ (Q.erase b)).image fun p => ({p.1, p.2} : Finset α))).image
+        (fun x => x.image g) =
+      insert ({g a, g b} : Finset β)
+        ((((P.image g).erase (g a)) ×ˢ ((Q.image g).erase (g b))).image
+          fun p => ({p.1, p.2} : Finset β)) := by
+  rw [Finset.image_insert, Finset.image_image, ← Finset.image_erase hg,
+    ← Finset.image_erase hg, ← Finset.prodMap_image_product, Finset.image_image]
+  congr 1
+  · simp [Finset.image_insert]
+  · congr 1
+    funext p
+    simp [Finset.image_insert]
 
 /-- TheUnique of a set of sets: its element if it is a singleton, $\emptyset$ otherwise.
 Written as the union of the set, so no element is chosen. -/
@@ -180,7 +232,23 @@ theorem theUnique_singleton {α : Type} [DecidableEq α] (a : Finset α) :
 (`STATE.md` E1). -/
 theorem image_flipAtom_input (F : Edge n → ZMod 2) (t : Charge n) :
     (input t).image (fun X => X.image (flipAtom F)) = input (t + bdry F) := by
-  sorry
+  have hn : ∀ (v : Vertex n) (g : Fin n → ZMod 2),
+      (nbhd v g).image (flipAtom F) = nbhd v (fun j => g j + F (Edge.mk j v)) := by
+    intro v g
+    simp only [nbhd, Finset.image_image]
+    rfl
+  ext X
+  simp only [input, gadget, Finset.mem_image, Finset.mem_biUnion, Finset.mem_filter,
+    Finset.mem_univ, true_and]
+  constructor
+  · rintro ⟨Y, ⟨v, g, hg, rfl⟩, rfl⟩
+    refine ⟨v, fun j => g j + F (Edge.mk j v), ?_, (hn v g).symm⟩
+    simp [Finset.sum_add_distrib, hg, bdry]
+  · rintro ⟨v, g, hg, rfl⟩
+    refine ⟨nbhd v (fun j => g j - F (Edge.mk j v)), ⟨v, _, ?_, rfl⟩, ?_⟩
+    · simp only [Finset.sum_sub_distrib, hg, Pi.add_apply, bdry, add_sub_cancel_right]
+    · rw [hn]
+      simp
 
 /-- The lift $\hat\pi$ maps the input for `t` to the input for $\pi t$, the charge
 $t'$ with $t'(\pi v) = t(v)$. -/
