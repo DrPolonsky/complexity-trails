@@ -1,0 +1,10 @@
+n=1: all pairs, 68 separated cases
+n=2: all pairs, 1294 separated cases
+n=3: all pairs, 351176 separated cases
+n=4: sampled pairs, 16313 separated cases
+n=5: sampled pairs, 16276 separated cases
+n=6: sampled pairs, 16558 separated cases
+n=7: sampled pairs, 16491 separated cases
+n=8: sampled pairs, 16519 separated cases
+total 434695 cases; failures of (1)-(4): 0
+PASS
