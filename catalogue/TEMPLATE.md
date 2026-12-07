@@ -4,20 +4,26 @@ One entry is one cost-to-structure lemma with its obstruction.
 
 | Field | Content |
 | --- | --- |
-| Setting | The class question and its complete or universal problem |
-| Code class and cost | What counts as a code, the cost measure, the uniformity |
-| Extension | What a code denotes: function, query, operation, selector |
-| Naturality | The maps the extension must respect: a group, a category of contexts, substitutions |
-| Cost-to-structure lemma | The exact statement, with the step of its proof that uses the cost bound |
-| Structure class | The definition of $S_b$, free of codes |
-| Obstruction | The invariant that excludes the target |
-| Status | proved, conditional on (name the assumption), derived, or open; machine-checked or not |
-| Oracle test | Does the lemma survive an oracle on strings that makes the target cheap? |
-| Natural-proofs test | Is membership in $S_b$ feasible on truth tables, and is the complement large? |
-| Unique-witness test | Does the obstruction survive at most one witness? Where does it live? |
-| Cost-sensitivity test | How does the obstruction depend on $b$? |
+| Setting | The question, and its complete or universal problem if there is one |
+| Code class and cost | What counts as a code, the cost measure, the uniformity. If the codes analyse other codes, one more line: the objects they act on, with their cost |
+| Extension | What a code denotes: function, query, operation, selector. Say: decision or selector |
+| Invariance or regularity | What the extension must respect: a group, an equivalence relation, a category of contexts, substitutions, continuity on pieces |
+| Cost-to-structure lemma | The exact statement with all parameters and thresholds, and the step of its proof that uses the cost bound |
+| Source of the lemma | Who proves it: identifier, number, version read, read depth |
+| Structure class | The definition of $S_b$: free of codes, or stated relative to the semantics map. Say which |
+| Obstruction | The invariant that excludes the target. If it is conditional, on what |
+| Source of the obstruction | Identifier, number, version read, read depth |
+| Resulting bound | The composed statement, with its number in the source |
+| Known upper bound | The best known cost, or "not recorded" |
+| Status in the literature | Proved in print, conditional on (name the assumption), open, or the project's own |
+| Status in the project | sourced (with read depth), derived, proved, computed, checked or conjectured |
+| Oracle test | The reading used. Then two answers: does the lemma survive, does the obstruction survive. "Not applicable, because ..." is an answer |
+| Natural-proofs test | As in the charter. "Not applicable, because ..." and "not determined" are different answers. For queries on structures the table may be read as the list over isomorphism types of size $n$; mark this as the project's reading |
+| Unique-witness test | (a) The number of witnesses and whether symmetry forces it. (b) Where the obstruction lives: in one solution set, or in the family of instances. (c) The result on the subfamily with at most one witness, if there is one |
+| Cost-sensitivity test | The bound as a function $b(n)$ of the input size. A no-go only if the target fails at some fixed size for every $b$ |
 | Reach | What the same argument gives for unrestricted code, and where it stops |
 | Codes for the synthesis | Kind of structure; kind of obstruction; cluster |
 | Lean statement | The formal statement, or what blocks it |
-| Sources | Each with identifier and read depth |
+| Unverified steps | One line each |
+| Sources | Each with identifier, version read, the numbering used, read depth |
 | Entered by, audited by | Ledger references |

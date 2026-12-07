@@ -1,0 +1,12 @@
+Part A: balanced CFI graphs of DW20 Section 7.2
+  gadget subgraphs: S has 4 perfect matchings (source: 4), T has 2 (source: 2)
+  Lemma 26, P_m - Q_m = 4^m for m = 1..7: True
+  K4: |V|=4 |E|=6  mu(X)=23680 mu(X~)=23552  uniform 5248,5120 (expected 5248,5120)  non-uniform 18432,18432  Lemma22=True uniform-formula=True |diff|=2^(3m+1):True  enumeration: 23680,23552 agree=True
+  K33: |V|=6 |E|=9  mu(X)=2093056 mu(X~)=2094080  uniform 372736,373760 (expected 372736,373760)  non-uniform 1720320,1720320  Lemma22=True uniform-formula=True |diff|=2^(3m+1):True
+  prism: |V|=6 |E|=9  mu(X)=2174976 mu(X~)=2176000  uniform 372736,373760 (expected 372736,373760)  non-uniform 1802240,1802240  Lemma22=True uniform-formula=True |diff|=2^(3m+1):True
+  Petersen: |V|=10 |E|=15  mu(X)=16531062784 mu(X~)=16531128320  uniform 1934884864,1934950400 (expected 1934884864,1934950400)  non-uniform 14596177920,14596177920  Lemma22=True uniform-formula=True |diff|=2^(3m+1):True
+Part B: n=12, k=3; non-strict reading of DW20 Theorem 14
+  orbit sizes: inputs 132, AND gates 220, output 1; ORB(C) = 220; binom(n,k) = 220; n/4 = 3.0
+  rigid: True; minimal support size of g_S: 3; hypothesis ORB <= binom(n,k) holds: True; conclusion SP < k holds: False
+Part C: Le Verrier recurrence of p. 10 equals det on 30 random integer matrices, n = 1..6: True
+ALL: A=True B(counterexample to the non-strict reading found)=True C=True
