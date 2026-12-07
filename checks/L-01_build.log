@@ -1,0 +1,14 @@
+# L-01 build log
+# date: 2026-12-07 06:06:13 UTC
+# command: rm -rf .lake/build && lake build
+# Lake version 5.0.0-src+611c117 (Lean version 4.36.0)
+# Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+# mathlib rev: fc4f59e577feb1a4956671bc04ac18aaaf8cd842 (tag v4.36.0)
+# mathlib prebuilt files: lake exe cache get, see checks/L-01_setup.log
+
+ℹ [2354/2358] Built ComplexityTrails.Sanity (2.0s)
+info: ComplexityTrails/Sanity.lean:46:0: 'ComplexityTrails.Sanity.zmod_two_add_self' depends on axioms: [propext, Quot.sound]
+info: ComplexityTrails/Sanity.lean:47:0: 'ComplexityTrails.Sanity.zmod_two_add_self_decide' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [2356/2358] Built ComplexityTrails (510ms)
+Build completed successfully (2358 jobs).
+EXIT=0

@@ -1,0 +1,86 @@
+# L-01 setup log: lake update; lake exe cache get (run 2026-12-07, about 01:00 EST)
+info: downloading https://releases.lean-lang.org/lean4/v4.36.0/lean-4.36.0-darwin_aarch64.tar.zst
+info: installing /Users/andrewpolonsky/.elan/toolchains/leanprover--lean4---v4.36.0
+info: ComplexityTrails: no previous manifest, creating one from scratch
+info: leanprover-community/mathlib: materializing new dependency
+info: leanprover-community/mathlib: fetching revision 'v4.36.0' from https://github.com/leanprover-community/mathlib4
+info: leanprover-community/mathlib: checking out revision 'fc4f59e577feb1a4956671bc04ac18aaaf8cd842'
+info: toolchain not updated; already up-to-date
+info: plausible: materializing new dependency
+info: plausible: fetching revision '054b228ce0ac61d767c6e71ba73a24728f191b72' from https://github.com/leanprover-community/plausible
+info: plausible: checking out revision '054b228ce0ac61d767c6e71ba73a24728f191b72'
+info: LeanSearchClient: materializing new dependency
+info: LeanSearchClient: fetching revision '4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9' from https://github.com/leanprover-community/LeanSearchClient
+info: LeanSearchClient: checking out revision '4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9'
+info: importGraph: materializing new dependency
+info: importGraph: fetching revision '8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0' from https://github.com/leanprover-community/import-graph
+info: importGraph: checking out revision '8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0'
+info: proofwidgets: materializing new dependency
+info: proofwidgets: fetching revision '2f0f3520daeac2d9310ff25b7a877a0e5cdaa203' from https://github.com/leanprover-community/ProofWidgets4
+info: proofwidgets: checking out revision '2f0f3520daeac2d9310ff25b7a877a0e5cdaa203'
+info: aesop: materializing new dependency
+info: aesop: fetching revision '66ff77cf0c4c898799e4b94d14db55f7a02d0c5a' from https://github.com/leanprover-community/aesop
+info: aesop: checking out revision '66ff77cf0c4c898799e4b94d14db55f7a02d0c5a'
+info: Qq: materializing new dependency
+info: Qq: fetching revision 'ff055a2fcc835935e0ae607339b455a5f5896b4b' from https://github.com/leanprover-community/quote4
+info: Qq: checking out revision 'ff055a2fcc835935e0ae607339b455a5f5896b4b'
+info: batteries: materializing new dependency
+info: batteries: fetching revision 'b4b25a3886a16daacaf6615c2eea7170a6e8f458' from https://github.com/leanprover-community/batteries
+info: batteries: checking out revision 'b4b25a3886a16daacaf6615c2eea7170a6e8f458'
+info: Cli: materializing new dependency
+info: Cli: fetching revision '50810f72af7618bee62fe9800dc26e806c188703' from https://github.com/leanprover/lean4-cli
+info: Cli: checking out revision '50810f72af7618bee62fe9800dc26e806c188703'
+info: mathlib: running post-update hooks
+✔ [5/62] Built Cache.Cli (440ms)
+✔ [7/62] Built Cache.Lean (457ms)
+✔ [9/62] Built Cache.Env (249ms)
+✔ [11/62] Built Cache.Infra (181ms)
+✔ [13/62] Built Batteries.Tactic.OpenPrivate (515ms)
+✔ [15/62] Built Cache.Location (218ms)
+✔ [17/62] Built Cache.IO (564ms)
+✔ [19/62] Built Cache.Hashing (229ms)
+✔ [21/62] Built Cache.Requests (691ms)
+✔ [23/62] Built Cache.Marker (162ms)
+✔ [25/62] Built Cache.Cli:c.o (2.2s)
+✔ [26/62] Built Cache.Lean:c.o (2.2s)
+✔ [27/62] Built Cache.Env:c.o (2.3s)
+✔ [28/62] Built Cache.Infra:c.o (2.1s)
+✔ [29/62] Built Cache.Location:c.o (1.9s)
+✔ [30/62] Built Cache.Marker:c.o (335ms)
+✔ [31/62] Built Cache.Upload.Curl (271ms)
+✔ [33/62] Built Cache.Upload.Rclone (282ms)
+✔ [35/62] Built Cache.Hashing:c.o (1.4s)
+✔ [36/62] Built Cache.Query (297ms)
+✔ [38/62] Built Cache.Upload.Curl:c.o (140ms)
+✔ [39/62] Built Cache.Upload.Rclone:c.o (145ms)
+✔ [40/62] Built Cache.Query:c.o (158ms)
+✔ [41/62] Built Cache.Upload.Azure (258ms)
+✔ [43/62] Built Cache.Upload.S3 (297ms)
+✔ [45/62] Built Cache.Warning (302ms)
+✔ [47/62] Built Batteries.Tactic.OpenPrivate:c.o (2.5s)
+✔ [48/62] Built Cache.Upload.Azure:c.o (77ms)
+✔ [49/62] Built Cache.IO:c.o (2.1s)
+✔ [50/62] Built Cache.Upload.S3:c.o (127ms)
+✔ [51/62] Built Cache.Upload.Defs (202ms)
+✔ [53/62] Built Cache.Warning:c.o (154ms)
+✔ [54/62] Built Cache.Upload.Defs:c.o (67ms)
+✔ [55/62] Built Cache.Upload (159ms)
+✔ [57/62] Built Cache.Upload:c.o (55ms)
+✔ [58/62] Built Cache.Requests:c.o (1.7s)
+✔ [59/62] Built Cache.Main (344ms)
+✔ [61/62] Built Cache.Main:c.o (324ms)
+✔ [62/62] Built cache:exe (1.4s)
+Current branch: HEAD
+Using cache from origin: (some leanprover-community/mathlib4)
+Attempting to download 9117 file(s) from leanprover-community/mathlib4 cache at https://cache.mathlib.org/mathlib4-master
+
+[progress output trimmed] Downloaded: 9117 file(s) [attempted 9117/9117 = 100%, 280 KB/s]
+Still decompressing downloaded files...
+Decompressed 9117 file(s)
+Already decompressed 9117 file(s)
+UPDATE_EXIT=0
+Current branch: HEAD
+Using cache from origin: (some leanprover-community/mathlib4)
+No files to download
+Already decompressed 9117 file(s)
+CACHE_EXIT=0
