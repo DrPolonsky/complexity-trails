@@ -1,0 +1,1308 @@
+{
+ "cfi1992": {
+  "doi": "10.1007/BF01305232",
+  "expected_title": "An optimal lower bound on the number of variables for graph identification",
+  "expected_author": "Cai",
+  "expected_year": 1992,
+  "registry": {
+   "ok": true,
+   "title": "An optimal lower bound on the number of variables for graph identification",
+   "authors": "Cai; F�rer; Immerman",
+   "year": 1992,
+   "journal": "Combinatorica",
+   "cited_by": 312,
+   "retracted": false,
+   "retraction_marks": [],
+   "lifted_marks": [],
+   "other_notices": [],
+   "registry": "crossref"
+  },
+  "overlap": 1.0
+ },
+ "bgs1999": {
+  "doi": "10.1016/S0168-0072(99)00005-6",
+  "expected_title": "Choiceless polynomial time",
+  "expected_author": "Blass",
+  "expected_year": 1999,
+  "registry": {
+   "ok": true,
+   "title": "Choiceless polynomial time",
+   "authors": "Blass; Gurevich; Shelah",
+   "year": 1999,
+   "journal": "Annals of Pure and Applied Logic",
+   "cited_by": 66,
+   "retracted": false,
+   "retraction_marks": [],
+   "lifted_marks": [],
+   "other_notices": [],
+   "registry": "crossref"
+  },
+  "overlap": 1.0
+ },
+ "drr2008": {
+  "doi": "10.1016/j.apal.2007.11.011",
+  "expected_title": "Choiceless polynomial time, counting and the Cai-Furer-Immerman graphs",
+  "expected_author": "Dawar",
+  "expected_year": 2008,
+  "registry": {
+   "ok": true,
+   "title": "Choiceless polynomial time, counting and the Cai–Fürer–Immerman graphs",
+   "authors": "Dawar; Richerby; Rossman",
+   "year": 2008,
+   "journal": "Annals of Pure and Applied Logic",
+   "cited_by": 18,
+   "retracted": false,
+   "retraction_marks": [],
+   "lifted_marks": [],
+   "other_notices": [],
+   "registry": "crossref"
+  },
+  "overlap": 1.0
+ },
+ "pss2018": {
+  "doi": "10.1145/3154456",
+  "expected_title": "Definability of Cai-Furer-Immerman problems in Choiceless Polynomial Time",
+  "expected_author": "Pakusa",
+  "expected_year": 2018,
+  "registry": {
+   "ok": true,
+   "title": "Definability of Cai-Fürer-Immerman Problems in Choiceless Polynomial Time",
+   "authors": "Pakusa; Schalthöfer; Selman",
+   "year": 2018,
+   "journal": "ACM Transactions on Computational Logic",
+   "cited_by": 1,
+   "retracted": false,
+   "retraction_marks": [],
+   "lifted_marks": [],
+   "other_notices": [],
+   "registry": "crossref"
+  },
+  "overlap": 1.0
+ },
+ "rossman2010": {
+  "doi": "10.1007/978-3-642-15025-8_28",
+  "expected_title": "Choiceless computation and symmetry",
+  "expected_author": "Rossman",
+  "expected_year": 2010,
+  "registry": {
+   "ok": true,
+   "title": "Choiceless Computation and Symmetry",
+   "authors": "Rossman",
+   "year": 2010,
+   "journal": "Lecture Notes in Computer Science",
+   "cited_by": 6,
+   "retracted": false,
+   "retraction_marks": [],
+   "lifted_marks": [],
+   "other_notices": [],
+   "registry": "crossref"
+  },
+  "overlap": 1.0
+ },
+ "pago2021": {
+  "doi": "10.4230/LIPIcs.CSL.2021.33",
+  "expected_title": "Choiceless Computation and Symmetry: Limitations of Definability",
+  "expected_author": "Pago",
+  "expected_year": 2021,
+  "registry": {
+   "ok": true,
+   "registry": "non-crossref",
+   "retracted": null
+  },
+  "overlap": 0.0,
+  "lookup": {
+   "doi": "10.1007/978-3-642-15025-8_28",
+   "title": "Choiceless Computation and Symmetry",
+   "authors": "Rossman",
+   "year": 2010,
+   "score": 33.146473
+  }
+ },
+ "pago2023": {
+  "doi": "10.4230/LIPIcs.MFCS.2023.73",
+  "expected_title": "Lower Bounds for Choiceless Polynomial Time via Symmetric XOR-Circuits",
+  "expected_author": "Pago",
+  "expected_year": 2023,
+  "registry": {
+   "ok": true,
+   "registry": "non-crossref",
+   "retracted": null
+  },
+  "overlap": 0.0,
+  "lookup": {
+   "doi": "10.1145/3648104",
+   "title": "Choiceless Polynomial Time with Witnessed Symmetric Choice",
+   "authors": "Lichter; Schweitzer",
+   "year": 2024,
+   "score": 37.62795
+  }
+ },
+ "lichter2023": {
+  "doi": "10.1145/3572918",
+  "expected_title": "Separating rank logic from polynomial time",
+  "expected_author": "Lichter",
+  "expected_year": 2023,
+  "registry": {
+   "ok": true,
+   "title": "Separating Rank Logic from Polynomial Time",
+   "authors": "Lichter",
+   "year": 2023,
+   "journal": "Journal of the ACM",
+   "cited_by": 8,
+   "retracted": false,
+   "retraction_marks": [],
+   "lifted_marks": [],
+   "other_notices": [],
+   "registry": "crossref"
+  },
+  "overlap": 1.0
+ },
+ "abd2009": {
+  "doi": "10.1016/j.tcs.2008.12.049",
+  "expected_title": "Affine systems of equations and counting infinitary logic",
+  "expected_author": "Atserias",
+  "expected_year": 2009,
+  "registry": {
+   "ok": true,
+   "title": "Affine systems of equations and counting infinitary logic",
+   "authors": "Atserias; Bulatov; Dawar",
+   "year": 2009,
+   "journal": "Theoretical Computer Science",
+   "cited_by": 44,
+   "retracted": false,
+   "retraction_marks": [],
+   "lifted_marks": [],
+   "other_notices": [],
+   "registry": "crossref"
+  },
+  "overlap": 1.0
+ },
+ "ad2017": {
+  "doi": "10.1007/s00224-016-9692-2",
+  "expected_title": "On symmetric circuits and fixed-point logics",
+  "expected_author": "Anderson",
+  "expected_year": 2017,
+  "registry": {
+   "ok": true,
+   "title": "On Symmetric Circuits and Fixed-Point Logics",
+   "authors": "Anderson; Dawar",
+   "year": 2016,
+   "journal": "Theory of Computing Systems",
+   "cited_by": 6,
+   "retracted": false,
+   "retraction_marks": [],
+   "lifted_marks": [],
+   "other_notices": [],
+   "registry": "crossref"
+  },
+  "overlap": 1.0
+ },
+ "oconghaile2022": {
+  "doi": "10.4230/LIPIcs.MFCS.2022.75",
+  "expected_title": "Cohomology in Constraint Satisfaction and Structure Isomorphism",
+  "expected_author": "Conghaile",
+  "expected_year": 2022,
+  "registry": {
+   "ok": true,
+   "registry": "non-crossref",
+   "retracted": null
+  },
+  "overlap": 0.0,
+  "lookup": {
+   "doi": "10.1007/978-3-031-24117-8_18",
+   "title": "Constraint Satisfaction, Graph Isomorphism, and the Pebbling Comonad",
+   "authors": "Dawar",
+   "year": 2023,
+   "score": 28.583138
+  }
+ },
+ "lichterpago2025": {
+  "doi": "10.4230/LIPIcs.ICALP.2025.166",
+  "expected_title": "Limitations of Affine Integer Relaxations for Solving Constraint Satisfaction Problems",
+  "expected_author": "Lichter",
+  "expected_year": 2025,
+  "registry": {
+   "ok": true,
+   "registry": "non-crossref",
+   "retracted": null
+  },
+  "overlap": 0.0,
+  "lookup": {
+   "doi": "10.1103/physrevresearch.7.023165",
+   "title": "Limitations of quantum approximate optimization in solving generic higher-order constraint-satisfaction problems",
+   "authors": "Müller; Singh; Wilhelm et al.",
+   "year": 2025,
+   "score": 37.147667
+  }
+ },
+ "abklm2015": {
+  "doi": "10.4230/LIPIcs.CSL.2015.211",
+  "expected_title": "Contextuality, cohomology and paradox",
+  "expected_author": "Abramsky",
+  "expected_year": 2015,
+  "registry": {
+   "ok": true,
+   "registry": "non-crossref",
+   "retracted": null
+  },
+  "overlap": 0.0,
+  "lookup": {
+   "doi": "10.1093/oso/9780198748991.003.0011",
+   "title": "Contextuality: At the Borders of Paradox",
+   "authors": "Abramsky",
+   "year": 2018,
+   "score": 44.09265
+  }
+ },
+ "meyeroprsal2025": {
+  "doi": "10.1137/1.9781611978322.154",
+  "expected_title": "A topological proof of the Hell-Nesetril dichotomy",
+  "expected_author": "Meyer",
+  "expected_year": 2025,
+  "registry": {
+   "ok": true,
+   "title": "A topological proof of the Hell-Nešetřil dichotomy",
+   "authors": "Meyer; Opršal",
+   "year": 2025,
+   "journal": "Proceedings of the 2025 Annual ACM-SIAM Symposium on Discrete Algorithms (SODA)",
+   "cited_by": 2,
+   "retracted": false,
+   "retraction_marks": [],
+   "lifted_marks": [],
+   "other_notices": [],
+   "registry": "crossref"
+  },
+  "overlap": 1.0
+ },
+ "schniderweber2024": {
+  "doi": "10.4230/LIPIcs.SoCG.2024.77",
+  "expected_title": "A topological version of Schaefer's dichotomy theorem",
+  "expected_author": "Schnider",
+  "expected_year": 2024,
+  "registry": {
+   "ok": true,
+   "registry": "non-crossref",
+   "retracted": null
+  },
+  "overlap": 0.0,
+  "lookup": {
+   "doi": "10.12775/tmna.2023.059",
+   "title": "Modular version of Goebel-Kirk theorem",
+   "authors": "Kozlowski",
+   "year": 2024,
+   "score": 29.646935
+  }
+ },
+ "kowz2023": {
+  "doi": "10.1137/20M1378223",
+  "expected_title": "Topology and adjunction in promise constraint satisfaction",
+  "expected_author": "Krokhin",
+  "expected_year": 2023,
+  "registry": {
+   "ok": true,
+   "title": "Topology and Adjunction in Promise Constraint Satisfaction",
+   "authors": "Krokhin; Opršal; Wrochna et al.",
+   "year": 2023,
+   "journal": "SIAM Journal on Computing",
+   "cited_by": 21,
+   "retracted": false,
+   "retraction_marks": [],
+   "lifted_marks": [],
+   "other_notices": [],
+   "registry": "crossref"
+  },
+  "overlap": 1.0
+ },
+ "afotw2025": {
+  "doi": "10.1145/3717823.3718154",
+  "expected_title": "Hardness of 4-colouring G-colourable graphs",
+  "expected_author": "Avvakumov",
+  "expected_year": 2025,
+  "registry": {
+   "ok": true,
+   "title": "Hardness of 4-Colouring 𝐺-Colourable Graphs",
+   "authors": "Avvakumov; Filakovský; Opršal et al.",
+   "year": 2025,
+   "journal": "Proceedings of the 57th Annual ACM Symposium on Theory of Computing",
+   "cited_by": 2,
+   "retracted": false,
+   "retraction_marks": [],
+   "lifted_marks": [],
+   "other_notices": [],
+   "registry": "crossref"
+  },
+  "overlap": 1.0
+ },
+ "bartokozik2014": {
+  "doi": "10.1145/2556646",
+  "expected_title": "Constraint satisfaction problems solvable by local consistency methods",
+  "expected_author": "Barto",
+  "expected_year": 2014,
+  "registry": {
+   "ok": true,
+   "title": "Constraint Satisfaction Problems Solvable by Local Consistency Methods",
+   "authors": "Barto; Kozik",
+   "year": 2014,
+   "journal": "Journal of the ACM",
+   "cited_by": 105,
+   "retracted": false,
+   "retraction_marks": [],
+   "lifted_marks": [],
+   "other_notices": [],
+   "registry": "crossref"
+  },
+  "overlap": 1.0
+ },
+ "bbko2021": {
+  "doi": "10.1145/3457606",
+  "expected_title": "Algebraic approach to promise constraint satisfaction",
+  "expected_author": "Barto",
+  "expected_year": 2021,
+  "registry": {
+   "ok": true,
+   "title": "Algebraic Approach to Promise Constraint Satisfaction",
+   "authors": "Barto; Bulín; Krokhin et al.",
+   "year": 2021,
+   "journal": "Journal of the ACM",
+   "cited_by": 57,
+   "retracted": false,
+   "retraction_marks": [],
+   "lifted_marks": [],
+   "other_notices": [],
+   "registry": "crossref"
+  },
+  "overlap": 1.0
+ },
+ "bulatov2017": {
+  "doi": "10.1109/FOCS.2017.37",
+  "expected_title": "A dichotomy theorem for nonuniform CSPs",
+  "expected_author": "Bulatov",
+  "expected_year": 2017,
+  "registry": {
+   "ok": true,
+   "title": "A Dichotomy Theorem for Nonuniform CSPs",
+   "authors": "Bulatov",
+   "year": 2017,
+   "journal": "2017 IEEE 58th Annual Symposium on Foundations of Computer Science (FOCS)",
+   "cited_by": 199,
+   "retracted": false,
+   "retraction_marks": [],
+   "lifted_marks": [],
+   "other_notices": [],
+   "registry": "crossref"
+  },
+  "overlap": 1.0
+ },
+ "zhuk2020": {
+  "doi": "10.1145/3402029",
+  "expected_title": "A proof of the CSP dichotomy conjecture",
+  "expected_author": "Zhuk",
+  "expected_year": 2020,
+  "registry": {
+   "ok": true,
+   "title": "A Proof of the CSP Dichotomy Conjecture",
+   "authors": "Zhuk",
+   "year": 2020,
+   "journal": "Journal of the ACM",
+   "cited_by": 130,
+   "retracted": false,
+   "retraction_marks": [],
+   "lifted_marks": [],
+   "other_notices": [],
+   "registry": "crossref"
+  },
+  "overlap": 1.0
+ },
+ "taylor1977": {
+  "doi": "10.4153/CJM-1977-054-9",
+  "expected_title": "Varieties obeying homotopy laws",
+  "expected_author": "Taylor",
+  "expected_year": 1977,
+  "registry": {
+   "ok": true,
+   "title": "Varieties Obeying Homotopy Laws",
+   "authors": "Taylor",
+   "year": 1977,
+   "journal": "Canadian Journal of Mathematics",
+   "cited_by": 54,
+   "retracted": false,
+   "retraction_marks": [],
+   "lifted_marks": [],
+   "other_notices": [],
+   "registry": "crossref"
+  },
+  "overlap": 1.0
+ },
+ "bbcjk2009": {
+  "doi": "10.1016/j.ic.2009.05.003",
+  "expected_title": "The complexity of constraint satisfaction games and QCSP",
+  "expected_author": "Borner",
+  "expected_year": 2009,
+  "registry": {
+   "ok": true,
+   "title": "The complexity of constraint satisfaction games and QCSP",
+   "authors": "Börner; Bulatov; Chen et al.",
+   "year": 2009,
+   "journal": "Information and Computation",
+   "cited_by": 39,
+   "retracted": false,
+   "retraction_marks": [],
+   "lifted_marks": [],
+   "other_notices": [],
+   "registry": "crossref"
+  },
+  "overlap": 1.0
+ },
+ "schaefer1978": {
+  "doi": "10.1145/800133.804350",
+  "expected_title": "The complexity of satisfiability problems",
+  "expected_author": "Schaefer",
+  "expected_year": 1978,
+  "registry": {
+   "ok": true,
+   "title": "The complexity of satisfiability problems",
+   "authors": "Schaefer",
+   "year": 1978,
+   "journal": "Proceedings of the tenth annual ACM symposium on Theory of computing  - STOC '78",
+   "cited_by": 1026,
+   "retracted": false,
+   "retraction_marks": [],
+   "lifted_marks": [],
+   "other_notices": [],
+   "registry": "crossref"
+  },
+  "overlap": 1.0
+ },
+ "immerman1986": {
+  "doi": "10.1016/S0019-9958(86)80029-8",
+  "expected_title": "Relational queries computable in polynomial time",
+  "expected_author": "Immerman",
+  "expected_year": 1986,
+  "registry": {
+   "ok": true,
+   "title": "Relational queries computable in polynomial time",
+   "authors": "Immerman",
+   "year": 1986,
+   "journal": "Information and Control",
+   "cited_by": 402,
+   "retracted": false,
+   "retraction_marks": [],
+   "lifted_marks": [],
+   "other_notices": [],
+   "registry": "crossref"
+  },
+  "overlap": 1.0
+ },
+ "gurevichshelah1996": {
+  "doi": "10.2307/2275675",
+  "expected_title": "On finite rigid structures",
+  "expected_author": "Gurevich",
+  "expected_year": 1996,
+  "registry": {
+   "ok": true,
+   "title": "On finite rigid structures",
+   "authors": "Gurevich; Shelah",
+   "year": 1996,
+   "journal": "Journal of Symbolic Logic",
+   "cited_by": 33,
+   "retracted": false,
+   "retraction_marks": [],
+   "lifted_marks": [],
+   "other_notices": [],
+   "registry": "crossref"
+  },
+  "overlap": 1.0
+ },
+ "neuenschweitzer2018": {
+  "doi": "10.1145/3188745.3188900",
+  "expected_title": "An exponential lower bound for individualization-refinement algorithms for graph isomorphism",
+  "expected_author": "Neuen",
+  "expected_year": 2018,
+  "registry": {
+   "ok": true,
+   "title": "An exponential lower bound for individualization-refinement algorithms for graph isomorphism",
+   "authors": "Neuen; Schweitzer",
+   "year": 2018,
+   "journal": "Proceedings of the 50th Annual ACM SIGACT Symposium on Theory of Computing",
+   "cited_by": 7,
+   "retracted": false,
+   "retraction_marks": [],
+   "lifted_marks": [],
+   "other_notices": [],
+   "registry": "crossref"
+  },
+  "overlap": 1.0
+ },
+ "vv1986": {
+  "doi": "10.1016/0304-3975(86)90135-0",
+  "expected_title": "NP is as easy as detecting unique solutions",
+  "expected_author": "Valiant",
+  "expected_year": 1986,
+  "registry": {
+   "ok": true,
+   "title": "NP is as easy as detecting unique solutions",
+   "authors": "Valiant; Vazirani",
+   "year": 1986,
+   "journal": "Theoretical Computer Science",
+   "cited_by": 351,
+   "retracted": false,
+   "retraction_marks": [],
+   "lifted_marks": [],
+   "other_notices": [],
+   "registry": "crossref"
+  },
+  "overlap": 1.0
+ },
+ "barak2012": {
+  "doi": "10.1145/2160158.2160159",
+  "expected_title": "On the (im)possibility of obfuscating programs",
+  "expected_author": "Barak",
+  "expected_year": 2012,
+  "registry": {
+   "ok": true,
+   "title": "On the (im)possibility of obfuscating programs",
+   "authors": "Barak; Goldreich; Impagliazzo et al.",
+   "year": 2012,
+   "journal": "Journal of the ACM",
+   "cited_by": 359,
+   "retracted": false,
+   "retraction_marks": [],
+   "lifted_marks": [],
+   "other_notices": [],
+   "registry": "crossref"
+  },
+  "overlap": 1.0
+ },
+ "ikkmr2017": {
+  "doi": "10.4230/LIPIcs.MFCS.2017.1",
+  "expected_title": "Does Looking Inside a Circuit Help?",
+  "expected_author": "Impagliazzo",
+  "expected_year": 2017,
+  "registry": {
+   "ok": true,
+   "registry": "non-crossref",
+   "retracted": null
+  },
+  "overlap": 0.0,
+  "lookup": {
+   "doi": "10.1126/science.aar5441",
+   "title": "Does a sea of viruses inside our body help keep us healthy?",
+   "authors": "Guglielmi",
+   "year": 2017,
+   "score": 28.562496
+  }
+ },
+ "chapmanwilliams2021": {
+  "doi": "10.4230/LIPIcs.MFCS.2021.29",
+  "expected_title": "Black-Box Hypotheses and Lower Bounds",
+  "expected_author": "Chapman",
+  "expected_year": 2021,
+  "registry": {
+   "ok": true,
+   "registry": "non-crossref",
+   "retracted": null
+  },
+  "overlap": 0.0,
+  "lookup": {
+   "doi": "10.1109/sfcs.2003.1238212",
+   "title": "Lower bounds for non-black-box zero knowledge",
+   "authors": "Barak; Lindell; Vadhan",
+   "year": null,
+   "score": 29.708809
+  }
+ },
+ "ilango2025": {
+  "doi": "10.1109/FOCS63196.2025.00058",
+  "expected_title": "Godel in Cryptography: Effectively Zero-Knowledge Proofs for NP with No Interaction, No Setup, and Perfect Soundness",
+  "expected_author": "Ilango",
+  "expected_year": 2025,
+  "registry": {
+   "ok": true,
+   "title": "Gödel in Cryptography: Effectively Zero-Knowledge Proofs for NP with No Interaction, No Setup, and Perfect Soundness",
+   "authors": "Ilango",
+   "year": 2025,
+   "journal": "2025 IEEE 66th Annual Symposium on Foundations of Computer Science (FOCS)",
+   "cited_by": 1,
+   "retracted": false,
+   "retraction_marks": [],
+   "lifted_marks": [],
+   "other_notices": [],
+   "registry": "crossref"
+  },
+  "overlap": 1.0
+ },
+ "rr1997": {
+  "doi": "10.1006/jcss.1997.1494",
+  "expected_title": "Natural proofs",
+  "expected_author": "Razborov",
+  "expected_year": 1997,
+  "registry": {
+   "ok": true,
+   "title": "Natural Proofs",
+   "authors": "Razborov; Rudich",
+   "year": 1997,
+   "journal": "Journal of Computer and System Sciences",
+   "cited_by": 283,
+   "retracted": false,
+   "retraction_marks": [],
+   "lifted_marks": [],
+   "other_notices": [],
+   "registry": "crossref"
+  },
+  "overlap": 1.0
+ },
+ "bgs1975": {
+  "doi": "10.1137/0204037",
+  "expected_title": "Relativizations of the P =? NP question",
+  "expected_author": "Baker",
+  "expected_year": 1975,
+  "registry": {
+   "ok": true,
+   "title": "Relativizations of the $\\mathcal{P} = ?\\mathcal{NP}$ Question",
+   "authors": "Baker; Gill; Solovay",
+   "year": 1975,
+   "journal": "SIAM Journal on Computing",
+   "cited_by": 514,
+   "retracted": false,
+   "retraction_marks": [],
+   "lifted_marks": [],
+   "other_notices": [],
+   "registry": "crossref"
+  },
+  "overlap": 1.0
+ },
+ "smale1987": {
+  "doi": "10.1016/0885-064X(87)90021-5",
+  "expected_title": "On the topology of algorithms, I",
+  "expected_author": "Smale",
+  "expected_year": 1987,
+  "registry": {
+   "ok": true,
+   "title": "On the topology of algorithms, I",
+   "authors": "Smale",
+   "year": 1987,
+   "journal": "Journal of Complexity",
+   "cited_by": 101,
+   "retracted": false,
+   "retraction_marks": [],
+   "lifted_marks": [],
+   "other_notices": [],
+   "registry": "crossref"
+  },
+  "overlap": 1.0
+ },
+ "herlihyshavit1999": {
+  "doi": "10.1145/331524.331529",
+  "expected_title": "The topological structure of asynchronous computability",
+  "expected_author": "Herlihy",
+  "expected_year": 1999,
+  "registry": {
+   "ok": true,
+   "title": "The topological structure of asynchronous computability",
+   "authors": "Herlihy; Shavit",
+   "year": 1999,
+   "journal": "Journal of the ACM",
+   "cited_by": 358,
+   "retracted": false,
+   "retraction_marks": [],
+   "lifted_marks": [],
+   "other_notices": [],
+   "registry": "crossref"
+  },
+  "overlap": 1.0
+ },
+ "kss1984": {
+  "doi": "10.1007/BF02579140",
+  "expected_title": "A topological approach to evasiveness",
+  "expected_author": "Kahn",
+  "expected_year": 1984,
+  "registry": {
+   "ok": true,
+   "title": "A topological approach to evasiveness",
+   "authors": "Kahn; Saks; Sturtevant",
+   "year": 1984,
+   "journal": "Combinatorica",
+   "cited_by": 107,
+   "retracted": false,
+   "retraction_marks": [],
+   "lifted_marks": [],
+   "other_notices": [],
+   "registry": "crossref"
+  },
+  "overlap": 1.0
+ },
+ "bly1992": {
+  "doi": "10.1145/129712.129730",
+  "expected_title": "Linear decision trees: volume estimates and topological bounds",
+  "expected_author": "Bjorner",
+  "expected_year": 1992,
+  "registry": {
+   "ok": true,
+   "title": "Linear decision trees",
+   "authors": "Björner; Lovász; Yao",
+   "year": 1992,
+   "journal": "Proceedings of the twenty-fourth annual ACM symposium on Theory of computing  - STOC '92",
+   "cited_by": 30,
+   "retracted": false,
+   "retraction_marks": [],
+   "lifted_marks": [],
+   "other_notices": [],
+   "registry": "crossref"
+  },
+  "overlap": 0.375,
+  "lookup": {
+   "doi": "10.1145/129712.129730",
+   "title": "Linear decision trees",
+   "authors": "Björner; Lovász; Yao",
+   "year": 1992,
+   "score": 52.099438
+  }
+ },
+ "dawarwilsenach2020": {
+  "doi": "10.4230/LIPIcs.ICALP.2020.36",
+  "expected_title": "Symmetric arithmetic circuits",
+  "expected_author": "Dawar",
+  "expected_year": 2020,
+  "registry": {
+   "ok": true,
+   "registry": "non-crossref",
+   "retracted": null
+  },
+  "overlap": 0.0,
+  "lookup": {
+   "doi": "10.1145/3836760",
+   "title": "Lower Bounds for Symmetric Circuits for the Determinant",
+   "authors": "Dawar; Wilsenach",
+   "year": 2026,
+   "score": 27.706863
+  }
+ },
+ "bip2019": {
+  "doi": "10.1090/jams/908",
+  "expected_title": "No occurrence obstructions in geometric complexity theory",
+  "expected_author": "Burgisser",
+  "expected_year": 2019,
+  "registry": {
+   "ok": true,
+   "title": "No occurrence obstructions in geometric complexity theory",
+   "authors": "Bürgisser; Ikenmeyer; Panova",
+   "year": 2018,
+   "journal": "Journal of the American Mathematical Society",
+   "cited_by": 20,
+   "retracted": false,
+   "retraction_marks": [],
+   "lifted_marks": [],
+   "other_notices": [],
+   "registry": "crossref"
+  },
+  "overlap": 1.0
+ },
+ "smolensky1987": {
+  "doi": "10.1145/28395.28404",
+  "expected_title": "Algebraic methods in the theory of lower bounds for Boolean circuit complexity",
+  "expected_author": "Smolensky",
+  "expected_year": 1987,
+  "registry": {
+   "ok": true,
+   "title": "Algebraic methods in the theory of lower bounds for Boolean circuit complexity",
+   "authors": "Smolensky",
+   "year": 1987,
+   "journal": "Proceedings of the nineteenth annual ACM conference on Theory of computing  - STOC '87",
+   "cited_by": 403,
+   "retracted": false,
+   "retraction_marks": [],
+   "lifted_marks": [],
+   "other_notices": [],
+   "registry": "crossref"
+  },
+  "overlap": 1.0
+ },
+ "hastad1986": {
+  "doi": "10.1145/12130.12132",
+  "expected_title": "Almost optimal lower bounds for small depth circuits",
+  "expected_author": "Hastad",
+  "expected_year": 1986,
+  "registry": {
+   "ok": true,
+   "title": "Almost optimal lower bounds for small depth circuits",
+   "authors": "Hastad",
+   "year": 1986,
+   "journal": "Proceedings of the eighteenth annual ACM symposium on Theory of computing  - STOC '86",
+   "cited_by": 289,
+   "retracted": false,
+   "retraction_marks": [],
+   "lifted_marks": [],
+   "other_notices": [],
+   "registry": "crossref"
+  },
+  "overlap": 1.0
+ },
+ "krajicek1997": {
+  "doi": "10.2307/2275541",
+  "expected_title": "Interpolation theorems, lower bounds for proof systems, and independence results for bounded arithmetic",
+  "expected_author": "Krajicek",
+  "expected_year": 1997,
+  "registry": {
+   "ok": true,
+   "title": "Interpolation theorems, lower bounds for proof systems, and independence results for bounded arithmetic",
+   "authors": "Krajíček",
+   "year": 1997,
+   "journal": "Journal of Symbolic Logic",
+   "cited_by": 179,
+   "retracted": false,
+   "retraction_marks": [],
+   "lifted_marks": [],
+   "other_notices": [],
+   "registry": "crossref"
+  },
+  "overlap": 1.0
+ },
+ "krajicekpudlak1989": {
+  "doi": "10.2307/2274765",
+  "expected_title": "Propositional proof systems, the consistency of first order theories and the complexity of computations",
+  "expected_author": "Krajicek",
+  "expected_year": 1989,
+  "registry": {
+   "ok": true,
+   "title": "Propositional proof systems, the consistency of first order theories and the complexity of computations",
+   "authors": "Krajíček; Pudlák",
+   "year": 1989,
+   "journal": "Journal of Symbolic Logic",
+   "cited_by": 119,
+   "retracted": false,
+   "retraction_marks": [],
+   "lifted_marks": [],
+   "other_notices": [],
+   "registry": "crossref"
+  },
+  "overlap": 1.0
+ },
+ "kw1990": {
+  "doi": "10.1137/0403021",
+  "expected_title": "Monotone circuits for connectivity require super-logarithmic depth",
+  "expected_author": "Karchmer",
+  "expected_year": 1990,
+  "registry": {
+   "ok": true,
+   "title": "Monotone Circuits for Connectivity Require Super-Logarithmic Depth",
+   "authors": "Karchmer; Wigderson",
+   "year": 1990,
+   "journal": "SIAM Journal on Discrete Mathematics",
+   "cited_by": 146,
+   "retracted": false,
+   "retraction_marks": [],
+   "lifted_marks": [],
+   "other_notices": [],
+   "registry": "crossref"
+  },
+  "overlap": 1.0
+ },
+ "razmckenzie1999": {
+  "doi": "10.1007/s004930050062",
+  "expected_title": "Separation of the monotone NC hierarchy",
+  "expected_author": "Raz",
+  "expected_year": 1999,
+  "registry": {
+   "ok": true,
+   "title": "Separation of the Monotone NC Hierarchy",
+   "authors": "Raz; McKenzie",
+   "year": 1999,
+   "journal": "Combinatorica",
+   "cited_by": 63,
+   "retracted": false,
+   "retraction_marks": [],
+   "lifted_marks": [],
+   "other_notices": [],
+   "registry": "crossref"
+  },
+  "overlap": 1.0
+ },
+ "wadler1989": {
+  "doi": "10.1145/99370.99404",
+  "expected_title": "Theorems for free!",
+  "expected_author": "Wadler",
+  "expected_year": 1989,
+  "registry": {
+   "ok": true,
+   "title": "Theorems for free!",
+   "authors": "Wadler",
+   "year": 1989,
+   "journal": "Proceedings of the fourth international conference on Functional programming languages and computer architecture  - FPCA '89",
+   "cited_by": 457,
+   "retracted": false,
+   "retraction_marks": [],
+   "lifted_marks": [],
+   "other_notices": [],
+   "registry": "crossref"
+  },
+  "overlap": 1.0
+ },
+ "berry1978": {
+  "doi": "10.1007/3-540-08860-1_7",
+  "expected_title": "Stable models of typed lambda-calculi",
+  "expected_author": "Berry",
+  "expected_year": 1978,
+  "registry": {
+   "ok": true,
+   "title": "Stable models of typed λ-calculi",
+   "authors": "Berry",
+   "year": 1978,
+   "journal": "Lecture Notes in Computer Science",
+   "cited_by": 91,
+   "retracted": false,
+   "retraction_marks": [],
+   "lifted_marks": [],
+   "other_notices": [],
+   "registry": "crossref"
+  },
+  "overlap": 1.0
+ },
+ "girard1998": {
+  "doi": "10.1006/inco.1998.2700",
+  "expected_title": "Light linear logic",
+  "expected_author": "Girard",
+  "expected_year": 1998,
+  "registry": {
+   "ok": true,
+   "title": "Light Linear Logic",
+   "authors": "Girard",
+   "year": 1998,
+   "journal": "Information and Computation",
+   "cited_by": 197,
+   "retracted": false,
+   "retraction_marks": [],
+   "lifted_marks": [],
+   "other_notices": [],
+   "registry": "crossref"
+  },
+  "overlap": 1.0
+ },
+ "bellantonicook1992": {
+  "doi": "10.1007/BF01201998",
+  "expected_title": "A new recursion-theoretic characterization of the polytime functions",
+  "expected_author": "Bellantoni",
+  "expected_year": 1992,
+  "registry": {
+   "ok": true,
+   "title": "A new recursion-theoretic characterization of the polytime functions",
+   "authors": "Bellantoni; Cook",
+   "year": 1992,
+   "journal": "Computational Complexity",
+   "cited_by": 256,
+   "retracted": false,
+   "retraction_marks": [],
+   "lifted_marks": [],
+   "other_notices": [],
+   "registry": "crossref"
+  },
+  "overlap": 1.0
+ },
+ "adw2017": {
+  "doi": "10.1109/LICS.2017.8005129",
+  "expected_title": "The pebbling comonad in finite model theory",
+  "expected_author": "Abramsky",
+  "expected_year": 2017,
+  "registry": {
+   "ok": true,
+   "title": "The pebbling comonad in Finite Model Theory",
+   "authors": "Abramsky; Dawar; Wang",
+   "year": 2017,
+   "journal": "2017 32nd Annual ACM/IEEE Symposium on Logic in Computer Science (LICS)",
+   "cited_by": 22,
+   "retracted": false,
+   "retraction_marks": [],
+   "lifted_marks": [],
+   "other_notices": [],
+   "registry": "crossref"
+  },
+  "overlap": 1.0
+ },
+ "abramsky2022": {
+  "doi": "10.3233/FI-222116",
+  "expected_title": "Structure and power: an emerging landscape",
+  "expected_author": "Abramsky",
+  "expected_year": 2022,
+  "registry": {
+   "ok": true,
+   "title": "Structure and Power: an Emerging Landscape",
+   "authors": "Abramsky",
+   "year": 2022,
+   "journal": "Fundamenta Informaticae",
+   "cited_by": 5,
+   "retracted": false,
+   "retraction_marks": [],
+   "lifted_marks": [],
+   "other_notices": [],
+   "registry": "crossref"
+  },
+  "overlap": 1.0
+ },
+ "aw2009": {
+  "doi": "10.1145/1490270.1490272",
+  "expected_title": "Algebrization: a new barrier in complexity theory",
+  "expected_author": "Aaronson",
+  "expected_year": 2009,
+  "registry": {
+   "ok": true,
+   "title": "Algebrization",
+   "authors": "Aaronson; Wigderson",
+   "year": 2009,
+   "journal": "ACM Transactions on Computation Theory",
+   "cited_by": 99,
+   "retracted": false,
+   "retraction_marks": [],
+   "lifted_marks": [],
+   "other_notices": [],
+   "registry": "crossref"
+  },
+  "overlap": 0.2,
+  "lookup": {
+   "doi": "10.1145/1490270.1490272",
+   "title": "Algebrization",
+   "authors": "Aaronson; Wigderson",
+   "year": 2009,
+   "score": 56.82549
+  }
+ },
+ "williams2014": {
+  "doi": "10.1145/2559903",
+  "expected_title": "Nonuniform ACC circuit lower bounds",
+  "expected_author": "Williams",
+  "expected_year": 2014,
+  "registry": {
+   "ok": true,
+   "title": "Nonuniform ACC Circuit Lower Bounds",
+   "authors": "Williams",
+   "year": 2014,
+   "journal": "Journal of the ACM",
+   "cited_by": 88,
+   "retracted": false,
+   "retraction_marks": [],
+   "lifted_marks": [],
+   "other_notices": [],
+   "registry": "crossref"
+  },
+  "overlap": 1.0
+ },
+ "benor1983": {
+  "doi": "10.1145/800061.808735",
+  "expected_title": "Lower bounds for algebraic computation trees",
+  "expected_author": "Ben-Or",
+  "expected_year": 1983,
+  "registry": {
+   "ok": true,
+   "title": "Lower bounds for algebraic computation trees",
+   "authors": "Ben-Or",
+   "year": 1983,
+   "journal": "Proceedings of the fifteenth annual ACM symposium on Theory of computing  - STOC '83",
+   "cited_by": 249,
+   "retracted": false,
+   "retraction_marks": [],
+   "lifted_marks": [],
+   "other_notices": [],
+   "registry": "crossref"
+  },
+  "overlap": 1.0
+ },
+ "kny2019": {
+  "doi": "10.1145/3341106",
+  "expected_title": "White-box vs. black-box complexity of search problems: Ramsey and graph property testing",
+  "expected_author": "Komargodski",
+  "expected_year": 2019,
+  "registry": {
+   "ok": true,
+   "title": "White-Box vs. Black-Box Complexity of Search Problems",
+   "authors": "Komargodski; Naor; Yogev",
+   "year": 2019,
+   "journal": "Journal of the ACM",
+   "cited_by": 17,
+   "retracted": false,
+   "retraction_marks": [],
+   "lifted_marks": [],
+   "other_notices": [],
+   "registry": "crossref"
+  },
+  "overlap": 0.5454545454545454,
+  "lookup": {
+   "doi": "10.1145/3341106",
+   "title": "White-Box vs. Black-Box Complexity of Search Problems",
+   "authors": "Komargodski; Naor; Yogev",
+   "year": 2019,
+   "score": 97.868935
+  }
+ },
+ "_arxiv": {
+  "total": 5,
+  "papers": [
+   {
+    "id": "2302.05426v1",
+    "title": "Lower bounds for Choiceless Polynomial Time via Symmetric XOR-circuits",
+    "authors": [
+     "Benedikt Pago"
+    ],
+    "published": "2023-02-08T16:02:39Z",
+    "updated": "2023-02-08T16:02:39Z",
+    "summary": "Choiceless Polynomial Time (CPT) is one of the few remaining candidate logics for capturing PTIME. In this paper, we make progress towards separating CPT from polynomial time by firstly establishing a connection between the expressive power of CPT and the existence of certain symmetric circuit families, and secondly, proving lower bounds against these circuits. We focus on the isomorphism problem of unordered Cai-Fürer-Immerman-graphs (the CFI-query) as a potential candidate for separating CPT from P. Results by Dawar, Richerby and Rossman, and subsequently by Pakusa, Schalthöfer and Selman show that the CFI-query is CPT-definable on linearly ordered and preordered base graphs with small colour classes. We define a class of CPT-algorithms, that we call \"CFI-symmetric algorithms\", which generalises all the known ones, and show that such algorithms can only define the CFI-query on a given class of base graphs if there exists a family of symmetric XOR-circuits with certain properties. These properties include that the circuits have the same symmetries as the base graphs, are of polynomial size, and satisfy certain fan-in restrictions. Then we prove that such circuits with slightly strengthened requirements (i.e. stronger symmetry and fan-in and fan-out restrictions) do not exist for the n-dimensional hypercubes as base graphs. This almost separates the CFI-symmetric algorithms from polynomial time - up to the gap that remains between the circuits whose existence we can currently disprove and the circuits whose existence is necessary for the definability of the CFI-query by a CFI-symmetric algorithm.",
+    "comment": null,
+    "journal_ref": null,
+    "doi": null,
+    "categories": [
+     "cs.CC",
+     "cs.LO"
+    ]
+   },
+   {
+    "id": "2607.13540v1",
+    "title": "A proof complexity perspective on effectively zero-knowledge proofs",
+    "authors": [
+     "Jan Krajicek"
+    ],
+    "published": "2026-07-15T07:43:08Z",
+    "updated": "2026-07-15T07:43:08Z",
+    "summary": "Ilango (FOCS 2025) invented effectively zero-knowledge proofs, a new variant of zero-knowledge. We reformulate it in the language of logic and give simple proofs (under the same assumptions as Ilango (FOCS 2025)) of its existence and of the key property defined in Ilango (FOCS 2025) that it is \"indistinguishable from true\" (that property is in Ilango (FOCS 2025) a part of the definition of the prover, not its consequence). Using the theory of proof complexity generators we show that the concept can be turned it into a genuinely zero-knowledge proofs, assuming a conjecture from the theory about the existence of a hard generator and allowing the parties to share a common random string.",
+    "comment": "preliminary version",
+    "journal_ref": null,
+    "doi": null,
+    "categories": [
+     "cs.CC",
+     "math.LO"
+    ]
+   },
+   {
+    "id": "2206.15253v1",
+    "title": "Cohomology in Constraint Satisfaction and Structure Isomorphism",
+    "authors": [
+     "Adam Ó Conghaile"
+    ],
+    "published": "2022-06-30T13:03:26Z",
+    "updated": "2022-06-30T13:03:26Z",
+    "summary": "Constraint satisfaction (CSP) and structure isomorphism (SI) are among the most well-studied computational problems in Computer Science. While neither problem is thought to be in $\\texttt{PTIME},$ much work is done on $\\texttt{PTIME}$ approximations to both problems. Two such historically important approximations are the $k$-consistency algorithm for CSP and the $k$-Weisfeiler-Leman algorithm for SI, both of which are based on propagating local partial solutions. The limitations of these algorithms are well-known; $k$-consistency can solve precisely those CSPs of bounded width and $k$-Weisfeiler-Leman can only distinguish structures which differ on properties definable in $C^k$. In this paper, we introduce a novel sheaf-theoretic approach to CSP and SI and their approximations. We show that both problems can be viewed as deciding the existence of global sections of presheaves, $\\mathcal{H}_k(A,B)$ and $\\mathcal{I}_k(A,B)$ and that the success of the $k$-consistency and $k$-Weisfeiler-Leman algorithms correspond to the existence of certain efficiently computable subpresheaves of these. Furthermore, building on work of Abramsky and others in quantum foundations, we show how to use Čech cohomology in $\\mathcal{H}_k(A,B)$ and $\\mathcal{I}_k(A,B)$ to detect obstructions to the existence of the desired global sections and derive new efficient cohomological algorithms extending $k$-consistency and $k$-Weisfeiler-Leman. We show that cohomological $k$-consistency can solve systems of equations over all finite rings and that cohomological Weisfeiler-Leman can distinguish positive and negative instances of the Cai-Fürer-Immerman property over several important classes of structures.",
+    "comment": null,
+    "journal_ref": null,
+    "doi": null,
+    "categories": [
+     "cs.LO",
+     "cs.CC",
+     "cs.DS"
+    ]
+   },
+   {
+    "id": "2407.09097v3",
+    "title": "Limitations of Affine Integer Relaxations for Solving Constraint Satisfaction Problems",
+    "authors": [
+     "Moritz Lichter",
+     "Benedikt Pago"
+    ],
+    "published": "2024-07-12T08:49:30Z",
+    "updated": "2026-01-08T17:02:58Z",
+    "summary": "We show that various recent algorithms for finite-domain constraint satisfaction problems (CSP), which are based on solving their affine integer relaxations, do not solve all tractable and not even all Maltsev CSPs. This rules them out as candidates for a universal polynomial-time CSP algorithm. The algorithms are $\\mathbb{Z}$-affine $k$-consistency, BLP+AIP, BA$^{k}$, and CLAP. We thereby answer a question by Brakensiek, Guruswami, Wrochna, and Živný whether BLP+AIP solves all tractable CSPs in the negative. We also refute a conjecture by Dalmau and Opršal (LICS 2024) that every CSP is either solved by $\\mathbb{Z}$-affine $k$-consistency or admits a Datalog reduction from 3-colorability. For the cohomological $k$-consistency algorithm, that is also based on affine relaxations, we show that it correctly solves our counterexample but fails on an NP-complete template.",
+    "comment": "New version with Theorem 1.3 significantly strengthened (linear lower bound for cohomological k-consistency algorithm)",
+    "journal_ref": null,
+    "doi": null,
+    "categories": [
+     "cs.CC"
+    ]
+   },
+   {
+    "id": "2504.16820v1",
+    "title": "Symmetric Proofs in the Ideal Proof System",
+    "authors": [
+     "Anuj Dawar",
+     "Erich Grädel",
+     "Leon Kullmann",
+     "Benedikt Pago"
+    ],
+    "published": "2025-04-23T15:38:05Z",
+    "updated": "2025-04-23T15:38:05Z",
+    "summary": "We consider the Ideal Proof System (IPS) introduced by Grochow and Pitassi and pose the question of which tautologies admit symmetric proofs, and of what complexity. The symmetry requirement in proofs is inspired by recent work establishing lower bounds in other symmetric models of computation. We link the existence of symmetric IPS proofs to the expressive power of logics such as fixed-point logic with counting and Choiceless Polynomial Time, specifically regarding the graph isomorphism problem. We identify relationships and tradeoffs between the symmetry of proofs and other parameters of IPS proofs such as size, degree and linearity. We study these on a number of standard families of tautologies from proof complexity and finite model theory such as the pigeonhole principle, the subset sum problem and the Cai-Fürer-Immerman graphs, exhibiting non-trivial upper bounds on the size of symmetric IPS proofs.",
+    "comment": null,
+    "journal_ref": null,
+    "doi": null,
+    "categories": [
+     "cs.LO",
+     "cs.CC"
+    ]
+   }
+  ]
+ },
+ "_arxiv2": {
+  "total": 4,
+  "papers": [
+   {
+    "id": "2307.03446v1",
+    "title": "A Topological Version of Schaefer's Dichotomy Theorem",
+    "authors": [
+     "Patrick Schnider",
+     "Simon Weber"
+    ],
+    "published": "2023-07-07T08:11:42Z",
+    "updated": "2023-07-07T08:11:42Z",
+    "summary": "Schaefer's dichotomy theorem [Schaefer, STOC'78] states that a boolean constraint satisfaction problem (CSP) is polynomial-time solvable if one of six given conditions holds for every type of constraint allowed in its instances. Otherwise, it is NP-complete. In this paper, we analyze boolean CSPs in terms of their topological complexity, instead of their computational complexity. We attach a natural topological space to the set of solutions of a boolean CSP and introduce the notion of projection-universality. We prove that a boolean CSP is projection-universal if and only if it is categorized as NP-complete by Schaefer's dichotomy theorem, showing that the dichotomy translates exactly from computational to topological complexity. We show a similar dichotomy for SAT variants and homotopy-universality.",
+    "comment": "18 pages, 1 figure",
+    "journal_ref": null,
+    "doi": null,
+    "categories": [
+     "cs.CC",
+     "math.AT"
+    ]
+   },
+   {
+    "id": "2401.07147v1",
+    "title": "Choiceless Computation and Symmetry: Limitations of Definability",
+    "authors": [
+     "Benedikt Pago"
+    ],
+    "published": "2024-01-13T19:36:19Z",
+    "updated": "2024-01-13T19:36:19Z",
+    "summary": "The search for a logic capturing PTIME is a long standing open problem in finite model theory. One of the most promising candidate logics for this is Choiceless Polynomial Time with counting (CPT). Abstractly speaking, CPT is an isomorphism-invariant computation model working with hereditarily finite sets as data structures. While it is easy to check that the evaluation of CPT-sentences is possible in polynomial time, the converse has been open for more than 20 years: Can every PTIME-decidable property of finite structures be expressed in CPT? We attempt to make progress towards a negative answer and show that Choiceless Polynomial Time cannot compute a preorder with colour classes of logarithmic size in every hypercube. The reason is that such preorders have super-polynomially many automorphic images, which makes it impossible for CPT to define them. While the computation of such a preorder is not a decision problem that would immediately separate P and CPT, it is significant for the following reason: The so-called Cai-Fürer-Immerman (CFI) problem is one of the standard benchmarks for logics and maybe best known for separating fixed-point logic with counting (FPC) from P. Hence, it is natural to consider this also a potential candidate for the separation of CPT and P. The strongest known positive result in this regard says that CPT is able to solve CFI if a preorder with logarithmically sized colour classes is present in the input structure. Our result implies that this approach cannot be generalised to unordered inputs. In other words, CFI on unordered hypercubes is a PTIME-problem which provably cannot be tackled with the state-of-the-art choiceless algorithmic techniques.",
+    "comment": "Appeared at CSL 2021",
+    "journal_ref": "29th EACSL Annual Conference on Computer Science Logic (CSL 2021). Leibniz International Proceedings in Informatics (LIPIcs), Volume 183, pp. 33:1-33:21, Schloss Dagstuhl - Leibniz-Zentrum für Informatik (2021)",
+    "doi": "10.4230/LIPIcs.CSL.2021.33",
+    "categories": [
+     "cs.LO"
+    ]
+   },
+   {
+    "id": "1502.03097v2",
+    "title": "Contextuality, Cohomology and Paradox",
+    "authors": [
+     "Samson Abramsky",
+     "Rui Soares Barbosa",
+     "Kohei Kishida",
+     "Raymond Lal",
+     "Shane Mansfield"
+    ],
+    "published": "2015-02-10T21:00:13Z",
+    "updated": "2017-03-05T17:49:27Z",
+    "summary": "Contextuality is a key feature of quantum mechanics that provides an important non-classical resource for quantum information and computation. Abramsky and Brandenburger used sheaf theory to give a general treatment of contextuality in quantum theory [New Journal of Physics 13 (2011) 113036]. However, contextual phenomena are found in other fields as well, for example database theory. In this paper, we shall develop this unified view of contextuality. We provide two main contributions: firstly, we expose a remarkable connection between contexuality and logical paradoxes; secondly, we show that an important class of contextuality arguments has a topological origin. More specifically, we show that \"All-vs-Nothing\" proofs of contextuality are witnessed by cohomological obstructions.",
+    "comment": "18 pages, 4 figures",
+    "journal_ref": "24th EACSL Annual Conference on Computer Science Logic (CSL 2015), Leibniz International Proceedings in Informatics (LIPIcs), 41: 211-228, 2015",
+    "doi": "10.4230/LIPIcs.CSL.2015.211",
+    "categories": [
+     "quant-ph",
+     "cs.LO",
+     "math.AT"
+    ]
+   },
+   {
+    "id": "2002.06451v3",
+    "title": "Symmetric Arithmetic Circuits",
+    "authors": [
+     "Anuj Dawar",
+     "Gregory Wilsenach"
+    ],
+    "published": "2020-02-15T21:13:00Z",
+    "updated": "2024-01-19T17:17:50Z",
+    "summary": "We introduce symmetric arithmetic circuits, i.e. arithmetic circuits with a natural symmetry restriction. In the context of circuits computing polynomials defined on a matrix of variables, such as the determinant or the permanent, the restriction amounts to requiring that the shape of the circuit is invariant under simultaneous row and column permutations of the matrix. We establish unconditional exponential lower bounds on the size of any symmetric circuit for computing the permanent. In contrast, we show that there are polynomial-size symmetric circuits for computing the determinant over fields of characteristic zero.",
+    "comment": "30 pages. Final version, to appear in Theory of Computing. A preliminary version of this work was presented at the International Colloquium on Automata, Languages and Programming (ICALP) 2020",
+    "journal_ref": null,
+    "doi": null,
+    "categories": [
+     "cs.CC",
+     "cs.DM",
+     "cs.LO"
+    ]
+   }
+  ]
+ }
+}

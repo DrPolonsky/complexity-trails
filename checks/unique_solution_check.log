@@ -1,0 +1,17 @@
+== 1-6. Multipede feet-systems over odd hypergraphs ==
+  |S| |H| | systems | at most one solution | solvable iff twist in im M | solution = orientation | self-reduction ok | A^T A singular, feet pairs in kernel
+    8  11 |      80 |                   80 |                        80 |                     80 |                80 |       80   ok
+   10  14 |      80 |                   80 |                        80 |                     80 |                80 |       80   ok
+   12  16 |      80 |                   80 |                        80 |                     80 |                80 |       80   ok
+   14  19 |      80 |                   80 |                        80 |                     80 |                80 |       80   ok
+   16  22 |      80 |                   80 |                        80 |                     80 |                80 |       80   ok
+all multipede checks hold: True
+
+== 7. Square nonsingular systems: x = (A^T A)^-1 A^T b ==
+square nonsingular systems tested: 400; A^T A nonsingular and the formula solves A x = b in 400
+
+== 8. Overdetermined injective matrices (m rows, n columns): how often is A^T A singular? ==
+  n =  8, m = 10: injective samples 400, with A^T A singular 201 (50%)
+  n =  8, m = 12: injective samples 400, with A^T A singular 232 (58%)
+  n = 12, m = 16: injective samples 400, with A^T A singular 235 (59%)
+  n = 12, m = 24: injective samples 400, with A^T A singular 223 (56%)

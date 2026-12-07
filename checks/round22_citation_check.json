@@ -1,0 +1,600 @@
+{
+ "dghkp2013": {
+  "doi": "10.2168/LMCS-9(4:12)2013",
+  "expected_title": "Definability of linear equation systems over groups and rings",
+  "registry": {
+   "ok": true,
+   "title": "Definability of linear equation systems over groups and rings",
+   "authors": "Dawar; Kopczynski; Holm et al.",
+   "year": 2013,
+   "journal": "Logical Methods in Computer Science",
+   "cited_by": 8,
+   "retracted": false,
+   "retraction_marks": [],
+   "lifted_marks": [],
+   "other_notices": [],
+   "registry": "crossref"
+  },
+  "overlap": 1.0
+ },
+ "dghl2009": {
+  "doi": "10.1109/LICS.2009.24",
+  "expected_title": "Logics with Rank Operators",
+  "registry": {
+   "ok": true,
+   "title": "Logics with Rank Operators",
+   "authors": "Dawar; Grohe; Holm et al.",
+   "year": 2009,
+   "journal": "2009 24th Annual IEEE Symposium on Logic In Computer Science",
+   "cited_by": 26,
+   "retracted": false,
+   "retraction_marks": [],
+   "lifted_marks": [],
+   "other_notices": [],
+   "registry": "crossref"
+  },
+  "overlap": 1.0
+ },
+ "bgs2002": {
+  "doi": "10.2178/jsl/1190150152",
+  "expected_title": "On polynomial time computation over unordered structures",
+  "registry": {
+   "ok": true,
+   "title": "On polynomial time computation over unordered structures",
+   "authors": "Blass; Gurevich; Shelah",
+   "year": 2002,
+   "journal": "Journal of Symbolic Logic",
+   "cited_by": 39,
+   "retracted": false,
+   "retraction_marks": [],
+   "lifted_marks": [],
+   "other_notices": [],
+   "registry": "crossref"
+  },
+  "overlap": 1.0
+ },
+ "aggp2014": {
+  "doi": "10.1007/978-3-662-44522-8_5",
+  "expected_title": "Choiceless Polynomial Time on Structures with Small Abelian Colour Classes",
+  "registry": {
+   "ok": true,
+   "title": "Choiceless Polynomial Time on Structures with Small Abelian Colour Classes",
+   "authors": "Abu Zaid; Grädel; Grohe et al.",
+   "year": 2014,
+   "journal": "Lecture Notes in Computer Science",
+   "cited_by": 9,
+   "retracted": false,
+   "retraction_marks": [],
+   "lifted_marks": [],
+   "other_notices": [],
+   "registry": "crossref"
+  },
+  "overlap": 1.0
+ },
+ "rudich1997": {
+  "doi": "10.1007/3-540-63248-4_8",
+  "expected_title": "Super-bits, demi-bits, and NP/qpoly-natural proofs",
+  "registry": {
+   "ok": true,
+   "title": "Super-bits, demi-bits, and NP/qpoly-natural proofs",
+   "authors": "Rudich",
+   "year": 1997,
+   "journal": "Lecture Notes in Computer Science",
+   "cited_by": 20,
+   "retracted": false,
+   "retraction_marks": [],
+   "lifted_marks": [],
+   "other_notices": [],
+   "registry": "crossref"
+  },
+  "overlap": 1.0
+ },
+ "kp1990": {
+  "doi": "10.1007/3-540-52753-2_41",
+  "expected_title": "Propositional provability and models of weak arithmetic",
+  "registry": {
+   "ok": true,
+   "title": "Polymorphic recursion and semi-unification",
+   "authors": "Leiß",
+   "year": 1990,
+   "journal": "Lecture Notes in Computer Science",
+   "cited_by": 2,
+   "retracted": false,
+   "retraction_marks": [],
+   "lifted_marks": [],
+   "other_notices": [],
+   "registry": "crossref"
+  },
+  "overlap": 0.16666666666666666,
+  "lookup": {
+   "doi": "10.1007/3-540-52753-2_40",
+   "title": "Propositional provability and models of weak arithmetic",
+   "authors": "Krajíček; Pudlák",
+   "year": 1990,
+   "score": 53.75779
+  }
+ },
+ "pudlak2017": {
+  "doi": "10.1017/bsl.2017.32",
+  "expected_title": "Incompleteness in the finite domain",
+  "registry": {
+   "ok": true,
+   "title": "INCOMPLETENESS IN THE FINITE DOMAIN",
+   "authors": "PUDLÁK",
+   "year": 2017,
+   "journal": "The Bulletin of Symbolic Logic",
+   "cited_by": 12,
+   "retracted": false,
+   "retraction_marks": [],
+   "lifted_marks": [],
+   "other_notices": [],
+   "registry": "crossref"
+  },
+  "overlap": 1.0
+ },
+ "liyang2022": {
+  "doi": "10.1145/3519935.3519976",
+  "expected_title": "3.1n - o(n) circuit lower bounds for explicit functions",
+  "registry": {
+   "ok": true,
+   "title": "3.1\n            <i>n</i>\n            −\n            <i>o</i>\n            (\n            <i>n</i>\n            ) circuit lower bounds for explicit functions",
+   "authors": "Li; Yang",
+   "year": 2022,
+   "journal": "Proceedings of the 54th Annual ACM SIGACT Symposium on Theory of Computing",
+   "cited_by": 12,
+   "retracted": false,
+   "retraction_marks": [],
+   "lifted_marks": [],
+   "other_notices": [],
+   "registry": "crossref"
+  },
+  "overlap": 1.0
+ },
+ "ikw2002": {
+  "doi": "10.1016/S0022-0000(02)00024-7",
+  "expected_title": "In search of an easy witness: exponential time vs. probabilistic polynomial time",
+  "registry": {
+   "ok": true,
+   "title": "In search of an easy witness: exponential time vs. probabilistic polynomial time",
+   "authors": "Impagliazzo; Kabanets; Wigderson",
+   "year": 2002,
+   "journal": "Journal of Computer and System Sciences",
+   "cited_by": 119,
+   "retracted": false,
+   "retraction_marks": [],
+   "lifted_marks": [],
+   "other_notices": [],
+   "registry": "crossref"
+  },
+  "overlap": 1.0
+ },
+ "kannan1982": {
+  "doi": "10.1016/S0019-9958(82)90382-5",
+  "expected_title": "Circuit-size lower bounds and non-reducibility to sparse sets",
+  "registry": {
+   "ok": true,
+   "title": "Circuit-size lower bounds and non-reducibility to sparse sets",
+   "authors": "Kannan",
+   "year": 1982,
+   "journal": "Information and Control",
+   "cited_by": 113,
+   "retracted": false,
+   "retraction_marks": [],
+   "lifted_marks": [],
+   "other_notices": [],
+   "registry": "crossref"
+  },
+  "overlap": 1.0
+ },
+ "williams2008ts": {
+  "doi": "10.1007/s00037-008-0248-y",
+  "expected_title": "Time-space tradeoffs for counting NP solutions modulo integers",
+  "registry": {
+   "ok": true,
+   "title": "Time-Space Tradeoffs for Counting NP Solutions Modulo Integers",
+   "authors": "Williams",
+   "year": 2008,
+   "journal": "computational complexity",
+   "cited_by": 19,
+   "retracted": false,
+   "retraction_marks": [],
+   "lifted_marks": [],
+   "other_notices": [],
+   "registry": "crossref"
+  },
+  "overlap": 1.0
+ },
+ "bsw2001": {
+  "doi": "10.1145/375827.375835",
+  "expected_title": "Short proofs are narrow - resolution made simple",
+  "registry": {
+   "ok": true,
+   "title": "Short proofs are narrow—resolution made simple",
+   "authors": "Ben-Sasson; Wigderson",
+   "year": 2001,
+   "journal": "Journal of the ACM",
+   "cited_by": 257,
+   "retracted": false,
+   "retraction_marks": [],
+   "lifted_marks": [],
+   "other_notices": [],
+   "registry": "crossref"
+  },
+  "overlap": 1.0
+ },
+ "urquhart1987": {
+  "doi": "10.1145/7531.8928",
+  "expected_title": "Hard examples for resolution",
+  "registry": {
+   "ok": true,
+   "title": "Hard examples for resolution",
+   "authors": "Urquhart",
+   "year": 1987,
+   "journal": "Journal of the ACM",
+   "cited_by": 274,
+   "retracted": false,
+   "retraction_marks": [],
+   "lifted_marks": [],
+   "other_notices": [],
+   "registry": "crossref"
+  },
+  "overlap": 1.0
+ },
+ "gamarnik2021": {
+  "doi": "10.1073/pnas.2108492118",
+  "expected_title": "The overlap gap property: A topological barrier to optimizing over random structures",
+  "registry": {
+   "ok": true,
+   "title": "The overlap gap property: A topological barrier to optimizing over random structures",
+   "authors": "Gamarnik",
+   "year": 2021,
+   "journal": "Proceedings of the National Academy of Sciences",
+   "cited_by": 107,
+   "retracted": false,
+   "retraction_marks": [],
+   "lifted_marks": [],
+   "other_notices": [],
+   "registry": "crossref"
+  },
+  "overlap": 1.0
+ },
+ "breslerhuang2021": {
+  "doi": "10.1109/FOCS52979.2021.00038",
+  "expected_title": "The algorithmic phase transition of random k-SAT for low degree polynomials",
+  "registry": {
+   "ok": true,
+   "title": "The Algorithmic Phase Transition of Random k-SAT for Low Degree Polynomials",
+   "authors": "Bresler; Huang",
+   "year": 2022,
+   "journal": "2021 IEEE 62nd Annual Symposium on Foundations of Computer Science (FOCS)",
+   "cited_by": 29,
+   "retracted": false,
+   "retraction_marks": [],
+   "lifted_marks": [],
+   "other_notices": [],
+   "registry": "crossref"
+  },
+  "overlap": 1.0
+ },
+ "ki2004": {
+  "doi": "10.1007/s00037-004-0182-6",
+  "expected_title": "Derandomizing polynomial identity tests means proving circuit lower bounds",
+  "registry": {
+   "ok": true,
+   "title": "Derandomizing Polynomial Identity Tests Means Proving Circuit Lower Bounds",
+   "authors": "Kabanets; Impagliazzo",
+   "year": 2004,
+   "journal": "computational complexity",
+   "cited_by": 255,
+   "retracted": false,
+   "retraction_marks": [],
+   "lifted_marks": [],
+   "other_notices": [],
+   "registry": "crossref"
+  },
+  "overlap": 1.0
+ },
+ "murraywilliams2018": {
+  "doi": "10.1145/3188745.3188910",
+  "expected_title": "Circuit lower bounds for nondeterministic quasi-polytime: an easy witness lemma for NP and NQP",
+  "registry": {
+   "ok": true,
+   "title": "Circuit lower bounds for nondeterministic quasi-polytime: an easy witness lemma for NP and NQP",
+   "authors": "Murray; Williams",
+   "year": 2018,
+   "journal": "Proceedings of the 50th Annual ACM SIGACT Symposium on Theory of Computing",
+   "cited_by": 28,
+   "retracted": false,
+   "retraction_marks": [],
+   "lifted_marks": [],
+   "other_notices": [],
+   "registry": "crossref"
+  },
+  "overlap": 1.0
+ },
+ "karplipton1980": {
+  "doi": "10.1145/800141.804678",
+  "expected_title": "Some connections between nonuniform and uniform complexity classes",
+  "registry": {
+   "ok": true,
+   "title": "Some connections between nonuniform and uniform complexity classes",
+   "authors": "Karp; Lipton",
+   "year": 1980,
+   "journal": "Proceedings of the twelfth annual ACM symposium on Theory of computing  - STOC '80",
+   "cited_by": 299,
+   "retracted": false,
+   "retraction_marks": [],
+   "lifted_marks": [],
+   "other_notices": [],
+   "registry": "crossref"
+  },
+  "overlap": 1.0
+ },
+ "krajicekoliveira2017": {
+  "doi": "10.23638/LMCS-13(1:4)2017",
+  "expected_title": "Unprovability of circuit upper bounds in Cook's theory PV",
+  "registry": {
+   "ok": true,
+   "title": "Unprovability of circuit upper bounds in Cook's theory PV",
+   "authors": "Krajicek; Oliveira",
+   "year": 2017,
+   "journal": "Logical Methods in Computer Science",
+   "cited_by": 1,
+   "retracted": false,
+   "retraction_marks": [],
+   "lifted_marks": [],
+   "other_notices": [],
+   "registry": "crossref"
+  },
+  "overlap": 1.0
+ },
+ "lioliveira2023": {
+  "doi": "10.1145/3564246.3585144",
+  "expected_title": "Unprovability of strong complexity lower bounds in bounded arithmetic",
+  "registry": {
+   "ok": true,
+   "title": "Unprovability of Strong Complexity Lower Bounds in Bounded Arithmetic",
+   "authors": "Li; Oliveira",
+   "year": 2023,
+   "journal": "Proceedings of the 55th Annual ACM Symposium on Theory of Computing",
+   "cited_by": 3,
+   "retracted": false,
+   "retraction_marks": [],
+   "lifted_marks": [],
+   "other_notices": [],
+   "registry": "crossref"
+  },
+  "overlap": 1.0
+ },
+ "roberezuiddam2021": {
+  "lookup": {
+   "doi": "10.1109/focs52979.2021.00079",
+   "title": "Amortized Circuit Complexity, Formal Complexity Measures, and Catalytic Algorithms",
+   "authors": "Robere; Zuiddam",
+   "year": 2022,
+   "score": 103.47226
+  }
+ },
+ "bmt1996": {
+  "lookup": {
+   "doi": "10.1145/237661.237689",
+   "title": "On genericity and parametricity (extended abstract)",
+   "authors": "Beeri; Milo; Ta-Shma",
+   "year": 1996,
+   "score": 80.575905
+  }
+ },
+ "gaboardironchi2007": {
+  "lookup": {
+   "doi": "10.1007/978-3-540-74915-8_21",
+   "title": "A Soft Type Assignment System for λ-Calculus",
+   "authors": "Gaboardi; Ronchi Della Rocca",
+   "year": null,
+   "score": 73.08466
+  }
+ },
+ "baillotterui2009": {
+  "lookup": {
+   "doi": "10.1016/j.ic.2008.08.005",
+   "title": "Light types for polynomial time computation in lambda calculus",
+   "authors": "Baillot; Terui",
+   "year": 2009,
+   "score": 86.21283
+  }
+ },
+ "lafont2004": {
+  "lookup": {
+   "doi": "10.1016/j.tcs.2003.10.018",
+   "title": "Soft linear logic and polynomial time",
+   "authors": "Lafont",
+   "year": 2004,
+   "score": 53.93692
+  }
+ },
+ "bntw1995": {
+  "lookup": {
+   "doi": "10.1016/0304-3975(95)00024-q",
+   "title": "Principles of programming with complex objects and collection types",
+   "authors": "Buneman; Naqvi; Tannen et al.",
+   "year": 1995,
+   "score": 86.38337
+  }
+ },
+ "bklt2013": {
+  "lookup": {
+   "doi": "10.1109/lics.2013.24",
+   "title": "Turing Machines with Atoms",
+   "authors": "Bojanczyk; Klin; Lasota et al.",
+   "year": 2013,
+   "score": 84.322525
+  }
+ },
+ "psstw2016": {
+  "lookup": {
+   "doi": "10.1145/2897518.2897637",
+   "title": "Poly-logarithmic Frege depth lower bounds via an expander switching lemma",
+   "authors": "Pitassi; Rossman; Servedio et al.",
+   "year": 2016,
+   "score": 121.38319
+  }
+ },
+ "_verify_lookups": {
+  "10.1109/focs52979.2021.00079": {
+   "ok": true,
+   "title": "Amortized Circuit Complexity, Formal Complexity Measures, and Catalytic Algorithms",
+   "authors": "Robere; Zuiddam",
+   "year": 2022,
+   "journal": "2021 IEEE 62nd Annual Symposium on Foundations of Computer Science (FOCS)",
+   "cited_by": 5,
+   "retracted": false,
+   "retraction_marks": [],
+   "lifted_marks": [],
+   "other_notices": [],
+   "registry": "crossref"
+  },
+  "10.1145/237661.237689": {
+   "ok": true,
+   "title": "On genericity and parametricity (extended abstract)",
+   "authors": "Beeri; Milo; Ta-Shma",
+   "year": 1996,
+   "journal": "Proceedings of the fifteenth ACM SIGACT-SIGMOD-SIGART symposium on Principles of database systems",
+   "cited_by": 5,
+   "retracted": false,
+   "retraction_marks": [],
+   "lifted_marks": [],
+   "other_notices": [],
+   "registry": "crossref"
+  },
+  "10.1007/978-3-540-74915-8_21": {
+   "ok": true,
+   "title": "A Soft Type Assignment System for λ-Calculus",
+   "authors": "Gaboardi; Ronchi Della Rocca",
+   "year": null,
+   "journal": "Lecture Notes in Computer Science",
+   "cited_by": 17,
+   "retracted": false,
+   "retraction_marks": [],
+   "lifted_marks": [],
+   "other_notices": [],
+   "registry": "crossref"
+  },
+  "10.1016/j.ic.2008.08.005": {
+   "ok": true,
+   "title": "Light types for polynomial time computation in lambda calculus",
+   "authors": "Baillot; Terui",
+   "year": 2009,
+   "journal": "Information and Computation",
+   "cited_by": 36,
+   "retracted": false,
+   "retraction_marks": [],
+   "lifted_marks": [],
+   "other_notices": [],
+   "registry": "crossref"
+  },
+  "10.1016/j.tcs.2003.10.018": {
+   "ok": true,
+   "title": "Soft linear logic and polynomial time",
+   "authors": "Lafont",
+   "year": 2004,
+   "journal": "Theoretical Computer Science",
+   "cited_by": 133,
+   "retracted": false,
+   "retraction_marks": [],
+   "lifted_marks": [],
+   "other_notices": [],
+   "registry": "crossref"
+  },
+  "10.1016/0304-3975(95)00024-q": {
+   "ok": true,
+   "title": "Principles of programming with complex objects and collection types",
+   "authors": "Buneman; Naqvi; Tannen et al.",
+   "year": 1995,
+   "journal": "Theoretical Computer Science",
+   "cited_by": 177,
+   "retracted": false,
+   "retraction_marks": [],
+   "lifted_marks": [],
+   "other_notices": [],
+   "registry": "crossref"
+  },
+  "10.1109/lics.2013.24": {
+   "ok": true,
+   "title": "Turing Machines with Atoms",
+   "authors": "Bojanczyk; Klin; Lasota et al.",
+   "year": 2013,
+   "journal": "2013 28th Annual ACM/IEEE Symposium on Logic in Computer Science",
+   "cited_by": 23,
+   "retracted": false,
+   "retraction_marks": [],
+   "lifted_marks": [],
+   "other_notices": [],
+   "registry": "crossref"
+  },
+  "10.1145/2897518.2897637": {
+   "ok": true,
+   "title": "Poly-logarithmic Frege depth lower bounds via an expander switching lemma",
+   "authors": "Pitassi; Rossman; Servedio et al.",
+   "year": 2016,
+   "journal": "Proceedings of the forty-eighth annual ACM symposium on Theory of Computing",
+   "cited_by": 12,
+   "retracted": false,
+   "retraction_marks": [],
+   "lifted_marks": [],
+   "other_notices": [],
+   "registry": "crossref"
+  },
+  "10.1007/3-540-52753-2_40": {
+   "ok": true,
+   "title": "Propositional provability and models of weak arithmetic",
+   "authors": "Krajíček; Pudlák",
+   "year": 1990,
+   "journal": "Lecture Notes in Computer Science",
+   "cited_by": 8,
+   "retracted": false,
+   "retraction_marks": [],
+   "lifted_marks": [],
+   "other_notices": [],
+   "registry": "crossref"
+  }
+ },
+ "_arxiv": {
+  "total": 2,
+  "papers": [
+   {
+    "id": "2604.04830v3",
+    "title": "Failure of the strong feasible disjunction property",
+    "authors": [
+     "Jan Krajicek"
+    ],
+    "published": "2026-04-06T16:32:46Z",
+    "updated": "2026-10-11T09:18:54Z",
+    "summary": "A propositional proof system $P$ has the strong feasible disjunction property iff there is a constant $c \\geq 1$ such that whenever $P$ admits a size $s$ proof of $\\bigvee_i α_i$ with no two $α_i$ sharing an atom then one of $α_i$ has a $P$-proof of size $\\le s^c$. We combine the work of Ilango (2025) and Ren et al. (2025) with the gadget proof complexity generator of K. (2007) and rule out the property for strong enough proof systems under the following two hypotheses: - there exists a language in class E that requires exponential size circuits even if they are allowed to query an NP oracle, - there exists a P/poly demi-bit in the sense of Rudich (1997).",
+    "comment": "a revision",
+    "journal_ref": null,
+    "doi": null,
+    "categories": [
+     "cs.CC",
+     "math.LO"
+    ]
+   },
+   {
+    "id": "math/9411236v1",
+    "title": "On finite rigid structures",
+    "authors": [
+     "Yuri Gurevich",
+     "Saharon Shelah"
+    ],
+    "published": "1994-11-15T00:00:00Z",
+    "updated": "1994-11-15T00:00:00Z",
+    "summary": "The main result of this paper is a probabilistic construction of finite rigid structures. It yields a finitely axiomatizable class of finite rigid structures where no L^omega_{infty, omega} formula with counting quantifiers defines a linear order.",
+    "comment": null,
+    "journal_ref": "J. Symbolic Logic 61 (1996), 549--562",
+    "doi": null,
+    "categories": [
+     "math.LO",
+     "cs.LO"
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,36 @@
+== 1-3. Ranks over F2: boundary map d and Cech coboundary delta ==
+graph            |V|  |E|   c  c1 | rk d  dim ker d  dim coker d | dim C0  rk delta  dim H0  dim H1 | ok
+Q2                 4    4   1   1 |    3          1            1 |      4         3       1       1 | True
+Q3                 8   12   1   1 |    7          5            1 |     16        11       5       1 | True
+Q4                16   32   1   1 |   15         17            1 |     48        31      17       1 | True
+Q5                32   80   1   1 |   31         49            1 |    128        79      49       1 | True
+Q6                64  192   1   1 |   63        129            1 |    320       191     129       1 | True
+K4                 4    6   1   1 |    3          3            1 |      8         5       3       1 | True
+K33                6    9   1   1 |    5          4            1 |     12         8       4       1 | True
+Petersen          10   15   1   1 |    9          6            1 |     20        14       6       1 | True
+C7                 7    7   1   1 |    6          1            1 |      7         6       1       1 | True
+P5 (tree)          5    4   1   1 |    4          0            1 |      3         3       0       1 | True
+K4+C5+K1+K2       12   12   4   3 |    8          4            4 |     13         9       4       3 | True
+all rank claims hold: True
+
+== 4. Every proper subset of vertex equations is solvable (connected graphs) ==
+random proper subsets tested: 2000; restricted boundary map surjective in all, full map has corank 1: True
+
+== 5. CFI graphs: isomorphic iff total charge agrees (exhaustive backtracking) ==
+K4     CFI graph vertices  28; charge vectors tested  16: agree with total-charge rule 16, disagree 0, budget exceeded 0; max search steps 51100
+K33    CFI graph vertices  42; charge vectors tested  24: agree with total-charge rule 24, disagree 0, budget exceeded 0; max search steps 1378410
+Q3     CFI graph vertices  56; charge vectors tested  24: agree with total-charge rule 24, disagree 0, budget exceeded 0; max search steps 1742648
+
+== 6. Hypercube sizes: CFI graph size N = 2^n (n + 2^(n-1)) against |Aut(Q_n)| = 2^n n! ==
+  n   |V|      |E|   cycle rank        N   log2 N   log2|Aut|   log2|Aut|/log2 N   log2 C(n,n/2)
+  3        8       12          5         56      5.8        5.6             0.96            1.6
+  4       16       32         17        192      7.6        8.6             1.13            2.6
+  5       32       80         49        672      9.4       11.9             1.27            3.3
+  6       64      192        129   2.43e+03     11.2       15.5             1.38            4.3
+  8      256 1.02e+03        769   3.48e+04     15.1       23.3             1.54            6.1
+ 10 1.02e+03 5.12e+03    4.1e+03   5.35e+05     19.0       31.8             1.67            8.0
+ 12  4.1e+03 2.46e+04   2.05e+04   8.44e+06     23.0       40.8             1.77            9.9
+ 16 6.55e+04 5.24e+05   4.59e+05   2.15e+09     31.0       60.3             1.94           13.7
+ 20 1.05e+06 1.05e+07   9.44e+06    5.5e+11     39.0       81.1             2.08           17.5
+ 32 4.29e+09 6.87e+10   6.44e+10   9.22e+18     63.0      149.7             2.38           29.2
+ 64 1.84e+19  5.9e+20   5.72e+20    1.7e+38    127.0      360.0             2.83           60.7

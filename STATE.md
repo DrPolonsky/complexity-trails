@@ -1,0 +1,233 @@
+# State of knowledge at kickoff (6 Dec 2026)
+
+Each item carries a status and its audit points. Statuses: proved, checked,
+computed, sourced, derived (argued in the planning session, not yet audited),
+conjectured, open. "Read depth" says how far a source was actually read.
+
+## E1. The twist as a class
+
+**Status.** Classification: sourced (Cai, Fürer, Immerman 1992, not read in full).
+Cohomological form: derived, and computed in `checks/line1_twist_check.py`.
+
+Let $G=(V,E)$ be a connected graph with a charge $t\colon V\to\mathbb{Z}_2$. The
+CFI graph $G^t$ has two vertices $e^0,e^1$ for each edge, and for each vertex $v$ one
+gadget vertex for each set $S$ of edges at $v$ with $|S|\equiv t(v)$. The gadget
+vertex $S$ is joined to $e^1$ for $e\in S$ and to $e^0$ for the other edges at $v$.
+
+Flipping the pairs of a set $F\subseteq E$ maps $G^t$ to $G^{t+\partial F}$, where
+$\partial\colon\mathbb{Z}_2^E\to\mathbb{Z}_2^V$ is the boundary map. Hence:
+
+- Isomorphism types over $G$ are $\operatorname{coker}\partial\cong\mathbb{Z}_2$:
+  the total charge. The CFI query asks for it.
+- The flips that are automorphisms are $\ker\partial$, the cycle space.
+- Cover $G^t$ by its vertex gadgets. Let $\mathcal{A}_v$ be the even subsets of the
+  edges at $v$ and $\mathcal{A}_e=\mathbb{Z}_2$. With
+  $\delta\colon\bigoplus_v\mathcal{A}_v\to\mathbb{Z}_2^E$,
+  $H^0=\ker\delta\cong$ cycle space and
+  $H^1=\mathbb{Z}_2^E/\langle\text{even subsets of stars}\rangle\cong\mathbb{Z}_2$.
+- For every proper $U\subsetneq V$ the boundary map onto $\mathbb{Z}_2^U$ is
+  surjective: twisted and untwisted graphs agree locally.
+
+Proof sketch for $H^1$: pairs of edges at a common vertex generate all even-weight
+vectors of $\mathbb{Z}_2^E$ because the line graph of a connected graph is connected.
+
+**Audit points.** Compare with the 1992 paper in full. Compare with the presheaf of
+local partial solutions (Abramsky and others 2015; Ó Conghaile 2022): is there a
+comparison map between the two classes? Run the novelty protocol before any claim.
+
+## E2. Kernel, cokernel, and the proposition on unique solutions
+
+**Status.** Derived. Steps 2 and 3 computed in `checks/unique_solution_check.py`.
+Step 4 sourced in part.
+
+For a system $Ax=b$ over $\mathbb{F}_2$ given as a structure with unordered variables
+and equations:
+
+| Kernel | Cokernel | Example | FPC | CPT |
+| --- | --- | --- | --- | --- |
+| trivial | trivial | square nonsingular | solution definable | definable |
+| trivial | non-trivial | multipedes; overdetermined, at most one solution | solvability not definable (Proposition U) | definable when segments are linearly ordered; open otherwise |
+| non-trivial | non-trivial | Tseitin systems, CFI | not definable | definable over ordered or finely preordered bases; open in general |
+| non-trivial | trivial | full row rank | always solvable; no single solution definable in general | the same |
+
+Row 1: determinant and inverse of a square matrix over a finite field are
+FPC-definable (Blass, Gurevich, Shelah 2002 and Dawar, Grohe, Holm, Laubner 2009, as
+reported in Dawar and others 2013; that paper was read through a summary). For an
+$I\times J$ matrix with $|I|=|J|$ use $x=(A^{\mathsf T}A)^{-1}A^{\mathsf T}b$:
+$A^{\mathsf T}A$ is $J\times J$ and nonsingular when $A$ is.
+
+**Definitions (Gurevich and Shelah 1996, arXiv math/9411236).** A 3-uniform
+hypergraph is *odd* if every nonempty vertex set $X$ meets some hyperedge in an odd
+number of points (Def. 2.3.1). A set $X$ is dense if $|X|\le 2[X]$, with $[X]$ the
+number of hyperedges inside $X$; the hypergraph is *$l$-meager* if no set of size at
+most $2l$ is dense (Def. 2.1.1). Odd $l$-meager hypergraphs of every large size exist
+(Thm 3.1). A *2-multipede* has segments, two feet per segment, a hypergraph on the
+segments, and for each segment hyperedge exactly four *positive* foot triples above
+it, forming one class under swapping the feet of two segments (Defs 4.1 to 4.3). In
+an odd 2-multipede an automorphism that fixes all segments fixes all feet (Lemma 4.1).
+
+**Proposition U.** No formula of fixed-point logic with counting, and none of
+infinitary counting logic with finitely many variables, decides solvability on the
+class of $\mathbb{F}_2$-systems with at most one solution. Nor does one define the
+solution.
+
+1. Take an odd, $2k$-meager hypergraph and the multipede $M$ over it in standard
+   form (feet $(s,0),(s,1)$; a triple is positive iff its bits sum to 0). Oddness
+   makes the incidence map from segment sets to hyperedge sets injective.
+2. The *feet-system* $\Sigma(M)$: one variable $z_f$ per foot; $z_f+z_{f'}=1$ for the
+   two feet of each segment; $z_a+z_b+z_c=1$ for each positive triple. It is
+   first-order interpretable in $M$ without choices. Its solutions are the
+   orientations of $M$. There is at most one.
+3. $\Sigma(M)+[z_f=1]$ has at most one solution and is solvable iff $f$ lies in the
+   orientation.
+4. Lemma 4.2 of Gurevich and Shelah, as read: for a $2k$-meager 2-multipede with
+   constants for the segments, no sentence of $L^k_{\infty\omega}$ with counting
+   distinguishes it from the multipede obtained by permuting the two feet of one
+   segment. A formula deciding solvability would separate the two feet via step 3.
+
+**Audit points.** (a) The first line of Lemma 4.2 was cut off in the copy that was
+read: check the exact statement, the role of the constants, and the relation between
+$k$ and the meagerness parameter. (b) Count the variables that the interpretation
+adds. (c) The proposition may be known. Grädel and Pakusa 2019 name multipedes among
+the classes whose isomorphism problem reduces to linear systems.
+
+**Two consequences, if U stands.** The proved bridge passes the unique-witness test:
+the solution set is a point or empty and the obstruction is the class of $b$ in the
+cokernel. And the test is sharp, by row 1. Over $\mathbb{F}_2$ the matrix
+$A^{\mathsf T}A$ of every feet-system is singular: the indicator of the two feet of a
+segment lies in its kernel (computed).
+
+## E3. Hypercubes: sizes, and a caution
+
+**Status.** Computed. The CFI graph over $Q_n$ has $N=2^n(n+2^{n-1})$ vertices;
+$|\mathrm{Aut}(Q_n)|=2^n n!$.
+
+| $n$ | 8 | 16 | 20 | 32 | 64 |
+| --- | --- | --- | --- | --- | --- |
+| $\log_2\lvert\mathrm{Aut}\rvert / \log_2 N$ | 1.54 | 1.94 | 2.08 | 2.38 | 2.83 |
+
+The group outgrows every power of $N$, but passes $N^2$ only near $n=18$. Small
+cases cannot show the asymptotic obstruction. Experiments must measure structure
+(supporting partitions, fan-in dimension), not orbit counts.
+
+## E4. The gap in Pago 2023
+
+**Status.** Sourced through a summary of the full text (arXiv 2302.05426). Proofs
+not read.
+
+- **Theorem 1.** A CPT program for the CFI query that is super-symmetric and
+  CFI-symmetric yields XOR-circuits over the base graph with polynomially many
+  gates, polynomial orbit, sensitivity to $\Omega(\mathrm{tw})$ edges, and fan-in
+  dimension $O(\log N)$.
+- **Theorem 2.** Over hypercubes no family has polynomially many gates, orbit size
+  one, the same sensitivity, and logarithmic orbits of each gate under the
+  stabilizer of each parent and child.
+- **Open questions listed in its appendix:** tree-like circuits with orbit size
+  above one; removal of the bound on parents per orbit; wider use of the even-path
+  technique; a stronger form of its Theorem 75 on supporting partitions; reasoning
+  about the sets $X(g)$ in an orbit; arithmetic circuits with weaker symmetry;
+  the belief that a strong support theorem fails for hypercubes.
+
+Closing the gap covers programs of the known kind only.
+
+## E5. Schaefer's classes under symmetric solvers
+
+**Status.** Sourced, not read in full (Atserias, Bulatov, Dawar 2009; Barto and
+Kozik 2014).
+
+| Constraints | Polynomial time | FPC | CPT |
+| --- | --- | --- | --- |
+| Horn, dual Horn, 2-SAT | yes | yes, by fixed points | yes |
+| affine | yes | no | open |
+| all others | NP-complete | no, unconditionally | unknown |
+
+## E6. Selectors
+
+**Status.** Proved here. A selector natural under bijections of the variables must
+pick a solution fixed by every automorphism of the formula; $x\oplus y$ has none.
+So no symmetric selector exists at any cost. This excludes the object and bounds
+nothing (test 4). **Conjectural:** a term polymorphic in the type of names, with only
+an equality test, is natural under partial injections by parametricity; with formulas
+over an abstract type of finite sets such terms are symmetric solvers by typing.
+Whether the class they define equals CPT is not known to us.
+
+## E7. Three ways a code hides its extension
+
+**Status.** A reading of the sources.
+
+| Hiding by | Mechanism | Source, read depth |
+| --- | --- | --- |
+| Diagonalization | an oracle built against each analyst | Baker, Gill, Solovay 1975, not read |
+| One-wayness | pseudo-random functions | Razborov, Rudich 1997, not read; Barak and others 2012, sections 5, 9, appendix A |
+| Unprovability | no short proof that a simulator fails | Ilango 2025, full; Krajíček 2026, full |
+
+Krajíček 2026 (arXiv 2607.13540): a prover is zero-knowledge relative to a theory
+$T$ if $T$ has no short proofs that no small simulator exists (Def. 2.1). It exists
+when a NIWI exists and a sequence of tautologies is hard for an extension $T^*$ of
+$T$ (Thm 2.2). "Indistinguishable from true" follows (Thm 2.4). If $T$ adds the
+axiom that the tautologies are tautologies, the property is lost. With demi-bits and
+a shared random string one gets zero-knowledge in the usual sense (Section 3).
+Ilango, ECCC TR25-190 (abstract only): from the conjecture that no NP-constructive
+natural property is useful against P/poly, a single non-uniform proof complexity
+generator hard for all proof systems. So unprovability against all proof systems is
+obtained from the natural-proofs barrier in its nondeterministic form.
+
+The refutation of the scaled-down Rice conjecture announced in Ilango 2025 was not
+found as of 6 Dec 2026.
+
+## E8. Code against black box
+
+**Status.** From the analysis record, Rounds 19 and 20. The feasible form of the
+Kreisel–Lacombe–Shoenfield theorem is the deterministic Black-Box Hypothesis
+(Barak and others, Conjecture 5.1; Impagliazzo and others 2017). It fails if SAT is
+easy. **Splicing lemma (derived there, computed):** let $A$ be an extensional
+functional on circuits with $A(C)\ne A(C')$. Let $S_t$ compute $C'(x)$ for $x<t$ and
+$C(x)$ otherwise. Binary search over $t$ finds, with $n+2$ calls to $A$, a point $t$
+with $C(t)\ne C'(t)$.
+
+## E9. Best bridges for unrestricted Boolean code
+
+**Status.** From memory; sources not read in full. Issue Z-06 verifies the table.
+
+| Bridge | Cost-to-structure lemma | Obstruction | Reach |
+| --- | --- | --- | --- |
+| Gate elimination | fewer than about $3.1n$ gates: constant on a large affine subspace | affine dispersers | linear bounds only (Li, Yang 2022) |
+| Collapse | NP in P/poly: the hierarchy collapses to level 2 | diagonalization at level 2 | fixed polynomials, level 2 and above; relativizes (Karp, Lipton 1980; Kannan 1982) |
+| Easy witnesses | NEXP in P/poly: witnesses have small circuits | a satisfiability algorithm that beats exhaustive search | lemma for all circuits; obstruction only up to ACC (Impagliazzo, Kabanets, Wigderson 2002; Williams 2014; Murray, Williams 2018) |
+| Alternation trading | fast SAT in small space speeds up alternation | hierarchy theorems | time $n^{1.8}$ with small space (Williams 2008) |
+| Proofs as codes | a short resolution refutation is narrow | expansion; Tseitin formulas, the twist again | resolution and relatives (Urquhart 1987; Ben-Sasson, Wigderson 2001) |
+| Stable algorithms | low degree or locality gives stability under small changes of the instance | the overlap gap of random $k$-SAT; blind to linear algebra | average case (Gamarnik 2021; Bresler, Huang 2022) |
+| Theories as codes | a proof in weak arithmetic yields a feasible witness | known hardness | theories near PV; nothing for ZFC (Krajíček, Oliveira 2017; Li, Oliveira 2023) |
+| Formal complexity measures | amortized complexity equals the best formal measure | none yet | amortized models only (Robere, Zuiddam 2022) |
+
+The arithmetic case differs in kind: an arithmetic circuit determines its
+polynomial, a Boolean function has many representations, and testing equality of
+arithmetic codes is easy with randomness. The proofs of VP ≠ VNP of November 2026
+use the asymptotic spectrum, with invariants that exist by Zorn's lemma (analysis
+record, status note of 23 Nov).
+
+## Open questions
+
+- Q1. Is Lemma 4.2 as stated in E2? (T-01)
+- Q2. Is Proposition U in print? (T-05)
+- Q3. Does CPT decide unique-solution systems without an order on the segments? (A-03)
+- Q4. Does CPT decide the CFI query over hypercubes? The open problem. (H, A)
+- Q5. Which open question of Pago 2023 first? (H-04, gate 1)
+- Q6. The table of E2 over $\mathbb{Z}_p$, $\mathbb{Z}_{p^k}$ and finite abelian
+  groups: where do rank logic and Lichter's example over $\mathbb{Z}_{2^i}$ sit? (T-06)
+- Q7. A scaled-down Rice theorem for FPC analysts? (S-03)
+- Q8. Name-parametric polytime terms against CPT. (S-05)
+- Q9. A comparison map between the class of E1 and the Čech obstruction of the
+  presheaf of local solutions. (T-04)
+- Q10. A problem in polynomial time, undefinable in FPC, with no twist? (Z-04)
+
+## Lessons already paid for
+
+- A hypothesis was called new and was in print under another name (the Black-Box
+  Hypothesis). Search under at least three names before any claim.
+- A table listed a solved problem as open against the record's own earlier entry.
+  Check the record before stating a status.
+- An inference about what a refutation would contradict did not follow. State what
+  the assumptions exclude, not what they suggest.
+- A guessed DOI resolved to another paper. Every identifier is resolved and its
+  title compared before it is used.
