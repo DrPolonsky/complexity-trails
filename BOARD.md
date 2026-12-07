@@ -78,7 +78,7 @@ audits of Z-01, A-01, H-01 and L-01.
 | S-06 | Novelty search for the splicing lemma | Search terms, sources opened, what each says | Z-01 | open |
 | A-05 | Compare the restatement of A-01 with the preorder algorithm of A-02 | One note: what the two share and where they part | A-01, A-02 | open |
 | H-05 | The strong form of Theorem 75 of Pago 2023 | Whether the form that Lemma 80 needs follows; the proof of Lemma 74 and its appendix read in full | H-01 | handed-in |
-| A-06 | The gap in the proof of Thm 40 of Dawar, Richerby, Rossman 2008, found by the audit of A-01 | The gap stated exactly; a repair or a counterexample; the effect on Theorem 29 of Pago 2023, which rests on that proof | A-01, H-01 | audited-pass (eight defects; corrections in run 58). The repair stays derived |
+| A-06 | The gap in the proof of Thm 40 of Dawar, Richerby, Rossman 2008, found by the audit of A-01 | The gap stated exactly; a repair or a counterexample; the effect on Theorem 29 of Pago 2023, which rests on that proof | A-01, H-01 | audited-pass; corrected in run 58. The repair stays derived; one new remark of the builder on Thm 29 is not audited |
 | L-05 | Read `leanprover/cslib` at the tag that matches our mathlib | What it provides; a recommendation on depending on it | L-01 | open |
 
 ## Calibration block
@@ -180,7 +180,7 @@ Builder, scout, formalizer and auditor runs count. Hand-ins are in `ledger/`.
 | 55 | H-03 | auditor, second audit | | running |
 | 56 | T-03 | auditor (the audit of T-02) | | running |
 | 57 | T-05 | auditor, second audit | | running |
-| 58 | A-06 | builder, second run | | corrections after the passed audit; running |
+| 58 | A-06 | builder, second run | `2026-12-07-A-06-builder-2.md` | eight defects corrected; without the support bound only the sensitivity items of four theorems are lost |
 
 The window reset at 06:40. Runs 37, 42 to 51 were resumed from their saved state at
 06:42.
