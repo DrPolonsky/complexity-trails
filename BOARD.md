@@ -93,7 +93,7 @@ audits of Z-01, A-01, H-01 and L-01.
 | H-06 | Definition 19 of Pago 2023 on the sets that the program of A-07 activates | Which activated sets are CFI-symmetric, with what CFI-support; proof or computation | A-07 ruled proved | handed-in (run 123); audit owed |
 | H-07 | Symmetric bases and Theorems 32 and 33 of Pago 2023 on the same sets | Whether the paper's theorems reach the scheme | H-06 | open |
 | T-09 | The proof of Theorem 3.1 of Gurevich and Shelah (existence of odd meager hypergraphs), checked and written out | The statement; a complete proof with explicit parameters; where the printed proof goes through or not; a sanity computation with explicit examples | T-01 | running (run 131) |
-| A-11 | One self-contained write-up of the hypercube theorem for an expert | Statement, construction with an example, proofs, choicelessness, relation to known work, evidence and its limits, questions; every claim with its status | A-07 ruled | running (run 133) |
+| A-11 | One self-contained write-up of the hypercube theorem for an expert | Statement, construction with an example, proofs, choicelessness, relation to known work, evidence and its limits, questions; every claim with its status | A-07 ruled | handed-in (run 133); audit after A-12 |
 | A-12 | A third, independent referee audit of the scheme and the program, without sight of earlier audits | Correctness, choicelessness, bounds; an own implementation on the relabelled bare graph; a referee's verdict and the places an expert would push | A-07 ruled | running (run 132) |
 | L-07 | The last two Lean statements of L-06: the automorphisms of the hypercube and of the input | Proofs with no statement changed, or the exact remaining goal | L-06 | running (run 134) |
 
@@ -354,7 +354,7 @@ cannot see the meter, and this window had begun at 11:40. Runs 84, 85, 88, 91 an
 | 130 | S-06 | auditor | `2026-12-07-S-06-auditor-1.md` | running |
 | 131 | T-09 | builder | `2026-12-07-T-09-builder-1.md` | running |
 | 132 | A-12 | auditor (referee, blind to earlier audits) | `2026-12-07-A-12-auditor-1.md` | running |
-| 133 | A-11 | builder | `2026-12-07-A-11-builder-1.md` | running |
+| 133 | A-11 | builder | `2026-12-07-A-11-builder-1.md` | derived: about 7800 words, twelve sections, a worked example at dimension 3; no mathematics changed; the gluing lemma written out in more detail than its source; four points listed for the referee, among them whether the theorem transfers to the form of the model used by Pago (not verified). Its audit waits for the referee audit A-12, so that both can be answered in one revision |
 | 134 | L-07 | formalizer | `2026-12-07-L-07-formalizer-1.md` | running |
 | 135 | T-08, T-06 | builder (wording corrections) | `2026-12-07-T-08-builder-2.md` | all listed defects corrected in T-08, T-02 and T-06; no proof step or statement changed; the note headers updated to the audits and the ruling (accepted by the chair) |
 | 136 | S-02, S-01, S-05 | builder (wording corrections; text proposed for E5, E6) | `2026-12-07-S-02-scout-3.md` | every listed defect corrected; one proof step of S-05 spelled out as asked; the replacement text for E5 and E6 written. Check of the diff and of the proposed text running (run 137) |
