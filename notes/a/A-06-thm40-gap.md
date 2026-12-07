@@ -20,19 +20,32 @@ Nothing here is proved in the sense of `ops/PROTOCOL.md`.
   statement of the CFI theorem (TeX line 641), the hypercube homogeneity paragraph and
   the commented draft proof (TeX lines 2025–2130). Full text of those passages.
 - **Pago, PhD thesis**, "Limitations of Choiceless Computation", RWTH Aachen, oral exam
-  12 July 2023. Copy: `sources/pdf/Pago-PhD-thesis-RWTH-diss-logic.rwth-aachen.de.pdf`
-  (from `https://logic.rwth-aachen.de/pub/pago/diss.pdf`; saved by another run; no DOI
-  resolved by me). Read: Section 6.2 (thesis pp. 106–111) in full text through text
-  extraction; Def. 3.0.4 (p. 41).
+  12 July 2023 (title page: author Benedikt Pago; examiners Grädel and Dawar). Copy:
+  `sources/pdf/Pago-PhD-thesis-RWTH-diss-logic.rwth-aachen.de.pdf`, from
+  `https://logic.rwth-aachen.de/pub/pago/diss.pdf` (saved by another run; the A-06 auditor
+  re-downloaded it and found it byte-identical). **Identifier: none found.** No DOI, URN
+  or library record was found after a web search under "Pago 'Limitations of Choiceless
+  Computation' dissertation RWTH Aachen 2023 DOI" and a grep of the thesis text for
+  "doi", "urn:", "18154", "publications.rwth". The RWTH publications server answered a
+  scripted search with a challenge page; not pursued. The group page
+  `logic.rwth-aachen.de/Publications/pago.html.en` lists it as "PhD thesis, RWTH Aachen
+  University, 2023" without a DOI (seen in search results only). So the thesis is cited
+  by title, author, institution, exam date and URL, which falls short of rule 5; the
+  owner may want the library record. Read: Section 6.2 (thesis pp. 106–111) in full text
+  through text extraction; Def. 3.0.4 (p. 41).
 - **GGPP.** Grädel, Grohe, Pago, Pakusa, "A finite-model-theoretic view on propositional
   proof complexity", arXiv 1802.09377 (LMCS 15:1). Copy in `sources/pdf/`. Read: Section
   5.4, statement of Thm 5.7 and the first two paragraphs of its proof, Def. 5.11, Cor. 5.12,
   through text extraction. The class $\mathcal F$ and the structures
   $\mathrm{CFI}[G;p;\lambda]$ were **not** read.
 - **Pago 2024**, "Choiceless computation and symmetry: limitations of definability",
-  arXiv 2401.07147v1 (CSL 2021). Saved as
-  `sources/pdf/Pago-2024-choiceless-computation-symmetry-limitations-arXiv2401.07147.pdf`.
-  Read: only the passages found by search (text lines 227, 254–262).
+  arXiv 2401.07147v1 (CSL 2021). Reference copy:
+  `sources/pdf/Pago-2021-choiceless-computation-symmetry-limitations-arXiv2401.07147v1.pdf`
+  (saved 01:50 by another run). **Duplicate:** the file I saved at 01:58,
+  `sources/pdf/Pago-2024-choiceless-computation-symmetry-limitations-arXiv2401.07147.pdf`,
+  is byte-identical to it (`cmp`, 818415 bytes each). The duplicate is left in place, for
+  the chair or a scout to remove. Read: only the passages found by search (text lines
+  227, 254–262).
 
 ## 1. The statements (journal text)
 
@@ -44,8 +57,14 @@ $I$; supports are taken for a group acting on $I$ (Section 7, p. 43).
   pointwise fixes $x$. $\sigma(x)$ is the least size of a support.
 - **Active elements, $\mathrm{Active}^+$ (p. 43, before Cor. 21).** $\mathrm{Active}^+(I)$ is
   the set $\mathrm{Active}(I)$ of active objects of the run, together with the numbers up to
-  $\max(\|I\|^p,\|I\|^q)$. (Active objects: Def. 5, p. 37; not re-read here; per A-01 they
-  are the objects in the transitive closure of a critical object.)
+  $\max(\|I\|^p,\|I\|^q)$. **Active objects (p. 37, the paragraph before Def. 5; read in
+  the second run, text extraction):** an object of $\mathrm{HF}(I\cup N)$ is *critical* at a
+  stage if it is true or false, is in the range of a dynamic function, or is part of a
+  tuple that some dynamic function maps to a value other than $\emptyset$. An object is
+  *active* at a stage if it is in the transitive closure of a critical object.
+  $\mathrm{Active}(I)$ is the substructure of $\mathrm{HF}(I\cup N)$ of the objects that
+  become active in the run; it is closed under the automorphisms of $I$. Term values that
+  are computed but never stored are not critical, hence need not be active.
 - **Cor. 21 (p. 43).** For a program $\bar\Pi=(\Pi,p,q)$ there is an IFP+C formula
   $\varphi$ with $\mathrm{Active}^+(I)\models\varphi$ iff $\bar\Pi$ accepts $I$.
 - **Cor. 31 (p. 45).** $\bar\Pi$ a $\widetilde{\mathrm{CPT}}(\mathrm{Card})$ program activating
@@ -55,6 +74,11 @@ $I$; supports are taken for a group acting on $I$ (Section 7, p. 43).
 - **Transitively $k$-supported part (p. 45).** $\bar I_k$: all $x\in\mathrm{HF}(I)$ such that
   every element of $\mathrm{TC}(x)$ has a support of size $\le k$; also the structure of
   vocabulary $\langle\sigma,\in,\emptyset\rangle$ on it.
+- **Type (p. 46, the sentence before Def. 32).** "the $C^m$-type of a tuple $\bar a$ in a
+  structure $I$ is the collection of $C^m$ formulae that are true in $(I,\bar a)$". So the
+  entries of $\bar a$ are constants of an expanded structure; the $m$ variables are all
+  free to be quantified. Call this the *constant reading*. The *free-variable reading*
+  (formulas $\varphi(x_1,\dots,x_\ell)$ with at most $m$ variables in all) is coarser.
 - **Def. 32 (p. 46).** $I$ is $C^m$-homogeneous if any two tuples $\bar a,\bar b$ with the same
   $C^m$-type are mapped onto each other by an automorphism. Tuples of every length.
 - **Homogeneity remark (p. 46).** "every ordered CFI graph $\mathfrak G^0$ or $\mathfrak G^1$
@@ -101,8 +125,30 @@ text; the auditor's reading of A-01 is right on both.
   defines it inside $\bar I_k$. The paper has no lemma for this step. The conclusion of
   (d) is about the two runs; proving it requires showing that the runs correspond, which
   is what the theorem is to prove. As printed, the step does not follow.
-- Not merely exposition: a lemma is missing. It is of a routine kind (Section 3e gives
-  one, derived), but it is not in the paper.
+- **The authors' route (sourced, p. 43, the sentence before Cor. 21).** "In fact, $\varphi$
+  does not need access to the whole of $\mathrm{HF}(I\cup N)$ but only needs the elements of
+  $\mathrm{Active}(I)$ along with the numbers up to the greater of $\|I\|^p$ and $\|I\|^q$"
+  (short quotation). Read with Cor. 31 ($\mathrm{Active}(I)\subseteq\bar I_k$ on both inputs),
+  this says what was meant: evaluate the formula $\varphi$ of Thm 20 on $\bar I_k$ and
+  $\bar J_k$, and transfer its value by Thm 33. So the paper does point to the route; it
+  does not carry it out. (The first run said "nothing in the paper defines it"; that is
+  true of $\mathrm{Active}(I)$, but it missed this sentence.)
+- **What a careful reader must add (derived).**
+  (i) The formula $\varphi$ of Thm 20 gives the right answer on every transitive $U$ with
+  $\mathrm{Active}^+(I)\subseteq U\subseteq\mathrm{HF}(I\cup N)$, not only on
+  $\mathrm{HF}(I\cup N)$ and $\mathrm{Active}^+(I)$. Routine from the proof of Thm 20, if
+  that proof locates each term value as an object (I have not read it; the A-06 auditor
+  read it and calls this routine).
+  (ii) Term values that are computed but never stored also lie in $U=\bar I_{k'}$. They
+  are not active (p. 37), so Cor. 31 does not cover them. This needs a short lemma
+  (Lemma S, §3d): supports grow by a factor that depends only on the program. Not in the
+  paper.
+  (iii) $\varphi$ uses a bounded number of variables, so $C^m$-equivalence with $m$ large
+  enough decides it. Standard.
+- **Verdict on G1.** Not merely exposition: the inference as printed is invalid, and
+  item (ii) is a lemma the paper does not state. It is routine in kind: (i) and (iii) are
+  routine, and (ii) is a short induction on terms. The bridge of §3e writes the three
+  items as one lemma (derived; its step 2 is item (i) and is not written out).
 
 **G2. Homogeneity (a false claim used as a hypothesis).**
 - Needed: Thm 33 needs $I=\mathfrak G^0\sqcup N$ and $J=\mathfrak G^1\sqcup N$ to be
@@ -138,7 +184,7 @@ preordered $\mathfrak G^T$ the pairs $(e^0,f^0)$ and $(e^1,f^0)$ lie in differen
 of $\mathrm{Aut}(\mathfrak G^T)$.
 
 *Proof (derived; rests on $\mathrm{Aut}(\mathfrak G^T)=\{\rho_F:F\in\ker\partial\}$, which the
-paper states on p. 7 without proof and the A-01 auditor confirmed by computation).* A flip
+paper states on journal p. 34 without proof and the A-01 auditor confirmed by computation).* A flip
 $\rho_F$ maps $(e^0,f^0)$ to $(e^1,f^0)$ iff $e\in F$, $f\notin F$. An element of
 $\ker\partial$ (an even subgraph) meets every cut evenly, so $|F\cap\{e,f\}|$ is even.
 Hence no such $F$. $\square$
@@ -219,8 +265,8 @@ $\le\ell$, for every $M\ge\max(4,\,4\ell+\tfrac52s+1)$.
    For $\bar b$ the left side changes by $\langle d,1_{\delta(P)}\rangle=1$. So exactly one
    of $\psi_P(\bar a),\psi_P(\bar b)$ holds: contradiction. $\square$
 
-Gaps named: step 4 uses the description of $\mathrm{Aut}(\mathfrak G^T)$ from DRR p. 7
-(stated without proof there). The variable count in step 6 is not optimised and not
+Gaps named: step 4 uses the description of $\mathrm{Aut}(\mathfrak G^T)$ from DRR journal
+p. 34 (stated without proof there). The variable count in step 6 is not optimised and not
 checked by a second reader.
 
 For a 3-regular family with edge expansion $h>0$ ($|\delta(P)|\ge h|P|$ for
@@ -236,6 +282,25 @@ the $M$-pebble bijective game, and $C^M$-types of tuples of length $\le M$ on fi
 structures are isolated by single $C^M$ formulas (the paper's citation [11]). Needed
 because homogeneity is upward closed in the level but not downward: Pago assumes
 $C^{\mathrm{tw}_n}$-homogeneity, and $\mathrm{tw}_n$ need not equal $mk$.
+
+**Which reading of "type" (added after the audit, derived).** This section, Lemma 38 and
+the game invariant of Thm 33 use the **free-variable reading** (§1): the type of an
+$\ell$-tuple at level $M\ge\ell$ is the set of formulas $\varphi(x_1,\dots,x_\ell)$ with at
+most $M$ variables in all. In that reading, "same type of the $mk$ pebbled atoms" is "a
+winning position of the $M$-pebble bijective game", and the invariant survives the
+replacement of a molecule: lifting $k$ pebbles keeps a winning position, and placing $k$
+new ones by the duplicator's bijections gives a winning position again, as long as
+$mk\le M$. In DRR's literal **constant reading** (p. 46) the same step loses $k$ levels
+per extension; that is why Lemma 34, "immediate" in the paper, needs about $mk+k$
+variables under that reading (the auditor's observation O1). The two readings compare
+as follows, for an $\ell$-tuple: the constant type at level $L$ determines the
+free-variable type at level $L$; the free-variable type at level $L+\ell$ determines the
+constant type at level $L$ (replace the constants by $\ell$ fresh variables). For
+homogeneity (same type $\Rightarrow$ same orbit) this gives: constant-reading
+homogeneity at level $L$ implies free-variable homogeneity at level $L+\ell$, and
+free-variable homogeneity at level $L$ implies constant-reading homogeneity at level $L$.
+Lemma H counts $\bar x$ among its variables, so it gives free-variable homogeneity
+directly. Consequence for Thm 29: see §4, "the level of the homogeneity hypothesis".
 
 ### 3d. Lemma S: term values stay in a constant multiple of $k$ (derived)
 
@@ -340,8 +405,9 @@ p. 110) gives one.
   bound on the run on $J$, which is not assumed. In DRR this does not arise, because
   Cor. 31 bounds both runs.
 
-**Does the repair cover Thm 29? (derived)** Yes, in the form stated, with a constant that
-depends on the program. Suppose all activated sets on $\mathfrak G^S_n$ have supports
+**Does the repair cover Thm 29? (derived)** Yes, with a constant that depends on the
+program, provided the homogeneity hypothesis is read at the right level (next paragraph; added
+after the audit). Suppose all activated sets on $\mathfrak G^S_n$ have supports
 $\le k=f(n)/(m C_\Pi)$ with $m=\max(w_\Pi,3)$. Then $k'=C_\Pi k\le f(n)$, so the homogeneity
 hypothesis covers tuples of length $2k'\le2f(n)$; and $mk'\le f(n)\le\mathrm{tw}_n$. With
 $\mathfrak G^S_n\equiv_{C^{\mathrm{tw}_n}}\mathfrak G^{S'}_n$ (Pago's CFI theorem), 3c gives
@@ -353,14 +419,62 @@ p. 41, says non-iteration terms "can only produce sets of constant complexity", 
 the content of Lemma S, without proof). And unordered inputs: Lemma S and the bridge use
 only $\Gamma=\mathrm{Aut}(I)$, so the order plays no role.
 
-**If the repair failed.** Thm 31 (and Thm 1, its informal form) uses Thm 29 for item 3
-only: "the CFI-symmetric h.f. set with large support" has support $\Omega(f(n))$ (TeX line
-1115), which gives sensitivity $\Omega(f/g)$. Items 1, 2 and 4 come from Thm 21 applied to the
-activated set and do not use Thm 29. Without Thm 29, item 3 would be a hypothesis, and the
-hypercube lower bound (Thm 67 with Thm 2) would show only that super-symmetric,
-CFI-symmetric programs cannot use a set of large support, not that they cannot decide
-the query. Thm 32, 33 (symmetric basis versions) depend on Thm 29 in the same way (read
-only in the H-01 sheet).
+**The level of the homogeneity hypothesis (added after the audit, derived, not
+audited).** Pago defines the type with constants (TeX line 1083: "the collection of all
+$C^{\mathrm{tw}_n}$-formulas that are true in $(\mathfrak G^S_n,\bar a)$"), so Thm 29
+assumes constant-reading homogeneity at level $\mathrm{tw}_n$. The route of 3c needs
+free-variable homogeneity at a level $M$ no higher than the equivalence level, and the
+CFI theorem gives equivalence only at level $\mathrm{tw}_n$. By the comparison in 3c,
+the hypothesis yields free-variable homogeneity for $2k'$-tuples only at level
+$\mathrm{tw}_n+2k'$. The two levels miss by $2k'$. Shrinking $k'$ does not remove the miss,
+because both levels are fixed: one by the hypothesis, one by the CFI theorem. So the
+repair covers Thm 29 when its hypothesis holds in the free-variable reading at level
+$\mathrm{tw}_n$, or in the constant reading at level $\mathrm{tw}_n-2f(n)$. Taken literally, at
+level $\mathrm{tw}_n$ with constants, a gap of $2k'\le2f(n)$ levels remains. For the
+hypercubes this needs Pago's homogeneity proof (Lemma 63, cops-and-robber transfer) to
+work at a slightly lower level. It plausibly does, since that transfer has slack, but this
+is not checked. What would refute this point: a proof of Thm 33 that runs with
+constant-reading types at the equivalence level.
+
+**If the repair failed: which results of Pago 2023 lose what (corrected after the audit;
+read in the TeX source, lines 478–512, 1099–1160, 2145–2262).** The support lower bound
+Thm 29 is cited once, in the proof of Thm 31 (TeX line 1115, the only `\ref` to it apart
+from the motivating remark at line 857). It enters through $\mu_n$, "the CFI-symmetric h.f.
+set with large support", whose support it bounds below.
+- **Thm 31** (detailed main theorem, five items).
+  - Item 3 (sensitivity $\Omega(f/g)$): uses Thm 29. Lost.
+  - Items 1, 2 (gates, orbit): from Thm 21 and the polynomial bounds of CPT. Not lost.
+  - Item 4 (restricted fan-in dimension): from Thm 21 and Lemma `XOR_maxOrbBound`. Not lost.
+  - Item 5 (unrestricted fan-in dimension). Super-symmetric branch: Lemma
+    `XOR_maxOrbBoundSuperSymmetric`, no use of Thm 29; not lost. Second branch (few
+    components after removing $f(n)/g(n)$ edges): the proof applies it to
+    $\sup_{\mathrm{CFI}}(\mu_n)$ through Cor. `XOR_relationOrbitSizesEdgeFlips`. The size
+    $f/g$ is the lower bound that Thm 29 supplies, but the hypothesis is about removing
+    a given number of edges, and the proof does not say how a lower bound on
+    $|\sup_{\mathrm{CFI}}(\mu_n)|$ meets it. Dependence on Thm 29: **not assessed**.
+- **Thm 1** (informal main theorem). It assumes super-symmetry. Item 3 (sensitivity
+  $\Omega(\mathrm{tw}_n)$) comes from Thm 31 item 3: lost. Item 4 (fan-in dimension) is Thm 31
+  item 5 in its super-symmetric branch: not lost. Items 1, 2: not lost.
+- **Thm 33** (symmetric-basis version, TeX line 1142; proof omitted, "in the same way as"
+  Thm 31). Item 3 (sensitivity $\Omega(f/(g\log|\mathfrak G^S_n|))$): lost. Item 4 (fan-in
+  dimension, under "super-symmetric or few components"): as Thm 31 item 5. Items 1, 2:
+  not lost.
+- **Thm 67** (hypercubes, Thm 31 instantiated). Item 3 (sensitivity
+  $\Omega(2^n/n^{1.5})$): lost. Item 4 (unrestricted fan-in $O(n)$): Thm 31 item 5,
+  super-symmetric branch, since Thm 67 assumes super-symmetry: not lost. Items 1, 2: not
+  lost.
+- **The hypercube conclusion.** TeX line 2243: the circuits of Thm `XOR2_symmetricCircuitsDoNotCompute`
+  "do not satisfy Property 3 from Theorem 31 and are therefore ruled out". That step uses
+  item 3, so it is lost: without Thm 29 the circuit lower bound would no longer exclude a
+  super- and CFI-symmetric program; it would only exclude one whose CFI-symmetric set has
+  large support.
+- **Do not use Thm 29:** Thm 21 (`XOR_mainCircuitTheorem`); **Thm 32**
+  (`XOR_generalCircuitTheorem`, TeX line 1125: a translation theorem for any CPT-definable
+  $\mu_n$, with no support hypothesis); Thm 2 (`mainLowerBound`), Thm
+  `XOR2_symmetricCircuitsDoNotCompute` and its corollary (pure circuit statements).
+
+The first run listed Thm 32 among the losses and omitted item 5 of Thm 31; both are
+corrected here (audit defects D1, D2).
 
 ## 5. Is the gap known?
 
@@ -403,13 +517,17 @@ Findings.
 | Repaired Thm 40, Cor. 41 | derived, conditional on the four items above |
 | Pago Thm 29: statement | sourced (TeX lines 1076–1085) |
 | Thm 29 inherits G1, G3; not G2 | derived |
-| Repair covers Thm 29 | derived, conditional as above, plus re-reading for BGS-logic |
+| Repair covers Thm 29 | derived, conditional as above, plus re-reading for BGS-logic, plus the level of the homogeneity hypothesis (§4, added after the audit, not audited) |
+| What Pago 2023 loses if Thm 29 fails | derived (reading of the TeX source); corrected after the audit (D1, D2) |
 | Expanders: linear treewidth | memory, not verified |
 
 ## 7. Not verified
 
-- DRR Thm 20 and its proof (p. 42), and Def. 5 (p. 37): not read in this run. The bridge
-  does not use them but its step 2 imitates the translation of Thm 20.
+- DRR Thm 20 and its proof (p. 42): not read by me (the A-06 auditor read it). The bridge
+  does not use it, but its step 2 imitates the translation of Thm 20. The definition of
+  active objects (p. 37, the paragraph before Def. 5) was read in the second run.
+- Thm 31 item 5, second branch: its dependence on Thm 29 is not assessed (§4).
+- The level point for Thm 29 (§4): derived after the audit, not audited.
 - Step 2 of the bridge: the simulating sentences are described, not written.
 - The composition lemma behind "G2 for all $n$".
 - The equivalence of folklore 2-WL with $C^3$ (used to read the computation).
@@ -417,3 +535,59 @@ Findings.
 - Pago's Lemma 63 and the hypercube homogeneity.
 - CFI 1992: the text extraction of the copy in `sources/pdf/` gave no usable hits; the CFI
   theorem is used only as stated in Pago 2023 and DRR p. 48.
+
+## 8. Audited remarks
+
+From the audit `ledger/2026-12-07-A-06-auditor-1.md` (verdict pass, defects D1–D8).
+Statuses change only on the chair's ruling; this section records what the audit found.
+- **Both defects of the published proof confirmed.** G1: step (d) of the proof of Thm 40
+  (journal p. 48) does not follow from Thm 33. It is a missing lemma of a routine kind, and
+  the intended route can be read from p. 43. G2: the p. 46 homogeneity remark is false for
+  pairs, and the proof uses it as the hypothesis of Thm 33. Closing G2 needs expanders with
+  GGPP Thm 5.7 or Lemma H, which the auditor judges not routine in 2008.
+- **Counterexample reproduced by independent code** (`checks/audit_A-06_independent.py`
+  and its log). That code does not use my script or the cycle-space description:
+  orbits are found by brute force on the gadgets with backtracking; the preorder is a
+  binary relation; types are taken with the tuple entries as constants. Both parities
+  $T=\emptyset$, $T=\{v_0\}$ were run.
+  - $(K_{3,3}-e)^{+2}$, $(Q_3-e)^{+2}$, $(\text{Petersen}-e)^{+2}$: different orbits, same
+    $C^2$- and $C^3$-type.
+  - $(K_4-e)^{+2}$ and $(K_4-e)+(K_{3,3}-e)$: same $C^2$-type, $C^3$ separates.
+  - $C^4$ (folklore 3-WL, `checks/audit_A-06_c4_k33.py`) separates the $K_{3,3}$ pair.
+  - $|\mathrm{Aut}|=2^{|E|-|V|+1}$ on all 10 structures. This confirms DRR's description of
+    $\mathrm{Aut}(\mathfrak G^T)$ (p. 34) on these instances.
+- **Lemma H checked step by step** (steps 1–7): no error found. Its only dependency is the
+  description of $\mathrm{Aut}(\mathfrak G^T)$ (DRR p. 34). The proof holds under both readings
+  of "type".
+- **The rest of the repair stays derived.** This covers §3c (the level change; the audit's
+  verdict is "unclear" because of the type reading, treated in §3c and §4 since), Lemma S
+  (a sketch; no error found; the list of constructors is second-hand), the bridge, the
+  repaired Thm 40, and the cover of Thm 29.
+  - **Where it could fail:** step 2 of the bridge. It needs a $C^{w}$ sentence, with $w$
+    independent of $|N|$, that simulates the run inside a transitive $U$, detects a
+    missing term value, and counts active objects for the bound $q$. The auditor sees
+    no conceptual obstacle.
+- **On Pago:** G3 was confirmed in the thesis, p. 110; Thm 29 avoids G2 and inherits G1.
+  The list of what would be lost was wrong; it is corrected in §4.
+
+## 9. Changes after the audit
+
+- D1. §4: Thm 32 removed from the list of results that depend on Thm 29. It is a
+  translation theorem with no support hypothesis (TeX line 1125).
+- D2. §4: the list is redone item by item for Thms 1, 31, 33, 67 and the hypercube
+  conclusion. Thm 31 item 5 is added: its super-symmetric branch does not use Thm 29; for
+  its second branch the dependence is not assessed.
+- D3. §2, G1: the p. 43 sentence before Cor. 21 is added, with the three items a careful
+  reader must add and the verdict "routine in kind; item (ii) is a lemma the paper does
+  not state".
+- D4. §3a, §3b: "DRR p. 7" corrected to journal p. 34.
+- D5. §1: DRR's definition of type (p. 46, constants) recorded. §3c: the free-variable
+  reading fixed for the repair, and the two readings compared. §4: the consequence for
+  the level of Pago's hypothesis added (derived, not audited).
+- D6. §0: no DOI or library record found for the thesis; the search is recorded.
+- D7. §0: the duplicate is named
+  (`sources/pdf/Pago-2024-choiceless-computation-symmetry-limitations-arXiv2401.07147.pdf`,
+  saved by me, byte-identical to the earlier `...Pago-2021-...arXiv2401.07147v1.pdf`). Not
+  deleted.
+- D8. §1: active objects are defined in the paragraph before Def. 5 on p. 37, not in
+  Def. 5. That paragraph has now been read, and its content is recorded.
