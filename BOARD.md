@@ -78,7 +78,7 @@ audits of Z-01, A-01, H-01 and L-01.
 | S-06 | Novelty search for the splicing lemma | Search terms, sources opened, what each says | Z-01 | open |
 | A-05 | Compare the restatement of A-01 with the preorder algorithm of A-02 | One note: what the two share and where they part | A-01, A-02 | open |
 | H-05 | The strong form of Theorem 75 of Pago 2023 | Whether the form that Lemma 80 needs follows; the proof of Lemma 74 and its appendix read in full | H-01 | running |
-| A-06 | The gap in the proof of Thm 40 of Dawar, Richerby, Rossman 2008, found by the audit of A-01 | The gap stated exactly; a repair or a counterexample; the effect on Theorem 29 of Pago 2023, which rests on that proof | A-01, H-01 | running |
+| A-06 | The gap in the proof of Thm 40 of Dawar, Richerby, Rossman 2008, found by the audit of A-01 | The gap stated exactly; a repair or a counterexample; the effect on Theorem 29 of Pago 2023, which rests on that proof | A-01, H-01 | handed-in |
 | L-05 | Read `leanprover/cslib` at the tag that matches our mathlib | What it provides; a recommendation on depending on it | L-01 | open |
 
 ## Calibration block
@@ -138,7 +138,7 @@ Builder, scout, formalizer and auditor runs count. Hand-ins are in `ledger/`.
 | 24 | A-04 | builder | | running |
 | 25 | S-01 | auditor | `2026-12-07-S-01-auditor-1.md` | fail: the written proof of one identity is wrong (the identity is true); one correction to the record is false; most propositions can count as proved |
 | 26 | S-02 | auditor | `2026-12-07-S-02-auditor-1.md` | fail: lemmas and propositions hold; one statement too wide, one claim not in its source; seven corrections to E5 stand |
-| 27 | A-06 | builder | | running |
+| 27 | A-06 | builder | `2026-12-07-A-06-builder-1.md` | derived: the gap is real; a computed counterexample for pairs; a repair sketch; audit pending |
 | 28 | T-04 | auditor | | running |
 | 29 | T-05 | auditor | | running |
 | 30 | S-05 | auditor | | running |
@@ -153,6 +153,7 @@ Builder, scout, formalizer and auditor runs count. Hand-ins are in `ledger/`.
 | 39 | H-03 | auditor | | running |
 | 40 | S-02 | scout, second run | | rework after the failed audit; running |
 | 41 | S-01 | builder, second run | | rework after the failed audit; running |
+| 42 | A-06 | auditor | | running |
 
 Runs 7 to 10, 12 to 14 were cut off by the five-hour usage window at about 01:12 and
 resumed from their saved state at 01:42.
