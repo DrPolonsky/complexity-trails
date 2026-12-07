@@ -1,0 +1,31 @@
+# B-037: the Karp–Lipton collapse, and Kannan's fixed-polynomial bound
+
+Entered in Z-06, run 2 (`notes/z/Z-06-unrestricted-bridges.md`, row 2). Numbers are those
+of the journal text, *L'Enseignement Mathématique* 28 (1982); printed pages. Kannan's part
+was read only in lecture notes.
+
+| Field | Content |
+| --- | --- |
+| Setting | Non-uniform circuit size of languages in the polynomial hierarchy; NP-complete problems (SAT) on the hypothesis side |
+| Code class and cost | Hypothesis side: non-uniform circuits (equivalently, polynomial-time machines with advice $h(n)$, $\lvert h(n)\rvert\le k+n^k$) deciding an NP-complete set; cost: size, polynomial. Obstruction side: circuits of size $n^k$ for a fixed $k$ |
+| Extension | A language. Decision |
+| Invariance or regularity | None. The proof uses the self-reducibility of the complete sets $A_3$ (a recursive definition by the first quantifier, printed p. 205) |
+| Cost-to-structure lemma | **Theorem 6.1** (printed p. 204): if $\mathrm{NP}\subseteq\mathrm{P/poly}$ then $\Sigma^p_2=\bigcup_{i\ge1}\Sigma^p_i$. **Lemma 6.2** (p. 204, proof p. 205): if $\mathrm{NP}\subseteq\mathrm{P/poly}$ then $\bigcup_i\Sigma^p_i\subseteq\mathrm{P/poly}$, by induction on $i$ through the complete sets $E_i,A_i$. Proof of Theorem 6.1 (pp. 205–206): $A_3=S:h$ with $S\in\mathrm{P}$; with $f_w(x)=1\iff wx\in S$, membership of $y$ in $A_3$ is $\exists w\,\forall z\,[f_w(y)=1\wedge f_w(z)=R(z,f_w(z'),f_w(z''))]$, with $\lvert w\rvert\le k+\lvert y\rvert^k$, $\lvert z\rvert=\lvert y\rvert$; hence $A_3\in\Sigma^p_2$. Step that uses the cost: the advice is of polynomial length, so the guess $\exists w$ is polynomial. The text (p. 204): "Originally we proved this with $\Sigma^p_2$ replaced by $\Sigma^p_3$. The improvement is due to M. Sipser." |
+| Source of the lemma | Karp, Lipton, *Turing machines that take advice*, L'Enseignement Math. 28 (1982) 191–209, doi 10.5169/seals-52237 (matched, `checks/Z-06_citation_check.log`). Read depth: sections: printed pp. 204–206, as images. The STOC 1980 version (doi 10.1145/800141.804678, matched) not opened |
+| Structure class | $S$: languages with polynomial-size circuits whose correctness on all inputs of a length is checkable by one universal quantifier (a recursive definition). Stated relative to advice strings, so not free of codes. The structure the collapse delivers: $\mathrm{PH}=\Sigma^p_2$ |
+| Obstruction | As read in lecture notes only. Tell 2025, Theorem 3 (p. 1): for every $k$ some $L\in\Sigma_3$ is hard for $\mathrm{SIZE}[n^k]$: the lexicographically first function on $\ell=O(\log n)$ bits with circuit complexity above $n^k$ (it exists by counting), defined by $\exists f\,\forall C\,\forall f'<f\,\exists C'$, the checks over $\{0,1\}^\ell$ done by enumeration. Theorem 2 ([Kan84] there): $L\in\Sigma_2$, by a win–win: if $\mathrm{NP}\not\subset\mathrm{P/poly}$, done; otherwise $\Sigma_2=\Sigma_3$ by Karp–Lipton (Tell, Theorem 4). Not conditional |
+| Source of the obstruction | Kannan, *Circuit-size lower bounds and non-reducibility to sparse sets*, Information and Control 55 (1982) 40–56, doi 10.1016/S0019-9958(82)90382-5 (matched): **not opened** (unreachable from this machine; also MIT-LCS-TM-205, hdl 1721.1/149016). Read only in R. Tell, *Algorithmic approaches to lower bounds*, lecture 3, Fall 2025, https://www.cs.toronto.edu/~roei/2025%20alg%20lbs/lecture%203.pdf (no DOI or arXiv identifier; an exposition), Theorems 2–4 with proofs, pp. 1–2. Tell cites Kannan 1984, not 1982; unresolved |
+| Resulting bound | For each fixed $k$, $\Sigma^p_2\not\subseteq\mathrm{SIZE}[n^k]$ (Tell, Theorem 2; attributed to Kannan). Kannan's exact statement ($\Sigma_2$ or $\Sigma_2\cap\Pi_2$) not read |
+| Known upper bound | Not applicable |
+| Status in the literature | Proved in print |
+| Status in the project | Lemma: sourced (Karp–Lipton 1982, Theorem 6.1, Lemma 6.2, read in full text). Obstruction and bound: read in an exposition only; not sourced in the sense of `ops/PROTOCOL.md` |
+| Oracle test | Reading: relativization in the standard sense, all classes and circuits given an oracle $A$. Lemma: survives (derived, not audited; no source read says so): Lemma 6.2 and the proof of Theorem 6.1 use only complete sets for the levels of the hierarchy, padding and the recursive definition, all of which have relativized forms. Obstruction: survives (derived): counting hard functions and the win–win hold for oracle circuits. The step not checked in a source: the relativized complete sets |
+| Natural-proofs test | Not applicable to the lemma, because $S$ is a property of classes, not of one truth table. For the obstruction: the hard function is found by brute force over truth tables of $\ell=O(\log n)$ bits; whether this is "natural" in the charter's sense was not determined |
+| Unique-witness test | (a) The extension is a language; its witnesses (assignments, advice strings) are not fixed in number. (b) The obstruction is a single hard function per input length, defined by a diagonal (lexicographically first) choice; it lives in the family. (c) Not determined |
+| Cost-sensitivity test | $b(n)=n^k$ for each fixed $k$. Not a no-go: every language has circuits of size $O(2^n/n)$ (from memory). The bound does not grow beyond fixed polynomials: no single $\Sigma^p_2$ language is shown outside P/poly |
+| Reach | Fixed-polynomial bounds at level 2 and above. Nothing superpolynomial. Relativizes (derived), so it cannot alone separate classes that some oracle collapses |
+| Codes for the synthesis | Structure: collapse under small advice (self-reducibility). Obstruction: counting plus diagonal choice, through a win–win. Cluster: diagonalization (T2) |
+| Lean statement | Not attempted |
+| Unverified steps | Kannan 1982 not opened; the attribution year (1982 or 1984). Whether STOC 1980 states level 2. Relativization of both parts: derived. Trevisan 2010 (saved by the auditor) not read by me |
+| Sources | Karp–Lipton 1982, `sources/pdf/Karp-Lipton-1982-Turing-machines-that-take-advice-EnseignMath28-e-periodica-doi10.5169-seals-52237.pdf`, printed pp. 204–206 (images). Tell 2025, `sources/pdf/Tell-2025-lecture-notes-algorithmic-lower-bounds-lecture3-Kannan-Karp-Lipton-Toronto-exposition.pdf`, pp. 1–2 |
+| Entered by, audited by | Entered `ledger/2026-12-07-Z-06-scout-2.md`; not audited |

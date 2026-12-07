@@ -14,7 +14,7 @@ TR99-022 (1999); the JACM 2001 numbering was not compared.
 | Structure class | $S_b$: formulas with a refutation of width at most $w(\mathcal F)+O(\sqrt{n\ln b})$. Stated relative to refutations, not free of codes |
 | Obstruction | **Theorem 4.1** (p. 10): for a connected graph $G$ and an odd-weight charge $f$, $w(\tau(G,f)\vdash0)\ge e(G)$, the least number of edges leaving a set of between $\lvert V\rvert/3$ and $2\lvert V\rvert/3$ vertices (Definition 4.2). The invariant: the odd total charge, which makes $\tau(G,f)$ unsatisfiable (Definition 4.1, p. 9); the project's reading: the class of the charge in the cokernel of the boundary map (`STATE.md` E1). Not conditional |
 | Source of the obstruction | The same paper, Theorem 4.1; proof in §6.1, not read |
-| Resulting bound | **Corollary 3.2** (p. 9): $S(\mathcal F)=\exp(\Omega((w(\mathcal F\vdash0)-w(\mathcal F))^2/n))$. **Corollary 4.1** (p. 10, credited to Urquhart 1987): for a 3-regular connected expander, $S(\tau(G,f))=2^{\Omega(\lvert V(G)\rvert)}$ |
+| Resulting bound | **Corollary 3.2** (p. 9): $S(\mathcal F)=\exp(\Omega((w(\mathcal F\vdash0)-w(\mathcal F))^2/n))$. **Corollary 4.1** (p. 10, credited to Urquhart 1987): for a 3-regular connected expander, $S(\tau(G,f))=2^{\Omega(\lvert\tau(G,f)\rvert)}$ (run 1 wrote $\lvert V(G)\rvert$; equivalent for 3-regular graphs, since $\lvert V\rvert\le\lvert\tau(G,f)\rvert\le4\lvert V\rvert$ by Lemma 4.1, but not the source's form) |
 | Known upper bound | Not recorded |
 | Status in the literature | Proved in print |
 | Status in the project | sourced (statements read in full text; the proof of Theorem 4.1 not read) |
@@ -27,4 +27,4 @@ TR99-022 (1999); the JACM 2001 numbering was not compared.
 | Lean statement | Not attempted. Theorem 3.1 (tree-like) is a short induction and looks formalizable |
 | Unverified steps | §6.1 (proof of Theorem 4.1). Urquhart 1987 not opened. The JACM numbering. The count of witnesses for even charge (derived) |
 | Sources | `sources/pdf/Ben-Sasson-Wigderson-1999-short-proofs-are-narrow-ECCC-TR99-022.pdf`, no text layer, pages read as images. Urquhart, J. ACM 34 (1987) 209–219, doi 10.1145/7531.8928 (resolved), not opened |
-| Entered by, audited by | Entered `ledger/2026-12-07-Z-06-scout-1.md`; not audited |
+| Entered by, audited by | Entered `ledger/2026-12-07-Z-06-scout-1.md`; audit `ledger/2026-12-07-Z-06-auditor-1.md` (defect 12); revised `ledger/2026-12-07-Z-06-scout-2.md`; not audited since |

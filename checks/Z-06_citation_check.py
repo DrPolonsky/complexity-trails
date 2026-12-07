@@ -26,6 +26,14 @@ DOIS = [
     ("10.1145/7531.8928", "Hard examples for resolution", "Urquhart", 1987),
     ("10.1073/pnas.2108492118", "overlap gap property", "Gamarnik", 2021),
     ("10.1145/3564246.3585144", "Unprovability of strong complexity lower bounds", "Li", 2023),
+    # Run 2: the six DOIs that run 1 only found by query, now matched; and Find et al.
+    ("10.1109/FOCS52979.2021.00079", "Amortized Circuit Complexity", "Robere", 2022),
+    ("10.1109/FOCS52979.2021.00038", "Random k-SAT for Low Degree Polynomials", "Bresler", 2022),
+    ("10.1145/3188745.3188910", "easy witness lemma for NP and NQP", "Murray", 2018),
+    ("10.1137/18M1195887", "New Easy Witness Lemma", "Murray", 2020),
+    ("10.23638/LMCS-13(1:4)2017", "circuit upper bounds in Cook's theory PV", "Kraj", 2017),
+    ("10.1016/j.jcss.2018.04.005", "limits of gate elimination", "Golovnev", 2018),
+    ("10.1109/FOCS.2016.19", "Better-Than-3n Lower Bound", "Find", 2016),
 ]
 
 ARXIV = [
@@ -35,6 +43,7 @@ ARXIV = [
     ("1605.00263", "Unprovability of circuit upper bounds", "Krajicek", 2016),
     ("2305.15235", "Unprovability of Strong Complexity Lower Bounds", "Li", 2023),
     ("1001.0746", "Alternation-Trading Proofs", "Williams", 2010),
+    ("2404.17775", "Limits of Sequential Local Algorithms on the Random", "Yung", 2024),
 ]
 
 # Crossref bibliographic queries for items whose DOI is not known in advance.
@@ -69,6 +78,8 @@ def datacite_doi(doi):
 
 DATACITE = [
     ("10.4230/LIPIcs.MFCS.2016.46", "limits of gate elimination", "Golovnev", 2016),
+    # Run 2: the journal version of Karp-Lipton at e-periodica (registered at DataCite or Crossref)
+    ("10.5169/seals-52237", "Turing machines that take advice", "Karp", 1982),
 ]
 
 
@@ -111,7 +122,11 @@ def main():
     print("== DOIs (DataCite) ==")
     for doi, tfrag, auth, yr in DATACITE:
         try:
-            t, a, y, c = datacite_doi(doi)
+            try:
+                t, a, y, c = datacite_doi(doi)
+            except Exception:  # noqa: BLE001
+                t, a, y, c = crossref_doi(doi)
+                c = "Crossref: " + c
             ok = (tfrag.lower() in t.lower()) and (auth.lower() in a.lower()) and (int(y) == yr)
         except Exception as e:  # noqa: BLE001
             t, a, y, c, ok = f"ERROR {e}", "", None, "", False
