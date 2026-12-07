@@ -58,7 +58,7 @@ Every hand-in goes to `ledger/` in the format of `ledger/README.md`.
 
 | ID | Issue | The hand-in must contain | Needs | Status |
 | --- | --- | --- | --- | --- |
-| Z-01 | Catalogue setup | The template tested on three bridges: XOR-SAT against FPC, Smale 1987, the splicing lemma | | audited-fail (1); rework running (run 22); defects in `2026-12-07-Z-01-auditor-1.md`, ruling in `2026-12-07-Z-01-chair-1.md` |
+| Z-01 | Catalogue setup | The template tested on three bridges: XOR-SAT against FPC, Smale 1987, the splicing lemma | | audited-fail (1); reworked (run 22) with the template revised by `2026-12-07-Z-01-chair-1.md`; second audit running (run 33) |
 | Z-02 | The symmetry cluster | Entries from Anderson and Dawar 2016 and Dawar and Wilsenach 2020, read in full | Z-01 | open |
 | Z-03 | The hiding cluster | Entries from Ilango 2025, Ilango ECCC TR25-190, Krajíček 2026, Krajíček arXiv 2604.04830, Rudich 1997, Ren, Wang, Zhong 2026; a search for the announced refutation of the scaled-down Rice conjecture | Z-01 | open |
 | Z-04 | The affine exception | Where linear algebra defeats a structural obstruction: FPC, bounded width, resolution, sums of squares, the overlap gap; a test of T8 (Q10) | Z-01 | open |
@@ -133,7 +133,7 @@ Builder, scout, formalizer and auditor runs count. Hand-ins are in `ledger/`.
 | 19 | H-02 | scout | | running |
 | 20 | H-03 | builder | | running |
 | 21 | A-02 | auditor | | running |
-| 22 | Z-01 | scout, second run | | rework after the failed audit, with the template revision; running |
+| 22 | Z-01 | scout, second run | `2026-12-07-Z-01-scout-2.md` | entries reworked, template revised, B-001 in the revised form; second audit pending |
 | 23 | A-01 | scout, second run | | corrections after the passed audit; running |
 | 24 | A-04 | builder | | running |
 | 25 | S-01 | auditor | | running |
@@ -144,6 +144,7 @@ Builder, scout, formalizer and auditor runs count. Hand-ins are in `ledger/`.
 | 30 | S-05 | auditor | | running |
 | 31 | T-01 | auditor, second audit | | running |
 | 32 | L-01 | formalizer, second run | | rework after the failed audit; applies names and licence; running |
+| 33 | Z-01 | auditor, second audit | | running |
 
 Runs 7 to 10, 12 to 14 were cut off by the five-hour usage window at about 01:12 and
 resumed from their saved state at 01:42.
