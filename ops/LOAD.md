@@ -92,12 +92,12 @@ number here.
 - The weekly figure at this reading was not given.
 
 
-### Reading of 7 Dec 2026, about 18:15 EST (the owner's `/usage`)
+### Reading of 7 Dec 2026, about 17:14 EST (the owner's `/usage`)
 
 - Five-hour window (began 16:40, resets 21:39): 58 percent used. Week, all models: 81
   percent. Week, the chair's model: 58 percent. The owner will reset the weekly figures
   when the limit is reached.
-- In this window: 23 runs started or resumed, the chair included. **Measured: about 2.5
+- In this window, in its first 35 minutes: 23 runs started or resumed, the chair included. **Measured: about 2.5
   percent of a window per run.** The chair holds new dispatches at about 38 runs in a
   window (97 percent by this rate) and checkpoints there.
 - Share by role over the last day, as the meter gives it: auditors 36 percent, builders

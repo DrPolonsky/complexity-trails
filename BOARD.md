@@ -151,11 +151,11 @@ The first four runs are T-01, H-01, A-01 and Z-01.
 - **Sources from the owner, 7 Dec, 15:45 and 16:15.** Ten files; listed in
   `sources/README.md`. The J. Algebra file is Pálfy 1982, not Babai, Cameron, Pálfy
   1982; H-09 decides whether it serves.
-- **Ruling on A-07, 7 Dec, about 19:00.** The Theorem of the choiceless program is
+- **Ruling on A-07, 7 Dec, 17:19.** The Theorem of the choiceless program is
   proved: `ledger/2026-12-07-A-07-chair-1.md`. With it Theorem A of A-10 is proved. This
   answers Q4 of `STATE.md` for hypercubes of dimension at least 3. Nothing leaves the
   repository without the owner.
-- **Ruling on Proposition U, 7 Dec, about 17:25.** After the audit of T-07 the
+- **Ruling on Proposition U, 7 Dec, 16:58.** After the audit of T-07 the
   proposition holds for fixed-point logic with counting (inflationary or monotone least
   fixed points, number ranges fixed by the size) on the same footing as for
   $C^\omega_{\infty\omega}$. Both forms rest on two things only: Theorem 3.1 of Gurevich
