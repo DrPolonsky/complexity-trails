@@ -1,0 +1,24 @@
+Part A: DW20 Section 7.2, independent counts
+  gadget subgraphs from the text: S -> 4 (p. 20: 4), T -> 2 (p. 20: 2)
+  Lemma 26, P_m - Q_m = 4^m, m = 1..12: True
+  K4: |V|=4 |E|=6 mu(X)=23680 mu(X~)=23552 (same for every special vertex) uniform=5248,5120 expected=5248,5120 Lemma22=True uniform-formula=True |diff|=2^(3m+1)=True bitmask=23680,23552 agree=True scout-log-agrees=True
+  K33: |V|=6 |E|=9 mu(X)=2093056 mu(X~)=2094080 (same for every special vertex) uniform=372736,373760 expected=372736,373760 Lemma22=True uniform-formula=True |diff|=2^(3m+1)=True scout-log-agrees=True
+  prism: |V|=6 |E|=9 mu(X)=2174976 mu(X~)=2176000 (same for every special vertex) uniform=372736,373760 expected=372736,373760 Lemma22=True uniform-formula=True |diff|=2^(3m+1)=True scout-log-agrees=True
+  cube: |V|=8 |E|=12 mu(X)=191242240 mu(X~)=191234048 (same for every special vertex) uniform=26877952,26869760 expected=26877952,26869760 Lemma22=True uniform-formula=True |diff|=2^(3m+1)=True
+  Petersen: |V|=10 |E|=15 mu(X)=16531062784 mu(X~)=16531128320 (same for every special vertex) uniform=1934884864,1934950400 expected=1934884864,1934950400 Lemma22=True uniform-formula=True |diff|=2^(3m+1)=True scout-log-agrees=True
+Part B: DW20 Theorem 14 read with '<=' (p. 15)
+  B1 scout's circuit: n=12 k=3 rigid=True ORB=220 binom(n,k)=220 hypotheses (non-strict) hold=True strict hypothesis ORB<binom=False min support of probe gate=3 conclusion 'support < k' holds=False
+  B2 with diagonal inputs: n=12 k=3 rigid=True ORB=220 binom(n,k)=220 hypotheses (non-strict) hold=True strict hypothesis ORB<binom=False min support of probe gate=3 conclusion 'support < k' holds=False
+  B3 OR of x_ii: n=9 k=1 rigid=True ORB=9 binom(n,k)=9 hypotheses (non-strict) hold=True strict hypothesis ORB<binom=False min support of probe gate=1 conclusion 'support < k' holds=False
+Part C: DW20 Theorem 10 (p. 10)
+  C1 Le Verrier recurrence = determinant (exact elimination) on 56/56 random matrices, n = 1..7
+  C2 n=2: gates=19 rigid=True simultaneous row-column permutations extend=True transposition extends=True
+  C2 n=3: gates=84 rigid=True simultaneous row-column permutations extend=True transposition extends=False
+  C2 n=4: gates=258 rigid=True simultaneous row-column permutations extend=True transposition extends=False
+Part D: AD Definition 5 (p. 528) against Proposition 1
+  rigid in the sense of Definition 5 as printed: True; rigid in the sense of v1 Definition 8 (equal children suffice): False; automorphisms induced by the identity: 2
+Part E: small claims
+  AD Thm 4 threshold exponent at eps=2/3: 96/eps^2 = 216 (entry: 216); v1 56/eps^2 = 126
+  proper 3-colourings of the one-vertex graph: 3 (a multiple of 6: False)
+  random graphs with at least one edge whose count is not a multiple of 6: 0
+ALL: A=True B(non-strict reading of Thm 14 fails)=True C(Le Verrier ok; transposition fails for n>=3)=True D(Def. 5 admits two automorphisms)=True E=True
