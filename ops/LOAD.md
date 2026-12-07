@@ -30,14 +30,30 @@ The chair cannot read the usage meter. After the first four runs the owner reads
 (`/usage`) and fills in:
 
 ```
-runs_done:
-allowance_used_percent:
-percent_per_run:
+runs_done: 4 (T-01, H-01, A-01, Z-01), each 10 to 12 minutes of clock time
+allowance_used_percent: not separable from one reading; see below
+percent_per_run: not measured; about 0.4 by the planning figure scaled to 11-minute runs, unverified
 ```
 
 The chair then recomputes the run budget of the profile as
 (share of the allowance for this block) / percent_per_run, and writes the new
 number here.
+
+### Reading of 7 Dec 2026, about 01:03 EST (the owner's `/usage`)
+
+- Week, all models: 29 percent used. Week, the chair's model: 37 percent. Both reset
+  on 13 Dec at 09:00. Five-hour window: 78 percent used, reset at 01:40. No usage
+  credits beyond the window.
+- These figures include other sessions of the week. No reading was taken before the
+  block, so the share of this block cannot be separated from one reading.
+- This session at the reading: estimated cost 29.96 USD, of which the chair 9.25,
+  the role agents 20.55, searches 0.16. That covers the chair's setup, the four
+  calibration runs, and the first five minutes of the eleven agents of wave 2.
+- A second reading gives the figure per run: the difference of the weekly figures,
+  divided by the runs finished in between.
+- **Run budget of the block: unchanged at 60**, until a second reading. The limit
+  that binds on this night is the five-hour window, not the weekly allowance. The
+  chair holds new dispatches until the window resets and paces waves around it.
 
 ## Teams with their own chair
 
