@@ -1,0 +1,2 @@
+n=8 par=0 accept=True correct=True 52.0s
+GROWTH n=8 N=34816 |built|=643259 |tc|=1299515 sum|x|=3066961 max|x|=1024 |tc|/N=37.33
