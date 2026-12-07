@@ -4,7 +4,8 @@ Builder run 1 of 7 Dec 2026 (about 16:58 to 17:20). Audited:
 `ledger/2026-12-07-T-08-auditor-1.md` (run 122, pass, five minor defects of wording).
 The chair ruled Lemma A, item 6.1 of T-02, proved (`ledger/2026-12-07-T-02-chair-1.md`).
 Builder run 2 of 7 Dec 2026 corrected the wording after the audit. It changed no proof
-step and no statement. Its changes are listed in §12 and are not audited.
+step and no statement. Its changes are listed in §12 and are not audited. T-09
+builder run 2 updated one status row after the T-09 audit (§13).
 
 **Marks.** As in `notes/t/T-02-proposition-U.md`.
 - [proved here]: a complete proof is in this note.
@@ -465,7 +466,7 @@ second T-01 audit, defect 1, gives a translation that removes them). "$k$-meager
 | Claim 4.1, Claim 4.2 | 559, 560 | §4 | proved here (4.1 in a stronger form) |
 | Theorem 1.1 | 550 | replaced by Proposition 6.1 | not used |
 | Lemma 4.1 (rigidity) | 559 | not used; Fact 4.2 is its core step | not used |
-| Theorem 3.1 (existence of odd $l$-meager hypergraphs) | 556 | not used by Lemma A; used by Proposition U (T-02 6.2) | sourced, statement read in full; proof not checked by any run |
+| Theorem 3.1 (existence of odd $l$-meager hypergraphs) | 556 | not used by Lemma A; used by Proposition U (T-02 6.2) | statement sourced, read in full; proved in `notes/t/T-09-existence-of-meager-hypergraphs.md`, §§3–5, audited (run 138). So Proposition U is proved with no condition (chair's second ruling, `ledger/2026-12-07-T-02-chair-2.md`) [updated in T-09 run 2] |
 
 So the proof of Lemma A takes nothing from the paper but definitions.
 
@@ -571,3 +572,16 @@ step and no statement was changed. Not audited.
 Defect 5 of the audit concerns the run-1 hand-in, `ledger/2026-12-07-T-08-builder-1.md`.
 A hand-in is not edited after the fact. The count "eight" is recorded here and in
 `ledger/2026-12-07-T-08-builder-2.md`.
+
+## 13. Changes in T-09 builder run 2 (7 Dec 2026)
+
+After the T-09 audit (`ledger/2026-12-07-T-09-auditor-1.md`, run 138, pass) and the
+chair's second ruling (`ledger/2026-12-07-T-02-chair-2.md`). Not audited.
+
+| # | Location | Change | Basis |
+| --- | --- | --- | --- |
+| 1 | §9, row "Theorem 3.1" | "proof not checked by any run" replaced: proved in the T-09 note, §§3–5, audited (run 138); so Proposition U is proved with no condition | T-09 audit, follow-ups; second ruling |
+| 2 | §13 | this list | |
+
+No other sentence of this note made Proposition U conditional (searched for
+"conditional", "not checked" and "unchecked"). No proof step was changed.
