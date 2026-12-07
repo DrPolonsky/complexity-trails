@@ -11,8 +11,8 @@ Every hand-in goes to `ledger/` in the format of `ledger/README.md`.
 | ID | Issue | The hand-in must contain | Needs | Status |
 | --- | --- | --- | --- | --- |
 | T-01 | Audit Lemma 4.2 of Gurevich and Shelah 1996 from the full text (arXiv math/9411236) | Statement sheet for Defs 2.1.1, 2.3.1, 4.1 to 4.5, Lemmas 4.1, 4.2, 4.5, Thms 3.1, 4.1; a verdict on step 4 of Proposition U | | audited-pass on the second audit (five minor defects, listed in `2026-12-07-T-01-auditor-2.md`) |
-| T-02 | Write Proposition U in full | Definitions, the feet-system as an interpretation with its dimension and variable count, the self-reduction, the proof, the exact relation of $k$ to meagerness | T-01 | handed-in; its audit is T-03 |
-| T-03 | Audit T-02 | Verdict with reasons; a recomputation with independent code | T-02 | running |
+| T-02 | Write Proposition U in full | Definitions, the feet-system as an interpretation with its dimension and variable count, the self-reduction, the proof, the exact relation of $k$ to meagerness | T-01 | audited-pass by T-03 (nine minor defects) |
+| T-03 | Audit T-02 | Verdict with reasons; a recomputation with independent code | T-02 | handed-in: pass. By the chair's note, not audited again |
 | T-04 | The twist note | Classification of CFI graphs and the cohomological form, both with proofs; local triviality; comparison with the 1992 paper read in full; Q9 | | audited-pass on the second audit: its theorems are proved (six minor defects, listed in `2026-12-07-T-04-auditor-2.md`) |
 | T-05 | Novelty search for E1 and Proposition U | Search terms, sources opened, what each says; Holm's thesis, Grädel and Pakusa 2019, Dawar and others 2013 | | stuck (two fails; each time an auditor found a nearer source). Chair's ruling `2026-12-07-T-05-chair-1.md`: the note with its two audits is the evidence; narrow third attempt (run 62) |
 | T-06 | The kernel and cokernel table beyond the two-element field | A conjectured table for $\mathbb{Z}_p$, $\mathbb{Z}_{p^k}$, finite abelian groups, with evidence; the place of Lichter 2023 | T-04 | open |
@@ -182,7 +182,7 @@ Builder, scout, formalizer and auditor runs count. Hand-ins are in `ledger/`.
 | 53 | H-02 | scout, second run | `2026-12-07-H-02-scout-2.md` | defects answered; one claim withdrawn; disagrees with the first audit on one quotation; second audit pending |
 | 54 | T-04 | auditor, second audit | `2026-12-07-T-04-auditor-2.md` | pass, six minor defects: all defects of the first audit resolved; classification, cohomological form, local triviality and the Q9 theorems proved |
 | 55 | H-03 | auditor, second audit | `2026-12-07-H-03-auditor-2.md` | pass, seven minor defects; the count recounted by a second code; no confirmed number changed |
-| 56 | T-03 | auditor (the audit of T-02) | | running |
+| 56 | T-03 | auditor (the audit of T-02) | `2026-12-07-T-03-auditor-1.md` | pass, nine minor defects: Proposition U stands for $C^\omega_{\infty\omega}$; the form for fixed-point logic with counting is conditional on an inclusion not read in a primary source; independent code confirms the interpretation and the count $3k_0+2$ |
 | 57 | T-05 | auditor, second audit | `2026-12-07-T-05-auditor-2.md` | fail: local triviality is in print as folklore for 2-connected graphs, missed by the note; the part on Proposition U matches the sources; the gap in the first version's proof is real |
 | 59 | H-02 | auditor, second audit | | running |
 | 60 | A-07 | builder | | running |
