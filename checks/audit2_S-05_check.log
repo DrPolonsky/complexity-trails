@@ -1,0 +1,15 @@
+A (free theorem under (H), all formers, clocks at/next to the true cost): {'terms': 6000, 'both_def': 3735, 'both_bot': 2265, 'mismatch': 0, 'cost_mismatch': 0, 'invented': 0, 'boundary_hits': 2414, 'perm_cases': 1865}
+A terms containing each former: {'bigu': 1953, 'case': 2473, 'eq': 1386, 'card': 432, 'iter': 1758}
+B name is a number     : |v|=2 |f v|=3 clock 3: theorem broken=True ; reverse |v|=3 |g v|=2 clock 3: broken=True
+B name is a boolean    : |v|=2 |f v|=3 clock 3: theorem broken=True ; reverse |v|=3 |g v|=2 clock 3: broken=True
+B name is a unit       : |v|=2 |f v|=3 clock 3: theorem broken=True ; reverse |v|=3 |g v|=2 clock 3: broken=True
+B name is a empty set  : |v|=2 |f v|=3 clock 3: theorem broken=True ; reverse |v|=3 |g v|=2 clock 3: broken=True
+B name is a formal pair: |v|=3 |f v|=4 clock 4: theorem broken=True ; reverse |v|=4 |g v|=3 clock 4: broken=True
+B with (H) the same shapes keep their size: True
+C names = numbers, typed renaming: unclocked values {'terms': 4000, 'unclocked_both': 3284, 'unclocked_mismatch': 0, 'unclocked_div': 716, 'clocked_fail': 2300}
+D (Lemma 2', mode=frag): {'trials': 8393, 'nonpinj': 7956, 'both': 6584, 'both_div': 1809, 'def_mismatch': 0, 'unrelated': 0, 'used_eq_card_case': 3316}
+D (Lemma 2', mode=all): {'trials': 2763, 'nonpinj': 2629, 'both': 2278, 'both_div': 476, 'def_mismatch': 9, 'unrelated': 12, 'used_eq_card_case': 1255}
+E relations: 689 ; not partial injections: 599 ; with a clocked counterexample for t = x: 599
+F outputs of random Cnf->Asg terms on x XOR y (names 0=x, 1=y, 2=z bound to the extra variable): {'[0, 1, 2]': 1, '[0, 1]': 1, '[2]': 339, '[]': 2770, 'bottom': 889} ; outputs not fixed by the swap: 0 ; outputs that are models: 0
+results: {'A': True, 'B': True, 'C': True, 'D': True, 'Dpower': True, 'E': True, 'F': True}
+ALL AUDIT-2 CHECKS PASS
