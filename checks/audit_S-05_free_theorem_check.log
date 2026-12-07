@@ -1,0 +1,13 @@
+A: relations enumerated: 689 ; partial injections: 90 ; others: 599
+A1: eq preserved iff partial injection, mismatches = 0
+A2: card preserved by the Egli-Milner lifting iff partial injection, mismatches = 0
+B: Lemma 1 (lifting = graph of renaming; size preserved), values checked = 1616 ; failures = 0
+C: Lemma 2 with partial injections: {'trials': 100000, 'both_eval': 75680, 'both_none': 24320, 'mismatch_def': 0, 'bad_value': 0, 'bad_cost': 0, 'skipped': 0, 'nontrivial': 31802}
+C: term formers exercised: ['bigu', 'card', 'case', 'empty', 'eq', 'ff', 'if', 'iter', 'le', 'p1', 'p2', 'pair', 'plus', 'sng', 'succ', 'tt', 'union', 'unit', 'var', 'zero']
+C: verdict PASS
+D: power check with a non-injective map (failures expected): {'trials': 5000, 'both_eval': 3804, 'both_none': 1195, 'mismatch_def': 1, 'bad_value': 2, 'bad_cost': 60, 'skipped': 0, 'nontrivial': 1601}
+D: verdict PASS (test detects non-injective maps)
+E/D2: |v| = 2 ; |f v| = 3 ; [[x,3]](f v) = None ; f([[x,3]] v) = ('b', 0)
+E/D1: [[x,3]]({a,a'}) = None ; [[x,3]]({b}) = ['b'] ; related outputs required, but one side is undefined: True
+E: both counterexamples confirmed
+ALL AUDIT CHECKS PASS
