@@ -4,8 +4,10 @@ Scout note, 7 Dec 2026. Third run. It follows the failed first audit
 (`ledger/2026-12-07-A-08-auditor-1.md`) and the passed second audit
 (`ledger/2026-12-07-A-08-auditor-2.md`). A fourth run (§10) adds the dissertations of
 Schalthöfer and Pakusa and the journal version of PSS. Its third audit
-(`ledger/2026-12-07-A-08-auditor-3.md`) failed on D21 to D25. A fifth run corrects them
-(§11, §12, and the edits listed in §13); it is not yet audited.
+(`ledger/2026-12-07-A-08-auditor-3.md`) failed on D21 to D25. A fifth run corrected them
+(§11, §12, §13). The fourth audit (`ledger/2026-12-07-A-08-auditor-4.md`) passed it with
+seven minor defects, E1 to E7. A sixth run corrects those and rewrites §6 (§14); it is
+not yet audited.
 
 **Status.** **Sourced** for what the opened sources say, with the read depth given for
 each. The arguments marked "derived" are mine and are not audited. The search is a
@@ -19,26 +21,42 @@ new.
   the scope given in `notes/a/A-04-hypercube-dp.md` (working tree, lines 32–33).
 - **The literature uses several presentations** (corrected in the fifth run, D23; table
   in §12).
-  - Three works of Pago fix the presentation with the edge $\{e_0,e_1\}$ for every base
-    edge and pose the hypercube question for it:
+  - Two works of Pago fix the presentation with the edge $\{e_0,e_1\}$ for every base edge
+    and pose the hypercube question for it:
     - the dissertation, §5.1, p. 90: "we connect $e_0$ and $e_1$ to ensure that no
-      automorphism of $G^S$ can tear apart the edge-gadgets"; its conjecture (p. 97) and
-      open question (p. 113) are for these structures $(H^S_n)$;
-    - 2302.05426, p. 8, the same sentence;
-    - the withdrawn 2107.03778v1, PDF p. 6, the same sentence.
-  - Two works pose the hypercube question without fixing a presentation:
-    - Pago 2401.07147 defines no CFI graph and refers to Cai, Fürer, Immerman 1992
-      (p. 33:5);
+      automorphism of $G^S$ can tear apart the edge-gadgets". Its conjecture (p. 97) and
+      open question (p. 113) are for these structures $(H^S_n)$.
+    - 2302.05426, p. 8: the same sentence.
+  - The withdrawn 2107.03778v1 fixes the same presentation (PDF p. 6). Its open question
+    (1), p. 32, asks for orbit lower bounds on circuits "(e.g. hypercubes?)". It does not
+    ask about the CPT status of the query (sixth run, E6).
+  - Three works pose the hypercube question without fixing a presentation of their own:
+    - Pago 2401.07147 defines no CFI graph. It refers to the construction of Cai, Fürer,
+      Immerman 1992 (p. 33:5).
     - Dawar and Pago, SIGLOG 2024, define $\mathrm{CFI}[G,m,\lambda]$ only for ordered base
       graphs (printed pp. 42–43). For unordered ones they say only that "the coding into
-      relations N and C is more intricate" (printed p. 43).
+      relations N and C is more intricate" (printed p. 43). Printed p. 52: the construction
+      of Cai, Fürer, Immerman "also works with preorders or no order at all".
+    - Pago, ESSLLI 2025. The sentence of lecture 5 fixes none. The gadget defined in
+      lecture 3 (slide 17) has no edge inside a pair (fourth audit, rendered at 150 dpi).
+  - **The construction of Cai, Fürer, Immerman 1992 is a fourth presentation** (author
+    copy, pp. 16–17; sixth run, E6).
+    - Each edge *end* gets a pair $\{a,b\}$. The pair is coloured; "if necessary", a
+      chartreuse vertex is joined to $a$ and $b$.
+    - Coloured middle vertices are joined to one vertex of each pair, with an even number
+      of $a$'s.
+    - Across each base edge, $a$ is joined to $a$ and $b$ to $b$; one edge is twisted.
+    - Its uncoloured form over unordered base graphs is not given in the sources read.
   - PSS (TOCL 2018, §3) and Schalthöfer (dissertation, §5.1) use the convention of E1,
     without the edge. They do not mention hypercubes. Their theorem for unordered base
     graphs and their statements that the general case is open are for that convention.
-- **Consequence.** The repository's result (convention of E1) does not yet cover
-  statement (s1) in the presentation that the dissertation and 2302.05426 fix. For the two
-  works that fix no presentation, which presentation is meant is not determined by their
-  text.
+- **Consequence.**
+  - The repository's result (convention of E1) does not yet cover statement (s1) in the
+    presentation that the dissertation and 2302.05426 fix.
+  - 2401.07147 and SIGLOG point to the construction of 1992. For unordered base graphs
+    they do not say how its colours are to be coded.
+  - Which presentation they mean for unordered hypercubes is therefore not settled by
+    their text.
 - **A-10.** A separate issue treats Pago's convention.
 
 **Method.** Local text was extracted page by page with Ghostscript (`txtwrite`). Pages
@@ -51,8 +69,9 @@ printed = PDF − 3.
 - **(s1)** The CFI query over hypercubes, as unordered structures, is definable in
   choiceless polynomial time (with or without counting).
   - This is the literature's statement. Pago's dissertation and 2302.05426 pose it for
-    the structures $(H^S_n)$, which have the $e_0e_1$ edge. 2401.07147 and the SIGLOG
-    survey pose it without fixing a presentation (§12).
+    the structures $(H^S_n)$, which have the $e_0e_1$ edge. 2401.07147, the SIGLOG survey
+    and ESSLLI 2025 pose it without fixing a presentation. The first two point to the
+    construction of Cai, Fürer, Immerman 1992 (§12).
   - The repository's result (A-04, convention E1, no $e^0e^1$ edge) does not yet cover
     it in the presentation with the edge (see the scope paragraph above).
 - **(s2)** Its negation, or a conjecture or belief that it fails, or its statement as an
@@ -638,8 +657,10 @@ Zerlegung. Script and log: `checks/A-08_scout4_fulltext_search.py`, `.log`.
     Pago or of E1 is not checked (2.9, Caveats).
   - **Scope.** The repository's own result (A-04) is claimed for the convention of E1
     only. It does not yet cover (s1) for Pago's structures with the $e_0e_1$ edge, the
-    presentation fixed by the dissertation and 2302.05426. 2401.07147 and the SIGLOG
-    survey fix no presentation (§12; the scope paragraph at the head; A-10).
+    presentation fixed by the dissertation and 2302.05426. 2401.07147, the SIGLOG survey
+    and ESSLLI 2025 fix no presentation for the question; the first two point to the
+    construction of Cai, Fürer, Immerman 1992 (§12; the scope paragraph at the head;
+    A-10).
 - **(s2).** Found in:
   - Dawar, Pago, SIGLOG News 11(2) 2024, doi 10.1145/3665453.3665459, printed p. 54,
     which states: "Whether it beats CPT as a whole is unknown so far." This is a
@@ -694,11 +715,14 @@ Zerlegung. Script and log: `checks/A-08_scout4_fulltext_search.py`, `.log`.
     preorder.
   - Pakusa's dissertation, §5.2 (printed pp. 118–125), is the thesis version of the same
     device. Printed p. 114: "The whole chapter is strongly based on [1]", which is AGGP.
-  - What A-04 has and these sources lack: the union over all bracketings, unordered
-    pairs, the gluing step, the table over subcubes and the equality join (§11.2).
+  - What A-04 has and these sources lack: the union over all halving splits of a subcube
+    by direction, unordered pairs, the gluing step, the table over subcubes and the
+    equality join (§11.2). (A union over one-vertex splits is in PSS; see the entry
+    above and §11.2 item 2.)
 - **(s3), the rest of the construction.** For the subcube index family; blocks of
   parallel edges as the sets whose sums are formed; the two point objects of a block taken
-  as a union over all halving splits (all bracketings), with the gluing step; and the
+  as a union over all halving splits of the subcube by direction (all halving
+  bracketings), with shifts not named by the input, and with the gluing step; and the
   equality join on the shared block: no source found after a search under: subcube(s), sub-cube,
   "dynamic programming" with choiceless, torsor, decompositions with choiceless or
   Cai-Fürer-Immerman, "union over all" splits, halving. Places: arXiv metadata, web,
@@ -883,55 +907,79 @@ comparison is in §11.2.
 
 ## 6. What an expert should be asked, if the owner decides to ask one
 
-Asked in this order.
+Rewritten in the sixth run, so that it is current. The questions are asked in this order.
+Each one states what the repository has, with its status, and the sources it is compared
+with.
 
-1. **Convention, first.**
-   - The repository's result is claimed for the convention of `STATE.md` E1 only:
-     uncoloured, the bare graph, no edge between $e^0$ and $e^1$, $n\ge3$.
-   - The open question is posed for Pago's structures $(H^S_n)$, which have the $e_0e_1$
-     edge, in the dissertation (p. 90) and in 2302.05426 (p. 8). 2401.07147 and the SIGLOG
-     survey pose it without fixing a presentation (§12; corrected in the fifth run, D23).
-   - Does the expert regard the two conventions as giving the same problem for CPT? If
-     so, by what reduction, and does it work over unordered hypercubes without counting?
-   - If not, which convention does the expert mean when stating the question open?
-   - (A separate issue, A-10, treats the other convention in this repository.)
-   - (Fourth run, §10.7.) PSS 2018 and Schalthöfer 2019 state their results and their
-     open problem in the convention of E1, without the edge.
-2. **Correctness.**
-   - Is the program of A-04 part 3.2 correct in the convention of E1?
-   - Does it run within the step and object bounds of CPT without counting, including
-     the preprocessing of part 5 on the uncoloured CFI graph?
-3. **Consistency with lower bounds.** Is there a known lower bound that it would
-   contradict?
-   - For example 2302.05426, Theorems 67 and 68.
-   - Or the support lower bound of DRR 2008, as used in dissertation Theorem 6.2.7.
-4. **Known or not.** Is this program, or a CPT algorithm for the CFI query over unordered
-   hypercubes in either convention, known to the expert, in print or not?
+1. **The relation of the scheme to two published devices.**
+   - **What the repository has** (A-04 §3.2; derived, two audits pass as A-04 records).
+     - For a subcube $S$ and a direction $j$ outside it, the block of parallel edges
+       $E_j(S)$ gets two objects. Each is a set, over all directions $i$ free in $S$, of
+       an unordered pair of pairs built from the objects of the two halves.
+     - A gluing step through the quarter blocks decides which elements for different $i$
+       belong together.
+     - There is a table over all $3^n$ subcubes. Each entry is the set of all tuples of
+       block points, one per outside direction, of the right total value.
+     - Two halves are joined by an equality test on their shared block.
+   - **Abu Zaid, Grädel, Grohe, Pakusa 2014**, Definition 8 and Lemma 10 (§11.2).
+     - Over $\mathbb Z_2$, their addition of hyperterms is the step that pairs the two
+       halves (the two perfect matchings), with ordered pairs.
+     - A hyperterm has one bracketing, fixed by a preorder.
+   - **Pakusa, Schalthöfer, Selman 2016/2018** (§5 item 1).
+     - A set over all one-vertex decompositions, and a result that does not depend on the
+       decomposition (Definition 4, p. 19:11; TOCL p. 7:12).
+     - The entry as the set of all combinations of the right parity (their §6).
+   - **Questions.**
+     - Does the expert read A-04's block points as hyperterms over $\mathbb Z_2$ formed over
+       all halving bracketings at once? Is that a known variant?
+     - Is the gluing through quarter blocks known, or implied by a known lemma?
+     - Does the scheme follow from AGGP's Theorem 14, Theorem 18 or Corollary 19, or from
+       the theorems of PSS, by an argument the expert knows?
+       - The fourth audit found none on the natural routes (§11.2, "Can the scheme be
+         obtained …"; §5 item 1).
+       - That is not a proof that none exists.
+2. **Correctness and resources.**
+   - Is the program of A-04 part 3.2, written out in `notes/a/A-07-choiceless-program.md`,
+     correct in the convention of E1 for $n\ge3$?
+   - Does it stay within the step and object bounds of CPT without counting, including
+     the preprocessing of A-04 part 5 on the uncoloured CFI graph?
+3. **Presentation of the CFI graph.**
+   - **The repository.** A-04 uses the convention of E1: uncoloured, no edge inside a
+     pair, $n\ge3$. A-10 treats Pago's convention, which has the edge.
+   - **The literature** (§12).
+     - The dissertation (p. 90) and 2302.05426 (p. 8) pose the question with the edge
+       $e_0e_1$.
+     - 2401.07147 and SIGLOG point to the construction of Cai, Fürer, Immerman 1992, a
+       fourth presentation; its uncoloured coding over unordered bases is not given.
+     - PSS and Schalthöfer use the convention of E1.
+   - **Questions.**
+     - Which presentation does the expert mean when stating the question open?
+     - Are the presentations equivalent for CPT over unordered hypercubes, without
+       counting? By what reduction?
+4. **Consistency with lower bounds.** Would the scheme contradict a known lower bound?
+   - 2302.05426, Theorems 67 and 68 (super-symmetric, CFI-symmetric programs).
+   - The support lower bound of DRR 2008, as used in dissertation Theorem 6.2.7.
+   - Pago 2401.07147, Corollary 3, whose input is the hypercube, and its remark for CFI
+     graphs (p. 33:5, unproved there). The scheme builds no preorder. Is any object in it
+     a preorder with small classes in another form?
+5. **Known or not.** Is this program, or another CPT algorithm for the CFI query over
+   unordered hypercubes in any presentation, known to the expert, in print or not?
    - A Zenodo deposit of November 2026 (Liston, doi 10.5281/zenodo.24048226, p. 33 and
      its check script) refers to "a different result of the program (the CFI query over
-     hypercubes)". It had a "Hypercube referee" report by 7 Nov 2026, but the result is
-     not public and its direction is not stated.
-   - Does the expert know that result?
-5. **The hyperterms of AGGP 2014 and the PSS device** (fifth run, D22; §11.2).
-   - A-04's block points are hyperterms of Abu Zaid, Grädel, Grohe, Pakusa 2014
-     (Definition 8) over $\mathbb Z_2$, with unordered pairs, built over all halving
-     bracketings of a subcube at once instead of one bracketing fixed by an order. Is this
-     union over bracketings, with the gluing step, a known variant?
-   - Is the use of the set over all decompositions (PSS 2016, Definition 4 and p. 19:11)
-     with subcubes, unlabelled edge blocks and an equality join a known variant?
-   - Is either covered by an argument the expert knows?
-6. **The withdrawn preprint.** arXiv 2107.03778 was withdrawn on 8 Feb 2023, with the
-   comment "replaced with a substantially improved and augmented version". Is its
-   tree-circuit upper bound (v1, Theorem 5.4) still held to be correct? Where, if
-   anywhere, is it stated now?
-7. **Class membership.**
+     hypercubes)". A "Hypercube referee" report on it existed by 7 Nov 2026 (2.8(a)). The
+     result is not public, and its direction is not stated.
+6. **Class membership.**
    - Is the A-04 program CFI-symmetric in the sense of dissertation Definition 8.2.4,
      given its "necessary" clause?
    - If it is not, does it bear on the speculation of dissertation p. 149?
    - Does it have the symmetric basis property of 2302.05426, Theorems 32 and 33?
-8. **CPT+WSC.** Do hypercubes satisfy the hypothesis of Lichter, Schweitzer,
-   Corollary 64? Does it carry over to the presentation used (see 2.9)? If both, CPT+WSC
-   already defines the query.
+7. **CPT+WSC.** Do hypercubes satisfy the hypothesis of Lichter, Schweitzer, Corollary 64?
+   Does it carry over to the presentation used (2.9)? If both hold, CPT+WSC defines the
+   query.
+8. **The withdrawn preprint.** arXiv 2107.03778 was withdrawn on 8 Feb 2023, with the
+   comment "replaced with a substantially improved and augmented version". Is its
+   tree-circuit upper bound (v1, Theorem 5.4) still held to be correct? Where, if
+   anywhere, is it stated now?
 
 **Authors of the cited sources, by their relation to the question.**
 - Wrote on the CFI query over hypercubes itself:
@@ -1000,6 +1048,11 @@ cites, 10.5281/zenodo.23996260, was not opened.
   CFI graphs over hypercubes: unproved in the source, not checked here. No argument of
   the note now depends on it (§11.1). The comparison of §11.2 is derived. AGGP Lemmas 10
   and 13 have no proof in the copies held.
+- (Sixth run.) The paragraph "Can the scheme be obtained from AGGP's theorems …" in §11.2
+  restates the fourth audit's derived argument. It covers the natural routes only and is
+  not a proof that no reduction exists. Its passage from $\mathrm{Aut}(Q_n)$ to the CFI
+  input uses the derived surjectivity of A-04 §1. The ESSLLI lecture 3 figure was checked
+  by the fourth audit at 150 dpi, not by me.
 
 ## 8. Changes after the first audit
 
@@ -1301,8 +1354,9 @@ has $2^n\cdot2^{n-1}+2\cdot n2^{n-1}=2^{2n-1}+n2^n$ vertices.
      p. 97 allows it (10.4(b)). It fails by size:
      - $2^n>n$ for every $n$;
      - $2^n\le c\log_2|\mathbf G|$ holds only for $n\le2$ ($c=1$), $n\le7$ ($c=10$) and
-       $n\le11$ ($c=100$), and for each fixed $c$ fails from some $n$ on (computed here;
-       the third audit's log agrees).
+       $n\le11$ ($c=100$), and for each fixed $c$ fails from some $n$ on. Computed in
+       `checks/audit3_A-08_calc.py`, log `checks/audit3_A-08_calc.log`, part 3 (the third
+       audit's script; sixth run, E7).
    - No other preorder is invariant. $Q_n$ is vertex-transitive, so the only total
      preorder of $V$ invariant under $\mathrm{Aut}(Q_n)$ is the trivial one. The
      automorphisms of the uncoloured CFI graph map onto $\mathrm{Aut}(Q_n)$ (A-04 §1,
@@ -1529,8 +1583,12 @@ structures with small Abelian colour classes", MFCS 2014, LNCS 8634, pp. 50–62
 
 **A-04 in this language** (derived; the A-04 objects are those of A-04 §3.2). Take
 $d=2$. Each base edge $e$ gives one block $\{e^0,e^1\}$, and $(e^0)^{+1}=e^1$.
-- **Atoms.** A-04's block point for $d=0$ is an atom $\ell(e)$. That is an atomic
-  hyperterm, and the other point is its shift.
+- **Atoms.** A-04's block point for $d=0$ is an atom $\ell(e)$. In AGGP that is a
+  variable, which is a hyperterm (Definition 8), and the other point is its shift.
+  (Sixth run, E4. AGGP p. 9 uses "atomic" for a hyperterm whose coefficients are all
+  $0$, the opposite case. Pakusa's thesis, printed p. 120, calls constants and variables
+  "atomic hyperterms" and calls the all-zero case "constant", Definition 5.10. The two
+  texts use the word differently.)
 - **The split step is AGGP's addition.** Let $\{a,\bar a\}$ and $\{b,\bar b\}$ be the
   two points of the two half-blocks.
   - In AGGP, with $Q=a$, $Q^{+1}=\bar a$, $R=b$, $R^{+1}=\bar b$:
@@ -1556,7 +1614,9 @@ $d=2$. Each base edge $e$ gives one block $\{e^0,e^1\}$, and $(e^0)^{+1}=e^1$.
 - **One bracketing.** Fix, for each subcube, one split direction (for example the
   smallest free one), and build a block point along that sequence only. The result is
   an AGGP hyperterm for $\sum_{e\in E_j(S)}x_e$, bracketed by the halving tree, with
-  unordered pairs in place of ordered ones.
+  unordered pairs in place of ordered ones. That is, it is A-04's $x_i$-recursion,
+  $a\oplus b$ with unordered pairs. The fourth audit confirms this (item 2a; sixth run,
+  E5).
 
 **Plainly: AGGP 2014 is the nearest published source found for A-04's block points and
 for its split step.** The fourth run cited the device only from Pakusa's thesis and
@@ -1578,15 +1638,28 @@ understated how near it is.
    - A-04's block point is $\mathrm{pt}_{S,j}=\{x_i:i\in D(S)\}$, a set over **all** split
      directions. Each $x_i$ is built from half-block points that are themselves such sets.
      A-04 Lemma A shows that all bracketings give the same two objects.
-   - Without an order, a single bracketing needs one split direction per subcube. The
-     first audit sketched that such choices have super-polynomial orbit under
-     $\mathrm{Sym}_n$ (5.3; not checked). The union removes the choice.
-   - `notes/a/A-02-preorders.md` part 4 (derived, marked unverified) reads PSS's
-     $\mu_M$ as a hyperterm "with no bracketing fixed inside a class", a union over the
-     last summand. It conjectures that general hyperterms admit such unions. A-04's block
-     point is a union of this kind over halving bracketings.
-   - No source found for a hyperterm formed as a union over bracketings, after a search
-     under the terms of 3.1 (P9) and the full text of AGGP 2014.
+   - Without an order, a single bracketing needs one split direction per subcube. Such a
+     choice has orbit $n!$ under $\mathrm{Sym}_n$, which is super-polynomial in $N$.
+     - The fourth audit checks this (item 2c.4; `checks/audit4_A-08_orbit_check.py`, log
+       part (b), $n\le7$) and proves it for every choice function. A permutation that
+       fixes the choice fixes the first chosen direction, then the subcube through $0$
+       without it, then the next chosen direction, and so on until every direction is
+       fixed. (Derived in the audit; this confirms the first audit's sketch, 5.3.)
+     - The union removes the choice.
+   - **A union over bracketings is in print, over one-vertex splits** (sixth run, E1).
+     - In AGGP's notation over $\mathbb Z_2$, with $\tilde\mu=\mu^{+1}$, PSS's
+       $\mu_M=\{\mu_{N,w}\}$, $\mu_{N,w}=\{\langle\mu_N,\tau_w\rangle,\langle\tilde\mu_N,\tilde\tau_w\rangle\}$,
+       is a nested union over all one-vertex ("caterpillar") bracketings of
+       $\bigoplus_{w\in M}\tau_w$.
+     - Its two shifts are named by the input: $\tau_w$ against $\tilde\tau_w$ (5.1; fourth
+       audit, item 2b).
+     - `notes/a/A-02-preorders.md` part 4 (derived, marked unverified) reads $\mu_M$ the
+       same way: "no bracketing fixed inside a class", a union over the last summand.
+   - **What is not found** is the union of A-04's kind. It is a union over all halving
+     splits of a subcube by direction (all halving bracketings), of shift pairs not named
+     by the input, with the gluing step of item 3. No source found for it after a search
+     under the terms of §4 (s3) and 3.1 (P9), in the places listed there and in the full
+     text of AGGP 2014.
 3. **The gluing step.**
    - AGGP's recursion produces $T$ and $T^{+1}$ together, along one bracketing.
      Nothing is compared across bracketings.
@@ -1599,6 +1672,15 @@ understated how near it is.
 4. **The table over subcubes, and its entries.**
    - AGGP's index structure is the linear preorder of the blocks and the ordered
      partition of the equations. The equations come from the input.
+   - **AGGP also has a table indexed by sets of colour classes** (sixth run, E2; fourth
+     audit, item 2b).
+     - §2, Definition 4 and the procedure (p. 6): the family $P=P(n,r)$ of sets $I$ of
+       at most $r$ colour classes, linearly ordered.
+     - The substructures $H_I$, and the partial canonisations
+       $H[1\cdots s]=H_{I_1}\cup\dots\cup H_{I_s}$.
+     - It is processed in order, with one accumulated set $C_s$. No entry is formed from
+       two smaller entries, and the family is not closed under the automorphisms. So it
+       is a near device, not a counterpart of A-04's table.
    - A-04 has a table over the $3^n$ subcubes, a family closed under
      $\mathrm{Aut}(Q_n)$. Its entry $\nu_C$ is the set of all tuples, one block point per
      outside direction, whose values add to $\sum_{v\in C}t(v)$.
@@ -1615,21 +1697,91 @@ understated how near it is.
    - A-04 requires the same point $p$ of $L$ on both sides and drops it. An entry contains
      only atoms of the boundary $\delta(C)$, and the read-out is $\nu_V\neq\emptyset$, with
      no substitution.
+   - **AGGP also has a join of constraint sets** (sixth run, E2).
+     - Definition 5(ii) (p. 7) and p. 11(ii): the intersection of two represented sets is
+       represented by uniting their equation systems, $S_p\cup T_p$.
+     - That join has no projection. Variables leave only through Gaussian elimination
+       and Lemma 13.
+     - A-04 joins on equality of the shared block point and projects it out ($\exists p$).
+5a. **Canonical objects over several choices ("for some (all)")** (sixth run, E2).
+   - These devices occur in AGGP and in Pakusa's thesis:
+     - AGGP p. 6: $\tau'(H_I)$ "for some (all)" $\tau'\in\tau\Delta$;
+     - AGGP p. 9: $c_T=T[\alpha]$ "for some (all)" $\alpha$;
+     - Pakusa printed p. 125: substitution in parallel over $L(C_{i+1})$;
+     - Pakusa printed p. 129: $(z_i\odot w)^{+y_i}$ "for some (any)" $w$ (with
+       Lemma 5.16).
+   - None is over decompositions. So PSS (p. 19:11; TOCL p. 7:12; Schalthöfer p. 99)
+     remains the nearest source for A-04's TheUnique over splits.
 6. **Input.**
    - AGGP: a CES with a linear preorder, or a $q$-bounded structure with Abelian colours,
      given with its preorder.
    - A-04: the bare CFI graph over $Q_n$. Pairs, gadgets and directions are recovered by
      the preprocessing of A-04 part 5.
 
+**Can the scheme be obtained from AGGP's theorems by a short argument?** (Sixth run, E3.)
+**No such argument was found; the natural routes fail.** This paragraph is derived. It
+restates the fourth audit's argument (`ledger/2026-12-07-A-08-auditor-4.md`, item 2c),
+with orbit counts in `checks/audit4_A-08_orbit_check.py` and its log. It is not audited
+as part of this note.
+
+The orbits below are under $\mathrm{Aut}(Q_n)$. They pass to the CFI input through the
+derived surjectivity $\mathrm{Aut}(\mathfrak G^t)\to\mathrm{Aut}(Q_n)$ of A-04 §1.
+$N=2^{2n-1}+n2^n$ is the size of the input.
+
+1. **What a black-box use needs.**
+   - Theorem 14 (p. 9) needs a CES: a linear preorder whose every class is one cyclic
+     torsor (Definition 6).
+   - Theorem 18 and Corollary 19 (pp. 11–12) need a preorder of fixed width $q$ with
+     Abelian colours (Definitions 2, 15).
+   - To use either, CPT must build such a structure from the bare CFI graph. So the
+     preorder, or the CPT-built family that contains it, must have an orbit polynomial
+     in $N$.
+2. **One class per edge pair** (the standard encodings: Pakusa printed p. 113; AGGP
+   pp. 2–3).
+   - This needs a linear order of $E(Q_n)$.
+   - Only the identity of $\mathrm{Aut}(Q_n)$ fixes every edge setwise. This is log part
+     (a), $n=2..5$; proof: each vertex is the intersection of two of its edges.
+   - So the orbit is $2^nn!$. Log part (d) shows $\log_2n!/\log_2N\to\infty$, so the orbit
+     is not polynomial in $N$.
+3. **Directions or subcubes as the preordered set.**
+   - A preorder of the $n$ directions with classes of size at most $q$ has
+     $\mathrm{Sym}_n$-stabiliser of order at most $\prod|C_i|!\le q^n$ (log part (c)). Its
+     orbit is at least $n!/q^n$, which is not polynomial in $N$.
+   - A preorder of the $3^n$ subcubes restricts to the 1-subcubes, so the same bound
+     holds.
+   - A CES with one class per $d$-subcube, for a fixed $1\le d\le n-1$, forces a trivial
+     stabiliser when $n\ge3$.
+   - The only invariant preorder of the directions is the trivial one. Its one class has
+     group $\mathrm{Sym}_n$, which is neither of bounded width nor Abelian.
+4. **Hyperterms alone** (Definition 8, Lemma 10).
+   - One bracketing per block needs one split direction per subcube, with orbit $n!$
+     ("What differs", item 2).
+   - Lemma 10 concerns one hyperterm under block shifts. It does not relate two
+     bracketings.
+   - Matching two bracketings through AGGP would need Lemma 11 and the evaluation of an
+     all-zero hyperterm (Lemma 13). Lemma 13 has no proof in the copy; the only proof
+     seen (Pakusa printed p. 125) substitutes along the preorder.
+   - A-04 does this matching by the quarter-block test, without evaluating. That is
+     A-04's gluing step.
+5. **Read-out.** AGGP decides by Gaussian elimination on a linearly ordered system of
+   hyperequations (pp. 8–9). An order of equations indexed by gadgets or subcubes has the
+   orbits above.
+
+**Caveat, as the audit states it.** This covers the natural routes: edges, directions,
+subcubes, block torsors, one bracketing per subcube. It is not a proof that no reduction
+from A-04's scheme to AGGP's theorems exists.
+
 **Summary of the nearest sources for each part of (s3).**
 
 | Part of A-04 | Nearest source found | Same | Differs |
 | --- | --- | --- | --- |
 | Two point objects per block; the split step (two perfect matchings) | AGGP 2014, Def. 8, Lemma 10 (thesis: Pakusa §5.2) | the addition over $\mathbb Z_2$; values add; shifts unnamed | unordered pairs; AGGP has one bracketing fixed by a preorder |
-| Union over all decompositions; TheUnique | PSS 2016/2018, Def. 4, p. 19:11 / p. 7:12; Schalthöfer p. 99 | a result independent of the decomposition, taken over all of them | PSS unions over one-vertex splits of vertex sets; A-04 over halving splits, i.e. over bracketings of a hyperterm |
+| Union over all decompositions; TheUnique | PSS 2016/2018, Def. 4, p. 19:11 / p. 7:12; Schalthöfer p. 99 | a result independent of the decomposition, taken over all of them; over $\mathbb Z_2$, a union over bracketings | PSS unions over one-vertex (caterpillar) bracketings, with shifts named by the input; A-04 over all halving splits of a subcube by direction, with unnamed shifts |
+| "For some (all)" choices | AGGP pp. 6, 9; Pakusa printed pp. 125, 129 | one object taken over several equivalent choices | over coset elements, assignments or variables, not over decompositions |
 | Entry as the set of all combinations of the right parity | PSS §6 (Def. 6.2/6.4) | the same device | combinations of block points, not of vertex objects |
 | Gluing through quarter blocks | none found | — | — |
-| Table over subcubes; equality join on the shared block | none found | — | — |
+| Table over subcubes | none found; near: AGGP's ordered family $P$ of sets of colour classes (Def. 4, p. 6) | a table indexed by sets of classes | AGGP's is processed in order, one accumulated set, not symmetric, no entry from two smaller ones |
+| Equality join on the shared block | none found; near: AGGP's join by union of equation systems (Def. 5(ii), p. 11) | joining two constraint sets | AGGP's join has no projection; A-04 projects the shared block out ($\exists p$) |
 
 "None found" means: no source found after a search under the terms and places of §4
 (s3), the P9 terms, and the full text of AGGP 2014.
@@ -1643,19 +1795,26 @@ edge joining the two atoms of each base edge.
 | --- | --- | --- |
 | Pago, dissertation (doi 10.18154/RWTH-2023-08153) | open (p. 113); conjecture (p. 97) | unordered graph with the edge $e_0e_1$ (§5.1, p. 90) |
 | Pago, 2302.05426 / MFCS 2023 | "come close" (p. 2), Theorem 67 | unordered graph with the edge $e_0e_1$; "the only relation of the structure is the edge relation" (p. 8) |
-| Pago, 2107.03778v1 (withdrawn) | open question (1), p. 32 | with the edge $e_0e_1$ (PDF p. 6) |
+| Pago, 2107.03778v1 (withdrawn) | not the CPT status of the query: open question (1), p. 32, asks for orbit lower bounds on circuits "(e.g. hypercubes?)" | with the edge $e_0e_1$ (PDF p. 6) |
 | Pago, 2401.07147 / CSL 2021 | "hard (and maybe even unsolvable)" (p. 33:6) | none defined; refers to Cai, Fürer, Immerman 1992 (p. 33:5) |
-| Dawar, Pago, SIGLOG 2024 | "unknown so far" (printed p. 54) | $\mathrm{CFI}[G,m,\lambda]$ only for ordered $G$ (printed pp. 42–43); unordered coding "more intricate", not given (p. 43) |
-| Pago, ESSLLI 2025 | "It seems plausible …" (lecture 5, slide 25) | lecture 3, slide 17: no $e_0e_1$ edge in the text; figure not checked at full resolution |
+| Dawar, Pago, SIGLOG 2024 | "unknown so far" (printed p. 54) | $\mathrm{CFI}[G,m,\lambda]$ only for ordered $G$ (printed pp. 42–43); unordered coding "more intricate", not given (p. 43); the construction of 1992 "also works with preorders or no order at all" (p. 52) |
+| Pago, ESSLLI 2025 | "It seems plausible …" (lecture 5, slide 25) | none fixed for the question; lecture 3, slide 17 defines a gadget with no edge inside a pair (fourth audit, rendered at 150 dpi) |
+| Cai, Fürer, Immerman 1992 (author copy) | not posed | the fourth presentation: one coloured pair $\{a,b\}$ per edge *end*, optional chartreuse vertex per pair, coloured middle vertices, $a$–$a$ and $b$–$b$ across each edge, one twist (pp. 16–17); its uncoloured form over unordered bases is not given |
 | PSS 2016/2018; Schalthöfer 2019 | not posed (no "cube") | the E1 convention, no $e^0e^1$ edge (p. 7:6; p. 85) |
 | Pakusa 2015 | not posed (no "cube") | $\mathrm{CFI}_q(G,\vec d)$ over ordered $G$ (printed p. 99) |
 
 **Consequence for the scope** (for the chair; ruling D18 is the chair's).
 - Two works fix the presentation with the edge and pose the question for it: the
-  dissertation and 2302.05426 (the withdrawn preprint too).
-- Two pose it with no presentation fixed: 2401.07147 and SIGLOG.
-- The head of the note and §6 Q1 now say this.
-- A-10 treats Pago's convention.
+  dissertation and 2302.05426. The withdrawn preprint fixes the same presentation; its
+  open question concerns circuits (sixth run, E6).
+- Three pose it with no presentation fixed for the question: 2401.07147, SIGLOG and
+  ESSLLI 2025.
+  - 2401.07147 and SIGLOG point to the construction of 1992, a fourth presentation.
+  - Its coding for unordered base graphs is not given in the sources read.
+- The head of the note and §6 now say this.
+- A-10 treats Pago's convention. A-10 §1.5 describes the presentation of 1992 and says it
+  "is not treated in this note". It also says that no translation of it to E1 is in the
+  repository (`notes/a/A-10-literature-convention.md`, as read in this run).
 
 ## 13. Changes after the third audit
 
@@ -1691,3 +1850,38 @@ edge joining the two atoms of each base edge.
 - **Unopened items.** §7 and §10.8: Liston 10.5281/zenodo.24024480 was opened by the
   third audit (nothing on the query); 10.5281/zenodo.23996260 not opened. Dahan's
   dissertation is not openable by script and is listed for the owner.
+
+## 14. Changes after the fourth audit (sixth run)
+
+- **E1.** The sentence "No source found for a hyperterm formed as a union over
+  bracketings" in §11.2 item 2 is narrowed.
+  - A union over one-vertex (caterpillar) bracketings, with shifts named by the input, is
+    in print in PSS. This is now stated there, in §4 (s3) and in the §11.2 table.
+  - What is not found is a union over all halving splits of a subcube by direction, of
+    unnamed shift pairs, with the gluing step.
+- **E2.** §11.2 names the three further near devices: AGGP's ordered family $P$ of sets of
+  colour classes (Definition 4, p. 6); AGGP's join by union of equation systems
+  (Definition 5(ii), p. 11); the "for some (all)" devices (AGGP pp. 6, 9; Pakusa printed
+  pp. 125, 129). Each says how it differs. Rows added to the table.
+- **E3.** §11.2 has the paragraph "Can the scheme be obtained from AGGP's theorems by a
+  short argument?". It restates the fourth audit's orbit argument (item 2c;
+  `checks/audit4_A-08_orbit_check.py` and log), marked derived, with the audit's caveat.
+- **E4.** "atomic hyperterm" for a variable is replaced by "a variable (Definition 8)",
+  with a note on the two usages of "atomic".
+- **E5.** The one-bracketing statement is marked as confirmed by the fourth audit. The
+  orbit claim for one split direction per subcube cites the audit's check (orbit $n!$)
+  instead of "not checked".
+- **E6.**
+  - The head, §1 (s1), §4 (s1), §12 (table and consequence) and §6 now list three works
+    that pose the question without fixing a presentation (2401.07147, SIGLOG, ESSLLI
+    2025).
+  - They state that the first two point to the construction of Cai, Fürer, Immerman
+    1992, a fourth presentation (author copy pp. 16–17, read in this run). Its
+    uncoloured coding over unordered bases is not given.
+  - The 2107.03778v1 row now says that its open question concerns circuits, not the CPT
+    status of the query.
+- **E7.** §10.5 item 2 cites `checks/audit3_A-08_calc.py` and its log, part 3, for the
+  class-size numbers, instead of "computed here".
+- **§6** is rewritten. The relation of the scheme to the hyperterms of AGGP and to the
+  union of PSS comes first. Presentation, correctness, lower bounds, known or not, class
+  membership, CPT+WSC and the withdrawn preprint follow.
