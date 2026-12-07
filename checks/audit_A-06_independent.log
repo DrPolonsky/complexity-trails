@@ -1,0 +1,11 @@
+audit A-06: pairs (e^0,f^0) vs (e^1,f^0) over a 2-edge cut {e,f}
+K4-e + K4-e T={}: |V|=8 |E|=12 atoms=56 |Aut|=32 (2^5=32) orbit(e0f0->e1f0)=False orbit(e0f0->e1f1)=True C2_same=True C3_same=False (2-WL rounds 5) control_C3_same(e0f0 vs e1f1)=True [0.3s]
+K33-e + K33-e T={}: |V|=12 |E|=18 atoms=84 |Aut|=128 (2^7=128) orbit(e0f0->e1f0)=False orbit(e0f0->e1f1)=True C2_same=True C3_same=True (2-WL rounds 3) control_C3_same(e0f0 vs e1f1)=True [0.7s]
+K4-e + K33-e T={}: |V|=10 |E|=15 atoms=70 |Aut|=64 (2^6=64) orbit(e0f0->e1f0)=False orbit(e0f0->e1f1)=True C2_same=True C3_same=False (2-WL rounds 5) control_C3_same(e0f0 vs e1f1)=True [0.5s]
+cube-e + cube-e T={}: |V|=16 |E|=24 atoms=112 |Aut|=512 (2^9=512) orbit(e0f0->e1f0)=False orbit(e0f0->e1f1)=True C2_same=True C3_same=True (2-WL rounds 3) control_C3_same(e0f0 vs e1f1)=True [1.6s]
+Petersen-e + Petersen-e T={}: |V|=20 |E|=30 atoms=140 |Aut|=2048 (2^11=2048) orbit(e0f0->e1f0)=False orbit(e0f0->e1f1)=True C2_same=True C3_same=True (2-WL rounds 3) control_C3_same(e0f0 vs e1f1)=True [2.7s]
+K4-e + K4-e T={v0}: |V|=8 |E|=12 atoms=56 |Aut|=32 (2^5=32) orbit(e0f0->e1f0)=False orbit(e0f0->e1f1)=True C2_same=True C3_same=False (2-WL rounds 5) control_C3_same(e0f0 vs e1f1)=True [0.3s]
+K33-e + K33-e T={v0}: |V|=12 |E|=18 atoms=84 |Aut|=128 (2^7=128) orbit(e0f0->e1f0)=False orbit(e0f0->e1f1)=True C2_same=True C3_same=True (2-WL rounds 3) control_C3_same(e0f0 vs e1f1)=True [0.6s]
+K4-e + K33-e T={v0}: |V|=10 |E|=15 atoms=70 |Aut|=64 (2^6=64) orbit(e0f0->e1f0)=False orbit(e0f0->e1f1)=True C2_same=True C3_same=False (2-WL rounds 5) control_C3_same(e0f0 vs e1f1)=True [0.6s]
+cube-e + cube-e T={v0}: |V|=16 |E|=24 atoms=112 |Aut|=512 (2^9=512) orbit(e0f0->e1f0)=False orbit(e0f0->e1f1)=True C2_same=True C3_same=True (2-WL rounds 3) control_C3_same(e0f0 vs e1f1)=True [1.6s]
+Petersen-e + Petersen-e T={v0}: |V|=20 |E|=30 atoms=140 |Aut|=2048 (2^11=2048) orbit(e0f0->e1f0)=False orbit(e0f0->e1f1)=True C2_same=True C3_same=True (2-WL rounds 3) control_C3_same(e0f0 vs e1f1)=True [2.7s]
