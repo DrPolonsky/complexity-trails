@@ -59,7 +59,7 @@ Every hand-in goes to `ledger/` in the format of `ledger/README.md`.
 | ID | Issue | The hand-in must contain | Needs | Status |
 | --- | --- | --- | --- | --- |
 | Z-01 | Catalogue setup | The template tested on three bridges: XOR-SAT against FPC, Smale 1987, the splicing lemma | | stuck (two fails; the second on B-003 only). Template accepted. Chair's ruling `2026-12-07-Z-01-chair-2.md`: narrow third attempt handed in (run 51); audited-pass on the third audit (run 89; eight minor defects, corrections owed) |
-| Z-02 | The symmetry cluster | Entries from Anderson and Dawar 2016 and Dawar and Wilsenach 2020, read in full | Z-01 | audited-pass (run 127); corrections running (run 143) |
+| Z-02 | The symmetry cluster | Entries from Anderson and Dawar 2016 and Dawar and Wilsenach 2020, read in full | Z-01 | audited-pass (run 127); corrected (run 143) |
 | Z-03 | The hiding cluster | Entries from Ilango 2025, Ilango ECCC TR25-190, Krajíček 2026, Krajíček arXiv 2604.04830, Rudich 1997, Ren, Wang, Zhong 2026; a search for the announced refutation of the scaled-down Rice conjecture | Z-01 | open |
 | Z-04 | The affine exception | Where linear algebra defeats a structural obstruction: FPC, bounded width, resolution, sums of squares, the overlap gap; a test of T8 (Q10) | Z-01 | audited-fail (1) (run 128); rework running (run 142) |
 | Z-05 | Positioning | A memo against "Structure and Power" (Abramsky 2022) and game comonads | Z-01 | open |
@@ -353,7 +353,7 @@ cannot see the meter, and this window had begun at 11:40. Runs 84, 85, 88, 91 an
 | 125 | H-06 | auditor | `2026-12-07-H-06-auditor-1.md` | running |
 | 126 | A-09 | auditor | `2026-12-07-A-09-auditor-1.md` | running |
 | 127 | Z-02 | auditor | `2026-12-07-Z-02-auditor-1.md` | pass, with corrections owed: every source statement in B-005 and B-006 matches the full text; both reported slips confirmed by independent code, and two more found; under the reworded T3 the entry B-006 is not a refuter; B-005 overstates its support for T5. Corrections running (run 143) |
-| 143 | Z-02 | scout, second run (corrections) | `2026-12-07-Z-02-scout-2.md` | running |
+| 143 | Z-02 | scout, second run (corrections) | `2026-12-07-Z-02-scout-2.md` | all twelve defects corrected; under the reworded T3 neither entry is a refuter; four slips in the two sources recorded with the audit's computations. Not audited again (corrections after a pass) |
 | 128 | Z-04 | auditor | `2026-12-07-Z-04-auditor-1.md` | fail on three major defects; every sourced statement matches its source and no refuter of T8 was found. Defects: unrefereed preprints of September 2026 that claim a problem in polynomial time not definable in choiceless polynomial time with counting are missed, though one is recorded in `notes/a/A-08-novelty-search.md` 2.8, so three sentences of the note are false as of today; the printed form of T8 (Bodirsky and Rydval; Pakusa's dissertation) is not cited; "fails exactly when" is overstated for the overlap gap. Rework running (run 142) |
 | 141 | A-13 | scout | `2026-12-07-A-13-scout-1.md` | running |
 | 142 | Z-04 | scout, second run | `2026-12-07-Z-04-scout-2.md` | running |
