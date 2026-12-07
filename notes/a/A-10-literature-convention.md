@@ -21,8 +21,9 @@ the dissertation §5.1, the only two works whose definition this note read in th
 run. The subscript "lit" ($\mathfrak G^S_{\mathrm{lit}}$, $K^{\mathrm{lit}}$,
 $\Pi_{\mathrm{lit}}$) is kept from the first version so that the references of audit 1
 stay valid. It denotes Pago's convention and nothing wider. The sources read use at
-least three conventions (§1.5): Pago's; the E1 graph (Dawar, Richerby, Rossman 2008;
-Pakusa, Schalthöfer, Selman 2018); and the vector presentation of the 2024 survey.
+least three conventions (§1.5): Pago's; the E1 graph (Pakusa, Schalthöfer, Selman 2018;
+and Dawar, Richerby, Rossman 2008 without their preorder, a reading of their pp. 3 and 31,
+§7.1); and the vector presentation of the 2024 survey.
 
 **Outcome in one paragraph.** Pago's CFI graph over $Q_n$ is the graph of
 `STATE.md` E1 with one more edge $\{e_0,e_1\}$ for each base edge, on the same universe,
@@ -37,9 +38,10 @@ neighbours (computed). The $n=2$ obstruction of E1 does not exist here, because 
 edge raises the degree of edge atoms to 3. Route (b) uses this. It replaces the first two
 modes of A-07 by a uniform definition of edge atoms and pairs, and gives the same theorem
 for $n\ge2$, with the step bound raised to $p(N)=N+25$ (Theorem B, derived; computed on
-all 16 inputs at $n=2$). The CFI graphs of Dawar, Richerby, Rossman 2008 and of Pakusa,
-Schalthöfer, Selman 2018, without their optional preorder, are the E1 graph itself. The
-translation leaves them unchanged for $n\ge3$ (Lemma L6), so $\Pi_{\mathrm{lit}}$ decides
+all 16 inputs at $n=2$). The CFI graph of Pakusa, Schalthöfer, Selman 2018 over an
+unordered base graph is the E1 graph itself. So is that of Dawar, Richerby, Rossman 2008
+without its preorder; this is a reading of their pp. 3 and 31, since they define only the
+preordered graph (§7.1). The translation leaves them unchanged for $n\ge3$ (Lemma L6), so $\Pi_{\mathrm{lit}}$ decides
 the query on them as well (§7.4, derived; computed for $n=3,\dots,6$). Route (b) does not:
 on them it stores no pairs and its output does not depend on the parity (computed). The
 2024 survey fixes no presentation for unordered base graphs (printed p. 43), so nothing
@@ -166,9 +168,12 @@ The sources read use at least three conventions for the CFI graph over a base gr
   dissertation §5.1 (§1.1, §1.2). Audit 1 reports the same definition in the MFCS 2023
   version and in arXiv 2107.03778; those were not read here.
 - **(C2) The E1 graph.** Two atoms per base edge, no edge $e^0e^1$, twist by a set $T$
-  of odd vertex gadgets; an optional linear preorder induced from an ordered or
-  preordered base graph. Dawar, Richerby, Rossman 2008 Def. 1–3 (pp. 6–7) and Pakusa,
-  Schalthöfer, Selman 2018 §3 (pp. 7:6–7:7). Read in the second run (§7.1, §7.2).
+  of odd vertex gadgets. Pakusa, Schalthöfer, Selman 2018 §3 (pp. 7:6–7:7) define it for
+  any connected base graph, with a preorder only when the base graph has one (p. 7:7).
+  Dawar, Richerby, Rossman 2008 Def. 1–3 (pp. 6–7) define it only for an ordered base
+  graph, with a linear preorder. Their unordered CFI graph, which they name (pp. 3,
+  31–32) but do not define, is read here as Def. 3 without the preorder; this is a
+  reading (§7.1). Read in the second run (§7.1, §7.2).
 - **(C3) The survey's vector presentation.** $\mathrm{CFI}[G,m,\lambda]$ over the
   vocabulary $(N,C,I,\preccurlyeq)$, $N,C$ of arity 4: no edge atoms, every vertex gadget
   even, the twist $\lambda$ on the edges, and an ordered base graph. Dawar and Pago 2024
@@ -179,7 +184,9 @@ The sources read use at least three conventions for the CFI graph over a base gr
   colours, and possibly extra vertices $c_i$, instead of the edge $e_0e_1$; minimum
   degree two (§1.3). It is not treated in this note.
 - The 2023 paper says it follows the notation of Dawar, Richerby and Rossman for
-  $\mathfrak G^S$. The two differ exactly by the edge $e_0e_1$ (§7.1).
+  $\mathfrak G^S$. Against DRR's unordered CFI graph, in the reading of §7.1 (DRR pp. 3,
+  31), the two differ exactly by the edge $e_0e_1$. Against the structure DRR define
+  (Def. 3), Pago's graph also lacks the preorder $\preccurlyeq$.
 
 In this note, the phrase "Pago's convention" means (C1) only.
 
@@ -285,11 +292,12 @@ Start from the program $\Pi$ of A-07 §4. Make two changes.
    - The initial value of `mode` is $\emptyset$ (BGS §4.7: every dynamic function starts
      empty). So M0 takes the constant $\emptyset$, and the 15 mode constants of A-07
      (M1 to M12, M13a, M13b, M14) are renamed.
-   - **The renaming, fixed.** A-07 §1 builds its modes from $\emptyset$ as
-     "$0,1,\{1\},\dots$". I read this as the chain $z_0=\emptyset$, $z_{i+1}=\{z_i\}$, with
-     M1 at $z_0$ (it must be, since `mode` starts at $\emptyset$). The renaming is the shift
-     $z_i\mapsto z_{i+1}$ on every mode constant of A-07, and M0 takes $z_0$. The shifted
-     constants are distinct from each other and from $z_0$.
+   - **The renaming, fixed.** A-07 §1 now fixes $\mathrm{M1}=\emptyset$ and takes the
+     von Neumann ordinals in the order of its code: $\mathrm{M1}=0$, $\mathrm{M2}=1$, …,
+     $\mathrm{M12}=11$, $\mathrm{M13a}=12$, $\mathrm{M13b}=13$, $\mathrm{M14}=14$ (read in
+     the A-07 note as it stood at 17:16 on 7 Dec 2026). The renaming is the shift
+     $k\mapsto k+1$ on these ordinals, and M0 takes $0=\emptyset$. So the modes of
+     $\Pi_{\mathrm{lit}}$ are the ordinals $0,\dots,15$, all distinct.
    - EA0 is an added nullary dynamic function.
 2. **One substitution.** In A-07 the input relation occurs only inside the term
    $N(x)=\{y:y\in\mathrm{Atoms}:R(x,y)\}$. Four, $M$ and the rules M1 to M5 use $N$ (A-07
@@ -319,14 +327,20 @@ compared through the renaming. $\square$
 - Active objects. EA0 equals the set EA that A-07 stores at M1, so it adds no object.
   By L4 the values of every dynamic function of $\Pi$ agree, so the only other source of
   new objects is the value of `mode`.
-  - M0's constant is $z_0=\emptyset$, which is always active. It adds nothing.
-  - Under the shift, the mode values of $\Pi_{\mathrm{lit}}$ are $z_0$ and the $z_{i+1}$
-    for the mode values $z_i$ of $\Pi$'s run. Let $z_m$ be the largest of the latter.
-    Each $z_k$ with $k\le m$ lies in the transitive closure of $z_m$, so it is active in
-    $\Pi$'s run already. The only mode constant that can be new is $z_{m+1}$.
-  - So the count is at most A-07's count plus one. This uses the chain encoding; for
-    another renaming "plus one" can fail (audit 1, D5), but the bound $20N^2$ below has
-    a slack of more than $40000$ at $n=3$.
+  - M0's constant is $0=\emptyset$, which is always active. It adds nothing.
+  - Under the shift, the mode values of $\Pi_{\mathrm{lit}}$ are $0$ and the $k+1$ for
+    the mode values $k$ of $\Pi$'s run. Let $m$ be the largest of the latter. It is
+    active in $\Pi$'s run, and every $j<m$ is an element of the ordinal $m$, so it is
+    active there too. So every value $k+1\le m$ is active in $\Pi$'s run already. The
+    only mode constant that can be new is $m+1=m\cup\{m\}$.
+  - So the count is at most A-07's count plus one. The argument uses one property of the
+    encoding: every constant lies in the transitive closure of each later one. The von
+    Neumann ordinals have it. For an encoding without it the shift can add more than one
+    object, but at most the 15 shifted constants and their transitive closures, a number
+    that does not depend on $n$; the bound $20N^2$ below has a slack of more than $40000$
+    at $n=3$. Audit 2 computed the difference as exactly one object, both for the von
+    Neumann shift and for a chain encoding, $n=3,\dots,6$
+    (`checks/audit2_A-10_independent.log`, Q3).
   - A-07 §5.2 gives at most $20n^25^n$, and $20n^25^n<20N^2$ for $n\ge3$: at $n=3$,
     $22500<62720$; for $n\ge4$ by A-07's $4n^2\le3.2^n$ and $N^2>16^n/4$.
   - Both sides are integers, so the count stays at most $20N^2$.
@@ -404,8 +418,8 @@ of E1.
   Only Lemmas 1 and 2 need $n\ge3$, and route (b) replaces them. This reading is
   **derived and not audited**. At $n=2$ the step count is $5\cdot2+0+15=25$: the squaring
   of M7 stops at once, since the $\mathrm{Opp}$-graph of each direction is $Q_1$.
-- The active-object bound $20N^2$ at $n=2$ is computed only (A-07's row bounds are proved
-  for $n\ge3$).
+- The active-object bound $20N^2$ at $n=2$ is computed only (A-07's row bounds are
+  derived for $n\ge3$).
 
 ## 4. The theorem in Pago's convention
 
@@ -469,7 +483,7 @@ program on $K^{\mathrm{lit}}_{\ge2}$ that separates the two parities (derived).
 | §1 (the definitions) | sourced, read depth in §1 |
 | §2 (comparison), F1–F3, L1, L2 | derived here (complete proofs); audit 1 found them complete |
 | L3 and its consequences | derived here; rests on A-07 Lemmas 1, 2 |
-| §3.5 (program, L4, cost) | derived here; rests on A-07 §3–§5; the "+1 object" rests on the chain encoding of the mode constants |
+| §3.5 (program, L4, cost) | derived here; rests on A-07 §3–§5; the "+1 object" rests on the von Neumann encoding of the mode constants fixed in A-07 §1 |
 | §3.6 (range) | the $n=2$ failure of route (a) and the $n=2$ cycle structure of E1 computed; the rest derived |
 | L5 | derived here (complete proof); audit 1 found it complete |
 | §3.7 consequences, Theorem B | derived; for $n=2$ rests on my reading that the A-07 and A-04 proofs do not use $n\ge3$; computed for all 16 inputs at $n=2$ |
@@ -551,8 +565,9 @@ conjectures that the query on $(\mathcal H_n^S)$ is particularly hard for CPT (p
 Theorem A is stated for those structures, exactly as §1.1 defines them, for $n\ge3$:
 unordered, one relation, the $e_0e_1$ edge present. Theorem B extends it to $n\ge2$.
 With L3, Pago's convention and E1 are equivalent for CPT over $Q_n$, $n\ge3$. By §7 the
-E1 graph is also the unordered CFI graph of Dawar, Richerby, Rossman 2008 and of Pakusa,
-Schalthöfer, Selman 2018, and $\Pi_{\mathrm{lit}}$ decides the query on it too. So for
+E1 graph is also the CFI graph of Pakusa, Schalthöfer, Selman 2018 over an unordered base
+graph, and that of Dawar, Richerby, Rossman 2008 without its preorder (a reading of DRR
+pp. 3 and 31, §7.1), and $\Pi_{\mathrm{lit}}$ decides the query on it too. So for
 conventions (C1) and (C2) of §1.5 the convention is no longer a gap between the
 repository's result and the question about hypercubes as Pago 2023 §7 and the
 dissertation §5.3 (pp. 97, 113, as audit 1 reports p. 113) state it.
@@ -621,14 +636,18 @@ after Corollary 41 and §9 (pp. 31–32). The rest not read.
 - Def. 3 (p. 7). For $T\subseteq V$: $v^T$ is the set of $v^X$ with $|X|$ odd if $v\in T$
   and even if $v\notin T$. The CFI graph is the substructure induced on
   $\widehat E\cup\bigcup_vv^T$. It is even iff $|T|$ is even.
-- Unordered. The paper defines only the preordered version. It says that its lower bounds
-  "continue to apply in the absence of the pre-order" (p. 31), and leaves open the parity
-  of "unordered CFI graphs" (pp. 31–32). I read the unordered CFI graph as Def. 3 without
-  $\preccurlyeq$: the subgraph of $G^*$ induced on $\widehat E\cup\bigcup_vv^T$. The paper
-  gives no separate definition; this reading is mine.
+- Unordered. The paper defines only the preordered version. On p. 3 it says that the
+  construction gives, "for each finite connected graph $G$ with at least two vertices, a
+  pair of graphs" $G^0,G^1$, and that "for ordered graphs $G$" these "are equipped with a
+  linear pre-order". It says that its lower bounds "continue to apply in the absence of
+  the pre-order" (p. 31), and leaves open the parity of "unordered CFI graphs"
+  (pp. 31–32). I read the unordered CFI graph as Def. 3 without $\preccurlyeq$: the
+  subgraph of $G^*$ induced on $\widehat E\cup\bigcup_vv^T$. The paper gives no separate
+  definition; this is a reading, supported by pp. 3 and 31. Audit 2 found it correct.
 
 **Differences.**
-- From E1: none, for the unordered version. Its universe is that of E1 with $t=1_T$. Its
+- From E1: none, for the unordered version as read above (pp. 3, 31). Its universe is
+  that of E1 with $t=1_T$. Its
   edges inside that universe join $v^X$ to $e^1$ for $e\in X$ and to $e^0$ for the other
   edges at $v$, which is the edge rule of E1. Computed for $n=2,\dots,8$ (P1). The ordered
   version adds one binary relation $\preccurlyeq$, which makes it a different problem
@@ -740,8 +759,8 @@ $\varphi$ of L2 defines $R$ itself.
 - So $\mathrm{EA}'=\widehat E$. Every $R$-edge joins a gadget vertex to an edge atom, so
   none lies inside $\mathrm{EA}'$, and $\varphi=R$. $\square$
 
-The first part is the statement of A-07 Lemma 1. It is proved again here because the
-proof is L1's with the mates removed, and so that L6 does not rest on A-07. Computed for
+The first part is the statement of A-07 Lemma 1. L6 gives its own argument (derived)
+because it is L1's with the mates removed, and so that L6 does not rest on A-07. Computed for
 $n=3,\dots,8$ (P2).
 
 **Corollary ($n\ge3$; derived, conditional on the A-07 Theorem).** On every E1 input over
@@ -766,7 +785,7 @@ E1 structures, for $n\ge3$, given the A-07 Theorem.
 
 | Presentation | Its structures against E1 | Against Pago's | Covered for unordered $Q_n$, $n\ge3$? |
 | --- | --- | --- | --- |
-| DRR 2008, Def. 1–3 | the same graph; plus the preorder $\preccurlyeq$ when the base graph is ordered | no $e^0e^1$ edge | **Yes.** The unordered version is the E1 graph. The note's translation leaves it unchanged (L6). $\Pi$ and $\Pi_{\mathrm{lit}}$ both decide it (Corollary). Derived; computed $n\le6$. |
+| DRR 2008, Def. 1–3 | the defined structure is the E1 graph plus the preorder $\preccurlyeq$, for ordered base graphs only; without $\preccurlyeq$ (a reading, pp. 3, 31) it is the E1 graph | no $e^0e^1$ edge; against the defined structure, Pago's graph also lacks $\preccurlyeq$ | **Yes.** The unordered version, as read in §7.1 (DRR pp. 3, 31; DRR define only the preordered graph), is the E1 graph. The note's translation leaves it unchanged (L6). $\Pi$ and $\Pi_{\mathrm{lit}}$ both decide it (Corollary). Derived; computed $n\le6$. |
 | PSS 2018, §3 | the same graph; the preorder optional | no $e^0e^1$ edge | **Yes**, by the same proof. |
 | Survey 2024, §3 | no edge atoms; even gadgets only; twist on edges; relations $N,C$ of arity 4, $I$, $\preccurlyeq$; ordered base | the same, and no $e_0e_1$ | **Not applicable.** The survey fixes no presentation for unordered base graphs (printed p. 43). Its fixed presentation needs an ordered base graph. |
 
@@ -775,9 +794,15 @@ needs one symmetric binary relation joining gadget vertices to edge atoms, and t
 survey's structure has no edge atoms. No variant of the translation on the same universe
 can exist: the survey's universe has $2^{2n-1}$ elements and E1 has $2^{2n-1}+n2^n$. A
 translation would need an interpretation that creates the $n2^n$ edge atoms, for
-instance from pairs of elements. None was attempted. For an ordered base graph the
-question is in any case answered: the survey's Theorem 6.3 (printed p. 52, read) states
-that CPT defines the CFI query over linearly ordered base graphs, after DRR.
+instance from pairs of elements. None was attempted. An aside, used by no conclusion:
+the survey's Theorem 6.3 (printed p. 52, read) states, after DRR, that CPT defines the
+CFI query over linearly ordered base graphs. It is stated in §6, where the CFI graphs
+are "the classical ones from [Cai et al. 1992], which have edge and vertex gadgets"
+(p. 52), not for $\mathrm{CFI}[G,2,\lambda]$. The survey links it to its §3 structures
+only by the remark that DRR's construction works when the base graph is linearly
+ordered, "like it is the case with the CFI structures in Section 3" (p. 52). That the
+theorem covers the §3 structures is therefore not stated by the survey, and is not
+claimed here.
 
 **Route (b) does not cover E1 inputs.** Its M2 reads the pairs off the $R'$-edges between
 edge atoms, and E1 has none. On E1 inputs, $n=3,\dots,6$, the script finds
@@ -795,12 +820,14 @@ route (a) fails there, as in §3.6. The issue asks for $n\ge3$ only.
 - That the input relation occurs in A-07's program only inside $N(x)$ was read from the
   A-07 note (§3, §4), not re-derived from the concrete BGS syntax. A-07 itself says that the
   expansion of its abbreviations into concrete syntax was not written.
-- The renaming of the mode constants for M0 is fixed in §3.5 (the shift along the chain
-  $z_0=\emptyset$, $z_{i+1}=\{z_i\}$), not written out as program text. That A-07's
-  "$0,1,\{1\},\dots$" is this chain is my reading of A-07 §1; A-07 does not list its 15
-  constants.
-- The extra mode constant is not counted by the script (C4, P3). The bound "at most one
-  more object" is derived, and rests on the chain encoding.
+- The renaming of the mode constants for M0 is fixed in §3.5 (the shift $k\mapsto k+1$
+  on the von Neumann ordinals of A-07 §1), not written out as program text. A-07 §1
+  fixes $\mathrm{M1}=\emptyset$ in the program and states the von Neumann ordinals as the
+  encoding of its script; §3.5 takes that encoding for all 15 constants. A-07 was being
+  edited during this run; its §1 should be checked again against its final text.
+- The extra mode constant is not counted by this note's scripts (C4, P3). The bound "at
+  most one more object" is derived, and rests on the von Neumann encoding; audit 2
+  computed it with the constants modelled.
 - That Theorem A gives a CPT sentence in Pago's BGS-logic form (one polynomial for steps
   and for the total size of transitive closures) is not shown (§4, after Theorem A).
   Pago 2023 (p. 7) says only that the definitions in the literature "all essentially
@@ -816,7 +843,9 @@ route (a) fails there, as in §3.6. The issue asks for $n\ge3$ only.
   the survey takes its construction; the published APAL version of DRR (the author copy
   was read). The dissertation p. 113 is cited from audit 1, not read here.
 - DRR define only the preordered CFI graph. That their unordered CFI graph is Def. 3
-  without $\preccurlyeq$ is my reading of "in the absence of the pre-order" (p. 31).
+  without $\preccurlyeq$ is a reading of their p. 3 (the construction for every finite
+  connected graph, with a preorder "for ordered graphs") and p. 31 ("in the absence of
+  the pre-order").
 - The survey's construction for unordered base graphs is not given in the survey, so it
   could not be checked. The 1992-style presentation is not treated.
 - Route (b) on E1 inputs (P4) was run on the script's model of route (b), not on program
@@ -826,7 +855,11 @@ route (a) fails there, as in §3.6. The issue asks for $n\ge3$ only.
 - C5 (renaming) was run for $n\le5$ only, and $n=7$ not at all.
 - L6 and the Corollary of §7.4 are not audited.
 
-## 9. Changes after the audit
+## 9. Changes after the audits
+
+### 9.1 After audit 1 (second run)
+
+Line numbers in this subsection refer to the version of the second run. Later runs shifted them; §9.2 gives the locations in the present version.
 
 Audit 1 (`ledger/2026-12-07-A-10-auditor-1.md`) passed the note with two moderate and five
 minor defects. Each change below names the defect it answers and its location (section,
@@ -871,3 +904,36 @@ changed, except the cost argument of §3.5 (D5).
 Defect D1 also names the summary of the first hand-in (`ledger/2026-12-07-A-10-builder-1.md`,
 line 8). That file is a record of the first run and was not edited. The hand-in of this
 run (`ledger/2026-12-07-A-10-builder-2.md`) uses the scoped wording.
+
+### 9.2 After audit 2 (third run)
+
+Audit 2 (`ledger/2026-12-07-A-10-auditor-2.md`) passed the note with four minor defects
+(E1–E4) and one trivial one (E5). This run changes wording only. No theorem and no proof
+step was changed; the cost argument of §3.5 is restated for the encoding that A-07 now
+fixes, as audit 2 asked. Line numbers refer to the present version.
+
+| # | Defect | Location | Change |
+| --- | --- | --- | --- |
+| 33 | E1 | §3.5 item 1, lines 295–300 | the chain $z_0=\emptyset$, $z_{i+1}=\{z_i\}$ and the citation of A-07's removed "$0,1,\{1\},\dots$" replaced by A-07 §1's current encoding: $\mathrm{M1}=\emptyset$, von Neumann ordinals $\mathrm{M1}=0,\dots,\mathrm{M14}=14$; the renaming is $k\mapsto k+1$, M0 $=0$ |
+| 34 | E1 | §3.5 Cost, lines 330–343 | the "+1 object" argument restated for von Neumann ordinals; the property it uses stated (each constant lies in the transitive closure of each later one); "for another renaming '+1' can fail" replaced by the precise condition and a bound independent of $n$; audit 2's computation cited |
+| 35 | E1 | table "Which parts are which", line 486 | "chain encoding" replaced by "von Neumann encoding ... fixed in A-07 §1" |
+| 36 | E1 | §8, lines 823–830 | the renaming item and the "+1" item restated for the von Neumann encoding; A-07 to be checked again against its final text |
+| 37 | E2 | "Scope of the words", lines 24–26 | DRR listed under (C2) only "without their preorder, a reading of their pp. 3 and 31" |
+| 38 | E2 | Outcome, lines 41–44 | PSS stated as the E1 graph; DRR stated as the E1 graph only without its preorder, as a reading of pp. 3 and 31; "optional preorder" no longer said of DRR |
+| 39 | E2 | §1.5 (C2), lines 170–176 | PSS: preorder only for a preordered base graph (p. 7:7); DRR: defined only for ordered base graphs, with a preorder; their unordered graph named on pp. 3, 31–32 and read here as Def. 3 without the preorder |
+| 40 | E2 | §1.5 last bullet, lines 186–189 | "differ exactly by the edge $e_0e_1$" limited to DRR's unordered graph in the reading of §7.1 (pp. 3, 31); against DRR's defined structure Pago's graph also lacks $\preccurlyeq$ |
+| 41 | E2 | §6, lines 567–570 | DRR's graph cited as a reading of DRR pp. 3 and 31 |
+| 42 | E2 | §7.1 "Unordered", lines 639–646 | DRR p. 3 quoted and cited; the reading said to rest on pp. 3 and 31; audit 2's finding noted |
+| 43 | E2 | §7.1 "Differences", line 649 | "for the unordered version as read above (pp. 3, 31)" |
+| 44 | E2 | §7.4 verdict table, row DRR, line 788 | the defined structure (with $\preccurlyeq$) and the read unordered version told apart; the verdict cites the reading (pp. 3, 31) |
+| 45 | E2 | §8, lines 845–848 | the reading cited to DRR p. 3 as well as p. 31 |
+| 46 | E3 | §3.7, lines 421–422 | "A-07's row bounds are proved" replaced by "derived" |
+| 47 | E3 | §7.4 after L6, lines 762–763 | "It is proved again here" replaced by "L6 gives its own argument (derived)" |
+| 48 | E4 | §7.4 "The step that fails", lines 797–805 | the sentence "the question is in any case answered" by Theorem 6.3 replaced: an aside, used by no conclusion; Theorem 6.3 is stated for "the classical" CFI graphs with edge and vertex gadgets (p. 52), not for $\mathrm{CFI}[G,2,\lambda]$; the survey's only link to its §3 structures is the remark on p. 52; no claim is made that the theorem covers them |
+| 49 | — | §9, lines 858–862 | heading "Changes after the audits"; subsection 9.1 marked as using the second run's line numbers |
+
+E5 concerns the evidence list of the second run's hand-in (`ledger/2026-12-07-A-10-builder-2.md`,
+P1: "all inputs" means all generated inputs, not all charge sets; P1 shares its encoding with
+the E1 generator). That file was not edited. Audit 2's Q1, with separate generators and all
+charge sets at $n=2,3$, covers the point. E1 also named that hand-in's "Not verified" and
+second follow-up; they are superseded by items 33–36.
