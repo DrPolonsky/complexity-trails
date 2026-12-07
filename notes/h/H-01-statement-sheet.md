@@ -23,8 +23,14 @@ items share one counter (Theorem, Lemma, Definition, Corollary, Proposition, Exa
 
 **Scope of the two versions.** The MFCS version is an extended abstract. It has
 Theorems 1 and 2, the CFI material, CFI-symmetry, the fan-in dimension, the circuit
-construction (MFCS Thm 11 = arXiv Thm 21) and the support bound (MFCS Thm 16 = arXiv
-Thm 29). It refers to "Theorem 31 in the full version" for the precise form of Theorem 1.
+construction (MFCS Thm 11, the counterpart of arXiv Thm 21) and the support bound (MFCS
+Thm 16, the counterpart of arXiv Thm 29). The pairs differ in content (corrected after
+the audit, defect D1). MFCS Thm 16 (p. 73:12) assumes that the even and odd structures
+are $\mathcal C^{\mathrm{tw}_n}$-homogeneous with no bound on the tuple length, and
+concludes support $\Omega(\mathrm{tw}_n)$; arXiv Thm 29 bounds the length by $2f(n)$ and
+concludes $\Omega(f(n))$. MFCS Thm 11 (p. 73:10) has no clause on the restricted fan-in
+dimension, and its leaves are written $[e_i]$, not $[e_0]$. The MFCS version refers to
+"Theorem 31 in the full version" for the precise form of Theorem 1.
 It does not contain: the generalised construction for non-CFI-symmetric sets (arXiv
 Section 6, Thms 32, 33, Def 56, Lemmas 59, 61), the hypercube instantiation (arXiv
 Section 7, Lemmas 62 to 66, Thm 67), or the proof of Theorem 2 (arXiv Section 8). Its
@@ -216,15 +222,17 @@ $(C_n)_n$ of XOR circuits (leaves labelled by edges of $G_n$) with:
 The text says the detailed version is Thm 31. It says two hypotheses were omitted:
 homogeneity, and the relation between two notions of support.
 
-**Theorem 29 (p. 20; MFCS Thm 16), "implicit in the proof of Theorem 40" of Dawar,
+**Theorem 29 (p. 20; counterpart MFCS Thm 16), "implicit in the proof of Theorem 40" of Dawar,
 Richerby, Rossman 2008.** Let $\mathfrak G^S_n,\mathfrak G^{S'}_n$ be non-isomorphic CFI
 structures over $G_n$, and $f(n)\le\mathrm{tw}_n$ such that both are
 $\mathcal C^{\mathrm{tw}_n}$-homogeneous for tuples of length $\le 2f(n)$. Then every CPT
 program that distinguishes them for all $n$ activates on $\mathfrak G^S_n$ a set whose
 smallest support has size $\Omega(f(n))$. Homogeneity for length $\ell$: tuples of length
 $\le\ell$ with the same $\mathcal C^{\mathrm{tw}_n}$-type are in one automorphism orbit.
+MFCS Thm 16 is the counterpart, not the same statement: full homogeneity, conclusion
+$\Omega(\mathrm{tw}_n)$ (see Section 0; audit defect D1).
 
-**Theorem 21 (p. 17; MFCS Thm 11).** Fix $(G_n)$, $\mathfrak G^S_n$, and a CFI-symmetric
+**Theorem 21 (p. 17; counterpart MFCS Thm 11, which lacks the restricted fan-in clause).** Fix $(G_n)$, $\mathfrak G^S_n$, and a CFI-symmetric
 $\mu_n\in\mathrm{HF}(\widehat E_n)$ that one CPT program activates on every
 $\mathfrak G^S_n$. Then for each $n$ there is an XOR circuit $C(\mu_n)$ over $G_n$ with:
 (1) $|V_C|$ polynomial in $|\mathfrak G^S_n|$; (2) $|\mathrm{Orb}_G(C(\mu_n))|$ polynomial;
@@ -254,7 +262,11 @@ Thm 32 and Thm 33 (pp. 22 to 23) are the analogues without CFI-symmetry, under a
 $\Omega(f(n)/(g(n)\log|\mathfrak G^S_n|))$. Lemma 59: CFI-symmetric sets have symmetric
 bases. Lemma 61: there are invariant spaces of codimension $O(\log n)$ with no basis
 pair whose stabiliser has polynomial index. MFCS Section 7 states that the symmetric
-basis class "is still not the full class of all CPT-definable sets".
+basis class "is still not the full class of all CPT-definable sets". This overstates
+the arXiv text (audit defect D3): arXiv pp. 40 and 42 to 43 say only that objects
+without symmetric bases "may a priori be CPT-definable", "We do not know if this ideal
+situation is in fact reality", and Lemma 61 is an example "that suggests it is not". No
+CPT-definable set without a symmetric basis is exhibited.
 
 **Theorem 67 (p. 46).** **If** some super-symmetric and CFI-symmetric CPT program decides
 the CFI query on all hypercube CFI structures $(\mathfrak H^i_n)_n$, **then** for every
@@ -295,15 +307,17 @@ writes "strictly less than $o(2^n/n^{1.5})$"). The text says this proves Thm 2.
 $[\mathrm{Sym}_n:G_n]\le 2^{nk}$ for a constant $k$ and large $n$, then there is a constant
 $0<c\le1$ such that, for all large $n$, $G_n$ has a subgroup $H_n$ with an $H_n$-orbit
 $A$, $|A|\ge cn$, and $\mathrm{Alt}(A)\le H_n^{([n]\setminus A)}$ (pointwise stabiliser of
-the complement).
+the complement). The paper compares this lemma with Dixon and Mortimer Thm 5.2B: there
+the index bound is $n^k$, here $2^{nk}$ (p. 51).
 
 **Theorem 75 (p. 51; restated and proved p. 78).** Let $k\in\mathbb N$ be constant and
 $G_n\le\mathrm{Sym}_n$ with $[\mathrm{Sym}_n:G_n]\le 2^{nk}$ for all large $n$. Then the
 number of singleton parts of $\mathrm{SP}_A(G_n)$ grows at most sublinearly. Stated form:
 there is **no** constant $c$ ("$0<c\le n$" in the source, evidently $0<c\le1$) such that
 **for all large** $n$ some $\Delta_n\subseteq[n]$ with $|\Delta_n|\ge cn$ consists of
-singleton parts of $\mathrm{SP}_A(G_n)$. The index bound $2^{nk}$ is the point: the paper
-compares it with Dixon and Mortimer Thm 5.2B, where the bound is $n^k$.
+singleton parts of $\mathrm{SP}_A(G_n)$. The index bound $2^{nk}$ enters through
+Lemma 74. (Corrected after the audit, defect D5: the comparison with Dixon and
+Mortimer Thm 5.2B is made for Lemma 74, not for Thm 75.)
 
 ## 5. Theorems 1 and 2 against `STATE.md` E4
 
@@ -317,7 +331,7 @@ sensitivity to $\Omega(\mathrm{tw})$ edges, and fan-in dimension $O(\log N)$."
 | 1b | In Thm 31 the sensitivity is $\Omega(f(n)/g(n))$, not $\Omega(\mathrm{tw}_n)$. For hypercubes (Thm 67) it is $\Omega(2^n/n^{1.5})=\Omega(\mathrm{tw}_n/n)$. E4's "$\Omega(\mathrm{tw})$" holds only in the informal statement. MFCS p. 73:12 says "it is shown in the long version that Theorem 1 really holds in this shortened formulation" for hypercubes; Thm 67, as I read it, gives a factor $n$ less | p. 46; MFCS 73:12 |
 | 1c | "Super-symmetric" is the relaxed Def 9: polynomial orbit under all flips, not orbit one as in Dawar, Richerby, Rossman | p. 11 |
 | 1d | Def 19 attaches both properties to one set, the set that is "necessary" (MFCS: of large support, per Thm 29). E4 does not say which set | p. 15; MFCS p. 73:8 |
-| 1e | Super-symmetry is needed only for the unrestricted fan-in dimension (Thm 31 item 5). Without it Thm 31 gives items 1 to 3 and a bound on the restricted fan-in dimension. Item 5 also holds without super-symmetry if few components remain after removing $f/g$ edges. (Scout's remark, Section 10 point 9: CFI-symmetry may already imply super-symmetry.) | p. 21 |
+| 1e | Super-symmetry is needed only for the unrestricted fan-in dimension (Thm 31 item 5). Without it Thm 31 gives items 1 to 3 and a bound on the restricted fan-in dimension. Item 5 also holds without super-symmetry if few components remain after removing $f/g$ edges. (Audited: CFI-symmetry implies Def 9 super-symmetry, with flip orbit exactly 2; Section 11, A1.) | p. 21 |
 | 1f | Theorem 1 rests on Thm 29, which is read off from a proof in Dawar, Richerby, Rossman 2008, not a stated theorem there | p. 20 |
 | 1g | All sizes are measured in $|\mathfrak G^S_n|$; E4's $N$ must be read as $|\mathfrak G^S_n|$. The orbit is of the circuit under relabelling by $\mathrm{Aut}(G_n)$ | p. 3 |
 | 1h | MFCS version requires connected base graphs; arXiv Thm 1 does not say so, but Section 3 fixes $G$ connected | MFCS 73:3; p. 8 |
@@ -331,7 +345,7 @@ parent and child."
 | 2a | Item 4 is about each wire $(h,g)$: both the orbit of the child under the stabiliser of the parent and the orbit of the parent under the stabiliser of the child are $O(\log|\mathfrak H^S_n|)=O(n)$. E4 says this in brief; it matches | p. 4 |
 | 2b | The detailed form Thm 68 assumes less symmetry: only $\mathrm{Sym}_n\le\mathrm{Aut}(H_n)$ must extend, not the translations $\mathbb F_2^n$ | p. 43, p. 48 |
 | 2c | In Thm 68 the orbits in item 4 are taken under circuit automorphisms $\mathrm{Aut}(C_n)$, which may be non-rigid; Thm 2 speaks of "the subgroup of $\mathrm{Aut}(H_n)$ that fixes the gate". The bound is $f(n)\in O(n)$ "for all large enough $n$" | p. 48 |
-| 2d | "The same sensitivity" is $\Omega(\mathrm{tw}_n)$ in Thm 2. What is proved is stronger: sensitivity $o(2^n/n^{1.5})=o(\mathrm{tw}_n/n)$, and only to edges between words with fewer than $\epsilon n$ ones or zeros. So Thm 2 also excludes the sensitivity $\Omega(\mathrm{tw}_n/n)$ that Thm 67 actually delivers | p. 48, 49 |
+| 2d | "The same sensitivity" is $\Omega(\mathrm{tw}_n)$ in Thm 2. What is proved is stronger: sensitivity $o(2^n/n^{1.5})=o(\mathrm{tw}_n/n)$, and only to edges between words with fewer than $\epsilon n$ ones or zeros. So Thm 68 with Cor 69 also excludes the sensitivity $\Omega(\mathrm{tw}_n/n)$ that Thm 67 actually delivers. Thm 2 as stated, with item 3 $\Omega(\mathrm{tw}_n)$, does not (corrected after the audit, defect D4) | p. 48, 49 |
 | 2e | Thm 2 and Thm 68 have no fan-in dimension hypothesis and say nothing about CPT, CFI-symmetry or super-symmetry. They are pure circuit statements | p. 48 |
 
 E4 also says "Open questions listed in its appendix". In arXiv v1 they are in
@@ -350,7 +364,7 @@ $\mathrm{poly}(|\mathfrak H^i_n|)=\mathrm{poly}(2^n)$.
 | Group acting | $\mathrm{Aut}(H_n)$ by relabelling (the paper treats it as $\mathrm{Sym}_n$ in Section 7) | $\mathrm{Sym}_n$ only | no; Thm 68 needs less |
 | Orbit of the circuit | $\mathrm{poly}(2^n)$, i.e. $[\mathrm{Sym}_n:\mathrm{Stab}(C_n)]\le 2^{O(n)}$ | exactly 1 | **yes** |
 | Sensitivity | $\Omega(2^n/n^{1.5})$ | any sensitivity not $o(2^n/n^{1.5})$; precisely, any input gate on an $\epsilon$-balanced edge | no; Thm 68 covers it |
-| Fan-in measure | fan-in dimension $\mathrm{rk}\,M(g)\le O(n)$ (needs super-symmetry; see Section 10 point 9) | no fan-in dimension bound; instead $|\mathrm{Orbit}_{(h)}(g)|\le O(n)$ (children of $h$ per orbit of the stabiliser of $h$) | **yes**; no implication known either way (p. 4, p. 60) |
+| Fan-in measure | fan-in dimension $\mathrm{rk}\,M(g)\le O(n)$ (stated with super-symmetry; CFI-symmetry suffices, Section 11, A1) | no fan-in dimension bound; instead $|\mathrm{Orbit}_{(h)}(g)|\le O(n)$ (children of $h$ per orbit of the stabiliser of $h$) | **yes**; no implication known either way (p. 4, p. 60) |
 | Fan-out measure | none | $|\mathrm{Orbit}_{(g)}(h)|\le O(n)$ (parents of $g$ per orbit of the stabiliser of $g$) | **yes** |
 | Restricted fan-in dimension | $O(n)$ even without super-symmetry (Thm 31 item 4) | not used | n/a |
 | Origin | from a super- and CFI-symmetric CPT program | any XOR circuit family | n/a |
@@ -368,12 +382,12 @@ words.
 
 | # | Statement | Depends on | What an answer gives, per the paper |
 | --- | --- | --- | --- |
-| P1 | "The first problem": lift the lower bound to circuits whose orbit is polynomial in $2^n$, not 1. Then $\mathrm{SP}_A$ of the root may have several parts; the argument that the number of linear-size parts cannot drop along a path (unless an even parent orbit occurs) then gives no contradiction. Lemma 80 gives more cases with even parent numbers than were used; it is "not clear" how to make this formal | Thm 68, Lemma 80, Cor 81, Thm 78, Def 70, Thm 75; Thm 67 item 2 | Together with P2 and P3 it would exclude the circuits of Thm 67, hence (p. 46) "no super- and CFI-symmetric choiceless algorithm can solve the hypercube CFI-problem". Contrapositive stated: if a CFI-symmetric algorithm exists, its circuits have orbit $>1$ or break the orbit-wise child or parent bound |
+| P1 | "The first problem": lift the lower bound to circuits whose orbit is polynomial in $2^n$, not 1. Then $\mathrm{SP}_A$ of the root may have several parts; the argument that the number of linear-size parts cannot drop along a path (unless an even parent orbit occurs) then gives no contradiction. Lemma 80 gives more cases with even parent numbers than were used; it is "not clear" how to make this formal | Thm 68, Lemma 80, Cor 81, Thm 78, Def 70, Thm 75; Thm 67 item 2 | The paper states (p. 46): if the circuits of Thm 67 do not exist, then "no super- and CFI-symmetric choiceless algorithm can solve the hypercube CFI-problem". It also states the contrapositive form (p. 60): if a CFI-symmetric algorithm exists, its circuits have orbit $>1$ or break the orbit-wise child or parent bound. My inference, not the paper's statement (audit defect D5): P1 together with P2 and P3 would exclude the circuits of Thm 67 |
 | P2 | "The second problem": does a logarithmic fan-in dimension imply a logarithmic number of children per orbit (or conversely)? "Probably" the parent bound is unrelated to fan-in dimension, the child bound might be. If the gates in $\mathrm{Orbit}_{(h)}(g)$ have distinct, linearly independent $\mathcal X(g')$, then $|\mathrm{Orbit}_{(h)}(g)|\le$ fan-in dimension; "it is unclear how to reason about the properties of these sets $\mathcal X(g')$" | Def 20, sets $\mathcal X(g)$, Thm 68 item 3, Thm 67 item 4 | Positive: the child condition of Thm 68 would follow from Thm 67, "we would have this covered with our lower bound" |
 | P3 | Remove the $O(n)$ bound on parents per orbit. Rough idea: a single-rooted circuit narrows towards the root, so near the root gates should have few parents; Thm 78 applies to any gate, not only inputs, so one could show cancellation in the top part | Thm 78, Lemma 84, Thm 68 item 3 | Positive: the parent condition drops; this "would suffice to show that the circuit is not sensitive to enough input bits" (for that part of the gap) |
 | P4 | The even-paths technique may work for less restricted circuit classes, "perhaps even for all circuits" of Thm 67 | Thm 78, Lemma 77, Lemma 80 | Would close the gap; same consequence as P1 |
 | P5 | Improve Thm 75 (no linearly many singleton parts); get a finer description of $\mathrm{SP}_A$ for groups of index $\le 2^{nk}$ | Def 70, Lemmas 71 to 74, Thm 75 | "could be useful" for P1 to P4 |
-| P6 | Prove that no tree-like circuit satisfies the conditions of Thm 67. Known (from Thm 68): no tree-like circuit with logarithmic fan-in degree has orbit one, since trees cancel nothing. Open: tree-like circuits with orbit $>1$ "or fewer degree restrictions" | Thm 67, Thm 68, Lemma 77 | The paper hopes the answer is negative (no such trees). Tree-like circuits were the "first idea" for a construction (p. 46), "we suspect that trees are not symmetric enough" |
+| P6 | Prove that no tree-like circuit satisfies the conditions of Thm 67. Known (from Thm 68): no tree-like circuit with logarithmic fan-in degree has orbit one, since trees cancel nothing. Open: tree-like circuits with orbit $>1$ "or fewer degree restrictions" | Thm 67, Thm 68, Lemma 77 | The paper hopes the answer is negative (no such trees). Tree-like circuits were the "first idea" for a construction, "we suspect that trees are not symmetric enough" (p. 47; corrected from p. 46, audit defect D6) |
 | P7 | Apply the technique elsewhere: symmetric arithmetic circuits for permanent and determinant under weaker symmetry groups (Dawar and Wilsenach). Even paths is "probably only useful" for XOR circuits; the fact that $\mathrm{SP}_A$ changes little between layers "could lead to new insights" | Def 70, Lemma 80 | No consequence claimed |
 | B | A belief, not a question: for polynomial-size circuits with hypercube symmetries "a support theorem in that strong form does not hold" (strong form: every gate supported by a constant number of points). The technique uses no support theorem | Def 70 | Motivates alternating supporting partitions in place of supports |
 
@@ -387,11 +401,26 @@ Open problems stated elsewhere in v1:
 - S3 (p. 5): does the approach apply to CPT with witnessed symmetric choice? The paper
   notes that this logic defines the CFI query on unordered CFI graphs with a single
   orbit, "precisely the example for which we have the circuit lower bound".
+- S4 (p. 42; added after the audit, defect D3). The question the paper calls "the most
+  important question": are there objects that are neither CFI-symmetric nor have
+  symmetric bases? Ideally every CPT-definable $\mu$ would satisfy the symmetric basis
+  condition (Def 56). Depends on: Def 17, Def 56, Lemma 59, Thms 32, 33, Lemma 61.
+  Positive answer (every CPT-definable object has symmetric bases), per the paper:
+  super-polynomial lower bounds against suitable circuits "would actually separate CPT
+  from P" because they would rule out every CPT algorithm for the CFI query, not only
+  CFI-symmetric ones. The paper: "We do not know if this ideal situation is in fact
+  reality. However, we have an example that suggests it is not." The example leads to
+  Lemma 61: invariance and logarithmic codimension alone do not give a symmetric basis.
+  S2's second part (do the Lemma 61 spaces occur in a CPT-definable set) is the open
+  sub-question.
 
 Only in MFCS Section 7: close the gap between Thms 1 and 2; then lift the approach to
 all CPT algorithms, not only CFI-symmetric ones; the symmetric-basis class is not all
 CPT-definable sets; and an alternative route via the isomorphism problem of multipedes,
 "of particular interest" if the unordered CFI query turns out to be CPT-definable.
+The third item overstates the arXiv text (audit defect D3): arXiv pp. 40, 42 and 43 say
+only that objects without symmetric bases "may a priori be CPT-definable"; S4 is open
+there.
 
 **Check of E4's list.** E4's seven items match P6, P3, P4, P5, part of P2, P7 and B.
 - Missing: **P1**, the paper's first-listed problem (polynomial orbit in general, not
@@ -530,7 +559,128 @@ others; Dixon and Mortimer).
    their sum, so $|\mathrm{Orb}_E(\mu)|\le2$. Then Lemma 8 gives
    $\mathrm{maxOrb}_E(\mu)\le2|\mathrm{tc}(\mu)|$, polynomial for an activated set. If this
    is right, a CFI-symmetric set is super-symmetric in the sense of Def 9, the
-   super-symmetry hypothesis of Thms 1 and 67 and of Thm 31 item 5 is redundant, and
-   the remark "or vice versa" on p. 3 (CFI-symmetric but not super-symmetric) has no
-   instance. This would widen the class of programs covered, not change the gap. Derived
-   here, unaudited; the auditor should check it first.
+   super-symmetry hypothesis of Thms 1 and 67 and of Thm 31 item 5 is redundant. The
+   remark "or vice versa" on p. 3 (CFI-symmetric but not super-symmetric) has no
+   instance **only if super-symmetry is read as Def 9**. On p. 3 super-symmetry means
+   fixed by all flips; in that sense every nonempty CFI-symmetric set is an instance,
+   since its flip orbit is exactly 2 (corrected after the audit, defect D2; see
+   Section 11, A1 and A7). This would widen the class of programs covered, not change
+   the gap. Derived here; audited in `ledger/2026-12-07-H-01-auditor-1.md`, confirmed.
+
+After the audit: points 1, 2, 4 and 9 are confirmed and point 3 is confirmed as a
+mismatch with the repair open. The audited forms are in Section 11; the text of this
+section is kept as first written, apart from the D2 correction in point 9.
+
+## 11. Audited remarks
+
+Added after the audit `ledger/2026-12-07-H-01-auditor-1.md` (verdict pass). Each item
+below was checked again by me against the TeX source of v1 before it was written here.
+Where I could not confirm something, I say so.
+
+**A1. CFI-symmetry gives flip orbit exactly 2 (sheet point 9, sharper form; audit
+Evidence 7).** Let $\mu\neq\emptyset$ be CFI-symmetric. By the paper's definition of
+$\mathrm{tc}$ (p. 6), $\mu\in\mathrm{tc}(\mu)$, so Def 17 condition 2 applies to
+$\mathcal C(\mu)$ and each $\gamma\in\mathcal C(\mu)$ has $|\mathrm{Orb}_E(\gamma)|=2$.
+Hence $\varphi_\gamma(F)=[\rho_F\gamma\neq\gamma]$ is a nonzero homomorphism
+$\mathbb F_2^E\to\mathbb Z_2$. Condition 1 gives
+$\mathrm{Stab}_E(\mu)=\ker\sum_\gamma\varphi_\gamma$; Prop 25 gives
+$\mathrm{Stab}_E(\mu)=\bigcap_\gamma\ker\varphi_\gamma$. The second has index
+$2^{\dim\mathrm{span}\{\varphi_\gamma\}}$, the first index at most 2. So all
+$\varphi_\gamma$ equal one functional $\varphi\neq0$, and $|\mathcal C(\mu)|$ is odd
+(otherwise the sum is 0 and $\mu$ would be fixed by all flips, against
+$\ker\varphi\neq\mathbb F_2^E$). Therefore $|\mathrm{Orb}_E(\mu)|=2$ exactly; for
+$\mu=\emptyset$ it is 1. Consequences: Lemma 8 gives
+$\mathrm{maxOrb}_E(\mu)\le2|\mathrm{tc}(\mu)|$, and Lemma 27 bounds the unrestricted
+fan-in dimension by $\log(2|\mathrm{tc}(\mu)|)$. So a CFI-symmetric activated set is
+super-symmetric in the sense of Def 9, and the super-symmetry hypothesis of Thms 1, 67
+and of Thm 31 item 5 is redundant. MFCS p. 73:12 says super-symmetry is required for
+exactly this step. Also checked by me: $\sup_{\mathrm{CFI}}(\mu)=\{e:\varphi(\chi(e))=1\}$,
+so by Thm 21 item 3, $\mathcal X(r)=\sup_{\mathrm{CFI}}(\mu)$. The auditor's exhaustive
+check over three edges is `checks/audit_H-01_cfi_symmetry.py` with its log; I did not
+rerun it.
+
+**A2. The inequality in the proof of Thm 21 fails in general; Thm 21 stands for
+CFI-symmetric sets (sheet point 2; audit Evidence 7).** The proof of Thm 21 (p. 20)
+asserts $|\mathrm{Orb}_G(\mu)|\le|\mathrm{Orb}_{\mathrm{Aut}(\mathfrak G^S)}(\mu)|$.
+Counterexample (the auditor's, checked by hand): path $a$–$b$–$c$, $e=ab$, $f=bc$,
+$S=\{a\}$, $\mu=\{e_0,f_1\}$. $\mathrm{Aut}(G)=\{\mathrm{id},\pi\}$ with $\pi$ swapping $a,c$.
+$(\rho_\emptyset,\pi)\mu=\{f_0,e_1\}\neq\mu$, so $|\mathrm{Orb}_G(\mu)|=2$. The cycle space
+is trivial, and the only automorphism of $\mathfrak G^S$ over $\pi$ is
+$(\rho_{\{e,f\}},\pi)$, which maps $e_0\mapsto f_1$, $f_1\mapsto e_0$ and fixes $\mu$; so
+$|\mathrm{Orb}_{\mathrm{Aut}(\mathfrak G^S)}(\mu)|=1$. This $\mu$ is not CFI-symmetric
+(flipping both edges flips two components but moves $\mu$). The general bound
+$|\mathrm{Orb}_G(\mu)|\le|\mathrm{Orb}_{\mathrm{Aut}(\mathfrak G^S)}(\mu)|\cdot|\mathrm{Orb}_E(\mu)|$
+holds, because for each $\pi$ some $(\rho_F,\pi)$ lies in $\mathrm{Aut}(\mathfrak G^S)$
+($G$ connected, $|S\triangle\pi S|$ even) and flips are normal. With A1 the factor is 2,
+so Thm 21 item 2, and Thm 31 item 2, stand for CFI-symmetric sets. Theorem 32 (general
+sets) was not examined.
+
+**A3. Quantifier mismatch between Thm 75 and Lemma 80 (sheet point 3; audit Evidence
+7).** Confirmed by reading both statements. Thm 75 as stated negates only "for all large
+$n$, at least $cn$ singleton parts". The proof of Lemma 80 (statement p. 54, use of
+Thm 75 p. 55) needs, for every gate at every
+large $n$, fewer singleton parts than $|Q|\ge\epsilon n$, i.e. $o(n)$ uniformly over the
+gates. A sequential form ($o(n)$ along every sequence of groups of index $\le2^{nk}$)
+would give the uniform form by choosing a worst gate for each $n$; the stated form does
+not. Whether the proof gives the sequential form (padding the other indices with
+$\mathrm{Sym}_n$) depends on the proof of Lemma 74 (appendix Thm 85, Lemmas 86 to 88),
+which neither the auditor nor I read. **Repair: not confirmed.** Status of Thm 68 as
+proved rests on this point.
+
+**A4. The index hypothesis in Lemma 80 (sheet point 4; audit Evidence 7).** Confirmed:
+no sentence in Section 8 states $[\mathrm{Sym}_n:\mathrm{Stab}_n(h)]\le2^{nk}$. It
+follows from Thm 68 items 1 and 2. Choose for each $\pi\in\mathrm{Sym}_n$ an extension
+$\sigma_\pi\in\mathrm{Aut}(C_n)$. If $\sigma_\pi h=\sigma_{\pi'}h$, then
+$\sigma_\pi^{-1}\sigma_{\pi'}$ fixes $h$ and extends $\pi^{-1}\pi'$, so
+$\pi^{-1}\pi'\in\mathrm{Stab}_n(h)$. Hence the index is at most
+$|\{\sigma_\pi h\}|\le|V_{C_n}|=\mathrm{poly}(2^n)\le2^{nk}$ for some $k$.
+
+**A5 (audit O1). An estimate in the proof of Thm 75 (p. 78) is wrong; the conclusion
+still follows.** The proof writes
+$\frac{n!}{(dn)!((1-c)n)!}\approx(1/d)^{dn}(1/(1-c))^{(1-c)n}/\sqrt{2\pi d(1-c)n}$.
+Stirling's formula gives an extra factor $n^{(c-d)n}e^{(d-c)n}$, which tends to 0 since
+$c<d$. My own computation for $c=0.1$, $d=0.9$, $n=100$: $\log_2$ of the left side
+$=-393.2$, of the right side $=22.9$ (the auditor reports the same). The contradiction
+does not need the estimate: the line before it reads
+$[\mathrm{Sym}_n:G_n]>\frac{n!\,2^{nk}}{|\Delta_n|!(n-|\Delta_n|)!}=\binom{n}{|\Delta_n|}2^{nk}\ge2^{nk}$.
+
+**A6 (audit O2). Convention for atoms; later computations (H-03) must use it.** Read
+literally, Def 17 fails at atoms: $\mathcal C(e_i)=\{[z]\cap e_i:z\in e_i\}=\emptyset$, so a
+component $\{f_0\}$ of $\{f_0,g_0\}$ (Example 16) would have to be fixed by every flip,
+yet flipping $f$ moves it. The paper calls Example 16 CFI-symmetric (p. 14, and again in
+Example 60). The base case of the kernel lemma (Lemma 26: leaf $[e_0]$, row
+$\chi(e)^{\mathsf T}$, kernel $=\mathrm{Stab}_E(e_0)$) shows the intended convention:
+**an atom $e_i$ counts as having one component, flipped by $\rho_F$ iff $e\in F$.**
+Equivalently, in Def 17 (ii) with $y=e_i$, the number of flipped components of $y$ is
+$|F\cap\{e\}|$. A related point of notation: arXiv labels leaves $[e_0]$, MFCS $[e_i]$;
+the class $[e_i]$ contains whichever of $e_0,e_1$ lie in $\mathrm{tc}(\mu)$.
+
+**A7 (audit O3). Strict super-symmetry and CFI-symmetry exclude each other for
+nonempty sets.** By A1, a nonempty CFI-symmetric set has flip orbit 2, so it is not
+fixed by all flips. On p. 3 ("fixed by all edge flips") and p. 11 (Dawar, Richerby,
+Rossman's notion) super-symmetry is the strict notion. So p. 3's statement that the
+known algorithms use sets that are "both super-symmetric and CFI-symmetric" holds only
+with super-symmetry read as Def 9. Not checked: which set in Dawar, Richerby, Rossman
+2008 or Pakusa, Schalthöfer, Selman 2018 plays the role of $\mu$; those papers were not
+read.
+
+## 12. Changes after the audit
+
+- D1: Section 0 and Section 4 (headers of Thms 21, 29) now call MFCS Thms 11 and 16
+  counterparts and state how they differ (homogeneity without length bound and
+  $\Omega(\mathrm{tw}_n)$ in MFCS Thm 16; no restricted fan-in clause in MFCS Thm 11).
+- D2: Section 10, point 9: the "or vice versa" clause is now restricted to Def 9; under
+  the p. 3 sense every nonempty CFI-symmetric set is an instance.
+- D3: Section 7: S4 added, the "most important question" of p. 42, with dependencies
+  and the paper's stated consequence; the MFCS sentence on the symmetric-basis class is
+  flagged as an overstatement, in Section 4 and Section 7.
+- D4: Section 5, row 2d: the exclusion of $\Omega(\mathrm{tw}_n/n)$ is attributed to
+  Thm 68 with Cor 69, not to Thm 2 as stated.
+- D5: Section 7, P1: the claim that P1 with P2 and P3 excludes the circuits of Thm 67
+  is marked as my inference; the paper's own statements (p. 46, p. 60) are quoted.
+  Section 4: the Dixon and Mortimer comparison moved from Thm 75 to Lemma 74.
+- D6: Section 7, P6: page corrected to p. 47. The ledger defects of D6 (six-line
+  summary, Run section) concern the first hand-in, which is left as filed; the second
+  hand-in follows the format.
+- Also: Section 5 row 1e, Section 6 fan-in row and Section 10 point 9 now point to
+  Section 11.
