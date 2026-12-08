@@ -1,7 +1,8 @@
 # The CFI query over unordered hypercubes, decided without choice and without counting
 
-A-11. Builder note, 7 Dec 2026. Third run, corrected after the audit
-`ledger/2026-12-07-A-11-auditor-1.md` (fail; changes listed in §14). It condenses, for a
+A-11. Builder note, 7 Dec 2026. Corrected after its audits: the changes after
+`ledger/2026-12-07-A-11-auditor-1.md` are listed in §14; those after
+`ledger/2026-12-07-A-11-auditor-2.md` in `ledger/2026-12-08-A-11-builder-4.md`. It condenses, for a
 reader who knows descriptive complexity, `notes/a/A-04-hypercube-dp.md` (the scheme),
 `notes/a/A-07-choiceless-program.md` (the program and its bounds) and
 `notes/a/A-10-literature-convention.md` (the conventions). This note changes no
@@ -42,7 +43,9 @@ record is in §10.1.
 **Paths.** All paths are relative to the root of the repository. `notes/` holds the notes
 (`notes/a/` is kept on the branch of team A), `ledger/` the hand-ins, audits and rulings,
 `checks/` the scripts and their logs, `lean/` the Lean library, `sources/pdf/` the local
-copies of sources. This note itself is not yet audited in its corrected form.
+copies of sources. Its audits: `ledger/2026-12-07-A-11-auditor-1.md` (fail),
+`ledger/2026-12-07-A-11-auditor-2.md` (pass, three minor defects), and the diff read of
+their correction, `ledger/2026-12-08-A-11-auditor-3.md`.
 
 ---
 
@@ -266,7 +269,9 @@ query** asks for it (`STATE.md` E1, proved in `notes/t/T-04-twist-note.md`).
 
 **Two preprints of September 2026.** The following sentences are those allowed by the
 audit of A-13 (`ledger/2026-12-07-A-13-auditor-1.md`, item 5). A-13 passed that audit with
-two major defects, whose corrections are in progress at the time of writing.
+two major defects. They were corrected in a second run (`ledger/2026-12-07-A-13-scout-2.md`),
+which was not audited again: corrections after a pass (state of the record on 8 Dec 2026,
+`BOARD.md`).
 
 > Two preprints of 23 and 24 September 2026, with OpenAI as organisational author (doi
 > 10.83295/w6f2-js7n and 10.83295/pybe-sguw), claim, respectively, that CPT with counting
@@ -277,15 +282,13 @@ two major defects, whose corrections are in progress at the time of writing.
 > $\mathbb F_3$. They do not treat the CFI query over hypercubes. If the first is correct,
 > the hypercube query is not needed to separate CPT with counting from polynomial time.
 
-The same repository announces a Lean formalization of the first preprint, not checked here,
-and states that "Some of the unformalized results could have issues" [A-13 §1.3, the
-scout's reading of the repository's README; the A-13 audit did not check the README].
+The repository that holds the two preprints also announces a Lean formalization of the first, which is not checked here.
 
 **What the theorem does and does not mean for the separation question.** Each sentence
 carries its status.
-- The hypercube query was suggested as a candidate for separating CPT from polynomial time,
-  where CPT means choiceless polynomial time with counting (dissertation pp. 22, 28;
-  2302.05426, p. 6). [sourced, A-08 §2.4, A-10 §1.1]
+- The hypercube query was suggested as a candidate for separating CPT from polynomial time
+  (dissertation pp. 22, 28), where, in 2302.05426 (p. 6), CPT means choiceless polynomial
+  time with counting. [sourced, A-08 §2.4, A-10 §1.1]
 - Without counting, choiceless polynomial time is known not to capture polynomial time:
   the parity of the size of a set is not definable there (dissertation, Theorem 3.2.2,
   p. 49). [recorded in H-06 §6 and in its audit, E4; not read for this note]
@@ -831,7 +834,7 @@ change of presentation. This concerns a stronger logic. Pago's withdrawn 2107.03
 Push 3.
 
 **The September 2026 preprints and the scheme.** The sentence allowed by the audit of A-13
-(item 5; A-13's corrections in progress):
+(item 5; A-13 was corrected after that audit and not audited again; state on 8 Dec 2026):
 
 > With box regions, the scheme does not run on the witness structures of these preprints.
 > There a face translation shifts the value of a boundary block by a term that depends on
@@ -975,9 +978,11 @@ note records it, `ledger/2026-12-07-A-11-auditor-1.md`, M1).
 
 *Other notes used here.* A-10: two audits, pass, with defects, corrected. H-06: one audit,
 pass, with minor defects corrected in a second run. A-08: four audits (fail, pass, fail,
-pass); its sixth run is not audited. A-13: one audit, pass, with two major defects whose
-corrections are in progress. A-09: first audit fail, second audit pass with defects to
-correct before any ruling.
+pass); its sixth run is not audited. A-13: one audit, pass, with two major defects,
+corrected in a second run and not audited again (its result: §8). A-09: three
+audits (fail, pass, pass); by the chair's ruling of 7 Dec on the third audit (`BOARD.md`),
+its generalized lemmas and its product lemma are proved and its abstract theorem stays derived and conditional.
+(State of the record on 8 Dec 2026.)
 
 **All checking was done by automated agents of one kind. No person has read the proof.**
 
@@ -1028,7 +1033,7 @@ cube part of the automorphism; the converse of the bridge; a family statement fo
 - The program is in a readable notation with explicit closing marks, not the literal
   syntax of BGS §4.4–4.5. Its text is Appendix A.
 - The transfer to Pago's form of choiceless polynomial time is not verified (§1, §3).
-- This note is a condensation; its corrected form is not yet audited.
+- This note is a condensation. Its audits are listed at the head.
 
 ---
 
@@ -1064,12 +1069,14 @@ question 9 in the wording allowed by the audit of A-13.
 
 ---
 
-## 12. Outlook (under audit)
+## 12. Outlook
 
 `notes/a/A-09-which-base-graphs.md` asks which other base graphs carry the structure the
 scheme uses (a halving family, blocks by labels, gluing, definability from the bare graph).
-It is **under audit** (first audit fail; second audit pass with defects to correct before
-any ruling). Nothing is claimed here beyond hypercubes.
+By the chair's ruling of 7 Dec on its third audit, its generalized lemmas and its product lemma are proved; its
+abstract theorem stays derived and conditional, and no family other than hypercubes is
+claimed to be decided choicelessly (`BOARD.md`; state on 8 Dec 2026). Nothing is claimed
+here beyond hypercubes.
 
 ---
 
@@ -1086,8 +1093,8 @@ rather than on a written check, or are open.
 3. **The PSS union and Def. 17**, and whether the program is a DRR-algorithm: open (§2,
    Push 3).
 4. **Theorem B** at $n=2$ rests on a reading; not ruled.
-5. **Not audited:** H-06 Lemma 5 and §6; the sixth run of A-08; the corrections of A-13 in
-   progress.
+5. **Not audited:** H-06 Lemma 5 and §6; the sixth run of A-08; the corrections of A-13
+   after its audit (state on 8 Dec 2026).
 6. **Sources.** Every source statement here is relayed from A-08, A-10, A-13, H-06 and the
    audits, with their read depths, except BGS §2.4 and §5.1, which were read for this note.
 
