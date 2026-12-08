@@ -1,0 +1,45 @@
+'ComplexityTrails.CFI.Hypercube.inputGraph_aut_table_invariant' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ComplexityTrails.CFI.Hypercube.exists_atomEquiv_of_inputGraph_aut' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ComplexityTrails.CFI.Hypercube.inputGraph_adj_inl_inr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexityTrails.CFI.Hypercube.inputGraph_not_adj_inl_inl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexityTrails.CFI.Hypercube.inputGraph_not_adj_inr_inr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexityTrails.CFI.Hypercube.input_eq_image_nbhd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexityTrails.CFI.Hypercube.degree_inr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexityTrails.CFI.Hypercube.degree_inl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexityTrails.CFI.Hypercube.inputGraph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexityTrails.CFI.Hypercube.inputGraph.instDecidableRel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexityTrails.CFI.Hypercube.accepts_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexityTrails.CFI.Hypercube.exists_eq_flipAtom_comp_cubeAut' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ComplexityTrails.CFI.Hypercube.inputGraph_aut_table_invariant : ∀ {n : ℕ},
+  3 ≤ n →
+    ∀ (t : ComplexityTrails.CFI.Hypercube.Charge n)
+      (γ : ComplexityTrails.CFI.Hypercube.inputGraph t ≃g ComplexityTrails.CFI.Hypercube.inputGraph t),
+      ∃ φ σ,
+        (∀ (a : ComplexityTrails.CFI.Hypercube.Atom n), γ (Sum.inl a) = Sum.inl (φ a)) ∧
+          (∀ (C : ComplexityTrails.CFI.Hypercube.Subcube n), (σ C).dim = C.dim) ∧
+            (∀ (d : ℕ) (C : ComplexityTrails.CFI.Hypercube.Subcube n),
+                C.dim = d →
+                  Finset.image (fun τ => Finset.image (ComplexityTrails.CFI.Hypercube.PointTy.map (⇑φ) d) τ)
+                      (ComplexityTrails.CFI.Hypercube.entryAux t d C) =
+                    ComplexityTrails.CFI.Hypercube.entryAux t d (σ C)) ∧
+              Finset.image (fun τ => Finset.image (ComplexityTrails.CFI.Hypercube.PointTy.map (⇑φ) n) τ)
+                  (ComplexityTrails.CFI.Hypercube.entryAux t n (ComplexityTrails.CFI.Hypercube.Subcube.top n)) =
+                ComplexityTrails.CFI.Hypercube.entryAux t n (ComplexityTrails.CFI.Hypercube.Subcube.top n)
+SORRY 0: []
+ALL AXIOMS USED UNDER ComplexityTrails.CFI.Hypercube.GraphAux: [propext, Classical.choice, Quot.sound]
+SORRY 0: []
+ALL AXIOMS USED UNDER ComplexityTrails.CFI.Hypercube: [propext, Quot.sound, Classical.choice]
+SORRY 6: [ComplexityTrails.Bridge.Examples.isCostToStructure_junta,
+ ComplexityTrails.Bridge.Examples.le_leaves_of_eval_eq_parity,
+ ComplexityTrails.Bridge.Examples.parityRecord,
+ ComplexityTrails.Bridge.Examples.parity_not_mem_junta,
+ ComplexityTrails.Bridge.isCostToStructure_iff_image_le,
+ ComplexityTrails.Bridge.isCostToStructure_ofFamily_iff]
+ALL AXIOMS USED UNDER ComplexityTrails: [propext, Quot.sound, Classical.choice, sorryAx]
+exit 0

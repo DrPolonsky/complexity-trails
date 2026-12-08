@@ -80,6 +80,7 @@ lean/
         Points.lean                  the point objects of a block; Lemma A; the facts the join uses
         Entries.lean                 the join, the entries, the read-out; Lemma B; the Theorem; invariance
         Sizes.lean                   the counts of the note that concern the objects
+        InputGraph.lean              L-08: the bare input graph G^t; its automorphisms (n >= 3); invariance of the table
     Contexts/                    L2, contexts and solution sets (ComplexityTrails.Contexts)
       Context.lean                 contexts and their maps
       SolutionFunctor.lean         the solution functor

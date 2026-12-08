@@ -1,0 +1,13 @@
+InputGraph sha256 old db4660fdc81dea1659caf5447e66e02bd35b71e7416b5444e7e7036eecdbfab3
+InputGraph sha256 new d51595c6663b069051613b90942744e2e9ba8def5db8904cfc4873ec12187b72
+InputGraph imports equal
+InputGraph new declarations (10): theorem GraphAux.inputGraph_adj_inr_inl, theorem GraphAux.card_nbhd, theorem GraphAux.mem_star_iff, theorem GraphAux.mem_nbhd_iff, theorem GraphAux.card_filter_coord_sum, theorem GraphAux.lt_two_pow_pred, theorem GraphAux.dim_top, theorem GraphAux.subcube_top, theorem GraphAux.aut_inl, theorem GraphAux.aut_inr
+old declarations compared: 12; changed or missing: 0
+
+# The six earlier Hypercube files against the SHA-256 recorded in checks/audit_L-07_versions.log:
+a018c310b82c9451b685d8fcf0e7d7992fc2961796222e21c4dffe859ce3be61  ComplexityTrails/CFI/Hypercube/Cube.lean
+f934aa24a767942e6b9148fc5a856825220d2a0d1d0b30cc5a26c7ca49d0a2e1  ComplexityTrails/CFI/Hypercube/Objects.lean
+6d9c36075fc11dc8ab1f9e14cdb56f45935c0a04570f977f6785f482baa3226b  ComplexityTrails/CFI/Hypercube/Aut.lean
+b23d253b388a7ca587e33b10c60ad061d8fe2e8e3e51070b5bb536a6b301dbb4  ComplexityTrails/CFI/Hypercube/Points.lean
+9a525bf301174b33a09f6fc7fe121ae4d62def0053c0d7a88abf7e9165bcb211  ComplexityTrails/CFI/Hypercube/Entries.lean
+bfa90d82031bfe8ea0052686e03aab31743f33b004c07a03ee8d6d98dfdd012c  ComplexityTrails/CFI/Hypercube/Sizes.lean

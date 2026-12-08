@@ -17,3 +17,4 @@ public import ComplexityTrails.CFI.Hypercube.Aut
 public import ComplexityTrails.CFI.Hypercube.Points
 public import ComplexityTrails.CFI.Hypercube.Entries
 public import ComplexityTrails.CFI.Hypercube.Sizes
+public import ComplexityTrails.CFI.Hypercube.InputGraph
