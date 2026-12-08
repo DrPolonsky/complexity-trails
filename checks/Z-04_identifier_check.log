@@ -4,6 +4,7 @@ arXiv 2101.05142v1 | Resolution with Symmetry Rule applied to Linear Equations |
 arXiv 2109.14409v1 | The Overlap Gap Property: a Geometric Barrier to Optimizing over Random Structures | David Gamarnik | 2021
 arXiv 2109.07218v2 | Limitations of the Invertible-Map Equivalences | Anuj Dawar | 2021
 arXiv 2104.12999v5 | Separating Rank Logic from Polynomial Time | Moritz Lichter | 2021
+arXiv 2401.07147v1 | Choiceless Computation and Symmetry: Limitations of Definability | Benedikt Pago | 2024
 arXiv 2404.17775v2 | Limits of Sequential Local Algorithms on the Random $k$-XORSAT Problem | Kingsley Yung | 2024
 arXiv 2206.15253v1 | Cohomology in Constraint Satisfaction and Structure Isomorphism | Adam Ó Conghaile | 2022
 arXiv 1602.05409v2 | Lasserre Lower Bounds and Definability of Semidefinite Programming | Anuj Dawar | 2016
@@ -12,6 +13,7 @@ arXiv 2210.07869v8 | Witnessed Symmetric Choice and Interpretations in Fixed-Poi
 arXiv 2604.04760v2 | Optimal Lower Bounds for Symmetric Modular Circuits | Benedikt Pago | 2026
 arXiv 1107.5550v2 | The solution space geometry of random linear equations | Dimitris Achlioptas | 2011
 arXiv 2003.13745v2 | On the Weisfeiler-Leman Dimension of Finite Groups | Jendrik Brachter | 2020
+arXiv 1607.04287v1 | Linear Diophantine Equations, Group CSPs, and Graph Isomorphism | Christoph Berkholz | 2016
 arXiv 1612.01147v3 | The limits of SDP relaxations for general-valued CSPs | Johan Thapper | 2016
 arXiv 2407.09097v3 | Limitations of Affine Integer Relaxations for Solving Constraint Satisfaction Problems | Moritz Lichter | 2024
 arXiv 2504.16820v1 | Symmetric Proofs in the Ideal Proof System | Anuj Dawar | 2025
@@ -27,8 +29,13 @@ doi 10.1073/pnas.2108492118 | The overlap gap property: A topological barrier to
 doi 10.1007/978-3-642-15025-8_28 | Choiceless Computation and Symmetry | Rossman | 2010
 doi 10.1145/3572918 | Separating Rank Logic from Polynomial Time | Lichter | 2023
 doi 10.1016/j.tcs.2008.12.049 | Affine systems of equations and counting infinitary logic | Atserias | 2009
+doi 10.1016/j.apal.2007.11.011 | Choiceless polynomial time, counting and the Cai–Fürer–Immerman graphs | Dawar | 2008
 doi 10.4230/DFU.Vol7.15301.1 | Polymorphisms, and How to Use Them | Barto | 2017
 doi 10.4230/LIPIcs.ICALP.2024.123 | Limits of Sequential Local Algorithms on the Random k-XORSAT Problem | Yung | 2024
 doi 10.4230/LIPIcs.MFCS.2026.97 | The Power of Small Symmetries | Gaevoy | 2026
 doi 10.83295/w6f2-js7n | Choiceless polynomial time with counting does not capture polynomial time | OpenAI | 2026
 doi 10.5281/zenodo.24048227 | Choiceless polynomial time on graphs of maximum degree three: finite-field linear algebra versus canonical towers | Liston | 2026
+doi 10.4230/LIPIcs.CSL.2021.33 | Choiceless Computation and Symmetry: Limitations of Definability | Pago | 2021
+doi 10.83295/pybe-sguw | Witnessed symmetric choice is strictly stronger than choiceless polynomial time with counting | OpenAI | 2026
+doi 10.5281/zenodo.24025833 | The A-group dichotomy for choiceless polynomial time on bounded colour classes | Liston | 2026
+doi 10.4230/LIPIcs.ICALP.2024.1 | Limits of Symmetric Computation (Invited Talk) | Dawar | 2024
