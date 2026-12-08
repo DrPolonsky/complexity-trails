@@ -212,3 +212,14 @@ five-hour window (resets 03:40) and 24 percent of the week.
   dissertation; Royer 1997; Hemaspaandra and Thakur 2004.
 - **Budget.** The watch asks for a stop at 85 percent. The chair dispatches nothing new
   after run 170.
+
+**Addendum, 23:55.** The usage watch reads 84 percent of the five-hour window; the stop
+mark is 85. Nothing is in flight. Since the checkpoint: the Lean docstrings are
+corrected (run 169); the second audit of A-11 passed with three minor defects (run
+170). `main` and the team branches are merged and pushed.
+
+- **Next, first.** A-11: the fixes P1 to P3 of `2026-12-07-A-11-auditor-2.md`, then a
+  diff read; then publication in the form the owner names.
+- **Then.** The minor wording owed (A-09, Z-04), `sources/README.md`, H-07, and the open
+  issues, at the profile `standard`.
+
