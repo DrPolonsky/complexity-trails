@@ -52,9 +52,11 @@ Note `notes/a/A-04-hypercube-dp.md` of Team A, part 3.2, read in full; audits
 ## Status
 
 Issue L-06. Statements reviewed (`ledger/2026-12-07-L-06-auditor-1.md`, pass). Proof stage,
-run 3: every statement of this file has a proof and no `sorry` remains; not yet audited.
+run 3: every statement of this file has a proof and no `sorry` remains. Proofs audited:
+`ledger/2026-12-07-L-06-auditor-2.md` (run 2) and `ledger/2026-12-07-L-06-auditor-3.md`
+(run 3), both pass; the file was checked again, unchanged, in the audits of L-07 and L-08.
 Auxiliary lemmas and definitions marked "added at the proof stage" are not part of the
-review. The status is set by an audit and recorded in `ledger/`, not here.
+review. Statuses are recorded in `ledger/`.
 -/
 
 @[expose] public section

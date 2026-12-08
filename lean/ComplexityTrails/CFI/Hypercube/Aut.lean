@@ -72,8 +72,9 @@ with $n \ge 3$, the partition into edges is recovered from the input.
 
 ## Status
 
-Issue L-07. Proofs complete, no `sorry`. Not yet audited. The status is set by an audit and
-recorded in `ledger/`, not here.
+Issue L-07. Proofs complete, no `sorry`. Audited: `ledger/2026-12-07-L-07-auditor-1.md`,
+pass; checked again, unchanged, in the audit of L-08. Its declarations are auxiliary to the
+reviewed statements and had no statement review. Statuses are recorded in `ledger/`.
 -/
 
 @[expose] public section

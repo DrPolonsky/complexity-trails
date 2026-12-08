@@ -1,7 +1,10 @@
 # L-08. Statement sheet: the bare input graph and invariance of the table
 
 Formalizer, 7 Dec 2026. Stage: the statements were written before any proof, then proved in
-the same run (part 4). They are not yet reviewed or audited.
+the same run (part 4). They were reviewed and the build audited in
+`ledger/2026-12-07-L-08-auditor-1.md` (pass). Its defects S1 to S3 are corrected here in a
+later run (`ledger/2026-12-07-L-08-formalizer-2.md`); each correction is marked "(S1)", "(S2)"
+or "(S3)".
 
 **File.** `lean/ComplexityTrails/CFI/Hypercube/InputGraph.lean`, namespace
 `ComplexityTrails.CFI.Hypercube`. It imports `Entries.lean`, and through it `Aut.lean`, and
@@ -75,11 +78,19 @@ uncoloured graph $G^t$. Then:
 - $\gamma$ maps atoms to atoms. Call $\varphi$ the bijection of the atoms it induces.
 - $\varphi$ acts on hereditarily finite objects over the atoms elementwise. On points this is
   `PointTy.map φ d`; on tuples, `τ.image`; on entries, the image of the entries.
-- There is a permutation $\sigma$ of the subcubes of $Q_n$ that preserves dimension, with
-  $\varphi(\nu_C)=\nu_{\sigma C}$ for every subcube $C$. Here $\nu_C$ is `entryAux t d C` with
-  $d=\dim C$. So the table, as a family indexed by subcubes, is mapped onto itself.
-- The top entry $\nu_V$ is mapped onto itself. The output is "$\nu_V\ne\emptyset$" (`accepts`,
-  and `accepts_iff` gives the total charge), so the object that decides the output is unchanged.
+- **The content is the table clause.** There is a permutation $\sigma$ of the subcubes of
+  $Q_n$ that preserves dimension, with $\varphi(\nu_C)=\nu_{\sigma C}$ for every subcube $C$.
+  Here $\nu_C$ is `entryAux t d C` with $d=\dim C$. So every entry goes to the entry of a subcube
+  of the same dimension, and the table, as a family indexed by subcubes, is mapped onto itself.
+- The last clause, $\varphi(\nu_V)=\nu_V$, is **trivial** and is not part of the content. It
+  holds for every map of the atoms and every $n$, with no automorphism hypothesis, because by
+  Lemma B (`entry_top`) $\nu_V$ is $\{\emptyset\}$ or $\emptyset$, and both are fixed by every
+  elementwise map. The audit proved this (`checks/audit_L-08_reading.lean`, `audit_top_trivial`).
+  (S1)
+
+*What a reader may claim* (in the auditor's words, S1). For $n\ge3$ and every charge, the whole
+table is invariant under every automorphism of the bare input graph, and its read-out decides
+the parity (`accepts_iff`).
 
 *What it does not say.*
 - It does not formalize a choiceless (CPT/BGS) program that computes the entries from the bare
@@ -88,8 +99,10 @@ uncoloured graph $G^t$. Then:
 - Invariance is necessary for objects that such a program activates. It is not sufficient, and
   it is not a construction of the program.
 - Nothing is said for $n\le2$.
-- The output `accepts t` is a property of $t$ alone, so "the output is unchanged" is meaningful
-  only through the fourth clause: the top entry itself is fixed.
+- It does not say that $\sigma$ is the action of the cube part of $\gamma$. The proof builds
+  $\sigma$ that way, but the statement does not record it. (S1)
+- The output `accepts t` is a property of $t$ alone, and the fourth clause is trivial. Neither
+  says anything about automorphisms. (S1)
 
 *Why the statement has this form.*
 - `entryAux t d C` is used with a hypothesis `C.dim = d`, as in the reviewed
@@ -98,8 +111,10 @@ uncoloured graph $G^t$. Then:
 - $\sigma$ is an `Equiv`, so "mapped onto itself" is part of the statement and not a further
   lemma. In the proof, $\sigma$ is $C\mapsto\pi C$ for the cube automorphism $\pi$ underlying
   $\varphi$.
-- The fourth clause follows from the third with $\sigma V=V$. It is stated separately so that
-  the claim about the output can be read off directly.
+- The fourth clause follows from the third with $\sigma V=V$. It also follows from Lemma B
+  alone, for every map of the atoms: $\nu_V$ is $\{\emptyset\}$ or $\emptyset$ (`entry_top`).
+  So it carries no information about automorphisms. Dropping it, or replacing it by
+  $\sigma V=V$, would change the statement and needs a review. (S3)
 
 **How 8 is proved (plan).** Theorem 7 gives $\varphi$. The reviewed
 `exists_eq_flipAtom_comp_cubeAut` (L-07) gives $\varphi=\rho_F\hat\pi$ with
@@ -123,7 +138,11 @@ the top. This is the composition the audit checked outside the library
 - **Every statement of parts 1 and 2 has a proof.** No `sorry` remains in `InputGraph.lean`.
 - **Statements unchanged.** `checks/L-08_decls.log` compares the statement-stage copy (SHA-256
   above) with the final file, declaration by declaration:
-  - 12 declarations compared: 0 changed, 0 missing;
+  - the statement-stage file has 11 declarations (2 definitions, 1 instance, 8 theorems): 0
+    changed, 0 missing. The log says "12": its parser also counted a docstring line that begins
+    with the word "structure". That pseudo-entry compared equal too. (S2)
+  - The statement-stage copy is now kept in the repository at
+    `checks/L-08_stage/InputGraph.lean`, so the comparison can be rerun. (S2)
   - imports equal;
   - 10 new declarations, all theorems in the namespace `GraphAux`, each marked "Added at the
     proof stage of L-08".

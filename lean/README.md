@@ -103,6 +103,22 @@ goes to `Choiceless/`; the objects of `CFI/Hypercube/` live in graded `Finset` t
 (`PointTy`), and an equivariant embedding into mathlib's `Finsets` (ZFA without infinity,
 `Mathlib.SetTheory.Lists`) is where that model would attach.
 
+**State of `CFI/Hypercube/` (7 Dec 2026).**
+- All 50 reviewed statements of L-06 and all 8 statements of L-08 are proved and audited. No
+  `sorry` remains in the seven files, and each statement depends on at most `propext`,
+  `Classical.choice` and `Quot.sound`.
+- Audits:
+  - L-06: statement review `ledger/2026-12-07-L-06-auditor-1.md`; proofs
+    `ledger/2026-12-07-L-06-auditor-2.md` and `ledger/2026-12-07-L-06-auditor-3.md`.
+  - L-07 (`Aut.lean`, and the last L-06 statement): `ledger/2026-12-07-L-07-auditor-1.md`.
+  - L-08 (`InputGraph.lean`, statement review and build): `ledger/2026-12-07-L-08-auditor-1.md`.
+  - All pass.
+- `InputGraph.lean` defines the bare input graph directly, as a mathlib `SimpleGraph` over
+  $Q_n$. `input_eq_image_nbhd` identifies it with the gadget neighbourhoods.
+- Its theorem `inputGraph_aut_table_invariant`: for $n\ge3$ every automorphism of that graph
+  maps the table onto itself. Its last clause, on $\nu_V$, is trivial (Lemma B).
+- Not formal: the choiceless program in the model and its bounds.
+
 Later steps get their own folders when they start: `Circuits/` (L3), `Choiceless/`
 (L4), `Polymorphisms/` (L5), `CountingLogic/` (L6), `Calculus/` (L7).
 
