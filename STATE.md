@@ -296,10 +296,11 @@ above.
   audit of A-02).
 - **Q4.** For hypercubes of dimension at least 3 the CFI query is decided by a
   choiceless program without counting, in $5n+\lceil\log_2(n-1)\rceil+15$ steps and
-  with at most $20N^2$ active objects: derived, audited four times with no error found; "proved" was ruled and then suspended, because one lemma the proof cites (the gluing of quarter sets) is not written out (`ledger/2026-12-07-A-07-chair-2.md`). It
+  with at most $20N^2$ active objects: proved (`ledger/2026-12-07-A-07-chair-3.md`). "Proved" was first ruled, then suspended when a blind referee audit found that one lemma (the gluing of quarter sets) had no written proof, and restored when the lemma was written out and the referee passed the revision. It is a promise result. It
   holds for the structures of E1, of Pago 2023 and his dissertation, and of the two
   algorithm papers without their preorder (A-10, audited twice). The scheme's main
-  theorem, its two lemmas and its sizes are checked in Lean (48 of 50 statements). One
+  theorem, its two lemmas, its sizes, the automorphism group of the input and the
+  invariance of the table under it are checked in Lean (all statements). One
   building block is in print (Abu Zaid and others 2014); for the union over all halving
   splits, the gluing, the table over subcubes and the equality join: no source found
   after the searches of `notes/a/A-08-novelty-search.md`. Nothing has left the
