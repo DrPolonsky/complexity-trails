@@ -329,3 +329,33 @@ corrected (run 169); the second audit of A-11 passed with three minor defects (r
 - **For the owner.** Nothing is asked now. Gate E2-1 will ask which form of the bridge
   statement is the working target. Its evidence is M-10, K-06 and R-01, audited.
 
+## Checkpoint 8 (interim), 8 Dec 2026, 18:24 EST: the owner changes place; wave 1 under way
+
+- **Why.** The owner leaves in a few minutes and resumes from home. The machine may
+  sleep, and the session may not survive. This entry lets a chair pick up either way.
+- **Profile.** `standard`, with the owner's word of 17:57 (`ops/LOAD.md`). Usage watch:
+  26 percent of the five-hour window (resets 22:40), 43 percent of the week.
+- **Runs 176 to 179 (scouts), finished.** M-01, M-02, M-03, K-02: each handed in a
+  statement sheet, status claimed "sourced". Committed on `team/m` and `team/k`. Not
+  merged to `main`: a merge follows a passed audit. **None is audited. Nothing in them
+  is a finding yet.**
+- **Runs 180 to 183 (auditors), in flight since about 18:13.** One per sheet: M-03,
+  K-02, M-01, M-02. Their hand-ins will be `ledger/2026-12-08-<issue>-auditor-1.md` in
+  `.wt/m` and `.wt/k`. No audit hand-in is on disk at 18:23.
+- **To pick up.** Look for those four files. For each one present: read it, commit it
+  on the team branch, set the board row. For each one missing: resume the auditor by
+  its ID if the session still holds it; otherwise dispatch a fresh auditor with the
+  same brief (the sheet, the scout's hand-in, the copies in `sources/pdf/`; not the
+  scout's reasoning and no expected verdict). A failed audit reopens the issue with
+  the defects attached.
+- **Next scouts, as slots free.** M-06, M-04, M-05, K-01, R-02; then K-03, P-01, P-02,
+  Z-20. Up to 4 agents at once.
+- **For the owner, from the scouts' hand-ins (not audited).** No open copy was found
+  of: the published text and the CCC 2008 version of Allender, Koucký
+  (10.1145/1706591.1706594; 10.1109/CCC.2008.11); the STOC 2019 version of Chen, Tell
+  (10.1145/3313276.3316333); the published text and the CCC 2012 version of Lipton,
+  Williams (10.1007/s00037-013-0069-5; 10.1109/CCC.2012.44); the printed text and the
+  1991 conference version of Karchmer, Raz, Wigderson (10.1007/BF01206317;
+  10.1109/SCT.1991.160273). Each scout read an author copy or a report version and
+  says which.
+
