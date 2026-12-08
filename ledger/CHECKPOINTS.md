@@ -223,3 +223,39 @@ corrected (run 169); the second audit of A-11 passed with three minor defects (r
 - **Then.** The minor wording owed (A-09, Z-04), `sources/README.md`, H-07, and the open
   issues, at the profile `standard`.
 
+## Checkpoint 6, 8 Dec 2026, 11:50 EST (block 4; consolidation; the chair's session ends)
+
+- **Profile.** `standard`. Runs 171 to 175 (five). Usage watch at the end: 40 percent of
+  the five-hour window, 34 percent of the week.
+- **The owner's word, 8 Dec.** Consolidate the record. "Publish" means push. Small items
+  fixed, lessons saved. The owner moves to the next probe. No expert for now. The
+  charter's "open half" stays a todo.
+- **Done.**
+  - A-11 is in the form its audits allow to be published: P1 to P3 and Q1 to Q3 applied;
+    diff read passed (`2026-12-08-A-11-auditor-3.md`); the chair checked the last three
+    strings. It is the document for a reader outside.
+  - A-09: G1 to G3 and a status sync to the ruling of 7 Dec. Not audited (wording).
+  - Z-04: three wording fixes. `sources/README.md` lists every file of `sources/pdf/`.
+  - `ops/LESSONS.md`: lessons for the next chair; `prompts/chair_opening.md` lists it.
+- **Standing results.** Proposition U: proved, no condition
+  (`2026-12-07-T-02-chair-2.md`). The hypercube theorem: proved, a promise result for
+  $n\ge3$ (`2026-12-07-A-07-chair-3.md`). Lean: 58 statements, checked and audited.
+  Lemma 74 of Pago 2023: proved (H-10). T8: working, confirmed so far for decision
+  problems.
+- **Nothing in flight.** `main` and the team branches are merged and pushed.
+- **Owed, small.** Z-04 l. 567 page range (33:1 to 33:26 in the held copy). Duplicates
+  and one bot-check page in `sources/pdf/` (not in git; the owner's or next chair's
+  call). A-09: a ruling, or none, on primality and the factor statements of §2.1; the
+  head line "Everything is derived" reads loosely now. The worktrees' copies of
+  `BOARD.md` are stale; agents must read the root copy. Two derivations on row 1 of E9
+  await a second reader.
+- **Open issues.** H-07, Z-03, Z-05, Z-08, Z-09, L-02 review, L-03, L-04, L-05, A-03,
+  A-05, S-03, S-04. The follow-ups of A-09: the generalized program text; (D) for tori
+  and Hamming graphs.
+- **Sources not held.** Babai, Cameron, Pálfy 1982; Kannan 1982; Karp and Lipton 1980;
+  the Dahan dissertation; Hemaspaandra and Thakur 2004. Royer 1997 is now in
+  `sources/pdf/` (who saved it is not recorded).
+- **For the owner.** Findings about published texts stay in the repository until the
+  owner decides. The charter's "open half": proposed text in
+  `notes/a/A-13-separation-preprint-against-the-scheme.md`, §7.
+

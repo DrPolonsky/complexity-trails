@@ -93,7 +93,7 @@ audits of Z-01, A-01, H-01 and L-01.
 | H-06 | Definition 19 of Pago 2023 on the sets that the program of A-07 activates | Which activated sets are CFI-symmetric, with what CFI-support; proof or computation | A-07 ruled proved | audited-pass (run 125; five minor defects; corrections in run 149). Its theorem takes the status of A-04 and A-07, on which it rests |
 | H-07 | Symmetric bases and Theorems 32 and 33 of Pago 2023 on the same sets | Whether the paper's theorems reach the scheme | H-06 | open |
 | T-09 | The proof of Theorem 3.1 of Gurevich and Shelah (existence of odd meager hypergraphs), checked and written out | The statement; a complete proof with explicit parameters; where the printed proof goes through or not; a sanity computation with explicit examples | T-01 | audited-pass (run 138): **proved** |
-| A-11 | One self-contained write-up of the hypercube theorem for an expert | Statement, construction with an example, proofs, choicelessness, relation to known work, evidence and its limits, questions; every claim with its status | A-07 ruled | audited-pass on the second audit (run 170). Three minor fixes (P1 to P3) and a diff read are owed before it is published |
+| A-11 | One self-contained write-up of the hypercube theorem for an expert | Statement, construction with an example, proofs, choicelessness, relation to known work, evidence and its limits, questions; every claim with its status | A-07 ruled | audited-pass on the second audit (run 170). The fixes P1 to P3 are applied (run 171); the diff read passed with three wording items Q1 to Q3 (run 172); these are applied and the chair checked the three strings (run 173). The text is in the form the audit allows to be published. The owner's word of 8 Dec: "publish" means push; no expert for now |
 | A-12 | A third, independent referee audit of the scheme and the program, without sight of earlier audits | Correctness, choicelessness, bounds; an own implementation on the relabelled bare graph; a referee's verdict and the places an expert would push | A-07 ruled | audited twice (runs 132, 157): pass; accept |
 | L-07 | The last two Lean statements of L-06: the automorphisms of the hypercube and of the input | Proofs with no statement changed, or the exact remaining goal | L-06 | **checked** (run 144: pass) |
 | L-08 | The invariance theorem as one Lean statement, for the bare graph | One theorem: for dimension at least 3 the table and the output are invariant under every automorphism of the input graph, vertices and one relation, nothing else; with the bridge from that graph to the notion used so far | L-07 | **checked** (run 156: pass): for dimension at least 3 and every charge the whole table is invariant under every automorphism of the bare input graph. Docstring to correct: the clause on the top entry is trivial |
@@ -434,3 +434,18 @@ the mark of 36 the chair had set from the earlier rate; the runs of this window 
 heavier. Runs 141, 147, 151, 152, 154 and 155 were cut off and resumed from their saved
 state at 22:41, after the reset at 22:40. The chair counts runs from there and holds at
 about 25.
+
+## Run log, block 4 (standard; 8 Dec, from 11:30; consolidation at the owner's word)
+
+| Run | Issue | Role | Hand-in | Result |
+| --- | --- | --- | --- | --- |
+| 171 | A-11 | builder, fourth run (P1 to P3) | `2026-12-08-A-11-builder-4.md` | P1 to P3 applied; two phrases on A-09 also brought up to the record; no mathematical statement changed; Appendix A unchanged |
+| 172 | A-11 | auditor, third (the diff) | `2026-12-08-A-11-auditor-3.md` | pass, three minor wording items (Q1 to Q3): nine hunks, all listed; every dated phrase true of the board on 8 Dec; the appendix still a verbatim copy; a check of the three strings by the chair suffices |
+| 173 | A-11 | builder, fifth run (Q1 to Q3) | `2026-12-08-A-11-builder-4.md`, "Fifth run" | applied word for word, with the optional naming of the product lemma. The chair checked the three strings in the file |
+| 174 | A-09 | builder (G1 to G3; status sync) | `2026-12-08-A-09-builder-4.md` | G1 to G3 applied; the sentence on what Lemma G* uses added, with (H1) and (H3) named (the builder's reading, not audited); the note's status lines set to the ruling of 7 Dec. Not audited (wording, as the third audit allows). No ruling on primality or on the factor statements of §2.1: they read "with a written proof" |
+| 175 | Z-04; sources | scout | `2026-12-08-Z-04-scout-4.md` | the three wording fixes applied (one citation now Theorem 13 of Pago, CSL 2021, statement read); `sources/README.md` lists all 145 files of `sources/pdf/`. Seen, not changed: Z-04 l. 567 gives pp. 33:1 to 33:21, the held copy has 33:26; four byte-identical duplicate pairs; one 248-byte bot-check page under a Pakusa thesis name, which is not a source |
+
+Not done, by the chair's choice: the two minor wording defects of the L-07 hand-in (R1,
+R2) stay as recorded in `2026-12-07-L-07-auditor-1.md`; a hand-in is a record and is not
+rewritten. The chair wrote `ops/LESSONS.md` for the next chair.
+

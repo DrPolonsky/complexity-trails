@@ -42,10 +42,10 @@ identifier is still to be resolved and compared by the scout who uses the file.
 | `Barto-Kozik-2014-CSPs-solvable-by-local-consistency-JACM61-published.pdf` | Barto, Kozik, J. ACM 61(1), article 3 (doi 10.1145/2556646) | S-02 | second audit of S-02 |
 | `Barto-Brady-Bulatov-Kozik-Zhuk-2024-minimal-Taylor-algebras-TheoretiCS-arXiv2104.11808v6.pdf` | Barto, Brady, Bulatov, Kozik, Zhuk, TheoretiCS 3 (2024), article 14 | no hand-in found that asks for it | S-04 or Line 2, to be decided |
 
-Still not held: Dixon and Mortimer, Section 5.2 (H-02); Babai, Cameron, Pálfy 1982
-(H-05); the theses of Pakusa and of Schalthöfer (A-08, T-05); Otto 1997 or another
-primary source for the inclusion of fixed-point logic with counting in
-$C^\omega_{\infty\omega}$ (T-02); the LICS 2020 text of Bodirsky, Pakusa, Rydval (T-05).
+The list of sources not held that stood here on 7 Dec is out of date: several of them
+were found by later runs and are in the table "Files downloaded by scouts" below (for
+example Otto 1997, run 84). The current list is in the last entry of
+`ledger/CHECKPOINTS.md`.
 
 ### Second delivery, 7 Dec 2026, about 16:15
 
