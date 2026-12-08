@@ -1,0 +1,111 @@
+A-09 audit 3: (a1)-(a3), (R1)-(R3), (g1), (g2), (g3) and C* clause by clause
+--- examples that satisfy the hypotheses
+== Q_3 (subcubes)
+   axioms: A0=True; A1=True; A2=True; A2 consequences=True; A3=True; halves are blocks=True; A4=True
+   blocks with >=2 edges: 15; halves that are not blocks: 0; value clashes: 0
+   (A4) holds at this block: 15; (R2) pieces symmetric: ok: 6; (R3) pieces are distinct blocks: ok: 6; (a1) fails: 0; (a1) ok: 15; (a2) ok: 15; (a3) ok: 15; (g3) classes = the two points: 15; (g3) fails: 0; commuting pairs: 6; commuting, k=4: 6; commuting: (g1) holds: 6; commuting: (g2) holds: 6
+   C*: construction (first audit's engine) = definition on 15 of 15 blocks
+   [0.0s]
+== H(2,3)
+   axioms: A0=True; A1=True; A2=True; A2 consequences=True; A3=True; halves are blocks=True; A4=True
+   blocks with >=2 edges: 24; halves that are not blocks: 0; value clashes: 0
+   (A4) holds at this block: 24; (R2) pieces symmetric: ok: 36; (R3) pieces are distinct blocks: ok: 36; (a1) fails: 0; (a1) ok: 24; (a2) ok: 24; (a3) ok: 24; (g3) classes = the two points: 24; (g3) fails: 0; commuting pairs: 36; commuting, k=3: 36; commuting: (g1) holds: 36; commuting: (g2) holds: 36
+   C*: construction (first audit's engine) = definition on 24 of 24 blocks
+   [0.0s]
+== H(3,3)
+   axioms: A0=True; A1=True; A2=True; A2 consequences=True; A3=True; halves are blocks=True; A4=True
+   blocks with >=2 edges: 360; halves that are not blocks: 0; value clashes: 0
+   (A4) holds at this block: 360; (R2) pieces symmetric: ok: 1404; (R3) pieces are distinct blocks: ok: 1404; (a1) fails: 0; (a1) ok: 360; (a2) ok: 360; (a3) ok: 360; (g3) classes = the two points: 360; (g3) fails: 0; commuting pairs: 1404; commuting, k=3: 756; commuting, k=4: 648; commuting: (g1) holds: 1404; commuting: (g2) holds: 1404
+   C*: construction (first audit's engine) = definition on 360 of 360 blocks
+   [0.4s]
+== torus C_5 x C_5
+   axioms: A0=True; A1=True; A2=True; A2 consequences=True; A3=True; halves are blocks=True; A4=True
+   blocks with >=2 edges: 160; halves that are not blocks: 0; value clashes: 0
+   (A4) holds at this block: 160; (R2) pieces symmetric: ok: 1100; (R3) pieces are distinct blocks: ok: 1100; (a1) fails: 0; (a1) ok: 160; (a2) ok: 160; (a3) ok: 160; (g3) classes = the two points: 160; (g3) fails: 0; commuting pairs: 1100; commuting, k=3: 1000; commuting, k=4: 100; commuting: (g1) holds: 1100; commuting: (g2) holds: 1100; non-commuting pairs: 200; non-commuting: (g1) holds: 0; non-commuting: (g2) holds: 0
+   C*: construction (first audit's engine) = definition on 160 of 160 blocks
+   [0.2s]
+== torus C_5 x C_6
+   axioms: A0=True; A1=True; A2=True; A2 consequences=True; A3=True; halves are blocks=True; A4=True
+   blocks with >=2 edges: 221; halves that are not blocks: 0; value clashes: 0
+   (A4) holds at this block: 221; (R2) pieces symmetric: ok: 2010; (R3) pieces are distinct blocks: ok: 2010; (a1) fails: 0; (a1) ok: 221; (a2) ok: 221; (a3) ok: 221; (g3) classes = the two points: 221; (g3) fails: 0; commuting pairs: 2010; commuting, k=3: 1800; commuting, k=4: 210; commuting: (g1) holds: 2010; commuting: (g2) holds: 2010; non-commuting pairs: 420; non-commuting: (g1) holds: 0; non-commuting: (g2) holds: 0
+   C*: construction (first audit's engine) = definition on 221 of 221 blocks
+   [0.5s]
+== three factors K_3 x C_5 x P_3
+   axioms: A0=True; A1=True; A2=True; A2 consequences=True; A3=True; halves are blocks=True; A4=True
+   blocks with >=2 edges: 762; halves that are not blocks: 0; value clashes: 0
+   (A4) holds at this block: 762; (R2) pieces symmetric: ok: 6308; (R3) pieces are distinct blocks: ok: 6308; (a1) fails: 0; (a1) ok: 762; (a2) ok: 762; (a3) ok: 762; (g3) classes = the two points: 762; (g3) fails: 0; commuting pairs: 6308; commuting, k=3: 3828; commuting, k=4: 2480; commuting: (g1) holds: 6308; commuting: (g2) holds: 6308; non-commuting pairs: 640; non-commuting: (g1) holds: 0; non-commuting: (g2) holds: 0
+   C*: construction (first audit's engine) = definition on 762 of 762 blocks
+   [2.6s]
+== three factors C_5 x P_3 x K_2
+   axioms: A0=True; A1=True; A2=True; A2 consequences=True; A3=True; halves are blocks=True; A4=True
+   blocks with >=2 edges: 277; halves that are not blocks: 0; value clashes: 0
+   (A4) holds at this block: 277; (R2) pieces symmetric: ok: 1912; (R3) pieces are distinct blocks: ok: 1912; (a1) fails: 0; (a1) ok: 277; (a2) ok: 277; (a3) ok: 277; (g3) classes = the two points: 277; (g3) fails: 0; commuting pairs: 1912; commuting, k=3: 1272; commuting, k=4: 640; commuting: (g1) holds: 1912; commuting: (g2) holds: 1912; non-commuting pairs: 240; non-commuting: (g1) holds: 0; non-commuting: (g2) holds: 0
+   C*: construction (first audit's engine) = definition on 277 of 277 blocks
+   [0.6s]
+== grid P_3^3
+   axioms: A0=True; A1=True; A2=True; A2 consequences=True; A3=True; halves are blocks=True; A4=True
+   blocks with >=2 edges: 162; halves that are not blocks: 0; value clashes: 0
+   (A4) holds at this block: 162; (R2) pieces symmetric: ok: 336; (R3) pieces are distinct blocks: ok: 336; (a1) fails: 0; (a1) ok: 162; (a2) ok: 162; (a3) ok: 162; (g3) classes = the two points: 162; (g3) fails: 0; commuting pairs: 336; commuting, k=3: 144; commuting, k=4: 192; commuting: (g1) holds: 336; commuting: (g2) holds: 336
+   C*: construction (first audit's engine) = definition on 162 of 162 blocks
+   [0.1s]
+== FQ_5, cosets
+   axioms: A0=True; A1=True; A2=True; A2 consequences=True; A3=True; halves are blocks=True; A4=True
+   blocks with >=2 edges: 145; halves that are not blocks: 0; value clashes: 0
+   (A4) holds at this block: 145; (R2) pieces symmetric: ok: 240; (R3) pieces are distinct blocks: ok: 240; (a1) fails: 0; (a1) ok: 145; (a2) ok: 145; (a3) ok: 145; (g3) classes = the two points: 145; (g3) fails: 0; commuting pairs: 240; commuting, k=4: 240; commuting: (g1) holds: 240; commuting: (g2) holds: 240; non-commuting pairs: 30; non-commuting: (g1) holds: 0; non-commuting: (g2) holds: 0
+   C*: construction (first audit's engine) = definition on 145 of 145 blocks
+   [0.1s]
+== halved cube 1/2 Q_5, cosets
+   axioms: A0=True; A1=True; A2=True; A2 consequences=True; A3=True; halves are blocks=True; A4=True
+   blocks with >=2 edges: 390; halves that are not blocks: 0; value clashes: 0
+   (A4) holds at this block: 390; (R2) pieces symmetric: ok: 960; (R3) pieces are distinct blocks: ok: 960; (a1) fails: 0; (a1) ok: 390; (a2) ok: 390; (a3) ok: 390; (g3) classes = the two points: 390; (g3) fails: 0; commuting pairs: 960; commuting, k=4: 960; commuting: (g1) holds: 960; commuting: (g2) holds: 960; non-commuting pairs: 60; non-commuting: (g1) holds: 0; non-commuting: (g2) holds: 0
+   C*: construction (first audit's engine) = definition on 390 of 390 blocks
+   [0.3s]
+== Johnson J(5,2), slices
+   axioms: A0=True; A1=True; A2=True; A2 consequences=True; A3=True; halves are blocks=True; A4=True
+   blocks with >=2 edges: 40; halves that are not blocks: 0; value clashes: 0
+   (A4) holds at this block: 40; (R2) pieces symmetric: ok: 60; (R3) pieces are distinct blocks: ok: 60; (a1) fails: 0; (a1) ok: 40; (a2) ok: 40; (a3) ok: 40; (g3) classes = the two points: 40; (g3) fails: 0; commuting pairs: 60; commuting, k=3: 60; commuting: (g1) holds: 60; commuting: (g2) holds: 60
+   C*: construction (first audit's engine) = definition on 40 of 40 blocks
+   [0.0s]
+== Johnson J(6,3), slices
+   axioms: A0=True; A1=True; A2=True; A2 consequences=True; A3=True; halves are blocks=True; A4=True
+   blocks with >=2 edges: 315; halves that are not blocks: 0; value clashes: 0
+   (A4) holds at this block: 315; (R2) pieces symmetric: ok: 900; (R3) pieces are distinct blocks: ok: 900; (a1) fails: 0; (a1) ok: 315; (a2) ok: 315; (a3) ok: 315; (g3) classes = the two points: 315; (g3) fails: 0; commuting pairs: 900; commuting, k=3: 720; commuting, k=4: 180; commuting: (g1) holds: 900; commuting: (g2) holds: 900
+   C*: construction (first audit's engine) = definition on 315 of 315 blocks
+   [0.2s]
+== K_4 = Cay(Z_2^2, {1,2,3}), cosets (note §4, F4 example)
+   axioms: A0=True; A1=True; A2=True; A2 consequences=True; A3=True; halves are blocks=True; A4=True
+   blocks with >=2 edges: 3; halves that are not blocks: 0; value clashes: 0
+   (A4) holds at this block: 3; (a1) fails: 0; (a1) ok: 3; (a2) ok: 3; (a3) ok: 3; (g3) classes = the two points: 3; (g3) fails: 0
+   C*: construction (first audit's engine) = definition on 3 of 3 blocks
+   [0.0s]
+   K_4 cosets: |Aut|=24; not preserving F 0, labels 0, Sigma 0; (G0)=False
+--- examples built to fail one hypothesis
+== commuting fails for nested pairs: C_6 x K_2 (full cycle)
+   axioms: A0=True; A1=True; A2=True; A2 consequences=True; A3=True; halves are blocks=True; A4=True
+   blocks with >=2 edges: 31; halves that are not blocks: 0; value clashes: 0
+   (A4) holds at this block: 31; (R2) pieces symmetric: ok: 270; (R3) pieces are distinct blocks: ok: 270; (a1) fails: 0; (a1) ok: 31; (a2) ok: 31; (a3) ok: 31; (g3) classes = the two points: 31; (g3) fails: 0; commuting pairs: 270; commuting, k=3: 240; commuting, k=4: 30; commuting: (g1) holds: 270; commuting: (g2) holds: 270; non-commuting pairs: 60; non-commuting: (g1) holds: 0; non-commuting: (g2) holds: 0
+   C*: construction (first audit's engine) = definition on 31 of 31 blocks
+   [0.1s]
+== (A4) fails: T1, sparse P_4 x K_2
+   axioms: A0=True; A1=True; A2=True; A2 consequences=True; A3=True; halves are blocks=True; A4=False
+   blocks with >=2 edges: 8; halves that are not blocks: 0; value clashes: 0
+   (A4) holds at this block: 7; (a1) fails: 0; (a1) ok: 8; (a2) ok: 8; (a3) ok: 8; (g3) classes = the two points: 7; (g3) fails: 1; non-commuting pairs: 2; non-commuting: (g1) holds: 0; non-commuting: (g2) holds: 0
+   [0.0s]
+== (A2) fails, but (H2) still holds: C_4 with arcs and direction labels, times K_2
+   axioms: A0=True; A1=True; A2=False; A2 consequences=False; A3=True; halves are blocks=True; A4=True
+   blocks with >=2 edges: 19; halves that are not blocks: 0; value clashes: 0
+   (A4) holds at this block: 19; (R2) pieces symmetric: ok: 38; (R3) pieces are distinct blocks: ok: 38; (a1) fails: 0; (a1) ok: 19; (a2) ok: 19; (a3) ok: 19; (g3) classes = the two points: 19; (g3) fails: 0; commuting pairs: 38; commuting, k=3: 32; commuting, k=4: 6; commuting: (g1) holds: 38; commuting: (g2) holds: 38; non-commuting pairs: 4; non-commuting: (g1) holds: 0; non-commuting: (g2) holds: 0
+   [0.0s]
+   Lemma B* demo on this (A2)-failing system: undefined (KeyError) 4
+== (A2) fails so that (H2) fails: a half of a block split is no block
+   axioms: A0=True; A1=True; A2=False; A2 consequences=False; A3=True; halves are blocks=False; A4=False
+   blocks with >=2 edges: 6; halves that are not blocks: 1; value clashes: 0
+   (A4) holds at this block: 5; (a1) fails: 0; (a1) ok: 5; (a2) ok: 5; (a3) ok: 5; (g3) classes = the two points: 5; (g3) fails: 0; blocks: points undefined (half is not a block): 1
+   [0.0s]
+== (A1) fails at one vertex (not a hypothesis of G*): C_4, two labels p at vertex 1
+   axioms: A0=True; A1=False; A2=True; A2 consequences=True; A3=True; halves are blocks=True; A4=True
+   blocks with >=2 edges: 1; halves that are not blocks: 0; value clashes: 0
+   (A4) holds at this block: 1; (a1) fails: 0; (a1) ok: 1; (a2) ok: 1; (a3) ok: 1; (g3) classes = the two points: 1; (g3) fails: 0
+   [0.0s]
+   Lemma B* demo on this (A1)-failing system: undefined (KeyError) 4
+exit=0
