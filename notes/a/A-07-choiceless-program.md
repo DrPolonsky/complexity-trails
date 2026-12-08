@@ -1,10 +1,14 @@
 # A-07. The choiceless program for the scheme of A-04
 
-Builder note, 7 Dec 2026. Status: **derived** throughout; an audit decides. The objects
-and their correctness are those of `notes/a/A-04-hypercube-dp.md` (Lemmas A and B and the
-Theorem of its part 3.2). Two audits passed them:
-`ledger/2026-12-07-A-04-auditor-1.md` and `ledger/2026-12-07-A-04-auditor-2.md`. This note
-adds four things:
+Builder note, 7 Dec 2026. **Status** (updated after the referee audit A-12, D5): derived;
+audited four times with no error found (A-07 audits 1 to 3, referee audit A-12). "Proved"
+was ruled (`ledger/2026-12-07-A-07-chair-1.md`) and is **suspended**
+(`ledger/2026-12-07-A-07-chair-2.md`) until the gluing lemma, now A-04 Lemma G, is
+audited. The objects and their correctness are those of `notes/a/A-04-hypercube-dp.md`
+(Lemmas A, F, G, B, Proposition C and the Theorem of its part 3.2). Two A-04 audits passed
+Lemmas A and B: `ledger/2026-12-07-A-04-auditor-1.md` and
+`ledger/2026-12-07-A-04-auditor-2.md`. The Theorem below is a promise result (§4, §8).
+This note adds four things:
 - the model;
 - the input convention and range;
 - a preprocessing without choices and without counting, with proofs;
@@ -331,54 +335,164 @@ The terms N, Four, M, Opp, ends, blk, K, halves and HV are those of §3 (P1 to P
 the right-hand side of the definition of hv in P7. The rule uses them as abbreviations.
 SE, sp, Q, Cls, comp, prod and J are defined after the code.
 
+**Bracketing convention** (added after the referee audit A-12, D6). The program text has
+exactly one reading:
+- every `if … then … else … endif` and every `if … then … endif` is closed by `endif`;
+- every `do forall v ∈ r … enddo` is closed by `enddo`; a do-forall over two variables
+  is two nested do-foralls, and is closed by one `enddo` for each;
+- the rules listed one per line between an opening word (`then`, `else`, `elseif …
+  then`, `do forall … `) and its closing word are composed in parallel (BGS §4.5, $R_0;R_1$),
+  and form the body of that construct, nothing more;
+- the outer rule is one conditional on `mode`, with one `elseif` branch per mode and one
+  final `endif`.
+
+The update rules are those of the earlier text; only the closing marks were added and
+the line breaks moved. In particular the scope of every `mode :=` is now explicit:
+- in M7, M8 and M9, `mode :=` lies in the then-branch;
+- in M13a, `mode := M14` lies in the then-branch, and `mode := M13b` lies in the
+  else-branch, after the `enddo` of the do-forall over $\beta$;
+- in M3 to M6, M10, M12 and M13b, `mode :=` lies after the `enddo`, at the level of the
+  mode's branch, and so is written once;
+- M14 does not write `mode`.
+
+This is the reading that the three interpreters implement: `checks/A-07_bgs_program.py`
+(the step function, from line 199), `checks/audit2_A-07_interpreter.py` (from line 141)
+and `checks/audit_A-12_independent.py` (from line 304). I compared the placement of every
+`mode` update in the three scripts with the text below, mode by mode; they agree. One
+harmless difference: in M9 `checks/A-07_bgs_program.py` writes R4 only where the value
+changes, which gives the same next state.
+
+The abbreviation $\mathrm{Step}(w,A)=\mathrm{R4}(w,A)\cup\bigcup\{\mathrm{ends}(p):p\in\bigcup A:\mathrm{ends}(p)\cap\mathrm{R4}(w,A)\ne\emptyset\}$
+is used in M9 (it was a "where" line inside the code before).
+
 ```
-M1   EA := {x ∈ Atoms : Four(x) ∧ ∃y,z ∈ N(x) (y ≠ z ∧ N(y) ∩ N(z) = {x})};   mode := M2
-M2   P  := ⋃{ {Pair(x,y) : y ∈ EA : y ≠ x ∧ M(x) = M(y)} : x ∈ EA };
-     GV := Atoms \ EA;                                                        mode := M3
-M3   do forall a ∈ ⋃P:  pr(a) := TheUnique{p ∈ P : a ∈ p};                   mode := M4
-M4   do forall g ∈ GV:  st(g) := {pr(a) : a ∈ N(g)};                          mode := M5
-M5   Vb := {st(g) : g ∈ GV};
-     do forall g ∈ GV:  tau(st(g)) := {N(g') : g' ∈ GV : st(g') = st(g)};     mode := M6
-M6   do forall p ∈ P:   cl(p) := {p} ∪ {q ∈ P : Opp(p,q)};                    mode := M7
-M7   if ∀p ∈ P  ⋃{cl(q) : q ∈ cl(p)} = cl(p)
-       then Dirs := {cl(p) : p ∈ P};  PD := {∅};                              mode := M8
-       else do forall p ∈ P:  cl(p) := ⋃{cl(q) : q ∈ cl(p)}
-M8   if PD ∪ {A ∪ {D} : A ∈ PD, D ∈ Dirs} = PD
-       then do forall w ∈ Vb, A ∈ PD:  R4(w,A) := {w};                       mode := M9
-       else PD := PD ∪ {A ∪ {D} : A ∈ PD, D ∈ Dirs}
-M9   if ∀w ∈ Vb ∀A ∈ PD  Step(w,A) = R4(w,A)
-       then SC := {R4(w,A) : w ∈ Vb, A ∈ PD};                                 mode := M10
-       else do forall w ∈ Vb, A ∈ PD:  R4(w,A) := Step(w,A)
-     where Step(w,A) = R4(w,A) ∪ ⋃{ends(p) : p ∈ ⋃A : ends(p) ∩ R4(w,A) ≠ ∅}
-M10  do forall C ∈ SC:  fr(C) := {D ∈ Dirs : ∃p ∈ D  ends(p) ⊆ C};           mode := M11
-M11  BL := ⋃{ {blk(C,D) : D ∈ Dirs \ fr(C)} : C ∈ SC };                      mode := M12
-M12  do forall β ∈ BL:
-       dr(β) := TheUnique{D ∈ Dirs : β ⊆ D};
-       ex(β) := fr(K(β)) \ {TheUnique{D ∈ Dirs : β ⊆ D}};
-       do forall m ∈ fr(K(β)) \ {TheUnique{D ∈ Dirs : β ⊆ D}}:  hv(β,m) := HV(β,m)
-                                                                               mode := M13a
-M13a if ∀β ∈ BL  pts(β) ≠ ∅  then mode := M14
-     else  do forall β ∈ BL:
-             if pts(β) = ∅ ∧ se(β) = ∅ ∧ ∀m ∈ ex(β) ∀β' ∈ hv(β,m)  pts(β') ≠ ∅ then
-               if ex(β) = ∅ then
-                 pts(β) := TheUnique(β);
-                 do forall a ∈ TheUnique(β):  pb(a) := β
-               else
-                 se(β) := ⋃{SE(β,m) : m ∈ ex(β)};
-                 do forall m ∈ ex(β):  do forall X ∈ SE(β,m):  sd(X) := m
-           mode := M13b
-M13b do forall β ∈ BL:
-       if pts(β) = ∅ ∧ se(β) ≠ ∅ then
-         pts(β) := {Cls(β,X) : X ∈ se(β)};
-         do forall X ∈ se(β):  pb(Cls(β,X)) := β
-     mode := M13a
-M14  if ∀C ∈ SC  done(C) ≠ ∅ then
-       Output := (nu(TheUnique{C ∈ SC : fr(C) = Dirs}) ≠ ∅);  Halt := true
-     else do forall C ∈ SC:
-       if done(C) = ∅ ∧ ∀m ∈ fr(C) ∀H ∈ halves(C,m)  done(H) ≠ ∅ then
-         done(C) := true;
-         if fr(C) = ∅ then nu(C) := tau(TheUnique(C))
-         else nu(C) := TheUnique{J(C,m) : m ∈ fr(C)}
+if mode = M1 then
+    EA := {x ∈ Atoms : Four(x) ∧ ∃y,z ∈ N(x) (y ≠ z ∧ N(y) ∩ N(z) = {x})}
+    mode := M2
+elseif mode = M2 then
+    P  := ⋃{ {Pair(x,y) : y ∈ EA : y ≠ x ∧ M(x) = M(y)} : x ∈ EA }
+    GV := Atoms \ EA
+    mode := M3
+elseif mode = M3 then
+    do forall a ∈ ⋃P
+        pr(a) := TheUnique{p ∈ P : a ∈ p}
+    enddo
+    mode := M4
+elseif mode = M4 then
+    do forall g ∈ GV
+        st(g) := {pr(a) : a ∈ N(g)}
+    enddo
+    mode := M5
+elseif mode = M5 then
+    Vb := {st(g) : g ∈ GV}
+    do forall g ∈ GV
+        tau(st(g)) := {N(g') : g' ∈ GV : st(g') = st(g)}
+    enddo
+    mode := M6
+elseif mode = M6 then
+    do forall p ∈ P
+        cl(p) := {p} ∪ {q ∈ P : Opp(p,q)}
+    enddo
+    mode := M7
+elseif mode = M7 then
+    if ∀p ∈ P  ⋃{cl(q) : q ∈ cl(p)} = cl(p) then
+        Dirs := {cl(p) : p ∈ P}
+        PD := {∅}
+        mode := M8
+    else
+        do forall p ∈ P
+            cl(p) := ⋃{cl(q) : q ∈ cl(p)}
+        enddo
+    endif
+elseif mode = M8 then
+    if PD ∪ {A ∪ {D} : A ∈ PD, D ∈ Dirs} = PD then
+        do forall w ∈ Vb
+            do forall A ∈ PD
+                R4(w,A) := {w}
+            enddo
+        enddo
+        mode := M9
+    else
+        PD := PD ∪ {A ∪ {D} : A ∈ PD, D ∈ Dirs}
+    endif
+elseif mode = M9 then
+    if ∀w ∈ Vb ∀A ∈ PD  Step(w,A) = R4(w,A) then
+        SC := {R4(w,A) : w ∈ Vb, A ∈ PD}
+        mode := M10
+    else
+        do forall w ∈ Vb
+            do forall A ∈ PD
+                R4(w,A) := Step(w,A)
+            enddo
+        enddo
+    endif
+elseif mode = M10 then
+    do forall C ∈ SC
+        fr(C) := {D ∈ Dirs : ∃p ∈ D  ends(p) ⊆ C}
+    enddo
+    mode := M11
+elseif mode = M11 then
+    BL := ⋃{ {blk(C,D) : D ∈ Dirs \ fr(C)} : C ∈ SC }
+    mode := M12
+elseif mode = M12 then
+    do forall β ∈ BL
+        dr(β) := TheUnique{D ∈ Dirs : β ⊆ D}
+        ex(β) := fr(K(β)) \ {TheUnique{D ∈ Dirs : β ⊆ D}}
+        do forall m ∈ fr(K(β)) \ {TheUnique{D ∈ Dirs : β ⊆ D}}
+            hv(β,m) := HV(β,m)
+        enddo
+    enddo
+    mode := M13a
+elseif mode = M13a then
+    if ∀β ∈ BL  pts(β) ≠ ∅ then
+        mode := M14
+    else
+        do forall β ∈ BL
+            if pts(β) = ∅ ∧ se(β) = ∅ ∧ ∀m ∈ ex(β) ∀β' ∈ hv(β,m)  pts(β') ≠ ∅ then
+                if ex(β) = ∅ then
+                    pts(β) := TheUnique(β)
+                    do forall a ∈ TheUnique(β)
+                        pb(a) := β
+                    enddo
+                else
+                    se(β) := ⋃{SE(β,m) : m ∈ ex(β)}
+                    do forall m ∈ ex(β)
+                        do forall X ∈ SE(β,m)
+                            sd(X) := m
+                        enddo
+                    enddo
+                endif
+            endif
+        enddo
+        mode := M13b
+    endif
+elseif mode = M13b then
+    do forall β ∈ BL
+        if pts(β) = ∅ ∧ se(β) ≠ ∅ then
+            pts(β) := {Cls(β,X) : X ∈ se(β)}
+            do forall X ∈ se(β)
+                pb(Cls(β,X)) := β
+            enddo
+        endif
+    enddo
+    mode := M13a
+elseif mode = M14 then
+    if ∀C ∈ SC  done(C) ≠ ∅ then
+        Output := (nu(TheUnique{C ∈ SC : fr(C) = Dirs}) ≠ ∅)
+        Halt := true
+    else
+        do forall C ∈ SC
+            if done(C) = ∅ ∧ ∀m ∈ fr(C) ∀H ∈ halves(C,m)  done(H) ≠ ∅ then
+                done(C) := true
+                if fr(C) = ∅ then
+                    nu(C) := tau(TheUnique(C))
+                else
+                    nu(C) := TheUnique{J(C,m) : m ∈ fr(C)}
+                endif
+            endif
+        enddo
+    endif
+endif
 ```
 
 **Terms of the main part.**
@@ -395,7 +509,9 @@ M14  if ∀C ∈ SC  done(C) ≠ ∅ then
   partner, as in SE.)
 - $\mathrm{Cls}(\beta,X)$, the gluing class of $X$:
   $$\mathrm{Cls}(\beta,X)=\{Y\in\mathrm{se}(\beta):\ Y=X\ \vee\ (\mathrm{sd}(Y)\ne\mathrm{sd}(X)\wedge \mathrm{Q}(X,\mathrm{sd}(Y))=\mathrm{Q}(Y,\mathrm{sd}(X)))\}.$$
-  No split direction serves as an anchor.
+  No split direction serves as an anchor. Q is the quarter set and Cls the class of A-04
+  §3.2; by A-04 Lemma G, (G3), Cls$(\beta,X)$ is the point of $\beta$ that contains $X$
+  (cited after A-12, D1).
 - $\mathrm{comp}(T,D)=\mathrm{TheUnique}\{q\in T:\mathrm{dr}(\mathrm{pb}(q))=D\}$, the
   component of a tuple in direction $D$.
 - $\mathrm{prod}(\beta,a,b)=\mathrm{TheUnique}\{q\in\mathrm{pts}(\beta):\exists X\in q\ \ \mathrm{Pair}(a,b)\in X\}$.
@@ -419,7 +535,8 @@ objects of A-04 only and does not use the run.
 - $S_0$ is the initial state. $S_i$ is the state after step $i$: the sequel of $S_{i-1}$
   under the action of the rule at $S_{i-1}$ (BGS §4.6, §4.7).
 - For a block $\beta=E_j(S)$ of dimension $d=|D(S)|$, $\mathrm{Pt}(\beta)$ is its 2-set
-  of points $\{\mathrm{pt}_{S,j}(\ell)\}$ (A-04 Lemma A). For $d=0$, $\beta=\{e^*\}$ and
+  of points $\{\mathrm{pt}_{S,j}(\ell)\}$ (A-04 Lemma A). It does not depend on which of
+  the two faces $S$, $S+e_j$ is used (A-04 Lemma F; cited after A-12, D2). For $d=0$, $\beta=\{e^*\}$ and
   $\mathrm{Pt}(\beta)=e^*$.
 - For $d\ge1$ and $m\in D(S)$, $\mathrm{Sp}(\beta,m)$ is the 2-set of split elements
   $x_m(\ell)$ of $\beta$ along $m$ (A-04 §3.2; one for each parity of $\ell$), and
@@ -515,6 +632,13 @@ Fact S is about the objects of A-04 Lemma A, which are defined from the input al
 proof uses neither the run nor Lemma 7 nor Lemma 8. (Sentence added after the second
 audit, A1.)
 
+*Order of proof between the two notes* (added after A-12, D3). A-04 §3.2 proves Lemma A
+(with the support clause (A2) and the different-directions clause of (A3)), Lemma F,
+Lemma G and Proposition C from the cube structure alone, without citing this note. Fact S
+restates (A2) and the support part of (A3) in the names of the program (hv, Lemma 6), and
+its proof above is independent of A-04's. So A-04 is proved first, and there is no
+circular citation.
+
 **Lemma 8 (one step: its action is the scheduled one, and it is consistent).** Let
 $n\ge3$, let the input be in $K_0\cup K_1$, and let $1\le i\le T$. Assume (C$_{i-1}$) and
 (O$_{i-1}$). Then the action of the rule at $S_{i-1}$ is the set of writes that the
@@ -582,8 +706,8 @@ by the table "Uses of TheUnique" below, whose reasons refer to these stored valu
   - $r\ge2$. Let $\beta$ be ready, of dimension $d=r-1\ge1$, and $m\in\mathrm{ex}(\beta)$.
     Then hv$(\beta,m)$ is the 2-set of half blocks along $m$, and their pts are their
     2-sets of points. So SE$(\beta,m)$ is the set of the two perfect matchings between
-    these 2-sets. By the definition of $x_m(\ell)$ and the proof of A-04 Lemma A, these
-    are the two split elements of $\beta$ along $m$, $\{\{a,b\},\{\bar a,\bar b\}\}$ and
+    these 2-sets. By the definition of $x_m(\ell)$ and the proof of A-04 Lemma A (items 2
+    and 3; Proposition C), these are the two split elements of $\beta$ along $m$, $\{\{a,b\},\{\bar a,\bar b\}\}$ and
     $\{\{a,\bar b\},\{\bar a,b\}\}$. So SE$(\beta,m)=\mathrm{Sp}(\beta,m)$, and the step
     writes se$(\beta)$ := $\mathrm{Sp}(\beta)$ and sd$(X)$ := $m$ for
     $X\in\mathrm{Sp}(\beta,m)$.
@@ -599,15 +723,18 @@ by the table "Uses of TheUnique" below, whose reasons refer to these stored valu
       $\mathrm{ex}(\beta)\setminus\{m\}$, and each of them received sd at step
       $t_0+2d-1$, in round $d$. No other write to these locations is scheduled (Fact
       S(c); see the M13a item; citation added after the third audit, B2). So
-      sp$(h,m')$ is the split element of $h$ along $m'$, and Q$(X,m')$ is the quarter
-      set of $X$ along $m'$.
-    - By A-04 §3.2 (the quarter-set gluing, confirmed by A-04 audit 1, §3), two split
-      elements along different directions have equal quarter sets iff they have the
-      same parity.
-    - So Cls$(\beta,X)$ is the set of the $d$ split elements of $\beta$ of the parity of
-      $X$, one per direction. This is the point $\mathrm{pt}_{S,j}(\ell)\in\mathrm{Pt}(\beta)$
-      that contains $X$. For $d=1$ the class is $\{X\}$, which is also that point, since
-      $D(S)$ has one element.
+      sp$(h,m')$ is the split element of $h$ along $m'$, that is $\mathrm{sp}(h,m')$ of
+      A-04 §3.2, item (sp), and Q$(X,m')$ is the quarter set of $X$ along $m'$ of A-04
+      §3.2.
+    - By A-04 §3.2, **Lemma G (G2)** (the quarter-set gluing, written out with its proof
+      after the referee audit A-12, D1), two split elements of $\beta$ along different
+      directions have equal quarter sets iff they have the same value.
+    - So, by **A-04 Lemma G (G3)**, Cls$(\beta,X)$ is the set of the $d$ split elements of
+      $\beta$ of the value of $X$, one per direction. This is the point
+      $\mathrm{pt}_{S,j}(\ell)\in\mathrm{Pt}(\beta)$ that contains $X$. For $d=1$ the
+      class is $\{X\}$, which is also that point, since $D(S)$ has one element ((G3) covers
+      $d\ge1$). Rounds $1,\dots,r$ of M13 compute exactly the 2-sets of A-04
+      **Proposition C**, by dimension.
     - So the step writes pts$(\beta)$ := $\mathrm{Pt}(\beta)$ and pb$(q)$ := $\beta$ for
       $q\in\mathrm{Pt}(\beta)$.
 - **Step $t_0+2n+1$.** Every block has dimension $\le n-1$, so every block has
@@ -642,11 +769,11 @@ by the table "Uses of TheUnique" below, whose reasons refer to these stored valu
   third audit, B1). Two distinct update rules of one mode that write the same function
   lie in the two branches of one conditional. This happens only for `mode` in M13a
   (M14 or M13b) and for nu in M14 (leaf or join). Only one branch fires for each value
-  of the bound variables. For `mode` one more remark is needed. In M3 to M6, the then-branch of M8,
-  M10 and M12, `mode := Mk` follows a do-forall on the same line. It is read as outside
-  the do-forall, so `mode` is written once. Read inside, every instance writes the same
-  value Mk over a nonempty range, so there is no clash either. The M14 rounds do not
-  write `mode`. So it suffices to look at the instances of each do-forall.
+  of the bound variables. For `mode` (rewritten after A-12, D6): by the bracketing
+  convention of the program text, every `mode :=` stands outside every do-forall, after
+  its `enddo`, at the level of a branch. So `mode` is written at most once in each step.
+  The M14 rounds do not write `mode`. So it suffices to look at the instances of each
+  do-forall.
 - **The instances, mode by mode.**
   - **Nullary updates** (EA, P, GV, Vb, Dirs, PD, SC, BL, Output, Halt): one instance
     each.
@@ -707,7 +834,7 @@ it. The count is 0 in every run (§6).
 | TheUnique(β), M13a, for $\mathrm{ex}(\beta)=\emptyset$ | Lemma 6, item 8 |
 | $H'$ in SE and in J | Lemma 6, items 6 and 7: two halves |
 | $\bar a,\bar b$ in SE | A-04 Lemma A: each block has exactly two points |
-| sp(h,m') in Q, where its value is used ($m'\ne\mathrm{sd}(X)$) | A-04 Lemma A, and (O$_{i-1}$) in Lemma 8 (a) for the stored sd: a point has exactly one split element per direction of its extent (corrected after the second audit, A1, A2) |
+| sp(h,m') in Q, where its value is used ($m'\ne\mathrm{sd}(X)$) | A-04 Lemma A (A3) and §3.2 item (sp), and (O$_{i-1}$) in Lemma 8 (a) for the stored sd: a point has exactly one split element per direction of its extent (corrected after the second audit, A1, A2; citation sharpened after A-12) |
 | partner $h'=\mathrm{TheUnique}(\pi\setminus\{h\})$ in Q, for a pair $\pi\in X$ | Fact S(b): the two points of $\pi$ lie in distinct half blocks, so they are distinct (row added after the second audit, A2) |
 | comp(T,D) in J | A-04 Lemma B: a tuple has one point in each outside block; Fact S(a) and Lemma 6, item 3: dr∘pb identifies the direction |
 | prod(β,a,b) in J | A-04 Lemma A: the pair $\{a,b\}$ lies in a split element of exactly one of the two points |
@@ -739,27 +866,42 @@ A2).
 - With $p(N)=N$ and $q(N)=20N^2$, the triple $(\Pi,p,q)$ is a PTime program in the sense
   of BGS §5.1 (p. 17) that accepts $K_0$ and rejects $K_1$.
 - Hence $(K_0,K_1)$ is $\widetilde{\mathrm{CPTime}}$ separable.
+- *This is a promise result* (added after A-12, D7). Nothing is claimed about the run on
+  structures outside $K_0\cup K_1$. The referee's run shows that on a corrupted input
+  (one adjacency moved; outside the class) the program may halt and accept, whatever the
+  parity of the uncorrupted graph (`checks/audit_A-12_corrupt.log`). BGS p. 17 allows
+  this. So the Theorem must not be quoted as "the program decides whether a graph is an
+  even CFI graph"; it separates $K_0$ from $K_1$, or decides parity under the promise
+  that the input lies in $K_0\cup K_1$.
 
 *Proof.* Lemmas 1 to 6 and Fact S give the preprocessing. Lemma 7, proved with Lemma 8 by
 one induction on the step number, gives the objects, that every step is consistent and
-fires, and that the run halts at step $T$ (corrected after the second audit, A1). The run
+fires, and that the run halts at step $T$ (corrected after the second audit, A1). Lemma 8
+uses A-04 Lemma G and Proposition C at M13b (cited after A-12, D1). The run
 starts in M1 because M1 $=\emptyset$ (§1, A3). A-04 Lemma B at $C=V$ gives the output.
 §5.1 counts the steps and §5.2 the active objects. The full run halts within both bounds, so the run of
 $(\Pi,p,q)$ in the sense of BGS p. 17 is the full run. $\square$
 
 **Which parts are which.**
 
+Updated after the referee audit A-12 (D5). Rulings: `ledger/2026-12-07-A-07-chair-1.md`
+ruled the Theorem proved; `ledger/2026-12-07-A-07-chair-2.md` **suspended** "proved"
+until the gluing lemma is written out and audited. Audits of this note: A-07 audits 1
+(fail, on a bound outside the Theorem), 2 and 3 (pass), and the referee audit A-12 (pass,
+minor revision). None found an error.
+
 | Part | Status |
 | --- | --- |
-| Lemma A, Lemma B and the Theorem of A-04 §3.2 (the objects and accept iff even) | audited, pass, two audits; the chair may rule them proved |
-| The gluing by quarter sets | in A-04 §3.2, confirmed by A-04 audit 1, §3 |
+| Lemma A, Lemma B and the Theorem of A-04 §3.2 (the objects and accept iff even) | two A-04 audits, A-07 audits 2 and 3, A-12: pass. Ruled proved, then suspended with the Theorem. Lemma A restated in A-04 as one recursion with the definition after A-12 (D3, D4); the restatement is unaudited |
+| A-04 Lemma F (face independence) | stated and proved after A-12 (D2); unaudited |
+| The gluing by quarter sets: A-04 Lemma G and Proposition C | written out with its proof after A-12 (D1); unaudited. Earlier: checked by implementation in every audit, never as a written proof. This is the lemma the suspension waits for |
 | Lemmas 1 to 5 | added in A-07; A-07 audit 1: proofs complete, "may be ruled proved" |
-| Lemma 4, exact count | eccentricity sentence added after A-07 audit 1; derived |
-| Lemma 6 | proof written after A-07 audit 1 (D3); derived |
-| Lemma 7 | A-07 audit 1: correct given Lemmas A, B, with gap D2; the gap is closed by Lemma 8. A-07 audit 2: complete given Lemmas A, B, but circular with Lemma 8 (A1). Restated after audit 2 as one induction on the step number, with a schedule of the run; derived |
-| Fact S, Lemma 8 | added after A-07 audit 1 (D2). A-07 audit 2: correct for every function and mode, circular citation of Lemma 7 (A1). Lemma 8 restated after audit 2 as the inductive step; derived |
-| Program text | A-07 audit 1: legal, no choice, no counting; derived |
-| Steps, active objects | A-07 audit 1: correct, recounted; derived (they rest on Lemmas 7 and 8); computed for $n=3..7$ |
+| Lemma 4, exact count | eccentricity sentence added after A-07 audit 1; audited by A-07 audits 2, 3 and A-12 |
+| Lemma 6 | proof written after A-07 audit 1 (D3); audited by A-07 audits 2, 3 and A-12 |
+| Lemma 7 | A-07 audit 1: correct given Lemmas A, B, with gap D2; the gap is closed by Lemma 8. A-07 audit 2: complete given Lemmas A, B, but circular with Lemma 8 (A1). Restated after audit 2 as one induction on the step number, with a schedule of the run. A-07 audit 3 and A-12: pass |
+| Fact S, Lemma 8 | added after A-07 audit 1 (D2). A-07 audit 2: correct for every function and mode, circular citation of Lemma 7 (A1). Lemma 8 restated after audit 2 as the inductive step. A-07 audit 3 (B1–B3 corrected) and A-12: pass. After A-12: Lemma 8 (a), M13b, cites A-04 Lemma G and Proposition C; Lemma 8 (b), remark on `mode`, rewritten for the bracketing (D6); unaudited in this form |
+| Program text | A-07 audit 1: legal, no choice, no counting. A-12: checked construct by construct. After A-12: closing marks `endif`, `enddo` added, no update rule changed (D6); unaudited in this form |
+| Steps, active objects | A-07 audit 1: correct, recounted. A-12: recounted, equal for $n=3..7$; they rest on Lemmas 7 and 8; computed for $n=3..7$ |
 | Work under $W$ (§5.3) | rewritten after A-07 audit 1 (D1); derived; not part of the Theorem |
 
 ## 5. Bounds
@@ -949,8 +1091,14 @@ Small cases decide nothing asymptotic.
 
 ## 7. Not verified
 
-- Lemma 6 (written proof), Fact S, Lemma 8, the exact-count sentence of Lemma 4 and the
-  cost count of §5.3 were added after the first audit and are unaudited.
+- (Updated after A-12, D5.) Lemma 6 (written proof), Fact S, Lemma 8 and the exact-count
+  sentence of Lemma 4 were added after the first audit. A-07 audits 2 and 3 and the
+  referee audit A-12 checked them. The cost count of §5.3 was not recomputed by any audit
+  after the first (A-12 checked only its dominant term); it is not part of the Theorem.
+- (Added after A-12.) Unaudited in their present form: A-04 Lemma A as restated, Lemma F,
+  Lemma G and Proposition C; the citations of them here; the bracketed program text of §4
+  with its convention; the rewritten remark on `mode` in Lemma 8 (b). The changes of §11
+  (B2, B3, B5) were first audited by A-12.
 - The program is written in a readable notation, with defined abbreviations (part 1). It
   is not in the literal concrete syntax of BGS §4.4 to §4.5. The expansions are routine
   but not written.
@@ -993,8 +1141,14 @@ Small cases decide nothing asymptotic.
   - Pago's convention with the $e^0e^1$ edge;
   - coloured or preordered versions;
   - structures outside $K$.
-- **What it rests on.** A-04 Lemmas A and B and the quarter-set gluing (audited twice),
-  and Lemmas 1 to 8 and Fact S of this note.
+- **Promise** (added after A-12, D7). The claim is a promise separation of $K_0$ from
+  $K_1$. Nothing is claimed about structures outside $K$; the referee's run shows that
+  such a structure may be accepted (`checks/audit_A-12_corrupt.log`).
+- **What it rests on** (updated after A-12, D1, D5). A-04 Lemma A, Lemma F, Lemma G (the
+  quarter-set gluing), Proposition C and Lemma B, and Lemmas 1 to 8 and Fact S of this
+  note. Lemma G was written out with its proof only after A-12; until it is audited, the
+  status of this claim is the one of `ledger/2026-12-07-A-07-chair-2.md`: derived,
+  audited four times with no error found, "proved" suspended.
 - Whether the result is known is for A-08.
 
 ## 9. Changes after the first audit
@@ -1151,3 +1305,25 @@ Left as they were, because the dispatch did not list them:
 - the remark in Lemma 8 (b) that `mode := Mk` in M12 follows a do-forall "on the same
   line". In the code it stands on its own line, and the audit (Evidence 5) calls both
   readings harmless.
+
+## 12. Revision after the referee audit (7 Dec 2026)
+
+Audit: `ledger/2026-12-07-A-12-auditor-1.md` (pass, minor revision, defects D1 to D8).
+Ruling: `ledger/2026-12-07-A-07-chair-2.md`. No update rule of the program, no bound and
+no statement of a lemma or of the Theorem was changed, except for the added sentence on
+the promise. No script of this note was changed or rerun.
+
+| Defect | Change | Location |
+| --- | --- | --- |
+| D1 (gluing lemma has no written proof) | The lemma is written out with its proof in A-04 §3.2 as Lemma G, with Proposition C. Cited by number at Lemma 8 (a), item M13b, in the proof of the Theorem, in §8 "What it rests on" and in the table "Which parts are which" | §4, Lemma 8 (a), M13b; §4, Theorem, proof; §4, table; §8 |
+| D2 (face independence) | A-04 Lemma F; cited at the notation $\mathrm{Pt}(\beta)$ | §4, Notation |
+| D3 (Lemma A clause, Fact S) | The clause is proved in A-04 Lemma A, (A3), item 4, from (A2), without citing this note. A paragraph on the order of proof between the two notes | §4, after Fact S; table "Uses of TheUnique", row sp |
+| D4 (one recursion) | In A-04 §3.2; Lemma 8 (a), M13a, cites the proof items | §4, Lemma 8 (a), M13a |
+| D5 (stale status) | Header, table "Which parts are which", §7 and §8 updated with audits 2, 3, A-12 and both rulings | header; §4 table; §7; §8 |
+| D6 (no closing marks) | A bracketing convention stated once; `endif` and `enddo` added throughout the program text; the scope of each `mode :=` listed; compared with the three interpreters, which implement this reading. The remark on `mode` in Lemma 8 (b) rewritten to match | §4, "Bracketing convention" and the code; Lemma 8 (b), "Distinct functions" |
+| D7 (promise result) | One sentence after the Theorem, and one item in §8 | §4, Theorem; §8, "Promise" |
+| D8 | Concerns A-04 §4 only; corrected there | A-04 §4 |
+
+The remark of §11 ("Left as they were …") about `mode := Mk` "on the same line" is
+superseded by the bracketing convention.
+

@@ -2,10 +2,21 @@
 
 Builder note, 7 Dec 2026.
 
-**Status.**
-- Two audits: `ledger/2026-12-07-A-04-auditor-1.md` (pass, defects D1 to D7) and
-  `ledger/2026-12-07-A-04-auditor-2.md` (pass for $n\ge3$, defects D1 to D5).
-- Everything here is **derived** unless marked otherwise.
+**Status** (updated 7 Dec 2026 after the referee audit A-12; D5).
+- Audits of this note: `ledger/2026-12-07-A-04-auditor-1.md` (pass, defects D1 to D7)
+  and `ledger/2026-12-07-A-04-auditor-2.md` (pass for $n\ge3$, defects D1 to D5).
+- Audits of the program of A-07, which uses Lemmas A and B and the gluing of part 3.2:
+  `ledger/2026-12-07-A-07-auditor-1.md` (fail on a bound outside the Theorem), `-2` and
+  `-3` (pass); and the referee audit `ledger/2026-12-07-A-12-auditor-1.md` (pass, minor
+  revision, defects D1 to D8). No error was found by any of them.
+- Rulings: `ledger/2026-12-07-A-07-chair-1.md` ruled Lemmas A, B and the gluing proved
+  with the Theorem of A-07. `ledger/2026-12-07-A-07-chair-2.md` **suspended** "proved",
+  because the gluing lemma had no written proof (A-12, D1). The status now is: **derived,
+  audited four times with no error found; the gluing lemma is written out in this
+  revision (part 3.2, Lemma G) and awaits its audit.**
+- Part 3.2 from "Blocks and labellings" to "Proposition C" was rewritten in this revision
+  and is unaudited in its new form. Everything else here is **derived** unless marked
+  otherwise.
 - The defects were corrected on 7 Dec under A-07; corrected passages are marked
   **[A-07]**.
 - The program, with preprocessing and bounds, is written out in
@@ -29,7 +40,8 @@ construction is argued in full in part 3.2, at the level of objects. The program
 written out in A-07 [A-07]. It computes the parity on $Q_3$ to $Q_7$ from coordinates,
 and on $Q_2$ with the gadget partition given (computed). The second auditor's procedure
 does the same on the bare input for $Q_3$ to $Q_8$. If it stands, it answers **the E1
-version** of `STATE.md` Q4 (uncoloured, no $e^0e^1$ edge, input the bare graph, $n\ge3$).
+version** of `STATE.md` Q4 (uncoloured, no $e^0e^1$ edge, input the bare graph, $n\ge3$),
+as a promise result: structures outside that class are not covered (A-12, D7).
 The literature's version, posed for Pago's structures with the $e^0e^1$ edge (A-08, scope
 paragraph), is not covered here or in A-07; it is the subject of A-10. (Scope corrected
 after A-07 audit 1, D8; wording corrected after A-07 audit 2, A8.) The literature search
@@ -143,35 +155,280 @@ means; 3.2 gives one.)
 
 ### 3.2 Second scheme: keep the boundary unlabelled, split by direction
 
-**Edge-block points.** For each pair $(S,j)$, $S$ a $d$-subcube, $j\notin D(S)$, and each
-labelling $\ell$ of $E_j(S)$, define the object $\mathrm{pt}_{S,j}(\ell)$:
-- $d=0$, $E_j(S)=\{e\}$: the atom $\ell(e)$.
-- $d\ge1$: $\mathrm{pt}_{S,j}(\ell)=\{x_i(\ell):i\in D(S)\}$ with
-  $x_i(\ell)=\{\{a,b\},\{\bar a,\bar b\}\}$, where $a=\mathrm{pt}(\ell|_{E_j(S_i^0)})$,
-  $b=\mathrm{pt}(\ell|_{E_j(S_i^1)})$ and the bar is the other point of the same block.
+**[Revised after A-12.]** This part, from "Blocks and labellings" to the end of
+"Proposition C", replaces the earlier "Edge-block points", "Lemma A" and "Choiceless
+construction". It writes out the gluing lemma (A-12, D1), the independence of the face
+(D2), the clause of Lemma A on different directions (D3), and the definition of points
+with Lemma A as one recursion (D4). No statement of the earlier text is changed. Order of
+proof: everything here is proved from the cube structure alone. Nothing here cites A-07.
+A-07 cites this part (Fact S, Lemma 8).
 
-**Lemma A.** $\mathrm{pt}_{S,j}(\ell)=\mathrm{pt}_{S,j}(\ell')$ iff $\ell,\ell'$ differ on an
-even number of edges. So each block $P_{S,j}$ has exactly two point objects. A flip acts by
-$\rho_F\,\mathrm{pt}(\ell)=\mathrm{pt}(\ell+F)$, and a lifted cube automorphism maps the
-points of $(S,j)$ to those of $(\pi S,\pi j)$.
+**Blocks and labellings.**
+- A *block* is $\beta=E_j(S)$, with $S$ a subcube and $j\notin D(S)$. Its dimension is
+  $d=|D(S)|$, and $|\beta|=2^d$.
+- Each edge of $\beta$ has exactly one end in $S$: its two ends differ in coordinate $j$,
+  which is fixed on $S$. So for subcubes $T\subseteq S$ the map $T\mapsto E_j(T)$ is
+  injective: $T$ is the set of the ends in $S$ of the edges of $E_j(T)$.
+- For $i\in D(S)$ and $c\in\{0,1\}$ write $S^c_i=\{x\in S:x_i=c\}$ and
+  $\beta^c_i=E_j(S^c_i)$. These are the two *half blocks* along $i$. They have dimension
+  $d-1$, and $\beta=\beta^0_i\sqcup\beta^1_i$.
+- A *labelling* $\ell$ of $\beta$ picks one atom $\ell(e)\in\{e^0,e^1\}$ for each edge.
+  For the proofs only, $\mathrm{par}(\ell)\in\mathbb Z_2$ is the number of edges with
+  $\ell(e)=e^1$, mod 2. Two labellings differ on an even number of edges iff they have the
+  same par. $\ell+F$ is $\ell$ changed on the edges of $F\cap\beta$.
+- The *support* $\mathrm{supp}(y)$ of an object $y$ is the set of edges $e$ such that $e^0$
+  or $e^1$ is $y$ or lies in $\mathrm{TC}(y)$. The support of a set is the union of the
+  supports of its elements.
 
-*Proof.* Induction on $d$. $x_i(\ell)$ depends only on the parities of $\ell$ on the two
-halves, and is unchanged when both change, so it depends only on the total parity. For
-the other parity it is $\{\{a,\bar b\},\{\bar a,b\}\}$, which differs, because
-$a\ne\bar a$, $b\ne\bar b$, and points of disjoint blocks are distinct (they have
-disjoint nonempty atom supports). The two points have disjoint element sets. Equivariance
-holds because the definition uses only set formation, membership and the cube structure,
-with unordered pairs and a union over all split directions. $\square$
+**Definition of the points, and Lemma A: one recursion on $d$** (D4). For
+$d=0,1,2,\dots$ in turn, we first define $\mathrm{pt}_{S,j}(\ell)$ for every block
+$E_j(S)$ of dimension $d$ and every labelling. Then we prove the statement A($d$) of
+Lemma A for these blocks. The definition at dimension $d\ge1$ uses A($d-1$). The proof of
+A($d$) uses the definition at dimensions $\le d$ and A($d-1$) only. So the definition and
+the lemma are one induction on $d$, with base $d=0$.
 
-*Choiceless construction.* The program builds, by dimension, the 2-set of points of every
-block. From the 2-sets of the halves, the split-$i$ elements are the two perfect matchings
-between them: no choice. To glue the split-$i$ element with the split-$i'$ element of the
-same parity, it compares them through the quarters: for $x_i$ it forms the set of 4-sets
-$u\cup w$ with $\{h,h'\}\in x_i$, $u$ in the split-$i'$ element of $h$ and $w$ in the
-split-$i'$ element of $h'$. This set is the set of the 8 transversals of the four
-quarter blocks with the parity of $x_i$. Two split elements have the same parity iff
-these sets are equal. This is a definable relation, so the two points are definable.
-(Derived; the gluing is checked in every case of the script, check 3.)
+*Definition at dimension $d$.*
+- $d=0$, $\beta=\{e\}$: $\mathrm{pt}_{S,j}(\ell)=\ell(e)$, an atom.
+- $d\ge1$. For $i\in D(S)$ let $a=\mathrm{pt}_{S^0_i,j}(\ell|_{\beta^0_i})$ and
+  $b=\mathrm{pt}_{S^1_i,j}(\ell|_{\beta^1_i})$. By A($d-1$), (A1), each half block has
+  exactly two points. Let $\bar a$ and $\bar b$ be the other point of the same half block.
+  Set
+  $$x_i(\ell)=\bigl\{\{a,b\},\{\bar a,\bar b\}\bigr\},\qquad\mathrm{pt}_{S,j}(\ell)=\{x_i(\ell):i\in D(S)\}.$$
+- $x_i(\ell)$ is the *split element along $i$*. Write
+  $\mathrm{Pt}(S,j)=\{\mathrm{pt}_{S,j}(\ell):\ell\}$ and
+  $\mathrm{Sp}(S,j,i)=\{x_i(\ell):\ell\}$.
+
+**Lemma A.** Let $\beta=E_j(S)$ have dimension $d$.
+- (A1) $\mathrm{pt}_{S,j}(\ell)=\mathrm{pt}_{S,j}(\ell')$ iff
+  $\mathrm{par}(\ell)=\mathrm{par}(\ell')$, that is, iff $\ell,\ell'$ differ on an even
+  number of edges. So each block has exactly two points. For $d\ge1$ the two points have
+  no common element.
+- (A2) Every point of $\beta$ has support $\beta$. For $d=0$ a point is an atom. For
+  $d\ge1$ it is a nonempty set.
+- (A3) Let $d\ge1$.
+  - For each $i\in D(S)$: $x_i(\ell)=x_i(\ell')$ iff $\mathrm{par}(\ell)=\mathrm{par}(\ell')$.
+    So $|\mathrm{Sp}(S,j,i)|=2$.
+  - Each pair in $x_i(\ell)$ is a 2-set with one point of $\beta^0_i$ and one of
+    $\beta^1_i$.
+  - For $i\ne i'$ in $D(S)$ and all $\ell,\ell'$: $x_i(\ell)\ne x_{i'}(\ell')$.
+- (A4) A flip acts by $\rho_F\,\mathrm{pt}_{S,j}(\ell)=\mathrm{pt}_{S,j}(\ell+F)$ and
+  $\rho_F\,x_i(\ell)=x_i(\ell+F)$. A lifted cube automorphism maps the points of $(S,j)$
+  to those of $(\pi S,\pi j)$.
+
+For the proofs only, set $\mathrm{val}(\mathrm{pt}_{S,j}(\ell))=\mathrm{par}(\ell)$ and
+$\mathrm{val}(x_i(\ell))=\mathrm{par}(\ell)$. These are well defined by (A1) and (A3).
+For $d=0$, $\mathrm{val}(e^b)=b$.
+
+*Proof of A($d$).*
+- **Base, $d=0$.** $\beta=\{e\}$. The two labellings give the atoms $e^0\ne e^1$, of par
+  0 and 1. So (A1) holds. (A2): $\mathrm{supp}(e^b)=\{e\}=\beta$. (A3) is empty. (A4) is
+  the definition of $\rho_F$ and $\hat\pi$ on atoms.
+- **Step, $d\ge1$, assuming A($d-1$).** Fix $i\in D(S)$ and write $\ell_c=\ell|_{\beta^c_i}$.
+  Then $\mathrm{par}(\ell)=\mathrm{par}(\ell_0)+\mathrm{par}(\ell_1)$. By A($d-1$), (A1),
+  $\mathrm{Pt}(S^0_i,j)=\{a_0,a_1\}$ and $\mathrm{Pt}(S^1_i,j)=\{b_0,b_1\}$, with
+  $\mathrm{val}(a_r)=\mathrm{val}(b_r)=r$. Moreover $a=a_{\mathrm{par}(\ell_0)}$ and
+  $b=b_{\mathrm{par}(\ell_1)}$.
+  1. *The four points $a_0,a_1,b_0,b_1$ are pairwise distinct.* $a_0\ne a_1$ and
+     $b_0\ne b_1$ by A($d-1$), (A1). $a_r\ne b_s$, because their supports are $\beta^0_i$
+     and $\beta^1_i$ (A($d-1$), (A2)), and these are disjoint and nonempty.
+  2. *$x_i(\ell)$ depends only on $\mathrm{par}(\ell)$.* With $p_c=\mathrm{par}(\ell_c)$,
+     $x_i(\ell)=\{\{a_{p_0},b_{p_1}\},\{a_{1+p_0},b_{1+p_1}\}\}$. Changing both $p_0$ and
+     $p_1$ exchanges the two pairs and leaves the set unchanged. So
+     $x_i(\ell)=M^i_{\mathrm{par}(\ell)}$, where
+     $M^i_\sigma=\{\{a_r,b_{r+\sigma}\}:r\in\mathbb Z_2\}$.
+  3. *$M^i_0\ne M^i_1$.* $\{a_0,b_0\}\in M^i_0$. The pairs of $M^i_1$ are $\{a_0,b_1\}$ and
+     $\{a_1,b_0\}$. By item 1 neither equals $\{a_0,b_0\}$. With item 2 this proves the
+     first clause of (A3). By item 1 each pair $\{a_r,b_s\}$ is a 2-set with one point in
+     each half block: the second clause.
+  4. *Different directions* (the clause that the earlier text omitted; A-12, D3). Let
+     $d\ge2$, $i\ne i'$, and suppose $x_i(\ell)=x_{i'}(\ell')$. Take a pair $\{a,b\}$ of
+     $x_i(\ell)$ with $a\in\mathrm{Pt}(S^0_i,j)$. It is a pair of $x_{i'}(\ell')$. By item 3
+     for $i'$, $\mathrm{supp}(a)=\beta^0_i$ is $\beta^0_{i'}$ or $\beta^1_{i'}$. By
+     injectivity of $T\mapsto E_j(T)$, $S^0_i\in\{S^0_{i'},S^1_{i'}\}$. That is false:
+     $i'\in D(S^0_i)$, so $S^0_i$ has vertices with both values of the coordinate $i'$.
+     Hence $x_i(\ell)\ne x_{i'}(\ell')$. This uses (A2) at dimension $d-1$, proved in this
+     induction. It does not use A-07 Fact S.
+  5. *(A1).* If $\mathrm{par}(\ell)=\mathrm{par}(\ell')$, then $x_i(\ell)=x_i(\ell')$ for
+     every $i$ (item 2), so the points are equal. If not, then $x_i(\ell)\ne x_i(\ell')$
+     (item 3) and $x_i(\ell)\ne x_{i'}(\ell')$ for $i\ne i'$ (item 4). So the two points
+     have no common element. Both are nonempty, since $D(S)\ne\emptyset$; so they differ.
+     Labellings of both parities exist, so there are exactly two points.
+  6. *(A2).* $\mathrm{supp}(x_i(\ell))=\mathrm{supp}(a_0)\cup\mathrm{supp}(a_1)\cup\mathrm{supp}(b_0)\cup\mathrm{supp}(b_1)=\beta^0_i\cup\beta^1_i=\beta$.
+     So every point has support $\beta$.
+  7. *(A4).* $\rho_F$ maps $e^b$ to $e^{b+[e\in F]}$ and commutes with set formation. By
+     A($d-1$), (A4), $\rho_Fa=\mathrm{pt}(\ell_0+F)$, and $\rho_F$ is a bijection that maps
+     the 2-set $\mathrm{Pt}(S^0_i,j)$ into itself. So $\rho_F\bar a$ is the other point of
+     $\rho_Fa$. The same holds for $b$. So $\rho_Fx_i(\ell)=x_i(\ell+F)$, and the claim for
+     the point follows. A lifted cube automorphism maps $S$ to $\pi S$, the unordered
+     pair of halves of $S$ along $i$ to the pair of halves of $\pi S$ along $\pi(i)$, and
+     $E_j(T)$ to $E_{\pi j}(\pi T)$. Since $x_i$ is symmetric in the two halves, the same
+     induction applies. $\square$
+
+**Lemma F (independence of the face; A-12, D2).** Let $\beta=E_j(S)$ and $S'=S+e_j$, the
+other $j$-face of the subcube $S\cup(S+e_j)$. Then $E_j(S')=\beta$, and for every
+labelling $\ell$ of $\beta$ and every $i\in D(S)$:
+$$\mathrm{pt}_{S',j}(\ell)=\mathrm{pt}_{S,j}(\ell),\qquad x_i(\ell)\text{ computed from }S'=x_i(\ell)\text{ computed from }S.$$
+So the points, the split elements and the half blocks depend on the block $\beta$ (a set
+of edges) alone. From here on we write $\mathrm{Pt}(\beta)$, $\mathrm{Sp}(\beta,i)$ and
+$\mathrm{Sp}(\beta)=\bigcup_{i\in D(S)}\mathrm{Sp}(\beta,i)$.
+
+*Proof.* Induction on $d$. $E_j(S')=\{\{x+e_j,x\}:x\in S\}=\beta$.
+- $d=0$: both points are $\ell(e)$.
+- $d\ge1$: $D(S')=D(S)$, since $S'$ differs from $S$ only in the fixed coordinate $j$. For
+  $i\in D(S)$, $S'^c_i=S^c_i+e_j$, because adding $e_j$ does not change the coordinate
+  $i\ne j$. So $E_j(S'^c_i)=E_j(S^c_i)$: the half blocks are the same. By induction their
+  points are the same functions of the labelling. So their 2-sets and "the other point"
+  are the same, and the definition gives the same $x_i(\ell)$ and the same point.
+  $\square$
+
+Where it is used: "Entries" below (the two halves of a split share the block
+$L=E_i(C^0)=E_i(C^1)$ with the same two points); the proof of Lemma B (the same $p$ on
+both sides); A-07 §4, Notation ($\mathrm{Pt}(\beta)$ through a face $S$). The gluing below
+does not need it, because the quarter subcubes reached in the two orders are the same
+subcube (item (Q) below).
+
+**Quarter sets.** Let $\beta=E_j(S)$ have dimension $d\ge2$ and let $m\ne m'$ in $D(S)$.
+For $c,c'\in\{0,1\}$:
+- the half blocks along $m$ are $\beta^c_m=E_j(S^c_m)$, of dimension $d-1\ge1$; and
+  $m'\in D(S^c_m)=D(S)\setminus\{m\}$;
+- the *quarter blocks* are $\beta^{cc'}=E_j(S^{cc'})$, with
+  $S^{cc'}=\{x\in S:x_m=c,\ x_{m'}=c'\}$, of dimension $d-2\ge0$.
+
+Three facts.
+- (Q) The half blocks of $\beta^c_m$ along $m'$ are $\beta^{c0}$ and $\beta^{c1}$. The half
+  blocks of $\beta^{c'}_{m'}$ along $m$ are $\beta^{0c'}$ and $\beta^{1c'}$. Indeed
+  $(S^c_m)^{c'}_{m'}=S^{cc'}=(S^{c'}_{m'})^c_m$ as sets of vertices. So the two orders
+  reach the same four subcubes, hence the same four blocks with the same points.
+- (Q') The four quarter blocks are pairwise disjoint and nonempty. By (A2) their eight
+  points are pairwise distinct, and each point determines its quarter block as its
+  support.
+- (sp) Let $h$ be a point of $\beta^c_m$. By (A3) at dimension $d-1$, exactly one element
+  of $h$ lies in $\mathrm{Sp}(\beta^c_m,m')$: if $h=\mathrm{pt}(\lambda)$, it is
+  $x_{m'}(\lambda)$, and the other elements lie in $\mathrm{Sp}(\beta^c_m,i)$, $i\ne m'$,
+  which are disjoint from it. Call it $\mathrm{sp}(h,m')$. (In A-07 it is
+  $\mathrm{TheUnique}\{Y\in h:\mathrm{sd}(Y)=m'\}$.)
+
+For $X\in\mathrm{Sp}(\beta,m)$ the *quarter set along $m'$* is
+$$\mathrm Q(X,m')=\bigl\{u\cup w:\ \{h,h'\}\in X,\ u\in\mathrm{sp}(h,m'),\ w\in\mathrm{sp}(h',m')\bigr\}.$$
+It is symmetric in $h$ and $h'$, since $u\cup w=w\cup u$. So no order of a pair is used.
+The *transversals of value $\sigma$* are
+$$T_\sigma=\Bigl\{\{q_{00},q_{01},q_{10},q_{11}\}:\ q_{cc'}\in\mathrm{Pt}(\beta^{cc'}),\ \textstyle\sum_{c,c'}\mathrm{val}(q_{cc'})=\sigma\Bigr\}.$$
+
+**Lemma G (quarter-set gluing; written out after A-12, D1).** Let $\beta=E_j(S)$ be a
+block of dimension $d$.
+- (G1) Let $d\ge2$, $m\ne m'$ in $D(S)$, and $X\in\mathrm{Sp}(\beta,m)$. Then
+  $\mathrm Q(X,m')=T_{\mathrm{val}(X)}$. Every element of it is a 4-set, and $|T_0|=|T_1|=8$.
+- (G2) Let $d\ge2$, $m\ne m'$, $X\in\mathrm{Sp}(\beta,m)$ and $Y\in\mathrm{Sp}(\beta,m')$.
+  Then $\mathrm Q(X,m')=\mathrm Q(Y,m)$ iff $\mathrm{val}(X)=\mathrm{val}(Y)$.
+- (G3) Let $d\ge1$. For $X\in\mathrm{Sp}(\beta)$ let $\mathrm{dir}(X)$ be the $i$ with
+  $X\in\mathrm{Sp}(\beta,i)$; it is unique by (A3). Let $X\approx Y$ iff $X=Y$, or
+  $\mathrm{dir}(X)\ne\mathrm{dir}(Y)$ and $\mathrm Q(X,\mathrm{dir}(Y))=\mathrm Q(Y,\mathrm{dir}(X))$.
+  Then for $X,Y\in\mathrm{Sp}(\beta)$, $X\approx Y$ iff $\mathrm{val}(X)=\mathrm{val}(Y)$.
+  So the class
+  $$\mathrm{Cls}(\beta,X)=\{Y\in\mathrm{Sp}(\beta):Y\approx X\}$$
+  is the point of $\beta$ of value $\mathrm{val}(X)$, and
+  $\mathrm{Pt}(\beta)=\{\mathrm{Cls}(\beta,X):X\in\mathrm{Sp}(\beta)\}$. The points
+  obtained from different split directions agree.
+
+*Hypotheses.* (G1) and (G2) need $d\ge2$, because only then are there two directions.
+Nothing else is assumed: any $n\ge d+1$, any block, any charge (the charge does not
+enter). The parity of $d$ plays no role. For $d=2$ the quarter blocks are single edges,
+the quarter points are atoms, and $u\cup w$ is a 4-set of atoms. For $d\ge3$ the quarter
+points are sets. The proof below covers both at once.
+
+*Proof.*
+- **Two descriptions.** (i) Let $h$ be a point of $\beta^c_m$. Then $\mathrm{sp}(h,m')$ is
+  the set of the two pairs $\{q_0,q_1\}$ with $q_{c'}\in\mathrm{Pt}(\beta^{cc'})$ and
+  $\mathrm{val}(q_0)+\mathrm{val}(q_1)=\mathrm{val}(h)$. Indeed, write $h=\mathrm{pt}(\lambda)$
+  with $\mathrm{par}(\lambda)=\mathrm{val}(h)$. By (Q) the halves of $\beta^c_m$ along $m'$
+  are $\beta^{c0},\beta^{c1}$. By items 2 and 3 of the proof of Lemma A (at dimension
+  $d-1$), $\mathrm{sp}(h,m')=x_{m'}(\lambda)=M^{m'}_{\mathrm{par}(\lambda)}$, the set of
+  the two pairs of points of $\beta^{c0}$ and $\beta^{c1}$ whose values add to
+  $\mathrm{par}(\lambda)$. There are exactly two such pairs: $q_0$ can be either point,
+  and $q_1$ is then determined. (ii) In the same way, $X\in\mathrm{Sp}(\beta,m)$ of value
+  $\sigma$ is $M^m_\sigma$: the set of the two pairs $\{h,h'\}$ with
+  $h\in\mathrm{Pt}(\beta^0_m)$, $h'\in\mathrm{Pt}(\beta^1_m)$ and
+  $\mathrm{val}(h)+\mathrm{val}(h')=\sigma$.
+- **(G1), inclusion $\subseteq$.** Let $\sigma=\mathrm{val}(X)$. Take $\{h,h'\}\in X$, with
+  $h$ in $\beta^0_m$ and $h'$ in $\beta^1_m$ ((A3), second clause), and
+  $u\in\mathrm{sp}(h,m')$, $w\in\mathrm{sp}(h',m')$. By (i), $u=\{q_{00},q_{01}\}$ with
+  values adding to $\mathrm{val}(h)$, and $w=\{q_{10},q_{11}\}$ with values adding to
+  $\mathrm{val}(h')$, where $q_{cc'}\in\mathrm{Pt}(\beta^{cc'})$. So
+  $u\cup w=\{q_{00},q_{01},q_{10},q_{11}\}$, with total value
+  $\mathrm{val}(h)+\mathrm{val}(h')=\sigma$ by (ii). By (Q') the four points are distinct,
+  so $u\cup w$ is a 4-set, and it lies in $T_\sigma$.
+- **(G1), inclusion $\supseteq$.** Let $\tau=\{q_{00},q_{01},q_{10},q_{11}\}\in T_\sigma$,
+  and let $r=\mathrm{val}(q_{00})+\mathrm{val}(q_{01})$. Let $h$ be the point of
+  $\beta^0_m$ of value $r$, and $h'$ the point of $\beta^1_m$ of value $\sigma+r$. Then
+  $\mathrm{val}(h)+\mathrm{val}(h')=\sigma$, so $\{h,h'\}\in X$ by (ii). Also
+  $\mathrm{val}(q_{10})+\mathrm{val}(q_{11})=\sigma+r$. By (i),
+  $u=\{q_{00},q_{01}\}\in\mathrm{sp}(h,m')$ and $w=\{q_{10},q_{11}\}\in\mathrm{sp}(h',m')$.
+  So $\tau=u\cup w\in\mathrm Q(X,m')$.
+- **(G1), count.** By (Q') a 4-set in $T_\sigma$ determines each $q_{cc'}$ as its unique
+  element with support $\beta^{cc'}$. So $T_\sigma$ is in bijection with the choices of
+  $(q_{cc'})$ of total value $\sigma$: $q_{00},q_{01},q_{10}$ are free and $q_{11}$ is then
+  determined. Hence $|T_\sigma|=8$. Also $T_0\cap T_1=\emptyset$, because the value is a
+  function of the 4-set.
+- **(G2).** By (G1), $\mathrm Q(X,m')=T_{\mathrm{val}(X)}$. Apply (G1) to $Y$ with $m$ and
+  $m'$ exchanged. It gives the transversals of value $\mathrm{val}(Y)$ of the quarter
+  blocks of $\beta$ along $m'$ and then $m$. By (Q) these are the same four blocks with
+  the same points. So $\mathrm Q(Y,m)=T_{\mathrm{val}(Y)}$, with the same $T$. Since $T_0$
+  and $T_1$ are nonempty and disjoint, $T_{\mathrm{val}(X)}=T_{\mathrm{val}(Y)}$ iff
+  $\mathrm{val}(X)=\mathrm{val}(Y)$.
+- **(G3).** Let $X,Y\in\mathrm{Sp}(\beta)$.
+  - If $X=Y$, both sides hold.
+  - If $X\ne Y$ and $\mathrm{dir}(X)=\mathrm{dir}(Y)$, then $X\not\approx Y$ by definition.
+    $X$ and $Y$ are the two elements of $\mathrm{Sp}(\beta,\mathrm{dir}(X))$, so they have
+    different values (A3).
+  - If $\mathrm{dir}(X)\ne\mathrm{dir}(Y)$ (so $d\ge2$), then $X\approx Y$ iff
+    $\mathrm{val}(X)=\mathrm{val}(Y)$, by (G2).
+
+  So $\approx$ is "same value". The point of value $\sigma$ is $\mathrm{pt}(\ell)$ with
+  $\mathrm{par}(\ell)=\sigma$, and $\mathrm{pt}(\ell)=\{x_i(\ell):i\in D(S)\}$. Each
+  $x_i(\ell)$ has value $\sigma$, and $\mathrm{Sp}(\beta,i)$ has exactly one element of
+  each value (A3). So $\mathrm{pt}(\ell)$ is the set of all split elements of value
+  $\sigma$, one per direction, and $\mathrm{Cls}(\beta,X)$ is the point of value
+  $\mathrm{val}(X)$. For $d=1$ this reads $\mathrm{Cls}(\beta,X)=\{X\}=\mathrm{pt}(\ell)$.
+  $\square$
+
+**Proposition C (the choiceless construction).** Define, by recursion on the dimension of
+the block and from the atoms alone, a 2-set $\mathrm P(\beta)$:
+- $d=0$, $\beta=\{e\}$: $\mathrm P(\beta)=\{e^0,e^1\}$, the pair $e^*$.
+- $d\ge1$: for $i\in D(S)$ let $\mathrm{SE}(\beta,i)$ be the set of the two perfect
+  matchings between $\mathrm P(\beta^0_i)$ and $\mathrm P(\beta^1_i)$, that is
+  $\{\{\{a,b\},\{\bar a,\bar b\}\}:a\in\mathrm P(\beta^0_i),\ b\in\mathrm P(\beta^1_i)\}$,
+  with the bar taken in $\mathrm P(\cdot)$. Let $\mathrm{SE}(\beta)=\bigcup_i\mathrm{SE}(\beta,i)$,
+  label $X\in\mathrm{SE}(\beta,i)$ with $\mathrm{dir}(X)=i$, let $\mathrm{sp}(h,i')$ be
+  the unique element of $h$ with label $i'$, and form $\mathrm Q$ and $\mathrm{Cls}$ as
+  above with $\mathrm{SE}(\beta)$ in place of $\mathrm{Sp}(\beta)$. Set
+  $\mathrm P(\beta)=\{\mathrm{Cls}(\beta,X):X\in\mathrm{SE}(\beta)\}$.
+
+Then $\mathrm{SE}(\beta,i)=\mathrm{Sp}(\beta,i)$ and $\mathrm P(\beta)=\mathrm{Pt}(\beta)$
+for every block. The construction uses no labelling, no order of the halves (a matching
+is symmetric in them), no order of the directions (a union over all of them) and no
+anchor direction. It is what A-07 computes in M13a and M13b (A-07 Lemma 8).
+
+*Proof.* Induction on $d$.
+- $d=0$: $\mathrm P(\beta)=\{e^0,e^1\}=\mathrm{Pt}(\beta)$.
+- $d\ge1$: by induction $\mathrm P(\beta^c_i)=\mathrm{Pt}(\beta^c_i)$. So
+  $\mathrm{SE}(\beta,i)=\{M^i_0,M^i_1\}=\mathrm{Sp}(\beta,i)$ (proof of Lemma A, items 2
+  and 3).
+  - The labels are well defined: an object lies in $\mathrm{Sp}(\beta,i)$ for one pair
+    $(\beta,i)$ only. Its support is $\beta$ (item 6), and the supports of the elements of
+    its pairs are $\beta^0_i,\beta^1_i$, which determine $i$ (item 4).
+  - For $d=1$, $\mathrm{Cls}(\beta,X)=\{X\}$, and $\mathrm P(\beta)=\mathrm{Pt}(\beta)$.
+  - For $d\ge2$ and $h\in\mathrm P(\beta^c_m)=\mathrm{Pt}(\beta^c_m)$, the elements of $h$
+    lie in $\mathrm{SE}(\beta^c_m)=\mathrm{Sp}(\beta^c_m)$, with the labels given at
+    dimension $d-1$. So $\mathrm{sp}(h,m')$ is that of (sp), and $\mathrm Q$ and
+    $\mathrm{Cls}$ are those of Lemma G. By (G3), $\mathrm P(\beta)=\mathrm{Pt}(\beta)$.
+    $\square$
+
+*Evidence besides the proof* (computed; a sanity check, not part of the proof).
+`checks/A-04_gluing_check.py`, log `checks/A-04_gluing_check.log`, builds the objects of
+the definition from coordinates. It checks Lemma A over all labellings for every block of
+dimension $\le3$ in $Q_4$ and every block of dimension 4 in $Q_5$. For every block of
+$Q_n$, $n\le7$, it checks Lemma F, (G1), (G2), (G3) and Proposition C. The proof above
+does not rest on it.
 
 **Entries.** For each subcube $C$ the entry $\nu_C$ is a set of *tuples*. A tuple is a
 set $\{q_j:j\in O(C)\}$ with $q_j$ a point of $P_{C,j}$. Each $q_j$ names its direction
@@ -180,7 +437,7 @@ through its atom support, so no order on directions is used.
   a gadget neighbourhood.
 - Split $i\in D$ with halves $C^0,C^1$. Both halves have outside set $O(C)\cup\{i\}$, and
   their $i$-blocks are the same block $L=E_i(C^0)=E_i(C^1)$, with the same two point
-  objects. Define
+  objects (Lemma F: $C^1=C^0+e_i$). Define
   $$\nu_C^{(i)}=\Bigl\{\{q_j\}_{j\in O(C)}:\ \exists p\ \ \{p\}\cup\{a_j\}_j\in\nu_{C^0},\ \{p\}\cup\{b_j\}_j\in\nu_{C^1},\ q_j=a_j\cdot_i b_j\Bigr\},$$
   where $a_j\cdot_ib_j$ is the point of $P_{C,j}$ whose split-$i$ element contains the
   pair $\{a_j,b_j\}$. The same $p$ on both sides is an **equality test**: it realises
@@ -197,7 +454,9 @@ So $|\nu_C|=2^{k-1}$ for $k\ge1$, and $\nu_V=\{\emptyset\}$ if $\sum_Vt=0$, $\nu
 otherwise.
 
 *Proof.* Induction on $d$. For $d=0$ this is the definition of the gadget. Step: let
-$\{p\}\cup\{a_j\}\in\nu_{C^0}$ and $\{p\}\cup\{b_j\}\in\nu_{C^1}$. By induction
+$\{p\}\cup\{a_j\}\in\nu_{C^0}$ and $\{p\}\cup\{b_j\}\in\nu_{C^1}$. Here $p$ ranges over
+$\mathrm{Pt}(L)$, the same 2-set for both halves by Lemma F, so $\mathrm{val}(p)$ is the
+same number on both sides. By induction
 $\mathrm{val}(p)+\sum_j\mathrm{val}(a_j)=\sum_{C^0}t$ and
 $\mathrm{val}(p)+\sum_j\mathrm{val}(b_j)=\sum_{C^1}t$. By Lemma A,
 $\mathrm{val}(a_j\cdot_ib_j)=\mathrm{val}(a_j)+\mathrm{val}(b_j)$. Adding the two equations,
@@ -214,9 +473,15 @@ $\sum_Vt=0$. The right-hand side does not depend on $i$, so TheUnique succeeds. 
 object does not depend on the reference labelling either: the construction never refers
 to it. $\square$
 
-**Theorem (derived; audited, pass, two audits).** For $n\ge3$ the objects above satisfy
-$\nu_V\ne\emptyset$ iff $\sum_vt(v)=0$. The program that builds them is in A-07, with its
-exact statement and hypotheses [A-07].
+**Theorem (derived; audited four times with no error found; "proved" suspended by
+`ledger/2026-12-07-A-07-chair-2.md` until Lemma G above is audited).** For $n\ge3$ the
+objects above satisfy $\nu_V\ne\emptyset$ iff $\sum_vt(v)=0$. The program that builds
+them is in A-07, with its exact statement and hypotheses [A-07]. *This is a promise
+result (A-12, D7): the objects and the program are claimed to behave so only on CFI
+graphs $\mathfrak G^t$ over $Q_n$ in the convention of E1. Nothing is claimed for other
+structures, and the referee's run shows that on a corrupted input (one adjacency moved,
+outside the class) the program of A-07 may halt and accept
+(`checks/audit_A-12_corrupt.log`).*
 
 **Sizes (derived; the counts match the script exactly for $n\le7$).**
 - Blocks: $n3^{n-1}$, each with 2 points, at most $2d$ split elements and $4d$ pairs.
@@ -258,22 +523,58 @@ exact statement and hypotheses [A-07].
   - pairs in split elements: 4.
   
   An earlier version said "flip orbit at most 2" for all objects; that was false. Every
-  flip orbit is at most $2^n\le N$, so all objects are still super-symmetric in the
-  sense of Pago Def 9.
+  object of the scheme listed here (entries, points, split elements, pairs, tuples,
+  neighbourhoods) has flip orbit at most $2^n\le N$.
+- **[Corrected after A-12, from H-06]** The earlier sentence said that "all objects" are
+  therefore super-symmetric in the sense of Pago Def 9. That is restricted here to the
+  objects of the scheme. The program of A-07 also stores the set GV of all gadget
+  vertices. Read through neighbourhoods (as in §1, following Pago), GV is
+  $\bigcup_v\tau^t_v$. A flip $\rho_F$ maps it to $\bigcup_v\tau_v^{t(v)+|F\cap E(v)|}$, so
+  it fixes GV iff $\partial F=0$. Its flip orbit is therefore $|\mathrm{im}\,\partial|=2^{2^n-1}$
+  ($Q_n$ is connected, so $\mathrm{im}\,\partial$ is the set of even vectors in
+  $\mathbb F_2^V$). This exceeds $N$. The correction is proposed in
+  `notes/h/H-06-def19-on-the-program.md` §0 and row G (worktree h). I checked the
+  argument above; the rank $2^n-1$ is also computed for $n\le7$ in
+  `checks/A-04_gluing_check.log`. Def 9 itself was not read in this run, so whether the
+  program as a whole is super-symmetric is not decided here.
 
 ## 4. Against the lower bound (Pago 2023, H-01 gap table)
 
 - **Hypotheses of Thm 1 / Thm 31 / Thm 67.** They need a **CFI-symmetric** program
-  (Def 17, Def 19). This scheme is not one.
+  (Def 17, Def 19). **[Weakened after A-12, D8]** What is shown here concerns Def 17 on
+  the objects of the scheme: the items below. Def 19 adds a "necessary" clause that the
+  source states informally. Under the reading of that clause that the proof of Thm 31
+  uses (some activated CFI-symmetric set has large support),
+  `notes/h/H-06-def19-on-the-program.md` §4 argues that the program of A-07 is not
+  CFI-symmetric. I did not re-check that argument; the copy read is the builder's text
+  in worktree h, and it is treated here as unaudited.
   - Check 7 (computed): condition (1) of Def 17 fails for every block point of even
     dimension $d\ge2$. A flip with odd intersection moves all $d$ split elements, an
     even number of components, and moves the point.
   - Derived: condition (2) then fails for every object whose transitive closure has such
-    a point as an element of a pair. This holds for every entry $\nu_C$ with
-    $\dim C\ge3$, and so for every object of large support when $n\ge4$. Within this
-    scheme, no activated set is both CFI-symmetric and of large support, as far as I
-    can tell. Not checked against the precise "necessary" clause of Def 19, which the
-    source states informally.
+    a point as an element of a pair, or as an element of a tuple. **[Corrected after
+    A-12, from H-06]** This holds for every entry $\nu_C$ with $2\le\dim C\le n-1$. The
+    earlier text said $\dim C\ge3$. It missed $\dim C=2$, and it wrongly included $C=V$.
+    - $\dim C=2$: a tuple $\{q_j\}$ of $\nu_C$ has the component $\{q_j\}$, where $q_j$
+      is a point of the 2-dimensional block $\beta=E_j(C)$. The flip of one edge of
+      $\beta$ moves $q_j$, and it moves both components $\{x_m\},\{x_{m'}\}$ of $q_j$
+      (Lemma A, (A4); the two split elements lie in different flip orbits by (A3), since
+      flips keep supports). Two is even, so the parity rule of Def 17 fails at
+      $\{q_j\}$.
+    - $C=V$: $\nu_V$ is $\{\emptyset\}$ or $\emptyset$ and contains no point.
+    - This correction is proposed in `notes/h/H-06-def19-on-the-program.md` §0 and row E
+      (worktree h). I checked the case $\dim C=2$ by the argument above, and computed the
+      flip behaviour for every 2-dimensional block, $n\le7$
+      (`checks/A-04_gluing_check.log`). The argument uses the components
+      $C(x)=\{[z]_{\sim_E}\cap x:z\in x\}$, with $x\sim_Ex'$ iff $x'=\rho_F(x)$ for some
+      flip, and Def 17 with all flips $\rho_F$, $F\subseteq E$. I read both in Pago 2023,
+      arXiv 2302.05426v1, pp. XX:13–15, and the definition of the flip group in §3.1,
+      full text of those passages. H-06 also says that (2) holds for $\dim C\le1$; that
+      was not checked here.
+  - So (2) fails for every entry of dimension $2,\dots,n-1$, and so for every object of
+    large support when $n\ge4$. Within this scheme, no activated set is both
+    CFI-symmetric and of large support, as far as I can tell. Not checked against the
+    precise "necessary" clause of Def 19, which the source states informally.
 - **Which kind of gate it uses.** Theorem 21 turns a CFI-symmetric set into an XOR
   circuit. Two kinds of node here are not XOR gates.
   - *Consensus.* A union over $d$ splits whose elements all flip together. As an XOR
@@ -313,9 +614,19 @@ exact statement and hypotheses [A-07].
   The dissertation calls the algorithms of its Chapter 8
   "DRR-algorithms". Its abstract says these encompass all known algorithms, and that
   lifting the Chapter 9 bound "would show that no DRR-algorithm decides the CFI-query on
-  unordered hypercubes". By the check above, this scheme is not CFI-symmetric. So such a
-  bound would not cover it, as far as I can tell. Not verified against the full
-  definitions of that chapter.
+  unordered hypercubes".
+  - **[Weakened after A-12, D8]** An earlier sentence inferred that such a bound would not
+    cover this scheme, because the scheme is not CFI-symmetric. That does not follow as
+    written. It needs that the bound concerns only CFI-symmetric programs, or that every
+    DRR-algorithm is CFI-symmetric, and this note shows neither.
+  - What is shown: condition (1) of Def 17 fails at the points of even dimension $\ge2$
+    (check 7), and (2) fails for the entries of dimension $2,\dots,n-1$ (above). H-06 §4
+    (unaudited here) argues that the program is not CFI-symmetric in the support reading
+    of Def 19.
+  - Not decided: whether this scheme is a DRR-algorithm in the sense of Chapter 8, and
+    whether a lifted Chapter 9 bound would apply to it. If it is a DRR-algorithm and such
+    a bound covers all DRR-algorithms, the bound and the Theorem of part 3.2 could not
+    both hold. Chapter 8 was read only at Definition 8.2.4 and the abstract.
 
 ## 5. Preprocessing: what the program reads off the input
 
@@ -442,13 +753,46 @@ instances of both, not the statements.
 
 ## 8. Not verified
 
-- **[A-07]** Lemmas A and B and the Theorem passed two audits. The chair rules on their
-  status.
-- **[A-07]** The program is written out in A-07, with its preprocessing (Lemmas 1 to 7)
-  and bounds. That note is derived and not yet audited.
+- **[Updated after A-12, D5]** Lemmas A and B and the Theorem passed two audits of this
+  note, three audits of A-07 and the referee audit A-12, with no error found. The chair
+  ruled them proved (`ledger/2026-12-07-A-07-chair-1.md`) and then suspended "proved"
+  (`ledger/2026-12-07-A-07-chair-2.md`) until the gluing lemma is written out and
+  audited. It is written out in this revision: part 3.2, Lemma G, with Lemma F and
+  Proposition C, and Lemma A restated as one recursion. These texts are **unaudited**.
+- **[Updated after A-12, D5]** The program is written out in A-07, with its preprocessing
+  (Lemmas 1 to 6) and bounds. A-07 was audited three times (fail on a bound outside the
+  Theorem, then pass, pass) and by the referee audit A-12 (pass, minor revision). Its
+  status follows the rulings above.
+- The Theorem is a promise result (part 3.2, after Lemma B). Behaviour outside the class
+  is not claimed.
+- The corrections taken from H-06 (part 3.2, "Orbits"; part 4) rest on H-06 and on my
+  check of the argument; H-06 is treated as unaudited.
 - That every automorphism of the unordered CFI graph over $Q_n$ preserves gadgets and
   pairs ($n\ge3$): it follows from A-07 Lemmas 1 to 3, which are derived.
 - The comparison with Pago's Def 19 "necessary" clause, with Thms 32 and 33, and with the
   dissertation's Chapter 8: not done beyond the definition text.
 - Pago arXiv 2107.03778: abstract only. It may contain related ideas.
 - The novelty search is partial (part 6).
+
+## 9. Revision after the referee audit (7 Dec 2026)
+
+Audit: `ledger/2026-12-07-A-12-auditor-1.md` (pass, minor revision, defects D1 to D8).
+Ruling: `ledger/2026-12-07-A-07-chair-2.md`. No statement of a lemma or theorem was
+changed, except for the added sentence on the promise. No program text was changed here.
+
+| Defect | Change | Location |
+| --- | --- | --- |
+| D1 (gluing lemma has no written proof) | Lemma G stated with all hypotheses and proved: (G1) the quarter set is the set of the 8 transversals of its value; (G2) equal quarter sets iff equal value; (G3) the classes are the two points. Proposition C: the construction by matchings and classes gives the points, by induction on $d$ with base $d=0$; cases $d=1$ and $d\ge2$ | §3.2, "Quarter sets", "Lemma G", "Proposition C" |
+| D2 (face independence used, not stated) | Lemma F stated and proved; cited in "Entries" and in the proof of Lemma B | §3.2, "Lemma F"; "Entries"; proof of Lemma B |
+| D3 (clause $x_i(\ell)
+e x_{i'}(\ell')$ missing) | Added as the third clause of (A3), proved in item 4 from (A2) at dimension $d-1$; no citation of A-07 Fact S, so there is no circular citation | §3.2, Lemma A, (A3) and item 4 |
+| D4 (definition and Lemma A one recursion) | Restated as one induction on $d$: the definition at $d$ uses A($d-1$), the proof of A($d$) uses the definition at $\le d$ and A($d-1$) | §3.2, "Definition of the points, and Lemma A" |
+| D5 (stale status) | Header and §8 updated with all audits and both rulings | header; §8 |
+| D7 (promise result) | One sentence added after the Theorem | §3.2, "Theorem" |
+| D8 (DRR remark not shown) | Weakened to what is shown; the open points named | §4, last item; first item of §4 |
+| H-06, GV | The super-symmetry sentence restricted to the objects of the scheme; GV has flip orbit $2^{2^n-1}$, with proof | §3.2, "Orbits" |
+| H-06, Def 17 (2) | (2) fails for entries of dimension $2,\dots,n-1$; the old "$\ge3$" missed 2 and included $V$ | §4, first item |
+| Check | `checks/A-04_gluing_check.py` and log: Lemma A over all labellings for dimension $\le4$; Lemma F, G1–G3 and Proposition C for every block, $n\le7$. Evidence, not proof | §3.2, after Proposition C |
+
+D6 concerns A-07 only; see A-07 §12.
+
