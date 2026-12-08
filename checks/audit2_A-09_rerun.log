@@ -1,0 +1,81 @@
+A-09 audit 2: rerun of the new and changed instances with the first audit's engine
+   (R) of the factors: [True, True]
+== H(2,4) = K_4 x K_4: |V|=16 |E|=48 degrees=[6] N=608 log2N=9.25 (G0)=True
+   axioms: A0=True; A1=True; A2=True; A2 consequences=True; A3=True; halves are blocks=True; A4=True
+   regions=225 region-splits=750 blocks=180 block-splits=300 max|Pi(C)|=8 max|Pi|/log2N=0.87
+   points: two classes per block=True one element per split=True split elements distinct=True TheUnique failures in refine=0 points have parities 0,1=True
+   charges=6 correct=6/6 TheUnique over splits ok=True Lemma B ok=True join pairs (last charge)=672032
+   |Aut(G)|=1152 (enumerated in 1.8s); automorphisms that do not preserve: F 0, label partition 0, Sigma 0
+   [7.5s]
+   (R) of the factors: [True, True]
+== C_5 x C_6, arcs: |V|=30 |E|=60 degrees=[4] N=360 log2N=8.49 (G0)=True
+   axioms: A0=True; A1=True; A2=True; A2 consequences=True; A3=True; halves are blocks=True; A4=True
+   regions=651 region-splits=2815 blocks=281 block-splits=615 max|Pi(C)|=4 max|Pi|/log2N=0.47
+   points: two classes per block=True one element per split=True split elements distinct=True TheUnique failures in refine=0 points have parities 0,1=True
+   charges=6 correct=6/6 TheUnique over splits ok=True Lemma B ok=True join pairs (last charge)=76980
+   |Aut(G)|=120 (enumerated in 1.3s); automorphisms that do not preserve: F 0, label partition 0, Sigma 0
+   [2.1s]
+   (R) of the factors: [True, True]
+== C_4 x C_4, arcs: |V|=16 |E|=32 degrees=[4] N=192 log2N=7.58 (G0)=True
+   axioms: A0=True; A1=True; A2=True; A2 consequences=True; A3=True; halves are blocks=True; A4=True
+   regions=169 region-splits=468 blocks=104 block-splits=144 max|Pi(C)|=4 max|Pi|/log2N=0.53
+   points: two classes per block=True one element per split=True split elements distinct=True TheUnique failures in refine=0 points have parities 0,1=True
+   charges=6 correct=6/6 TheUnique over splits ok=True Lemma B ok=True join pairs (last charge)=11568
+   |Aut(G)|=384 (enumerated in 0.1s); automorphisms that do not preserve: F 256, label partition 256, Sigma 256
+   [0.2s]
+   (R) of the factors: [True, True, True]
+== grid P_3^3, intervals: |V|=27 |E|=54 degrees=[3, 4, 5, 6] N=364 log2N=8.51 (G0)=True
+   axioms: A0=True; A1=True; A2=True; A2 consequences=True; A3=True; halves are blocks=True; A4=True
+   regions=216 region-splits=432 blocks=216 block-splits=288 max|Pi(C)|=6 max|Pi|/log2N=0.71
+   points: two classes per block=True one element per split=True split elements distinct=True TheUnique failures in refine=0 points have parities 0,1=True
+   charges=6 correct=6/6 TheUnique over splits ok=True Lemma B ok=True join pairs (last charge)=9798
+   |Aut(G)|=48 (enumerated in 0.1s); automorphisms that do not preserve: F 0, label partition 0, Sigma 0
+   [0.2s]
+   (R) of the factors: [True, True]
+== C_4 x P_3, arcs and intervals: |V|=12 |E|=20 degrees=[3, 4] N=104 log2N=6.70 (G0)=True
+   axioms: A0=True; A1=True; A2=True; A2 consequences=True; A3=True; halves are blocks=True; A4=True
+   regions=78 region-splits=160 blocks=50 block-splits=52 max|Pi(C)|=4 max|Pi|/log2N=0.60
+   points: two classes per block=True one element per split=True split elements distinct=True TheUnique failures in refine=0 points have parities 0,1=True
+   charges=6 correct=6/6 TheUnique over splits ok=True Lemma B ok=True join pairs (last charge)=1562
+   |Aut(G)|=16 (enumerated in 0.0s); automorphisms that do not preserve: F 0, label partition 0, Sigma 0
+   [0.0s]
+   (R) of the factors: [True, True]
+== grid P_4 x P_4, intervals: |V|=16 |E|=24 degrees=[2, 3, 4] N=120 log2N=6.91 (G0)=False
+   axioms: A0=True; A1=True; A2=True; A2 consequences=True; A3=True; halves are blocks=True; A4=True
+   regions=100 region-splits=200 blocks=60 block-splits=60 max|Pi(C)|=4 max|Pi|/log2N=0.58
+   points: two classes per block=True one element per split=True split elements distinct=True TheUnique failures in refine=0 points have parities 0,1=True
+   charges=6 correct=6/6 TheUnique over splits ok=True Lemma B ok=True join pairs (last charge)=1384
+   |Aut(G)|=8 (enumerated in 0.0s); automorphisms that do not preserve: F 0, label partition 0, Sigma 0
+   [0.0s]
+   (R) of the factors: [False, True]
+== T1: sparse P_4 x K_2: |V|=8 |E|=10 degrees=[2, 3] N=44 log2N=5.46 (G0)=False
+   axioms: A0=True; A1=True; A2=True; A2 consequences=True; A3=True; halves are blocks=True; A4=False
+   regions=27 region-splits=27 blocks=18 block-splits=9 max|Pi(C)|=3 max|Pi|/log2N=0.55
+   points: two classes per block=False one element per split=False split elements distinct=True TheUnique failures in refine=0 points have parities 0,1=False
+   gluing fails; scheme not run
+== K_4, all subsets: |Aut|=24; not preserving F 0, labels 0, Sigma 0
+== K_5, all subsets: |Aut|=120; not preserving F 0, labels 0, Sigma 0
+== K_6, all subsets: |Aut|=720; not preserving F 0, labels 0, Sigma 0
+== K_7, all subsets: |Aut|=5040; not preserving F 0, labels 0, Sigma 0
+== FQ_4 = K_{4,4}, cosets: |V|=8 |E|=16 degrees=[4] N=96 log2N=6.58 (G0)=True
+   axioms: A0=True; A1=True; A2=True; A2 consequences=True; A3=True; halves are blocks=True; A4=True
+   regions=37 region-splits=46 blocks=44 block-splits=36 max|Pi(C)|=4 max|Pi|/log2N=0.61
+   points: two classes per block=True one element per split=True split elements distinct=True TheUnique failures in refine=0 points have parities 0,1=True
+   charges=8 correct=8/8 TheUnique over splits ok=True Lemma B ok=True join pairs (last charge)=704
+   |Aut(G)|=1152 (enumerated in 0.0s); automorphisms that do not preserve: F 960, label partition 960, Sigma 960
+   [0.0s]
+== K_8 = Cay(Z_2^3, all nonzero), cosets (all 8! automorphisms enumerated): |V|=8 |E|=28 degrees=[7] N=568 log2N=9.15 (G0)=True
+   axioms: A0=True; A1=True; A2=True; A2 consequences=True; A3=True; halves are blocks=True; A4=True
+   regions=51 region-splits=77 blocks=77 block-splits=63 max|Pi(C)|=7 max|Pi|/log2N=0.77
+   points: two classes per block=True one element per split=True split elements distinct=True TheUnique failures in refine=0 points have parities 0,1=True
+   charges=4 correct=4/4 TheUnique over splits ok=True Lemma B ok=True join pairs (last charge)=68096
+   |Aut(G)|=40320 (enumerated in 0.5s); automorphisms that do not preserve: F 38976, label partition 38976, Sigma 38976
+   [0.9s]
+== K_{8,8} = Cay(Z_2^4, odd vectors), cosets: |V|=16 |E|=64 degrees=[8] N=2176 log2N=11.09 (G0)=True
+   axioms: A0=True; A1=True; A2=True; A2 consequences=True; A3=True; halves are blocks=True; A4=True
+   regions=221 region-splits=470 blocks=408 block-splits=616 max|Pi(C)|=8 max|Pi|/log2N=0.72
+   points: two classes per block=True one element per split=True split elements distinct=True TheUnique failures in refine=0 points have parities 0,1=True
+   charges=4 correct=4/4 TheUnique over splits ok=True Lemma B ok=True join pairs (last charge)=1026048
+   [7.4s]
+   56 one-side transpositions (automorphisms); not preserving F 56, labels 56, Sigma 56
+exit=0
