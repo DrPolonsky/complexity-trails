@@ -394,3 +394,9 @@ cannot see the meter, and this window had begun at 11:40. Runs 84, 85, 88, 91 an
 | 137 | S-02, S-01, S-05 | auditor (the diff and the proposed text) | `2026-12-07-S-02-auditor-3.md` | pass: every defect corrected and nothing else changed; the rewritten step of S-05 is a valid proof; the auditor withdraws one of its own defects; one false sentence introduced by the corrections (F1, with a counterexample); the proposed text may be entered with rewordings R1 to R7. Final text running (run 139) |
 | 139 | S-02 | builder (F1; R1 to R7) | `2026-12-07-S-02-scout-4.md` | the false sentence corrected; the final text written with the audit's rewordings. The chair entered it into `STATE.md` ("E5 and E6 as audited") |
 
+
+The usage window ran out at about 18:45, at 31 runs started or resumed in it, below
+the mark of 36 the chair had set from the earlier rate; the runs of this window were
+heavier. Runs 141, 147, 151, 152, 154 and 155 were cut off and resumed from their saved
+state at 22:41, after the reset at 22:40. The chair counts runs from there and holds at
+about 25.
