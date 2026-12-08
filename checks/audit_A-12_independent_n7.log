@@ -1,0 +1,9 @@
+A-12 independent implementation; seed 20261207
+columns: n N charges correct steps(formula) active(min..max) max_active/N^2 bound20n^2 5^n join_pairs(2n9^(n-1)) TU_failures clashes
+7 9088 2 (even 1, odd 1) 2 [53] (53) 190836..190850 0.0023 76562500 [7440174] (7440174) {'Q:discarded:sp': 653184} 0 105.9s
+   checker: {'sd_checked': 40824, 'blocks_dim_1': 2688, 'lemmaA_random_labellings': 30072, 'lemmaA_exhaustive_blocks': 6944, 'blocks_dim_2': 3360, 'blocks_dim_4': 840, 'blocks_dim_0': 896, 'blocks_dim_3': 2240, 'blocks_dim_5': 168, 'blocks_dim_6': 14, 'entries_checked': 4374}
+
+Invariance: random automorphisms sigma = rho_F . pi^ of the input (verified to preserve R); and isomorphic relabelled copies
+ n=7 parity=0 |active|=190836 automorphisms tested=2 (nontrivial 2): active set invariant 2/2, final state invariant 2/2; relabelled copy: state maps True, active maps True
+ n=7 parity=1 |active|=190850 automorphisms tested=2 (nontrivial 2): active set invariant 2/2, final state invariant 2/2; relabelled copy: state maps True, active maps True
+python3 -I audit_A-12_independent.py n7  392.98s user 2.98s system 99% cpu 6:38.38 total

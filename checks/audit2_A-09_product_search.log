@@ -1,0 +1,19 @@
+== Part P: random factor systems and their products
+   factor: (A0)-(A2) hold: 2254
+   factor: (A4) but not (R): 275
+   factor: + (A4) and (R): 1979
+   factor: + (A4), (R), a block with >=2 edges: 224
+   factor: no legal split somewhere: 3746
+   products tested (factors with (A0),(A1),(A2),(A4),(R)): 13109, of which 3-factor: 3263
+   products violating (A0)-(A4) or (R): 0
+   scheme run on 13109 of them (2 charges each, both parities): wrong answers 0, gluing failures 0
+   of these, with a factor that has a block of >=2 edges: 2129; commuting block-split pairs with a 3-piece refinement, summed over these products: 151033
+   control: products with one factor failing (R): 300, of which (A4) fails: 300
+== Part S: the scheme on random single split systems with (A0)-(A4)
+   single systems run: 2254 (with a block of >=2 edges: 372; commuting block-split pairs with a 3-piece refinement, summed: 0); wrong answers 0; gluing failures 0
+   [253s]
+== Part C: all connected sets as regions, labels the edges: does (R) hold? (random connected graphs)
+   n=6: graphs tried 150, (R) fails on 0
+   n=7: graphs tried 150, (R) fails on 0
+   [1s]
+exit=0

@@ -1,0 +1,42 @@
+Mon Dec  7 18:22:12 EST 2026
+A-04 gluing check. Sanity check, not a proof. NMAX = 7
+Lemma A exhaustive: n=4, block dimensions [0, 1, 2, 3]: 108 blocks pass
+Lemma A exhaustive: n=5, block dimensions [4]: 5 blocks pass
+n=2: 6 blocks; Lemma F holds on both parities for every block
+n=2: Prop C: the constructed 2-set equals the 2-set of points for all 6 blocks
+n=2: G1 checked for 0 (X, m') ; G2 for 0 (X, Y) pairs; G3 for every split element
+n=2: rank of the boundary map = 3 = 2^n - 1, so GV has flip orbit 2^3
+n=2: dimension-2 blocks: 0 (block, edge) cases; the single-edge flip moves the point and both split elements (2 moved components, an even number)
+n=2: done in 0.0 s
+n=3: 27 blocks; Lemma F holds on both parities for every block
+n=3: Prop C: the constructed 2-set equals the 2-set of points for all 27 blocks
+n=3: G1 checked for 12 (X, m') ; G2 for 24 (X, Y) pairs; G3 for every split element
+n=3: rank of the boundary map = 7 = 2^n - 1, so GV has flip orbit 2^7
+n=3: dimension-2 blocks: 12 (block, edge) cases; the single-edge flip moves the point and both split elements (2 moved components, an even number)
+n=3: done in 0.0 s
+n=4: 108 blocks; Lemma F holds on both parities for every block
+n=4: Prop C: the constructed 2-set equals the 2-set of points for all 108 blocks
+n=4: G1 checked for 144 (X, m') ; G2 for 288 (X, Y) pairs; G3 for every split element
+n=4: rank of the boundary map = 15 = 2^n - 1, so GV has flip orbit 2^15
+n=4: dimension-2 blocks: 96 (block, edge) cases; the single-edge flip moves the point and both split elements (2 moved components, an even number)
+n=4: done in 0.0 s
+n=5: 405 blocks; Lemma F holds on both parities for every block
+n=5: Prop C: the constructed 2-set equals the 2-set of points for all 405 blocks
+n=5: G1 checked for 1080 (X, m') ; G2 for 2160 (X, Y) pairs; G3 for every split element
+n=5: rank of the boundary map = 31 = 2^n - 1, so GV has flip orbit 2^31
+n=5: dimension-2 blocks: 480 (block, edge) cases; the single-edge flip moves the point and both split elements (2 moved components, an even number)
+n=5: done in 0.2 s
+n=6: 1458 blocks; Lemma F holds on both parities for every block
+n=6: Prop C: the constructed 2-set equals the 2-set of points for all 1458 blocks
+n=6: G1 checked for 6480 (X, m') ; G2 for 12960 (X, Y) pairs; G3 for every split element
+n=6: rank of the boundary map = 63 = 2^n - 1, so GV has flip orbit 2^63
+n=6: dimension-2 blocks: 1920 (block, edge) cases; the single-edge flip moves the point and both split elements (2 moved components, an even number)
+n=6: done in 3.3 s
+n=7: 5103 blocks; Lemma F holds on both parities for every block
+n=7: Prop C: the constructed 2-set equals the 2-set of points for all 5103 blocks
+n=7: G1 checked for 34020 (X, m') ; G2 for 68040 (X, Y) pairs; G3 for every split element
+n=7: rank of the boundary map = 127 = 2^n - 1, so GV has flip orbit 2^127
+n=7: dimension-2 blocks: 6720 (block, edge) cases; the single-edge flip moves the point and both split elements (2 moved components, an even number)
+n=7: done in 108.4 s
+ALL CHECKS PASSED
+Mon Dec  7 18:24:45 EST 2026

@@ -1,0 +1,43 @@
+== T1 product lemma: P_4 (sparse split system, labels = edges) x K_2
+   factor P_4 axioms: {'A0': True, 'A1': True, 'A2': True, 'A2 consequences': True, 'A3': True, 'halves are blocks': True, 'A4': True}
+   factor K_2 axioms: {'A0': True, 'A1': True, 'A2': True, 'A2 consequences': True, 'A3': True, 'halves are blocks': True, 'A4': True}
+   product axioms: {'A0': True, 'A1': True, 'A2': True, 'A2 consequences': True, 'A3': True, 'halves are blocks': True, 'A4': False}
+   block of 4 edges: 2 splits, commuting pairs 0
+   gluing by transitive closure over commuting pairs: {'gluing_two_classes': False, 'one_per_split': False, 'TheUnique_fail': 0, 'split_elements_distinct': True} classes per bad block: [4]
+== T2 commuting splits of the full cycle C_6 (inside C_6 x K_2, block over the full cycle)
+   15 splits; pairs by kind: [commute, do not commute]: {'interleaved': [15, 0], 'nested (disjoint, not interleaved)': [0, 30], 'share a cut edge': [60, 0]}
+== T2 commuting splits of the full cycle C_7 (inside C_7 x K_2, block over the full cycle)
+   21 splits; pairs by kind: [commute, do not commute]: {'interleaved': [35, 0], 'share a cut edge': [105, 0], 'nested (disjoint, not interleaved)': [0, 70]}
+== T3 K_{8,8} = Cay(Z_2^4, the 8 odd-weight vectors), coset system
+== K_{8,8} as Cay(Z_2^4, odd vectors): |V|=16 |E|=64 degrees=[8] N=2176 log2N=11.09 (G0)=True
+   axioms: A0=True; A1=True; A2=True; A2 consequences=True; A3=True; halves are blocks=True; A4=True
+   regions=221 region-splits=470 blocks=408 block-splits=616 max|Pi(C)|=8 max|Pi|/log2N=0.72
+   points: two classes per block=True one element per split=True split elements distinct=True TheUnique failures in refine=0 points have parities 0,1=True
+   charges=4 correct=4/4 TheUnique over splits ok=True Lemma B ok=True join pairs (last charge)=1026048
+   [8.0s]
+   56 transpositions within a side (all automorphisms); not preserving: F 56, labels 56, Sigma 56
+== T4 Cay(Z_2^4, [6, 9, 10, 11, 12, 14]): |Aut(G)|=192; automorphisms not preserving F 0, labels 0, Sigma 0
+== T4 Cay(Z_2^4, [3, 5, 9, 11, 14, 15]): |Aut(G)|=192; automorphisms not preserving F 0, labels 0, Sigma 0
+== T4 Cay(Z_2^4, [4, 5, 7, 8, 9, 12]): |Aut(G)|=256; automorphisms not preserving F 128, labels 128, Sigma 128
+== T5 Q_3 counts of non-leaf tuples and |tc(entries, point sets)| for several charges
+   t = 0: accept=True non-leaf tuples=31 |tc|=273
+   t = 1 everywhere (even total): accept=True non-leaf tuples=31 |tc|=273
+   t = e_0 (odd): accept=False non-leaf tuples=30 |tc|=278
+   t = 1 except one vertex (odd): accept=False non-leaf tuples=30 |tc|=278
+== T6 connected-sets factors: is the commuting graph on the splits of every region connected?
+   graphs on 5 vertices with such a region (one per degree sequence): 0
+== T7 K_8 = Cay(Z_2^3, all 7 nonzero vectors), coset system
+== K_8 as Cay(Z_2^3, Z_2^3 - 0): |V|=8 |E|=28 degrees=[7] N=568 log2N=9.15 (G0)=True
+   axioms: A0=True; A1=True; A2=True; A2 consequences=True; A3=True; halves are blocks=True; A4=True
+   regions=51 region-splits=77 blocks=77 block-splits=63 max|Pi(C)|=7 max|Pi|/log2N=0.77
+   points: two classes per block=True one element per split=True split elements distinct=True TheUnique failures in refine=0 points have parities 0,1=True
+   charges=4 correct=4/4 TheUnique over splits ok=True Lemma B ok=True join pairs (last charge)=68096
+   [0.5s]
+   28 transpositions (automorphisms of K_8); not preserving: F 28, labels 28, Sigma 28
+== T8 A-07 active objects (even input, from notes/a/A-07 §6) against 5^n, |V|^2.33 and N
+   n=3: |V|=8 N=56 N/|V|^2=0.875 active=480 active/5^n=3.84 active/|V|^2.33=3.78 active/N^(log_4 5)=4.48
+   n=4: |V|=16 N=192 N/|V|^2=0.750 active=2248 active/5^n=3.60 active/|V|^2.33=3.52 active/N^(log_4 5)=5.02
+   n=5: |V|=32 N=672 N/|V|^2=0.656 active=10090 active/5^n=3.23 active/|V|^2.33=3.14 active/N^(log_4 5)=5.27
+   n=6: |V|=64 N=2432 N/|V|^2=0.594 active=44398 active/5^n=2.84 active/|V|^2.33=2.75 active/N^(log_4 5)=5.20
+   n=7: |V|=128 N=9088 N/|V|^2=0.555 active=190836 active/5^n=2.44 active/|V|^2.33=2.35 active/N^(log_4 5)=4.84
+exit=0
