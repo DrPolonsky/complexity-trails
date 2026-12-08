@@ -25,7 +25,7 @@ the abstract says that the full text qualifies.
 | ID | Issue | The hand-in must contain | Needs | Status |
 | --- | --- | --- | --- | --- |
 | M-01 | Scout. Read Allender, Koucký 2010 in full (journal) | Statement sheet: the self-reducibility property; the main theorem with size measure, depth blow-up, uniformity; the corollary for formula evaluation; what is said on natural proofs; versions compared | | handed-in (run 176); audit running (run 182) |
-| M-02 | Scout. Read Chen, Tell 2019 in full | Statement sheet: both bootstrapping theorems with constants and functions; the bound of Impagliazzo, Paturi, Saks 1997 read in its source | | running |
+| M-02 | Scout. Read Chen, Tell 2019 in full | Statement sheet: both bootstrapping theorems with constants and functions; the bound of Impagliazzo, Paturi, Saks 1997 read in its source | | handed-in (run 177); audit running (run 183) |
 | M-03 | Scout. Read Lipton, Williams 2013 in full (journal) | Statement sheet: the self-reduction of circuit evaluation with size, depth and advice; the amplification theorem; where the depth stays nearly linear; versions compared | | handed-in (run 178); audit running (run 180) |
 | M-04 | Scout. Magnification sheet I: Oliveira, Santhanam 2018; Oliveira, Pich, Santhanam 2021 | One row per theorem: problem, model, basis, measure, threshold, conclusion, the best bound in that model as the paper reports it | | open |
 | M-05 | Scout. Magnification sheet II: McKay, Murray, Williams 2019; Chen, Jin, Williams 2019 and 2020 | As M-04 | | open |
@@ -188,9 +188,10 @@ starts fresh and the usage watch is the limit that binds. Up to 4 agents at once
 | Run | Issue | Role | Hand-in | Result |
 | --- | --- | --- | --- | --- |
 | 176 | M-01 | scout | `2026-12-08-M-01-scout-1.md` | handed in, 18:13: sourced from the author copy of the journal version, full text; three report versions opened and compared. Not audited yet. No open copy of the published journal text or of the conference version |
-| 177 | M-02 | scout | `2026-12-08-M-02-scout-1.md` | running |
+| 177 | M-02 | scout | `2026-12-08-M-02-scout-1.md` | handed in, 18:13: sourced at the depth "sections": Chen, Tell from the report version (no open copy of the conference version); Impagliazzo, Paturi, Saks from an author copy of the journal version, compared with the 1993 conference version. Not audited yet |
 | 178 | M-03 | scout | `2026-12-08-M-03-scout-1.md` | handed in, 18:11: sourced from the authors' copy of the journal version, full text. Not audited yet. No open copy of the publisher's journal text or of the conference version |
 | 179 | K-02 | scout | `2026-12-08-K-02-scout-1.md` | handed in, 18:11: sourced from an author copy of the journal version, full text. Not audited yet. No open copy of the printed journal text or of the conference version |
 | 180 | M-03 | auditor, first | `2026-12-08-M-03-auditor-1.md` | running |
 | 181 | K-02 | auditor, first | `2026-12-08-K-02-auditor-1.md` | running |
 | 182 | M-01 | auditor, first | `2026-12-08-M-01-auditor-1.md` | running |
+| 183 | M-02 | auditor, first | `2026-12-08-M-02-auditor-1.md` | running |
