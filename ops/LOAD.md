@@ -7,14 +7,14 @@ owner changes it, in this file or by saying so to a chair.
 
 | Profile | Teams active | Builder, scout, formalizer and auditor runs | Agents at once | Stops when |
 | --- | --- | --- | --- | --- |
-| burst | T, H, A, S, L, Z | up to 60 per block | up to 16 | the block's runs are spent, a gate is reached, or the owner says stop |
-| standard | T and two others in rotation | about 9 per day | up to 4 | the day's runs are spent |
-| capped | T and one other | up to 30 per week | up to 2 | the cap is reached |
+| burst | M, K, R, P, L, Z | up to 60 per block | up to 16 | the block's runs are spent, a gate is reached, or the owner says stop |
+| standard | M and two others in rotation | about 9 per day | up to 4 | the day's runs are spent |
+| capped | M and one other | up to 30 per week | up to 2 | the cap is reached |
 
 - A block is one continuous stretch of work that ends with a checkpoint. In `burst`
   a block is planned as one weekly allowance. `capped` is planned as half an
   allowance per week.
-- Team T is never paused while any work runs.
+- Team M is never paused while any work runs.
 - A run is at most 45 minutes of one agent.
 - An unused block costs nothing. A block that is cut short loses nothing, because
   every run ends with a hand-in.
@@ -117,6 +117,32 @@ number here.
   asks for a checkpoint at 70 percent of a five-hour window and for a stop at 85; the
   thresholds are set at the top of the script or by environment variables. The chair
   reads that file before each dispatch when it exists.
+
+### Expedition 2, setup (8 Dec 2026)
+
+- The readings above belong to expedition 1 (6 to 8 Dec 2026).
+- There is no calibration block. The usage watch gives the reading: the line "Usage at
+  this prompt" on every prompt, and `.claude/usage.json`. Its marks, read in
+  `tools/usage_watch.py` on 8 Dec: checkpoint at 70 percent of the five-hour window,
+  stop at 85; 80 and 95 for the week.
+- The watch at setup, 8 Dec, 17:52 EST: five-hour window 1 percent (resets 22:40),
+  week 39 percent (resets Sun 13 Dec, 09:00).
+- The teams of the profile table are now M, K, R, P, L, Z. Team M leads.
+
+### Owner's word of 8 Dec 2026, about 17:57 EST (said to the chair)
+
+- The chair had asked whether the five runs of the morning (171 to 175, expedition 1)
+  count against "about 9 per day". The owner's answer, in full: "count fresh. just
+  watch hourly usage to checkpoint in good order. i will push another reset tomorrow,
+  so want to optimize what we can accomplish before then."
+- The chair's reading, applied until the owner says otherwise or the reset comes:
+  - The count of the day starts fresh with expedition 2.
+  - The limit that binds is the usage watch, not the figure "about 9 per day". The
+    chair dispatches in rolling waves up to the checkpoint mark of the five-hour
+    window, checkpoints there in good order, and dispatches nothing at the stop mark.
+  - "Up to 4 agents at once" stays, as the first line says. The owner did not change
+    the dial.
+  - Audits are not saved on (`ops/LESSONS.md`, section 3).
 
 ## Teams with their own chair
 

@@ -97,3 +97,6 @@ chair's reading of the record; the record itself is `BOARD.md` and `ledger/`.
   leaves it. No expert is contacted without the owner's word.
 - Open todo kept by the owner: the "open half" wording of `CHARTER.md`. The proposed
   text is in `notes/a/A-13-separation-preprint-against-the-scheme.md`, §7.
+
+Rules that follow from these lessons and from the owner's review of 8 Dec are in
+`ops/PROTOCOL.md`, "Rules added for expedition 2".
