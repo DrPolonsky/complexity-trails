@@ -169,6 +169,9 @@ The first four runs are T-01, H-01, A-01 and Z-01.
   Lemma 4.2 read for the segment hypergraph, which two audits followed in the journal
   but which is not written out here. T-08 writes it out. When T-08 passes its audit the
   chair rules Proposition U proved, on one sourced theorem.
+- **Lesson, 7 Dec.** The chair twice wrote a summary count of defects into a ruling and
+  was twice corrected from the notes' own logs. A ruling points to the record; it does
+  not summarize it by a count.
 - **Ruling on citations, 7 Dec.** Rule 10 bans model names in documents. An
   organisation named as the author of a cited text is a bibliographic fact and is cited
   as the source gives it.
@@ -398,7 +401,7 @@ cannot see the meter, and this window had begun at 11:40. Runs 84, 85, 88, 91 an
 | 157 | A-04, A-07 | auditor (the referee of A-12, on the revision) | `2026-12-07-A-12-auditor-2.md` | pass; as referee: accept. Lemma G and Proposition C are complete written proofs, case by case; cited by number where A-07 uses them; no cycle between the notes; the program text has one reading and its 46 update rules are unchanged; nothing is used without a written proof. Six editorial defects. The chair restored "proved": `2026-12-07-A-07-chair-3.md` |
 | 160 | A-04, A-07 | builder (editorial N1 to N6) | `2026-12-07-A-04-builder-3.md` | N1 to N6 corrected; Proposition C presented as one recursion; status lines set to the third ruling. The diff is 166 insertions and 90 deletions, more than editorial in size, and touches the text the ruling rests on: the referee checks it (run 163) |
 | 163 | A-04, A-07 | auditor (the referee; the editorial diff) | `2026-12-07-A-12-auditor-3.md` | the diff is exact: no statement weakened, no proof step dropped, no line of the program, guard, range or bound changed; "proved" unaffected. Fail on one point only: the audit record "one error and one gap", in both notes and in the chair's third ruling, is incomplete; the notes' own logs record more defects, all closed. The chair corrected its ruling. Notes being corrected (run 165) |
-| 165 | A-04, A-07 | builder (the audit record; two trivial points) | `2026-12-07-A-04-builder-4.md` | running |
+| 165 | A-04, A-07 | builder (the audit record; two trivial points) | `2026-12-07-A-04-builder-4.md` | the record in both notes now lists every defect found and closed with the audit that found each; the builder notes that the chair's corrected sentence still miscounted (six audits, not five; more than one correction outside the theorem). The chair corrected the ruling a second time and gives no count |
 | 161 | A-11 | builder, second run (the write-up brought up to the revised notes) | `2026-12-07-A-11-builder-2.md` | rewritten, about 8700 words: a claim paragraph at the top; the promise in every statement; a section answering the referee's three points; Lemma G condensed from the audited text; H-06 as audited; the Lean results; the exact audit record. Audit running (run 164) |
 | 164 | A-11 | auditor | `2026-12-07-A-11-auditor-1.md` | running |
 | 133 | A-11 | builder | `2026-12-07-A-11-builder-1.md` | derived: about 7800 words, twelve sections, a worked example at dimension 3; no mathematics changed; the gluing lemma written out in more detail than its source; four points listed for the referee, among them whether the theorem transfers to the form of the model used by Pago (not verified). Its audit waits for the referee audit A-12, so that both can be answered in one revision |
