@@ -1,0 +1,22 @@
+Mon Dec  7 22:56:37 EST 2026
+
+Part 2: program text of A-07 section 4, revised against pre-revision
+ update rules: old 46, new 46; equal as multisets: True
+ guards (other than mode tests): old 10, new 10; equal: True
+ do-forall ranges: old 19 (two-variable split), new 19; equal: True
+ modes in text: ['M1', 'M2', 'M3', 'M4', 'M5', 'M6', 'M7', 'M8', 'M9', 'M10', 'M11', 'M12', 'M13a', 'M13b', 'M14']
+ every update rule has the same branch path in the text and in the interpreter: True
+ "mode :=" rules inside a do-forall: 0
+ at most one "mode :=" per branch path: True
+ Step(w,A), old: R4(w,A) ∪ ⋃{ends(p) : p ∈ ⋃A : ends(p) ∩ R4(w,A) ≠ ∅}
+ Step(w,A), new (LaTeX): \mathrm{R4}(w,A)\cup\bigcup\{\mathrm{ends}(p):p\in\bigcup A:\mathrm{ends}(p)\cap\mathrm{R4}(w,A)\ne\emptyset\}
+Part 1: Lemma F, Lemma G (G1)-(G3), Proposition C, from the text of A-04 3.2
+ n=2 blocks=6: Lemma F 6, (G1) 0, (G2) 0, (G3) 4, Prop C 6: all hold
+ n=3 blocks=27: Lemma F 27, (G1) 12, (G2) 24, (G3) 36, Prop C 27: all hold
+ n=4 blocks=108: Lemma F 108, (G1) 144, (G2) 288, (G3) 216, Prop C 108: all hold
+ n=5 blocks=405: Lemma F 405, (G1) 1080, (G2) 2160, (G3) 1080, Prop C 405: all hold
+ n=6 blocks=1458: Lemma F 1458, (G1) 6480, (G2) 12960, (G3) 4860, Prop C 1458: all hold
+ n=7 blocks=5103: Lemma F 5103, (G1) 34020, (G2) 68040, (G3) 20412, Prop C 5103: all hold
+done
+python3 -I audit2_A-12_revision.py 7  36.41s user 0.13s system 99% cpu 36.669 total
+Mon Dec  7 22:57:14 EST 2026
