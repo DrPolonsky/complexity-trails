@@ -158,3 +158,22 @@ Seven questions. Each answer is a statement with a proof, a source, or the statu
 ## Follow-up issues
 
 Proposed by hand-ins and added by the chair. None yet.
+
+## Chair's notes
+
+- **Numbering (kit, S6).** Issues of Teams M, K, R and P start at 01. Team L continues
+  at L-20 and Team Z at Z-20. Catalogue entries continue at B-040; B-038 and B-039
+  stay unused. Hand-ins keep the name format of `ledger/README.md`. Runs and blocks
+  are counted on from expedition 1: the first run of expedition 2 is run 176, in
+  block 5.
+- **Layout.** Each team works in a git worktree `.wt/<team>` on branch `team/<team>`:
+  m, k, r, p, l, z. The folder `.wt/` is excluded locally and is not in the
+  repository. Agents do not run git. The chair commits each hand-in to the team
+  branch, merges to `main` with `--no-ff` and pushes. Between merges a worktree's copy
+  of this file goes stale: agents read this file at the repository root.
+- **Order (chair opening, step 3; rule 2 of "Rules added for expedition 2").** Wave 1
+  is scouts only: M-01 to M-06, K-01, K-02, R-02, P-01, P-02, Z-20. M-01, M-02, M-03
+  and K-02 go first. Every issue that asks for a proof, a construction or a statement
+  of our own gets a scout run before its first builder run.
+- **Sources.** Identifiers and read depths at kickoff are in Appendix D of
+  `EXPEDITION-2.md`. The glossary is its Appendix C.
