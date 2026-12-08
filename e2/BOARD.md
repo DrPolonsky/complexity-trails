@@ -1,0 +1,160 @@
+# Board
+
+Chairs alone edit this file. One issue is one run. Split an issue that proves too
+large; never delete one. Status: open, running, handed-in, audited-pass,
+audited-fail, stuck, superseded.
+
+Every hand-in goes to `ledger/` in the format of `ledger/README.md`.
+
+This is the board of expedition 2. The text from "Teams:" to the end of 6.3 is
+section 6 of `EXPEDITION-2.md`, copied at setup on 8 Dec 2026; the numbers 6.1 to
+6.3 are those of the kit. The root `BOARD.md` is the board of expedition 1 and is
+frozen.
+
+Teams: **M** thresholds (trail C2). **K** composition and depth (statement half of
+C1; the target). **R** reach and barriers (C2). **P** presentations (C6). **L** Lean.
+**Z** scouting and the map. Team M comes first.
+
+A **statement sheet** lists, for each definition and theorem that the issue names: its
+number in the source, the statement in our notation with every parameter and with the
+quantifiers in order, the version read, and the page. No proofs. One line on anything
+the abstract says that the full text qualifies.
+
+## Team M: thresholds
+
+| ID | Issue | The hand-in must contain | Needs | Status |
+| --- | --- | --- | --- | --- |
+| M-01 | Scout. Read Allender, Koucký 2010 in full (journal) | Statement sheet: the self-reducibility property; the main theorem with size measure, depth blow-up, uniformity; the corollary for formula evaluation; what is said on natural proofs; versions compared | | open |
+| M-02 | Scout. Read Chen, Tell 2019 in full | Statement sheet: both bootstrapping theorems with constants and functions; the bound of Impagliazzo, Paturi, Saks 1997 read in its source | | open |
+| M-03 | Scout. Read Lipton, Williams 2013 in full (journal) | Statement sheet: the self-reduction of circuit evaluation with size, depth and advice; the amplification theorem; where the depth stays nearly linear; versions compared | | open |
+| M-04 | Scout. Magnification sheet I: Oliveira, Santhanam 2018; Oliveira, Pich, Santhanam 2021 | One row per theorem: problem, model, basis, measure, threshold, conclusion, the best bound in that model as the paper reports it | | open |
+| M-05 | Scout. Magnification sheet II: McKay, Murray, Williams 2019; Chen, Jin, Williams 2019 and 2020 | As M-04 | | open |
+| M-06 | Scout. Read Chen and others 2022 in full (journal) | Statement sheet: the definition of the locality barrier; which magnification theorems are shown local; which techniques are shown to localize; the stated exceptions | | open |
+| M-07 | Scout, then builder. Is an amplification theorem with a superlinear size threshold in print for $\mathsf{NC}^1$ against $\mathsf{P}$? | The search record under at least five names; the nearest sources, with Murray, Williams 2017 and tree evaluation among them; then the theorem with its sheet, or a written reason why the self-reduction of circuit evaluation gives none (N16) | M-03 | open |
+| M-08 | Builder. Seeds S-D and S-pad (N15) | Proof or refutation with exact parameters; for S-D the source if it is in print | | open |
+| M-09 | Scout. The amplification phenomenon for provability in Chen, Li, Oliveira 2024 | Exact statements: which bounds, which theories; the relation to the rows of the ledger | | open |
+| M-10 | Builder. The threshold ledger | The table of 6.1; every cell with a source at full-text depth or a status | M-01 to M-08, K-02, K-03 | open |
+
+## Team K: composition and depth
+
+| ID | Issue | The hand-in must contain | Needs | Status |
+| --- | --- | --- | --- | --- |
+| K-01 | Scout. Read Karchmer, Wigderson 1990 in full | Statement sheet: depth equals communication; the monotone version; the bound for connectivity | | open |
+| K-02 | Scout. Read Karchmer, Raz, Wigderson 1995 in full (journal) | Statement sheet: the conjecture in the authors' form; the theorem that it implies the separation, with parameters and the function used; the universal relation; versions compared | | open |
+| K-03 | Scout. The composition table | One row per proved composition theorem: outer, inner, notion of composition, bound, source at full-text depth. The sources of N6, and those marked "to locate" in trail C1 | | open |
+| K-04 | Builder. Seed S-K (N7) in full | Definitions; the proposition with every parameter; the proof; the threshold $\omega(\log m)$ and what $C\log m$ gives; the comparison with K-02; the novelty protocol | K-02 | open |
+| K-05 | Builder. Seeds S-K' and N9 | The oracle-gate formulation with its cost conventions; its equivalence with S-K; a lemma saying what the cubic bound charges for; what is proved for two random levels | K-03, K-04, M-06 | open |
+| K-06 | Builder. The note for gate E2-1: "Bridge needed for $\mathsf{NC}^1$ against $\mathsf{P}$" | As 6.2 | K-04, K-05, M-10 | open |
+| K-07 | Scout. Tree evaluation | Cook and others 2012; Cook, Mertz 2024; one exposition; Williams 2025. The conjectured bound that failed; the restricted models where it holds; the cost per level; what is known or conjectured for the formula depth of tree evaluation; whether the method has any analogue for depth | | open |
+| K-08 | Computation. Small cases of composition | A scout run first for published tables. Exact $D$ and $L$ of $f\diamond g$ for small $f,g$ up to symmetry, as far as exact methods reach; say where they stop. The tables of $D(f\diamond g)-D(f)-D(g)$ and of $L(f\diamond g)/(L(f)L(g))$. Script and log in `checks/` | | open |
+| K-09 | Scout. The monotone world | Karchmer, Wigderson 1990; Raz, McKenzie 1999. Where each proof uses monotonicity. One page | K-01 | open |
+
+## Team R: reach and barriers
+
+| ID | Issue | The hand-in must contain | Needs | Status |
+| --- | --- | --- | --- | --- |
+| R-01 | Builder. The reach table | One row per proved lemma: counting; simulation and hierarchy; gate elimination; Nechiporuk; Khrapchenko; shrinkage; Karchmer-Wigderson; Valiant's depth reduction; Hopcroft, Paul, Valiant; Impagliazzo, Paturi, Saks; the switching lemma. Columns: code class; the cost where it stops; the wall: locality with $\beta$ and cost convention, naturalness with the pseudo-random functions, relativization with the oracle; a proof or a source per cell. Start from root `notes/z/Z-06-unrestricted-bridges.md` | M-06, R-02 | open |
+| R-02 | Scout. Natural proofs for formulas | Razborov, Rudich in full; the assumptions that give pseudo-random functions in $\mathsf{NC}^1$ and $\mathsf{TC}^0$, with sources; which formula bounds the literature calls natural | | open |
+| R-03 | Scout. Impagliazzo, Kabanets, Kolokolova 2009 in full, and the draft of Arora, Impagliazzo, Vazirani | Statement sheet: local checkability; what is shown independent of which axioms; versions | | open |
+| R-04 | Builder. Hypotheses X1 and X2 against the ledger and the reach table | A verdict per row; the refuters that were looked for | M-10, R-01 | open |
+| R-05 | Builder. The first-principles memo | As 6.3. After gate E2-1 | gate E2-1 | open |
+
+## Team P: presentations
+
+| ID | Issue | The hand-in must contain | Needs | Status |
+| --- | --- | --- | --- | --- |
+| P-01 | Scout. Royer 1997, journal version, held in `sources/pdf/` | Statement sheet: Definitions 10, 11, 15, 16; Propositions 9, 12, 13, 17; Remarks 14, 20, 22; the conference version compared | | open |
+| P-02 | Scout. Chapman, Williams 2021 in full | Identifier resolved first. Statement sheet: the hypotheses and Theorems 2 to 11 | | open |
+| P-03 | Builder. The analysis column of the ledger | Per model and size: the best results on satisfiability, counting, learning and derandomization that read the code; whether each comes from the lower-bound proof; a verdict on X4 | M-10, P-02 | open |
+| P-04 | Builder. Propositions B1 and D1 (N23) | Proof or refutation; the exact access models | | open |
+| P-05 | Scout. Watch | Ilango's follow-up to ePrint 2025/1296; new versions of the September 2026 preprints and of the Zenodo deposit named in Checkpoint 6 | | open |
+
+## Team L: Lean
+
+| ID | Issue | The hand-in must contain | Needs | Status |
+| --- | --- | --- | --- | --- |
+| L-20 | Scout. Prior formalizations | Communication complexity, formulas, depth, the Karchmer-Wigderson theorem: in mathlib and elsewhere; what `lean/ComplexityTrails` already offers | | open |
+| L-21 | Formalizer. Statements: formula, depth, the relation $KW_f$, protocol, $D(f)=\mathrm{CC}(KW_f)$ | Statements that build with proofs open; a statement review against K-01 | K-01, L-20 | open |
+| L-22 | Formalizer. Proof of L-21 | Build log; axiom audit | L-21 | open |
+| L-23 | Formalizer. Composition | $f\diamond g$; $D(f\diamond g)\le D(f)+D(g)$; the parameter lemma of K-04 after its audit | K-04, L-21 | open |
+
+## Team Z: scouting and the map
+
+| ID | Issue | The hand-in must contain | Needs | Status |
+| --- | --- | --- | --- | --- |
+| Z-20 | Scout. Themes memo of expedition 1 | For T1 to T8: what the root charter, `notes/z/` and the checkpoints support: confirmed, refuted, narrowed, no verdict. One page. No fresh reading of papers | | open |
+| Z-21 | Scout. Catalogue entries, one per run, with the three added fields | Karchmer-Wigderson; shrinkage and Andreev's function; Nechiporuk; Allender-Koucký; Lipton-Williams; Raz-McKenzie; tree evaluation as a bridge that fails for unrestricted code | the matching sheets | open |
+| Z-22 | Scout. Trail sheet C3 | Two pages: the question; five anchors with resolved identifiers, read at least to the abstract; three first issues; a kill criterion | | open; not before gate E2-1 |
+| Z-23 | Scout. Trail sheet C4 | As Z-22 | | open; not before gate E2-1 |
+| Z-24 | Scout. Trail sheet C5 | As Z-22, with the open issues of the root board listed | | open; not before gate E2-1 |
+| Z-25 | Scout. Trail sheet C7 | As Z-22 | M-09 | open; not before gate E2-1 |
+| Z-26 | Formalizer. Trail C5: build the Lean files that the September 2026 preprint claims | Build log; which statements build; axiom audit | the owner's word | open; not scheduled |
+
+## 6.1 The threshold ledger (issue M-10)
+
+One row per separation and model. Columns:
+
+1. Separation.
+2. Problem.
+3. Model, basis, size measure, depth, uniformity.
+4. The threshold that would separate, with source and theorem number.
+5. The best proved bound in the same model and measure, with source.
+6. The gap, in one phrase.
+7. The self-reduction or compression that sets the threshold.
+8. Local witness: fan-in, size, cost convention; or "none found".
+9. Natural-proofs status.
+10. Relativization status.
+11. Analysis counterpart (issue P-03).
+
+Seed rows. All cells are seeds from section 5.
+
+| Separation | Problem | Model and measure | Threshold | Best proved | Gap |
+| --- | --- | --- | --- | --- | --- |
+| $\mathsf{TC}^0$ against $\mathsf{NC}^1$ | formula evaluation | threshold circuits of depth $d$, wires | $n^{1+c^{-d}}$ for a small fixed $c>1$ (N11); $n^{1+\varepsilon}$ for all $d$ (N10) | $n^{1+c^{-d}}$ with $c\approx2.41$ | the constant $c$ |
+| $\mathsf{NC}^1$ against $\mathsf{P}$ | iterated composition $T_{m,k}$ | De Morgan formulas, depth | gain $\omega(\log m)$ per level (N7) | $(3-o(1))\log n$ in total; one random level charged (N9) | from $O(\log m)$ to $\omega(\log m)$ per level |
+| $\mathsf{NC}^1$ against $\mathsf{P}$ | any function in $\mathsf{P}$ | unbounded fan-in, depth $d$, size | $\exp(n^{\varepsilon_d})$ with $d\varepsilon_d\to\infty$ (N15) | $\varepsilon_d=1/(d-1)$ | the decay of the exponent |
+| $\mathsf{NC}$ against $\mathsf{P}$ | circuit evaluation | fan-in 2, size and depth | size $n^{1+\varepsilon}$ at depth $n^{1-o(1)}$ (N12) | $3.1n-o(n)$ at any depth (N20) | from linear to $n^{1+\varepsilon}$ |
+| $\mathsf{NC}^1$ against $\mathsf{EXP}$ | Gap-MKtP | formulas, leaves | $N^{2+\varepsilon}$ full basis; $N^{3+\varepsilon}$ De Morgan (N13) | as the paper reports | $\varepsilon$ |
+| $\mathsf{P}/\mathrm{poly}$ against $\mathsf{NP}$ | Gap-MCSP | circuits, gates | $N^{1+\varepsilon}$ (N13) | linear | $\varepsilon$ |
+| $\mathsf{L}$ against $\mathsf{P}$ | tree evaluation | space | not an amplification: the conjectured bound $\Omega(\log^2 n)$ failed (N17) | upper bound $O(\log n\log\log n)$ | recorded as a failed route |
+
+## 6.2 The note "Bridge needed for $\mathsf{NC}^1$ against $\mathsf{P}$" (issue K-06)
+
+At most four pages, for a reader outside.
+
+1. The target and its exact reformulations (N2).
+2. The step from code to extension, which is exact (N3).
+3. The forms of the missing lemma, each with its status after audit: composition
+   (N7, N8), circuit evaluation (N12), constant depth (N15).
+4. The atom: the weakest unproved case (N9).
+5. What is in print, with read depths; what is ours, with the novelty protocol.
+6. A recommendation for the working target, with the reasons against it.
+
+## 6.3 The first-principles memo (issue R-05, after gate E2-1)
+
+Seven questions. Each answer is a statement with a proof, a source, or the status
+"open".
+
+1. **The atom.** In the sharpest form, what is the weakest unproved statement?
+2. **What any proof must do.** For each wall (locality, naturalness, relativization,
+   monotonicity): "a proof of the atom cannot be of kind X", with proof or source.
+3. **Coordination as a lower-bound resource.** List every proved case where structure
+   across levels is forced: direct sums and products in communication, lifting, the
+   universal relation. For each, which hypothesis fails for functions.
+4. **The shape of a counterexample.** A formula family for iterated composition with
+   depth $O(\log m)$ per level. Which savings are known: is there any $f,g$ with
+   $D(f\diamond g)<D(f)+D(g)-O(1)$? Why the method of Cook and Mertz needs memory that
+   is reused, and whether depth has an analogue.
+5. **The lens.** The relation $KW_f$ is defined from the extension. Composition gives
+   a family of relations tied by restriction. State the naturality that the conjecture
+   asserts: that an optimal protocol for $KW_{f\diamond g}$ may be taken to factor
+   through the product structure. Is that statement equivalent to the conjecture, or
+   stronger?
+6. **The analysis counterpart.** Satisfiability and learning for formulas of
+   iterated-composition shape.
+7. **Unprovability.** What the results of N22 say about proving the atom in weak
+   theories. Record only.
+
+## Follow-up issues
+
+Proposed by hand-ins and added by the chair. None yet.
