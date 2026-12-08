@@ -1,13 +1,20 @@
 # A-13. An unrefereed separation preprint, tested against the scheme of A-04
 
-Scout note, 7 Dec 2026. One run. **Not audited.**
+Scout note, 7 Dec 2026. Two runs.
+- First run: audited, **pass with two major and nine minor defects**
+  (`ledger/2026-12-07-A-13-auditor-1.md`).
+- Second run: corrects them. The corrections are listed in §9 and are **not audited**.
 
 **Status of this note.**
 - **Sourced**, with the read depth given each time: what the two preprints and the
-  repository that holds them state (§1 to §3), and what is released about the hypercube
-  result named by Liston (§6).
-- **Derived** (argued here, not audited): the answer to the decisive question (§4) and
-  the converse (§5).
+  repository that holds them state (§1 to §3).
+- **Search outcome**, recorded with its terms and places: what is released about the
+  hypercube result named by Liston (§6). This is the result of a search, not a statement
+  read.
+- **Derived**: the answer to the decisive question (§4) and the converse (§5). The first
+  audit checked Lemma R step by step and found it correct; the answer is not ruled.
+  - **The answer holds for box regions only.** For an arbitrary split system in the sense
+    of A-09 the obstruction is not shown (§4.4).
 - **Computed**: the checks of §4.6, script `checks/A-13_heisenberg_scheme_check.py`, log
   `checks/A-13_heisenberg_scheme_check.log`. Small cases decide nothing asymptotic.
 - Rule 6 applies. No sentence below says that anything is new.
@@ -184,14 +191,39 @@ named:
     fixed polynomial.
   - The cited theorem says that every property definable in full CPT with counting is
     decided by such a program.
-- So the bound on active objects of Blass, Gurevich, Shelah enters P1 only through the
-  cited equivalence. P1 states no bound on active objects of its own. I did not read the
-  two cited theorems.
+- P1 p. 2 first describes CPT informally: "polynomial bounds on its computation and on
+  the number of recursively occurring objects". It then adopts "the established equivalent
+  formulation by interpretation programs". P1 states no bound on active objects in the
+  sense of Blass, Gurevich, Shelah. That bound enters P1 only through the cited
+  equivalence. (Corrected after the audit, m4.)
+- **The cited sources** appeared in refereed proceedings, according to the audit (P1
+  references, pp. 32–33):
+  - Grädel, Pakusa, Schalthöfer, Kaiser, LICS 2015, pp. 677–688;
+  - Grohe, Schweitzer, Wiebking, SODA 2021, pp. 2600–2614. P1 takes the theorem number
+    from arXiv 2003.10935v1, which is not refereed.
+
+  Neither was read here or in the audit.
+- **Indirect evidence** (from the audit; not read by me): Schalthöfer's dissertation,
+  Theorem 3.9 (p. 49), states $\mathrm{PIL}\equiv\mathrm{CPT}$ and
+  $\mathrm{PIL}^-\equiv\mathrm{CPT}^-$, citing GPSK 2015. Its CPT bounds the transitive
+  closure of every stage of an iteration (Def. 3.3, p. 43). The dissertation notes (p. 43)
+  that BGS bound "the number of objects activated" instead.
+- **The two logics are comparable, not the same** (finding of the audit, item 1; not
+  checked here).
+  - The repository's theorem (A-07) is stated in BGS's model without counting, with
+    bounds on steps and on active objects.
+  - That model is contained in P1's CPT with counting by two standard steps:
+    - a program without counting is a program with counting;
+    - a bound on active objects bounds the transitive closure of every state.
+  - These steps were not checked, by the audit or by me.
+  - So P1's Theorem 1, if correct, also applies to the repository's model on P1's query.
+    A program of the repository that decided the total charge on the family $A_b$ would
+    contradict P1. The conflict test of §4 and §5 is therefore meaningful.
 - The Lean statement (§1.3) uses instead a BGS-style program with `card`. It bounds the
   number of steps, and the number of "occurring" objects: all objects active in the
   states, plus all values that arise while terms are evaluated. Whether this equals the
   BGS bound on active objects was not checked.
-- P2 (§2, PDF pp. 5–6) uses the BGS syntax with Card, iteration from $\emptyset$, and a
+- P2 (§2, PDF pp. 4–6) uses the BGS syntax with Card, iteration from $\emptyset$, and a
   polynomial annotation bounding the number of iterations and the size of the transitive
   closure of every iterate.
 
@@ -224,7 +256,9 @@ named:
    - Proposition 11 (p. 16): $\bar A_{b^0}\equiv_{C^M}\bar A_{b^1}$ for
      $M=\lfloor L^{7/4}\rfloor$, by charge-moving bijections through the giant component
      left after deleting at most $6M$ edges (Lemma 10, a Loomis–Whitney bound).
-   - Proposition 13 (p. 17): equal $C^M$-types of short tuples determine the $K$-orbit.
+   - Proposition 13 (p. 17): if $7r+7(6r/c)^{3/2}+1\le M$, two $r$-tuples with equal
+     $C^M$-types lie in one $K$-orbit (the width hypothesis (18) was missing in the first
+     run).
 5. **Transfer** (Theorem 14, §5; the section begins on PDF p. 19). If $A_0\equiv_{C^M}A_1$ and short tuples with
    equal types are $K_i$-conjugate, then the domains of objects all of whose
    constituents have $K_i$-supports of length $\le s$ are $C^m$-equivalent, when
@@ -319,7 +353,7 @@ The base graph of $A_b$ is the box grid $P_L^{\square3}$. The regions to try are
 | (D) | Direction classes: the 4-cycles of the block graph are the unit squares; opposite sides are parallel; transitive closure. Layers: components after deleting one direction. Intervals: connected unions of consecutive layers. Boxes: intersections of three slabs. All fixed points over polynomially many objects | sketch, derived; **not written as a program, not checked** |
 | **Lemma A** (block points) | **Fails.** §4.4 | derived; computed at side 2 and, for the stabiliser, sides 3–5 |
 
-So the scheme fails on the per-block objects, not on the base graph.
+So, with box regions, the scheme fails on the per-block objects, not on the base graph.
 
 ### 4.4 Why Lemma A fails: the rim of a block
 
@@ -368,19 +402,52 @@ Lemma B needs each of them to determine the block's value. By Lemma R, the block
 quarter box alone force objects with orbits of size at least $3^{L+1}$. The set of active
 objects is closed under automorphisms (BGS; A-04 §1). $N_L=\Theta(L^3)$. For each fixed
 $q$, $3^{L+1}>N_L^q$ once $L$ is large. So the scheme on the box family is not a
-polynomial-time program on these structures.
+polynomial-time program on these structures. The bound is asymptotic (§4.6, "Scale").
 
-**Answer: (i).** The scheme provably does not apply to the preprint's witness structures
-with the box family (derived, not audited). The property that fails is Lemma A: a block
-with a long rim has no point objects of polynomial orbit.
+**Every split system made of boxes** (finding of the audit, `ledger/2026-12-07-A-13-auditor-1.md`,
+item 3; **derived**, not audited). The audit adds two short arguments.
+- **(F1) Clean cuts.** Let a region $C$ be split into connected halves $C^0,C^1$. Then
+  $\varphi_{\rm cut}|_K=0$ (equivalently, the cut has rim 0, by P1 Lemma 7 with $t=0$) iff no
+  component of $V\setminus C$ touches both halves.
+  - If none does, let $\psi$ be the indicator of $C^0$ together with the components that
+    touch $C^0$. Then $\partial^T\psi=\varphi_{\rm cut}$.
+  - If one does, a cycle through it crosses the cut exactly once.
+  - The regions of a split system are connected; this follows from (A0) by induction.
+- **(F2) Box regions.** Every split system whose regions are boxes has a cut with rim at
+  least $L$, whatever its splits.
+  - The first split of $V$ gives slabs with an interior side.
+  - A slab must be split along a second direction at some point, because its leaves are
+    single vertices. Until then it stays full in the other two directions.
+  - At that split, each of the $L$ faces on the interior side meets one cut edge.
+  - If a labelling refines that cut into at most $c\log N$ blocks, some block has rim at
+    least $L/(c\log N)$, which is still $\omega(\log N)$.
 
-**Other families.** Lemma R applies to every block of every split system. The scheme would
-need a family in which every block of every region has rim $O(\log N)$. Whether some
-family on the box grid achieves this I have **not decided**. I expect not: a region
-between a quarter and a half of $V$ has a boundary of $\Omega(L^2)$ edges, split into
-$O(\log N)$ label classes, and the seams between them on the boundary surface should be
-long. That is an isoperimetric sketch, not a proof. If P1 is correct, no CPT program
-decides $Q$ on these structures, so no family can work.
+**Answer: (i), for box regions** (derived; Lemma R checked step by step by the first audit;
+not ruled). With regions that are boxes, the scheme does not apply to the preprint's
+witness structures: by (F2) and Lemma R, every such split system needs block points of
+super-polynomial orbit. The property that fails is Lemma A: a block with a long rim has no
+point objects of polynomial orbit. The bound is asymptotic.
+
+**Other families: the obstruction is not shown for every family.** Lemma R applies to every
+block of every split system. The scheme would need a family in which every block of every
+region has rim $O(\log N)$. The audit tried other families (item 3, Part D of
+`checks/audit_A-13_rims_orbits.py`; **derived and computed by the audit**, credited to it, not
+rechecked here):
+
+| Family | Outcome (audit) |
+| --- | --- |
+| Thin slabs, one axis only | Rim 0 down to single layers (F1). A layer is not a leaf, and its splits cost rim $\ge L$ (F2) |
+| Slabs, then rows, then points | Largest contact rim $2L$ (a row against the layer above), at $L\le16$ |
+| Boxes, longest side halved | Largest contact rim about $1.25L$ (20 at $L=16$) |
+| Growing balls | $\ell_1$ spheres are independent sets, so the regions are disconnected, against (A0). $\ell_\infty$ balls give an onion of thin shells: largest contact rim about $3.6L$ (58 at $L=16$) |
+| Sweeps (peeling vertices) | Every contact has rim $\le6$, but a region has up to $L^2$ contacts, hence at least $L^2$ blocks, and entries of $3^{\Omega(L^2)}$ tuples. (S) fails |
+| Parity bipartition | Every contact is a gradient (rim 0), but the regions are independent sets, against (A0) |
+
+Every family tried either keeps a rim linear in $L$ or breaks (A0) or (S). There is no
+proof for all split systems, by the audit or by me. My own isoperimetric sketch (a region
+between a quarter and a half of $V$ has a boundary of $\Omega(L^2)$ edges in $O(\log N)$
+label classes, so the seams between them should be long) is not a proof. If P1 is correct,
+no CPT program decides $Q$ on these structures, so no family can work.
 
 ### 4.5 Why the structures defeat exactly this kind of scheme
 
@@ -394,9 +461,10 @@ decides $Q$ on these structures, so no family can work.
   number of edges on which a cochain cohomologous to $\varphi_\beta$ can live. The face
   coordinates turn the rim of the block into a cost of $9$ per face in the orbit. This is
   the mechanism P1 names: the commutators of the face translations are the face cycles.
-- In the plain $\mathbb F_3$ structure (no face coordinates) the same class $S_c$ has orbit
-  at most 3 (computed at side 2 as the $K$-orbit in $A_b$, which is the orbit of the flows
-  alone).
+- In $A_b$ the flows alone move $S_c$ among at most 3 classes (computed at side 2: the
+  $K$-orbit, §4.6 Part 3). The plain $\mathbb F_3$ structure, without face coordinates,
+  was **not built**; that $S_c$ has orbit at most 3 there is derived only (corrected after
+  the audit, m8).
 
 ### 4.6 Computation
 
@@ -420,20 +488,28 @@ configurations to configurations, is injective and preserves $\mathsf I$ and eve
 $\mathsf Z_\delta$ (all pairs). A non-cycle $k$ (one edge) fails, as it should. This
 agrees with Lemma 6.
 
-**Part 3 (side 2).** All 54 blocks of the subcube family of $Q_3$. For each block, the
-labellings are the restrictions of sections over the region. For the 1-subcubes these were
-enumerated directly; they equal the labellings given by the face rule. The class $S_0$ is
-taken, and its orbit is computed by breadth-first search over generators: 12 face-translation
-generators and 6 face-cycle flows for $H$, the flows alone for $K$.
+**Part 3 (side 2).** All 54 blocks of the subcube family of $Q_3$. The labellings were
+obtained as follows (corrected after the audit, m2):
+- vertices and 1-subcubes: the restrictions of sections over the region, enumerated. For
+  the 1-subcubes they equal the labellings given by the face rule;
+- 2-subcubes: the face rule **without** the scalar constraint, 531441 labellings. The
+  restrictions of sections there number only $3^{11}=177147$ (audit), because the region
+  has a single block and every section has $\sigma=b(C)$. For $b=0$ they are exactly $S_0$.
+  The orbit results are unaffected.
+
+The class $S_0$ is taken, and its orbit is computed by breadth-first search over
+generators: 12 face-translation generators and 6 face-cycle flows for $H$, the flows alone
+for $K$.
 
 | Region | Blocks | Labellings | $\lvert S_0\rvert$ | Rim | Orbit under $H$ | Orbit under $K$ | $3^{[\varphi\vert_K\ne0]}9^{r}$ |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | vertex | 24 (one edge each) | 243 | 81 | 2 | 243 | 3 | 243 |
 | 1-subcube | 24 (two edges) | 6561 | 2187 | 2 | 243 | 3 | 243 |
-| 2-subcube | 6 (four edges, a full cross-section) | 531441 | 177147 | 0 | 1 | 1 | 1 |
+| 2-subcube | 6 (four edges, a full cross-section) | 531441 by the face rule; 177147 restrictions of sections | 177147 | 0 | 1 | 1 | 1 |
 
 The orbit under $H$ equals the prediction in every block. The flows alone never give more
-than 3.
+than 3. The audit's independent code (`checks/audit_A-13_rims_orbits.py`, Part A) gives
+the same orbits on all 54 blocks for $b=0$ and on 14 blocks for $b=\mathbf 1_{(0,0,0)}$.
 
 **Part 4 (sides 3 to 7; no atoms built).** For every block of every box, the rim. For a
 sample of blocks at sides 3, 4 and 5 (14 each, including the halving chain), the
@@ -452,6 +528,10 @@ labellings (30 more rows than columns).
 
 - The quarter box has two blocks of rim exactly $L$ at every side computed. The maximal rim
   is $4(L-2)$ at sides 4 to 7.
+- The audit computed the codimension exactly, without sampling, from the tie classes of the
+  face coordinates. It equals $2r$ on **every** block of every box at sides 3 to 6 (648,
+  3600, 13500 and 39690 blocks). It also found $\varphi_\beta|_K\ne0$ iff $r>0$ on every
+  block for $L\le5$, and quarter-box rim $L$ for $L=2,\dots,20,30,40$ (audit, Parts B, C).
 - **Scale.** The constant in $N_L$ is large: a configuration block has up to $3^{29}$
   atoms, so $\log_3N_L\approx29+3\log_3L$. With Lemma 4's upper bound for $N_L$, the bound
   $3^{L+1}$ of Lemma R exceeds $N_L$ only from $L\approx40$, and $N_L^q$ only from $L$ of
@@ -461,16 +541,19 @@ labellings (30 more rows than columns).
 **What the computation does not show.** Side 2 is a single instance, and the orbits there
 are constants. The growth with $L$ rests on the rim counts (Part 4), the codimension
 check (Part 4, sides 3 to 5) and Lemma R. No adapted scheme was run on a relabelled
-copy, as asked for case (ii): the case is (i), and at side 2 every orbit is small, so a run
-there would decide nothing.
+copy, as asked for case (ii): for box regions the case is (i), and at side 2 every orbit
+is small, so a run there would decide nothing.
 
 ## 5. The converse: does the preprint's technique say anything about hypercubes?
 
 - **The support bound needs the face translations.** Proposition 8 uses a group in which
   the commutators of non-central elements span the face cycles. For CFI graphs of E1 over
   $Q_n$ the automorphism group is the flips $\ker\partial$ extended by the lifts of
-  $\mathrm{Aut}(Q_n)$ (A-04 §1). Nothing there plays the role of $C_F$. P1 does not claim
-  a support bound for any other structure.
+  $\mathrm{Aut}(Q_n)$ (A-04 §1). Nothing there plays the role of $C_F$: two canonical lifts
+  commute to a lift, not to a flip, so no commutator form arises (audit, item 4; derived).
+  P1 does not claim a support bound for any other structure. P1 says itself that its
+  argument "must exploit the particular action of its nonabelian group, rather than
+  noncommutativity alone" (PDF p. 4).
 - **The repository's objects contradict any such bound for hypercubes, and P1 claims
   none.** The block points of A-04 have flip orbit 2 (A-04 §3.2, "Orbits") but are moved
   by every flip that crosses the block an odd number of times, so their $K$-supports are
@@ -482,9 +565,12 @@ there would decide nothing.
   the hypothesis fails for it (derived). No contradiction.
 - **Every passage on hypercubes** in P1 and P2 (full LaTeX sources searched for
   "hypercube", "cube", "CFI", "Cai"):
-  - P1 §1.3 (PDF p. 4) and P2 §1 restate Pago's theorem that no CPT program builds a
-    preorder with $O(\log N)$ classes on every hypercube, and call it a "functional
-    obstruction", not non-definability of a Boolean query;
+  - P1 §1.3 (PDF p. 4) restates Pago's theorem: no CPT program constructs, on every
+    hypercube with $N$ vertices, "a total preorder with classes of size $O(\log N)$". P2
+    §1 (PDF p. 2) says Pago "ruled out sufficiently fine total preorders of hypercubes".
+    Both call these functional obstructions, not non-definability of a Boolean query
+    (corrected after the audit, m1: the first run wrote "a preorder with $O(\log N)$
+    classes");
   - P1 §1.3 says Pago's circuit approach "does not establish nondefinability for the entire
     restricted algorithm class".
   - Neither text states anything about the CFI query over hypercubes.
@@ -493,10 +579,16 @@ there would decide nothing.
   theorem is about CPT without counting deciding a $\mathbb Z_2$ query over hypercubes;
   P1 is about CPT with counting failing on an $\mathbb F_3$ query over three-dimensional
   grids with non-abelian edge groups.
+  - The two logics are comparable (§2.4): the repository's model is contained in P1's, by
+    two standard steps not checked. So a conflict was possible in principle: a program of
+    the repository's kind that decided the total charge on $A_b$ would contradict P1.
+  - §4 shows that the scheme does not give such a program with box regions. For other
+    families it is not decided.
 
-## 6. Liston's hypercube result: what is released
+## 6. Liston's hypercube result: what a search finds released
 
-Searched on 7 Dec 2026:
+This section records a **search**, with its places and terms (corrected after the audit,
+m9). It is not a statement read in a source. Searched on 7 Dec 2026:
 - **Zenodo**, concept record 24048226 (the deposit of A-08 §2.8(a)): one version only (v1,
   10.5281/zenodo.24048227, 2026-11-07).
 - **Zenodo, "Matthew Liston"**: 10 records; the CPT-related ones, all version 1 and all
@@ -530,54 +622,74 @@ Searched on 7 Dec 2026:
 - **arXiv API**, `all:choiceless`, newest first: no item on choiceless polynomial time
   after A-08's search.
 
-**So what is released about the hypercube result is exactly what A-08 §2.8(a) records:**
-the sentence on p. 33 of the degree-three deposit, its README line, the small check for
-$m\le3$ with its output and rerun, and the citation of a "Hypercube referee, Section 8.2"
-report. The result, its direction, its logic and the referee's verdict are not released.
+**Outcome.** No statement of the hypercube result found after a search under: hypercube,
+subcube, "CFI quer", cube (in the text of four Liston archives); `hypercube AND
+"Cai-Fürer-Immerman"`, `hypercube AND choiceless`, `hypercubes AND CFI` (Zenodo); "CFI",
+"Cai", "hypercube" (DataCite prefix 10.83295; `CONTENTS.md`, `overview.tex` and the folder
+names of the release repository); `all:choiceless` (arXiv). As far as this search reaches,
+what is released is what A-08 §2.8(a) records: the sentence on p. 33 of the degree-three
+deposit, its README line, the small check for $m\le3$ with its output and rerun, and the
+citation of a "Hypercube referee, Section 8.2" report. The result, its direction, its logic
+and the referee's verdict were not found.
 
 ## 7. Proposed wording (not edited; for the chair and the owner)
 
-**`CHARTER.md`, lines 26–28**, now: "The open half: can choiceless polynomial time (CPT)?
-The test case is the CFI query over unordered base graphs such as hypercubes. A 'no'
-separates CPT from polynomial time, open since 1999." Proposed:
+The sentences of the first run did not pass the audit (M2, m3, m5, m6). Below are the
+sentences the audit allows (`ledger/2026-12-07-A-13-auditor-1.md`, item 5), copied
+exactly. I did not edit `CHARTER.md` or A-11.
+
+**`CHARTER.md`, lines 26–28:**
 
 > - The open half: can choiceless polynomial time (CPT)? Blass, Gurevich and Shelah
->   conjectured that CPT with counting does not capture polynomial time. Two unrefereed
->   preprints of September 2026, with OpenAI as organisational author and produced by an
->   AI model according to the repository that holds them (doi 10.83295/w6f2-js7n,
->   10.83295/pybe-sguw), claim a proof: CPT with counting does not define the consistency
->   of a family of linear systems over $\mathbb F_3$ on three-dimensional grid structures
->   with non-abelian edge groups. A Lean formalization of the first claim is announced; it
->   has not been checked here. No refereed assessment was found as of 7 Dec 2026.
-> - The CFI query over unordered hypercubes was long proposed as a test case. It is not
->   the query of these preprints. For it, this repository has a choiceless algorithm
->   without counting (A-07; derived, audited four times with no error found; status
->   "proved" suspended until one lemma is written out).
+>   conjectured that CPT with counting does not capture polynomial time (arXiv
+>   math/9705225, p. 3). No refereed text read here settles the question (7 Dec 2026).
+> - A preprint of 23 September 2026 with OpenAI as organisational author (doi
+>   10.83295/w6f2-js7n) claims a proof of that conjecture. Its query is the consistency of
+>   a system of linear equations over $\mathbb F_3$. Its witness structures are
+>   three-dimensional grids whose edge states form Heisenberg groups over $\mathbb F_3$.
+>   A companion preprint of 24 September 2026 (doi 10.83295/pybe-sguw) claims that CPT with
+>   witnessed symmetric choice is strictly more expressive than CPT with counting, on the
+>   same grids. Neither is refereed. The repository that holds them states that they were
+>   produced by an AI model. It also announces a Lean formalization of the first, which is
+>   not checked here. Here they are recorded as claims and change no status.
+> - The CFI query over unordered base graphs such as hypercubes was proposed as a test
+>   case. It is not the query of these preprints. For hypercubes this repository has a
+>   choiceless algorithm without counting (A-07: derived, audited four times with no error
+>   found; "proved" suspended until Lemma G of A-04 is audited).
 
-**`notes/a/A-11-hypercube-theorem.md`.**
-- §2, after the list "Where the question is posed":
+**A-11 §3, after "Where the question is posed":**
 
-  > Two unrefereed preprints of 23 and 24 September 2026, with OpenAI as organisational
-  > author (doi 10.83295/w6f2-js7n and 10.83295/pybe-sguw), claim that CPT with counting
-  > does not capture polynomial time, and that CPT with witnessed symmetric choice is
-  > strictly stronger than CPT with counting. Their witness query is the consistency of
-  > linear systems over $\mathbb F_3$ on three-dimensional grids whose edge states form
-  > Heisenberg groups. They do not treat the CFI query over hypercubes. If they are
-  > correct, the hypercube query is no longer needed to separate CPT from polynomial time,
-  > and Theorem 1 is a positive result about a former candidate.
+> Two preprints of 23 and 24 September 2026, with OpenAI as organisational author (doi
+> 10.83295/w6f2-js7n and 10.83295/pybe-sguw), claim, respectively, that CPT with counting
+> does not capture polynomial time, and that CPT with witnessed symmetric choice is strictly
+> more expressive than CPT with counting. They are not refereed and not checked here. The
+> repository that holds them states that they were produced by an AI model. Their witness
+> structures are three-dimensional grids whose edge states form Heisenberg groups over
+> $\mathbb F_3$. They do not treat the CFI query over hypercubes. If the first is correct,
+> the hypercube query is not needed to separate CPT with counting from polynomial time.
 
-- §7, "Relation to known work", an added item:
+**A-11 §8, "Relation to known work":**
 
-  > The scheme does not run on the witness structures of these preprints. There, a face
-  > translation shifts the value of a boundary block by a term that depends on the face
-  > coordinates at the block's rim, so a block point has an orbit of at least
-  > $3^{r+1}$, with $r$ the number of rim faces, and $r$ grows linearly with the side of the
-  > grid (A-13, derived; computed at small sides). The two results do not conflict.
+> With box regions, the scheme does not run on the witness structures of these preprints.
+> There a face translation shifts the value of a boundary block by a term that depends on
+> the face coordinates at the block's rim. So any object that determines a block's value
+> has an orbit of at least $3^{r+1}$, with $r$ the number of rim faces, and for boxes $r$
+> reaches the side $L$ of the grid (A-13, Lemma R). The bound is asymptotic. Whether
+> another family of regions keeps every rim at $O(\log N)$ is not decided here; if the first
+> preprint is correct, none does. The two texts do not conflict: they concern different
+> queries on different structures, and the preprints state nothing about the CFI query over
+> hypercubes.
 
-- §10, questions for the reader, an added question:
+**A-11 §11, question 9:**
 
-  > Do you know of any assessment of the September 2026 preprints doi 10.83295/w6f2-js7n
-  > and 10.83295/pybe-sguw, or of their Lean formalization?
+> Do you know of any assessment of the preprints doi 10.83295/w6f2-js7n and
+> 10.83295/pybe-sguw, or of the Lean formalization announced for the first?
+
+**The text already in A-11.** According to the audit, the worktree's A-11 was changed after
+the first hand-in. It already contains versions of these passages, marked not audited: its
+lines 232–247, its lines 725–733 (where the sentence lacks the limit to box regions), and a
+question 9. Bringing them into line with the sentences above is for the builder of A-11. An
+auditor is working on A-11, so I did not touch it.
 
 ## 8. Not verified
 
@@ -586,13 +698,44 @@ separates CPT from polynomial time, open since 1999." Proposed:
   the first page of P2 §4 except the two statements named.
 - The Lean formalization: not built, not run, its definitions not compared with BGS.
 - The two cited characterization theorems (GPSK 2015, GSW 2020) on which P1 rests: not
-  read.
-- Lemma R and the answer (i): derived here, not audited. Lemma R repeats P1's argument;
-  if that argument has an error, Lemma R inherits it. The orbit formula for $S_c$ is
-  computed at side 2 only.
+  read, here or in the audit. Their refereed venues are taken from P1's reference list, as
+  the audit reports it.
+- The containment of BGS's model without counting in P1's CPT with counting (§2.4): two
+  standard steps, not checked.
+- Lemma R and the answer (i) for box regions: derived. The first audit checked Lemma R step by step and
+  found it correct; nothing is ruled. Lemma R repeats P1's argument; if that argument has
+  an error, Lemma R inherits it. The orbit formula for $S_c$ is computed at side 2 only;
+  the codimension $2r$ on every box block for sides 3 to 6 is the audit's computation.
+- (F1), (F2) and the table of other families (§4.4) are the audit's arguments and
+  computations. They are derived and not audited. I did not rerun the audit's script.
 - (D) for boxes on $A_b$: a sketch.
 - §4.2 (the $\mathbb F_3$ version on plain CFI structures): not computed.
-- Whether any split system on the box grid has all rims $O(\log N)$: not decided.
+- Whether any split system on the box grid has all rims $O(\log N)$: not decided. The
+  answer (i) is for box regions only.
 - The Liston deposits other than the one in A-08 were searched as text, not read.
 - The README's statement about how the manuscripts were produced is the repository's own
   statement.
+
+## 9. Changes after the audit
+
+The first audit (`ledger/2026-12-07-A-13-auditor-1.md`) passed the note with the defects
+below. This run corrects them. The corrections are not audited.
+
+| Defect | Correction |
+| --- | --- |
+| M1 (scope of (i) dropped; "provably") | Status block at the head: (i) holds for box regions only. §4.4: "provably" removed; the answer is stated "for box regions" with its status (derived; Lemma R checked by the audit; not ruled). The audit's (F1), (F2) and its table of other families are added, credited and marked derived, with the sentence that the obstruction is not shown for every family. §4.6, §5 and §8 repeat the limit. The proposed A-11 sentence is replaced (M2 row) |
+| M2 (charter and A-11 proposals) | §7 replaced by the exact sentences of the audit, item 5. They separate P1's claim from P2's, keep the question open in the refereed literature, and say that unrefereed claims change no status |
+| m1 (Pago's preorder theorem) | §5: "a total preorder with classes of size $O(\log N)$" (P1 p. 4); "sufficiently fine total preorders" (P2 p. 2). The width hypothesis of Proposition 13 is added in §2.5 |
+| m2 (count at side 2) | §4.6 Part 3: for the 2-subcubes the script used the face rule without the scalar constraint (531441). The restrictions of sections are $3^{11}=177147$ and equal $S_0$ for $b=0$. The orbits are unaffected |
+| m3 (A-11 section numbers) | §7: A-11 §3, §8 and §11 (question 9) |
+| m4 (model of P1) | §2.4: P1's informal description on p. 2 quoted; the refereed venues of the cited sources; the audit's finding that the two logics are comparable, not the same, with the containment by two standard steps not checked; the characterization not read here |
+| m5 (BGS conjecture without identifier) | §7: arXiv math/9705225, p. 3 |
+| m6 (Lean in the charter sentence) | §7: the sentence names the repository as the source of the announcement |
+| m7 (P2 §2 pages) | §2.4: PDF pp. 4–6 |
+| m8 (plain $\mathbb F_3$ structure) | §4.5: what was computed is the $K$-orbit in $A_b$; the plain structure was not built |
+| m9 (Liston: sourced) | Status block and §6: recorded as a search outcome with its terms and places, in the form "No statement … found after a search under: …" |
+
+Other changes:
+- The header records both runs.
+- §5 adds the audit's remark that canonical lifts commute to lifts, and P1's own sentence
+  on "the particular action of its nonabelian group".
