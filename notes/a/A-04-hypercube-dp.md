@@ -2,21 +2,23 @@
 
 Builder note, 7 Dec 2026.
 
-**Status** (updated 7 Dec 2026 after the referee audit A-12; D5).
-- Audits of this note: `ledger/2026-12-07-A-04-auditor-1.md` (pass, defects D1 to D7)
-  and `ledger/2026-12-07-A-04-auditor-2.md` (pass for $n\ge3$, defects D1 to D5).
-- Audits of the program of A-07, which uses Lemmas A and B and the gluing of part 3.2:
-  `ledger/2026-12-07-A-07-auditor-1.md` (fail on a bound outside the Theorem), `-2` and
-  `-3` (pass); and the referee audit `ledger/2026-12-07-A-12-auditor-1.md` (pass, minor
-  revision, defects D1 to D8). No error was found by any of them.
-- Rulings: `ledger/2026-12-07-A-07-chair-1.md` ruled Lemmas A, B and the gluing proved
-  with the Theorem of A-07. `ledger/2026-12-07-A-07-chair-2.md` **suspended** "proved",
-  because the gluing lemma had no written proof (A-12, D1). The status now is: **derived,
-  audited four times with no error found; the gluing lemma is written out in this
-  revision (part 3.2, Lemma G) and awaits its audit.**
-- Part 3.2 from "Blocks and labellings" to "Proposition C" was rewritten in this revision
-  and is unaudited in its new form. Everything else here is **derived** unless marked
-  otherwise.
+**Status** (set to the third ruling, `ledger/2026-12-07-A-07-chair-3.md`).
+- **The Theorem of part 3.2 is proved**, with the lemmas it rests on: the definition of
+  points with Lemma A (one recursion), Lemma F, the facts (Q), (Q'), (sp), Lemma G (the
+  gluing), Proposition C and Lemma B. They are written out in part 3.2.
+- Audits of this note before the revision: `ledger/2026-12-07-A-04-auditor-1.md` (pass,
+  defects D1 to D7) and `ledger/2026-12-07-A-04-auditor-2.md` (pass for $n\ge3$, defects
+  D1 to D5).
+- The audit record of the program and the Theorem, as the third ruling states it. A-07:
+  first audit fail, on a bound on the work, which is not part of the Theorem; second
+  audit pass; third audit pass. Then the blind referee A-12
+  (`ledger/2026-12-07-A-12-auditor-1.md`): pass, minor revision; it found that the gluing
+  lemma had no written proof. The revision (`ledger/2026-12-07-A-04-builder-2.md`). The
+  referee's second audit (`ledger/2026-12-07-A-12-auditor-2.md`): pass, accept. So one
+  error was found, outside the Theorem, and one gap, inside its proof. Both are closed.
+- Rulings: `-chair-1.md` ruled the Theorem proved; `-chair-2.md` suspended "proved" for
+  the gap; `-chair-3.md` restored it.
+- Everything outside the lemmas named above is **derived** unless marked otherwise.
 - The defects were corrected on 7 Dec under A-07; corrected passages are marked
   **[A-07]**.
 - The program, with preprocessing and bounds, is written out in
@@ -159,7 +161,9 @@ means; 3.2 gives one.)
 "Proposition C", replaces the earlier "Edge-block points", "Lemma A" and "Choiceless
 construction". It writes out the gluing lemma (A-12, D1), the independence of the face
 (D2), the clause of Lemma A on different directions (D3), and the definition of points
-with Lemma A as one recursion (D4). No statement of the earlier text is changed. Order of
+with Lemma A as one recursion (D4). No statement of the earlier text is weakened. Lemma A
+is strengthened: (A2), (A3) and "the two points have no common element" in (A1) are new
+clauses, all proved below (N2 of the second referee audit). Order of
 proof: everything here is proved from the cube structure alone. Nothing here cites A-07.
 A-07 cites this part (Fact S, Lemma 8).
 
@@ -283,7 +287,9 @@ $\mathrm{Sp}(\beta)=\bigcup_{i\in D(S)}\mathrm{Sp}(\beta,i)$.
 
 Where it is used: "Entries" below (the two halves of a split share the block
 $L=E_i(C^0)=E_i(C^1)$ with the same two points); the proof of Lemma B (the same $p$ on
-both sides); A-07 §4, Notation ($\mathrm{Pt}(\beta)$ through a face $S$). The gluing below
+both sides); the statement of Proposition C, which writes $\mathrm{Pt}(\beta)$ and
+$\mathrm{Sp}(\beta,i)$ without a face (cited after the second referee audit, N4); A-07 §4,
+Notation ($\mathrm{Pt}(\beta)$ through a face $S$). The gluing below
 does not need it, because the quarter subcubes reached in the two orders are the same
 subcube (item (Q) below).
 
@@ -299,9 +305,10 @@ Three facts.
   blocks of $\beta^{c'}_{m'}$ along $m$ are $\beta^{0c'}$ and $\beta^{1c'}$. Indeed
   $(S^c_m)^{c'}_{m'}=S^{cc'}=(S^{c'}_{m'})^c_m$ as sets of vertices. So the two orders
   reach the same four subcubes, hence the same four blocks with the same points.
-- (Q') The four quarter blocks are pairwise disjoint and nonempty. By (A2) their eight
-  points are pairwise distinct, and each point determines its quarter block as its
-  support.
+- (Q') The four quarter blocks are pairwise disjoint and nonempty. Points of different
+  quarter blocks are distinct by (A2), and the two points of one quarter block are
+  distinct by (A1). So the eight points are pairwise distinct, and each point determines
+  its quarter block as its support (by (A2)).
 - (sp) Let $h$ be a point of $\beta^c_m$. By (A3) at dimension $d-1$, exactly one element
   of $h$ lies in $\mathrm{Sp}(\beta^c_m,m')$: if $h=\mathrm{pt}(\lambda)$, it is
   $x_{m'}(\lambda)$, and the other elements lie in $\mathrm{Sp}(\beta^c_m,i)$, $i\ne m'$,
@@ -391,37 +398,57 @@ points are sets. The proof below covers both at once.
   $\mathrm{val}(X)$. For $d=1$ this reads $\mathrm{Cls}(\beta,X)=\{X\}=\mathrm{pt}(\ell)$.
   $\square$
 
-**Proposition C (the choiceless construction).** Define, by recursion on the dimension of
-the block and from the atoms alone, a 2-set $\mathrm P(\beta)$:
+**Definition of $\mathrm P$ and Proposition C: one recursion on $d$** (the choiceless
+construction; presented as one recursion after the second referee audit, N5). As for
+Lemma A, for $d=0,1,2,\dots$ in turn we first define $\mathrm P(\beta)$,
+$\mathrm{SE}(\beta,i)$ and the labels for every block of dimension $d$, from the atoms
+alone. Then we prove the statement C($d$) below for these blocks. The definition at
+dimension $d\ge1$ uses C($d-1$): the bar needs $\mathrm P(\beta^c_i)$ to be a 2-set, and
+"the unique element of $h$ with label $i'$" needs the labels at dimension $d-1$ to be well
+defined and each $h\in\mathrm P(\beta^c_m)$ to have exactly one element with each label.
+The proof of C($d$) uses the definition at dimensions $\le d$ and C($d-1$) only.
+
+*Definition at dimension $d$.*
 - $d=0$, $\beta=\{e\}$: $\mathrm P(\beta)=\{e^0,e^1\}$, the pair $e^*$.
 - $d\ge1$: for $i\in D(S)$ let $\mathrm{SE}(\beta,i)$ be the set of the two perfect
   matchings between $\mathrm P(\beta^0_i)$ and $\mathrm P(\beta^1_i)$, that is
   $\{\{\{a,b\},\{\bar a,\bar b\}\}:a\in\mathrm P(\beta^0_i),\ b\in\mathrm P(\beta^1_i)\}$,
-  with the bar taken in $\mathrm P(\cdot)$. Let $\mathrm{SE}(\beta)=\bigcup_i\mathrm{SE}(\beta,i)$,
-  label $X\in\mathrm{SE}(\beta,i)$ with $\mathrm{dir}(X)=i$, let $\mathrm{sp}(h,i')$ be
-  the unique element of $h$ with label $i'$, and form $\mathrm Q$ and $\mathrm{Cls}$ as
-  above with $\mathrm{SE}(\beta)$ in place of $\mathrm{Sp}(\beta)$. Set
+  with the bar taken in $\mathrm P(\cdot)$, a 2-set by C($d-1$). Let
+  $\mathrm{SE}(\beta)=\bigcup_i\mathrm{SE}(\beta,i)$, and give $X\in\mathrm{SE}(\beta,i)$
+  the label $\mathrm{dir}(X)=i$. For $h\in\mathrm P(\beta^c_m)$ and $i'\in D(S^c_m)$ let
+  $\mathrm{sp}(h,i')$ be the unique element of $h$ with label $i'$; it exists and is
+  unique by C($d-1$) and (sp). Form $\mathrm Q$ and $\mathrm{Cls}$ as above with
+  $\mathrm{SE}(\beta)$ in place of $\mathrm{Sp}(\beta)$. Set
   $\mathrm P(\beta)=\{\mathrm{Cls}(\beta,X):X\in\mathrm{SE}(\beta)\}$.
 
-Then $\mathrm{SE}(\beta,i)=\mathrm{Sp}(\beta,i)$ and $\mathrm P(\beta)=\mathrm{Pt}(\beta)$
-for every block. The construction uses no labelling, no order of the halves (a matching
-is symmetric in them), no order of the directions (a union over all of them) and no
-anchor direction. It is what A-07 computes in M13a and M13b (A-07 Lemma 8).
+**Proposition C.** For every block $\beta=E_j(S)$ of dimension $d$:
+- (C1) for $d\ge1$ and $i\in D(S)$: $\mathrm{SE}(\beta,i)=\mathrm{Sp}(\beta,i)$;
+- (C2) for $d\ge1$: an element of $\mathrm{SE}(\beta)$ lies in $\mathrm{Sp}(\beta',i)$ for
+  one pair $(\beta',i)$ only, so its label is well defined;
+- (C3) $\mathrm P(\beta)=\mathrm{Pt}(\beta)$.
 
-*Proof.* Induction on $d$.
-- $d=0$: $\mathrm P(\beta)=\{e^0,e^1\}=\mathrm{Pt}(\beta)$.
-- $d\ge1$: by induction $\mathrm P(\beta^c_i)=\mathrm{Pt}(\beta^c_i)$. So
+The construction uses no labelling, no order of the halves (a matching is symmetric in
+them), no order of the directions (a union over all of them) and no anchor direction. It
+is what A-07 computes in M13a and M13b (A-07 Lemma 8). (C1) and (C3) are the statement of
+the earlier text. (C2) states as a clause what the earlier proof showed in its bullet "The
+labels are well defined".
+
+*Proof of C($d$).*
+- **Base, $d=0$.** $\mathrm P(\beta)=\{e^0,e^1\}=\mathrm{Pt}(\beta)$. (C1) and (C2) are
+  empty.
+- **Step, $d\ge1$, assuming C($d-1$).** By C($d-1$), (C3),
+  $\mathrm P(\beta^c_i)=\mathrm{Pt}(\beta^c_i)$. So
   $\mathrm{SE}(\beta,i)=\{M^i_0,M^i_1\}=\mathrm{Sp}(\beta,i)$ (proof of Lemma A, items 2
-  and 3).
-  - The labels are well defined: an object lies in $\mathrm{Sp}(\beta,i)$ for one pair
-    $(\beta,i)$ only. Its support is $\beta$ (item 6), and the supports of the elements of
-    its pairs are $\beta^0_i,\beta^1_i$, which determine $i$ (item 4).
-  - For $d=1$, $\mathrm{Cls}(\beta,X)=\{X\}$, and $\mathrm P(\beta)=\mathrm{Pt}(\beta)$.
-  - For $d\ge2$ and $h\in\mathrm P(\beta^c_m)=\mathrm{Pt}(\beta^c_m)$, the elements of $h$
-    lie in $\mathrm{SE}(\beta^c_m)=\mathrm{Sp}(\beta^c_m)$, with the labels given at
-    dimension $d-1$. So $\mathrm{sp}(h,m')$ is that of (sp), and $\mathrm Q$ and
-    $\mathrm{Cls}$ are those of Lemma G. By (G3), $\mathrm P(\beta)=\mathrm{Pt}(\beta)$.
-    $\square$
+  and 3). This is (C1).
+  - (C2). An object lies in $\mathrm{Sp}(\beta,i)$ for one pair $(\beta,i)$ only. Its
+    support is $\beta$ (item 6), and the supports of the elements of its pairs are
+    $\beta^0_i,\beta^1_i$, which determine $i$ (item 4).
+  - (C3), $d=1$. $\mathrm{Cls}(\beta,X)=\{X\}$, and $\mathrm P(\beta)=\mathrm{Pt}(\beta)$.
+  - (C3), $d\ge2$. Let $h\in\mathrm P(\beta^c_m)=\mathrm{Pt}(\beta^c_m)$. The elements of
+    $h$ lie in $\mathrm{SE}(\beta^c_m)=\mathrm{Sp}(\beta^c_m)$ by C($d-1$), (C1), with the
+    labels given at dimension $d-1$, well defined by C($d-1$), (C2). So $\mathrm{sp}(h,m')$
+    is that of (sp), and $\mathrm Q$ and $\mathrm{Cls}$ are those of Lemma G. By (G3),
+    $\mathrm P(\beta)=\mathrm{Pt}(\beta)$. $\square$
 
 *Evidence besides the proof* (computed; a sanity check, not part of the proof).
 `checks/A-04_gluing_check.py`, log `checks/A-04_gluing_check.log`, builds the objects of
@@ -473,8 +500,8 @@ $\sum_Vt=0$. The right-hand side does not depend on $i$, so TheUnique succeeds. 
 object does not depend on the reference labelling either: the construction never refers
 to it. $\square$
 
-**Theorem (derived; audited four times with no error found; "proved" suspended by
-`ledger/2026-12-07-A-07-chair-2.md` until Lemma G above is audited).** For $n\ge3$ the
+**Theorem (proved: third ruling, `ledger/2026-12-07-A-07-chair-3.md`; audit record in the
+header).** For $n\ge3$ the
 objects above satisfy $\nu_V\ne\emptyset$ iff $\sum_vt(v)=0$. The program that builds
 them is in A-07, with its exact statement and hypotheses [A-07]. *This is a promise
 result (A-12, D7): the objects and the program are claimed to behave so only on CFI
@@ -753,22 +780,22 @@ instances of both, not the statements.
 
 ## 8. Not verified
 
-- **[Updated after A-12, D5]** Lemmas A and B and the Theorem passed two audits of this
-  note, three audits of A-07 and the referee audit A-12, with no error found. The chair
-  ruled them proved (`ledger/2026-12-07-A-07-chair-1.md`) and then suspended "proved"
-  (`ledger/2026-12-07-A-07-chair-2.md`) until the gluing lemma is written out and
-  audited. It is written out in this revision: part 3.2, Lemma G, with Lemma F and
-  Proposition C, and Lemma A restated as one recursion. These texts are **unaudited**.
-- **[Updated after A-12, D5]** The program is written out in A-07, with its preprocessing
-  (Lemmas 1 to 6) and bounds. A-07 was audited three times (fail on a bound outside the
-  Theorem, then pass, pass) and by the referee audit A-12 (pass, minor revision). Its
-  status follows the rulings above.
+- **[Set to the third ruling]** The Theorem of part 3.2 and the lemmas it rests on are
+  **proved** (`ledger/2026-12-07-A-07-chair-3.md`). The audit record is in the header:
+  one error was found, on a work bound outside the Theorem (first audit of A-07), and
+  one gap, the missing written proof of the gluing lemma (referee A-12). Both are closed.
+  The revised part 3.2 passed the referee's second audit
+  (`ledger/2026-12-07-A-12-auditor-2.md`).
+- **[Set to the third ruling]** The program is written out in A-07, with its
+  preprocessing (Lemmas 1 to 6) and bounds. Its Theorem is proved by the same ruling.
 - The Theorem is a promise result (part 3.2, after Lemma B). Behaviour outside the class
   is not claimed.
 - The corrections taken from H-06 (part 3.2, "Orbits"; part 4) rest on H-06 and on my
-  check of the argument; H-06 is treated as unaudited.
+  check of the argument; the referee's second audit checked both and found them right.
+  H-06's claim that Def 17 (2) holds for $\dim C\le1$ was checked by neither.
 - That every automorphism of the unordered CFI graph over $Q_n$ preserves gadgets and
-  pairs ($n\ge3$): it follows from A-07 Lemmas 1 to 3, which are derived.
+  pairs ($n\ge3$): it follows from A-07 Lemmas 1 to 3, which are proved with the Theorem
+  of A-07; the inference to the automorphism group is derived. No Theorem uses it.
 - The comparison with Pago's Def 19 "necessary" clause, with Thms 32 and 33, and with the
   dissertation's Chapter 8: not done beyond the definition text.
 - Pago arXiv 2107.03778: abstract only. It may contain related ideas.
@@ -778,14 +805,17 @@ instances of both, not the statements.
 
 Audit: `ledger/2026-12-07-A-12-auditor-1.md` (pass, minor revision, defects D1 to D8).
 Ruling: `ledger/2026-12-07-A-07-chair-2.md`. No statement of a lemma or theorem was
-changed, except for the added sentence on the promise. No program text was changed here.
+weakened or otherwise changed, with two exceptions: the added sentence on the promise, and
+Lemma A, which was strengthened by the new clauses (A2), (A3) and "the two points have no
+common element" in (A1), all proved (sentence corrected after the second referee audit,
+N2). Also corrected, as the rows below say: the super-symmetry sentence of "Orbits" and the
+claims of §4 on Def 17 (2) and on DRR-algorithms. No program text was changed here.
 
 | Defect | Change | Location |
 | --- | --- | --- |
 | D1 (gluing lemma has no written proof) | Lemma G stated with all hypotheses and proved: (G1) the quarter set is the set of the 8 transversals of its value; (G2) equal quarter sets iff equal value; (G3) the classes are the two points. Proposition C: the construction by matchings and classes gives the points, by induction on $d$ with base $d=0$; cases $d=1$ and $d\ge2$ | §3.2, "Quarter sets", "Lemma G", "Proposition C" |
 | D2 (face independence used, not stated) | Lemma F stated and proved; cited in "Entries" and in the proof of Lemma B | §3.2, "Lemma F"; "Entries"; proof of Lemma B |
-| D3 (clause $x_i(\ell)
-e x_{i'}(\ell')$ missing) | Added as the third clause of (A3), proved in item 4 from (A2) at dimension $d-1$; no citation of A-07 Fact S, so there is no circular citation | §3.2, Lemma A, (A3) and item 4 |
+| D3 (clause $x_i(\ell)\ne x_{i'}(\ell')$ missing) | Added as the third clause of (A3), proved in item 4 from (A2) at dimension $d-1$; no citation of A-07 Fact S, so there is no circular citation | §3.2, Lemma A, (A3) and item 4 |
 | D4 (definition and Lemma A one recursion) | Restated as one induction on $d$: the definition at $d$ uses A($d-1$), the proof of A($d$) uses the definition at $\le d$ and A($d-1$) | §3.2, "Definition of the points, and Lemma A" |
 | D5 (stale status) | Header and §8 updated with all audits and both rulings | header; §8 |
 | D7 (promise result) | One sentence added after the Theorem | §3.2, "Theorem" |
@@ -795,4 +825,20 @@ e x_{i'}(\ell')$ missing) | Added as the third clause of (A3), proved in item 4 
 | Check | `checks/A-04_gluing_check.py` and log: Lemma A over all labellings for dimension $\le4$; Lemma F, G1–G3 and Proposition C for every block, $n\le7$. Evidence, not proof | §3.2, after Proposition C |
 
 D6 concerns A-07 only; see A-07 §12.
+
+## 10. Editorial corrections after the second referee audit (7 Dec 2026)
+
+Audit: `ledger/2026-12-07-A-12-auditor-2.md` (pass, accept; editorial defects N1 to N6).
+Ruling: `ledger/2026-12-07-A-07-chair-3.md` ("proved" restored). No statement and no proof
+step was changed, except for the presentation of Proposition C (N5).
+
+| Defect | Change | Location |
+| --- | --- | --- |
+| N1 (broken formula in §9, row D3) | The formula $x_i(\ell)\ne x_{i'}(\ell')$ restored; the row is one row again | §9, row D3 |
+| N2 (change log said no statement changed) | The logs now say that Lemma A was strengthened by (A2), (A3) and "no common element" | §3.2, first paragraph of the revision; §9, first paragraph; A-07 §12 |
+| N3 ("no error found", "audited four times") | Replaced by the audit record as the third ruling states it | header; Theorem of §3.2; §8 |
+| N4 (Lemma F, where used) | Proposition C added | §3.2, after Lemma F |
+| N5 (Proposition C not one recursion; (Q') citation) | The definition of $\mathrm P$ and Proposition C presented as one recursion on $d$, with clauses (C1)–(C3); the proof steps are those of the earlier text. (Q') now cites (A1) for the two points of one quarter block | §3.2, "Definition of $\mathrm P$ and Proposition C"; (Q') |
+| N6 | Concerns A-07; see A-07 §13 | A-07 §4, table "Uses of TheUnique", row prod |
+| Status | Header and §8 set to the third ruling | header; §8 |
 

@@ -1,10 +1,17 @@
 # A-07. The choiceless program for the scheme of A-04
 
-Builder note, 7 Dec 2026. **Status** (updated after the referee audit A-12, D5): derived;
-audited four times with no error found (A-07 audits 1 to 3, referee audit A-12). "Proved"
-was ruled (`ledger/2026-12-07-A-07-chair-1.md`) and is **suspended**
-(`ledger/2026-12-07-A-07-chair-2.md`) until the gluing lemma, now A-04 Lemma G, is
-audited. The objects and their correctness are those of `notes/a/A-04-hypercube-dp.md`
+Builder note, 7 Dec 2026. **Status** (set to the third ruling,
+`ledger/2026-12-07-A-07-chair-3.md`): **the Theorem of §4 is proved**, with Lemmas 1 to 8
+and Fact S of this note and the lemmas of A-04 §3.2 that it cites. Rulings: `-chair-1.md`
+ruled it proved; `-chair-2.md` suspended "proved" for the gap named below; `-chair-3.md`
+restored it. The audit record, as the third ruling states it. A-07: first audit fail, on a bound on the work,
+which is not part of the Theorem; second audit pass; third audit pass. Then the blind
+referee A-12 (`ledger/2026-12-07-A-12-auditor-1.md`): pass, minor revision; it found that
+the gluing lemma had no written proof. The revision
+(`ledger/2026-12-07-A-04-builder-2.md`). The referee's second audit
+(`ledger/2026-12-07-A-12-auditor-2.md`): pass, accept. So one error was found, outside the
+Theorem, and one gap, inside its proof. Both are closed.
+Parts not named in the Theorem (§5.3) stay derived. The objects and their correctness are those of `notes/a/A-04-hypercube-dp.md`
 (Lemmas A, F, G, B, Proposition C and the Theorem of its part 3.2). Two A-04 audits passed
 Lemmas A and B: `ledger/2026-12-07-A-04-auditor-1.md` and
 `ledger/2026-12-07-A-04-auditor-2.md`. The Theorem below is a promise result (§4, §8).
@@ -837,7 +844,7 @@ it. The count is 0 in every run (§6).
 | sp(h,m') in Q, where its value is used ($m'\ne\mathrm{sd}(X)$) | A-04 Lemma A (A3) and §3.2 item (sp), and (O$_{i-1}$) in Lemma 8 (a) for the stored sd: a point has exactly one split element per direction of its extent (corrected after the second audit, A1, A2; citation sharpened after A-12) |
 | partner $h'=\mathrm{TheUnique}(\pi\setminus\{h\})$ in Q, for a pair $\pi\in X$ | Fact S(b): the two points of $\pi$ lie in distinct half blocks, so they are distinct (row added after the second audit, A2) |
 | comp(T,D) in J | A-04 Lemma B: a tuple has one point in each outside block; Fact S(a) and Lemma 6, item 3: dr∘pb identifies the direction |
-| prod(β,a,b) in J | A-04 Lemma A: the pair $\{a,b\}$ lies in a split element of exactly one of the two points |
+| prod(β,a,b) in J | A-04 §3.2, proof of Lemma A, items 2 to 4, and (A1): along the split direction the pair $\{a,b\}$ lies in exactly one of the two split elements $M^i_0,M^i_1$ (items 2, 3); split elements along other directions contain no pair of points of these half blocks (item 4); the two points have no common element (A1). So exactly one point qualifies (citation sharpened after the second referee audit, N6) |
 | nu(C) := TheUnique{J(C,m)}, M14 | A-04 Lemma B: all $J(C,m)$ are equal |
 | tau(TheUnique(C)) at leaves, M14 | Lemma 5: a subcube with empty free set has one vertex |
 | top subcube, M14 | Lemma 5: exactly one subcube has free set Dirs |
@@ -858,7 +865,7 @@ A2).
   (`checks/audit2_A-07_interpreter.log`, last column). It found no other TheUnique of a
   non-singleton.
 
-**Theorem (derived).** Let $n\ge3$.
+**Theorem (proved: third ruling, `ledger/2026-12-07-A-07-chair-3.md`).** Let $n\ge3$.
 - The program of this part, run on $(U,R)\cong\mathfrak G^t$ over $Q_n$ in the convention
   of E1, halts after exactly $5n+\lceil\log_2(n-1)\rceil+15$ steps.
 - It halts with Output true iff $\sum_vt(v)=0$.
@@ -884,23 +891,26 @@ $(\Pi,p,q)$ in the sense of BGS p. 17 is the full run. $\square$
 
 **Which parts are which.**
 
-Updated after the referee audit A-12 (D5). Rulings: `ledger/2026-12-07-A-07-chair-1.md`
-ruled the Theorem proved; `ledger/2026-12-07-A-07-chair-2.md` **suspended** "proved"
-until the gluing lemma is written out and audited. Audits of this note: A-07 audits 1
-(fail, on a bound outside the Theorem), 2 and 3 (pass), and the referee audit A-12 (pass,
-minor revision). None found an error.
+Set to the third ruling, `ledger/2026-12-07-A-07-chair-3.md`: the Theorem and every part
+it rests on are **proved**. Audit record, as that ruling states it. A-07: first audit fail, on a bound on the work,
+which is not part of the Theorem; second audit pass; third audit pass. Then the blind
+referee A-12 (`ledger/2026-12-07-A-12-auditor-1.md`): pass, minor revision; it found that
+the gluing lemma had no written proof. The revision
+(`ledger/2026-12-07-A-04-builder-2.md`). The referee's second audit
+(`ledger/2026-12-07-A-12-auditor-2.md`): pass, accept. So one error was found, outside the
+Theorem, and one gap, inside its proof. Both are closed.
 
 | Part | Status |
 | --- | --- |
-| Lemma A, Lemma B and the Theorem of A-04 §3.2 (the objects and accept iff even) | two A-04 audits, A-07 audits 2 and 3, A-12: pass. Ruled proved, then suspended with the Theorem. Lemma A restated in A-04 as one recursion with the definition after A-12 (D3, D4); the restatement is unaudited |
-| A-04 Lemma F (face independence) | stated and proved after A-12 (D2); unaudited |
-| The gluing by quarter sets: A-04 Lemma G and Proposition C | written out with its proof after A-12 (D1); unaudited. Earlier: checked by implementation in every audit, never as a written proof. This is the lemma the suspension waits for |
-| Lemmas 1 to 5 | added in A-07; A-07 audit 1: proofs complete, "may be ruled proved" |
+| Lemma A, Lemma B and the Theorem of A-04 §3.2 (the objects and accept iff even) | proved (third ruling). Two A-04 audits, A-07 audits 2 and 3, A-12: pass. Lemma A restated in A-04 as one recursion with the definition after A-12 (D3, D4), and strengthened; the referee's second audit: pass |
+| A-04 Lemma F (face independence) | proved (third ruling). Stated and proved after A-12 (D2); the referee's second audit: pass |
+| The gluing by quarter sets: A-04 Lemma G and Proposition C | proved (third ruling). Written out with its proof after A-12 (D1), which found it missing; the referee's second audit: pass. Before that it was checked by implementation only |
+| Lemmas 1 to 5 | added in A-07; A-07 audit 1: proofs complete, "may be ruled proved"; proved (third ruling) |
 | Lemma 4, exact count | eccentricity sentence added after A-07 audit 1; audited by A-07 audits 2, 3 and A-12 |
 | Lemma 6 | proof written after A-07 audit 1 (D3); audited by A-07 audits 2, 3 and A-12 |
 | Lemma 7 | A-07 audit 1: correct given Lemmas A, B, with gap D2; the gap is closed by Lemma 8. A-07 audit 2: complete given Lemmas A, B, but circular with Lemma 8 (A1). Restated after audit 2 as one induction on the step number, with a schedule of the run. A-07 audit 3 and A-12: pass |
-| Fact S, Lemma 8 | added after A-07 audit 1 (D2). A-07 audit 2: correct for every function and mode, circular citation of Lemma 7 (A1). Lemma 8 restated after audit 2 as the inductive step. A-07 audit 3 (B1–B3 corrected) and A-12: pass. After A-12: Lemma 8 (a), M13b, cites A-04 Lemma G and Proposition C; Lemma 8 (b), remark on `mode`, rewritten for the bracketing (D6); unaudited in this form |
-| Program text | A-07 audit 1: legal, no choice, no counting. A-12: checked construct by construct. After A-12: closing marks `endif`, `enddo` added, no update rule changed (D6); unaudited in this form |
+| Fact S, Lemma 8 | added after A-07 audit 1 (D2). A-07 audit 2: correct for every function and mode, circular citation of Lemma 7 (A1). Lemma 8 restated after audit 2 as the inductive step. A-07 audit 3 (B1–B3 corrected) and A-12: pass. After A-12: Lemma 8 (a), M13b, cites A-04 Lemma G and Proposition C; Lemma 8 (b), remark on `mode`, rewritten for the bracketing (D6); the referee's second audit: pass. Proved (third ruling) |
+| Program text | A-07 audit 1: legal, no choice, no counting. A-12: checked construct by construct. After A-12: closing marks `endif`, `enddo` added, no update rule changed (D6); the referee's second audit compared it rule by rule with the old text and with its own interpreter: pass |
 | Steps, active objects | A-07 audit 1: correct, recounted. A-12: recounted, equal for $n=3..7$; they rest on Lemmas 7 and 8; computed for $n=3..7$ |
 | Work under $W$ (§5.3) | rewritten after A-07 audit 1 (D1); derived; not part of the Theorem |
 
@@ -1095,10 +1105,12 @@ Small cases decide nothing asymptotic.
   sentence of Lemma 4 were added after the first audit. A-07 audits 2 and 3 and the
   referee audit A-12 checked them. The cost count of §5.3 was not recomputed by any audit
   after the first (A-12 checked only its dominant term); it is not part of the Theorem.
-- (Added after A-12.) Unaudited in their present form: A-04 Lemma A as restated, Lemma F,
-  Lemma G and Proposition C; the citations of them here; the bracketed program text of §4
-  with its convention; the rewritten remark on `mode` in Lemma 8 (b). The changes of §11
-  (B2, B3, B5) were first audited by A-12.
+- (Set to the third ruling.) The revision after A-12 (A-04 Lemma A as restated, Lemma F,
+  Lemma G, Proposition C; the citations here; the bracketed program text; the remark on
+  `mode` in Lemma 8 (b)) passed the referee's second audit. That audit compared the
+  program text with its own interpreter only. The agreement with
+  `checks/A-07_bgs_program.py` and `checks/audit2_A-07_interpreter.py` rests on my reading
+  of those scripts. The changes of §11 (B2, B3, B5) were first audited by A-12.
 - The program is written in a readable notation, with defined abbreviations (part 1). It
   is not in the literal concrete syntax of BGS §4.4 to §4.5. The expansions are routine
   but not written.
@@ -1111,14 +1123,15 @@ Small cases decide nothing asymptotic.
 - Pago's convention (with the $e^0e^1$ edge) is not treated.
 - The schedule of the run, the induction hypothesis (C$_i$), (O$_i$), the restated
   Lemmas 7 and 8 and the remark on TheUnique of $\emptyset$ were written after the second
-  audit (A1, A2) and are unaudited. The mode column of the schedule was compared by
+  audit (A1, A2); A-07 audit 3 and the referee A-12 audited them (status set to the third
+  ruling). The mode column of the schedule was compared by
   hand with the expected trace in `checks/audit2_A-07_interpreter.py` (line 449), which
   the second audit's runs matched for $n=3..7$. They agree step for step. No script was
   rerun or changed in this correction.
 
 ## 8. Exact claim
 
-**What is claimed** (derived; to be decided by an audit).
+**What is claimed** (proved: third ruling, `ledger/2026-12-07-A-07-chair-3.md`).
 - **Structures.** $K$ is the class of finite structures $(U,R)$, with $U$ a set of atoms
   and $R$ one symmetric binary relation, that are isomorphic to the CFI graph
   $\mathfrak G^t$ of `STATE.md` E1:
@@ -1146,9 +1159,9 @@ Small cases decide nothing asymptotic.
   such a structure may be accepted (`checks/audit_A-12_corrupt.log`).
 - **What it rests on** (updated after A-12, D1, D5). A-04 Lemma A, Lemma F, Lemma G (the
   quarter-set gluing), Proposition C and Lemma B, and Lemmas 1 to 8 and Fact S of this
-  note. Lemma G was written out with its proof only after A-12; until it is audited, the
-  status of this claim is the one of `ledger/2026-12-07-A-07-chair-2.md`: derived,
-  audited four times with no error found, "proved" suspended.
+  note. Lemma G was written out with its proof only after A-12, which found it missing;
+  the referee's second audit passed it, and the third ruling restored "proved". The audit
+  record is in the header.
 - Whether the result is known is for A-08.
 
 ## 9. Changes after the first audit
@@ -1310,8 +1323,10 @@ Left as they were, because the dispatch did not list them:
 
 Audit: `ledger/2026-12-07-A-12-auditor-1.md` (pass, minor revision, defects D1 to D8).
 Ruling: `ledger/2026-12-07-A-07-chair-2.md`. No update rule of the program, no bound and
-no statement of a lemma or of the Theorem was changed, except for the added sentence on
-the promise. No script of this note was changed or rerun.
+no statement of a lemma or of the Theorem of this note was changed, except for the added
+sentence on the promise. In A-04, Lemma A was strengthened by the new clauses (A2), (A3)
+and "the two points have no common element", all proved (sentence corrected after the
+second referee audit, N2). No script of this note was changed or rerun.
 
 | Defect | Change | Location |
 | --- | --- | --- |
@@ -1326,4 +1341,19 @@ the promise. No script of this note was changed or rerun.
 
 The remark of §11 ("Left as they were …") about `mode := Mk` "on the same line" is
 superseded by the bracketing convention.
+
+## 13. Editorial corrections after the second referee audit (7 Dec 2026)
+
+Audit: `ledger/2026-12-07-A-12-auditor-2.md` (pass, accept; editorial defects N1 to N6).
+Ruling: `ledger/2026-12-07-A-07-chair-3.md` ("proved" restored). No statement, no proof
+step and no program text was changed here.
+
+| Defect | Change | Location |
+| --- | --- | --- |
+| N2 | §12 now says that A-04 Lemma A was strengthened | §12, first paragraph |
+| N3 | "audited four times with no error found" replaced by the audit record as the third ruling states it | header; table "Which parts are which"; §8 |
+| N6 | Row prod cites items 2 to 4 of the proof of A-04 Lemma A and (A1) | §4, table "Uses of TheUnique" |
+| Status | Header, Theorem, table "Which parts are which", §7 and §8 set to the third ruling | as named |
+
+N1, N4 and N5 concern A-04 only; see A-04 §10.
 
