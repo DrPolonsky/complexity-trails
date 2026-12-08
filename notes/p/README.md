@@ -1,0 +1,3 @@
+- Team P: presentations. Expedition 2.
+- Trail C6, semantic classes and presentations (`e2/TRAILS.md`).
+- First issues: P-01 and P-02, the statement sheets of Royer 1997 and of Chapman and Williams 2021 (`e2/BOARD.md`).

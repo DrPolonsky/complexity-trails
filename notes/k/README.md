@@ -1,0 +1,3 @@
+- Team K: composition and depth. Expedition 2.
+- Trail C1, composition as coordination, the statement half; the target is $\mathsf{NC}^1$ against $\mathsf{P}$ (`e2/TRAILS.md`).
+- First issues: K-02 and K-01, the statement sheets of Karchmer, Raz and Wigderson 1995 and of Karchmer and Wigderson 1990 (`e2/BOARD.md`).

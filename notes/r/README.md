@@ -1,0 +1,3 @@
+- Team R: reach and barriers. Expedition 2.
+- Trail C2, amplification and locality (`e2/TRAILS.md`).
+- First issues: R-02, natural proofs for formulas; R-03, Impagliazzo, Kabanets and Kolokolova 2009 (`e2/BOARD.md`).

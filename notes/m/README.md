@@ -1,0 +1,3 @@
+- Team M: thresholds. Expedition 2.
+- Trail C2, amplification and locality (`e2/TRAILS.md`).
+- First issues: M-01, M-02, M-03, the statement sheets of Allender and Koucký 2010, of Chen and Tell 2019, and of Lipton and Williams 2013 (`e2/BOARD.md`).
