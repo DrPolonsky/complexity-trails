@@ -176,3 +176,39 @@ at 16:40.
 **Addendum, 17:45.** H-06 and A-09 finished before the cut-off and are committed on
 their team branches. Nothing is in flight. Audits owed: H-06, A-09, Z-02, Z-04, Z-06,
 S-06. All six team worktrees are clean.
+
+## Checkpoint 5: 7 Dec 2026, 23:40 EST (the usage watch's checkpoint mark)
+
+Profile `standard` since 23:30 (the owner). The usage watch reads 78 percent of the
+five-hour window (resets 03:40) and 24 percent of the week.
+
+- **Runs.** 170 dispatched since kickoff; 46 since checkpoint 4 (125 to 170).
+- **Rulings since checkpoint 4.**
+  - **Proposition U: proved, with no condition** (`ledger/2026-12-07-T-02-chair-2.md`).
+  - **The hypercube theorem: proved** (`ledger/2026-12-07-A-07-chair-3.md`), after a
+    suspension (`-chair-2.md`) when a blind referee found the gluing lemma without a
+    written proof; the lemma is written and audited. The ruling was corrected twice for
+    a miscounted audit record; it now points to the notes' lists.
+  - The splicing lemma: search and count proved; in print in substance.
+  - A-09: its lemmas proved; its abstract theorem derived and conditional.
+  - Rulings on background, on unrefereed claims, on citations; Z-04 (third attempt).
+- **Lean.** All 50 statements of L-06 and the 8 of L-08 checked and audited: for
+  dimension at least 3 the table is invariant under every automorphism of the bare graph.
+- **`STATE.md`.** E5, E6, E8, E9 entered as audited. `CHARTER.md`: T3 and T8 reworded by
+  the owner's word.
+- **Verdicts.** Pass: H-06, Z-02, T-09, A-12 (three runs), L-07, L-08, A-13, S-06
+  (second), Z-06 (second), Z-04 (third), A-09 (third). Fail then reworked: S-06, Z-06,
+  Z-04, A-09, A-11.
+- **In flight.** The second audit of A-11 (run 170); the docstrings of L-08 (run 169).
+- **Owed.** Minor wording: A-09 (three), Z-04 (three), L-07 hand-in. The scouts'
+  downloads listed in `sources/README.md`. Two derivations on row 1 of E9 await a
+  second reader. H-07. Z-03, Z-05, Z-08, Z-09, L-02 review, L-03, L-04, L-05, A-03,
+  A-05, S-03, S-04.
+- **Saved.** `main` and all six team branches are pushed (23:35). Team A holds A-11 and
+  the A-13 corrections, not yet merged.
+- **For the owner.** What "published" covers. The charter's "open half" is a todo. No
+  expert for now. Findings about published texts stay in the repository. Sources not
+  held: Babai, Cameron, Pálfy 1982; Kannan 1982; Karp and Lipton 1980; the Dahan
+  dissertation; Royer 1997; Hemaspaandra and Thakur 2004.
+- **Budget.** The watch asks for a stop at 85 percent. The chair dispatches nothing new
+  after run 170.
