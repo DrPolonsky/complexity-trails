@@ -26,7 +26,7 @@ the abstract says that the full text qualifies.
 | --- | --- | --- | --- | --- |
 | M-01 | Scout. Read Allender, Koucký 2010 in full (journal) | Statement sheet: the self-reducibility property; the main theorem with size measure, depth blow-up, uniformity; the corollary for formula evaluation; what is said on natural proofs; versions compared | | running |
 | M-02 | Scout. Read Chen, Tell 2019 in full | Statement sheet: both bootstrapping theorems with constants and functions; the bound of Impagliazzo, Paturi, Saks 1997 read in its source | | running |
-| M-03 | Scout. Read Lipton, Williams 2013 in full (journal) | Statement sheet: the self-reduction of circuit evaluation with size, depth and advice; the amplification theorem; where the depth stays nearly linear; versions compared | | running |
+| M-03 | Scout. Read Lipton, Williams 2013 in full (journal) | Statement sheet: the self-reduction of circuit evaluation with size, depth and advice; the amplification theorem; where the depth stays nearly linear; versions compared | | handed-in (run 178); audit running (run 180) |
 | M-04 | Scout. Magnification sheet I: Oliveira, Santhanam 2018; Oliveira, Pich, Santhanam 2021 | One row per theorem: problem, model, basis, measure, threshold, conclusion, the best bound in that model as the paper reports it | | open |
 | M-05 | Scout. Magnification sheet II: McKay, Murray, Williams 2019; Chen, Jin, Williams 2019 and 2020 | As M-04 | | open |
 | M-06 | Scout. Read Chen and others 2022 in full (journal) | Statement sheet: the definition of the locality barrier; which magnification theorems are shown local; which techniques are shown to localize; the stated exceptions | | open |
@@ -40,7 +40,7 @@ the abstract says that the full text qualifies.
 | ID | Issue | The hand-in must contain | Needs | Status |
 | --- | --- | --- | --- | --- |
 | K-01 | Scout. Read Karchmer, Wigderson 1990 in full | Statement sheet: depth equals communication; the monotone version; the bound for connectivity | | open |
-| K-02 | Scout. Read Karchmer, Raz, Wigderson 1995 in full (journal) | Statement sheet: the conjecture in the authors' form; the theorem that it implies the separation, with parameters and the function used; the universal relation; versions compared | | running |
+| K-02 | Scout. Read Karchmer, Raz, Wigderson 1995 in full (journal) | Statement sheet: the conjecture in the authors' form; the theorem that it implies the separation, with parameters and the function used; the universal relation; versions compared | | handed-in (run 179); audit running (run 181) |
 | K-03 | Scout. The composition table | One row per proved composition theorem: outer, inner, notion of composition, bound, source at full-text depth. The sources of N6, and those marked "to locate" in trail C1 | | open |
 | K-04 | Builder. Seed S-K (N7) in full | Definitions; the proposition with every parameter; the proof; the threshold $\omega(\log m)$ and what $C\log m$ gives; the comparison with K-02; the novelty protocol | K-02 | open |
 | K-05 | Builder. Seeds S-K' and N9 | The oracle-gate formulation with its cost conventions; its equivalence with S-K; a lemma saying what the cubic bound charges for; what is proved for two random levels | K-03, K-04, M-06 | open |
@@ -189,5 +189,7 @@ starts fresh and the usage watch is the limit that binds. Up to 4 agents at once
 | --- | --- | --- | --- | --- |
 | 176 | M-01 | scout | `2026-12-08-M-01-scout-1.md` | running |
 | 177 | M-02 | scout | `2026-12-08-M-02-scout-1.md` | running |
-| 178 | M-03 | scout | `2026-12-08-M-03-scout-1.md` | running |
-| 179 | K-02 | scout | `2026-12-08-K-02-scout-1.md` | running |
+| 178 | M-03 | scout | `2026-12-08-M-03-scout-1.md` | handed in, 18:11: sourced from the authors' copy of the journal version, full text. Not audited yet. No open copy of the publisher's journal text or of the conference version |
+| 179 | K-02 | scout | `2026-12-08-K-02-scout-1.md` | handed in, 18:11: sourced from an author copy of the journal version, full text. Not audited yet. No open copy of the printed journal text or of the conference version |
+| 180 | M-03 | auditor, first | `2026-12-08-M-03-auditor-1.md` | running |
+| 181 | K-02 | auditor, first | `2026-12-08-K-02-auditor-1.md` | running |
