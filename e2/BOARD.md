@@ -166,6 +166,8 @@ Proposed by hand-ins and added by the chair. None yet.
   stay unused. Hand-ins keep the name format of `ledger/README.md`. Runs and blocks
   are counted on from expedition 1: the first run of expedition 2 is run 176, in
   block 5.
+- **Expedition 1 (kit, S7).** Its open issues stay open on the root `BOARD.md`, which
+  is frozen. They belong to trail C5. None is scheduled. Checkpoint 6 lists them.
 - **Layout.** Each team works in a git worktree `.wt/<team>` on branch `team/<team>`:
   m, k, r, p, l, z. The folder `.wt/` is excluded locally and is not in the
   repository. Agents do not run git. The chair commits each hand-in to the team
