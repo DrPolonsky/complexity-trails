@@ -246,8 +246,9 @@ corrected (run 169); the second audit of A-11 passed with three minor defects (r
 - **Owed, small.** Z-04 l. 567 page range (33:1 to 33:26 in the held copy). Duplicates
   and one bot-check page in `sources/pdf/` (not in git; the owner's or next chair's
   call). A-09: a ruling, or none, on primality and the factor statements of §2.1; the
-  head line "Everything is derived" reads loosely now. The worktrees' copies of
-  `BOARD.md` are stale; agents must read the root copy. Two derivations on row 1 of E9
+  head line "Everything is derived" reads loosely now. The worktrees were
+  brought level with `main` at this checkpoint; between merges their copies of
+  `BOARD.md` go stale, and agents must read the root copy. Two derivations on row 1 of E9
   await a second reader.
 - **Open issues.** H-07, Z-03, Z-05, Z-08, Z-09, L-02 review, L-03, L-04, L-05, A-03,
   A-05, S-03, S-04. The follow-ups of A-09: the generalized program text; (D) for tori
