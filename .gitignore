@@ -5,3 +5,6 @@ build/
 *.olean
 .DS_Store
 __pycache__/
+.claude/usage.json
+.claude/usage_watch_state.json
+.claude/.tmp_usage_*

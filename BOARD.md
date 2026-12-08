@@ -169,6 +169,13 @@ The first four runs are T-01, H-01, A-01 and Z-01.
   Lemma 4.2 read for the segment hypergraph, which two audits followed in the journal
   but which is not written out here. T-08 writes it out. When T-08 passes its audit the
   chair rules Proposition U proved, on one sourced theorem.
+- **Owner's decisions, 7 Dec, about 23:30.** The wording of T8 in the charter is
+  adopted as the auditor of Z-04 proposed it; function problems are outside T8. The
+  wording of the "open half" of the charter is kept for later (a todo; the proposed text
+  is in `notes/a/A-13-separation-preprint-against-the-scheme.md`, §7). No expert for now.
+  The profile is `standard`. A usage watch is installed (`tools/usage_watch.py`). The
+  owner asks for the work to be pushed and published; the chair asks what "published"
+  covers before anything leaves the repository.
 - **Ruling on A-09, 7 Dec.** On the third audit: the lemmas of its §2.2 (A*, G*, C*, B*)
   and the product lemma are proved. The abstract theorem stays derived and conditional.
   No family other than hypercubes is claimed to be decided choicelessly.

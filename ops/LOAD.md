@@ -1,4 +1,4 @@
-profile: burst
+profile: standard
 
 # Load
 
@@ -102,6 +102,21 @@ number here.
   window (97 percent by this rate) and checkpoints there.
 - Share by role over the last day, as the meter gives it: auditors 36 percent, builders
   21, scouts 18, formalizers 4.
+
+
+### Owner's change of 7 Dec 2026, about 23:30 EST (said to the chair)
+
+- The first line now reads `standard`. The chair made the edit on the owner's word.
+- Applied from now: up to 4 agents at once. Runs in flight finish. The runs owed to close
+  the open items of this block (the diff read of A-11, one Lean docstring) go out; then
+  the chair checkpoints.
+- Pacing: slower, steady and correct is preferred to fast. A run that needs more time
+  hands in partial work with its stopping point, as the protocol says.
+- The owner installed a usage watch: `tools/usage_watch.py`, wired in
+  `.claude/settings.json` (status line and hooks). It writes `.claude/usage.json`. It
+  asks for a checkpoint at 70 percent of a five-hour window and for a stop at 85; the
+  thresholds are set at the top of the script or by environment variables. The chair
+  reads that file before each dispatch when it exists.
 
 ## Teams with their own chair
 
