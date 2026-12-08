@@ -3,18 +3,68 @@
 Builder note, 7 Dec 2026. **Status** (set to the third ruling,
 `ledger/2026-12-07-A-07-chair-3.md`): **the Theorem of §4 is proved**, with Lemmas 1 to 8
 and Fact S of this note and the lemmas of A-04 §3.2 that it cites. Rulings: `-chair-1.md`
-ruled it proved; `-chair-2.md` suspended "proved" for the gap named below; `-chair-3.md`
-restored it. The audit record, as the third ruling states it. A-07: first audit fail, on a bound on the work,
-which is not part of the Theorem; second audit pass; third audit pass. Then the blind
-referee A-12 (`ledger/2026-12-07-A-12-auditor-1.md`): pass, minor revision; it found that
-the gluing lemma had no written proof. The revision
-(`ledger/2026-12-07-A-04-builder-2.md`). The referee's second audit
-(`ledger/2026-12-07-A-12-auditor-2.md`): pass, accept. So one error was found, outside the
-Theorem, and one gap, inside its proof. Both are closed.
-Parts not named in the Theorem (§5.3) stay derived. The objects and their correctness are those of `notes/a/A-04-hypercube-dp.md`
+ruled it proved; `-chair-2.md` suspended "proved" for the missing written proof of the
+gluing lemma; `-chair-3.md` restored it, and its correction of 7 Dec, 23:20 corrected its
+statement of the audit record. Parts not named in the Theorem (§5.3) stay derived. The
+objects and their correctness are those of `notes/a/A-04-hypercube-dp.md`
 (Lemmas A, F, G, B, Proposition C and the Theorem of its part 3.2). Two A-04 audits passed
 Lemmas A and B: `ledger/2026-12-07-A-04-auditor-1.md` and
 `ledger/2026-12-07-A-04-auditor-2.md`. The Theorem below is a promise result (§4, §8).
+
+**Audit record** (corrected after the third referee audit,
+`ledger/2026-12-07-A-12-auditor-3.md`, E1, and the chair's correction of 23:20 in
+`ledger/2026-12-07-A-07-chair-3.md`). The revision after A-12 is
+`ledger/2026-12-07-A-04-builder-2.md`.
+
+Verdicts:
+- A-04 audits 1 and 2: pass, with defects;
+- A-07 audit 1: fail, on the work bound; A-07 audits 2 and 3: pass, with defects;
+- the blind referee A-12 (`ledger/2026-12-07-A-12-auditor-1.md`): pass, minor revision;
+- its second audit, of the revision (`ledger/2026-12-07-A-12-auditor-2.md`): pass,
+  accept;
+- its third audit, of the editorial run (`ledger/2026-12-07-A-12-auditor-3.md`): fail, on
+  the statement of this record only.
+
+Defects found and closed, with the audit that found each. They are compiled from the change
+logs: A-04 §3.1, §3.2, §5, §9 and §10; A-07 §9 to §13.
+- Inside the proof of the Theorem, or in the program:
+  - the first preprocessing defined pairs through gadgets and gadgets through pairs
+    (circular), and compared degrees, which is not first-order without counting (A-04
+    audit 1, D3; A-04 audit 2, D2, D3);
+  - the range $n=2$ had to be excluded (A-04 audit 2, D1);
+  - the consistency of the actions (no clashing updates) was not proved (A-07 audit 1,
+    D2);
+  - Lemma 6 had no written proof (A-07 audit 1, D3);
+  - the definition of a PTime program was misstated (A-07 audit 1, D5);
+  - Lemmas 7 and 8 cited each other (A-07 audit 2, A1);
+  - TheUnique was said to be applied only to singletons, but one discarded subterm of Cls
+    is TheUnique of $\emptyset$ (A-07 audit 2, A2);
+  - the initial value of the mode was not stated (A-07 audit 2, A3);
+  - one direction of the stability equivalence in M9 was missing, and the mode constants
+    were not fixed (A-07 audit 3, B3, B5);
+  - the gluing lemma had no written proof (A-12, D1);
+  - face independence was used and never stated, and one clause of Lemma A was missing
+    (A-12, D2, D3);
+  - the program text had no closing marks; under its other reading M13a clashes (A-12,
+    D6).
+- Outside the Theorem:
+  - a false bound on the work (A-07 audit 1, D1);
+  - false orbit statements (A-04 audit 1, D1, D4; the super-symmetry sentence of "Orbits",
+    corrected after A-12 from H-06);
+  - size counts that covered only part of the active objects (A-04 audit 2, D5).
+- Records, wording and citations: the remaining items of the logs (A-07 audit 1, D4,
+  D6–D9; audit 2, A4–A8; audit 3, B1, B2, B4; A-12, D4, D5, D7, D8; second referee audit,
+  N1–N6; third, E1, E2).
+
+All are closed. Counted from this list, the defects inside the proof came from six audits
+(A-04 audits 1 and 2, A-07 audits 1 to 3, and A-12), and statements outside the Theorem
+other than the work bound were also corrected (orbits, counts). The ruling's sentence says
+five audits and one error outside the Theorem. Both differences are flagged for the chair
+in `ledger/2026-12-07-A-04-builder-4.md`. In the words of the chair's correction: "several
+defects were found across five audits, one of them an error outside the theorem and the
+rest gaps or omissions inside its proof; all are closed; the last audit found nothing used
+without a written proof."
+
 This note adds four things:
 - the model;
 - the input convention and range;
@@ -892,13 +942,10 @@ $(\Pi,p,q)$ in the sense of BGS p. 17 is the full run. $\square$
 **Which parts are which.**
 
 Set to the third ruling, `ledger/2026-12-07-A-07-chair-3.md`: the Theorem and every part
-it rests on are **proved**. Audit record, as that ruling states it. A-07: first audit fail, on a bound on the work,
-which is not part of the Theorem; second audit pass; third audit pass. Then the blind
-referee A-12 (`ledger/2026-12-07-A-12-auditor-1.md`): pass, minor revision; it found that
-the gluing lemma had no written proof. The revision
-(`ledger/2026-12-07-A-04-builder-2.md`). The referee's second audit
-(`ledger/2026-12-07-A-12-auditor-2.md`): pass, accept. So one error was found, outside the
-Theorem, and one gap, inside its proof. Both are closed.
+it rests on are **proved**. The audit record, with every defect found and closed and the
+audit that found it, is in the header (corrected after the third referee audit, E1).
+In the words of the chair's correction: "several defects were found across five audits, one of them an error outside the theorem and the rest gaps or omissions inside its
+proof; all are closed; the last audit found nothing used without a written proof."
 
 | Part | Status |
 | --- | --- |
@@ -1356,4 +1403,16 @@ step and no program text was changed here.
 | Status | Header, Theorem, table "Which parts are which", §7 and §8 set to the third ruling | as named |
 
 N1, N4 and N5 concern A-04 only; see A-04 §10.
+
+## 14. Corrections after the third referee audit (7 Dec 2026)
+
+Audit: `ledger/2026-12-07-A-12-auditor-3.md` (fail on the audit record only, E1).
+Chair: the correction of 23:20 in `ledger/2026-12-07-A-07-chair-3.md`. No statement, no
+proof step and no program text was changed.
+
+| Item | Change | Location |
+| --- | --- | --- |
+| E1 (audit record) | The record lists every defect found and closed, with the audit that found each, and ends with the chair's corrected sentence | header, "Audit record"; preamble of "Which parts are which" |
+
+E2 and O1 concern A-04 only; see A-04 §11.
 

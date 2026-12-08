@@ -9,15 +9,64 @@ Builder note, 7 Dec 2026.
 - Audits of this note before the revision: `ledger/2026-12-07-A-04-auditor-1.md` (pass,
   defects D1 to D7) and `ledger/2026-12-07-A-04-auditor-2.md` (pass for $n\ge3$, defects
   D1 to D5).
-- The audit record of the program and the Theorem, as the third ruling states it. A-07:
-  first audit fail, on a bound on the work, which is not part of the Theorem; second
-  audit pass; third audit pass. Then the blind referee A-12
-  (`ledger/2026-12-07-A-12-auditor-1.md`): pass, minor revision; it found that the gluing
-  lemma had no written proof. The revision (`ledger/2026-12-07-A-04-builder-2.md`). The
-  referee's second audit (`ledger/2026-12-07-A-12-auditor-2.md`): pass, accept. So one
-  error was found, outside the Theorem, and one gap, inside its proof. Both are closed.
 - Rulings: `-chair-1.md` ruled the Theorem proved; `-chair-2.md` suspended "proved" for
-  the gap; `-chair-3.md` restored it.
+  the missing written proof of the gluing lemma; `-chair-3.md` restored it, and its
+  correction of 7 Dec, 23:20 corrected its statement of the audit record.
+
+**Audit record** of the scheme, the program and the Theorem (corrected after the third
+referee audit, E1, and the chair's correction of 23:20 in
+`ledger/2026-12-07-A-07-chair-3.md`). The revision after A-12 is
+`ledger/2026-12-07-A-04-builder-2.md`.
+
+Verdicts:
+- A-04 audits 1 and 2: pass, with defects;
+- A-07 audit 1: fail, on the work bound; A-07 audits 2 and 3: pass, with defects;
+- the blind referee A-12 (`ledger/2026-12-07-A-12-auditor-1.md`): pass, minor revision;
+- its second audit, of the revision (`ledger/2026-12-07-A-12-auditor-2.md`): pass,
+  accept;
+- its third audit, of the editorial run (`ledger/2026-12-07-A-12-auditor-3.md`): fail, on
+  the statement of this record only.
+
+Defects found and closed, with the audit that found each. They are compiled from the change
+logs: A-04 §3.1, §3.2, §5, §9 and §10; A-07 §9 to §13.
+- Inside the proof of the Theorem, or in the program:
+  - the first preprocessing defined pairs through gadgets and gadgets through pairs
+    (circular), and compared degrees, which is not first-order without counting (A-04
+    audit 1, D3; A-04 audit 2, D2, D3);
+  - the range $n=2$ had to be excluded (A-04 audit 2, D1);
+  - the consistency of the actions (no clashing updates) was not proved (A-07 audit 1,
+    D2);
+  - Lemma 6 had no written proof (A-07 audit 1, D3);
+  - the definition of a PTime program was misstated (A-07 audit 1, D5);
+  - Lemmas 7 and 8 cited each other (A-07 audit 2, A1);
+  - TheUnique was said to be applied only to singletons, but one discarded subterm of Cls
+    is TheUnique of $\emptyset$ (A-07 audit 2, A2);
+  - the initial value of the mode was not stated (A-07 audit 2, A3);
+  - one direction of the stability equivalence in M9 was missing, and the mode constants
+    were not fixed (A-07 audit 3, B3, B5);
+  - the gluing lemma had no written proof (A-12, D1);
+  - face independence was used and never stated, and one clause of Lemma A was missing
+    (A-12, D2, D3);
+  - the program text had no closing marks; under its other reading M13a clashes (A-12,
+    D6).
+- Outside the Theorem:
+  - a false bound on the work (A-07 audit 1, D1);
+  - false orbit statements (A-04 audit 1, D1, D4; the super-symmetry sentence of "Orbits",
+    corrected after A-12 from H-06);
+  - size counts that covered only part of the active objects (A-04 audit 2, D5).
+- Records, wording and citations: the remaining items of the logs (A-07 audit 1, D4,
+  D6–D9; audit 2, A4–A8; audit 3, B1, B2, B4; A-12, D4, D5, D7, D8; second referee audit,
+  N1–N6; third, E1, E2).
+
+All are closed. Counted from this list, the defects inside the proof came from six audits
+(A-04 audits 1 and 2, A-07 audits 1 to 3, and A-12), and statements outside the Theorem
+other than the work bound were also corrected (orbits, counts). The ruling's sentence says
+five audits and one error outside the Theorem. Both differences are flagged for the chair
+in `ledger/2026-12-07-A-04-builder-4.md`. In the words of the chair's correction: "several
+defects were found across five audits, one of them an error outside the theorem and the
+rest gaps or omissions inside its proof; all are closed; the last audit found nothing used
+without a written proof."
+
 - Everything outside the lemmas named above is **derived** unless marked otherwise.
 - The defects were corrected on 7 Dec under A-07; corrected passages are marked
   **[A-07]**.
@@ -406,7 +455,12 @@ alone. Then we prove the statement C($d$) below for these blocks. The definition
 dimension $d\ge1$ uses C($d-1$): the bar needs $\mathrm P(\beta^c_i)$ to be a 2-set, and
 "the unique element of $h$ with label $i'$" needs the labels at dimension $d-1$ to be well
 defined and each $h\in\mathrm P(\beta^c_m)$ to have exactly one element with each label.
-The proof of C($d$) uses the definition at dimensions $\le d$ and C($d-1$) only.
+The proof of C($d$) uses the definition at dimensions $\le d$ and C($d-1$) only. Inside
+$\mathrm{Cls}$ at dimension $d$, the label $\mathrm{dir}$ is also used for elements of
+$\mathrm{SE}(\beta)$ at dimension $d$. That this label is well defined is (C1) and (C2) at
+dimension $d$. Both follow from C($d-1$) and Lemma A (items 2, 3, 4 and 6 of its proof)
+before $\mathrm P(\beta)$ is formed, so there is no circularity (added after the third
+referee audit, O1).
 
 *Definition at dimension $d$.*
 - $d=0$, $\beta=\{e\}$: $\mathrm P(\beta)=\{e^0,e^1\}$, the pair $e^*$.
@@ -573,8 +627,9 @@ outside the class) the program of A-07 may halt and accept
   source states informally. Under the reading of that clause that the proof of Thm 31
   uses (some activated CFI-symmetric set has large support),
   `notes/h/H-06-def19-on-the-program.md` §4 argues that the program of A-07 is not
-  CFI-symmetric. I did not re-check that argument; the copy read is the builder's text
-  in worktree h, and it is treated here as unaudited.
+  CFI-symmetric. That note is audited: `ledger/2026-12-07-H-06-auditor-1.md`, pass (five
+  minor and five trivial defects). I did not re-check its argument (wording corrected
+  after the third referee audit).
   - Check 7 (computed): condition (1) of Def 17 fails for every block point of even
     dimension $d\ge2$. A flip with odd intersection moves all $d$ split elements, an
     even number of components, and moves the point.
@@ -648,7 +703,7 @@ outside the class) the program of A-07 may halt and accept
     DRR-algorithm is CFI-symmetric, and this note shows neither.
   - What is shown: condition (1) of Def 17 fails at the points of even dimension $\ge2$
     (check 7), and (2) fails for the entries of dimension $2,\dots,n-1$ (above). H-06 §4
-    (unaudited here) argues that the program is not CFI-symmetric in the support reading
+    (audited, pass: `ledger/2026-12-07-H-06-auditor-1.md`) argues that the program is not CFI-symmetric in the support reading
     of Def 19.
   - Not decided: whether this scheme is a DRR-algorithm in the sense of Chapter 8, and
     whether a lifted Chapter 9 bound would apply to it. If it is a DRR-algorithm and such
@@ -781,17 +836,20 @@ instances of both, not the statements.
 ## 8. Not verified
 
 - **[Set to the third ruling]** The Theorem of part 3.2 and the lemmas it rests on are
-  **proved** (`ledger/2026-12-07-A-07-chair-3.md`). The audit record is in the header:
-  one error was found, on a work bound outside the Theorem (first audit of A-07), and
-  one gap, the missing written proof of the gluing lemma (referee A-12). Both are closed.
-  The revised part 3.2 passed the referee's second audit
-  (`ledger/2026-12-07-A-12-auditor-2.md`).
+  **proved** (`ledger/2026-12-07-A-07-chair-3.md`). The audit record, with every defect
+  found and closed and the audit that found it, is in the header (corrected after the
+  third referee audit, E1). The revised part 3.2 passed the referee's second audit
+  (`ledger/2026-12-07-A-12-auditor-2.md`). In the words of the chair's correction:
+  "several defects were found across five audits, one of them an error outside the
+  theorem and the rest gaps or omissions inside its proof; all are closed; the last
+  audit found nothing used without a written proof."
 - **[Set to the third ruling]** The program is written out in A-07, with its
   preprocessing (Lemmas 1 to 6) and bounds. Its Theorem is proved by the same ruling.
 - The Theorem is a promise result (part 3.2, after Lemma B). Behaviour outside the class
   is not claimed.
-- The corrections taken from H-06 (part 3.2, "Orbits"; part 4) rest on H-06 and on my
-  check of the argument; the referee's second audit checked both and found them right.
+- The corrections taken from H-06 (part 3.2, "Orbits"; part 4) rest on H-06, which is
+  audited (`ledger/2026-12-07-H-06-auditor-1.md`, pass), and on my check of the argument;
+  the referee's second audit checked both and found them right.
   H-06's claim that Def 17 (2) holds for $\dim C\le1$ was checked by neither.
 - That every automorphism of the unordered CFI graph over $Q_n$ preserves gadgets and
   pairs ($n\ge3$): it follows from A-07 Lemmas 1 to 3, which are proved with the Theorem
@@ -830,7 +888,10 @@ D6 concerns A-07 only; see A-07 §12.
 
 Audit: `ledger/2026-12-07-A-12-auditor-2.md` (pass, accept; editorial defects N1 to N6).
 Ruling: `ledger/2026-12-07-A-07-chair-3.md` ("proved" restored). No statement and no proof
-step was changed, except for the presentation of Proposition C (N5).
+step was changed, with two exceptions, both under N5: the presentation of Proposition C,
+whose statement gained (C2) as a clause (a fact the earlier proof already showed); and the
+citation step of (Q'), which now cites (A1) as well as (A2) (sentence corrected after the
+third referee audit, E2).
 
 | Defect | Change | Location |
 | --- | --- | --- |
@@ -841,4 +902,17 @@ step was changed, except for the presentation of Proposition C (N5).
 | N5 (Proposition C not one recursion; (Q') citation) | The definition of $\mathrm P$ and Proposition C presented as one recursion on $d$, with clauses (C1)–(C3); the proof steps are those of the earlier text. (Q') now cites (A1) for the two points of one quarter block | §3.2, "Definition of $\mathrm P$ and Proposition C"; (Q') |
 | N6 | Concerns A-07; see A-07 §13 | A-07 §4, table "Uses of TheUnique", row prod |
 | Status | Header and §8 set to the third ruling | header; §8 |
+
+## 11. Corrections after the third referee audit (7 Dec 2026)
+
+Audit: `ledger/2026-12-07-A-12-auditor-3.md` (fail on the audit record only, E1; E2; O1).
+Chair: the correction of 23:20 in `ledger/2026-12-07-A-07-chair-3.md`. No statement, no
+proof step and no program text was changed.
+
+| Item | Change | Location |
+| --- | --- | --- |
+| E1 (audit record) | The record lists every defect found and closed, with the audit that found each, and ends with the chair's corrected sentence | header, "Audit record"; §8, first bullet |
+| E2 | The sentence of §10 names the (Q') citation and the clause (C2) | §10, first paragraph |
+| O1 | The definition paragraph of Proposition C says that $\mathrm{dir}$ at dimension $d$ uses (C1), (C2) at $d$, which follow from C($d-1$) and Lemma A | §3.2, "Definition of $\mathrm P$ and Proposition C" |
+| H-06 | Cited as audited (`ledger/2026-12-07-H-06-auditor-1.md`, pass) | §4, first and last items; §8 |
 
