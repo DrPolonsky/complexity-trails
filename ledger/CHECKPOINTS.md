@@ -260,3 +260,72 @@ corrected (run 169); the second audit of A-11 passed with three minor defects (r
   owner decides. The charter's "open half": proposed text in
   `notes/a/A-13-separation-preprint-against-the-scheme.md`, §7.
 
+## Checkpoint 7, 8 Dec 2026, 18:00 EST: expedition 2 set up
+
+- **Profile.** `standard`. Runs: none; setup uses none. Usage watch at the end: 5 percent
+  of the five-hour window (resets 22:40), 40 percent of the week.
+- **The kit.** `EXPEDITION-2.md`, placed by the owner in commit `604e456`. Steps S0 to
+  S8 of its section 2 are done, one commit for each step that changes files.
+- **S1.** Tag `expedition-1-final` on the head of `main`, pushed. The head was `604e456`,
+  the commit that adds the kit. The last commit of expedition 1 is `94cbe9e`.
+- **S2.** Root `CHARTER.md`, `STATE.md`, `BOARD.md`: not touched. Check 6 of the script
+  named below compares them with the tag, byte for byte.
+- **S3 (`a5d6c74`). Written.** `e2/CHARTER.md` (kit section 3), `e2/TRAILS.md`
+  (section 4), `e2/STATE.md` (section 5), `e2/BOARD.md` (section 6). Copied by line
+  range. The one change in a copied line is the heading level.
+  `checks/CHAIR_e2_setup_verbatim.py`, with its log, compares each copy with the kit
+  and prints every line that is the chair's. All its checks pass (see the log).
+- **S4 (`32f9836`). Changed.** `CLAUDE.md` (rules 1 and 7). `.claude/agents/builder.md`
+  (two paths; the other three role files name neither file). `ops/PROTOCOL.md` (team
+  list; the gates of both expeditions; "Rules added for expedition 2").
+  `ops/LESSONS.md` (one sentence). `ops/LOAD.md` (teams; "Expedition 2, setup"; the
+  owner's word of 17:57; the first line not touched). `prompts/chair_opening.md`
+  (Appendix A). `prompts/team_chair.md`. `catalogue/TEMPLATE.md` (three rows).
+  `README.md` (second paragraph; two rows; Rounds 1 to 26).
+- **S5 (`8ff1c2c`).** `notes/m/`, `notes/k/`, `notes/r/`, `notes/p/`, each with a README
+  of three lines. Branches `team/m`, `team/k`, `team/r`, `team/p` with worktrees under
+  `.wt/`. `team/l` and `team/z` are level with `main`. The worktrees of Teams A, H, S
+  and T are left as they were.
+- **S6 (`ebe5a98`), S7 (`f5887b3`).** Recorded under "Chair's notes" on `e2/BOARD.md`.
+- **The owner's word, 8 Dec, about 17:57 EST.** Count the day's runs fresh. Watch the
+  usage of the window and checkpoint in good order. Another reset comes on 9 Dec.
+  Quoted in full in `ops/LOAD.md`, with the chair's reading: the usage watch is the
+  limit that binds; "up to 4 agents at once" stays.
+- **Unclear in the kit, or against the files, and what the chair did.**
+  1. The tag sits on the commit that adds the kit, as "the head of `main`" says. That
+     commit had not been pushed. It went up with the tag.
+  2. The old rule 1 of `CLAUDE.md` asked for the root `STATE.md` and `BOARD.md`; S0
+     says not at length. The kit won. The chair read the head of the root board only:
+     heading, first paragraph, columns, the format of the run log.
+  3. Section 3 of the kit ends with "Paragraph for `README.md`". That part is in
+     `README.md` and not in `e2/CHARTER.md`.
+  4. The new rule 1 does not list `e2/TRAILS.md`; the chair opening does. Briefs name
+     it where a trail matters.
+  5. `.claude/agents/scout.md` still says "the four tests" of a catalogue entry. The
+     template now has six tests and one more field. The kit says to change nothing
+     else in the role files. Briefs for catalogue entries name the three added rows.
+  6. `ops/PROTOCOL.md`: the old sentence on `gate-N.md` ("then stops") stands, word
+     for word, under "Gates of expedition 1 (closed)"; the rule of expedition 2 stops
+     the gated lines only. The branch examples now read `team/m`, `team/k`.
+  7. Catalogue: the last entry is B-037 and the kit continues at B-040. B-038 and
+     B-039 stay unused.
+  8. `README.md` says Rounds 1 to 26, as the kit says. The export in `docs/reference/`
+     ends with Round 22 (step 0.2 of the kit is optional and was not done). The README
+     says so.
+  9. The kit does not say how runs are counted. The count goes on: run 176, block 5.
+  10. `README.md` still says "Start with `BOOTSTRAP.md`", which describes the start of
+      expedition 1. The kit asks for no change there. Left.
+  11. `ops/LOAD.md`, "Calibration": the procedure above the readings is that of
+      expedition 1. The new section says so. The text is left.
+  12. Appendix D of the kit says that the analysis session resolved its identifiers on
+      8 Dec. By rule 5 of the added rules that is a seed. Each scout resolves again
+      before use.
+  13. `sources/pdf/` exists in the root checkout only (git ignores it). Scouts save
+      PDFs there and list them in the hand-in. They do not edit `sources/README.md`:
+      parallel runs would collide. A later run brings that file up to date.
+- **Next.** Wave 1, scouts only, four at once, in this order: M-01, M-02, M-03, K-02;
+  then M-04, M-05, M-06, K-01, R-02, P-01, P-02, Z-20. Each sheet gets an auditor in
+  a fresh context before its status changes.
+- **For the owner.** Nothing is asked now. Gate E2-1 will ask which form of the bridge
+  statement is the working target. Its evidence is M-10, K-06 and R-01, audited.
+

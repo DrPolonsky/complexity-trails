@@ -1,0 +1,75 @@
+kit: EXPEDITION-2.md at tag expedition-1-final (1188 lines)
+copies: working tree
+
+PASS  1. e2/CHARTER.md holds kit lines 160 to 276 (section 3 without its last part, 'Paragraph for README.md')  [117 lines at line 6 of the copy]
+      lines of e2/CHARTER.md outside the block (the chair's):
+      | # Charter of expedition 2
+      | Text of `EXPEDITION-2.md`, section 3, copied at setup on 8 Dec 2026. The root
+      | `CHARTER.md` is the charter of expedition 1 and is frozen.
+PASS  1. e2/TRAILS.md holds kit lines 292 to 425 (section 4)  [134 lines at line 5 of the copy]
+      lines of e2/TRAILS.md outside the block (the chair's):
+      | # Trail map of expedition 2
+      | Text of `EXPEDITION-2.md`, section 4, copied at setup on 8 Dec 2026.
+PASS  1. e2/STATE.md holds kit lines 433 to 814 (section 5)  [382 lines at line 13 of the copy]
+      lines of e2/STATE.md outside the block (the chair's):
+      | # State of knowledge at kickoff of expedition 2 (8 Dec 2026)
+      | Text of `EXPEDITION-2.md`, section 5, copied at setup on 8 Dec 2026. The root
+      | `STATE.md` is the state file of expedition 1 and is frozen.
+      | The kit says of this text, under "How far to trust this file":
+      | > **How far to trust this file.** Section 5 holds seed statements. Each has a status in
+      | > the vocabulary of `CLAUDE.md` and a read depth. None is audited. Most sources were read
+      | > to the depth "abstract" or are cited from memory. A seed is a claim to check. Nothing
+      | > is built on a seed before its audit.
+PASS  1. e2/BOARD.md holds kit lines 823 to 965 (section 6 from 'Teams:' to the end of 6.3)  [143 lines at line 14 of the copy]
+      lines of e2/BOARD.md outside the block (the chair's):
+      | # Board
+      | Chairs alone edit this file. One issue is one run. Split an issue that proves too
+      | large; never delete one. Status: open, running, handed-in, audited-pass,
+      | audited-fail, stuck, superseded.
+      | Every hand-in goes to `ledger/` in the format of `ledger/README.md`.
+      | This is the board of expedition 2. The text from "Teams:" to the end of 6.3 is
+      | section 6 of `EXPEDITION-2.md`, copied at setup on 8 Dec 2026; the numbers 6.1 to
+      | 6.3 are those of the kit. The root `BOARD.md` is the board of expedition 1 and is
+      | frozen.
+      | ## Follow-up issues
+      | Proposed by hand-ins and added by the chair. None yet.
+      | ## Chair's notes
+      | - **Numbering (kit, S6).** Issues of Teams M, K, R and P start at 01. Team L continues
+      |   at L-20 and Team Z at Z-20. Catalogue entries continue at B-040; B-038 and B-039
+      |   stay unused. Hand-ins keep the name format of `ledger/README.md`. Runs and blocks
+      |   are counted on from expedition 1: the first run of expedition 2 is run 176, in
+      |   block 5.
+      | - **Expedition 1 (kit, S7).** Its open issues stay open on the root `BOARD.md`, which
+      |   is frozen. They belong to trail C5. None is scheduled. Checkpoint 6 lists them.
+      | - **Layout.** Each team works in a git worktree `.wt/<team>` on branch `team/<team>`:
+      |   m, k, r, p, l, z. The folder `.wt/` is excluded locally and is not in the
+      |   repository. Agents do not run git. The chair commits each hand-in to the team
+      |   branch, merges to `main` with `--no-ff` and pushes. Between merges a worktree's copy
+      |   of this file goes stale: agents read this file at the repository root.
+      | - **Order (chair opening, step 3; rule 2 of "Rules added for expedition 2").** Wave 1
+      |   is scouts only: M-01 to M-06, K-01, K-02, R-02, P-01, P-02, Z-20. M-01, M-02, M-03
+      |   and K-02 go first. Every issue that asks for a proof, a construction or a statement
+      |   of our own gets a scout run before its first builder run.
+      | - **Sources.** Identifiers and read depths at kickoff are in Appendix D of
+      |   `EXPEDITION-2.md`. The glossary is its Appendix C.
+
+PASS  2. prompts/chair_opening.md is the block of Appendix A (kit lines 987 to 1062)
+PASS  3a. ops/PROTOCOL.md holds the five rules of Appendix B (kit lines 1071 to 1090)  [at line 119]
+PASS  3b. ops/PROTOCOL.md holds the gates table of section 7 (kit lines 971 to 975)  [at line 95]
+PASS  3c. ops/PROTOCOL.md holds the sentence after the gates table (kit lines 977 to 978)  [at line 101]
+PASS  4. README.md holds the paragraph at the end of section 3 (kit lines 280 to 286)  [at line 5]
+PASS  5. catalogue/TEMPLATE.md has the row 'Locality test' with the kit's wording (kit lines 214 to 217)
+PASS  5. catalogue/TEMPLATE.md has the row 'Composition test' with the kit's wording (kit lines 218 to 220)
+PASS  5. catalogue/TEMPLATE.md has the row 'Analysis counterpart' with the kit's wording (kit lines 224 to 226)
+PASS  5. the three rows follow 'Cost-sensitivity test' in order, before 'Reach'
+
+PASS  6. root CHARTER.md is byte for byte that of the tag  [6530 bytes]
+PASS  6. root STATE.md is byte for byte that of the tag  [43129 bytes]
+PASS  6. root BOARD.md is byte for byte that of the tag  [84561 bytes]
+
+PASS  7. no model name in e2/CHARTER.md
+PASS  7. no model name in e2/TRAILS.md
+PASS  7. no model name in e2/STATE.md
+PASS  7. no model name in e2/BOARD.md
+
+20 of 20 checks pass
