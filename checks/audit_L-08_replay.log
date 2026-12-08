@@ -1,0 +1,17 @@
+# kernel replay: lake env leanchecker <module> (toolchain v4.36.0; imports trusted)
+## ComplexityTrails.CFI.Hypercube.Cube
+exit 0
+## ComplexityTrails.CFI.Hypercube.Objects
+exit 0
+## ComplexityTrails.CFI.Hypercube.Aut
+exit 0
+## ComplexityTrails.CFI.Hypercube.Points
+exit 0
+## ComplexityTrails.CFI.Hypercube.Entries
+exit 0
+## ComplexityTrails.CFI.Hypercube.Sizes
+exit 0
+## ComplexityTrails.CFI.Hypercube.InputGraph
+exit 0
+## control: unknown module
+uncaught exception: Could not find any oleans for: ComplexityTrails.CFI.Hypercube.NoSuchModule

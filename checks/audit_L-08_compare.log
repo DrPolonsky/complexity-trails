@@ -1,0 +1,3 @@
+n=2: 16 charges; Lean graph equal to the reference generator and to the E1 transcription (vertex sets, edge sets, symmetric, no atom-atom or gadget-gadget edge): 16/16
+n=3: 256 charges; Lean graph equal to the reference generator and to the E1 transcription (vertex sets, edge sets, symmetric, no atom-atom or gadget-gadget edge): 256/256
+ALL EQUAL

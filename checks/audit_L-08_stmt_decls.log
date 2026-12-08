@@ -1,0 +1,6 @@
+stage copy sha256 db4660fdc81dea1659caf5447e66e02bd35b71e7416b5444e7e7036eecdbfab3
+final file sha256 d51595c6663b069051613b90942744e2e9ba8def5db8904cfc4873ec12187b72
+imports equal: True
+stage declarations 11 ; changed or missing 0
+new declarations: ['GraphAux.inputGraph_adj_inr_inl', 'GraphAux.card_nbhd', 'GraphAux.mem_star_iff', 'GraphAux.mem_nbhd_iff', 'GraphAux.card_filter_coord_sum', 'GraphAux.lt_two_pow_pred', 'GraphAux.dim_top', 'GraphAux.subcube_top', 'GraphAux.aut_inl', 'GraphAux.aut_inr']
+sorry in stage copy (code lines): 8

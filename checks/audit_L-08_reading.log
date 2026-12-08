@@ -1,0 +1,7 @@
+# lake env lean ../checks/audit_L-08_reading.lean  (from lean/)
+'audit_phi_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'audit_top_trivial' depends on axioms: [propext, Classical.choice, Quot.sound]
+[false, false, true, true, true, true, false, false]
+[false, false, true, true, true, true, false, false]
+[true, true, true, true, true, true, true, true]
+exit 0
