@@ -2,7 +2,11 @@
 
 Entries: `catalogue/entries/B-005-symmetric-circuits-fpc.md` (Anderson and Dawar) and
 `catalogue/entries/B-006-symmetric-arithmetic-permanent.md` (Dawar and Wilsenach). Both main
-sources were read in full. Nothing here is audited.
+sources were read in full.
+
+Audited `ledger/2026-12-07-Z-02-auditor-1.md` (pass, corrections owed). This version carries
+the corrections of `ledger/2026-12-07-Z-02-scout-2.md`. T3 is read under the refuter column
+of `CHARTER.md` on `main`; the worktree copy is older.
 
 ## The shape the two bridges share
 
@@ -17,9 +21,11 @@ Both bridges go code $\to$ support $\to$ counting logic $\to$ a pair of CFI-type
    - Dawar–Wilsenach (rank-logic paper, Theorem 4.8): $s<\binom nk$ gives
      $\lvert\mathrm{sp}(g)\rvert<k$ for $k\le n/4$, $n>8$. So $s=2^{o(n)}$ gives support
      $o(n)$.
-3. **Translation.** A gate's value depends only on where its support goes (Lemma 10 of
-   Anderson–Dawar). So the circuit is evaluated by a formula whose number of variables is
-   bounded by the support size: FPC (P-uniform) or $C^k_{\infty\omega}$ (non-uniform).
+3. **Translation.** A gate's value depends only on where its support goes (Anderson–Dawar,
+   Lemma 10). So the circuit is evaluated by a formula whose number of variables depends on
+   the support size: FPC (P-uniform) or $C^k_{\infty\omega}$ (non-uniform). For constant
+   support this is Anderson–Dawar's Theorem 6, proved by a sketch. For support growing with
+   $n$, as B-006 needs, no source read proves it.
 4. **Obstruction.** CFI pairs over base graphs of large treewidth are $\equiv^k$-equivalent
    and differ by a twist over $\mathbb Z_2$ (`STATE.md` E1). Dawar and Wilsenach add
    balance vertices, so the twist changes the number of perfect matchings by
@@ -31,15 +37,16 @@ Only step 2 uses the cost. Steps 3 and 4 are the logic bridge of B-002.
 
 | Question | B-005 (Anderson–Dawar) | B-006 (Dawar–Wilsenach) |
 | --- | --- | --- |
-| Lemma, number, page | Support Theorem, Thm 4, p. 535 (v1 Thm 21, p. 10); translation Lemma 12, Thm 5, p. 546; Thm 6, p. 548 | Thm 11 (p. 11), Thm 14 (p. 15, from the rank-logic paper's Thm 4.8), Thms 15, 16, Cor. 17 (p. 15) |
-| Obstruction | Cited: CFI, Dawar 1998 (not read) | Thm 19 with Lemmas 20–26 (pp. 16–21), read; counts computed |
-| Bound | Cor. 2, p. 547: no polynomial-size symmetric majority circuits for Hamiltonicity or 3-colourability; FPC-undefinable properties not P-uniform poly-size | Thm 18, p. 16: square symmetric, char 0, orbit $2^{o(n)}$ impossible for PERM; Thm 28, p. 22 (sketch): matrix symmetric, odd char |
-| Determinant | — | Thm 10, p. 10: transpose symmetric circuits of size $O(n^4)$ in char 0; positive char a conjecture; $\mathrm{Alt}_n\times\mathrm{Alt}_n$ symmetry forces $2^{\Omega(n)}$ (later paper, Thm 5.1; sections read) |
-| Oracle test | lemma survives, obstruction survives (oracle in uniformity or advice) | lemma survives for fully symmetric oracle gates (cited, p. 8), not applicable otherwise; obstruction survives |
+| Lemma, number, page | Support Theorem, Thm 4, p. 535 (v1 Thm 21, p. 10); translation Lemma 12, Thm 5, p. 546; Thm 6, p. 548 | Thm 11 (p. 11), Thm 14 (p. 15, from the rank-logic paper's Thm 4.8, read strictly), Thms 15, 16, Cor. 17 (p. 15). Thm 16 depends on step 3 above for growing support |
+| Obstruction | Cited: CFI, Dawar 1998 (not read) | Thm 19 with Lemmas 20–26 (pp. 16–21), read; counts computed and confirmed by the audit |
+| Bound | Cor. 2, p. 547: no polynomial-size symmetric majority circuits for Hamiltonicity or 3-colourability; FPC-undefinable properties have no P-uniform polynomial-size symmetric circuits | Thm 18, p. 16: square symmetric, characteristic 0, orbit $2^{o(n)}$ impossible for PERM, with the caveat on step 3; Thm 28, p. 22 (sketch): matrix symmetric, odd characteristic |
+| Determinant | — | Thm 10, p. 10: polynomial-size circuits in characteristic 0. They are square symmetric; the transposition claim fails for the circuit built (slip 4 below). Positive characteristic: a conjecture. $\mathrm{Alt}_n\times\mathrm{Alt}_n$ symmetry forces $2^{\Omega(n)}$ (later paper, Thm 5.1; sections read) |
+| Oracle test | lemma survives, obstruction survives (oracle in uniformity or advice) | threshold part (steps 2–4): lemma survives for fully symmetric Boolean oracle gates (cited, p. 8); arithmetic part (Thm 11): not determined; non-symmetric gates: not applicable; obstruction survives |
 | Natural-proofs test | not determined | not determined |
-| Unique-witness test | not determined for the cited targets | the obstruction does not survive the restriction to at most one perfect matching (derived) |
+| Unique-witness test | not determined for the cited targets | the obstruction does not survive the restriction to at most one perfect matching (derived); it lives in the family of instances |
 | Cost-sensitivity | cost-sensitive; stated only for polynomial $s$ | cost-sensitive; tight up to the constant in the exponent (Ryser) |
-| T5 | supports: with an order in the vocabulary the bound disappears (derived) | supports, does not refute: under both readings of "a given order" no proved bound survives (derived) |
+| T3 (wording on `main`) | not a refuter | neither a refuter nor a candidate refuter |
+| T5 | supports, does not refute: no proved bound survives a given order. CFI query: the bound disappears; Hamiltonicity, 3-colourability: open (P/poly) | supports, does not refute: under both readings of "a given order" no proved bound survives |
 
 ## On T5
 
@@ -51,46 +58,70 @@ of two kinds.
   (context): $\mathrm{DET}\in\mathrm{VP}$ needs size $2^{\Omega(n)}$ under
   $\mathrm{Alt}_n\times\mathrm{Alt}_n$ symmetry. Both are bounds for functions that are easy
   without symmetry.
-- **Derived here.** With a linear order in the input, the obstruction (an
-  $\equiv^k$-equivalent CFI pair) fails, because non-isomorphic ordered structures are
-  separated with a fixed number of variables. Not sourced; the auditor should check it or
-  ask for a source.
+- **Derived here.** With a linear order in the input, the CFI obstruction (an
+  $\equiv^k$-equivalent pair) fails, because non-isomorphic ordered structures are separated
+  with a fixed number of variables. Not sourced. This covers the CFI query only. For
+  Hamiltonicity and 3-colourability, symmetric polynomial-size majority circuits on ordered
+  inputs decide exactly P/poly (Anderson–Dawar Theorem 5(3); derived). Whether their bound
+  survives is therefore the open question whether they lie in P/poly.
 
 One nuance. The permanent bound is not only about the missing order. The determinant has the
-same symmetry and polynomial-size square symmetric circuits (char 0). So within the
-symmetric model the bound tells two functions apart. T5's refuter column is not met, but the
-memo should note this.
+same symmetry, yet only it has polynomial-size square symmetric circuits (characteristic 0).
+So within the symmetric model the bound tells two functions apart. T5's refuter column is not
+met, but the memo should note this.
 
 ## On T3
 
-B-006 meets the charter's refuter column for T3 as worded: the bound stands, and its
-obstruction does not survive the restriction to at most one witness. On bipartite graphs with
-at most one perfect matching, the parameter is the existence of a perfect matching, which
-has constant counting width (cited by the source, not read). Its obstruction does live in
-the family of instances. Under the reading proposed in audit run 89 it is therefore not a
-refuter. The chair rules.
+The refuter column of T3 on `main` reads: a bound that stands and whose obstruction is an
+invariant of one instance or one solution set, not of the family of instances. Failing the
+unique-witness test does not refute.
 
-## Findings on the sources (derived or computed, not audited)
+B-006 fails the unique-witness test. On bipartite graphs with at most one perfect matching,
+the parameter is the existence of a perfect matching, which has constant counting width
+(cited by the source, not read). But its obstruction is a twist that separates an
+$\equiv^k$-equivalent pair, which is an invariant of the family of instances. So **B-006 is
+neither a refuter nor a candidate refuter of T3**. B-005's cited obstruction is of the same
+kind; it is not a refuter either.
 
-1. **Anderson–Dawar, versions.** The journal text changes the support threshold from
-   $2^{56/\epsilon^2}$ to $2^{96/\epsilon^2}$ and enlarges the sets $Q_i$ in the proof. The
-   v1 sentence "any $\sigma$ fixing $Q_i$ fixes $\sigma_ih_i$" is not true for every
-   $\sigma$. The use v1 makes of it still holds, because $\sigma_j$ fixes $S_i$ pointwise.
-2. **Anderson–Dawar, Lemma 12(3)** (and v1 Lemma 29(3)) as printed does not match Theorem 5(3);
-   the advice case for majority circuits rests on the running text.
-3. **Dawar–Wilsenach, Theorem 14** says "bounded by $\binom nk$". Read as "$\le$" it fails
-   at equality: $n=12$, $k=3$, a rigid square symmetric circuit with
-   $\mathrm{ORB}=\binom{12}3$ and a gate of minimal support 3 (computed). The rank-logic
-   paper's Theorem 4.8 has the strict "$<$". Theorems 15–18 are not affected.
-4. **Dawar–Wilsenach, step to counting width.** For orbit $2^{o(n)}$ the source needs
-   "support $k$ gives $O(k)$ variables" for $k$ growing with $n$. It takes this from the proof
-   of Anderson–Dawar's Theorem 6, which is stated for constant support and proved by a
-   sketch. Atserias–Dawar–Ochremiak 2019 cover orbit size up to $2^{n^{1-\epsilon}}$ only.
-   This is the least supported step of B-006.
-5. **§7.2 counts.** Gadget counts 4 and 2, Lemma 22, the uniform counts, Lemma 26 and the
-   difference $2^{3m+1}$ all check on $K_4$, $K_{3,3}$, the prism and the Petersen graph.
-   The Le Verrier recurrence checks on 30 random matrices. The script is
-   `checks/Z-02_dw20_matchings.py` and its log is `checks/Z-02_dw20_matchings.log`.
+## Slips in the published texts (all four confirmed by the audit)
+
+Each is recorded neutrally, with the computation or reading that shows it.
+
+1. **Anderson–Dawar, Lemma 12(3) and Theorem 5(3)** (journal p. 546; v1 p. 19).
+   - Lemma 12(3) as printed is about P-uniform standard-basis circuits and
+     $\mathrm{FP}+\Upsilon$.
+   - Theorem 5(3) is about non-uniform majority circuits and $\mathrm{FPC}+\Upsilon$.
+   - The case Theorem 5(3) needs is stated only in the paragraph before the lemma.
+   - Evidence: the text and the page image, confirmed in the audit, (3).
+2. **Anderson–Dawar, Definition 5 and Proposition 1** (pp. 528, 537).
+   - A six-gate circuit that is rigid in the printed sense has two automorphisms induced by
+     the identity (computed: `checks/audit_Z-02_independent.py`, Part D).
+   - The proofs use v1 Definition 8 (equal label, output marking and children), which the
+     entry adopts.
+3. **Dawar–Wilsenach, Theorem 14** (v3 p. 15).
+   - "Bounded by $\binom nk$", read as "$\le$", fails at equality.
+   - Witnesses: $n=12$, $k=3$ (`checks/Z-02_dw20_matchings.py`, Part B). The audit adds
+     $n=9$, $k=1$ (`checks/audit_Z-02_independent.py`, Part B).
+   - The cited source's arXiv text has "$<$". Theorems 15–18 are unaffected.
+4. **Dawar–Wilsenach, Theorem 10** (v3 pp. 10–11).
+   - The circuit built is square symmetric. The transposition does not extend to an
+     automorphism for $n\ge3$ (computed: `checks/audit_Z-02_independent.py`, Part C2).
+   - The uses in B-006 need only square symmetry.
+
+A fifth point is a version difference, not a slip in the journal text. Anderson–Dawar v1
+says that any $\sigma$ fixing $Q_i$ fixes $\sigma_ih_i$. That is not true for every $\sigma$.
+The use made of it holds, and the journal rewrites the step (derived; the audit checked it by
+hand).
+
+## Other findings (derived or computed)
+
+- **The weakest step of B-006** is step 3 for growing support. Anderson–Dawar state the
+  translation only for constant support, by a sketch. Atserias–Dawar–Ochremiak 2019, Thm 1,
+  is stated for circuit size up to $2^{n^{1-\epsilon}}$; Dawar–Wilsenach (p. 14) say its
+  proof extends to orbit size. Even so it does not reach all orbit sizes $2^{o(n)}$.
+- **§7.2 counts.** Gadget counts 4 and 2, Lemma 22, the uniform counts, Lemma 26 and the
+  difference $2^{3m+1}$ all check on $K_4$, $K_{3,3}$, the prism and the Petersen graph
+  (`checks/Z-02_dw20_matchings.py`). The audit adds the cube $Q_3$ by independent code.
 
 ## A third bridge
 

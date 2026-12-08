@@ -1,0 +1,17 @@
+== audit 2: identifier of the Find-Golovnev-Hirsch-Kulikov source used to confirm the Li-Yang slip ==
+doi.org content negotiation, 10.1007/s00037-023-00246-9:
+ title: Improving $$3N$$ Circuit Complexity Lower Bounds
+ first author: Find
+ year: 2023
+ container: computational complexity
+ECCC TR15-166 revision 2, page 1 (local copy in the audit scratchpad, fetched from https://eccc.weizmann.ac.il/report/2015/166/revision/2/download):
+ Electronic Colloquium on Computational Complexity, Revision 2 of Report No. 166 (2015)
+ 
+ Improving 3n Circuit Complexity Lower Bounds
+ ∗ †
+ Magnus Gausdal Find Alexander Golovnev Edward A. Hirsch
+ Alexander S. Kulikov‡
+ August 16, 2022
+ Abstract
+sha256:
+9393c685b07682dc01ae0888450ed4475b774ea9e0e2b8d491cecf4a29ee0404

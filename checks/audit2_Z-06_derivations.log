@@ -1,0 +1,26 @@
+== A1. coefficients ==
+  5d/2 (Cor 3.8; Find et al. Lemma 3.2.1): bound = 31/10 n + (-261/10) d + (-128/5)  = 3.1 n -26.1 d -25.6
+  d (Thm 3.9 as printed): bound = 31/10 n + (-129/5) d + (-128/5)  = 3.1 n -25.8 d -25.6
+OK   bound positive for large n iff d < (31/261) n, i.e. about n/8.42
+OK   bound exceeds 3n for large n iff d < n/261
+OK   at d = n/300 the coefficient of n is 3.013
+== A2. Proposition 2.3 / Find et al. Lemma 3.1.2 on random rdq-sources ==
+OK   300 random rdq-sources: the construction gives an affine subspace of dimension r-q >= r/2 inside the source
+== A3. inner product, consistency ==
+OK   IP_4: largest affine subspace on which IP is constant has dimension 2 = n/2
+OK   IP_6: largest affine subspace on which IP is constant has dimension 3 = n/2
+OK   IP_n (size 1.5n-1): the d-form never demands a constant subspace beyond n/2, n <= 20000
+== B1-B3. gadgets ==
+OK   MAJ_3 is weakly 1-stable
+OK   MAJ_5 is weakly 2-stable
+OK   a random 1-stable gadget on 5 inputs found after 415 samples
+OK   it is weakly 1-stable (Golovnev et al.: m-stable implies weakly m-stable)
+OK   MAJ_3, n=2 blocks: h o g constant on a coordinate subspace of dimension nm = 2 of F_2^6
+OK   MAJ_3, n=3 blocks: h o g constant on a coordinate subspace of dimension nm = 3 of F_2^9
+OK   MAJ_5, n=2 blocks: h o g constant on a coordinate subspace of dimension nm = 4 of F_2^10
+OK   MAJ_5, n=3 blocks: h o g constant on a coordinate subspace of dimension nm = 6 of F_2^15
+OK   random 1-stable g5, n=2 blocks: h o g constant on a coordinate subspace of dimension nm = 2 of F_2^10
+OK   random 1-stable g5, n=3 blocks: h o g constant on a coordinate subspace of dimension nm = 3 of F_2^15
+== B4. restrictions to rdq-sources (derived in audit 2) ==
+OK   B4: 113 random instances: phi(W') is an affine subspace of F_2^N of dimension >= rm/(2k) on which f is constant
+ALL CHECKS PASSED

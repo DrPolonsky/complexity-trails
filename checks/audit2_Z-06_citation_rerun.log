@@ -1,0 +1,54 @@
+== DOIs (Crossref) ==
+OK  10.1145/3519935.3519976 | 3.1 n − o ( n ) circuit lower bounds for explicit functions | Li | 2022 | Proceedings of the 54th Annual ACM SIGACT Symposium on Theory of Computing
+OK  10.1016/S0019-9958(82)90382-5 | Circuit-size lower bounds and non-reducibility to sparse sets | Kannan | 1982 | Information and Control
+OK  10.1145/800141.804678 | Some connections between nonuniform and uniform complexity classes | Karp | 1980 | Proceedings of the twelfth annual ACM symposium on Theory of computing  - STOC '80
+OK  10.1016/S0022-0000(02)00024-7 | In search of an easy witness: exponential time vs. probabilistic polynomial time | Impagliazzo | 2002 | Journal of Computer and System Sciences
+OK  10.1145/2559903 | Nonuniform ACC Circuit Lower Bounds | Williams | 2014 | Journal of the ACM
+OK  10.1007/s00037-008-0248-y | Time-Space Tradeoffs for Counting NP Solutions Modulo Integers | Williams | 2008 | computational complexity
+OK  10.1007/s00037-015-0104-9 | Limits on Alternation Trading Proofs for Time-Space Lower Bounds | Buss | 2015 | computational complexity
+OK  10.1145/375827.375835 | Short proofs are narrow-resolution made simple | Ben-Sasson | 2001 | Journal of the ACM
+OK  10.1145/7531.8928 | Hard examples for resolution | Urquhart | 1987 | Journal of the ACM
+OK  10.1073/pnas.2108492118 | The overlap gap property: A topological barrier to optimizing over random structures | Gamarnik | 2021 | Proceedings of the National Academy of Sciences
+OK  10.1145/3564246.3585144 | Unprovability of Strong Complexity Lower Bounds in Bounded Arithmetic | Li | 2023 | Proceedings of the 55th Annual ACM Symposium on Theory of Computing
+OK  10.1109/FOCS52979.2021.00079 | Amortized Circuit Complexity, Formal Complexity Measures, and Catalytic Algorithms | Robere | 2022 | 2021 IEEE 62nd Annual Symposium on Foundations of Computer Science (FOCS)
+OK  10.1109/FOCS52979.2021.00038 | The Algorithmic Phase Transition of Random k-SAT for Low Degree Polynomials | Bresler | 2022 | 2021 IEEE 62nd Annual Symposium on Foundations of Computer Science (FOCS)
+OK  10.1145/3188745.3188910 | Circuit lower bounds for nondeterministic quasi-polytime: an easy witness lemma for NP and NQP | Murray | 2018 | Proceedings of the 50th Annual ACM SIGACT Symposium on Theory of Computing
+OK  10.1137/18M1195887 | Circuit Lower Bounds for Nondeterministic Quasi-polytime from a New Easy Witness Lemma | Murray | 2020 | SIAM Journal on Computing
+OK  10.23638/LMCS-13(1:4)2017 | Unprovability of circuit upper bounds in Cook's theory PV | Krajicek | 2017 | Logical Methods in Computer Science
+OK  10.1016/j.jcss.2018.04.005 | On the limits of gate elimination | Golovnev | 2018 | Journal of Computer and System Sciences
+OK  10.1109/FOCS.2016.19 | A Better-Than-3n Lower Bound for the Circuit Complexity of an Explicit Function | Find | 2016 | 2016 IEEE 57th Annual Symposium on Foundations of Computer Science (FOCS)
+== DOIs (DataCite) ==
+OK  10.4230/LIPIcs.MFCS.2016.46 | On the Limits of Gate Elimination | Golovnev | 2016 | Schloss Dagstuhl – Leibniz-Zentrum für Informatik
+OK  10.5169/seals-52237 | TURING MACHINES THAT TAKE ADVICE | Karp, Richard M. | 1982 | Fondation L'Enseignement Mathématique
+== arXiv ==
+OK  arXiv:2109.14409 | The Overlap Gap Property: a Geometric Barrier to Optimizing over Random Structures | David Gamarnik | 2021
+OK  arXiv:2106.02129 | The Algorithmic Phase Transition of Random $k$-SAT for Low Degree Polynomials | Guy Bresler | 2021
+OK  arXiv:2004.12063 | Hardness of Random Optimization Problems for Boolean Circuits, Low-Degree Polynomials, and Langevin Dynamics | David Gamarnik | 2020
+OK  arXiv:1605.00263 | Unprovability of circuit upper bounds in Cook's theory PV | Jan Krajicek | 2016
+OK  arXiv:2305.15235 | Unprovability of Strong Complexity Lower Bounds in Bounded Arithmetic | Jiatu Li | 2023
+OK  arXiv:1001.0746 | Alternation-Trading Proofs, Linear Programming, and Lower Bounds | Ryan Williams | 2010
+OK  arXiv:2404.17775 | Limits of Sequential Local Algorithms on the Random $k$-XORSAT Problem | Kingsley Yung | 2024
+== Crossref bibliographic queries (top 3; for finding DOIs, not for matching) ==
+  [Robere Zuiddam Amortized circuit complex] 10.1109/focs52979.2021.00079 | Amortized Circuit Complexity, Formal Complexity Measures, and Catalytic Algorithms | Robere | 2022 | 2021 IEEE 62nd Annual Symposium on Foundations of Computer Science (FOCS)
+  [Robere Zuiddam Amortized circuit complex] 10.1007/978-1-4612-0289-9_8 | Circuit Complexity | Straubing | 1994 | Finite Automata, Formal Logic, and Circuit Complexity
+  [Robere Zuiddam Amortized circuit complex] 10.1007/978-1-4612-0289-9_9 | Regular Languages and Circuit Complexity | Straubing | 1994 | Finite Automata, Formal Logic, and Circuit Complexity
+  [Bresler Huang algorithmic phase transiti] 10.1109/focs52979.2021.00038 | The Algorithmic Phase Transition of Random k-SAT for Low Degree Polynomials | Bresler | 2022 | 2021 IEEE 62nd Annual Symposium on Foundations of Computer Science (FOCS)
+  [Bresler Huang algorithmic phase transiti] 10.1002/rsa.21279 | Detection of Dense Subhypergraphs by Low‐Degree Polynomials | Dhawan | 2025 | Random Structures &amp; Algorithms
+  [Bresler Huang algorithmic phase transiti] 10.1002/rsa.10028 | The phase transition in random horn satisfiability and its algorithmic implications | Istrate | 2002 | Random Structures &amp; Algorithms
+  [Murray Williams circuit lower bounds non] 10.1145/3188745.3188910 | Circuit lower bounds for nondeterministic quasi-polytime: an easy witness lemma for NP and NQP | Murray | 2018 | Proceedings of the 50th Annual ACM SIGACT Symposium on Theory of Computing
+  [Murray Williams circuit lower bounds non] 10.1137/18m1195887 | Circuit Lower Bounds for Nondeterministic Quasi-polytime from a New Easy Witness Lemma | Murray | 2020 | SIAM Journal on Computing
+  [Murray Williams circuit lower bounds non] 10.1109/ccc.2012.32 | Nondeterministic Circuit Lower Bounds from Mildly De-randomizing Arthur-Merlin Games | Aydinlioglu | 2012 | 2012 IEEE 27th Conference on Computational Complexity
+  [Krajicek Oliveira unprovability of circu] 10.23638/lmcs-13(1:4)2017 | Unprovability of circuit upper bounds in Cook's theory PV | Krajicek | 2017 | Logical Methods in Computer Science
+  [Krajicek Oliveira unprovability of circu] 10.23638/lmcs-16(2:12)2020 | Consistency of circuit lower bounds with bounded theories | Bydzovsky | 2020 | Logical Methods in Computer Science
+  [Krajicek Oliveira unprovability of circu] 10.46298/lmcs-21(3:26)2025 | On the Unprovability of Circuit Size Bounds in Intuitionistic $\mathsf{S}^1_2$ | Chen | 2025 | Logical Methods in Computer Science
+  [Find Golovnev Hirsch Kulikov better-than] 10.1109/focs.2016.19 | A Better-Than-3n Lower Bound for the Circuit Complexity of an Explicit Function | Find | 2016 | 2016 IEEE 57th Annual Symposium on Foundations of Computer Science (FOCS)
+  [Find Golovnev Hirsch Kulikov better-than] 10.1007/s00037-023-00246-9 | Improving $$3N$$ Circuit Complexity Lower Bounds | Find | 2023 | computational complexity
+  [Find Golovnev Hirsch Kulikov better-than] 10.1007/978-3-642-22993-0_25 | An Elementary Proof of a 3n − o(n) Lower Bound on the Circuit Complexity of Affine Dispersers | Demenkov | 2011 | Lecture Notes in Computer Science Mathematical Foundations of Computer Science 2011
+  [Golovnev Hirsch Knop Kulikov on the limi] 10.1016/j.jcss.2018.04.005 | On the limits of gate elimination | Golovnev | 2018 | Journal of Computer and System Sciences
+  [Golovnev Hirsch Knop Kulikov on the limi] 10.1016/j.tcs.2017.11.008 | Gate elimination: Circuit size lower bounds and #SAT upper bounds | Golovnev | 2018 | Theoretical Computer Science
+  [Golovnev Hirsch Knop Kulikov on the limi] 10.1145/2840728.2840755 | Weighted Gate Elimination | Golovnev | 2016 | Proceedings of the 2016 ACM Conference on Innovations in Theoretical Computer Science
+  [Karp Lipton Turing machines that take ad] 10.1145/321406.321410 | Some Bounds on the Storage Requirements of Sequential Machines and Turing Machines | Karp | 1967 | Journal of the ACM
+  [Karp Lipton Turing machines that take ad] 10.1007/978-3-642-41422-0_53 | Patrick Fischer: Programming Turing Machines | Lipton | 2013 | People, Problems, and Proofs
+  [Karp Lipton Turing machines that take ad] 10.1016/j.tcs.2011.05.018 | Improved simulation of nondeterministic Turing machines | Kalyanasundaram | 2012 | Theoretical Computer Science
+ALL DOI/arXiv OK
+exit=0

@@ -18,13 +18,13 @@ ECCC TR07-036 and of the Buss–Williams journal preprint.
 | Known upper bound | Not recorded |
 | Status in the literature | Proved in print |
 | Status in the project | sourced (statements read; the appendix induction not read) |
-| Oracle test | Not determined in the sources read |
+| Oracle test | *Revised in run 2 (audit defect 8).* Reading: relativization in the standard sense, machines with access to an oracle $A$ (time and space as before, queries on a query tape). Lemma (Theorem 6.1, Theorem 11.1): not determined; no source read discusses it, and whether the query tape fits the space bound $n^{o(1)}$ is the point that would need checking. Obstruction (the $\Sigma_2$ hierarchy, Theorem 7.1): not determined in a source read |
 | Natural-proofs test | Not applicable, because the codes are uniform machines and the structure class is not a property of a truth table |
 | Unique-witness test | (a) SAT instances have any number of witnesses. (b) The obstruction is a diagonalization over the whole language. (c) Not determined. Theorem 1.2 covers MOD$_p$-SAT for all primes but at most one, via parsimonious reductions (p. 3); a unique-SAT form was not read |
 | Cost-sensitivity test | $b(n)=n^c$, $c<2\cos(\pi/7)\approx1.8019$, space $n^{o(1)}$. Not a no-go |
-| Reach | Buss–Williams **Theorem 1.1** (p. 4): the inference rules R0–R2, which formalize all known alternation-trading proofs of this type, derive a contradiction only for $c<2\cos(\pi/7)$; Theorem 5.5 (p. 31): a refutation exists iff $c<2\cos(\pi/7)$. The method stops there for space $n^{o(1)}$ |
+| Reach | Buss–Williams **Theorem 1.1** (p. 5): the inference rules R0–R2, which formalize all known alternation-trading proofs of this type, derive a contradiction only for $c<2\cos(\pi/7)$; Theorem 5.5 (p. 31): a refutation exists iff $c<2\cos(\pi/7)$. The method stops there for space $n^{o(1)}$ |
 | Codes for the synthesis | Structure: speedup by alternation. Obstruction: diagonalization (hierarchy). Cluster: indirect diagonalization |
 | Lean statement | Not attempted |
 | Unverified steps | The induction in the appendix of TR07-036. Theorem 7.1's proof. The journal numbering of Williams 2008. Theorems 3.25, 5.5 of Buss–Williams: statements located, proofs not read |
-| Sources | `sources/pdf/Williams-2007-time-space-tradeoffs-counting-NP-modulo-integers-ECCC-TR07-036.pdf` (sections). Buss, Williams, Comput. Complexity 24 (2015) 533–600, doi 10.1007/s00037-015-0104-9 (resolved); journal preprint from Buss' page, `sources/pdf/Buss-Williams-2015-limits-alternation-trading-proofs-journal-preprint-Buss-page.pdf` (pp. 1–5). Williams, *Alternation-trading proofs, linear programming, and lower bounds*, arXiv 1001.0746 (resolved), saved, not read |
-| Entered by, audited by | Entered `ledger/2026-12-07-Z-06-scout-1.md`; not audited |
+| Sources | `sources/pdf/Williams-2007-time-space-tradeoffs-counting-NP-modulo-integers-ECCC-TR07-036.pdf` (sections). Buss, Williams, Comput. Complexity 24 (2015) 533–600, doi 10.1007/s00037-015-0104-9 (resolved); journal preprint from Buss' page, `sources/pdf/Buss-Williams-2015-limits-alternation-trading-proofs-journal-preprint-Buss-page.pdf` (pp. 1–5; Theorem 1.1 on p. 5). Williams, *Alternation-trading proofs, linear programming, and lower bounds*, arXiv 1001.0746 (resolved), saved, not read |
+| Entered by, audited by | Entered `ledger/2026-12-07-Z-06-scout-1.md`; audit `ledger/2026-12-07-Z-06-auditor-1.md` (defects 8, 11); revised `ledger/2026-12-07-Z-06-scout-2.md`; not audited since |
