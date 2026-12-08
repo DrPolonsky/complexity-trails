@@ -1,0 +1,52 @@
+Audit A-11: worked example n=3, diagrams, small-n lemmas, bounds
+PASS n=3: 24 edge atoms, 32 gadget vertices, N=56 = 2^n(n+2^(n-1))
+PASS n=3: 27 subcubes
+PASS n=3: 27 blocks (distinct edge sets) = n 3^(n-1)
+PASS Diagram 1: f00={000,001}, f10={100,101}, f01={010,011}, f11={110,111}
+PASS Diagram 1: 001-101 is direction 1, 001-011 direction 2
+PASS C={000,100}: vertices
+PASS E_2(C) = {{000,010},{100,110}}
+PASS E_3(C) = {f00, f10}
+PASS L = E_3(bottom) = E_3(top) = {f00,f10,f01,f11}
+PASS L is the cut of the split of Q_3 along 3
+PASS Pt(E_3(C)) = {P+, P-} (labelling recursion)
+PASS Pt(E_3(C)) = {P+, P-} (Proposition C, no labelling)
+PASS flip of f00 alone swaps P+ and P-
+PASS flip of f00 and f10 fixes each
+PASS shared block of the split of C along 1 is the edge h={000,100}
+PASS leaf at v in C: the four 3-sets {h^b1, g_v^b2, f_v^b3}, b1+b2+b3=t(v), all 256 charges
+PASS f00^c ._1 f10^c' is P+ iff c=c'
+PASS Diagram 2: halves along 1 are {f00,f01} | {f10,f11}
+PASS Diagram 2: halves along 2 are {f00,f10} | {f01,f11}
+PASS Diagram 2: point of {f00,f01} of value 0
+PASS Diagram 2: point of {f00,f01} of value 1
+PASS Q(x_1 of value p, along 2) = Q(x_2 of value p, along 1) = the 8 transversals of value p
+PASS x_1 and x_2 glued iff same value
+PASS entry of C={000,100}: {{q2,q3}: val q2 + val q3 = t(000)+t(100)}, two tuples, 256 charges
+PASS Diagram 3: bottom/top entries {{p}}, {{p'}}; nu_V = {{}} iff p=p' iff even; 256 charges
+PASS Lemma B and |nu_C| = 2^(k-1), every subcube, 256 charges
+PASS reference A-04_hypercube_dp.py: same points for every block at n=3
+PASS reference A-04_hypercube_dp.py: same entries for every subcube, all 256 charges
+PASS n=3: Lemma A (A1) exactly two points, equal iff parity, no common element
+PASS n=3: Lemma A (A2) support of every point is the block
+PASS n=3: Lemma A (A3) x_i depends on parity only; pairs one point per half; x_i != x_i'
+PASS n=3: Lemma F (the face does not matter)
+PASS n=3: Proposition C, P(beta) = Pt(beta) for all 54 block-face pairs
+PASS n=4: Lemma A (A1) exactly two points, equal iff parity, no common element
+PASS n=4: Lemma A (A2) support of every point is the block
+PASS n=4: Lemma A (A3) x_i depends on parity only; pairs one point per half; x_i != x_i'
+PASS n=4: Lemma F (the face does not matter)
+PASS n=4: Proposition C, P(beta) = Pt(beta) for all 216 block-face pairs
+PASS T(3)=31, Pago T(3)+1=32
+PASS T <= N and T+1 <= N for 3 <= n <= 200
+PASS 20 n^2 5^n <= 20 N^2 for 3 <= n <= 400 (exact integers)
+PASS n=3: 20 n^2 5^n = 22500, 20 N^2 = 62720
+PASS 4n^2 <= 3.2^n for n >= 4 (n<=400) and N^2 >= 16^n/4
+PASS log_4 3 <= 0.80 and log_4 5 < 1.17
+PASS N >= 2^(2n-1) and c^n <= (2N)^(log_4 c) for c=3,5, n=1..300
+PASS 3^n subcubes, n 3^(n-1) blocks, 2 n 3^(n-1) points, (5^n-4^n-1)/2 non-leaf tuples, n=2..8
+PASS |Aut| at n=3 = 2^(|E|-|V|+1) * 2^n n! = 1536
+PASS per-block row (6n-2) n 3^(n-1) <= 4 n^2 3^n
+PASS Prop 3.1 at d=2: orbit bound 2 ; d=3: 8
+PASS A-07 §5.2: 16 rows each <= n^2 5^n, per-block row <= 4n^2 3^n, total <= 20 n^2 5^n (n=3..199)
+ALL CHECKS PASSED
