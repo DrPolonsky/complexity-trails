@@ -1,0 +1,99 @@
+# Lessons for the next chair
+
+Written by the chair on 8 Dec 2026, at the owner's request, after blocks 1 to 3
+(170 runs). Each lesson names what went wrong or right, and what to do. They are the
+chair's reading of the record; the record itself is `BOARD.md` and `ledger/`.
+
+## 1. Usage
+
+- The chair cannot read the meter by itself. The usage watch does:
+  `tools/usage_watch.py`, wired in `.claude/settings.json`. Every prompt and tool call
+  carries a line "Usage at this prompt: … 5h NN% … 7d NN%". Read it before each wave of
+  dispatches.
+- Marks of the watch (set in `tools/usage_watch.py`): checkpoint at 70 percent of the five-hour
+  window, stop at 85; 80 and 95 for the week. At the checkpoint mark: dispatch nothing
+  further, let the runs in flight end, commit, merge, write the checkpoint. At the stop
+  mark: nothing is dispatched.
+- Before the watch existed, the window ran out twice in mid-wave (7 Dec, 16:35 and about
+  18:45). No work was lost, because every run ends with a hand-in and agents can be
+  resumed by their ID. But the checkpoint was late both times.
+- Measured shares on 7 Dec, from the owner's reading: auditors took about 36 percent of
+  the usage. That was well spent (lesson 3). Do not save on audits.
+- A wave of 8 to 12 agents at high effort uses roughly 25 to 40 percent of a five-hour
+  window. Plan at most two such waves per window, then checkpoint.
+- If the window does run out: agents stop where they are. After the reset, resume each
+  by its ID with one line ("continue; write the hand-in"). Do not start a fresh agent
+  for the same issue.
+
+## 2. Pace
+
+- The owner prefers slow, steady and correct to fast and messy. Said twice.
+- Three chair errors came from hurry. Each is in the record:
+  - A-07 was ruled "proved" while a cited lemma (the gluing) had no written proof. A
+    blind referee found it. The ruling was suspended, then restored after the lemma was
+    written and audited.
+  - A scout's corrections to `STATE.md` E9 were relayed to the owner before their
+    audit. The audit showed some were wrong.
+  - The count of audits and defects in a ruling was wrong twice.
+- Rules that follow:
+  - **A ruling lists every lemma it cites and the file and section where its proof is
+    written, with the audit that read it.** If one cell of that table is empty, there is
+    no ruling.
+  - **Nothing from an unaudited hand-in goes to the owner as a finding.** Say "handed
+    in, not audited" or wait.
+  - **Give no counts from memory.** Point to the list in the note, or count with a
+    command.
+  - **Read the clock** (`date`) before writing a time. Read the commit log before
+    writing what happened when.
+  - **Do not guess what a source says.** A guessed "shift by one" in Hella 1996 was
+    wrong. Send a scout.
+
+## 3. Audits
+
+- The audit discipline paid. Most first hand-ins of substance failed their first audit
+  on something real: overclaims on products and tori (A-09), a missing lemma (A-07), a
+  wrong table (Z-06), a sentence beyond the allowed wording (A-11).
+- What worked best:
+  - **A blind referee**: a third auditor with no sight of earlier audits, asked to
+    implement the claim independently (A-12). It found what three audits in sequence
+    had carried forward. Use one before any ruling of "proved" on a main result.
+  - **A fresh agent for each audit of substance.** Resume the same auditor only for a
+    diff read of its own listed defects.
+  - **Allowed wording.** For any sensitive sentence (on other people's claims, on
+    significance), have the auditor write the exact sentences that are allowed. Later
+    documents copy them verbatim, and a script checks the copy.
+  - **Scripts in `checks/`** for anything mechanical: verbatim copies, word scans for
+    rule 6 and rule 10, small-instance checks.
+- An agent given the chair's hypothesis tends to confirm it. Hand an auditor the note
+  and the sources, not the expected verdict.
+- Earlier hand-ins contain facts the chair missed. The September 2026 preprints were
+  recorded in A-08 §2.8 and only surfaced through a later audit. When a scout hands in,
+  read its "Follow-up" and "Not verified" sections first.
+
+## 4. Mechanics
+
+- **Worktrees.** One per team, `.wt/<team>` on branch `team/<team>`. Agents write there
+  and never run git. The chair commits with `git -C .wt/<team>`, merges into `main`
+  with `--no-ff`, and pushes. Two agents may share a worktree if they write different
+  files; say so in both briefs.
+- **Shell.** Begin every command with `cd <repository root> &&`. Quote every pathspec
+  that has a glob (zsh). Keep `git push` as its own command.
+- **Chair's files.** Edit `BOARD.md` by exact string replacement, one row at a time.
+- **PDFs.** `pdftotext` and `gh` are absent. Use Ghostscript: `txtwrite` for text,
+  `png16m` for a scanned page.
+- **Briefs.** A brief names: the issue, the worktree, the files to read, the one file to
+  write, the hand-in's name, what is already ruled out, and the house rules that agents
+  most often break (rule 6, rule 10, no git).
+- **Commit messages** start with the issue ID or "CHAIR:".
+
+## 5. Where the main results are
+
+- Proposition U: `notes/t/T-02-proposition-U.md`; ruling
+  `ledger/2026-12-07-T-02-chair-2.md`.
+- The hypercube theorem: `notes/a/A-11-hypercube-theorem.md` is the document for a
+  reader outside. Ruling `ledger/2026-12-07-A-07-chair-3.md`. Lean:
+  `lean/ComplexityTrails/CFI/Hypercube/`.
+- Findings about published texts: held in the repository. The owner decides what
+  leaves it. No expert is contacted without the owner's word.
+- Open todo kept by the owner: the "open half" wording of `CHARTER.md`. The proposed
+  text is in `notes/a/A-13-separation-preprint-against-the-scheme.md`, §7.
