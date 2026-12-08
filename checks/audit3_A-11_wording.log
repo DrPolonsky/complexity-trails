@@ -1,0 +1,24 @@
+**A-11 §3, allowed passage found verbatim in A-11: True (699 chars)
+**A-11 §8, allowed passage found verbatim in A-11: True (712 chars)
+**A-11 §11, question 9 allowed passage found verbatim in A-11: True (147 chars)
+
+Sentences of A-11 naming the preprints:
+  [OTHER]   - *Does Pago's withdrawn preprint arXiv 2107.03778 contain the idea?* It was read beyond the abstract (v1, pp.
+  [OTHER]   The preprint is withdrawn; its upper bound is not restated in the later works opened.
+  [OTHER]   **Two preprints of September 2026.** The following sentences are those allowed by the audit of A-13 (`ledger/2026-12-07-A-13-auditor-1.md`, item 5).
+  [OTHER]   > Two preprints of 23 and 24 September 2026, with OpenAI as organisational author (doi > 10.83295/w6f2-js7n and 10.83295/pybe-sguw), claim, respectively, that CPT with counting > does not capture polynomial time, and that CPT with
+  [OTHER]   **The September 2026 preprints and the scheme.** The sentence allowed by the audit of A-13 (item 5; A-13 was corrected after that audit and not audited again; state on 8 Dec 2026): > With box regions, the scheme does not run on th
+  [OTHER]   Whether > another family of regions keeps every rim at $O(\log N)$ is not decided here; if the first > preprint is correct, none does.
+  [OTHER]   The two texts do not conflict: they concern different > queries on different structures, and the preprints state nothing about the CFI query over > hypercubes.
+  [OTHER]   A-13: one audit, pass, with two major defects, corrected in a second run and not audited again; for box regions the scheme does not run on the preprints' witness structures (derived), and the two texts do not conflict.
+  [OTHER]   **Witnessed symmetric choice and the withdrawn preprint.** Do hypercubes satisfy the hypothesis of Lichter, Schweitzer, Corollary 64, in the presentation used?
+  [OTHER]   **The September 2026 preprints.** "Do you know of any assessment of the preprints doi 10.83295/w6f2-js7n and 10.83295/pybe-sguw, or of the Lean formalization announced for the first?" --- ## 12.
+  [OTHER]   The preprint sentences are those of the A-13 audit, item 5, with "With box regions" in §8.
+  [OTHER]   - Preprints of September 2026, doi 10.83295/w6f2-js7n and 10.83295/pybe-sguw (organisational author OpenAI): P1 pp.
+
+Rule 6 scan (whole words):
+  'unknown' line 257:   as a whole is unknown so far" (printed p. 54). No coding is given for unordered base
+  'has not been' line 191:   the sense of Def. 17, and why, has not been checked by any note of the repository. The
+Rule 10 scan (model names):
+  'OpenAI' line 276: > Two preprints of 23 and 24 September 2026, with OpenAI as organisational author (doi
+  'OpenAI' line 1165:   author OpenAI): P1 pp. 1–19, 24–26, 29, 32–34 and P2 pp. 1–11 in full text (A-13 audit).

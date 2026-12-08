@@ -1,0 +1,11 @@
+md5 A-07: 3ef58a261e82ebfb1b51cf56ec8132cc
+md5 A-11: cee3687ad772611f757d97b9efe79896
+appendix lines after the marker: 249  non-empty: 232
+appendix lines not found in order in A-07 §4: 0
+copied runs of A-07 §4 (line numbers in A-07):
+  A-07 l. 377-579: starts 'One rule. The dynamic functions are:' ends '    cut block.'
+  A-07 l. 590-629: starts '**Notation.**' ends '| $T$ | M14 | Output := $[\nu_V\ne\emptyset]$; Halt := $1$ |'
+non-empty A-07 §4 lines not copied: 317
+  not copied: A-07 l. 581-588: '**Lemmas 7 and 8: one induction on the step number** (rewritten after '
+  not copied: A-07 l. 631-962: '**Round timing.**'
+code block: A-07 127 lines; Appendix 127 lines; identical: True

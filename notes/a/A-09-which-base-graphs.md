@@ -3,6 +3,9 @@
 Builder note, 7 Dec 2026. **Third version.** It was reworked after
 `ledger/2026-12-07-A-09-auditor-1.md` (fail, D1 to D14; changes in §8) and after
 `ledger/2026-12-07-A-09-auditor-2.md` (pass with defects F1 to F7; changes in §9).
+The wording defects G1 to G3 of `ledger/2026-12-07-A-09-auditor-3.md` (pass) were
+corrected on 8 Dec 2026, and the status lines follow the chair's ruling on A-09; changes
+in §10.
 
 **Status.**
 - Everything is **derived**, except the lines marked **computed** (script
@@ -19,7 +22,8 @@ Builder note, 7 Dec 2026. **Third version.** It was reworked after
   - For $Q_n$, (D) is part of that ruling (A-07 §3, Lemmas 1–6).
 - For every other family, (D) is not checked.
 - The generalized lemmas that the theorem needs (A\*, G\*, C\*, B\*) are written out in
-  §2.2 in this version. They are not audited.
+  §2.2. They are proved: the chair's ruling on A-09 (`BOARD.md`, chair's notes, 7 Dec),
+  on the third audit.
 
 This note characterizes the scheme of A-04 and A-07. It makes no claim about the
 literature beyond what A-08 and H-01 record. A-04 and A-07 are cited by section and by
@@ -178,8 +182,8 @@ $Q_n$ a corrupted input may be accepted (`checks/audit_A-12_corrupt.log`, cited 
 Hypothesis 3 follows from 4. It is listed because it is necessary and testable.
 
 **What the proof rests on.**
-- §2.2: the generalized Lemmas A\*, G\*, C\* and B\*, written out in this version and not
-  audited.
+- §2.2: the generalized Lemmas A\*, G\*, C\* and B\*. Proved: the chair's ruling on A-09
+  (`BOARD.md`, chair's notes, 7 Dec), on the third audit.
 - A-07 §3 (Lemmas 1–3, with the named changes below).
 - The program description of A-07 §4 with named changes. Its generalized text is **not
   written**; see "What is not rechecked".
@@ -193,12 +197,12 @@ written once the named objects are replaced.
 | P2, Lemma 2 (pairs) | Holds with a named change. The third edge needs $\deg u\ge3$. The converse step needs $\deg u\ge4$, or $\deg u=3$ and no triangle; hence (G0). $K_4$ fails it: $\mathrm{adj}(12)=\mathrm{adj}(34)$ |
 | P3, Lemma 3 | Verbatim (minimum degree $\ge2$) |
 | P4–P7, Lemmas 4–6 | Replaced by hypothesis (D). Lemma 6 items 1–2: blocks are edge sets. Items 3–5: not needed. Item 6: (A0). Item 7: the definition of $\Sigma(\beta)$. Item 8: (A1) |
-| A-04 §3.2 Lemma A (one recursion with the definition of points) | §2.2 Lemma A\*: proved there, step by step, with the replacements listed |
+| A-04 §3.2 Lemma A (one recursion with the definition of points) | §2.2 Lemma A\*: a written proof there, step by step, with the replacements listed. Proved by the chair's ruling on A-09 (`BOARD.md`, chair's notes, 7 Dec) |
 | A-04 §3.2 Lemma F (independence of the face) | Not needed: in §2.2 the points are defined from the edge set of a block and $\Sigma(\beta)$, which depends on the edge set alone |
-| A-04 §3.2 quarter facts (Q), (Q'), (sp), Lemma G, Proposition C (the gluing) | §2.2 facts (R1)–(R3), (sp\*), Lemma G\* (3- and 4-piece refinements, transitive closure) and Proposition C\*: proved there. The closure is computed by squaring a stored relation, in $O(\log\lvert\Sigma(\beta)\rvert)$ steps. **Not written as program text** |
+| A-04 §3.2 quarter facts (Q), (Q'), (sp), Lemma G, Proposition C (the gluing) | §2.2 facts (R1)–(R3), (sp\*), Lemma G\* (3- and 4-piece refinements, transitive closure) and Proposition C\*: a written proof there. Proved by the chair's ruling on A-09 (`BOARD.md`, chair's notes, 7 Dec). The closure is computed by squaring a stored relation, in $O(\log\lvert\Sigma(\beta)\rvert)$ steps. **Not written as program text** |
 | A-07 §4 Fact S | §2.2 Lemma A\* items 4\* and 6: a split element determines its block (support) and its split (the supports of its pair elements) |
 | Entries and join | **Named change.** Components are named by their block (`pb`). The equality test runs on every cut block. Carried blocks are copied. Split blocks use `prod` |
-| A-04 §3.2 Lemma B | §2.2 Lemma B\*: several cut blocks, carried blocks; proved there |
+| A-04 §3.2 Lemma B | §2.2 Lemma B\*: several cut blocks, carried blocks; a written proof there. Proved by the chair's ruling on A-09 (`BOARD.md`, chair's notes, 7 Dec) |
 | Uses of TheUnique (A-07 §4) | Each row rests on (A0)–(A3) and Lemmas A\*, B\*, in place of A-07 Lemmas 5, 6. The row "sp in Q" becomes $\mathrm{sp}(h,\rho)$ of (sp\*), used only for commuting pairs |
 | Lemmas 7, 8 (schedule) | **Named change** (corrected, D6). Rounds are readiness rounds. A block is processed once all its half blocks have points; a region once all halves of all its splits have entries. These are the guards of A-07 §4 M13a and M14, with no size and no counting. The number of rounds is at most the height of the dependency order, so at most $\lvert\mathcal B\rvert$ and $\lvert\mathcal F\rvert$. **Not rechecked** |
 | A-07 §5.2 (active objects) | Replaced by (S). Per block with $s=\lvert\Sigma(\beta)\rvert$: $1+2s+4s+2+1$ objects. Gluing (added, D12): the stored relation on the $2s$ split elements, at most $(2s)^2$ pairs per value over $O(\log s)$ squaring steps, plus the refinement sets ($\le 2s^2$ sets of $\le 8$ points). Tuples: $\sum_C2^{\lvert\Pi(C)\rvert-1}\le\lvert\mathcal F\rvert N^c$. All polynomial by (S) |
@@ -222,7 +226,8 @@ $Q_n$.
 **Condition (R).** For every region $A$ of a system, the graph on $\Sigma(A)$ whose edges
 are the region-level commuting pairs is connected.
 
-**Product lemma (derived).** Let $G=G_1\,\square\cdots\square\,G_k$. Let each factor carry
+**Product lemma (proved: the chair's ruling on A-09, `BOARD.md`, chair's notes, 7 Dec).**
+Let $G=G_1\,\square\cdots\square\,G_k$. Let each factor carry
 a split system $(\lambda_i,\mathcal F_i,\Sigma_i)$ with (A0), (A1), (A2), (A4) and (R).
 Define the product system as follows:
 - regions: the products $\prod_iA_i$, $A_i\in\mathcal F_i$;
@@ -282,8 +287,8 @@ sparse system
 This satisfies (A0)–(A4) but not (R): the two splits of $V$ do not commute. In
 $P_4\square K_2$, the block of the four $K_2$-edges then fails (A4).
 
-**Factors for which the hypotheses are proved here** (derived; each has labels equal to
-the edges, so its blocks are single edges and its (A4) is vacuous):
+**Factors for which the hypotheses have a written proof here** (derived; each has labels
+equal to the edges, so its blocks are single edges and its (A4) is vacuous):
 - **$K_q$ with all nonempty subsets and all 2-partitions.** (A0)–(A2) hold. (R): any two
   2-partitions commute, because $h\cap r$ is empty (containment) or a part of a
   2-partition of $h$.
@@ -312,8 +317,8 @@ graphs.
   of isomorphic factors and act by factor automorphisms.
 - If every automorphism of $G$ is of that kind, (I) holds. I recall, without reading a
   source, that this is so when the factors are the prime factors of $G$.
-  - $K_q$, $P_m$ ($m\ge3$) and $C_m$ ($m\ne4$) are prime. This is proved by the reason
-    given: a Cartesian product of two connected graphs with at least two vertices each
+  - $K_q$, $P_m$ ($m\ge3$) and $C_m$ ($m\ne4$) are prime, with a written proof by the
+    reason given: a Cartesian product of two connected graphs with at least two vertices each
     has an induced 4-cycle, and these graphs have none (audit 2, E4). What remains
     recalled is only the structure of $\mathrm{Aut}$ of a product of primes.
   - $C_4=K_2\square K_2$ is not prime.
@@ -325,8 +330,10 @@ graphs.
 
 ### 2.2 The generalized lemmas, written out (after the second audit, F2)
 
-**Status.** Derived, not audited. This section states and proves the analogues of A-04
-§3.2 Lemma A, the quarter facts, Lemma G, Proposition C and Lemma B. It follows the
+**Status.** Proved: the chair's ruling on A-09 (`BOARD.md`, chair's notes, 7 Dec), on
+the third audit (`ledger/2026-12-07-A-09-auditor-3.md`, pass). This section states and
+proves the analogues of A-04 §3.2 Lemma A, the quarter facts, Lemma G, Proposition C and
+Lemma B. It follows the
 written proofs of A-04 §3.2 (revised version, audited and ruled in
 `ledger/2026-12-07-A-07-chair-3.md`) step by step. The table at the end says, for each
 step, which hypothesis here replaces which property of the hypercube. **As far as I can
@@ -350,6 +357,11 @@ Four facts are used throughout.
   from $\beta$ and $\Sigma$ is a function of the edge set.
 - **(H4) Well-foundedness.** Every block with at least two edges has a split (A3), and
   each half has fewer edges.
+
+**What Lemma G\* uses.** Besides the points of Lemma A\* and the facts (H1) and (H3),
+Lemma G\* itself uses only (H2), (H4), the commuting of the pair compared, and (A4). This
+is the third audit's reading (`ledger/2026-12-07-A-09-auditor-3.md`, E1 and E2). Its
+examples that break one hypothesis test it.
 
 **Labellings and values.** These are as in A-04 §3.2, "Blocks and labellings".
 - A labelling $\ell$ of $\beta$ picks $\ell(e)\in\{e^0,e^1\}$ for each edge.
@@ -615,14 +627,16 @@ $\nu_V=\emptyset$ otherwise.
   - For a split block, choose any $a_\beta\in\mathrm{Pt}(\beta^0)$. Let $b_\beta$ be the
     unique point of $\beta^1$ with $\mathrm{prod}(\beta,a_\beta,b_\beta)=q_\beta$:
     $M^\sigma_v$ has exactly one pair through $a_\beta$.
+  - For a block $\beta$ carried on side $a$, the tuple of side $a$ takes $q_\beta$ at $\beta$.
   - $K\ne\emptyset$, since the cut is nonempty (A0). Choose the cut points $p_L$ so that
     the $C^0$-tuple has value $\sum_{C^0}t$: fix all but one, then the last.
   - Then the two tuple values add to $\sum_\beta\mathrm{val}(q_\beta)=\sum_Ct$. So the
     $C^1$-tuple has value $\sum_{C^1}t$.
   - By induction both tuples lie in the entries of the halves.
-- **$C=V$.** $\Pi(V)=\emptyset$, since $G$ is connected. $\nu_{C^a}$ is the set of tuples
-  over $K$ of value $\sum_{C^a}t$. A common tuple exists iff
-  $\sum_{C^0}t=\sum_{C^1}t$, that is, iff $\sum_Vt=0$.
+- **$C=V$.** $\Pi(V)=\emptyset$, since $\delta(V)=\emptyset$ for every $G$.
+  Connectedness is not used here. It matters elsewhere: the CFI query is the total
+  parity. $\nu_{C^a}$ is the set of tuples over $K$ of value $\sum_{C^a}t$. A common
+  tuple exists iff $\sum_{C^0}t=\sum_{C^1}t$, that is, iff $\sum_Vt=0$.
 - **TheUnique.** The right-hand side does not depend on $s$, so TheUnique succeeds.
   $\square$
 
@@ -664,7 +678,11 @@ rechecked").
 - The second audit's random search ran 13109 products with 0 gluing failures, and
   exercised 151033 commuting pairs with 3-piece refinements
   (`checks/audit2_A-09_product_search.log`).
-- No script checks (g1) and (g2) clause by clause. A follow-up is proposed.
+- The third audit's script `checks/audit3_A-09_gluing_clauses.py` checks (g1) clause by
+  clause and (g2), for every ordered pair of distinct splits of every block, on thirteen
+  examples that satisfy the hypotheses. (g1) and (g2) hold on all 15272 commuting pairs
+  and fail on all 1590 non-commuting ones (`ledger/2026-12-07-A-09-auditor-3.md`, E2).
+  It covers small instances only.
 
 ## 3. A necessary condition from symmetry
 
@@ -909,13 +927,15 @@ parities (audit T5; corrected, D13). Small cases decide nothing asymptotic (`STA
 ## 7. Not verified
 
 - Theorem A-09 is derived and **conditional on (D)**. It is a promise result.
-- **The generalized lemmas of §2.2** are written out and proved in this version, but not
-  audited: Lemma A\*, the refinement facts (R1)–(R3) and (sp\*), Lemma G\*,
-  Proposition C\* and Lemma B\*.
+- **The generalized lemmas of §2.2** have a written proof in this version: Lemma A\*,
+  the refinement facts (R1)–(R3) and (sp\*), Lemma G\*, Proposition C\* and Lemma B\*.
+  The board has them proved: the chair's ruling on A-09 (`BOARD.md`, chair's notes,
+  7 Dec), on the third audit (`ledger/2026-12-07-A-09-auditor-3.md`, pass).
   - They follow A-04 §3.2 step by step, as ruled in `ledger/2026-12-07-A-07-chair-3.md`.
-  - No script checks (g1) and (g2) clause by clause. The computed evidence (two classes
-    per block on every instance; the second audit's search with 151033 commuting 3-piece
-    pairs) is indirect.
+  - The third audit's script `checks/audit3_A-09_gluing_clauses.py` checks (g1) clause
+    by clause and (g2) on thirteen examples. They hold on all 15272 commuting pairs and
+    fail on all 1590 non-commuting ones (`ledger/2026-12-07-A-09-auditor-3.md`, E2). It
+    covers small instances only.
 - Not rechecked:
   - the program text with the commuting test, the transitive-closure gluing, carried
     blocks, several cut blocks and the readiness schedule. A-07's text has none of these,
@@ -931,12 +951,14 @@ parities (audit T5; corrected, D13). Small cases decide nothing asymptotic (`STA
   - the Johnson (A0)–(A2) argument. (A4) for slices is not argued for general $n$.
 - Audited once (second audit, pass with F1–F7) and unchanged in substance: the product
   lemma with (R); (R) for $K_q$, $P_m$, $C_m$; the $K_m$ argument; the $K_{m,m}$ sketch;
-  the $J(n,2)$ statement.
+  the $J(n,2)$ statement. Of these, the product lemma is proved: the chair's ruling on
+  A-09 (`BOARD.md`, chair's notes, 7 Dec). The others have no ruling.
 - Recalled, not read in a source:
   - primitivity of $\mathrm{Sym}_m$ on 2-sets;
   - that the automorphisms of a product of prime factors are generated by factor
     automorphisms and permutations of isomorphic factors.
-- The primality of $K_q$, $P_m$, $C_m$ ($m\ne4$) is proved by the induced-4-cycle reason.
+- The primality of $K_q$, $P_m$, $C_m$ ($m\ne4$) stands with a written proof, by the
+  induced-4-cycle reason. No ruling names it.
 - The remark on fixed dimension (§4) is not an argument.
 - Coverage remarks rest on A-08's reading of PSS, Schalthöfer and Pakusa. No source was
   read in this run.
@@ -981,3 +1003,18 @@ edited. The script and its log were not changed or rerun in this run.
 | F6 (Johnson row) | Moved from the "base-level" table to "Computed only". (A0)–(A2) argued for every $n,k$; (S) argued for $k=\Theta(n)$; (A4) and (I) computed on $J(5,2)$ and $J(6,3)$ only (audit). $J(5,2)$ now sits with the fixed-$k$ row |
 | F7 (citations) | §1 U5 cites A-04 Lemma F; U7 cites the one-recursion definition with Lemma A; U8 cites the quarter facts, Lemma G and Proposition C. The §2 proof table cites the revised names. Conventions: A-04's Lemma A clauses are written A-04 Lemma A(1)–(4), so that they do not clash with the axioms (A0)–(A4) |
 | Also | §2.1: primality of $K_q$, $P_m$, $C_m$ is now called proved (by the induced-4-cycle reason), as the second audit observed. §7 rewritten |
+
+## 10. Wording after the third audit
+
+Audit: `ledger/2026-12-07-A-09-auditor-3.md` (pass; minor G1 to G3). Ruling: the chair's
+ruling on A-09 (`BOARD.md`, chair's notes, 7 Dec). No mathematics was changed. The status
+lines now follow that ruling, in the scope the chair set on 8 Dec. A-04, A-07, A-11, the
+scripts and the logs were not edited.
+
+| Defect | Change |
+| --- | --- |
+| G1 (carried blocks in surjectivity) | §2.2 Lemma B\*, "Surjectivity, $C\ne V$": one sentence. The tuple of side $a$ takes $q_\beta$ at each block carried on side $a$ |
+| G2 ($\Pi(V)=\emptyset$) | §2.2 Lemma B\*, "$C=V$": $\delta(V)=\emptyset$ for every $G$. Connectedness is not used there; it matters for the CFI query |
+| G3 ("proved") | §2 proof table, rows Lemma A, quarter facts and Lemma B, and §7: the written proof is named, and the status is the board's (proved, by the ruling on A-09). §2.1, the factors: "have a written proof", since no ruling names them |
+| Also | §2.2 Setting: a paragraph on what Lemma G\* uses, as the audit suggested |
+| Status sync (chair's scope, 8 Dec) | Head, §2 "What the proof rests on", §2.2 "Status": the lemmas of §2.2 are proved by the ruling on A-09. §2.1: the product lemma is proved by that ruling. §2.2 "Evidence" and §7: the third audit's `checks/audit3_A-09_gluing_clauses.py` named where it checks (g1), (g2). §7: the product lemma's ruling added to the "audited once" line. §2.1 and §7: primality "with a written proof", since no ruling names it. §7, Cayley and Johnson: unchanged |
