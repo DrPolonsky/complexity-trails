@@ -76,9 +76,11 @@ lean/
       Hypercube/                   L-06: the scheme of note A-04 over Q_n (ComplexityTrails.CFI.Hypercube)
         Cube.lean                    Q_n, edges, directions, subcubes, halves, blocks, charges, cube automorphisms
         Objects.lean                 atoms, the input, flips, lifts; the graded sets PointTy; TheUnique
+        Aut.lean                     L-07: Aut(Q_n) is the cube automorphisms; the automorphisms of the input (n >= 3)
         Points.lean                  the point objects of a block; Lemma A; the facts the join uses
         Entries.lean                 the join, the entries, the read-out; Lemma B; the Theorem; invariance
         Sizes.lean                   the counts of the note that concern the objects
+        InputGraph.lean              L-08: the bare input graph G^t; its automorphisms (n >= 3); invariance of the table
     Contexts/                    L2, contexts and solution sets (ComplexityTrails.Contexts)
       Context.lean                 contexts and their maps
       SolutionFunctor.lean         the solution functor

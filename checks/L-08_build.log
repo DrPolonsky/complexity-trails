@@ -1,0 +1,124 @@
+ℹ [3054/3080] Built ComplexityTrails.Bridge.Code (1.2s)
+info: ComplexityTrails/Bridge/Code.lean:106:0: 'ComplexityTrails.Bridge.CodeClass.mem_image_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3056/3080] Built ComplexityTrails.Bridge.StructureClass (1.2s)
+info: ComplexityTrails/Bridge/StructureClass.lean:106:0: 'ComplexityTrails.Bridge.StructureClass.ofFamily_subset' depends on axioms: [propext, Quot.sound]
+info: ComplexityTrails/Bridge/StructureClass.lean:107:0: 'ComplexityTrails.Bridge.StructureClass.not_mem_of_le' depends on axioms: [propext, Quot.sound]
+ℹ [3058/3080] Built ComplexityTrails.Sanity (1.6s)
+info: ComplexityTrails/Sanity.lean:51:0: 'ComplexityTrails.Sanity.zmod_two_add_self' depends on axioms: [propext, Quot.sound]
+info: ComplexityTrails/Sanity.lean:52:0: 'ComplexityTrails.Sanity.zmod_two_add_self_decide' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [3060/3080] Built ComplexityTrails.Bridge.Record (430ms)
+warning: ComplexityTrails/Bridge/Record.lean:101:8: declaration uses `sorry`
+warning: ComplexityTrails/Bridge/Record.lean:112:8: declaration uses `sorry`
+info: ComplexityTrails/Bridge/Record.lean:165:0: 'ComplexityTrails.Bridge.isCostToStructure_iff_image_le' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+info: ComplexityTrails/Bridge/Record.lean:166:0: 'ComplexityTrails.Bridge.isCostToStructure_image' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ComplexityTrails/Bridge/Record.lean:167:0: 'ComplexityTrails.Bridge.isCostToStructure_ofFamily_iff' depends on axioms: [propext, sorryAx, Quot.sound]
+info: ComplexityTrails/Bridge/Record.lean:168:0: 'ComplexityTrails.Bridge.not_cost_le_of_not_mem' does not depend on any axioms
+info: ComplexityTrails/Bridge/Record.lean:169:0: 'ComplexityTrails.Bridge.Record.not_cost_le' depends on axioms: [propext, Quot.sound]
+info: ComplexityTrails/Bridge/Record.lean:170:0: 'ComplexityTrails.Bridge.Record.bound_lt_cost' depends on axioms: [propext, Quot.sound]
+ℹ [3062/3080] Built ComplexityTrails.CFI.Hypercube.Cube (1.8s)
+info: ComplexityTrails/CFI/Hypercube/Cube.lean:636:0: 'ComplexityTrails.CFI.Hypercube.Edge.mk_add_unit' depends on axioms: [propext, Quot.sound]
+info: ComplexityTrails/CFI/Hypercube/Cube.lean:637:0: 'ComplexityTrails.CFI.Hypercube.Edge.range_toSym2' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ComplexityTrails/CFI/Hypercube/Cube.lean:638:0: 'ComplexityTrails.CFI.Hypercube.Edge.toSym2_injective' depends on axioms: [propext, Quot.sound]
+info: ComplexityTrails/CFI/Hypercube/Cube.lean:639:0: 'ComplexityTrails.CFI.Hypercube.Subcube.card_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ComplexityTrails/CFI/Hypercube/Cube.lean:640:0: 'ComplexityTrails.CFI.Hypercube.Subcube.block_half_zero_eq_half_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ComplexityTrails/CFI/Hypercube/Cube.lean:641:0: 'ComplexityTrails.CFI.Hypercube.Subcube.pairwiseDisjoint_block' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ComplexityTrails/CFI/Hypercube/Cube.lean:642:0: 'ComplexityTrails.CFI.Hypercube.CubeAut.adj_vertex_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ComplexityTrails/CFI/Hypercube/Cube.lean:643:0: 'ComplexityTrails.CFI.Hypercube.CubeAut.bijective_vertex' depends on axioms: [propext, Quot.sound]
+info: ComplexityTrails/CFI/Hypercube/Cube.lean:644:0: 'ComplexityTrails.CFI.Hypercube.CubeAut.verts_subcube' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ComplexityTrails/CFI/Hypercube/Cube.lean:645:0: 'ComplexityTrails.CFI.Hypercube.CubeAut.block_subcube' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [3064/3080] Built ComplexityTrails.Bridge.Examples.Junta (531ms)
+warning: ComplexityTrails/Bridge/Examples/Junta.lean:116:8: declaration uses `sorry`
+warning: ComplexityTrails/Bridge/Examples/Junta.lean:121:8: declaration uses `sorry`
+warning: ComplexityTrails/Bridge/Examples/Junta.lean:135:8: declaration uses `sorry`
+info: ComplexityTrails/Bridge/Examples/Junta.lean:143:0: 'ComplexityTrails.Bridge.Examples.isCostToStructure_junta' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+info: ComplexityTrails/Bridge/Examples/Junta.lean:144:0: 'ComplexityTrails.Bridge.Examples.parity_not_mem_junta' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+info: ComplexityTrails/Bridge/Examples/Junta.lean:145:0: 'ComplexityTrails.Bridge.Examples.le_leaves_of_eval_eq_parity' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+ℹ [3066/3080] Built ComplexityTrails.CFI.Hypercube.Objects (718ms)
+info: ComplexityTrails/CFI/Hypercube/Objects.lean:297:0: 'ComplexityTrails.CFI.Hypercube.PointTy.map_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ComplexityTrails/CFI/Hypercube/Objects.lean:298:0: 'ComplexityTrails.CFI.Hypercube.PointTy.map_comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ComplexityTrails/CFI/Hypercube/Objects.lean:299:0: 'ComplexityTrails.CFI.Hypercube.theUnique_singleton' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ComplexityTrails/CFI/Hypercube/Objects.lean:300:0: 'ComplexityTrails.CFI.Hypercube.image_flipAtom_input' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ComplexityTrails/CFI/Hypercube/Objects.lean:301:0: 'ComplexityTrails.CFI.Hypercube.image_cubeAut_input' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3068/3080] Built ComplexityTrails.CFI.Hypercube.Aut (1.3s)
+info: ComplexityTrails/CFI/Hypercube/Aut.lean:693:0: 'ComplexityTrails.CFI.Hypercube.CubeAut.exists_vertex_eq_of_adj' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ComplexityTrails/CFI/Hypercube/Aut.lean:694:0: 'ComplexityTrails.CFI.Hypercube.CubeAut.exists_vertex_eq_of_iso' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ComplexityTrails/CFI/Hypercube/Aut.lean:695:0: 'ComplexityTrails.CFI.Hypercube.CubeAut.bijective_subcube' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ComplexityTrails/CFI/Hypercube/Aut.lean:696:0: 'ComplexityTrails.CFI.Hypercube.input_aut_eq_flipAtom_comp_cubeAut' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [3070/3080] Built ComplexityTrails.CFI.Hypercube.Points (1.9s)
+info: ComplexityTrails/CFI/Hypercube/Points.lean:549:0: 'ComplexityTrails.CFI.Hypercube.ptAux_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ComplexityTrails/CFI/Hypercube/Points.lean:550:0: 'ComplexityTrails.CFI.Hypercube.pt_eq_pt_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ComplexityTrails/CFI/Hypercube/Points.lean:551:0: 'ComplexityTrails.CFI.Hypercube.card_points' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ComplexityTrails/CFI/Hypercube/Points.lean:552:0: 'ComplexityTrails.CFI.Hypercube.pt_update_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ComplexityTrails/CFI/Hypercube/Points.lean:553:0: 'ComplexityTrails.CFI.Hypercube.points_eq_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ComplexityTrails/CFI/Hypercube/Points.lean:554:0: 'ComplexityTrails.CFI.Hypercube.map_flipAtom_ptAux' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ComplexityTrails/CFI/Hypercube/Points.lean:555:0: 'ComplexityTrails.CFI.Hypercube.image_flipAtom_ptsAux' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ComplexityTrails/CFI/Hypercube/Points.lean:556:0: 'ComplexityTrails.CFI.Hypercube.map_cubeAut_ptAux' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ComplexityTrails/CFI/Hypercube/Points.lean:557:0: 'ComplexityTrails.CFI.Hypercube.ptAux_half_zero_eq_half_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ComplexityTrails/CFI/Hypercube/Points.lean:558:0: 'ComplexityTrails.CFI.Hypercube.points_half_zero_eq_half_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ComplexityTrails/CFI/Hypercube/Points.lean:559:0: 'ComplexityTrails.CFI.Hypercube.ptAux_ne_of_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3072/3080] Built ComplexityTrails.CFI.Hypercube.Entries (990ms)
+info: ComplexityTrails/CFI/Hypercube/Entries.lean:813:0: 'ComplexityTrails.CFI.Hypercube.entryAux_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ComplexityTrails/CFI/Hypercube/Entries.lean:814:0: 'ComplexityTrails.CFI.Hypercube.entryAux_eq_tuplesOfValue' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ComplexityTrails/CFI/Hypercube/Entries.lean:815:0: 'ComplexityTrails.CFI.Hypercube.splitEntry_eq_tuplesOfValue' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ComplexityTrails/CFI/Hypercube/Entries.lean:816:0: 'ComplexityTrails.CFI.Hypercube.splitEntry_eq_splitEntry' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ComplexityTrails/CFI/Hypercube/Entries.lean:817:0: 'ComplexityTrails.CFI.Hypercube.entryAux_succ_eq_splitEntry' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ComplexityTrails/CFI/Hypercube/Entries.lean:818:0: 'ComplexityTrails.CFI.Hypercube.card_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ComplexityTrails/CFI/Hypercube/Entries.lean:819:0: 'ComplexityTrails.CFI.Hypercube.entry_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ComplexityTrails/CFI/Hypercube/Entries.lean:820:0: 'ComplexityTrails.CFI.Hypercube.accepts_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ComplexityTrails/CFI/Hypercube/Entries.lean:821:0: 'ComplexityTrails.CFI.Hypercube.map_flipAtom_entryAux' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ComplexityTrails/CFI/Hypercube/Entries.lean:822:0: 'ComplexityTrails.CFI.Hypercube.map_cubeAut_entryAux' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ComplexityTrails/CFI/Hypercube/Entries.lean:823:0: 'ComplexityTrails.CFI.Hypercube.entry_family_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ComplexityTrails/CFI/Hypercube/Entries.lean:824:0: 'ComplexityTrails.CFI.Hypercube.image_input_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ComplexityTrails/CFI/Hypercube/Entries.lean:825:0: 'ComplexityTrails.CFI.Hypercube.exists_eq_flipAtom_comp_cubeAut' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ComplexityTrails/CFI/Hypercube/Entries.lean:826:0: 'ComplexityTrails.CFI.Hypercube.entry_family_invariant_of_input' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [3074/3080] Built ComplexityTrails.CFI.Hypercube.Sizes (1.1s)
+info: ComplexityTrails/CFI/Hypercube/Sizes.lean:512:0: 'ComplexityTrails.CFI.Hypercube.card_vertex' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ComplexityTrails/CFI/Hypercube/Sizes.lean:513:0: 'ComplexityTrails.CFI.Hypercube.card_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ComplexityTrails/CFI/Hypercube/Sizes.lean:514:0: 'ComplexityTrails.CFI.Hypercube.card_atom' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ComplexityTrails/CFI/Hypercube/Sizes.lean:515:0: 'ComplexityTrails.CFI.Hypercube.card_subcube' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ComplexityTrails/CFI/Hypercube/Sizes.lean:516:0: 'ComplexityTrails.CFI.Hypercube.card_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ComplexityTrails/CFI/Hypercube/Sizes.lean:517:0: 'ComplexityTrails.CFI.Hypercube.card_blockPairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ComplexityTrails/CFI/Hypercube/Sizes.lean:518:0: 'ComplexityTrails.CFI.Hypercube.card_gadget' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ComplexityTrails/CFI/Hypercube/Sizes.lean:519:0: 'ComplexityTrails.CFI.Hypercube.card_splitElems' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ComplexityTrails/CFI/Hypercube/Sizes.lean:520:0: 'ComplexityTrails.CFI.Hypercube.card_splitElem' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ComplexityTrails/CFI/Hypercube/Sizes.lean:521:0: 'ComplexityTrails.CFI.Hypercube.sum_card_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3076/3080] Built ComplexityTrails.CFI.Hypercube.InputGraph (1.1s)
+info: ComplexityTrails/CFI/Hypercube/InputGraph.lean:386:0: 'ComplexityTrails.CFI.Hypercube.input_eq_image_nbhd' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ComplexityTrails/CFI/Hypercube/InputGraph.lean:387:0: 'ComplexityTrails.CFI.Hypercube.degree_inr' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ComplexityTrails/CFI/Hypercube/InputGraph.lean:388:0: 'ComplexityTrails.CFI.Hypercube.degree_inl' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ComplexityTrails/CFI/Hypercube/InputGraph.lean:389:0: 'ComplexityTrails.CFI.Hypercube.exists_atomEquiv_of_inputGraph_aut' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ComplexityTrails/CFI/Hypercube/InputGraph.lean:390:0: 'ComplexityTrails.CFI.Hypercube.inputGraph_aut_table_invariant' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+✔ [3078/3080] Built ComplexityTrails (597ms)
+Build completed successfully (3080 jobs).
+lake build  13.65s user 6.78s system 190% cpu 10.706 total
+exit 0

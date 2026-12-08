@@ -1,0 +1,6 @@
+n=3 t=0: vertices 56 (atoms 24, gadget vertices 32); graph automorphisms 1536; mixing atoms and gadget vertices 0; colour-preserving 1536; distinct restrictions to atoms 1536; of Lean form rho_F o pi^ with the charge condition 1536
+n=3 t=delta_000: vertices 56 (atoms 24, gadget vertices 32); graph automorphisms 1536; mixing atoms and gadget vertices 0; colour-preserving 1536; distinct restrictions to atoms 1536; of Lean form rho_F o pi^ with the charge condition 1536
+n=2 t=0: vertices 16 (atoms 8, gadget vertices 8); graph automorphisms 512; mixing atoms and gadget vertices 384; colour-preserving 128; distinct restrictions to atoms 128; of Lean form rho_F o pi^ with the charge condition 16
+n=2 t=delta_00: vertices 16 (atoms 8, gadget vertices 8); graph automorphisms 32; mixing atoms and gadget vertices 16; colour-preserving 16; distinct restrictions to atoms 16; of Lean form rho_F o pi^ with the charge condition 16
+n=3: every graph automorphism keeps atoms on atoms and its restriction has the Lean form: True
+python3 -I audit_L-07_autos.py  66.05s user 0.09s system 99% cpu 1:06.22 total

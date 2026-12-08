@@ -1,0 +1,21 @@
+Cube sha256 old a018c310b82c9451b685d8fcf0e7d7992fc2961796222e21c4dffe859ce3be61
+Cube sha256 new a018c310b82c9451b685d8fcf0e7d7992fc2961796222e21c4dffe859ce3be61
+Cube imports equal
+Cube new declarations (0): 
+Objects sha256 old f934aa24a767942e6b9148fc5a856825220d2a0d1d0b30cc5a26c7ca49d0a2e1
+Objects sha256 new f934aa24a767942e6b9148fc5a856825220d2a0d1d0b30cc5a26c7ca49d0a2e1
+Objects imports equal
+Objects new declarations (0): 
+Points sha256 old b23d253b388a7ca587e33b10c60ad061d8fe2e8e3e51070b5bb536a6b301dbb4
+Points sha256 new b23d253b388a7ca587e33b10c60ad061d8fe2e8e3e51070b5bb536a6b301dbb4
+Points imports equal
+Points new declarations (0): 
+Entries sha256 old e91b15e9bce31c2d183fae9ce06ce3ef70365e9e554c05c39e8e776272c0bed0
+Entries sha256 new 9a525bf301174b33a09f6fc7fe121ae4d62def0053c0d7a88abf7e9165bcb211
+Entries imports DIFFER: ['public import ComplexityTrails.CFI.Hypercube.Points'] -> ['public import ComplexityTrails.CFI.Hypercube.Points', 'public import ComplexityTrails.CFI.Hypercube.Aut']
+Entries new declarations (0): 
+Sizes sha256 old bfa90d82031bfe8ea0052686e03aab31743f33b004c07a03ee8d6d98dfdd012c
+Sizes sha256 new bfa90d82031bfe8ea0052686e03aab31743f33b004c07a03ee8d6d98dfdd012c
+Sizes imports equal
+Sizes new declarations (0): 
+old declarations compared: 217; changed or missing: 0

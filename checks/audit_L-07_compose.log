@@ -1,0 +1,4 @@
+# lake env lean ../checks/audit_L-07_compose.lean  (from lean/)
+'audit_table_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'audit_top_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0

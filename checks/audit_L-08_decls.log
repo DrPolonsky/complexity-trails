@@ -1,0 +1,45 @@
+# audit L-08: python3 -I audit2_L-06_decls.py <reviewed files of 619972e> <current Hypercube folder>
+## Cube: sha256 reviewed 17190c13bc85c113..., current a018c310b82c9451...
+  imports equal: True 
+  other top-level commands added: []
+  reviewed decls 40, current decls 74, new 34
+## Objects: sha256 reviewed b0c7d511ee948d39..., current f934aa24a767942e...
+  imports equal: True 
+  other top-level commands added: []
+  reviewed decls 20, current decls 27, new 7
+## Points: sha256 reviewed 06c6c4208ff9d6f9..., current b23d253b388a7ca5...
+  imports equal: False (['public import ComplexityTrails.CFI.Hypercube.Objects'], ['public import ComplexityTrails.CFI.Hypercube.Objects', 'public import Mathlib.Algebra.BigOperators.Group.Finset.Piecewise'])
+  other top-level commands added: []
+  reviewed decls 16, current decls 38, new 22
+    new def ComplexityTrails.CFI.Hypercube.pointSupport
+## Entries: sha256 reviewed 19b53eed1e3a3968..., current 9a525bf301174b33...
+  imports equal: False (['public import ComplexityTrails.CFI.Hypercube.Points'], ['public import ComplexityTrails.CFI.Hypercube.Points', 'public import ComplexityTrails.CFI.Hypercube.Aut'])
+  other top-level commands added: []
+  reviewed decls 22, current decls 43, new 21
+## Sizes: sha256 reviewed 134b402f9c515209..., current bfa90d82031bfe8e...
+  imports equal: True 
+  other top-level commands added: ['namespace SizesAux', 'end SizesAux']
+  reviewed decls 10, current decls 35, new 25
+    new def ComplexityTrails.CFI.Hypercube.SizesAux.word
+    new def ComplexityTrails.CFI.Hypercube.SizesAux.ofWord
+    new def ComplexityTrails.CFI.Hypercube.SizesAux.equivWord
+    new def ComplexityTrails.CFI.Hypercube.SizesAux.normal
+    new def ComplexityTrails.CFI.Hypercube.SizesAux.wt
+checked 108 reviewed declarations; 0 differences
+# SHA-256 of the audited sources:
+a211838c4612ee7359add2217525380db354f8b9f8c6fc0b1442f39ed3a5f5b6  ComplexityTrails.lean
+79b4fecb39b44451f30a4225949604a83ee35811194f2368f131e6f694589199  ComplexityTrails/Bridge/Code.lean
+17df1ef5233507153ad22372594a4af715ce7a66d3e53c52f195c3fb9b52abc6  ComplexityTrails/Bridge/Examples/Junta.lean
+a348cb287efe0d611a9bc08bab29d597adb06c6ab6835153f9f6645983410401  ComplexityTrails/Bridge/Record.lean
+84796ef4c471fac38a0bec89d96e0fccd2812fde5ffca02fd99d032dc137db39  ComplexityTrails/Bridge/StructureClass.lean
+6d9c36075fc11dc8ab1f9e14cdb56f45935c0a04570f977f6785f482baa3226b  ComplexityTrails/CFI/Hypercube/Aut.lean
+a018c310b82c9451b685d8fcf0e7d7992fc2961796222e21c4dffe859ce3be61  ComplexityTrails/CFI/Hypercube/Cube.lean
+9a525bf301174b33a09f6fc7fe121ae4d62def0053c0d7a88abf7e9165bcb211  ComplexityTrails/CFI/Hypercube/Entries.lean
+d51595c6663b069051613b90942744e2e9ba8def5db8904cfc4873ec12187b72  ComplexityTrails/CFI/Hypercube/InputGraph.lean
+f934aa24a767942e6b9148fc5a856825220d2a0d1d0b30cc5a26c7ca49d0a2e1  ComplexityTrails/CFI/Hypercube/Objects.lean
+b23d253b388a7ca587e33b10c60ad061d8fe2e8e3e51070b5bb536a6b301dbb4  ComplexityTrails/CFI/Hypercube/Points.lean
+bfa90d82031bfe8ea0052686e03aab31743f33b004c07a03ee8d6d98dfdd012c  ComplexityTrails/CFI/Hypercube/Sizes.lean
+7566d779b86219b1fc2dd73a7bacf6fb462611560d2b13f3867b112142c58702  ComplexityTrails/Sanity.lean
+1e601f997358a068e3e5b58338b58e052305ac5423bbfffea829a6828ae85586  lake-manifest.json
+6015c9c088ee88ca0cec724284ff8a44db7ff452e0ddbff6faf8b72d07ccb7f0  lakefile.toml
+582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a  lean-toolchain
