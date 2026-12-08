@@ -37,8 +37,9 @@ bare graph itself and connects the two notions.
   graph maps atoms to atoms and gadget vertices to gadget vertices, and its restriction to the
   atoms is a bijection that maps `input t` onto itself.
 * `inputGraph_aut_table_invariant` ($n \ge 3$): every automorphism of the bare graph maps the
-  table of entries onto itself, and fixes the top entry $\nu_V$, whose non-emptiness is the
-  output.
+  table onto itself: each entry goes to the entry of a subcube of the same dimension. Its last
+  clause, that the top entry $\nu_V$ is fixed, is trivial (Lemma B: $\nu_V$ is $\{\emptyset\}$
+  or $\emptyset$) and adds nothing about automorphisms.
 
 ## References
 
@@ -50,9 +51,10 @@ composition), read in full.
 ## Status
 
 Issue L-08. Statements written first (`notes/l/L-08-statements.md`), then proved; no `sorry`.
-Not yet reviewed or audited. Auxiliary lemmas in the namespace `GraphAux` were added at the proof
-stage of L-08 and are not part of the statements. The status is set by an audit and recorded in
-`ledger/`, not here.
+The 8 statements are reviewed and the build is audited: `ledger/2026-12-07-L-08-auditor-1.md`,
+pass. Its defect of reading, S1, was corrected in the docstrings in a later run of L-08
+(`ledger/2026-12-07-L-08-formalizer-2.md`). Auxiliary lemmas in the namespace `GraphAux` were
+added at the proof stage of L-08 and are not part of the statements.
 -/
 
 @[expose] public section
@@ -345,20 +347,28 @@ theorem exists_atomEquiv_of_inputGraph_aut (hn : 3 ≤ n) (t : Charge n)
 
 *What it says.* Take any charge `t` and any automorphism `γ` of the bare, uncoloured input graph
 $G^t$ (`inputGraph t`: atoms and gadget vertices, joined as in `STATE.md` E1, nothing else).
-Then:
-* `γ` maps atoms to atoms; `φ` is the bijection of the atoms it induces;
-* there is a permutation `σ` of the subcubes of $Q_n$ that preserves dimension, such that `φ`,
-  acting on tuples and entries elementwise (`PointTy.map φ`), maps the entry $\nu_C$ onto the
-  entry $\nu_{\sigma C}$ for every subcube `C` (written `entryAux t d C` with `d = dim C`). So
-  the table, as a family indexed by subcubes, is mapped onto itself;
-* the top entry $\nu_V$ is mapped onto itself. The output of the procedure is "$\nu_V$ is
-  non-empty" (`accepts`, `accepts_iff`), so the output object is unchanged.
+* `γ` maps atoms to atoms. `φ` is the bijection of the atoms it induces: the restriction of `γ`.
+* **The content is the table clause.** There is a permutation `σ` of the subcubes of $Q_n$ that
+  preserves dimension, such that `φ`, acting elementwise on points, tuples and entries
+  (`PointTy.map φ`), maps the entry $\nu_C$ onto the entry $\nu_{\sigma C}$ for every subcube `C`
+  (written `entryAux t d C` with `d = dim C`). So every entry goes to the entry of a subcube of
+  the same dimension, and the table, as a family indexed by subcubes, is mapped onto itself.
+* The last clause, "$\nu_V$ is mapped onto itself", is **trivial** and is not part of the
+  content. It holds for every map of the atoms and every `n`, because by Lemma B (`entry_top`)
+  the top entry $\nu_V$ is $\{\emptyset\}$ or $\emptyset$.
 
-*What it does not say.* It is a statement about the objects of note A-04, defined in Lean from
-cube coordinates and labellings. It does not formalize a choiceless (CPT/BGS) program that
-computes them from the bare graph, nor any bound on the number of steps, of activated objects or
-of transitive closures. Invariance is a necessary condition for objects activated by such a
-program, not a construction of the program. It says nothing for $n \le 2$. -/
+*What a reader may claim.* For $n \ge 3$ and every charge, the whole table of note A-04 is
+invariant under every automorphism of the bare input graph, and its read-out decides the parity
+of the total charge (`accepts_iff`). The entries are defined in Lean from cube coordinates and
+labellings.
+
+*What stays outside.*
+* The choiceless (CPT/BGS) program in the model that would compute the table from the bare graph.
+* Its bounds: steps, activated objects, transitive closures.
+* Definability itself: invariance is necessary for it, not sufficient.
+* Anything for $n \le 2$.
+* That `σ` is the action of the cube part of `γ`. The statement does not say so; the proof
+  builds `σ` that way. -/
 theorem inputGraph_aut_table_invariant (hn : 3 ≤ n) (t : Charge n)
     (γ : inputGraph t ≃g inputGraph t) :
     ∃ (φ : Atom n ≃ Atom n) (σ : Subcube n ≃ Subcube n),

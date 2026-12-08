@@ -77,9 +77,11 @@ of Team A, read in full.
 
 Issue L-06. Statements reviewed (`ledger/2026-12-07-L-06-auditor-1.md`, pass). Proof stage,
 run 3 and issue L-07: every statement of this file has a proof and no `sorry` remains.
-`exists_eq_flipAtom_comp_cubeAut` was closed at stage L-07 (proof in `Aut.lean`); not yet
-audited. Auxiliary lemmas marked "added at the proof stage" or "added at stage L-07" are not
-part of the review. The status is set by an audit and recorded in `ledger/`, not here.
+`exists_eq_flipAtom_comp_cubeAut` was closed at stage L-07 (proof in `Aut.lean`). Proofs
+audited: `ledger/2026-12-07-L-06-auditor-2.md`, `ledger/2026-12-07-L-06-auditor-3.md` and
+`ledger/2026-12-07-L-07-auditor-1.md`, all pass; checked again, unchanged, in the audit of L-08.
+Auxiliary lemmas marked "added at the proof stage" or "added at stage L-07" are not part of
+the review. Statuses are recorded in `ledger/`.
 -/
 
 @[expose] public section
