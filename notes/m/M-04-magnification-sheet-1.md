@@ -1,8 +1,11 @@
 # M-04. Magnification sheet I: Oliveira, Santhanam 2018; Oliveira, Pich, Santhanam 2021
 
-Scout run of 8 Dec 2026. Status claimed: sourced, with the read depth per item in
-Section 9. Everything marked "scout's remark" is my own reading and is unaudited. What
-a paper says of other papers is marked "as the paper reports" and is not sourced here.
+Scout run of 8 Dec 2026; revised by a second scout run the same day, after audit 1
+(`ledger/2026-12-08-M-04-auditor-1.md`; changes listed in
+`ledger/2026-12-08-M-04-scout-2.md`). Status claimed: sourced, with the read depth per
+item in Section 11. Everything marked "scout's remark" or "scout's reading" is a reading
+of a scout of this issue and is unaudited. What a paper says of other papers is marked
+"as the paper reports" and is not sourced here.
 
 Abbreviations used only in this sheet: **OS18** for Oliveira, Santhanam 2018; **OPS21**
 for Oliveira, Pich, Santhanam 2021. Page numbers are those of the version named in
@@ -76,9 +79,13 @@ Differences seen in both files:
 - **Abstract theorem.** ECCC original and revision 1 (text, and the ECCC landing page)
   and CCC (p. 27:1, image) list six items: Gap-MCSP against Circuit; Gap-MKtP against
   $\mathsf{TC}^0[N^{1+\varepsilon}]$, $B_2$-Formula, $U_2$-Formula, BP,
-  $(\mathsf{AC}^0[6])[N^{1+\varepsilon}]$. The ToC abstract (pp. 1-2, image p. 2) lists
-  four: it drops the $\mathsf{TC}^0$ and the $\mathsf{AC}^0[6]$ items. See Section 7 on
-  the $\mathsf{TC}^0$ item.
+  $(\mathsf{AC}^0[6])[N^{1+\varepsilon}]$. Run 2 read these abstracts on page images:
+  ECCC original and revision 1, p. 1; CCC, p. 27:1. The author-page copy has the same six
+  items (extracted text). The ToC abstract (pp. 1-2, images) lists four: it drops the
+  $\mathsf{TC}^0$ and the $\mathsf{AC}^0[6]$ items. The $\mathsf{AC}^0[6]$ item stays in
+  the ToC body as Theorem 1.1 item 8 (p. 5, image). No passage found in the ToC gives a
+  reason for either drop (search of the extracted text for "TC" and for "AC [6]"). See Sections
+  9.1 and 10 on the $\mathsf{TC}^0$ item.
 - **Theorem 1 / 1.1, item 4.** ECCC original (text) and revision 1 (p. 5, image):
   "$\notin \mathsf{MAJ}^0_{2d'+d+1}[N^{1+(2/d')+\varepsilon}]$ for some $d'\ge 1$". CCC
   (p. 27:4, image): the same with square brackets and without "for some $d'\ge1$". ToC
@@ -87,20 +94,22 @@ Differences seen in both files:
   conceptual." Absent from revision 1 (p. 5, image) and later versions.
 - **Natural proofs sentence.** ECCC original (text): "As explained in [AK10, OS18],
   hardness magnification avoids the natural proofs barrier". Revision 1 and CCC (text):
-  "seems to avoid". ToC (p. 3, image): the passage is rewritten (Section 6 below).
+  "seems to avoid". ToC (p. 3, image): the passage is rewritten (Section 8 below).
 - **Table 1.** ToC (p. 3, image) has the row $\Sigma^p_2\not\subseteq
   \mathsf{Circuit}[N^k]$ [31]. ECCC original and CCC (text) lack it.
-- **Definition of Gap-MCSP.** CCC Definition 9 (p. 27:9, text): $s_1(n)<s_2(n)$. ToC
+- **Definition of Gap-MCSP.** CCC Definition 9 (p. 27:9, image in run 2): $s_1(n)<s_2(n)$. ToC
   Definition 2.4 (p. 11, image): $s_1(n)\le s_2(n)$.
 - **Passages only in ECCC and CCC.** A paragraph "A brief review of uniform complexity
   classes and connections to non-uniform devices", which states
   $\mathsf{NC}^1=U_2\text{-}\mathsf{Formula}[\mathrm{poly}]=B_2\text{-}\mathsf{Formula}[\mathrm{poly}]$,
   $\mathsf{P}/\mathrm{poly}=\mathsf{Circuit}[\mathrm{poly}]$,
-  $\mathsf{MAJ}^0[\mathrm{poly}]=\mathsf{TC}^0[\mathrm{poly}]$ (CCC p. 27:9, text); and a
+  $\mathsf{MAJ}^0[\mathrm{poly}]=\mathsf{TC}^0[\mathrm{poly}]$ "in the non-uniform case",
+  adding "These equivalences might require a complexity overhead in size or depth" (CCC
+  p. 27:9, image in run 2); and a
   footnote that, depending on the model, "the results in Theorem 1 might need parameters
   $s_2=(1+o(1))s_1$" (CCC p. 27:8, text). Neither is in ToC (searched in the extracted
   text).
-- **ToC abstract** ends its main claim with "including P ≠ NP" (p. 1, extracted text).
+- **ToC abstract** ends its main claim with "including P ≠ NP" (p. 1, image in run 2).
   The CCC abstract (image) does not have these words.
 - **Numbering.** ECCC/CCC Theorems 1-5 are ToC Theorems 1.1-1.5; ECCC Theorem 26 (the
   anti-checker hypothesis) is ToC Theorem 4.10; ECCC Theorems 10 and 16 are ToC
@@ -170,30 +179,33 @@ All from ECCC unless marked WRAP. $N$ is always the input length.
 
 Uniformity: every circuit and formula class here is non-uniform (p. 13 defines
 $\Gamma\subseteq\mathfrak C[\mathrm{poly}(n)]$ for uniform $\Gamma$ against non-uniform
-circuit classes). "Best bound" is the bound the paper reports, with its citation, as the
-paper reports. "Same model" for the best bound is as close as the paper gets; where the
-paper reports a bound only for another problem, the row says so.
+circuit classes). Scout's reading: the same holds for the classes in the best-bound
+column. "Best bound" is the bound the paper reports, with its citation, as the paper
+reports. "Same model" for the best bound is as close as the paper gets; where the paper
+reports a bound only for another problem, the row says so. Rule 4: where the source
+gives no basis or no depth, for a statement or for a best bound, the cell says "not
+stated in the source".
 
 | # | Statement, page | Problem, parameters | Model; basis; measure; depth; uniformity | Threshold (assumed lower bound) | Conclusion | Best bound reported in the paper |
 | --- | --- | --- | --- | --- | --- | --- |
-| OS-1 | Thm 1(i) (WRAP p. 4) = Thm 17(i) (p. 15) | $(1,1-\delta)$-MCSP$[s]$, $s=n^k$, $\delta=n^{-k}$, $k\in\mathbb N$; $N=2^n$ | formulas; basis not stated (negations at leaves); leaves; unbounded depth; non-uniform | $\notin\mathsf{Formula}[N(\log N)^{O(1)}]$ | some $L\in\mathsf{NP}$ on $m$-bit inputs with $L\notin\mathsf{Formula}[\mathrm{poly}(m)]$ | For the same problem with $s=2^{\Theta(n^\gamma)}$, $\delta=2^{-n+\Theta(n^\gamma)}$, $1/2\le\gamma<1$: $\notin\mathsf{Formula}[N^{2-o(1)}]$ (WRAP p. 4; Thm 47 p. 36, from [HS17], and its strengthening in App. C.1). Parity needs formulas of size $\Omega(N^2)$ (WRAP p. 4). A sub-cubic formula bound for Andreev's function [Hås98] (WRAP p. 2). The paper: the $N^{2-o(1)}$ bound is "not good enough" because $\delta$ is too small (WRAP p. 4) |
-| OS-2 | Thm 1(ii) (WRAP p. 4) = Thm 17(ii) | as OS-1 | as OS-1 | $\notin\mathsf{Formula}[N^{1+\varepsilon}]$ for some $\varepsilon>0$ | some $L\in\mathsf{NP}$ on $m$-bit inputs and $\delta>0$ with $L\notin\mathsf{Formula}[2^{m^\delta}]$ | as OS-1 |
-| OS-3 | Thm 1(iii) (WRAP p. 4) = Thm 17(iii) | $(1,1-\delta)$-MCSP$[s]$, $s=2^{o(n)}$, $\delta=2^{-o(n)}$ | as OS-1 | $\notin\mathsf{Formula}[N^{1+\varepsilon}]$ for some $\varepsilon>0$ | some $L\in\mathsf{NP}$ with $L\notin\mathsf{Formula}[\mathrm{poly}(m)]$ | as OS-1 |
-| OS-4 | Lemma 16 (p. 14) = WRAP Lemma 11 (WRAP p. 9) | $\Pi[s,\delta]$ as in Section 1, any constructive $s(n)\ge n$, $\delta<1/2$ | as OS-1 | for a function $\ell$: $\Pi[s,\delta]\notin\mathsf{Formula}[N\cdot\ell(n)]$ | a sequence $\{f_{m(n)}\}$ of $m(n)$-bit functions in NP with no formulas of size $\le\ell(n)$, $m(n)=\Theta(n\,s(n)\log s(n)/\delta(n))$ | as OS-1 |
-| OS-5 | Thm 2 (WRAP p. 4) = Thm 18 (p. 16) | $(1,1-\delta)$-MCSP$[s]$, $s=n^k$, $\delta=n^{-k}$ | $\mathsf{AC}^0_d$; unbounded fan-in AND/OR; gates; depth $d$; non-uniform | $\notin\mathsf{AC}^0_d[N^{1+\varepsilon_d}]$ | $\mathsf{NP}\not\subseteq\mathsf{NC}^1$ | For $s=n^{\omega(1)}$ and fixed $\delta<1/2$: $\notin\mathsf{AC}^0_d[N^\ell]$ for every $d,\ell\ge1$ (WRAP p. 4; Thm 55 p. 40). For $s=2^{(1-o(1))n}$, $\delta=1/2-\lambda$: for every $d$ some $\varepsilon$ with $\notin\mathsf{AC}^0_d[N^{1+\varepsilon}]$ (Thm 53, p. 39). The paper: not good enough because $s$ is too large (WRAP pp. 4-5) |
-| OS-6 | Thm 3 (WRAP p. 5) = Thm 22 (p. 18, image) | MKtP$[N^\varepsilon,N^\varepsilon+5\log N]$ | Boolean circuits (SIZE); basis not stated; gates; unbounded depth; non-uniform | for a fixed $\delta>0$ and each $\varepsilon>0$: no circuits of size $N^{1+\delta}$ | $\mathsf{EXP}\not\subseteq\mathsf{SIZE}(\mathrm{poly})$ | For explicit problems: the $5n$ circuit bound [IM02] (WRAP p. 2). For this problem: none unconditional; it is EXP-hard under non-uniform reductions [ABK+06] (WRAP p. 5) |
+| OS-1 | Thm 1(i) (WRAP p. 4) = Thm 17(i) (p. 15) | $(1,1-\delta)$-MCSP$[s]$, $s=n^k$, $\delta=n^{-k}$, $k\in\mathbb N$; $N=2^n$ | formulas; basis: not stated in the source (negations at the leaves only, constants allowed, p. 14); leaves; depth: not stated in the source (Formula$[s]$ is defined by size alone, p. 14); non-uniform | $\notin\mathsf{Formula}[N(\log N)^{O(1)}]$ | some $L\in\mathsf{NP}$ on $m$-bit inputs with $L\notin\mathsf{Formula}[\mathrm{poly}(m)]$ | (a) Introduction (WRAP p. 4; ECCC p. 6; images): "for some choice of" $s(n)=2^{\Theta(n^\gamma)}$ and $\delta(n)=2^{-n+\Theta(n^\gamma)}$, with $1/2\le\gamma<1$ an arbitrary constant, $(1,1-\delta)$-MCSP$[s]\notin\mathsf{Formula}[N^{2-o(1)}]$; sketched in Appendix C (ECCC p. 6). (b) Theorem 47 (p. 36, image), attributed to [HS17]: there are functions $\delta(n)>0$, $\varepsilon(n)\to0$ and a constant $\lambda\in(0,1)$ with $\Pi[s,\delta]\notin\mathsf{Formula}[N^{2-\varepsilon(n)}]$, where $s(n)=2^{n^\lambda}$; footnote 11: [HS17] states it "with a different regime for the parameter $s(n)$". (c) Appendix C.1 (p. 36, image) proves "a slightly stronger form of Theorem 47" with $s(n)=2^{O(n^\gamma)}$, $\delta(n)=2^{-n+\Theta(n^\gamma)}$, $1/2\le\gamma<1$ arbitrary. For (a) to (c): basis and depth not stated in the source; measure leaves (p. 14). Doubt on (b) and (c), the scout's reading, not stated in either source: OPS21 footnote 14 doubts the proof sketch of [HS17, Lemma 27, Theorem 28], and Appendix C.1 uses Proposition 49 without the assumption $q\le10^{-3}$ that OPS21 adds (Section 7). (d) Parity: "formulas of size $\Omega(N^2)$" (WRAP p. 4; ECCC p. 6; images); basis and depth not stated in the source; measure leaves by the paper's convention (p. 14). (e) Andreev's function: a "sub-cubic formula size lower bound" [Hås98] (WRAP p. 2, image); basis, unit of size and depth not stated in the source. The paper: bound (a) is "not good enough" for Theorem 1 because $\delta(n)$ "is not large enough" (WRAP p. 4) |
+| OS-2 | Thm 1(ii) (WRAP p. 4) = Thm 17(ii) | as OS-1 | as OS-1 | $\notin\mathsf{Formula}[N^{1+\varepsilon}]$ for some $\varepsilon>0$ | some $L\in\mathsf{NP}$ on $m$-bit inputs and $\delta>0$ with $L\notin\mathsf{Formula}[2^{m^\delta}]$ | as OS-1, with the doubt of OS-1 on (b) and (c) (scout's reading; Section 7) |
+| OS-3 | Thm 1(iii) (WRAP p. 4) = Thm 17(iii) | $(1,1-\delta)$-MCSP$[s]$, $s=2^{o(n)}$, $\delta=2^{-o(n)}$ | as OS-1 | $\notin\mathsf{Formula}[N^{1+\varepsilon}]$ for some $\varepsilon>0$ | some $L\in\mathsf{NP}$ with $L\notin\mathsf{Formula}[\mathrm{poly}(m)]$ | as OS-1, with the doubt of OS-1 on (b) and (c) (scout's reading; Section 7) |
+| OS-4 | Lemma 16 (p. 14) = WRAP Lemma 11 (WRAP p. 9) | $\Pi[s,\delta]$ as in Section 1, any constructive $s(n)\ge n$, $\delta<1/2$ | as OS-1 | for a function $\ell$: $\Pi[s,\delta]\notin\mathsf{Formula}[N\cdot\ell(n)]$ | a sequence $\{f_{m(n)}\}$ of $m(n)$-bit functions in NP with no formulas of size $\le\ell(n)$, $m(n)=\Theta(n\,s(n)\log s(n)/\delta(n))$ | as OS-1, with the doubt of OS-1 on (b) and (c) (scout's reading; Section 7) |
+| OS-5 | Thm 2 (WRAP p. 4) = Thm 18 (p. 16) | $(1,1-\delta)$-MCSP$[s]$, $s=n^k$, $\delta=n^{-k}$ | $\mathsf{AC}^0_d$; basis: not stated in the source (it says "unbounded fan-in", p. 15, and "$\mathsf{AC}^0$", WRAP p. 4); gates (p. 13); depth $d$; non-uniform | $\notin\mathsf{AC}^0_d[N^{1+\varepsilon_d}]$ | $\mathsf{NP}\not\subseteq\mathsf{NC}^1$ | For $s=n^{\omega(1)}$ and fixed $\delta<1/2$: $\notin\mathsf{AC}^0_d[N^\ell]$ for every $d,\ell\ge1$ (WRAP p. 4; Thm 55 p. 40). For $s=2^{(1-o(1))n}$, $\delta=1/2-\lambda$: for every $d$ some $\varepsilon$ with $\notin\mathsf{AC}^0_d[N^{1+\varepsilon}]$ (Thm 53, p. 39). For both: basis not stated in the source; measure gates (p. 13); depth $d$. The paper: not good enough because $s$ is too large (WRAP pp. 4-5) |
+| OS-6 | Thm 3 (WRAP p. 5) = Thm 22 (p. 18, image) | MKtP$[N^\varepsilon,N^\varepsilon+5\log N]$ | Boolean circuits (SIZE); basis: not stated in the source; gates (p. 13); depth: not stated in the source (SIZE$[s]$ is defined by size alone, p. 13); non-uniform | for a fixed $\delta>0$ and each $\varepsilon>0$: no circuits of size $N^{1+\delta}$ | $\mathsf{EXP}\not\subseteq\mathsf{SIZE}(\mathrm{poly})$ | For explicit problems: "the $5n$ circuit size lower bound" [IM02] (WRAP p. 2, image); basis and depth not stated in the source; measure circuit size. For this problem: none unconditional; it is EXP-hard under non-uniform reductions [ABK+06] (WRAP p. 5) |
 | OS-7 | Cor 4 (WRAP p. 5) = Cor 23 (p. 20, image) | as OS-6 | as OS-6 | (an equivalence, no threshold) | MKtP$[N^\varepsilon,N^\varepsilon+5\log N]$ has poly-size circuits for each $\varepsilon>0$ iff for all $\delta>0$ some $\varepsilon>0$ gives circuits of size $N^{1+\delta}$ | as OS-6 |
-| OS-8 | Thm 24 (p. 20, image) | MKtP$[(\log N)^d,(\log N)^d+5\log N]$ | probabilistic time with advice: $\mathsf{BPTIME}(N\,\mathrm{polylog}N)/\mathrm{polylog}N$; uniform with polylog advice | for each $d>0$: not in that class | $\mathsf{EXP}\not\subseteq\mathsf{SIZE}(\mathrm{poly})$ | not stated in the source (the paper gives only a conditional hardness, p. 20) |
-| OS-9 | Thm 5 (WRAP p. 5) | MCSP$[2^{\sqrt n}]$ on $N$-bit inputs, average case, zero error | formulas; basis not stated; leaves; non-uniform | no formulas of size $o(N)$ solve it on average | NP has no polynomial-size formulas | MCSP$[2^{\sqrt n}]$ is not solved in the worst case by formulas of nearly quadratic size [HS17] (WRAP p. 6). Average-case formula bounds $N^{3-o(1)}$ for explicit problems [KRT17] (WRAP p. 6) |
-| OS-10 | Thm 27 (p. 21, text) | MCSP$[s]$, $n\le s(n)\le 2^{o(n)}$, average case | a typical class $\mathfrak C$; gates (leaves for Formula); non-uniform | for some $\delta>0$: solving on average needs $\mathfrak C$-circuits of size $\Omega(N^\delta)$ | some $L\in\mathsf{NP}$ on $m=\Theta(n\,s(n)\log s(n))$ bits needs $\mathfrak C$-circuits of size $2^{\Omega(n)}$ | as OS-9 |
-| OS-11 | Cor 28 (p. 22, image) | MCSP$[n^c]$, some $c\ge1$, average case | circuits; gates; non-uniform | hard on average for circuits of size $N^\gamma$, some $\gamma>0$ | $\mathsf{NP}\not\subseteq\mathsf{SIZE}[2^{n^{o(1)}}]$ | not stated in the source |
-| OS-12 | Cor 29 (p. 22, image) | MCSP$[n^c]$, some $c\ge1$, average case | $\mathsf{AC}^0$; gates; depth not stated in the statement; non-uniform | not computable on average by $\mathsf{AC}^0[N^\gamma]$, some $\gamma>0$ | $\mathsf{NP}\not\subseteq\mathsf{NC}^1$ | not stated in the source |
-| OS-13 | Cor 30 (p. 22, image) | MCSP$[2^{n^\gamma}]$, $0<\gamma<1$, average case | formulas; leaves; non-uniform | not computable on average by formulas of size $N^{o(1)}$ | some $L\in\mathsf{NP}$ needs formulas of size $2^{\Omega((\log m)^{1/\gamma})}$ for infinitely many $m$ | not stated in the source |
-| OS-14 | Thm 6 (WRAP p. 6) = Thm 31 (p. 22, image) | $(\alpha,\beta)$-MCSP$[s]$, constants $1/2<\beta<\alpha\le1$, $c\in\mathbb N$, $s(n)\le2^{n^\gamma}$, $\gamma<1$ | uniform randomized algorithms with random access to the input, two-sided error $2/3$; time | for some $\varepsilon>0$: not computable in time $2^{(\log N)^{1-\varepsilon}}$ | $\mathsf{NP}\not\subseteq\mathsf{BPP}$ | An explicit $N$-bit function in P needs two-sided-error randomized branching programs of time $\omega(N)$ if the number of nodes is $\le2^{N^{1-\Omega(1)}}$ [BSSV03, Cor. 6.7] (WRAP p. 6) |
-| OS-15 | Thm 20(ii),(iii) (p. 17, image) | $(\alpha,\beta)$-MCSP$[s]$, $1/2<\beta<\alpha\le1$, $s=n^{k^\star}$ with $k^\star$ from part (i) | circuits; gates; non-uniform | (ii) not computable by circuits of size $N(\log N)^{O(1)}$; (iii) not by size $N\cdot2^{(\log N)^{o(1)}}$ | (ii) $\mathsf{NP}\not\subseteq\mathsf{SIZE}[\mathrm{poly}(n)]$; (iii) $\mathsf{NP}\not\subseteq\mathsf{SIZE}[2^{n^{o(1)}}]$ | Same theorem, part (i): unconditionally, circuits of size $\Omega(N)$ are needed (p. 17) |
-| OS-16 | Thm 7 (WRAP p. 6) = Thm 33 (p. 24, text) | $k$-Vertex-Cover, $k=(\log n)^C$, $C\in\mathbb N$ arbitrary; $m=\Theta(n^2)$ | $\mathsf{AC}^0_d$; gates; depth $d$; non-uniform | for every $d\ge1$ some $\varepsilon>0$: $\notin\mathsf{AC}^0_d[m^{1+\varepsilon}]$ | $\mathsf{NP}\not\subseteq\mathsf{NC}^1$ | not stated in the source for this problem; only conditional bounds under ETH (WRAP p. 6) |
-| OS-17 | Thm 8 (WRAP p. 6) = Thm 35 (p. 25, text) | $k$-Vertex-Cover, $k=n^{o(1)}$, adjacency matrix, $m=\Theta(n^2)$ | deterministic time-space (DTISP), random access to the input; uniform | for some $\varepsilon>0$: $\notin\mathsf{DTISP}[m^{1+\varepsilon},m^{o(1)}]$ | $\mathsf{P}\ne\mathsf{NP}$ | Vertex Cover $\notin\mathsf{DTISP}[m^{1.8},m^{o(1)}]$ (see [Wil07]), for another encoding (vertex list then edge list) and $k$ much closer to $n$ (WRAP p. 6) |
-| OS-18 | Thm 9 (WRAP p. 7) = Thm 38 (p. 26, text) | 3-SAT | probabilistic machines, time $m\,\mathrm{polylog}(m)$, $\mathrm{polylog}(m)$ random bits; refuted by deterministic poly-time machines; uniform | for every such $M$ a refuter $N$ exists (statement in Section 3) | $\mathsf{NEXP}\not\subseteq\mathsf{BPP}$ (Thm 9); Thm 38 writes $\mathsf{NEXP}\ne\mathsf{BPP}$ | No value; stronger running-time bounds for SAT without refuters hold only for sub-linear memory (WRAP p. 7) |
+| OS-8 | Thm 24 (p. 20, image) | MKtP$[(\log N)^d,(\log N)^d+5\log N]$ | probabilistic time with advice: $\mathsf{BPTIME}(N\,\mathrm{polylog}N)/\mathrm{polylog}N$; basis and depth: not stated in the source (a machine class); time; uniform with polylog advice | for each $d>0$: not in that class | $\mathsf{EXP}\not\subseteq\mathsf{SIZE}(\mathrm{poly})$ | not stated in the source (the paper gives only a conditional hardness, p. 20) |
+| OS-9 | Thm 5 (WRAP p. 5) | MCSP$[2^{\sqrt n}]$ on $N$-bit inputs, average case, zero error | formulas; basis: not stated in the source; leaves; depth: not stated in the source; non-uniform | no formulas of size $o(N)$ solve it on average | NP has no polynomial-size formulas | MCSP$[2^{\sqrt n}]$ "cannot be solved in the worst case by formulas of nearly quadratic size" [HS17] (WRAP p. 6, image); basis and depth not stated in the source; measure formula size. Doubt, the scout's reading: OPS21 footnote 14 doubts the proof sketch of [HS17, Lemma 27, Theorem 28]; whether this bound rests on them is not stated in either source (Section 7). "$N^{3-o(1)}$ average-case formula size lower bounds" for explicit problems [KRT17] (WRAP p. 6, image); basis and depth not stated in the source |
+| OS-10 | Thm 27 (p. 21, text) | MCSP$[s]$, $n\le s(n)\le 2^{o(n)}$, average case | a typical class $\mathfrak C$; basis and depth: not stated in the source (they depend on $\mathfrak C$); gates (leaves for Formula); non-uniform | for some $\delta>0$: solving on average needs $\mathfrak C$-circuits of size $\Omega(N^\delta)$ | some $L\in\mathsf{NP}$ on $m=\Theta(n\,s(n)\log s(n))$ bits needs $\mathfrak C$-circuits of size $2^{\Omega(n)}$ | as OS-9, with the doubt of OS-9 on the [HS17] bound (scout's reading; Section 7) |
+| OS-11 | Cor 28 (p. 22, image) | MCSP$[n^c]$, some $c\ge1$, average case | circuits; basis and depth: not stated in the source; gates; non-uniform | hard on average for circuits of size $N^\gamma$, some $\gamma>0$ | $\mathsf{NP}\not\subseteq\mathsf{SIZE}[2^{n^{o(1)}}]$ | not stated in the source |
+| OS-12 | Cor 29 (p. 22, image) | MCSP$[n^c]$, some $c\ge1$, average case | $\mathsf{AC}^0$; basis: not stated in the source; gates; depth: not stated in the statement; non-uniform | not computable on average by $\mathsf{AC}^0[N^\gamma]$, some $\gamma>0$ | $\mathsf{NP}\not\subseteq\mathsf{NC}^1$ | not stated in the source |
+| OS-13 | Cor 30 (p. 22, image) | MCSP$[2^{n^\gamma}]$, $0<\gamma<1$, average case | formulas; basis and depth: not stated in the source; leaves; non-uniform | not computable on average by formulas of size $N^{o(1)}$ | some $L\in\mathsf{NP}$ needs formulas of size $2^{\Omega((\log m)^{1/\gamma})}$ for infinitely many $m$ | not stated in the source |
+| OS-14 | Thm 6 (WRAP p. 6) = Thm 31 (p. 22, image) | $(\alpha,\beta)$-MCSP$[s]$, constants $1/2<\beta<\alpha\le1$, $c\in\mathbb N$, $s(n)\le2^{n^\gamma}$, $\gamma<1$ | uniform randomized algorithms with random access to the input, two-sided error $2/3$; basis and depth: not stated in the source (a machine model); time | for some $\varepsilon>0$: not computable in time $2^{(\log N)^{1-\varepsilon}}$ | $\mathsf{NP}\not\subseteq\mathsf{BPP}$ | An explicit $N$-bit function in P needs two-sided-error randomized branching programs of time $\omega(N)$ if the number of nodes is $\le2^{N^{1-\Omega(1)}}$ [BSSV03, Cor. 6.7] (WRAP p. 6, image). Model: "(non-uniform) randomized branching programs"; measures: time (the longest path) and number of nodes; basis and depth not stated in the source |
+| OS-15 | Thm 20(ii),(iii) (p. 17, image) | $(\alpha,\beta)$-MCSP$[s]$, $1/2<\beta<\alpha\le1$, $s=n^{k^\star}$ with $k^\star$ from part (i) | circuits; basis and depth: not stated in the source; gates; non-uniform | (ii) not computable by circuits of size $N(\log N)^{O(1)}$; (iii) not by size $N\cdot2^{(\log N)^{o(1)}}$ | (ii) $\mathsf{NP}\not\subseteq\mathsf{SIZE}[\mathrm{poly}(n)]$; (iii) $\mathsf{NP}\not\subseteq\mathsf{SIZE}[2^{n^{o(1)}}]$ | Same theorem, part (i): unconditionally, circuits of size $\Omega(N)$ are needed (p. 17); basis and depth not stated in the source; measure gates (p. 13) |
+| OS-16 | Thm 7 (WRAP p. 6) = Thm 33 (p. 23, image) | $k$-Vertex-Cover, $k=(\log n)^C$, $C\in\mathbb N$ arbitrary; $m=\Theta(n^2)$ | $\mathsf{AC}^0_d$; basis: not stated in the source; gates; depth $d$; non-uniform | for every $d\ge1$ some $\varepsilon>0$: $\notin\mathsf{AC}^0_d[m^{1+\varepsilon}]$ | $\mathsf{NP}\not\subseteq\mathsf{NC}^1$ | not stated in the source for this problem; only conditional bounds under ETH (WRAP p. 6) |
+| OS-17 | Thm 8 (WRAP p. 6) = Thm 35 (p. 25, text) | $k$-Vertex-Cover, $k=n^{o(1)}$, adjacency matrix, $m=\Theta(n^2)$ | deterministic time-space (DTISP), random access to the input; basis and depth: not stated in the source (a machine class); time and space; uniform | for some $\varepsilon>0$: $\notin\mathsf{DTISP}[m^{1+\varepsilon},m^{o(1)}]$ | $\mathsf{P}\ne\mathsf{NP}$ | Vertex Cover $\notin\mathsf{DTISP}[m^{1.8},m^{o(1)}]$ (see [Wil07]), for another encoding (vertex list then edge list) and $k$ much closer to $n$ (WRAP p. 6, image) |
+| OS-18 | Thm 9 (WRAP p. 7) = Thm 38 (p. 26, text) | 3-SAT | probabilistic machines, time $m\,\mathrm{polylog}(m)$, $\mathrm{polylog}(m)$ random bits; refuted by deterministic poly-time machines; basis and depth: not stated in the source (a machine model); uniform | for every such $M$ a refuter $N$ exists (statement in Section 3) | $\mathsf{NEXP}\not\subseteq\mathsf{BPP}$ (Thm 9); Thm 38 writes $\mathsf{NEXP}\ne\mathsf{BPP}$ | No value; stronger running-time bounds for SAT without refuters hold only for sub-linear memory (WRAP p. 7) |
 
 ## 3. OS18: the quantifiers, in the source's order
 
@@ -258,7 +270,8 @@ All pages are ToC pages.
   - $U_2$: fan-in two AND and OR (De Morgan; literals at the leaves). $B_2$: all
     Boolean functions of two bits. $U_2$-Formula-$\oplus$: $U_2$-formulas whose leaves
     are literals, constants, or parities of the input bits of any arity. Formula size:
-    number of leaves. "Formula" alone means De Morgan.
+    number of leaves. "Formula" alone means De Morgan. The depth of formulas is not
+    stated in the source.
   - $\mathsf{MAJ}^0_d\{s\}$: depth-$d$ circuits of majority gates $\sum_{i\in S}y_i\ge t$
     over the input literals; size = number of **wires**; "$d\ge1$ is fixed".
   - $\mathsf{TC}^0_d[s]$: threshold gates $\sum w_iy_i\ge t$, $w_i,t\in\mathbb R$; size =
@@ -272,23 +285,27 @@ All pages are ToC pages.
     the THR-THR-XOR sub-circuits have size "counted as a number of gates", and the whole
     circuit is an AND of them.
   - $(\mathsf{AC}^0[6])[s]$: not defined beyond the general $\mathfrak C[s]$ (gates); its
-    depth is not stated in the statement.
-  - All classes are non-uniform. Whether "$\notin$" means "for infinitely many $N$" or
-    "for all large $N$": not stated in the source.
+    depth is not stated in the statement. Its gate set is not stated in the source; the
+    proof of item 8 speaks of "mod 6 gates" (p. 16).
+  - Uniformity: the ToC states no convention. Scout's reading: all classes are
+    non-uniform; the proof of Theorem 1.4 speaks of "non-uniform circuits" (p. 17), and
+    the CCC version relates the classes "in the non-uniform case" (p. 27:9, image).
+    Whether "$\notin$" means "for infinitely many $N$" or "for all large $N$": not stated
+    in the source.
 
 ## 5. OPS21: the table
 
 | # | Statement, page | Problem, parameters | Model; basis; measure; depth; uniformity | Threshold | Conclusion | Best bound reported in the paper |
 | --- | --- | --- | --- | --- | --- | --- |
-| OPS-1 | Thm 1.1 item 1 (p. 5, image) | Gap-MKtP$[2^{\beta n},2^{\beta n}+cn]$, $n=\log N$ | Circuit; fan-in two, any fixed basis; gates; unbounded depth; non-uniform | $\notin\mathsf{Circuit}[N^{1+\varepsilon}]$ | $\mathsf{EXP}\not\subseteq\mathsf{Circuit}[\mathrm{poly}]$ | Table 1 (p. 3, image): $\mathsf P\not\subseteq\mathsf{Circuit}[cN]$ and $\mathsf{MA}/1\not\subseteq\mathsf{Circuit}[N^k]$ [26, 18]; $\mathsf{MA}_{\mathsf{EXP}}\not\subseteq\mathsf{Circuit}[\mathrm{poly}]$ [10, 53]; $\Sigma^p_2\not\subseteq\mathsf{Circuit}[N^k]$ [31] (references as printed in the table). For Gap-MKtP against circuits: not stated in the source |
-| OPS-2 | Thm 1.1 item 2 (p. 5, image) | same | $U_2$-Formula-$\oplus$; $\{\wedge,\vee\}$ fan-in two, leaves literals, constants or parities; leaves; unbounded depth; non-uniform | $\notin U_2\text{-}\mathsf{Formula}\text{-}\oplus[N^{1+\varepsilon}]$ | $\mathsf{EXP}\not\subseteq\mathsf{Formula}[\mathrm{poly}]$; p. 10 writes the consequence as $\mathsf{EXP}\not\subseteq\mathsf{NC}^1$ | Inner product on $N$ bits $\notin U_2\text{-}\mathsf{Formula}\text{-}\oplus[N^{1.99}]$, a result of Tal [59] (p. 10, image). For Gap-MKtP in this model: not stated in the source; the paper calls $\notin U_2\text{-}\mathsf{Formula}\text{-}\oplus[N^{1.01}]$ "obvious" in quotation marks (p. 10) |
-| OPS-3 | Thm 1.1 item 3 (p. 5, image) | same | AND-THR-THR-XOR; top AND, two threshold layers, parities at the bottom; gates (p. 16); depth 4 counting the XOR layer (scout's remark); non-uniform | $\notin\text{AND-THR-THR-XOR}[N^{1+\varepsilon}]$ | $\mathsf{EXP}\not\subseteq\mathsf{TC}^0_2[\mathrm{poly}]$ | Table 1: $\mathsf P\not\subseteq\mathsf{MAJ}\circ\mathsf{THR}\circ\mathsf{THR}[N^{3/2-o(1)}]$ [30]; the row states no unit; by the caption and p. 4, $\mathfrak C[s]$ counts gates. For THR-THR-XOR or AND-THR-THR-XOR: not stated in the source |
-| OPS-4 | Thm 1.1 item 4 (p. 5, image) | same | $\mathsf{MAJ}^0$; majority gates over literals; **wires**; depth $2d'+d+1$; non-uniform | $\notin\mathsf{MAJ}^0_{2d'+d+1}\{N^{1+(2/d')+\varepsilon}\}$ | $\mathsf{EXP}\not\subseteq\mathsf{MAJ}^0_d\{\mathrm{poly}\}$ | Table 1: $\mathsf P\not\subseteq\mathsf{TC}^0_d[N^{1+\exp(-d)}]$ (wires) [25] |
-| OPS-5 | Thm 1.1 item 5 (p. 5, image) | same | $B_2$-formulas; all two-bit gates; leaves; non-uniform | $\notin B_2\text{-}\mathsf{Formula}[N^{2+\varepsilon}]$ | $\mathsf{EXP}\not\subseteq\mathsf{Formula}[\mathrm{poly}]$ | Table 1: $\mathsf P\not\subseteq B_2\text{-}\mathsf{Formula}[N^{2-o(1)}]$ [44]. For Gap-MKtP: Thm 1.2 item 2 (p. 5), only for $s_1=2^{(1-\delta)n}$, $s_2=2^{n-1}$: $\notin B_2\text{-}\mathsf{Formula}[N^{2-\varepsilon}]$ |
-| OPS-6 | Thm 1.1 item 6 (p. 5, image) | same | De Morgan ($U_2$) formulas; leaves; non-uniform | $\notin U_2\text{-}\mathsf{Formula}[N^{3+\varepsilon}]$ | $\mathsf{EXP}\not\subseteq\mathsf{Formula}[\mathrm{poly}]$ | Table 1: $\mathsf P\not\subseteq U_2\text{-}\mathsf{Formula}[N^{3-o(1)}]$ [20, 58, 17]. For Gap-MKtP: Thm 1.2 item 1 (p. 5), for $s_1=2^{(1-\delta)n}$, $s_2=2^{n-1}$: $\notin U_2\text{-}\mathsf{Formula}[N^{3-\varepsilon}]$; Thm 1.3 (p. 6, image), for $s_1=Cn^2$, $s_2=2^{(\alpha/2)n-2}$: $\notin U_2\text{-}\mathsf{Formula}[N^{2-\alpha}]$ |
-| OPS-7 | Thm 1.1 item 7 (p. 5, image) | same | deterministic branching programs; size (unit not stated); non-uniform | $\notin\mathsf{BP}[N^{2+\varepsilon}]$ | $\mathsf{EXP}\not\subseteq\mathsf{BP}[\mathrm{poly}]$ | Table 1: $\mathsf P\not\subseteq\mathsf{BP}[N^{2-o(1)}]$ [44]. For Gap-MKtP: Thm 1.2 item 3, for $s_1=2^{(1-\delta)n}$, $s_2=2^{n-1}$: $\notin\mathsf{BP}[N^{2-\varepsilon}]$ |
-| OPS-8 | Thm 1.1 item 8 (p. 5, image) | same | $\mathsf{AC}^0[6]$; AND, OR, MOD 6; gates; depth not stated; non-uniform | $\notin(\mathsf{AC}^0[6])[N^{1+\varepsilon}]$ | $\mathsf{EXP}\not\subseteq\mathsf{AC}^0[6]$ | Table 1: quasi-$\mathsf{NP}\not\subseteq\mathsf{ACC}^0_d[\mathrm{poly}]$ [43]; caption: non-trivial lower bounds for a function in $\mathsf E=\mathsf{DTIME}[2^{O(N)}]$ against $\mathsf{ACC}^0_d$ are open |
-| OPS-9 | Thm 1.4 (p. 6, image) | Gap-MCSP$[2^{\beta n}/cn,\,2^{\beta n}]$, $N=2^n$ the truth-table length | Circuit; fan-in two, any fixed basis; gates; unbounded depth; non-uniform | $\notin\mathsf{Circuit}[N^{1+\varepsilon}]$ | $\mathsf{NP}\not\subseteq\mathsf{Circuit}[\mathrm{poly}]$ | Table 1 circuit rows, as OPS-1. For Gap-MCSP, only formulas: Thm 1.5 (p. 7, image): Gap-MCSP$[n^d,2^{(\alpha/2-o(1))n}]\notin U_2\text{-}\mathsf{Formula}[N^{2-\alpha}]$. Against circuits for Gap-MCSP: not stated in the source |
+| OPS-1 | Thm 1.1 item 1 (p. 5, image) | Gap-MKtP$[2^{\beta n},2^{\beta n}+cn]$, $n=\log N$ | Circuit; fan-in two, any fixed basis; gates; unbounded depth; non-uniform (scout's reading, Section 4) | $\notin\mathsf{Circuit}[N^{1+\varepsilon}]$ | $\mathsf{EXP}\not\subseteq\mathsf{Circuit}[\mathrm{poly}]$ | Table 1 (p. 3, image): $\mathsf P\not\subseteq\mathsf{Circuit}[cN]$ and $\mathsf{MA}/1\not\subseteq\mathsf{Circuit}[N^k]$ [26, 18]; $\mathsf{MA}_{\mathsf{EXP}}\not\subseteq\mathsf{Circuit}[\mathrm{poly}]$ [10, 53]; $\Sigma^p_2\not\subseteq\mathsf{Circuit}[N^k]$ [31] (references as printed in the table). Model, basis, measure and depth as in this row (p. 4). For Gap-MKtP against circuits: not stated in the source |
+| OPS-2 | Thm 1.1 item 2 (p. 5, image) | same | $U_2$-Formula-$\oplus$; $\{\wedge,\vee\}$ fan-in two, leaves literals, constants or parities; leaves; depth: not stated in the source; non-uniform (scout's reading, Section 4) | $\notin U_2\text{-}\mathsf{Formula}\text{-}\oplus[N^{1+\varepsilon}]$ | $\mathsf{EXP}\not\subseteq\mathsf{Formula}[\mathrm{poly}]$; p. 10 writes the consequence as $\mathsf{EXP}\not\subseteq\mathsf{NC}^1$ | Inner product on $N$ bits $\notin U_2\text{-}\mathsf{Formula}\text{-}\oplus[N^{1.99}]$, a result of Tal [59] (p. 10, image); basis and measure as in this row; depth not stated in the source. For Gap-MKtP in this model: not stated in the source; the paper calls $\notin U_2\text{-}\mathsf{Formula}\text{-}\oplus[N^{1.01}]$ "obvious" in quotation marks (p. 10) |
+| OPS-3 | Thm 1.1 item 3 (p. 5, image) | same | AND-THR-THR-XOR; top AND, two threshold layers, parities at the bottom; gates (p. 16); depth 4 counting the XOR layer (scout's remark); non-uniform (scout's reading, Section 4) | $\notin\text{AND-THR-THR-XOR}[N^{1+\varepsilon}]$ | $\mathsf{EXP}\not\subseteq\mathsf{TC}^0_2[\mathrm{poly}]$ | Table 1: $\mathsf P\not\subseteq\mathsf{MAJ}\circ\mathsf{THR}\circ\mathsf{THR}[N^{3/2-o(1)}]$ [30]; the row states no unit; by the caption and p. 4, $\mathfrak C[s]$ counts gates; basis and depth beyond the class name not stated in the source. For THR-THR-XOR or AND-THR-THR-XOR: not stated in the source |
+| OPS-4 | Thm 1.1 item 4 (p. 5, image) | same | $\mathsf{MAJ}^0$; majority gates over literals; **wires**; depth $2d'+d+1$; non-uniform (scout's reading, Section 4) | $\notin\mathsf{MAJ}^0_{2d'+d+1}\{N^{1+(2/d')+\varepsilon}\}$ | $\mathsf{EXP}\not\subseteq\mathsf{MAJ}^0_d\{\mathrm{poly}\}$ | Table 1: $\mathsf P\not\subseteq\mathsf{TC}^0_d[N^{1+\exp(-d)}]$ (wires) [25]; basis: threshold gates (p. 4); measure: wires, as the row says; depth $d$ |
+| OPS-5 | Thm 1.1 item 5 (p. 5, image) | same | $B_2$-formulas; all two-bit gates; leaves; depth: not stated in the source; non-uniform (scout's reading, Section 4) | $\notin B_2\text{-}\mathsf{Formula}[N^{2+\varepsilon}]$ | $\mathsf{EXP}\not\subseteq\mathsf{Formula}[\mathrm{poly}]$ ("Formula" alone means $U_2$, p. 4) | Table 1: $\mathsf P\not\subseteq B_2\text{-}\mathsf{Formula}[N^{2-o(1)}]$ [44]; basis and measure as in this row; depth not stated in the source. For Gap-MKtP: Thm 1.2 item 2 (p. 5), only for $s_1=2^{(1-\delta)n}$, $s_2=2^{n-1}$: $\notin B_2\text{-}\mathsf{Formula}[N^{2-\varepsilon}]$ |
+| OPS-6 | Thm 1.1 item 6 (p. 5, image) | same | De Morgan ($U_2$) formulas; leaves; depth: not stated in the source; non-uniform (scout's reading, Section 4) | $\notin U_2\text{-}\mathsf{Formula}[N^{3+\varepsilon}]$ | $\mathsf{EXP}\not\subseteq\mathsf{Formula}[\mathrm{poly}]$ | Table 1: $\mathsf P\not\subseteq U_2\text{-}\mathsf{Formula}[N^{3-o(1)}]$ [20, 58, 17]; basis and measure as in this row (also for Theorems 1.2 and 1.3 below); depth not stated in the source. For Gap-MKtP: Thm 1.2 item 1 (p. 5), for $s_1=2^{(1-\delta)n}$, $s_2=2^{n-1}$: $\notin U_2\text{-}\mathsf{Formula}[N^{3-\varepsilon}]$; Thm 1.3 (p. 6, image), for $s_1=Cn^2$, $s_2=2^{(\alpha/2)n-2}$: $\notin U_2\text{-}\mathsf{Formula}[N^{2-\alpha}]$ |
+| OPS-7 | Thm 1.1 item 7 (p. 5, image) | same | deterministic branching programs; basis: not stated in the source; size (unit not stated in the source); depth (length): not stated in the source; non-uniform (scout's reading, Section 4) | $\notin\mathsf{BP}[N^{2+\varepsilon}]$ | $\mathsf{EXP}\not\subseteq\mathsf{BP}[\mathrm{poly}]$ | Table 1: $\mathsf P\not\subseteq\mathsf{BP}[N^{2-o(1)}]$ [44]; unit of size, basis and length not stated in the source. For Gap-MKtP: Thm 1.2 item 3, for $s_1=2^{(1-\delta)n}$, $s_2=2^{n-1}$: $\notin\mathsf{BP}[N^{2-\varepsilon}]$ |
+| OPS-8 | Thm 1.1 item 8 (p. 5, image) | same | $\mathsf{AC}^0[6]$; gate set: not stated in the source (the proof speaks of "mod 6 gates", p. 16); gates; depth: not stated in the source; non-uniform (scout's reading, Section 4) | $\notin(\mathsf{AC}^0[6])[N^{1+\varepsilon}]$ | $\mathsf{EXP}\not\subseteq\mathsf{AC}^0[6]$ | Table 1: quasi-$\mathsf{NP}\not\subseteq\mathsf{ACC}^0_d[\mathrm{poly}]$ [43]; row label "Depth-$d$ circuits with mod gates"; gate set not stated in the source; measure gates by the convention of p. 4; depth $d$; caption: non-trivial lower bounds for a function in $\mathsf E=\mathsf{DTIME}[2^{O(N)}]$ against $\mathsf{ACC}^0_d$ are open |
+| OPS-9 | Thm 1.4 (p. 6, image) | Gap-MCSP$[2^{\beta n}/cn,\,2^{\beta n}]$, $N=2^n$ the truth-table length | Circuit; fan-in two, any fixed basis; gates; unbounded depth; non-uniform (scout's reading, Section 4) | $\notin\mathsf{Circuit}[N^{1+\varepsilon}]$ | $\mathsf{NP}\not\subseteq\mathsf{Circuit}[\mathrm{poly}]$ | Table 1 circuit rows, as OPS-1. For Gap-MCSP, only formulas: Thm 1.5 (p. 7, image): Gap-MCSP$[n^d,2^{(\alpha/2-o(1))n}]\notin U_2\text{-}\mathsf{Formula}[N^{2-\alpha}]$; basis $U_2$, leaves (p. 4); depth not stated in the source. Against circuits for Gap-MCSP: not stated in the source |
 
 A further conditional statement, listed for completeness. Scout's remark: it has the
 form "hypothesis implies lower bound", not "weak lower bound implies strong one", and the
@@ -358,11 +375,30 @@ All ToC pages. No passage says that OPS21 corrects OS18.
 - p. 31 (Section 6): one OS18 result, "[46, Theorem 1]", is described as: an
   average-case MCSP worst-case hard for superlinear formulas makes its succinct version
   hard for $\mathsf{NC}^1$. OS18's MCSP version "seems harder to analyse".
-- p. 27, footnote 14 (about Hirahara and Santhanam [21], not about OS18): the proof
-  sketch of [21, Theorem 28] "does not seem to address" the case $p^\Gamma L(\psi)<1$;
-  the paper says this is easily fixed and adds the assumption $q\le10^{-3}$ to its
-  Lemma 5.3. OS18 Appendix C.1 (Lemma 51, p. 37) adapts [HS17, Lemma 27]. Whether the
-  footnote affects OS18 Appendix C.1: not stated in either source.
+- p. 27, footnote 14 (image), about Hirahara and Santhanam [21], not about OS18. The
+  source's own remark: "The assumption that $q\le10^{-3}$ does not appear in [21,
+  Theorem 28]. The proof sketch appearing there does not seem to address the cases where
+  $p^\Gamma L(\psi)<1$ in their analyses of formula shrinkage in Lemma 27 and Theorem
+  28." The footnote says this "can be easily fixed", that "Lemma 27 is only affected by
+  a constant factor", and that the bound still holds "for a different universal constant
+  $c$" when $q$ is small enough that $cq^\Gamma\le1/2$. OPS21 Lemma 5.3 (p. 27, image),
+  credited to "[21, Theorem 28]; see [24, 32]", carries the added assumption
+  $q\le10^{-3}$. [21] is the CCC 2017 paper, doi 10.4230/LIPIcs.CCC.2017.7 (ToC
+  p. 34); OS18 cites the same CCC paper as [HS17] (ECCC p. 31).
+  - In OS18, printed: Proposition 49 (p. 36, image), "Shrinkage for Pseudorandom
+    Restrictions (cf. [IMZ12, HS17])", states $\mathbb E_{\sigma\sim\mathcal R^r_{p,k}}
+    [L(F\restriction_\sigma)]\le c^rp^2L(F)$ under the hypotheses of OPS21 Lemma 5.3
+    ($q=p^{1/r}$, $r\ge1$ an integer, $L(F)\cdot p^2\ge1$, $k=q^{-2}$, a composition of
+    $r$ independent $q$-regular $k$-wise independent restrictions) and without the
+    assumption $q\le10^{-3}$. Lemma 51 (p. 37, image) is an "Adaptation of Lemma 27 from
+    [HS17]". The proof of the strengthened Theorem 47 in Appendix C.1 uses both (p. 38,
+    text). Theorem 47 itself is attributed to [HS17] (p. 36, image).
+  - Scout's reading, not stated in either source: the doubt of footnote 14 may reach
+    OS18 Proposition 49, Lemma 51, the Appendix C.1 strengthening of Theorem 47, and
+    the [HS17] formula lower bound that OS18 cites (Theorem 47; WRAP p. 6). Neither
+    paper says whether it does. The doubt is carried, marked, to rows OS-1 to OS-4,
+    OS-9 and OS-10. Whether OS18's parameter choice in Appendix C.1 meets
+    $q\le10^{-3}$ is not stated in the source; a follow-up issue is proposed.
 
 ## 8. Barriers: what each paper says
 
@@ -404,17 +440,34 @@ All ToC pages. No passage says that OPS21 corrects OS18.
 
 ### 9.1 `e2/STATE.md` N13
 
-| Sentence | Verdict |
-| --- | --- |
-| "Source: Oliveira, Pich, Santhanam 2021." | confirmed: doi 10.4086/toc.2021.v017a011 resolves to ToC 17(11), 2021 (Section 0.2) |
-| "With $N=2^n$ the input length" | confirmed with a precision: for Gap-MCSP, $N=2^n$ is the truth-table length (p. 6); for Gap-MKtP, $N$ is the length of any string and $n=\log N$ is defined from it (p. 5) |
-| "and for a gap version of the problems named: a bound $N^{1+\varepsilon}$ for circuits (Gap-MCSP) gives $\mathsf{NP}\not\subseteq\mathsf P/\mathrm{poly}$." | corrected: Thm 1.4, p. 6. There is a universal $c\ge1$ such that: if $\exists\varepsilon>0$ such that for every small enough $\beta>0$, Gap-MCSP$[2^{\beta n}/cn,2^{\beta n}]\notin\mathsf{Circuit}[N^{1+\varepsilon}]$, then $\mathsf{NP}\not\subseteq\mathsf{Circuit}[\mathrm{poly}]$. Circuits: fan-in two, any fixed basis, size in gates (p. 4). The ToC writes $\mathsf{Circuit}[\mathrm{poly}]$; the CCC version states $\mathsf P/\mathrm{poly}=\mathsf{Circuit}[\mathrm{poly}]$ (p. 27:9, text) |
-| "For Gap-MKtP: $N^{1+\varepsilon}$ for $\mathsf{TC}^0$ ... gives that $\mathsf{EXP}$ is outside the polynomial-size class of that model." | corrected. No such item in the body of any version read. The ECCC and CCC abstracts state it (Section 0.2); the ToC abstract drops it. The body has: item 3, AND-THR-THR-XOR$[N^{1+\varepsilon}]$ (gates) gives $\mathsf{EXP}\not\subseteq\mathsf{TC}^0_2[\mathrm{poly}]$; item 4, $\mathsf{MAJ}^0_{2d'+d+1}\{N^{1+(2/d')+\varepsilon}\}$ (wires) gives $\mathsf{EXP}\not\subseteq\mathsf{MAJ}^0_d\{\mathrm{poly}\}$ (p. 5) |
-| "$N^{2+\varepsilon}$ for formulas over the full binary basis" gives EXP outside poly-size formulas | confirmed: Thm 1.1 item 5, p. 5 ($B_2$-Formula, leaves; conclusion $\mathsf{EXP}\not\subseteq\mathsf{Formula}[\mathrm{poly}]$) |
-| "$N^{3+\varepsilon}$ for De Morgan formulas" | confirmed: item 6, p. 5 ($U_2$-Formula) |
-| "$N^{2+\varepsilon}$ for branching programs" gives $\mathsf{EXP}\not\subseteq\mathsf{BP}[\mathrm{poly}]$ | confirmed: item 7, p. 5 |
-| (the parameters of "a gap version") | corrected: all items are for Gap-MKtP$[2^{\beta n},2^{\beta n}+cn]$, with $\exists\varepsilon\ \forall$ small $\beta$ and one universal $c$ (p. 5). The seed omits three items: Circuit$[N^{1+\varepsilon}]$ gives $\mathsf{EXP}\not\subseteq\mathsf{Circuit}[\mathrm{poly}]$ (item 1); $U_2$-Formula-$\oplus[N^{1+\varepsilon}]$ gives $\mathsf{EXP}\not\subseteq\mathsf{Formula}[\mathrm{poly}]$ (item 2); $(\mathsf{AC}^0[6])[N^{1+\varepsilon}]$ gives $\mathsf{EXP}\not\subseteq\mathsf{AC}^0[6]$ (item 8) |
-| "These concern $\mathsf{NP}$ and $\mathsf{EXP}$, not $\mathsf P$." | confirmed: Theorem 1.4 gives a lower bound for NP, Theorem 1.1 only for EXP (footnote 4, p. 7). No theorem of either paper concludes a lower bound for a problem in P (scout's remark, from the conclusion columns of Sections 2 and 5). The ToC abstract (p. 1, text) adds that the consequences include $\mathsf P\ne\mathsf{NP}$ |
+N13 (`e2/STATE.md`, lines 217-225) has a status line and three sentences. Each
+sentence is quoted in full on its first row. Where its parts need different verdicts,
+it is split; the parts together make the whole sentence, and each part has exactly one
+verdict. In sentence 2 the predicate "each give that $\mathsf{EXP}$ is outside the
+polynomial-size class of that model" is shared; each part is read with it. Pages are ToC
+pages unless marked.
+
+| Sentence | Part | Verdict |
+| --- | --- | --- |
+| Status line: "To be sourced; abstract. Source: Oliveira, Pich, Santhanam 2021." | "To be sourced; abstract." | confirmed, read as a description of the seed's basis (scout's reading of "abstract"): sentences 1 and 2 match the abstract of the ECCC and CCC versions, its phrase "$N=2^n$ denotes the input length" and items (1) to (5) of its unnumbered theorem (ECCC original and revision 1, p. 1; CCC, p. 27:1; images). The status itself is the chair's to change |
+| | "Source: Oliveira, Pich, Santhanam 2021." | confirmed: doi 10.4086/toc.2021.v017a011 resolves to ToC 17(11), 2021 (Section 0.2) |
+| 1: "With $N=2^n$ the input length, and for a gap version of the problems named: a bound $N^{1+\varepsilon}$ for circuits (Gap-MCSP) gives $\mathsf{NP}\not\subseteq\mathsf{P}/\mathrm{poly}$." | (a) "With $N=2^n$ the input length," | confirmed: the abstract of every version says "$N=2^n$ denotes the input length" (p. 1, image). In the body: for Gap-MCSP, $N=2^n$ is the truth-table length (p. 6, image); for Gap-MKtP, $N$ is the length of any string, and "Let $n=\log N$" (p. 5, image) |
+| | (b) "and for a gap version of the problems named:" | corrected: the gap versions are fixed. Gap-MCSP$[2^{\beta n}/cn,2^{\beta n}]$ (Thm 1.4, p. 6, image) and Gap-MKtP$[2^{\beta n},2^{\beta n}+cn]$ (Thm 1.1, p. 5, image). In each theorem there is one universal constant $c\ge1$, and the hypothesis holds for some $\varepsilon>0$ and "for every small enough $\beta>0$" |
+| | (c) "a bound $N^{1+\varepsilon}$ for circuits (Gap-MCSP) gives $\mathsf{NP}\not\subseteq\mathsf{P}/\mathrm{poly}$." | confirmed, with the parameters of 1(b): Thm 1.4, p. 6 (image): Gap-MCSP$[2^{\beta n}/cn,2^{\beta n}]\notin\mathsf{Circuit}[N^{1+\varepsilon}]$ gives $\mathsf{NP}\not\subseteq\mathsf{Circuit}[\mathrm{poly}]$. Circuits: fan-in two, any fixed basis, size in gates, unbounded depth (p. 4, image). The ToC writes $\mathsf{Circuit}[\mathrm{poly}]$, not $\mathsf P/\mathrm{poly}$. The CCC version states "$\mathsf P/\mathrm{poly}=\mathsf{Circuit}[\mathrm{poly}]$" (p. 27:9, image). The step from the printed conclusion to the seed's wording is the scout's |
+| 2: "For Gap-MKtP: $N^{1+\varepsilon}$ for $\mathsf{TC}^0$, $N^{2+\varepsilon}$ for formulas over the full binary basis, $N^{3+\varepsilon}$ for De Morgan formulas, $N^{2+\varepsilon}$ for branching programs each give that $\mathsf{EXP}$ is outside the polynomial-size class of that model." | (a) "For Gap-MKtP: $N^{1+\varepsilon}$ for $\mathsf{TC}^0$" | confirmed, as printed in an abstract only. Item (2) of the unnumbered "Theorem" in the abstracts of ECCC TR18-158, original and revision 1 (p. 1, image), and of CCC 2019 (p. 27:1, image), under the parameters and quantifiers of 1(b): "Gap-MKtP$[2^{\beta n},2^{\beta n}+cn]\notin\mathsf{TC}^0[N^{1+\varepsilon}]$, then $\mathsf{EXP}\not\subseteq\mathsf{TC}^0[\mathrm{poly}]$". The author-page copy has it too (extracted text). Not printed in the ToC version of 2021, which the seed names: its abstract drops the item (pp. 1-2, images). No numbered statement of any version states it. The body's statements on threshold circuits are Theorem 1.1 items 3 and 4 (p. 5, image; quoted in Section 10). Whether item 4 yields the abstract item: not stated in the source; Section 10 points to a derivation in audit 1, unaudited |
+| | (b) "$N^{2+\varepsilon}$ for formulas over the full binary basis" | confirmed: Thm 1.1 item 5, p. 5 (image): Gap-MKtP$[2^{\beta n},2^{\beta n}+cn]\notin B_2$-$\mathsf{Formula}[N^{2+\varepsilon}]$ gives $\mathsf{EXP}\not\subseteq\mathsf{Formula}[\mathrm{poly}]$. "Formula" alone means De Morgan formulas, over $U_2$ (p. 4, image). So the printed conclusion names the $U_2$ class, not the $B_2$ class of the seed. The CCC version states "$\mathsf{NC}^1=U_2$-$\mathsf{Formula}[\mathrm{poly}]=B_2$-$\mathsf{Formula}[\mathrm{poly}]$" "in the non-uniform case" (p. 27:9, image); the ToC does not. The step from the printed conclusion to the seed's wording is the scout's |
+| | (c) "$N^{3+\varepsilon}$ for De Morgan formulas" | confirmed: Thm 1.1 item 6, p. 5 (image): $\notin U_2$-$\mathsf{Formula}[N^{3+\varepsilon}]$ gives $\mathsf{EXP}\not\subseteq\mathsf{Formula}[\mathrm{poly}]$, the De Morgan class (p. 4) |
+| | (d) "$N^{2+\varepsilon}$ for branching programs" | confirmed: Thm 1.1 item 7, p. 5 (image): $\notin\mathsf{BP}[N^{2+\varepsilon}]$ gives $\mathsf{EXP}\not\subseteq\mathsf{BP}[\mathrm{poly}]$ |
+| 3: "These concern $\mathsf{NP}$ and $\mathsf{EXP}$, not $\mathsf{P}$." | whole sentence | confirmed: Theorem 1.4 gives a lower bound for NP, Theorem 1.1 only for EXP (footnote 4, p. 7, image). No theorem of either paper concludes a lower bound for a problem in P (scout's remark, from the conclusion columns of Sections 2 and 5). The ToC abstract (p. 1, image) adds that the consequences include $\mathsf P\ne\mathsf{NP}$ |
+
+A record, not a verdict. Theorem 1.1 has eight items (p. 5, image). Sentence 2 names the
+models of items 5, 6 and 7 and the $\mathsf{TC}^0$ item of the earlier abstracts. It does
+not name: item 1, $\mathsf{Circuit}[N^{1+\varepsilon}]$, conclusion
+$\mathsf{EXP}\not\subseteq\mathsf{Circuit}[\mathrm{poly}]$; item 2,
+$U_2$-$\mathsf{Formula}$-$\oplus[N^{1+\varepsilon}]$, conclusion
+$\mathsf{EXP}\not\subseteq\mathsf{Formula}[\mathrm{poly}]$; items 3 and 4, on threshold
+circuits (see 2(a) and Section 10); item 8, $(\mathsf{AC}^0[6])[N^{1+\varepsilon}]$,
+conclusion $\mathsf{EXP}\not\subseteq\mathsf{AC}^0[6]$.
 
 ### 9.2 `e2/BOARD.md` section 6.1, the two rows that cite N13
 
@@ -424,11 +477,11 @@ reports | $\varepsilon$".
 
 | Cell | Verdict |
 | --- | --- |
-| Separation | confirmed: items 2, 5, 6 conclude $\mathsf{EXP}\not\subseteq\mathsf{Formula}[\mathrm{poly}]$ (p. 5); p. 10 writes the consequence of item 2 as $\mathsf{EXP}\not\subseteq\mathsf{NC}^1$ |
+| Separation | confirmed: items 2, 5, 6 conclude $\mathsf{EXP}\not\subseteq\mathsf{Formula}[\mathrm{poly}]$ (p. 5); p. 10 writes the consequence of item 2 as $\mathsf{EXP}\not\subseteq\mathsf{NC}^1$. $\mathsf{NC}^1=U_2$-$\mathsf{Formula}[\mathrm{poly}]$ is stated in the CCC version (p. 27:9, image), not in the ToC; for items 5 and 6 the step from $\mathsf{Formula}[\mathrm{poly}]$ to $\mathsf{NC}^1$ is the scout's |
 | Problem | corrected: Gap-MKtP$[2^{\beta n},2^{\beta n}+cn]$, $n=\log N$, $\exists\varepsilon\ \forall$ small $\beta$, universal $c$ (p. 5) |
 | Model and measure | confirmed: formula size = number of leaves (p. 4). Basis: $B_2$ (item 5), $U_2$ (item 6), and also $U_2$ with parity leaves (item 2), which the row omits |
 | Threshold | confirmed for the two values: $B_2$-Formula$[N^{2+\varepsilon}]$, $U_2$-Formula$[N^{3+\varepsilon}]$ (items 5, 6, p. 5). Missing: $U_2$-Formula-$\oplus[N^{1+\varepsilon}]$ (item 2) |
-| Best proved, "as the paper reports" | filled: explicit functions in P: $B_2$: $N^{2-o(1)}$ [44]; $U_2$: $N^{3-o(1)}$ [20, 58, 17] (Table 1, p. 3). Gap-MKtP itself: $N^{3-\varepsilon}$ ($U_2$) and $N^{2-\varepsilon}$ ($B_2$) only for $s_1=2^{(1-\delta)n}$, $s_2=2^{n-1}$ (Thm 1.2, p. 5); $N^{2-\alpha}$ ($U_2$) for $s_1=Cn^2$, $s_2=2^{(\alpha/2)n-2}$ (Thm 1.3, p. 6). $U_2$ with parity leaves: inner product needs $N^{1.99}$ [59] (p. 10) |
+| Best proved, "as the paper reports" | corrected (the cell is a placeholder; the values the paper reports are): explicit functions in P: $B_2$: $N^{2-o(1)}$ [44]; $U_2$: $N^{3-o(1)}$ [20, 58, 17] (Table 1, p. 3). Gap-MKtP itself: $N^{3-\varepsilon}$ ($U_2$) and $N^{2-\varepsilon}$ ($B_2$) only for $s_1=2^{(1-\delta)n}$, $s_2=2^{n-1}$ (Thm 1.2, p. 5); $N^{2-\alpha}$ ($U_2$) for $s_1=Cn^2$, $s_2=2^{(\alpha/2)n-2}$ (Thm 1.3, p. 6). $U_2$ with parity leaves: inner product needs $N^{1.99}$ [59] (p. 10) |
 | Gap, "$\varepsilon$" | corrected: $\varepsilon$ separates the threshold from the bounds for explicit functions in P (Table 1). For Gap-MKtP in the parameter regime of Theorem 1.1 the paper reports, for $U_2$, only Theorem 1.3, with another $s_2$ (scout's remark, from the two statements) |
 
 Row "$\mathsf P/\mathrm{poly}$ against $\mathsf{NP}$ | Gap-MCSP | circuits, gates |
@@ -436,21 +489,44 @@ $N^{1+\varepsilon}$ (N13) | linear | $\varepsilon$".
 
 | Cell | Verdict |
 | --- | --- |
-| Separation | confirmed: $\mathsf{NP}\not\subseteq\mathsf{Circuit}[\mathrm{poly}]$ (Thm 1.4, p. 6); $\mathsf{Circuit}[\mathrm{poly}]=\mathsf P/\mathrm{poly}$ is stated in the CCC version (p. 27:9, text), not in the ToC |
+| Separation | confirmed: $\mathsf{NP}\not\subseteq\mathsf{Circuit}[\mathrm{poly}]$ (Thm 1.4, p. 6); $\mathsf{Circuit}[\mathrm{poly}]=\mathsf P/\mathrm{poly}$ is stated in the CCC version (p. 27:9, image), not in the ToC; the step is the scout's |
 | Problem | corrected: Gap-MCSP$[2^{\beta n}/cn,2^{\beta n}]$, $N=2^n$ (p. 6) |
-| Model and measure | confirmed: fan-in two circuits, any fixed basis, size in gates, unbounded depth, non-uniform (p. 4) |
+| Model and measure | confirmed: fan-in two circuits, any fixed basis, size in gates, unbounded depth (p. 4); non-uniform (scout's reading, Section 4) |
 | Threshold | confirmed: $N^{1+\varepsilon}$, with $\exists\varepsilon\ \forall$ small $\beta$ (p. 6) |
 | Best proved "linear" | confirmed for explicit functions in P: $\mathsf P\not\subseteq\mathsf{Circuit}[cN]$ [26, 18] (Table 1, p. 3). For Gap-MCSP against circuits: not stated in the source. For Gap-MCSP against $U_2$-formulas: $N^{2-\alpha}$ for $s_1=n^d$, $s_2=2^{(\alpha/2-o(1))n}$ (Thm 1.5, p. 7) |
 | Gap "$\varepsilon$" | confirmed as the exponent gap between $cN$ and $N^{1+\varepsilon}$ (scout's remark: arithmetic on the two cells) |
 
 ## 10. Abstract against full text
 
-- OPS21, ECCC and CCC abstracts: item (2), "Gap-MKtP $\notin\mathsf{TC}^0[N^{1+
-  \varepsilon}]$ implies $\mathsf{EXP}\not\subseteq\mathsf{TC}^0[\mathrm{poly}]$", has no
-  counterpart in the body. The body's threshold-circuit items are for
-  AND-THR-THR-XOR with conclusion $\mathsf{TC}^0_2$, and for majority circuits in wires
-  with depth $2d'+d+1$ and exponent $1+2/d'+\varepsilon$. The ToC abstract drops the
-  item.
+- OPS21, the $\mathsf{TC}^0$ item. What is printed, and nothing more:
+  - Abstracts of the author-page copy (extracted text), ECCC original and revision 1
+    (p. 1, images) and CCC (p. 27:1, image): an unnumbered "Theorem" with the preamble
+    of Theorem 1/1.1 ("There exists a universal constant $c\ge1$ ... If there exists
+    $\varepsilon>0$ such that for every small enough $\beta>0$"), item (2):
+    "Gap-MKtP$[2^{\beta n},2^{\beta n}+cn]\notin\mathsf{TC}^0[N^{1+\varepsilon}]$, then
+    $\mathsf{EXP}\not\subseteq\mathsf{TC}^0[\mathrm{poly}]$".
+  - ToC abstract (pp. 1-2, images): four items (Circuit, $B_2$-Formula,
+    $U_2$-Formula, BP); no $\mathsf{TC}^0$ item and no $\mathsf{AC}^0[6]$ item.
+  - Body, every version: no item with the hypothesis
+    $\notin\mathsf{TC}^0[N^{1+\varepsilon}]$ (ToC p. 5, image; search of the extracted
+    text of all five versions for "TC"). The items on threshold circuits are, in the ToC
+    numbering (p. 5, image): item 3, Gap-MKtP$[2^{\beta n},2^{\beta n}+cn]\notin$
+    AND-THR-THR-XOR$[N^{1+\varepsilon}]$ gives $\mathsf{EXP}\not\subseteq
+    \mathsf{TC}^0_2[\mathrm{poly}]$; item 4, Gap-MKtP$[2^{\beta n},2^{\beta n}+cn]\notin
+    \mathsf{MAJ}^0_{2d'+d+1}\{N^{1+(2/d')+\varepsilon}\}$ gives $\mathsf{EXP}\not\subseteq
+    \mathsf{MAJ}^0_d\{\mathrm{poly}\}$. $\mathsf{MAJ}^0$ size counts wires, $\mathsf{TC}^0$
+    size counts gates, and "$d\ge1$ is fixed" (p. 4, image). The ECCC files add "for some
+    $d'\ge1$" to item 4 (Section 0.2).
+  - CCC p. 27:9 (image): "$\mathsf{MAJ}^0[\mathrm{poly}]=\mathsf{TC}^0[\mathrm{poly}]$"
+    "in the non-uniform case"; "These equivalences might require a complexity overhead
+    in size or depth." Not in the ToC.
+  - The $\mathsf{AC}^0[6]$ item that the ToC abstract also drops is item 8 of the ToC
+    body (p. 5, image). No passage found gives a reason for either drop.
+  - Whether the abstract's $\mathsf{TC}^0$ item follows from item 4 is not stated in any
+    version read. The sheet makes no judgement on it. Audit 1 of this issue gives
+    a short derivation that item 4, with $d'$ chosen large, yields it: the auditor's,
+    unaudited (`ledger/2026-12-08-M-04-auditor-1.md`, defect D1). A follow-up issue is
+    proposed in the hand-in of the second scout run.
 - OPS21 ToC abstract: "would imply explicit superpolynomial lower bounds, including P ≠
   NP". The full text: Theorem 1.4 concludes $\mathsf{NP}\not\subseteq\mathsf{Circuit}
   [\mathrm{poly}]$ under an assumed bound with quantifiers $\exists\varepsilon\ \forall$
@@ -484,24 +560,38 @@ $N^{1+\varepsilon}$ (N13) | linear | $\varepsilon$".
   (pp. 14-27), Section 5 (pp. 28-29), Appendices A, B (pp. 33-35), and the statements of
   Appendix C (pp. 35-40). Proofs read only as cited above. Depth: sections.
 - OS18, WRAP manuscript: pp. 2-10 on page images; p. 11 (Theorem 18) in extracted text.
+- Second run (pages read again on images, for the fixes): ToC pp. 1-7, 10, 27; CCC
+  pp. 27:1, 27:9; ECCC TR18-158 original and revision 1, p. 1; OS18 ECCC pp. 6, 15, 23,
+  36, 37; WRAP pp. 2, 4, 6. Extracted text searched: all five OPS21 versions for "TC";
+  ToC for "AC [6]", "mod", "non-uniform", "[21]" and "[46"; OS18 ECCC for "HS17",
+  Theorem 47, Proposition 49, Lemma 51.
 
 ## 12. Not verified
 
 - Formulas taken from extracted text only, not from page images:
-  - OPS21 ToC pp. 1, 8, 9, 12-15, 17, 23, 25, 27, 29-31.
-  - ECCC TR18-158 original: all pages.
-  - ECCC TR18-158 revision 1: all pages but p. 5.
-  - CCC: all pages but pp. 27:1 and 27:4.
-  - OS18 ECCC: all pages but 17, 18, 20, 22, 34. This covers Lemma 16 (p. 14), Theorems
-    17 and 18 (pp. 15-16), Theorem 27 (p. 21), Theorems 33, 35, 38 (pp. 24-26),
-    Definitions 39 and 45 (pp. 33, 35), Appendices B and C (pp. 35-40). For Lemma 16 and Theorems 17, 18, 33, 35, 38 the manuscript
-    images of the counterparts (Lemma 11, Theorems 1, 2, 7, 8, 9) were read.
+  - OPS21 ToC pp. 8, 9, 12-15, 17, 23, 25, 29-31.
+  - ECCC TR18-158 original: all pages but p. 1.
+  - ECCC TR18-158 revision 1: all pages but pp. 1, 5.
+  - CCC: all pages but pp. 27:1, 27:4, 27:9.
+  - OS18 ECCC: all pages but 6, 15, 17, 18, 20, 22, 23, 34, 36, 37. This covers Lemma 16
+    (p. 14), Theorem 18 (p. 16), Theorem 27 (p. 21), Theorems 35 and 38 (pp. 25-26),
+    Definitions 39 and 45 (pp. 33, 35), Appendix B and Appendix C except pp. 36-37
+    (pp. 35, 38-40); in particular Theorems 53 and 55 (pp. 39-40), cited in row OS-5,
+    and the use of Proposition 49 and Lemma 51 on p. 38. For Lemma 16 and Theorems 18,
+    35, 38 the manuscript images of the counterparts (Lemma 11, Theorems 2, 8, 9) were
+    read.
 - The published FOCS text was not opened (no open copy). Differences from the WRAP
   manuscript: not determined.
-- The CCC/ToC differences on Definition 9/2.4 and on the dropped passages rest on CCC
-  extracted text.
+- The CCC/ToC difference on the footnote with $s_2=(1+o(1))s_1$ (CCC p. 27:8) rests on
+  CCC extracted text. Definition 9 and the review paragraph (CCC p. 27:9) were read on
+  an image in the second run.
+- The bearing of OPS21 footnote 14 on OS18 (Section 7; rows OS-1 to OS-4, OS-9, OS-10)
+  is a scout's reading. [HS17] was not opened, so whether its Theorem 28 and Lemma 27
+  underlie the bounds cited is not determined.
+- Whether OPS21 Theorem 1.1 item 4 yields the abstract's $\mathsf{TC}^0$ item: not
+  stated in the source; the auditor's derivation (Section 10) is unaudited.
 - The owner of the page users.ox.ac.uk/~coml0742 is not determined.
 - Every "best bound" cell is as the paper reports. None of the cited sources ([26],
   [18], [10], [53], [31], [44], [20], [58], [17], [30], [25], [43], [59], [HS17],
-  [IM02], [BSSV03], [Wil07], [ABK+06], [KRT17]) was opened in this run.
+  [IM02], [BSSV03], [Wil07], [ABK+06], [KRT17], [Hås98]) was opened in either run.
 - The table of OS18 rows was compared with the manuscript only for Theorems 1 to 9.
