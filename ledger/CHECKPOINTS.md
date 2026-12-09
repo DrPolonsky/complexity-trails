@@ -428,3 +428,49 @@ corrected (run 169); the second audit of A-11 passed with three minor defects (r
     (10.1007/BF01206317), and of Chen and others (10.1145/3538391).
   - Whether runs in flight outlive a sleep of the machine is still not tested.
 
+## Checkpoint 10, 9 Dec 2026, 00:03 EST: the usage window of 22:40 is spent (block 5)
+
+- **Profile.** `standard`, with the owner's marks of 8 Dec, 20:09 (`ops/LOAD.md`): full
+  rate to 90 percent, throttled to 95, never past 99. Usage watch now: 98 percent
+  of the five-hour window (resets 03:40), 65 percent of the week. Nothing is in
+  flight.
+- **Runs.** 198 to 222, as the run log of `e2/BOARD.md` lists them.
+- **Audited-pass since checkpoint 9, merged to `main`.** M-04 (third audit, after a
+  ruling). M-06 (second audit; the sheet follows the journal version of record). K-03a
+  (second audit). The K-04 scout note on what is in print (third audit, after a
+  ruling). The K-04 builder's note, seed N7 in full (first audit: no major defect, ten
+  minor): derived, not yet ruled proved.
+- **Handed in, not audited, on `team/k`.** The second builder run of K-04 (the minor
+  defects; Section 11 from the audited scout note): a diff read is owed, then a blind
+  referee, then the chair's ruling. The scout note of K-05 on seeds N8 and N9. The
+  second scout run of K-03b.
+- **Failed a first audit, reopened.** M-05: two major defects; a second scout run is
+  owed.
+- **Rulings.** `2026-12-08-M-04-chair-1.md`: a statement printed only in an abstract or
+  only in an earlier version gets "not found" for the version read. 
+  `2026-12-08-K-04-chair-1.md`: a third attempt for the scout note. The owner confirmed
+  the ruling `2026-12-08-M-03-chair-1.md` on 8 Dec.
+- **Practice changed.** Builders work on run branches of their own and commit as they
+  go (runs 206 and 221; both merged cleanly). The marks of the usage watch are 90 and
+  95. The briefs say: publish nothing, start no helper agents, save early, wrap long
+  jobs in `caffeinate -i`, do not stop on a notice of the watch.
+- **Slips.** After the pause of two hours the chair's first turn re-read its whole
+  context cold; that took about a tenth of the window. At the end of this window there
+  was no room left to keep it warm. One auditor (run 219) started two helper agents;
+  the chair stopped what was left of them. The chair again wrote clock times before
+  reading the clock; each was corrected.
+- **Not pushed.** The commits made after the last push (8 Dec, 23:48) are local. The
+  push follows the reset: every turn now costs usage that is not there.
+- **Held in the repository, not for release.** Doubts about published texts that audits
+  found to stand: the loss term of Theorem 9 of Mihajlin, Smal against its proof
+  (K-03b); Theorem 4 of Chen, Tell against Theorem 44 (M-02).
+- **Next, after the reset of 03:40.** Push. The diff read of the K-04 builder's second
+  run, then the blind referee for K-04. The audits of K-03b (second) and of the K-05
+  scout note. The second scout run of M-05. The comparisons with the owner's published
+  copies: M-11 first, then M-12, M-13, K-10. Scouts R-02, K-01 and the scout runs that
+  precede M-07 and M-08. The K-05 builder after its scout note has passed. On 9 Dec
+  the window that overlaps 10:00 to noon stops at about 50 percent.
+- **For the owner.** No open copy was found of: Yao 1989 (10.1145/73007.73025); Cook
+  1985 (10.1016/S0019-9958(85)80041-3); the journal text of Meir 2025
+  (10.1137/23M158615X); the full version of Koroth, Meir 2018. The hand-ins list more.
+
