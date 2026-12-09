@@ -1,0 +1,106 @@
+== Section 1: circuits for T_{m,k} against direct evaluation ==
+m=2 k=1 n=6 [exhaustive]
+    A: ok=True size=18 (closed 18, bound 54.0) depth=4 (closed 4)
+    A'(1U naming): ok=True size=18 (closed 18, bound 54.0) depth=4 (closed 4)
+    B: ok=True size=18 (closed 18, bound 45.0) depth=4 (closed 4)
+m=2 k=2 n=12 [exhaustive]
+    A: ok=True size=54 (closed 54, bound 108.0) depth=8 (closed 8)
+    A'(1U naming): ok=True size=54 (closed 54, bound 108.0) depth=8 (closed 8)
+    B: ok=True size=54 (closed 54, bound 90.0) depth=8 (closed 8)
+m=2 k=3 n=20 [random 2000]
+    A: ok=True size=126 (closed 126, bound 200.0) depth=12 (closed 12)
+    A'(1U naming): ok=True size=126 (closed 126, bound 200.0) depth=12 (closed 12)
+    B: ok=True size=126 (closed 126, bound 166.7) depth=12 (closed 12)
+m=2 k=4 n=32 [random 2000]
+    A: ok=True size=270 (closed 270, bound 384.0) depth=16 (closed 16)
+    A'(1U naming): ok=True size=270 (closed 270, bound 384.0) depth=16 (closed 16)
+    B: ok=True size=270 (closed 270, bound 320.0) depth=16 (closed 16)
+m=2 k=5 n=52 [random 2000]
+    A: ok=True size=558 (closed 558, bound 811.2) depth=20 (closed 20)
+    A'(1U naming): ok=True size=558 (closed 558, bound 811.2) depth=20 (closed 20)
+    B: ok=True size=558 (closed 558, bound 676.0) depth=20 (closed 20)
+m=2 k=6 n=88 [random 2000]
+    A: ok=True size=1134 (closed 1134, bound 1936.0) depth=24 (closed 24)
+    A'(1U naming): ok=True size=1134 (closed 1134, bound 1936.0) depth=24 (closed 24)
+    B: ok=True size=1134 (closed 1134, bound 1613.3) depth=24 (closed 24)
+m=3 k=1 n=11 [exhaustive]
+    A: ok=True size=42 (closed 42, bound 181.5) depth=6 (closed 6)
+    A'(1U naming): ok=True size=42 (closed 42, bound 181.5) depth=6 (closed 6)
+    B: ok=True size=46 (closed 46, bound 151.2) depth=6 (closed 6)
+m=3 k=2 n=25 [random 2000]
+    A: ok=True size=168 (closed 168, bound 468.8) depth=12 (closed 12)
+    A'(1U naming): ok=True size=168 (closed 168, bound 468.8) depth=12 (closed 12)
+    B: ok=True size=184 (closed 184, bound 390.6) depth=12 (closed 12)
+m=3 k=3 n=51 [random 2000]
+    A: ok=True size=546 (closed 546, bound 1300.5) depth=18 (closed 18)
+    A'(1U naming): ok=True size=546 (closed 546, bound 1300.5) depth=18 (closed 18)
+    B: ok=True size=598 (closed 598, bound 1083.8) depth=18 (closed 18)
+m=3 k=4 n=113 [random 2000]
+    A: ok=True size=1680 (closed 1680, bound 4788.4) depth=24 (closed 24)
+    A'(1U naming): ok=True size=1680 (closed 1680, bound 4788.4) depth=24 (closed 24)
+    B: ok=True size=1840 (closed 1840, bound 3990.3) depth=24 (closed 24)
+m=4 k=1 n=20 [random 2000]
+    A: ok=True size=90 (closed 90, bound 600.0) depth=8 (closed 8)
+    A'(1U naming): ok=True size=90 (closed 90, bound 600.0) depth=8 (closed 8)
+    B: ok=True size=110 (closed 110, bound 500.0) depth=7 (closed 7)
+m=4 k=2 n=48 [random 2000]
+    A: ok=True size=450 (closed 450, bound 1728.0) depth=16 (closed 16)
+    A'(1U naming): ok=True size=450 (closed 450, bound 1728.0) depth=16 (closed 16)
+    B: ok=True size=550 (closed 550, bound 1440.0) depth=14 (closed 14)
+m=4 k=3 n=112 [random 2000]
+    A: ok=True size=1890 (closed 1890, bound 6272.0) depth=24 (closed 24)
+    A'(1U naming): ok=True size=1890 (closed 1890, bound 6272.0) depth=24 (closed 24)
+    B: ok=True size=2310 (closed 2310, bound 5226.7) depth=21 (closed 21)
+m=5 k=1 n=37 [random 2000]
+    A: ok=True size=186 (closed 186, bound 2053.5) depth=10 (closed 10)
+    A'(1U naming): ok=True size=186 (closed 186, bound 2053.5) depth=10 (closed 10)
+    B: ok=True size=254 (closed 254, bound 1711.2) depth=9 (closed 9)
+m=5 k=2 n=89 [random 2000]
+    A: ok=True size=1116 (closed 1116, bound 5940.8) depth=20 (closed 20)
+    A'(1U naming): ok=True size=1116 (closed 1116, bound 5940.8) depth=20 (closed 20)
+    B: ok=True size=1524 (closed 1524, bound 4950.6) depth=18 (closed 18)
+m=5 k=3 n=221 [random 2000]
+    A: ok=True size=5766 (closed 5766, bound 24420.5) depth=30 (closed 30)
+    A'(1U naming): ok=True size=5766 (closed 5766, bound 24420.5) depth=30 (closed 30)
+    B: ok=True size=7874 (closed 7874, bound 20350.4) depth=27 (closed 27)
+m=6 k=1 n=70 [random 2000]
+    A: ok=True size=378 (closed 378, bound 7350.0) depth=12 (closed 12)
+    A'(1U naming): ok=True size=378 (closed 378, bound 7350.0) depth=12 (closed 12)
+    B: ok=True size=574 (closed 574, bound 6125.0) depth=10 (closed 10)
+m=6 k=2 n=164 [random 2000]
+    A: ok=True size=2646 (closed 2646, bound 20172.0) depth=24 (closed 24)
+    A'(1U naming): ok=True size=2646 (closed 2646, bound 20172.0) depth=24 (closed 24)
+    B: ok=True size=4018 (closed 4018, bound 16810.0) depth=20 (closed 20)
+m=7 k=1 n=135 [random 2000]
+    A: ok=True size=762 (closed 762, bound 27337.5) depth=14 (closed 14)
+    A'(1U naming): ok=True size=762 (closed 762, bound 27337.5) depth=14 (closed 14)
+    B: ok=True size=1278 (closed 1278, bound 22781.2) depth=11 (closed 11)
+m=7 k=2 n=305 [random 2000]
+    A: ok=True size=6096 (closed 6096, bound 69768.8) depth=28 (closed 28)
+    A'(1U naming): ok=True size=6096 (closed 6096, bound 69768.8) depth=28 (closed 28)
+    B: ok=True size=10224 (closed 10224, bound 58140.6) depth=22 (closed 22)
+
+== Padded T_N: one N under P2 and one under P1, random z of length N ==
+N=128: L=7 Lambda=3 m=4 k=3 n=112 <= N: True; circuit A ok: True; size 1890 <= 1.5N^2=24576.0: True; depth 24 <= log^2 N=49.00
+N=200: L=7 Lambda=3 m=4 k=3 n=112 <= N: True; circuit A ok: True; size 1890 <= 1.5N^2=60000.0: True; depth 24 <= log^2 N=58.43
+N=255: L=7 Lambda=3 m=4 k=3 n=112 <= N: True; circuit A ok: True; size 1890 <= 1.5N^2=97537.5: True; depth 24 <= log^2 N=63.91
+N=256: L=8 Lambda=3 m=5 k=3 n=221 <= N: True; circuit A ok: True; size 5766 <= 1.5N^2=98304.0: True; depth 30 <= log^2 N=64.00
+N=300: L=8 Lambda=3 m=5 k=3 n=221 <= N: True; circuit A ok: True; size 5766 <= 1.5N^2=135000.0: True; depth 30 <= log^2 N=67.71
+
+== Lemma 0(c): two-argument functions and their negations ==
+all 16 two-argument functions have a form of depth <= 2: True
+
+== Exact D(h) for all h on m <= 3 bits (convention 1.1) ==
+m=1: max D(h) = 0; Lemma 6a bound m+ceil(log m) = 1; Lemma 6b: some h has D > -0.585
+m=2: max D(h) = 2; Lemma 6a bound m+ceil(log m) = 3; Lemma 6b: some h has D > 0.158
+m=3: max D(h) = 4; Lemma 6a bound m+ceil(log m) = 5; Lemma 6b: some h has D > 1.000
+
+== Lemma 0 (b), (c): exact D, D' (NOT gates counted), D_B2 for all h on m <= 3 bits ==
+m=1: D<=D'<=D+1 for all 4 functions: True; D<=2 D_B2: True; max D=0, max D'=1, max D_B2=1
+m=2: D<=D'<=D+1 for all 16 functions: True; D<=2 D_B2: True; max D=2, max D'=3, max D_B2=1
+m=3: D<=D'<=D+1 for all 256 functions: True; D<=2 D_B2: True; max D=4, max D'=5, max D_B2=3
+
+== Lemma 6(b) counting: with d = floor(m - log(1+log(2m+2))), 2^d (1+log(2m+2)) <= 2^m ==
+violations: []
+
+Total failures: 0; time 0.4 s

@@ -1,0 +1,60 @@
+Lemma P1 (claimed for N >= 16; (K1) for N >= 256)
+  N=   5 m=1 k=0: mine: fail P1.1,P1.3b              builder: fail AssertionError((5, 1, 0))
+  N=   6 m=1 k=0: mine: fail P1.1,P1.3b              builder: fail AssertionError((6, 1, 0))
+  N=   7 m=1 k=0: mine: fail P1.1,P1.3b              builder: fail AssertionError((7, 1, 0))
+  N=   8 m=1 k=0: mine: fail P1.1,P1.3b              builder: fail AssertionError((8, 1, 0))
+  N=   9 m=1 k=0: mine: fail P1.1,P1.3b              builder: fail AssertionError((9, 1, 0))
+  N=  10 m=1 k=0: mine: fail P1.1,P1.3b              builder: fail AssertionError((10, 1, 0))
+  N=  11 m=1 k=0: mine: fail P1.1,P1.3b              builder: fail AssertionError((11, 1, 0))
+  N=  12 m=1 k=0: mine: fail P1.1,P1.3b              builder: fail AssertionError((12, 1, 0))
+  N=  13 m=1 k=0: mine: fail P1.1,P1.3b              builder: fail AssertionError((13, 1, 0))
+  N=  14 m=1 k=0: mine: fail P1.1,P1.3b              builder: fail AssertionError((14, 1, 0))
+  N=  15 m=1 k=0: mine: fail P1.1,P1.3b              builder: fail AssertionError((15, 1, 0))
+  N=  16 m=2 k=1: mine: all hold                     builder: pass
+  N=  17 m=2 k=1: mine: all hold                     builder: pass
+  N=  18 m=2 k=1: mine: all hold                     builder: pass
+  N=  19 m=2 k=1: mine: all hold                     builder: pass
+  N=  20 m=2 k=1: mine: all hold                     builder: pass
+  N= 250 m=4 k=1: mine: all hold                     builder: pass
+  N= 251 m=4 k=1: mine: all hold                     builder: pass
+  N= 252 m=4 k=1: mine: all hold                     builder: pass
+  N= 253 m=4 k=1: mine: all hold                     builder: pass
+  N= 254 m=4 k=1: mine: all hold                     builder: pass
+  N= 255 m=4 k=1: mine: all hold                     builder: pass
+  N= 256 m=5 k=1: mine: all hold                     builder: pass
+  N= 257 m=5 k=1: mine: all hold                     builder: pass
+  N= 258 m=5 k=1: mine: all hold                     builder: pass
+  N= 259 m=5 k=1: mine: all hold                     builder: pass
+  N= 260 m=5 k=1: mine: all hold                     builder: pass
+Lemma P2 (claimed for N >= 128)
+  N=  16 m=2 k=3: mine: fail P2.1,P2.2               builder: fail AssertionError((16, 2, 3))
+  N=  32 m=2 k=4: mine: fail P2.1                    builder: fail AssertionError((32, 2, 4))
+  N=  64 m=3 k=3: mine: fail P2.1                    builder: fail AssertionError((64, 3, 3))
+  N= 120 m=3 k=3: mine: fail P2.1                    builder: fail AssertionError((120, 3, 3))
+  N= 121 m=3 k=3: mine: fail P2.1                    builder: fail AssertionError((121, 3, 3))
+  N= 122 m=3 k=3: mine: fail P2.1                    builder: fail AssertionError((122, 3, 3))
+  N= 123 m=3 k=3: mine: fail P2.1                    builder: fail AssertionError((123, 3, 3))
+  N= 124 m=3 k=3: mine: fail P2.1                    builder: fail AssertionError((124, 3, 3))
+  N= 125 m=3 k=3: mine: fail P2.1                    builder: fail AssertionError((125, 3, 3))
+  N= 126 m=3 k=3: mine: fail P2.1                    builder: fail AssertionError((126, 3, 3))
+  N= 127 m=3 k=3: mine: fail P2.1                    builder: fail AssertionError((127, 3, 3))
+  N= 128 m=4 k=3: mine: all hold                     builder: pass
+  N= 129 m=4 k=3: mine: all hold                     builder: pass
+  N= 130 m=4 k=3: mine: all hold                     builder: pass
+  N= 131 m=4 k=3: mine: all hold                     builder: pass
+  N= 132 m=4 k=3: mine: all hold                     builder: pass
+  N= 133 m=4 k=3: mine: all hold                     builder: pass
+  N= 134 m=4 k=3: mine: all hold                     builder: pass
+  N= 135 m=4 k=3: mine: all hold                     builder: pass
+  N= 255 m=4 k=3: mine: all hold                     builder: pass
+  N= 256 m=5 k=3: mine: all hold                     builder: pass
+  N= 257 m=5 k=3: mine: all hold                     builder: pass
+  N= 511 m=5 k=3: mine: all hold                     builder: pass
+  N= 512 m=5 k=3: mine: all hold                     builder: pass
+  N= 513 m=5 k=3: mine: all hold                     builder: pass
+geq() in the permissive direction
+  diff=-5.0e-47, exact=none: refused
+  diff=-5.0e-47, exact=False: refused
+  diff=5.0e-47, exact=none: refused
+  diff=-1.0e-45, exact=True: refused
+  diff=1.0e-45, exact=none: accepted

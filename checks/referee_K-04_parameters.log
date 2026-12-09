@@ -1,0 +1,39 @@
+== Below the ranges ==
+N=2: P1 m=('err', 'special value') k=None; P2 L=1 Lambda=0 m=1
+N=3: P1 m=0 k=1; P2 L=1 Lambda=0 m=1
+N=4: P1 m=1 k=1; P2 L=2 Lambda=1 m=1
+N=5: P1 m=1 k=0; P2 L=2 Lambda=1 m=1
+N=6: P1 m=1 k=0; P2 L=2 Lambda=1 m=1
+N=7: P1 m=1 k=0; P2 L=2 Lambda=1 m=1
+N=8: P1 m=1 k=0; P2 L=3 Lambda=2 m=1
+N=9: P1 m=1 k=0; P2 L=3 Lambda=2 m=1
+N=10: P1 m=1 k=0; P2 L=3 Lambda=2 m=1
+N=11: P1 m=1 k=0; P2 L=3 Lambda=2 m=1
+N=12: P1 m=1 k=0; P2 L=3 Lambda=2 m=1
+N=13: P1 m=1 k=0; P2 L=3 Lambda=2 m=1
+N=14: P1 m=1 k=0; P2 L=3 Lambda=2 m=1
+N=15: P1 m=1 k=0; P2 L=3 Lambda=2 m=1
+P1 for N in [16, 20]: [(16, 2, 1), (17, 2, 1), (18, 2, 1), (19, 2, 1), (20, 2, 1)]
+P2 for N in [120, 130]: [(120, 3, 3), (121, 3, 3), (122, 3, 3), (123, 3, 3), (124, 3, 3), (125, 3, 3), (126, 3, 3), (127, 3, 3), (128, 4, 3), (129, 4, 3), (130, 4, 3)]
+P1 item 6 fails below 256 at 0 values of N, e.g. []
+P2 items 1-2 fail for N in [16,128) at 112 values; e.g. [(16, 2, 3, 20), (17, 2, 3, 20), (18, 2, 3, 20)] [(126, 3, 3, 51), (127, 3, 3, 51)]
+
+== Exhaustive: P1 for 16 <= N <= 65536, P2 for 128 <= N <= 65536 ==
+done in 16 s; failures so far 0; undecided 0
+
+== N = 2^j - 1, 2^j, 2^j + 1 for 17 <= j <= 1100 ==
+done in 22 s; failures so far 0; undecided 0
+
+== Transition points of P1: m1 jumps (l - lam = M) and k1 jumps (l/lam = j) ==
+m1 transitions for M < 700 done; 2091 values
+2412 values; done in 9 s; failures so far 0; undecided 0
+
+== 1500 random N of 8 to 1100 bits ==
+done in 10 s; failures so far 0; undecided 0
+
+== Section 2 remark: m1 = max{m : N^(2^m) <= 2^N}, k1+1 = max{j : (log N)^j <= N} ==
+mismatches: []
+
+2^256-1: l - lam - 248 lies in -1.23891e-77 -1.23891e-77
+
+TOTAL failures: 0; undecided: 0; time 57 s
