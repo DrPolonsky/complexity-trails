@@ -54,7 +54,7 @@ the abstract says that the full text qualifies.
 | ID | Issue | The hand-in must contain | Needs | Status |
 | --- | --- | --- | --- | --- |
 | R-01 | Builder. The reach table | One row per proved lemma: counting; simulation and hierarchy; gate elimination; Nechiporuk; Khrapchenko; shrinkage; Karchmer-Wigderson; Valiant's depth reduction; Hopcroft, Paul, Valiant; Impagliazzo, Paturi, Saks; the switching lemma. Columns: code class; the cost where it stops; the wall: locality with $\beta$ and cost convention, naturalness with the pseudo-random functions, relativization with the oracle; a proof or a source per cell. Start from root `notes/z/Z-06-unrestricted-bridges.md` | M-06, R-02 | open |
-| R-02 | Scout. Natural proofs for formulas | Razborov, Rudich in full; the assumptions that give pseudo-random functions in $\mathsf{NC}^1$ and $\mathsf{TC}^0$, with sources; which formula bounds the literature calls natural | | open |
+| R-02 | Scout. Natural proofs for formulas | Razborov, Rudich in full; the assumptions that give pseudo-random functions in $\mathsf{NC}^1$ and $\mathsf{TC}^0$, with sources; which formula bounds the literature calls natural | | running |
 | R-03 | Scout. Impagliazzo, Kabanets, Kolokolova 2009 in full, and the draft of Arora, Impagliazzo, Vazirani | Statement sheet: local checkability; what is shown independent of which axioms; versions | | open |
 | R-04 | Builder. Hypotheses X1 and X2 against the ledger and the reach table | A verdict per row; the refuters that were looked for | M-10, R-01 | open |
 | R-05 | Builder. The first-principles memo | As 6.3. After gate E2-1 | gate E2-1 | open |
@@ -264,3 +264,4 @@ starts fresh and the usage watch is the limit that binds. Up to 4 agents at once
 | 230 | K-04 | builder, third run (a fresh builder, on a run branch): the minor defects of runs 223 and 227 | `2026-12-09-K-04-builder-3.md` | handed in as `2026-12-09-K-04-builder-3.md`, merged from its run branch: the twelve minor defects repaired in wording and marks; no numbered statement and no proof changed; two defects disputed in part, with reasons. Not audited yet |
 | 231 | M-05 | auditor, second (a fresh auditor) | `2026-12-09-M-05-auditor-2.md` | running |
 | 232 | K-04 | auditor (the referee of run 227, now for the diff of the third builder run) | `2026-12-09-K-04-auditor-7.md` | pass: the twelve defects fixed; no numbered statement and no proof changed; every line of Sections 0 and 9 true as written; the builder's two partial disputes stand; three new minor defects |
+| 233 | R-02 | scout | `2026-12-09-R-02-scout-1.md` | running |
