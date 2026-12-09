@@ -617,8 +617,8 @@ statements it cites are sourced there (note, Sections 1 and 2, with versions and
 depths). I did not open the sources. I add no source. Every entry below restates the
 note's table, row by row, with two exceptions, both in the row of claim 1. They are
 taken not from the note but from the hand-in of its third audit,
-`ledger/2026-12-08-K-04-auditor-4.md`, section "Defects (auditors)", new minor defects
-1 and 2: the ceiling in the depth of Wegener's Theorem 5.1, and the remark that
+`ledger/2026-12-08-K-04-auditor-4.md`, minor defects 1 and 2 of its section "Defects
+(auditors)": the ceiling in the depth of Wegener's Theorem 5.1, and the remark that
 Section 9.8 of the book was not read. The note's row 1 itself writes
 $\log n+\log\log n+1$, and "states neither a basis nor uniformity on pp. 76 to 78"
 without that remark. This section is not used in any proof.
