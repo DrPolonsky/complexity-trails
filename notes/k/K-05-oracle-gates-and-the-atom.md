@@ -273,50 +273,174 @@ mine.
 
 ### 4.1 Definition and limitation
 
-A **depth bound** is a map $\mu$ from Boolean functions to $\mathbb R\cup\{-\infty\}$ with
-$\mu(f)\le D(f)$ for all $f$ (the bound a method proves for $f$; a method that proves
-nothing for $f$ has $\mu(f)=-\infty$).
+*Changed in builder run 2.* Run 1's Definition R let the gate fan-in $m$ range over all
+$m\ge m_1$, with no tie to the input length $n$ of $f$. With $m=n$ and $h=f$ it gave
+$\mu(f)\le D_{f,w(n)}(f)\le w(n)$ for every $f$; so every method robust in that sense was
+bounded by $c\log n$ on every function on $n$ bits, and run 1's proof of Corollary M (a)
+used exactly that case ($k=1$). First audit, defect M1. Run 1's Definition R, Lemma M and
+Corollary M are **withdrawn**; what follows replaces them.
 
-**Definition R.** Let $w\colon\mathbb N\to\mathbb R_{\ge0}$ and $m_1\ge1$. $\mu$ is
-**robust at charge $w$ from $m_1$** if for every $m\ge m_1$, every $h$ on $m$ bits and
-every Boolean $f$: $\mu(f)\le D_{h,w(m)}(f)$.
+A **Boolean function on $n$ bits** is a map $f\colon\{0,1\}^n\to\{0,1\}$; the number $n$
+is part of $f$. A **depth bound** is a map $\mu$ from Boolean functions to
+$\mathbb R\cup\{-\infty\}$ with $\mu(f)\le D(f)$ for all $f$ (the bound a method proves
+for $f$; a method that proves nothing for $f$ has $\mu(f)=-\infty$).
 
-This asks validity against gates for one function at a time, but for every choice of
-that function. It is weaker than validity against arbitrary gates of fan-in $m$ in one
-circuit, so the limitation below covers methods valid in that stronger sense too. By
-Lemma O0b, robust at charge $w$ implies robust at every charge $w'\ge w$.
+**Restricted oracle depth.** For $h$ on $m$ bits, $w\ge0$ and
+$q,a\in\mathbb N\cup\{\infty\}$, $D^{q,a}_{h,w}(f)$ is the least weighted depth (1.1) of
+an $h$-circuit computing $f$ that has at most $q$ oracle gates ($h$- and $\bar h$-gates
+together) and at most $a$ oracle gates on every path from a leaf to the output. So
+$D^{\infty,\infty}_{h,w}=D_{h,w}$, and $D_{h,w}(f)\le D^{q,a}_{h,w}(f)\le D(f)$, since a
+circuit without oracle gates is allowed.
 
-**Lemma M.** If $\mu$ is robust at charge $w$ from $m_1$, then for every $m\ge m_1$,
-every $h$ on $m$ bits and every $k\ge1$: $\mu(h^{\diamond k})\le k\,w(m)$.
+**Definition R (run 2).** The parameters are four functions of the input length $n$ and
+a threshold:
+- $\ell\colon\mathbb N\to\mathbb N$, the bound on the fan-in of oracle gates ("locality"
+  in Def. 11 of Chen and others, M-06 1.1);
+- $w\colon\mathbb N\to\mathbb R_{\ge0}$, the depth charge of an oracle gate;
+- $q,a\colon\mathbb N\to\mathbb N\cup\{\infty\}$, the number of oracle gates and the number
+  on a path ("quantity" and "adaptivity" in Def. 11);
+- $n_1\ge1$.
 
-*Proof.* Lemma O1a with $D_{h,w(m)}(h^{\diamond k})\le kw(m)$. $\square$
+A depth bound $\mu$ is **robust with parameters $(\ell,w,q,a)$ from $n_1$** if for every
+$n\ge n_1$, every $f$ on $n$ bits, every $m$ with $1\le m\le\ell(n)$ and every $h$ on $m$
+bits:
+$$\mu(f)\ \le\ D^{q(n),a(n)}_{h,w(n)}(f).$$
 
-**Corollary M.** Let $\mu$ be robust at charge $w$ from $m_1$, with $w(m)\le c\log m$ for
-all $m\ge m_1$ ($c>0$). Say that $\mu$ **certifies $H(t)$** if there is $m_0$ such that
-for every $m\ge m_0$ there is $h$ on $m$ bits with $\mu(h^{\diamond k})\ge k\,t(m)$ for
-every $k\ge1$. Then:
-(a) if $\mu$ certifies $H(t)$, then $t(m)\le c\log m$ for every $m\ge\max(m_0,m_1)$; so
-$\mu$ certifies $H(t)$ for no $t$ with $t(m)/\log m\to\infty$, and for no $t$ with
-$t(m)>c\log m$ for infinitely many $m$;
-(b) the bound on $D(T_N)$ that the route of K-04 (Lemma 2 with $H'(t)$ or $H(t)$) gets
-from such a certificate is at most $c\log N$ for every $T_{m,k}$ with $n(m,k)\le N$,
-$m\ge\max(m_0,m_1,2)$.
+**N8's case, with a constant $c>0$:** $\ell(n)=\lfloor\log n\rfloor$, $q=a=\infty$, and
+$w(n)=c\log\log n$ for $n\ge4$. N8 writes fan-in $\log N$; the floor is my reading, since
+a fan-in is an integer. N8's "cost $O(\log\log N)$" is a function of the input length, so
+$w$ is one too.
 
-*Proof.* (a) Lemma M at $k=1$: $t(m)\le\mu(h)\le w(m)\le c\log m$. (b) By (a),
-$t(m)\le c\log m$; then $k\,t(m)\le c\log(m^k)\le c\log N$, as in K-04 Prop. 5b. $\square$
+**Remarks.** (1) Robust with $(\ell,w,q,a)$ implies robust with $(\ell',w',q',a')$ when
+$\ell'\le\ell$, $w'\ge w$, $q'\le q$, $a'\le a$ pointwise: fewer circuits are allowed, or
+they cost more (Lemma O0b). In particular a method robust at a charge
+$w(n)\le c\log\log n$ is robust at $c\log\log n$. (2) The definition asks validity
+against gates for one function $h$ per circuit, but for every choice of $h$. Validity
+against gates for several functions in one circuit (N8's "arbitrary gates"; Def. 11 with
+one language $\mathcal O$, so one function per fan-in) is a stronger requirement. So
+every limitation below covers methods valid in that stronger sense too, with the same
+parameters. (3) Beside Def. 11 (M-06 1.1): the same parameters $q,\ell,a$ as functions of
+the input length; Def. 11 has no charge and asks $E_n\in\mathcal C$; here the class is
+the fan-in-2 circuits of 1.1 with oracle gates, measured by weighted depth.
+
+**The degenerate cases, checked.**
+(i) *The gate equal to the target; fan-in equal to the input length.* For $f$ on $n$
+bits, $h=f$ is an allowed gate iff $n\le\ell(n)$. Then $\mu(f)\le D^{q,a}_{f,w(n)}(f)\le
+w(n)$ whenever $q(n),a(n)\ge1$ (one gate over the leaves). This was run 1's case. It does
+not occur when $\ell(n)<n$, in particular not in N8's case.
+(ii) *$k=1$.* Lemma M below at $k=1$ has $f=h$ on $m$ bits with a gate of fan-in $m$; it
+needs $m\le\ell(m)$, the case (i). In N8's case Lemma M applies only when
+$m\le\lfloor k\log m\rfloor$, so $k\ge m/\log m$.
+(iii) *Padding.* Let $f$ be on $n$ bits and $f^+$ on $n'>n$ bits with
+$f^+(x,y)=f(x)$. If $n\le\ell(n')$, then $h=f$ is an allowed gate for $f^+$, and
+$\mu(f^+)\le w(n')$ when $q(n'),a(n')\ge1$. In N8's case this needs $n'\ge2^n$. So the
+definition does bound $\mu$ on functions with exponentially many dummy variables. Lemma M
+does not use this: if $h$ depends on all $m$ variables, then $h^{\diamond k}$ depends on
+all $m^k$ (proof of Lemma O1 b).
+(iv) *The definition does not bound every robust method by $O(\log n)$.* Lemma R0.
+
+**Lemma R0 (most functions keep a large robust bound).** Let $n\ge4$; let
+$1\le\ell(n)\le\log n$, $w(n)>0$, and $q(n),a(n)$ arbitrary; let
+$\beta=\max\big(1,\log\ell(n)/w(n)\big)$. For $f$ on $n$ bits let
+$$\mu^*(f)=\min\big\{D^{q(n),a(n)}_{h,w(n)}(f):\ 1\le m\le\ell(n),\ h\text{ on }m\text{ bits}\big\}.$$
+Then $\mu^*(f)\le D(f)$; every depth bound robust with $(\ell,w,q,a)$ from some
+$n_1\le n$ satisfies $\mu(f)\le\mu^*(f)$ for all $f$ on $n$ bits; and more than half of
+the functions $f$ on $n$ bits have
+$$\mu^*(f)\ >\ \frac{n-2-\log\log(2n+6)}{\beta}.$$
+In N8's case $\beta\le\max(1,1/c)$, since $\log\lfloor\log n\rfloor\le\log\log n$. So for
+every $n\ge4$ more than half of the functions on $n$ bits have
+$\mu^*(f)>\min(1,c)\,(n-2-\log\log(2n+6))$.
+
+*Proof.* $\mu^*\le D$: $D^{q,a}_{h,w}(f)\le D(f)$. The second claim is Definition R.
+The count: fix $m\le\ell(n)$ and $h$ on $m$ bits; write $w=w(n)$.
+If $m=1$, $h$ is a constant or a literal, so $D(h)=0\le w$, and
+$D^{q,a}_{h,w}(f)\ge D_{h,w}(f)=D(f)$ by Lemma O0c.
+If $m\ge2$, take an $h$-circuit for $f$ of weighted depth $d$ and unfold it into a tree
+(copy shared subcircuits); the function and the weighted depth stay the same. By
+induction over the tree, a node of weighted depth $d'$ has at most $2^{\beta d'}$ leaves
+below it: a leaf has 1; a fan-in-2 gate at most $2\cdot2^{\beta(d'-1)}\le2^{\beta d'}$,
+as $\beta\ge1$; an oracle gate at most $m\,2^{\beta(d'-w)}\le2^{\beta d'}$, as
+$\log m\le\log\ell(n)\le\beta w$. So the tree has $s\le S:=\lfloor2^{\beta d}\rfloor$
+leaves. Every inner node has 2 or $m\ge2$ children, so the tree has at most $2s-1$
+nodes. Its labels in preorder determine it, since a label fixes the number of children;
+there are $b=2n+6$ labels ($\wedge,\vee,h,\bar h$, $2n$ literals, 2 constants). The
+sequences of length 1 to $2S-1$ number $\sum_{j=1}^{2S-1}b^j<b^{2S}$. So fewer than
+$(2n+6)^{2^{\beta d+1}}$ functions on $n$ bits have $D_{h,w}\le d$. The same bound holds
+for $D\le d$ (the case $m=1$), by the same count without oracle labels, as $\beta\ge1$.
+The pairs $(m,h)$ number $\sum_{m=1}^{\ell(n)}2^{2^m}\le\ell(n)\,2^{2^{\ell(n)}}\le
+\log n\cdot2^n$. So fewer than $2^E$ functions have $\mu^*(f)\le d$, with
+$E=\log\log n+n+2^{\beta d+1}\log(2n+6)$. Take $\beta d=n-2-\log\log(2n+6)$; then
+$2^{\beta d+1}\log(2n+6)=2^{n-1}$. For $n\ge4$, $\log\log n+n+1\le2^{n-1}$ (at $n=4$:
+$6\le8$; going from $n$ to $n+1$ the left side grows by less than 2 and the right side by
+$2^{n-1}\ge8$). So $E\le2^n-1$, and fewer than half of the $2^{2^n}$ functions have
+$\mu^*(f)\le d$. $\square$
+
+Lemma R0 shows only that robustness in N8's case leaves room. It says nothing about
+$\mu^*$ of a given function, such as $T_N$.
+
+**Lemma M (run 2).** Let $\mu$ be robust with parameters $(\ell,w,q,a)$ from $n_1$. Let
+$m\ge2$, $k\ge1$ and $n=m^k$, with
+$$n\ge n_1,\qquad m\le\ell(n),\qquad q(n)\ge\frac{m^k-1}{m-1},\qquad a(n)\ge k.$$
+Then $\mu(h^{\diamond k})\le k\,w(n)$ for every $h$ on $m$ bits.
+
+*Proof.* $h^{\diamond k}$ is a function on $n=m^k$ bits. The tree of Lemma O1a is an
+$h$-circuit for it with one $h$-gate at each inner node: $\sum_{i=0}^{k-1}m^i=
+\frac{m^k-1}{m-1}$ oracle gates, $k$ on every path from a leaf to the output, weighted
+depth $k\,w(n)$. So $D^{q(n),a(n)}_{h,w(n)}(h^{\diamond k})\le k\,w(n)$. Definition R
+with $f=h^{\diamond k}$ and the gate $h$, allowed since $m\le\ell(n)$. $\square$
+
+**Corollary M (run 2).** Let $\mu$ be robust with parameters $(\ell,w,q,a)$ from $n_1$.
+Say that $\mu$ **certifies $H(t)$** if there is $m_0$ such that for every $m\ge m_0$
+there is $h$ on $m$ bits with $\mu(h^{\diamond k})\ge k\,t(m)$ for every $k\ge1$. For
+$m\ge2$ let $K(m)$ be the set of $k\ge1$ that satisfy the hypotheses of Lemma M, and
+$W(m)=\inf\{w(m^k):k\in K(m)\}$, with $W(m)=+\infty$ if $K(m)$ is empty.
+(a) If $\mu$ certifies $H(t)$ with threshold $m_0$, then $t(m)\le W(m)$ for every
+$m\ge\max(m_0,2)$.
+(b) In N8's case, $W(m)\le c\,(1+\log m)$ for every $m\ge\max(2,\log n_1)$. Hence if $\mu$
+certifies $H(t)$, then $t(m)\le c(1+\log m)\le2c\log m$ for every
+$m\ge\max(m_0,2,\log n_1)$. So $\mu$ certifies $H(t)$ for no $t$ with
+$t(m)/\log m\to\infty$, and for no $t$ with $t(m)>c(1+\log m)$ for infinitely many $m$.
+(c) In N8's case, if $\mu$ certifies $H(t)$, then for every $m\ge\max(m_0,2,\log n_1)$
+and $k\ge1$ the bound $D(T_{m,k})\ge k\,t(m)$ that K-04 Lemma 2 gives from the certified
+$h$ is at most $2c\log n(m,k)$; for $T_N$ under P2, with $m_2(N)\ge\max(m_0,2,\log n_1)$,
+it is at most $2c\log N$.
+
+*Proof.* (a) For $k\in K(m)$, with the certified $h$: $k\,t(m)\le\mu(h^{\diamond k})\le
+k\,w(m^k)$ by Lemma M. Divide by $k$ and take the infimum.
+(b) Let $k=\lceil m/\log m\rceil$. Then $k\log m\ge m$, so $\lfloor\log m^k\rfloor\ge m$,
+as $m$ is an integer: $m\le\ell(m^k)$. Also $m^k=2^{k\log m}\ge2^m\ge\max(n_1,4)$, and
+$q=a=\infty$. So $k\in K(m)$ and $W(m)\le w(m^k)=c\log(k\log m)$. Now
+$k\log m<(\frac m{\log m}+1)\log m=m+\log m\le2m$, so $W(m)\le c\log(2m)=c(1+\log m)$.
+Then (a). For $m\ge2$, $1+\log m\le2\log m$.
+(c) $k\,t(m)\le c\,k(1+\log m)\le2c\,k\log m=2c\log m^k\le2c\log n(m,k)$, as
+$m^k\le n(m,k)=k2^m+m^k$ (K-04, 1.3). Under P2, $n(m_2(N),k_2(N))\le N$ (K-04, 1.4).
+$\square$
+
+*What Corollary M does not say.* (1) It uses the certificate only at
+$k\ge m/\log m$ (degenerate case ii). A method that proves $D(h^{\diamond k})\ge k\,t(m)$
+only for smaller $k$ is not limited by it. K-04's route uses one pair
+$(m_2(N),k_2(N))$ per $N$. For that pair the gate of fan-in $m_2(N)$ is allowed for
+$h^{\diamond k_2(N)}$ in N8's case iff $2^{m}\le m^k$. Computed: this holds for 1033146
+of the 1049590 values of $N$ checked (all $N\in[128,2^{20}]$, and $N=2^j-1,2^j,2^j+1$
+above $2^{20}$, $j\le400$), and fails for instance at $N=2^{14}$ ($m=10$, $k=3$);
+`checks/K-05_oracle_depth.py`, its log. (2) It says nothing on $H'(t)$: the tree for
+$h_1\diamond\dots\diamond h_k$ needs gates for $k$ functions, and Definition R allows one.
+(3) It says nothing on $\mu(T_N)$. Whether a method robust in N8's case can have
+$\mu(T_N)=\omega(\log N)$ is **not argued** here. Lemma R0 shows only that robustness
+in N8's case does not by itself bound $\mu$ by $O(\log n)$ on all functions; it does not
+show that $\mu^*(T_N)$ is large, which would give $D(T_N)=\omega(\log N)$.
 
 *Against N8.* N8: "a lower-bound method for depth that stays valid when arbitrary gates
 of fan-in $\log N$ are added at cost $O(\log\log N)$ cannot prove $H(t)$ for such $t$."
-Corrected and proved as Corollary M: (i) the gates are of fan-in $m$, the arity of
-$H(t)$; under P2, $m=m_2(N)\le\log N$ and $w_m=\lceil\log m\rceil\le\lceil\log\log N\rceil$.
-N8's cost $O(\log\log N)$ is $O(\log m)$ under P2, since $m_2(N)\ge\log N-\log\log N-2$
-(K-04 Prop. 3), so $\log\log N\le2\log m$ for large $N$; it is the case of a constant
-$c$ of the corollary; the charge $\lceil\log m\rceil$ is the case $c=2$ (for $m\ge2$,
-$\lceil\log m\rceil\le2\log m$); (ii) robustness against gates for the single function
-$h$, for each $h$, suffices; "arbitrary gates" is more than needed; (iii) "cannot prove
-$H(t)$" is made exact as "does not certify $H(t)$"; (iv) the corollary limits the route
-through iterates of fixed functions. It does not say that such a method cannot prove
-$D(T_N)=\omega(\log N)$ by another route; that is **not argued** here.
+Corrected, and derived as Corollary M (b): (i) the fan-in bound and the charge are
+functions of the input length of the function computed: $\ell(n)=\lfloor\log n\rfloor$,
+$w(n)=c\log\log n$; no bound on the number of oracle gates or on the number per path;
+(ii) robustness against gates for one function at a time, for each function, suffices;
+"arbitrary gates" is more than needed (Remark 2); (iii) "cannot prove $H(t)$" is made
+exact as "does not certify $H(t)$", and the certificate is used only for
+$k\ge m/\log m$; (iv) the limitation is $t(m)\le c(1+\log m)$ for large $m$. It is a limit
+on certifying $H(t)$, and on the bound that K-04's route draws from such a certificate
+(c). It is not a limit on $D(T_N)$ or on $\mu(T_N)$ (3 above).
 
 ### 4.2 What the sheets record as surviving oracle gates, and with which charge
 
@@ -335,17 +459,21 @@ Statements of sources as the sheets record them (K-05-PA Sects. 2, 5.2; M-06 Sec
 | MCSP in $\mathsf{AC}^0_d$, Chen and others, Thm 53, p. 25:36 | yes, $\prod O_i\le N/(\log N)^{\omega(1)}$ | levels (reading: one per oracle) | constant depth |
 | MCSP formulas, Chen and others, Thm 60, p. 25:39 | yes, adaptivity $o(\log N/\log\log N)$ | $\mathrm{SIZE}_3$: fan-in $\beta$ multiplies by $\beta^2$ | size; note the adaptivity bound: the tree for $h^{\diamond k}$ under P2 has adaptivity $k_2(N)>\frac{\log N-2}{\log\log N}-1$ (K-04 Lemma P2 item 4), at that threshold's order |
 | Nechiporuk, Hrubeš, Rao, Thm 3, p. 383 | yes, arbitrary gates of fan-in $k$ | formulas, leaves; 1 per gate | size |
-| Oracle iteration, Aehlig, Cook, Nguyen, Thm 14, p. 10 | yes, for all oracles | every gate one level, size $<2^n$ | depth, charge 1, sequential iteration: a lower bound $d\ge\ell$ that holds for every oracle, one level per iterate, which is the most that Lemma M allows a method robust at $w=1$ (the iterate is computed with $\ell$ oracle gates in sequence); not the fan-in-2 model, and not the tree composition |
+| Oracle iteration, Aehlig, Cook, Nguyen, Thm 14, p. 10 | yes, for all oracles | every gate one level, size $<2^n$ | depth, charge 1, sequential iteration: a lower bound $d\ge\ell$ that holds for every oracle, one level per iterate (the iterate is computed with $\ell$ oracle gates in sequence). Compare Lemma M with $w\equiv1$: at most $k$ for the tree composition $h^{\diamond k}$, when $m\le\ell(m^k)$. Not the fan-in-2 model, and not the tree composition |
 | Monotone bounds, Yao 1989, as reported by Chen and others, p. 25:9, and Pich, p. 8 | yes, monotone oracles of bounded fan-in | not opened | monotone |
 | Wire bound for parity in $\mathsf{TC}^0_d$ [IPS97], Chen and others, p. 25:10 | **no**: "cannot be extended to circuits containing a certain number of oracles of fan-in $n^\varepsilon$, for a large enough depth $d$" | wires; depth charge not stated on the page | constant depth with majority gates |
 | Chen and others, Thm 50, p. 25:34 | **no**: "does not localize in the sense of Theorem 48" | size charge not stated; no construction printed | size; its function is a fixed hard function over parities (reading); Lemma C below is a depth analogue |
 | Uniform lower bound of [Oli19], Chen and others, fn. 14, p. 25:11 | **no** | uniform randomized algorithms | not circuits |
 
-**My comparison.** None of the bounds recorded in the sheets is a depth lower bound in
-the fan-in-2 model of 1.1 that is stated to survive gates charged
-$\lceil\log m\rceil$ or $\log m$. No source found that states a depth method robust in
-the sense of Definition R, after a search under the terms of K-05-PA Section 0: S1 to S5;
-T2 to T4, T8, T9; K-04 search Q13 to Q15.
+**My comparison** (changed in run 2). None of the bounds recorded in the sheets is a
+depth lower bound in the fan-in-2 model of 1.1 that is stated to survive oracle gates
+charged $\lceil\log m\rceil$, $\log m$ or $O(\log\log n)$. Two robust depth bounds are
+immediate here, and neither is a method from a source: $\log r(f)$ is robust with
+parameters $(\ell,w,\infty,\infty)$ whenever $w(n)\ge\log\ell(n)$ for all $n$ (Lemma O2 b,
+which needs $w\ge\log m$ for each allowed fan-in $m$), so in N8's case with $c\ge1$; and
+$\mu^*$ of Lemma R0 is robust by definition. No source found that states a depth lower
+bound for the model of 1.1 as valid in the sense of Definition R, after a search under
+the terms of K-05-PA Section 0: S1 to S5; T2 to T4, T8, T9; K-04 search Q13 to Q15.
 
 ### 4.3 Against "the formal definition of the locality barrier (M-06)"
 
@@ -355,12 +483,15 @@ oracle circuits $E_n\in\mathcal C$ with at most $q(n)$ oracle gates of fan-in at
 $\ell(n)$ and adaptivity at most $a(n)$ compute $L$ for some language $\mathcal O$; how
 an oracle gate counts towards size or depth is not stated (M-06 1.1, 1.4).
 
-My comparison. The tree of Lemma O1a is such an oracle circuit for $h^{\diamond k}$, with
-$q=\frac{m^k-1}{m-1}$ gates, locality $\ell=m$, adaptivity $a=k$, and
-$\mathcal O\cap\{0,1\}^m=h^{-1}(1)$; one $h$ per $m$ fits Def. 11's single language.
-Def. 11 fixes no depth charge, and its circuits are indexed by input length, not by
-$(m,k)$. Definition R adds the charge $w$ and is my formalization; it is not
-Def. 11 and not the barrier, which has no formal form in the source.
+My comparison (changed in run 2). The tree of Lemma O1a is such an oracle circuit for
+$h^{\diamond k}$, on $n=m^k$ inputs, with $q=\frac{m^k-1}{m-1}$ gates of fan-in $m$,
+adaptivity $a=k$, and $\mathcal O\cap\{0,1\}^m=h^{-1}(1)$; one $h$ per $m$ fits Def. 11's
+single language. It meets a locality bound $\ell(n)$ only if $m\le\ell(m^k)$; for
+$\ell(n)=\lfloor\log n\rfloor$ that needs $k\ge m/\log m$. Definition R (run 2) takes
+Def. 11's parameters $q,\ell,a$ as functions of the input length, adds the charge $w$,
+uses the fan-in-2 circuits of 1.1 with weighted depth in place of a class $\mathcal C$,
+and allows one gate function per circuit. It is my formalization; it is not Def. 11 and
+not the barrier, which has no formal form in the source.
 
 ## 5. What the cubic bound charges for
 
