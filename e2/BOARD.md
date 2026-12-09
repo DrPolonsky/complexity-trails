@@ -31,7 +31,7 @@ the abstract says that the full text qualifies.
 | M-05 | Scout. Magnification sheet II: McKay, Murray, Williams 2019; Chen, Jin, Williams 2019 and 2020 | As M-04 | | audited-pass on the second audit (run 231): sourced; Chen, Jin, Williams 2019 and 2020 at the depth "sections" in their published texts (open copies), McKay, Murray, Williams 2019 in the authors' copy, its published text not opened (no open copy). Five minor defects open, listed in `2026-12-09-M-05-auditor-2.md` |
 | M-06 | Scout. Read Chen and others 2022 in full (journal) | Statement sheet: the definition of the locality barrier; which magnification theorems are shown local; which techniques are shown to localize; the stated exceptions | | audited-pass on the second audit (run 209): sourced from the journal version of record (an open copy in an institutional repository). Not read in full: Section 1, Section 2.5, the statements of Section 5, Appendix A and the references were read in the journal; the rest was compared with the manuscript by a letter comparison, and the audit found nothing there that the items of the issue lack. Nine minor defects open, listed in `2026-12-08-M-06-auditor-2.md` |
 | M-07 | Scout, then builder. Is an amplification theorem with a superlinear size threshold in print for $\mathsf{NC}^1$ against $\mathsf{P}$? | The search record under at least five names; the nearest sources, with Murray, Williams 2017 and tree evaluation among them; then the theorem with its sheet, or a written reason why the self-reduction of circuit evaluation gives none (N16) | M-03 | open; its scout run is handed in (run 235, `notes/m/M-07-search-superlinear-threshold.md`); its audit is running (run 243); the builder run follows if the audit leaves it anything to do |
-| M-08 | Builder. Seeds S-D and S-pad (N15) | Proof or refutation with exact parameters; for S-D the source if it is in print | | open; the scout note is handed in (run 238, `notes/m/M-08-prior-art.md`); its audit is running (run 244); the builder run follows |
+| M-08 | Builder. Seeds S-D and S-pad (N15) | Proof or refutation with exact parameters; for S-D the source if it is in print | | open; the scout note failed its first audit (run 244): four major defects, fifteen minor, listed in `2026-12-09-M-08-auditor-1.md`; second scout run running (run 247); the builder run follows |
 | M-09 | Scout. The amplification phenomenon for provability in Chen, Li, Oliveira 2024 | Exact statements: which bounds, which theories; the relation to the rows of the ledger | | open |
 | M-10 | Builder. The threshold ledger | The table of 6.1; every cell with a source at full-text depth or a status | M-01 to M-08, K-02, K-03 | open |
 
@@ -193,6 +193,12 @@ Proposed by hand-ins, or split off by the chair, and added by the chair.
   still write in the team worktree and do not run git: their runs are short, and they
   save their one file early and after each section. The chair extends run branches to
   scouts if the first builder runs go well.
+- **Slides and talks (the chair, 9 Dec, asked by the audit of run 244).** Slides or a
+  recorded talk that an author has posted are recorded as a source of the kind
+  "slides", with their address and date. They are not a paper: a statement read only
+  there is not "sourced" as a theorem. But a row of a search note may not say "no
+  source found" while such slides state the thing; the row names the slides, marked as
+  slides, and beside them the nearest paper.
 - **Order (chair opening, step 3; rule 2 of "Rules added for expedition 2").** Wave 1
   is scouts only: M-01 to M-06, K-01, K-02, R-02, P-01, P-02, Z-20. M-01, M-02, M-03
   and K-02 go first. Every issue that asks for a proof, a construction or a statement
@@ -275,6 +281,7 @@ starts fresh and the usage watch is the limit that binds. Up to 4 agents at once
 | 241 | K-05 | builder, first run (on a run branch) | `2026-12-09-K-05-builder-1.md` | handed in as `2026-12-09-K-05-builder-1.md`, merged from its run branch: every numbered statement derived; two scripts with logs; corrections to seed N8 in three places and a refutation of one sentence of seed N9 are claimed. Not audited yet |
 | 242 | K-05 | auditor of the builder's note, first | `2026-12-09-K-05-auditor-4.md` | fail: two major defects (the definition of a method that stays valid with oracle gates does not tie the fan-in of the gates to the input length, so the limitation claimed is false as stated; the corrected form given for one sentence of N9 is itself false, by lemmas of the same note), seven minor. Most numbered lemmas confirmed, several by independent code; both builder scripts reproduce their logs |
 | 243 | M-07 | auditor of the scout note, first | `2026-12-09-M-07-auditor-1.md` | running |
-| 244 | M-08 | auditor of the scout note, first | `2026-12-09-M-08-auditor-1.md` | running |
+| 244 | M-08 | auditor of the scout note, first | `2026-12-09-M-08-auditor-1.md` | fail: four major defects (nearer sources missed for the consequence of the depth reduction and for the reading of the padding form, in works cited on pages the scout read and in a passage its own search pattern matches; one part searched under fewer than three names; one wrong statement about an audited sheet), fifteen minor |
 | 245 | R-02 | scout, second run (a fresh scout; the defects of run 240) | `2026-12-09-R-02-scout-2.md` | running |
 | 246 | K-05 | builder, second run (a fresh builder, on a run branch): the defects of run 242 | `2026-12-09-K-05-builder-2.md` | running |
+| 247 | M-08 | scout, second run on the note (a fresh scout; the defects of run 244) | `2026-12-09-M-08-scout-2.md` | running |
