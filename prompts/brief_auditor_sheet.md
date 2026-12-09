@@ -81,6 +81,8 @@ major defect makes a fail. Do not repair defects. Do not soften a fail.
 - Do not edit the sheet or the scout's hand-in. Other agents may work in the same
   worktree on other files. Touch none of them.
 - Temporary files go outside the repository, in the scratch folder of the dispatch.
+- Do the work yourself. Do not start other agents: the chair keeps the count of
+  agents at once and of usage.
 - Publish nothing. Write files with the file tools only. Do not use an artifact
   tool, a document connector or any upload, also not to edit a file of your own:
   that puts the content outside the repository.

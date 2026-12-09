@@ -26,6 +26,8 @@ answer the defects those audits found.
   hand-in under "Produced".
 - Temporary files go outside the repository, in the scratch folder of the dispatch.
 - Run no git command that changes anything. The chair commits.
+- Do the work yourself. Do not start other agents: the chair keeps the count of
+  agents at once and of usage.
 - Publish nothing. Write files with the file tools only. Do not use an artifact
   tool, a document connector or any upload, also not to edit a file of your own:
   that puts the content outside the repository.

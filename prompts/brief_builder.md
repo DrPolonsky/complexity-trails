@@ -32,6 +32,8 @@ dispatch wins. Written by the chair on 8 Dec 2026.
   `/Users/andrewpolonsky/ai/CT/complexity-trails/sources/pdf/`. Do not edit
   `sources/README.md`. List each saved file with its URL in the hand-in.
 - Temporary files go outside the repository, in the scratch folder of the dispatch.
+- Do the work yourself. Do not start other agents: the chair keeps the count of
+  agents at once and of usage.
 - Publish nothing. Write files with the file tools only. Do not use an artifact tool,
   a document connector or any upload.
 - A notice of the usage watch may reach you: a line that asks for a checkpoint or a
