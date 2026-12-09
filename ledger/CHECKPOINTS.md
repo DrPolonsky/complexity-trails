@@ -543,3 +543,35 @@ corrected (run 169); the second audit of A-11 passed with three minor defects (r
   adds about 6 percent. The watch's weekly stop mark is 95. Without a reset of the
   weekly figure the chair has room for one half window and part of another.
 
+## Checkpoint 13, 9 Dec 2026, 16:44 EST: the weekly figure is at its mark (block 5)
+
+- **Profile.** `standard`, with the owner's word of 9 Dec, 15:19 (`ops/LOAD.md`): proceed
+  to the week's limit, then wait for the reset. Usage watch now: 71 percent of the
+  five-hour window (resets 20:10), 94 percent of the week; the watch's weekly stop
+  mark is 95. Nothing is in flight.
+- **Runs.** 250 to 263, as the run log of `e2/BOARD.md` lists them.
+- **Proved.** K-05, seeds N8 and N9: the chair's ruling `2026-12-09-K-05-chair-2.md`, on
+  a second audit and a blind referee. Three groups of its statements stay derived; the
+  ruling names them.
+- **Audited-pass since checkpoint 12, merged to `main`.** M-07 (second audit): a theorem
+  of the asked form is in print, with a size threshold at logarithmic depth. The scout
+  note of M-08 (third audit, after a ruling) and the builder's note of M-08 (first
+  audit): the two seeds of N15 with exact parameters; derived, audited once. R-02
+  (fourth audit, after two rulings): its survey items are a search record, open at the
+  end.
+- **Failed a first audit, reopened.** R-01, the reach table: six major defects. A
+  second builder run is owed.
+- **Rulings.** `2026-12-09-M-08-chair-1.md`; `2026-12-09-R-02-chair-2.md` (how a search
+  issue ends: after a documented search and a diff read, a source found later is a
+  follow-up issue and not a fail); `2026-12-09-K-05-chair-2.md` (proved).
+- **Where gate E2-1 stands.** Of its three pieces of evidence: M-10, the threshold
+  ledger, can start: M-01 to M-08, K-02 and K-03 are audited. R-01, the reach table,
+  is in rework. K-06, the note for the gate, waits for M-10; K-04 and K-05 are proved.
+- **Not done.** The comparisons with the owner's four published copies (M-11, M-12,
+  M-13, K-10). The scouts K-01, K-07, R-03, P-01, P-02, Z-20 of wave 1. The follow-up
+  issues that hand-ins propose are not yet on the board. `sources/README.md` lists the
+  files saved up to checkpoint 9 only.
+- **Next, after the reset.** The builder run of M-10. The second builder run of R-01
+  and its audit. The audit of M-10. Then K-06 and its audit, then the gate file.
+- **For the owner.** The weekly figure needs the reset before the chair goes on.
+
