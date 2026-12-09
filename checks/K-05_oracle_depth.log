@@ -1,0 +1,20 @@
+part [128, 2^20]: values of N checked 1048449; N with k*ceil(log m) > log2 N: 33024; largest k*ceil(log m)/log2 N: 1.1250 at N = 2^8.000; N with m <= floor(log2 m^k): 1032065
+part 2^j-1, 2^j, 2^j+1 above 2^20 (j <= 400): values of N checked 1141; N with k*ceil(log m) > log2 N: 860; largest k*ceil(log m)/log2 N: 1.1364 at N = 2^22.000; N with m <= floor(log2 m^k): 1081
+all parts, distinct N: values checked 1049590; N with k*ceil(log m) > log2 N: 33884; N with m <= floor(log2 m^k): 1033146
+first N with k*ceil(log m) > log2 N (N, L, m, k, w, k*w): (256, 8, 5, 3, 3, 9)
+smallest margin in (4): 5.6781
+L= 7 m= 4 k=3 w=2 k*w= 6 log2 N=7 k*log2 m=6.00 m<=floor(log2 m^k): True
+L= 8 m= 5 k=3 w=3 k*w= 9 log2 N=8 k*log2 m=6.97 m<=floor(log2 m^k): True
+L= 9 m= 5 k=3 w=3 k*w= 9 log2 N=9 k*log2 m=6.97 m<=floor(log2 m^k): True
+L=10 m= 6 k=3 w=3 k*w= 9 log2 N=10 k*log2 m=7.75 m<=floor(log2 m^k): True
+L=11 m= 7 k=3 w=3 k*w= 9 log2 N=11 k*log2 m=8.42 m<=floor(log2 m^k): True
+L=12 m= 8 k=3 w=3 k*w= 9 log2 N=12 k*log2 m=9.00 m<=floor(log2 m^k): True
+L=13 m= 9 k=3 w=4 k*w=12 log2 N=13 k*log2 m=9.51 m<=floor(log2 m^k): True
+L=14 m=10 k=3 w=4 k*w=12 log2 N=14 k*log2 m=9.97 m<=floor(log2 m^k): False
+L=15 m=11 k=4 w=4 k*w=16 log2 N=15 k*log2 m=13.84 m<=floor(log2 m^k): True
+L=16 m=12 k=4 w=4 k*w=16 log2 N=16 k*log2 m=14.34 m<=floor(log2 m^k): True
+L=17 m=12 k=4 w=4 k*w=16 log2 N=17 k*log2 m=14.34 m<=floor(log2 m^k): True
+L=18 m=13 k=4 w=4 k*w=16 log2 N=18 k*log2 m=14.80 m<=floor(log2 m^k): True
+L=19 m=14 k=4 w=4 k*w=16 log2 N=19 k*log2 m=15.23 m<=floor(log2 m^k): True
+L=20 m=15 k=4 w=4 k*w=16 log2 N=20 k*log2 m=15.63 m<=floor(log2 m^k): True
+all assertions hold

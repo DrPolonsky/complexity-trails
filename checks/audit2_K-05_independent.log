@@ -1,0 +1,22 @@
+(1) n=1: exact depths, counts by depth [(0, 4)]
+(1) n=2: exact depths, counts by depth [(0, 6), (1, 8), (2, 2)]
+(1) n=3: exact depths, counts by depth [(0, 8), (1, 24), (2, 94), (3, 112), (4, 18)]
+(1) class sizes: n=4 depth<=3: 17806; n=6 depth<=2: 6724
+(1) Lemma T' (D(h<>g) >= D(h)) and D(h<>g) >= D(g) for non-constant h, on all pairs with (m,m') in (1,1..3),(2,1),(3,1),(2,2),(2,3),(3,2): 9496 pairs, no failure; 3900 pairs tested only up to the class depth (depth 3 on 6 variables)
+(1) restriction of the proof of Lemma T', m, m' <= 3: 74520 pairs (h, g); the restriction is h(z) or h(not z), of the same depth
+(1) Lemma T2, m=1: fraction with D <= -1.585 is 0.00000 < 0.50000; K-04 6a: max D = 0 <= 1
+(1) Lemma T2, m=2: fraction with D <= -0.842 is 0.00000 < 0.25000; K-04 6a: max D = 2 <= 3
+(1) Lemma T2, m=3: fraction with D <= 0.000 is 0.03125 < 0.06250; K-04 6a: max D = 4 <= 5
+(2) Remark 1 (N'): restriction of h'_1<>...<>h'_k equals h_1<>...<>h_k and h_1<>...<>h_k ignores fixed leaves: 3260 tuples (m=2: all, k=2,3; m=3: sampled, k=2,3)
+(2) (O1') dependence on all 8 variables: all 1000 triples on 2 bits
+(3) Corollary M (b): k* = ceil(m/log m), floor(log2 m^k*) >= m, k* log2 m <= 2m, exact, 2 <= m <= 4000
+(4) Lemma R0 count, exact, n=4..14, c in {1/4,1/2,1,2}: pairs*trees < 2^(2^n-1); largest log2(count) - (2^n - 1) = -6.9
+(4) leaf bound 2^(beta*wd) on 3000 random trees: no failure
+(5) [128,2^20]: 1048449 values; k*ceil(log m) > log N for 33024; ratio max 1.1250 at log2 N=8.000; gate allowed for 1032065
+(5) above 2^20: 1141 values; 860; ratio max 1.1364 at log2 N=22.000; gate allowed for 1081
+(5) total distinct: 1049590 values; 33884; gate allowed for 1033146
+(6)(i) parity: 2 ceil(j log a) <= 2m/3 + 2 whenever a^j <= 2^(m/3), m <= 45, all a, j
+(6)(i) random g on floor(m/2) bits: bound holds, 2 <= m <= 10^5; bound > 0 from m = 15
+(6)(iii) x - delta(x) increasing on 1..3000; m - delta(m) >= 0 for 3 <= m <= 10^5; FMT-1 comparison bound on 4 <= m < 600, m <= m' < 1200: no failure
+(6)(iii) 2 ceil(log m) > m - delta(m) for some m up to 11 (so for such m parity may lie in the class of h_2)
+all assertions hold
