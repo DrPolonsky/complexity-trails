@@ -199,7 +199,7 @@ starts fresh and the usage watch is the limit that binds. Up to 4 agents at once
 | 185 | M-02 | scout, second run (the defects of run 183) | `2026-12-08-M-02-scout-2.md` | handed in, 19:23: all ten defects taken up, none disputed; Chen, Tell now read in full in the report version; three inferences of the scout moved out of the sheet into proposed follow-ups. Not audited yet |
 | 186 | M-03 | scout, second run (the defects of run 180) | `2026-12-08-M-03-scout-2.md` | running |
 | 187 | K-02 | scout, second run (the defects of run 181) | `2026-12-08-K-02-scout-2.md` | handed in, 19:23: all thirteen defects taken up, none disputed; the ranking remark removed and replaced by the passages where the paper relates its forms; a second ranking of the same kind removed; forms G, H, I added. The publisher page did not open for the scout. Not audited yet |
-| 188 | M-02 | auditor, second (the diff) | `2026-12-08-M-02-auditor-2.md` | pass, 19:30: all ten defects of the first audit closed, each checked against the source; no major defect; two minor ones (N1: a page number; N2: Proposition 35 replaces only the middle-layer parity gates, the sheet says every gate) |
+| 188 | M-02 | auditor, second (the diff) | `2026-12-08-M-02-auditor-2.md` | pass, 19:27: all ten defects of the first audit closed, each checked against the source; no major defect; two minor ones (N1: a page number; N2: Proposition 35 replaces only the middle-layer parity gates, the sheet says every gate) |
 | 189 | K-02 | auditor, second (the diff) | `2026-12-08-K-02-auditor-2.md` | running |
 | 190 | M-01 | auditor, second (the diff) | `2026-12-08-M-01-auditor-2.md` | running |
 | 191 | M-06 | scout | `2026-12-08-M-06-scout-1.md` | running |
