@@ -407,7 +407,7 @@ The pairs $(m,h)$ number $\sum_{m=1}^{\ell(n)}2^{2^m}\le\ell(n)\,2^{2^{\ell(n)}}
 $E=\log\log n+n+2^{\beta d+1}\log(2n+6)$. Take $\beta d=n-2-\log\log(2n+6)$; then
 $2^{\beta d+1}\log(2n+6)=2^{n-1}$. For $n\ge4$, $\log\log n+n+1\le2^{n-1}$ (at $n=4$:
 $6\le8$; going from $n$ to $n+1$ the left side grows by less than 2 and the right side by
-$2^{n-1}\ge8$). So $E\le2^n-1$, and fewer than half of the $2^{2^n}$ functions have
+$2^{n-1}\ge8$; computed check for $n\le2000$: `checks/K-05_constructions.py`, part C4). So $E\le2^n-1$, and fewer than half of the $2^{2^n}$ functions have
 $\mu^*(f)\le d$. $\square$
 
 Lemma R0 shows only that robustness in N8's case leaves room. It says nothing about
@@ -446,7 +446,8 @@ k\,w(m^k)$ by Lemma M. Divide by $k$ and take the infimum.
 as $m$ is an integer: $m\le\ell(m^k)$. Also $m^k=2^{k\log m}\ge2^m\ge\max(n_1,4)$, and
 $q=a=\infty$. So $k\in K(m)$ and $W(m)\le w(m^k)=c\log(k\log m)$. Now
 $k\log m<(\frac m{\log m}+1)\log m=m+\log m\le2m$, so $W(m)\le c\log(2m)=c(1+\log m)$.
-Then (a). For $m\ge2$, $1+\log m\le2\log m$.
+Then (a). For $m\ge2$, $1+\log m\le2\log m$. (Computed check of $2^m\le m^k$ and
+$k\log m\le2m$ for $2\le m\le3000$: `checks/K-05_constructions.py`, part C5.)
 (c) $k\,t(m)\le c\,k(1+\log m)\le2c\,k\log m=2c\log m^k\le2c\log n(m,k)$, as
 $m^k\le n(m,k)=k2^m+m^k$ (K-04, 1.3). Under P2, $n(m_2(N),k_2(N))\le N$ (K-04, 1.4).
 $\square$
@@ -723,7 +724,8 @@ add what this note proves.
    compositions only, and its corrected form was false: first audit, defect M2). Here $h$
    is on $m$ bits (N9's letters), and $g$ is non-constant on $m'$ bits, $m'$ free. Write
    $\delta(x)=1+\log(1+\log(2x+2))$; then $x-\delta(x)$ increases for $x\ge1$ (its
-   derivative is $1-1/((\ln2)^2(x+1)(1+\log(2x+2)))>0$).
+   derivative is $1-1/((\ln2)^2(x+1)(1+\log(2x+2)))$, positive at $x=1$ and increasing;
+   computed check: `checks/K-05_constructions.py`, part C1).
 
    **Corrected form (derived).** The note derives a gain $D(h\diamond g)-D(g)=\omega(\log m)$
    in exactly two cases, (i) and (ii); the case (iii) is left.
@@ -761,7 +763,7 @@ add what this note proves.
      monotonicity of $x-\delta(x)$; $D(h)\le m+\lceil\log m\rceil$ by K-04 Lemma 6a).
      The case $m'=m$ is two random levels, Section 7.
    - $g=h_2^{\diamond j}$, $j\ge1$, with $h_2$ on $m\ge3$ bits and $D(h_2)>m-\delta(m)$.
-     As $m-\delta(m)\ge0$ for $m\ge3$, $h_2$ is not constant, nor are its iterates (proof
+     As $m-\delta(m)\ge0$ for $m\ge3$ ($=0$ at $m=3$, then increasing; part C3), $h_2$ is not constant, nor are its iterates (proof
      of Lemma O1 b). So $D(g)\ge D(h_2)$ (Lemma T$'$ for $j\ge2$), and $D(g)\ge D(h)-\lceil\log m\rceil-
      \delta(m)$ as above. This is the case that K-04 Lemma 7 needs, with $h_2=h$.
 
@@ -784,7 +786,8 @@ add what this note proves.
    certifies at most $\log L(h)+2\log m'\le m+\lceil\log m\rceil+2\log m'$ (Lemma D, K-04
    Lemma 6a), which exceeds $m'-\delta(m')$ by at most
    $\lceil\log m\rceil+2\log m+\delta(m)$ for $m\ge4$, since $2\log x+\delta(x)-x$
-   decreases for $x\ge4$.
+   decreases for $x\ge4$ (its derivative $\frac2{x\ln2}+\delta'(x)-1$ is negative at
+   $x=4$ and decreases; computed check: part C2 of the same script).
    **No source found** that states a gain $D(h\diamond g)\ge D(g)+\omega(\log m)$ for $g$
    uniformly random on $m'\ge m$ bits, or for $g=h_2^{\diamond j}$ with $h_2$ as above,
    after a search under: S6 to S9; T5, T10 (K-05-PA Section 0); and the sources of K-03a

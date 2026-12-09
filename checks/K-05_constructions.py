@@ -9,6 +9,18 @@
 (B) Lemma P (parity). The two-rail circuit u+ = (a+ & b-) | (a- & b+), u- = (a+ & b+) | (a- & b-)
     over a balanced split computes XOR_m and its negation with depth 2*ceil(log2 m), m = 1..64;
     correctness exhaustive for m <= 14, on 2000 random inputs above.
+(C) (added in builder run 2) arithmetic facts used in the repaired note, with
+    delta(x) = 1 + log2(1 + log2(2x + 2)):
+    (C1) x - delta(x) increases on the integers 1..10^6, and its derivative
+         1 - 1/((ln 2)^2 (x+1)(1 + log2(2x+2))) is positive at x = 1 (it increases in x);
+    (C2) 2 log2 x + delta(x) - x decreases on the integers 4..10^6, and its derivative
+         2/(x ln 2) + 1/((ln 2)^2 (x+1)(1 + log2(2x+2))) - 1 is negative at x = 4 (both
+         fractions decrease in x);
+    (C3) m - delta(m) >= 0 for m = 3..10^6 (value 0 at m = 3), and < 0 at m = 1, 2;
+    (C4) Lemma R0: log2 log2 n + n + 1 <= 2^(n-1) for n = 4..2000;
+    (C5) Corollary M (b): for m = 2..3000 and k = ceil(m / log2 m): 2^m <= m^k (exact
+         integers) and k log2 m <= 2m.
+    Floats are used in C1 to C4 (values far from the bounds); C5's first test is exact.
 """
 import itertools, random
 
@@ -101,7 +113,37 @@ def check_B():
             assert p == sum(x) % 2 and n == 1 - p
     return 64
 
+import math
+
+def delta(x):
+    return 1 + math.log2(1 + math.log2(2 * x + 2))
+
+def check_C():
+    ln2 = math.log(2)
+    d1 = lambda x: 1 - 1 / (ln2 ** 2 * (x + 1) * (1 + math.log2(2 * x + 2)))
+    d2 = lambda x: 2 / (x * ln2) + 1 / (ln2 ** 2 * (x + 1) * (1 + math.log2(2 * x + 2))) - 1
+    assert d1(1) > 0 and d2(4) < 0, (d1(1), d2(4))
+    prev = 1 - delta(1)
+    for x in range(2, 10 ** 6 + 1):
+        v = x - delta(x)
+        assert v > prev, x
+        prev = v
+    prev = 2 * math.log2(4) + delta(4) - 4
+    for x in range(5, 10 ** 6 + 1):
+        v = 2 * math.log2(x) + delta(x) - x
+        assert v < prev, x
+        prev = v
+    assert abs(3 - delta(3)) < 1e-12 and 1 - delta(1) < 0 and 2 - delta(2) < 0
+    assert all(m - delta(m) >= -1e-12 for m in range(3, 10 ** 6 + 1))
+    assert all(math.log2(math.log2(n)) + n + 1 <= 2 ** (n - 1) for n in range(4, 2001))
+    for m in range(2, 3001):
+        k = math.ceil(m / math.log2(m))
+        assert 2 ** m <= m ** k, m
+        assert k * math.log2(m) <= 2 * m, m
+    return "d1(1) = %.4f, d2(4) = %.4f" % (d1(1), d2(4))
+
 random.seed(5)
 print("(A) functions h on 3 bits with 1 <= r < 3 checked, k = 2 and 3:", check_A())
 print("(B) parity two-rail circuit, depth 2*ceil(log2 m), m = 1..", check_B())
+print("(C) arithmetic facts C1 to C5 hold;", check_C())
 print("all assertions hold")
