@@ -1,0 +1,295 @@
+n=1 identity: n=1 D=1 s=1 runs=6 skipped=0 ok=True
+n=1 NOT gate: n=1 D=1 s=1 runs=6 skipped=0 ok=True
+n=1 x AND not x (constant 0): n=1 D=1 s=1 runs=6 skipped=0 ok=True
+n=2 (x xor y) or 1 (constant 1): n=2 D=2 s=2 runs=8 skipped=0 ok=True
+n=2 repeated input: n=2 D=2 s=2 runs=8 skipped=0 ok=True
+random #0: n=4 D=8 s=12 runs=20 skipped=0 ok=True
+random #1: n=1 D=18 s=25 runs=38 skipped=2 ok=True
+random #2: n=4 D=5 s=6 runs=14 skipped=0 ok=True
+random #3: n=2 D=18 s=23 runs=38 skipped=2 ok=True
+random #4: n=6 D=4 s=5 runs=12 skipped=0 ok=True
+random #5: n=6 D=6 s=6 runs=16 skipped=0 ok=True
+random #6: n=8 D=9 s=9 runs=22 skipped=0 ok=True
+random #7: n=6 D=4 s=4 runs=12 skipped=0 ok=True
+random #8: n=8 D=12 s=14 runs=28 skipped=0 ok=True
+random #9: n=3 D=12 s=16 runs=28 skipped=0 ok=True
+random #10: n=4 D=17 s=22 runs=36 skipped=2 ok=True
+random #11: n=4 D=18 s=25 runs=40 skipped=0 ok=True
+random #12: n=8 D=9 s=11 runs=22 skipped=0 ok=True
+random #13: n=6 D=3 s=3 runs=10 skipped=0 ok=True
+random #14: n=8 D=2 s=2 runs=8 skipped=0 ok=True
+random #15: n=5 D=6 s=6 runs=16 skipped=0 ok=True
+random #16: n=7 D=2 s=2 runs=8 skipped=0 ok=True
+random #17: n=7 D=15 s=23 runs=34 skipped=0 ok=True
+random #18: n=4 D=1 s=1 runs=6 skipped=0 ok=True
+random #19: n=5 D=5 s=6 runs=14 skipped=0 ok=True
+random #20: n=6 D=15 s=22 runs=34 skipped=0 ok=True
+random #21: n=6 D=14 s=14 runs=32 skipped=0 ok=True
+random #22: n=3 D=6 s=8 runs=16 skipped=0 ok=True
+random #23: n=3 D=14 s=18 runs=32 skipped=0 ok=True
+random #24: n=3 D=16 s=23 runs=36 skipped=0 ok=True
+random #25: n=4 D=10 s=14 runs=24 skipped=0 ok=True
+random #26: n=2 D=9 s=13 runs=22 skipped=0 ok=True
+random #27: n=4 D=10 s=16 runs=24 skipped=0 ok=True
+random #28: n=3 D=6 s=6 runs=16 skipped=0 ok=True
+random #29: n=2 D=8 s=10 runs=20 skipped=0 ok=True
+random #30: n=2 D=8 s=9 runs=20 skipped=0 ok=True
+random #31: n=3 D=17 s=26 runs=33 skipped=5 ok=True
+random #32: n=1 D=4 s=5 runs=12 skipped=0 ok=True
+random #33: n=1 D=9 s=10 runs=22 skipped=0 ok=True
+random #34: n=1 D=3 s=3 runs=10 skipped=0 ok=True
+random #35: n=1 D=2 s=2 runs=8 skipped=0 ok=True
+random #36: n=6 D=7 s=9 runs=18 skipped=0 ok=True
+random #37: n=6 D=4 s=4 runs=12 skipped=0 ok=True
+random #38: n=6 D=10 s=14 runs=24 skipped=0 ok=True
+random #39: n=8 D=6 s=7 runs=16 skipped=0 ok=True
+random #40: n=1 D=8 s=10 runs=20 skipped=0 ok=True
+random #41: n=3 D=2 s=2 runs=8 skipped=0 ok=True
+random #42: n=8 D=13 s=17 runs=30 skipped=0 ok=True
+random #43: n=1 D=11 s=11 runs=26 skipped=0 ok=True
+random #44: n=2 D=7 s=8 runs=18 skipped=0 ok=True
+random #45: n=8 D=11 s=12 runs=26 skipped=0 ok=True
+random #46: n=4 D=15 s=23 runs=32 skipped=2 ok=True
+random #47: n=4 D=11 s=13 runs=26 skipped=0 ok=True
+random #48: n=1 D=2 s=2 runs=8 skipped=0 ok=True
+random #49: n=8 D=21 s=24 runs=44 skipped=2 ok=True
+random #50: n=6 D=4 s=4 runs=12 skipped=0 ok=True
+random #51: n=2 D=7 s=7 runs=18 skipped=0 ok=True
+random #52: n=2 D=17 s=20 runs=36 skipped=2 ok=True
+random #53: n=1 D=12 s=13 runs=28 skipped=0 ok=True
+random #54: n=8 D=11 s=14 runs=26 skipped=0 ok=True
+random #55: n=2 D=14 s=20 runs=32 skipped=0 ok=True
+random #56: n=5 D=2 s=2 runs=8 skipped=0 ok=True
+random #57: n=8 D=11 s=14 runs=26 skipped=0 ok=True
+random #58: n=6 D=9 s=13 runs=22 skipped=0 ok=True
+random #59: n=8 D=2 s=2 runs=8 skipped=0 ok=True
+random #60: n=7 D=13 s=14 runs=30 skipped=0 ok=True
+random #61: n=2 D=13 s=18 runs=30 skipped=0 ok=True
+random #62: n=3 D=13 s=17 runs=30 skipped=0 ok=True
+random #63: n=7 D=13 s=18 runs=30 skipped=0 ok=True
+random #64: n=2 D=15 s=17 runs=34 skipped=0 ok=True
+random #65: n=5 D=10 s=15 runs=24 skipped=0 ok=True
+random #66: n=2 D=7 s=9 runs=18 skipped=0 ok=True
+random #67: n=5 D=1 s=1 runs=6 skipped=0 ok=True
+random #68: n=8 D=7 s=7 runs=18 skipped=0 ok=True
+random #69: n=6 D=8 s=9 runs=20 skipped=0 ok=True
+random #70: n=5 D=13 s=15 runs=30 skipped=0 ok=True
+random #71: n=7 D=11 s=11 runs=26 skipped=0 ok=True
+random #72: n=6 D=8 s=10 runs=20 skipped=0 ok=True
+random #73: n=4 D=12 s=14 runs=28 skipped=0 ok=True
+random #74: n=5 D=4 s=4 runs=12 skipped=0 ok=True
+random #75: n=8 D=5 s=5 runs=14 skipped=0 ok=True
+random #76: n=5 D=2 s=2 runs=8 skipped=0 ok=True
+random #77: n=4 D=19 s=24 runs=42 skipped=0 ok=True
+random #78: n=1 D=17 s=20 runs=38 skipped=0 ok=True
+random #79: n=6 D=3 s=3 runs=10 skipped=0 ok=True
+random #80: n=1 D=3 s=3 runs=10 skipped=0 ok=True
+random #81: n=6 D=4 s=5 runs=12 skipped=0 ok=True
+random #82: n=1 D=10 s=14 runs=24 skipped=0 ok=True
+random #83: n=4 D=5 s=5 runs=14 skipped=0 ok=True
+random #84: n=3 D=16 s=20 runs=36 skipped=0 ok=True
+random #85: n=6 D=2 s=2 runs=8 skipped=0 ok=True
+random #86: n=5 D=6 s=6 runs=16 skipped=0 ok=True
+random #87: n=1 D=6 s=7 runs=16 skipped=0 ok=True
+random #88: n=7 D=18 s=21 runs=40 skipped=0 ok=True
+random #89: n=7 D=9 s=10 runs=22 skipped=0 ok=True
+random #90: n=6 D=5 s=5 runs=14 skipped=0 ok=True
+random #91: n=4 D=15 s=23 runs=34 skipped=0 ok=True
+random #92: n=1 D=4 s=4 runs=12 skipped=0 ok=True
+random #93: n=3 D=2 s=2 runs=8 skipped=0 ok=True
+random #94: n=1 D=9 s=13 runs=22 skipped=0 ok=True
+random #95: n=7 D=14 s=16 runs=30 skipped=2 ok=True
+random #96: n=8 D=14 s=17 runs=30 skipped=2 ok=True
+random #97: n=8 D=4 s=4 runs=12 skipped=0 ok=True
+random #98: n=7 D=4 s=4 runs=12 skipped=0 ok=True
+random #99: n=3 D=17 s=23 runs=38 skipped=0 ok=True
+random #100: n=4 D=12 s=17 runs=28 skipped=0 ok=True
+random #101: n=5 D=10 s=15 runs=24 skipped=0 ok=True
+random #102: n=2 D=2 s=2 runs=8 skipped=0 ok=True
+random #103: n=6 D=7 s=10 runs=18 skipped=0 ok=True
+random #104: n=3 D=4 s=4 runs=12 skipped=0 ok=True
+random #105: n=7 D=2 s=2 runs=8 skipped=0 ok=True
+random #106: n=6 D=4 s=4 runs=12 skipped=0 ok=True
+random #107: n=2 D=16 s=25 runs=34 skipped=2 ok=True
+random #108: n=6 D=6 s=6 runs=16 skipped=0 ok=True
+random #109: n=7 D=11 s=13 runs=26 skipped=0 ok=True
+random #110: n=5 D=10 s=16 runs=24 skipped=0 ok=True
+random #111: n=8 D=11 s=13 runs=26 skipped=0 ok=True
+random #112: n=2 D=13 s=15 runs=30 skipped=0 ok=True
+random #113: n=8 D=7 s=7 runs=18 skipped=0 ok=True
+random #114: n=8 D=17 s=19 runs=38 skipped=0 ok=True
+random #115: n=2 D=7 s=9 runs=18 skipped=0 ok=True
+random #116: n=3 D=2 s=2 runs=8 skipped=0 ok=True
+random #117: n=1 D=11 s=12 runs=26 skipped=0 ok=True
+random #118: n=8 D=5 s=5 runs=14 skipped=0 ok=True
+random #119: n=3 D=1 s=1 runs=6 skipped=0 ok=True
+random #120: n=5 D=19 s=23 runs=42 skipped=0 ok=True
+random #121: n=6 D=12 s=18 runs=28 skipped=0 ok=True
+random #122: n=1 D=12 s=22 runs=24 skipped=4 ok=True
+random #123: n=4 D=10 s=13 runs=24 skipped=0 ok=True
+random #124: n=3 D=4 s=4 runs=12 skipped=0 ok=True
+random #125: n=7 D=19 s=22 runs=42 skipped=0 ok=True
+random #126: n=7 D=4 s=4 runs=12 skipped=0 ok=True
+random #127: n=2 D=19 s=22 runs=40 skipped=2 ok=True
+random #128: n=3 D=1 s=1 runs=6 skipped=0 ok=True
+random #129: n=1 D=15 s=19 runs=34 skipped=0 ok=True
+random #130: n=6 D=4 s=4 runs=12 skipped=0 ok=True
+random #131: n=8 D=10 s=13 runs=24 skipped=0 ok=True
+random #132: n=1 D=5 s=5 runs=14 skipped=0 ok=True
+random #133: n=6 D=11 s=15 runs=26 skipped=0 ok=True
+random #134: n=8 D=11 s=13 runs=26 skipped=0 ok=True
+random #135: n=1 D=9 s=14 runs=22 skipped=0 ok=True
+random #136: n=8 D=10 s=13 runs=24 skipped=0 ok=True
+random #137: n=1 D=3 s=3 runs=10 skipped=0 ok=True
+random #138: n=2 D=14 s=19 runs=32 skipped=0 ok=True
+random #139: n=4 D=13 s=15 runs=30 skipped=0 ok=True
+random #140: n=6 D=3 s=3 runs=10 skipped=0 ok=True
+random #141: n=5 D=12 s=17 runs=28 skipped=0 ok=True
+random #142: n=1 D=14 s=18 runs=32 skipped=0 ok=True
+random #143: n=6 D=20 s=29 runs=42 skipped=2 ok=True
+random #144: n=6 D=11 s=11 runs=26 skipped=0 ok=True
+random #145: n=4 D=3 s=3 runs=10 skipped=0 ok=True
+random #146: n=6 D=8 s=12 runs=20 skipped=0 ok=True
+random #147: n=2 D=7 s=7 runs=18 skipped=0 ok=True
+random #148: n=5 D=14 s=16 runs=32 skipped=0 ok=True
+random #149: n=6 D=19 s=25 runs=38 skipped=4 ok=True
+deep random #0: n=8 D=22 s=25 runs=48 skipped=0 ok=True
+deep random #1: n=9 D=25 s=30 runs=54 skipped=0 ok=True
+deep random #2: n=8 D=18 s=22 runs=40 skipped=0 ok=True
+deep random #3: n=10 D=22 s=23 runs=48 skipped=0 ok=True
+deep random #4: n=8 D=22 s=24 runs=48 skipped=0 ok=True
+deep random #5: n=8 D=26 s=27 runs=56 skipped=0 ok=True
+deep random #6: n=10 D=24 s=27 runs=52 skipped=0 ok=True
+deep random #7: n=5 D=27 s=30 runs=58 skipped=0 ok=True
+deep random #8: n=9 D=19 s=20 runs=42 skipped=0 ok=True
+deep random #9: n=2 D=15 s=16 runs=34 skipped=0 ok=True
+deep random #10: n=8 D=23 s=24 runs=50 skipped=0 ok=True
+deep random #11: n=2 D=25 s=29 runs=54 skipped=0 ok=True
+deep random #12: n=4 D=26 s=31 runs=56 skipped=0 ok=True
+deep random #13: n=5 D=33 s=38 runs=70 skipped=0 ok=True
+deep random #14: n=8 D=24 s=27 runs=52 skipped=0 ok=True
+deep random #15: n=9 D=25 s=32 runs=54 skipped=0 ok=True
+deep random #16: n=6 D=17 s=20 runs=38 skipped=0 ok=True
+deep random #17: n=10 D=18 s=19 runs=40 skipped=0 ok=True
+deep random #18: n=3 D=23 s=24 runs=50 skipped=0 ok=True
+deep random #19: n=6 D=12 s=12 runs=28 skipped=0 ok=True
+deep random #20: n=3 D=14 s=16 runs=32 skipped=0 ok=True
+deep random #21: n=4 D=27 s=30 runs=58 skipped=0 ok=True
+deep random #22: n=4 D=29 s=35 runs=62 skipped=0 ok=True
+deep random #23: n=5 D=23 s=25 runs=50 skipped=0 ok=True
+deep random #24: n=2 D=12 s=14 runs=28 skipped=0 ok=True
+deep random #25: n=5 D=13 s=14 runs=30 skipped=0 ok=True
+deep random #26: n=6 D=24 s=25 runs=52 skipped=0 ok=True
+deep random #27: n=2 D=31 s=33 runs=64 skipped=2 ok=True
+deep random #28: n=6 D=28 s=29 runs=60 skipped=0 ok=True
+deep random #29: n=5 D=8 s=11 runs=20 skipped=0 ok=True
+deep random #30: n=2 D=17 s=17 runs=38 skipped=0 ok=True
+deep random #31: n=2 D=25 s=27 runs=54 skipped=0 ok=True
+deep random #32: n=6 D=19 s=20 runs=42 skipped=0 ok=True
+deep random #33: n=7 D=20 s=22 runs=44 skipped=0 ok=True
+deep random #34: n=5 D=23 s=24 runs=50 skipped=0 ok=True
+deep random #35: n=7 D=13 s=15 runs=30 skipped=0 ok=True
+deep random #36: n=2 D=27 s=31 runs=58 skipped=0 ok=True
+deep random #37: n=4 D=24 s=29 runs=48 skipped=4 ok=True
+deep random #38: n=5 D=18 s=20 runs=40 skipped=0 ok=True
+deep random #39: n=8 D=18 s=18 runs=40 skipped=0 ok=True
+deep random #40: n=6 D=22 s=31 runs=48 skipped=0 ok=True
+deep random #41: n=9 D=20 s=22 runs=44 skipped=0 ok=True
+deep random #42: n=2 D=8 s=8 runs=20 skipped=0 ok=True
+deep random #43: n=2 D=30 s=32 runs=64 skipped=0 ok=True
+deep random #44: n=10 D=13 s=15 runs=30 skipped=0 ok=True
+deep random #45: n=5 D=10 s=11 runs=24 skipped=0 ok=True
+deep random #46: n=7 D=18 s=22 runs=40 skipped=0 ok=True
+deep random #47: n=3 D=9 s=9 runs=22 skipped=0 ok=True
+deep random #48: n=2 D=27 s=28 runs=58 skipped=0 ok=True
+deep random #49: n=8 D=12 s=14 runs=28 skipped=0 ok=True
+deep random #50: n=6 D=23 s=25 runs=50 skipped=0 ok=True
+deep random #51: n=9 D=14 s=18 runs=32 skipped=0 ok=True
+deep random #52: n=5 D=10 s=11 runs=24 skipped=0 ok=True
+deep random #53: n=4 D=17 s=18 runs=38 skipped=0 ok=True
+deep random #54: n=3 D=18 s=22 runs=40 skipped=0 ok=True
+deep random #55: n=4 D=26 s=30 runs=56 skipped=0 ok=True
+deep random #56: n=8 D=16 s=19 runs=36 skipped=0 ok=True
+deep random #57: n=10 D=22 s=26 runs=48 skipped=0 ok=True
+deep random #58: n=8 D=24 s=28 runs=52 skipped=0 ok=True
+deep random #59: n=3 D=29 s=34 runs=60 skipped=2 ok=True
+deep random #60: n=4 D=21 s=25 runs=46 skipped=0 ok=True
+deep random #61: n=8 D=18 s=21 runs=40 skipped=0 ok=True
+deep random #62: n=4 D=21 s=23 runs=44 skipped=2 ok=True
+deep random #63: n=7 D=30 s=32 runs=64 skipped=0 ok=True
+deep random #64: n=5 D=15 s=15 runs=34 skipped=0 ok=True
+deep random #65: n=2 D=10 s=10 runs=24 skipped=0 ok=True
+deep random #66: n=8 D=15 s=18 runs=34 skipped=0 ok=True
+deep random #67: n=10 D=14 s=16 runs=32 skipped=0 ok=True
+deep random #68: n=6 D=17 s=22 runs=38 skipped=0 ok=True
+deep random #69: n=4 D=15 s=15 runs=34 skipped=0 ok=True
+deep random #70: n=5 D=25 s=30 runs=54 skipped=0 ok=True
+deep random #71: n=6 D=23 s=27 runs=50 skipped=0 ok=True
+deep random #72: n=5 D=17 s=18 runs=38 skipped=0 ok=True
+deep random #73: n=9 D=26 s=30 runs=56 skipped=0 ok=True
+deep random #74: n=10 D=13 s=16 runs=30 skipped=0 ok=True
+deep random #75: n=3 D=16 s=17 runs=36 skipped=0 ok=True
+deep random #76: n=8 D=17 s=18 runs=38 skipped=0 ok=True
+deep random #77: n=5 D=10 s=13 runs=24 skipped=0 ok=True
+deep random #78: n=3 D=22 s=23 runs=48 skipped=0 ok=True
+deep random #79: n=7 D=32 s=33 runs=64 skipped=4 ok=True
+deep random #80: n=3 D=17 s=21 runs=38 skipped=0 ok=True
+deep random #81: n=6 D=26 s=29 runs=56 skipped=0 ok=True
+deep random #82: n=10 D=14 s=14 runs=32 skipped=0 ok=True
+deep random #83: n=8 D=11 s=11 runs=26 skipped=0 ok=True
+deep random #84: n=5 D=10 s=10 runs=24 skipped=0 ok=True
+deep random #85: n=4 D=29 s=36 runs=62 skipped=0 ok=True
+deep random #86: n=10 D=30 s=36 runs=62 skipped=2 ok=True
+deep random #87: n=8 D=9 s=10 runs=22 skipped=0 ok=True
+deep random #88: n=8 D=12 s=13 runs=28 skipped=0 ok=True
+deep random #89: n=5 D=25 s=31 runs=54 skipped=0 ok=True
+deep random #90: n=9 D=28 s=32 runs=60 skipped=0 ok=True
+deep random #91: n=3 D=20 s=22 runs=44 skipped=0 ok=True
+deep random #92: n=3 D=25 s=28 runs=54 skipped=0 ok=True
+deep random #93: n=4 D=18 s=19 runs=40 skipped=0 ok=True
+deep random #94: n=5 D=22 s=27 runs=48 skipped=0 ok=True
+deep random #95: n=9 D=20 s=22 runs=44 skipped=0 ok=True
+deep random #96: n=9 D=18 s=22 runs=40 skipped=0 ok=True
+deep random #97: n=2 D=13 s=15 runs=30 skipped=0 ok=True
+deep random #98: n=3 D=12 s=12 runs=28 skipped=0 ok=True
+deep random #99: n=6 D=26 s=29 runs=56 skipped=0 ok=True
+deep random #100: n=6 D=29 s=36 runs=62 skipped=0 ok=True
+deep random #101: n=10 D=8 s=10 runs=20 skipped=0 ok=True
+deep random #102: n=3 D=24 s=26 runs=51 skipped=1 ok=True
+deep random #103: n=5 D=28 s=31 runs=60 skipped=0 ok=True
+deep random #104: n=5 D=25 s=27 runs=52 skipped=2 ok=True
+deep random #105: n=3 D=29 s=31 runs=60 skipped=2 ok=True
+deep random #106: n=5 D=28 s=32 runs=60 skipped=0 ok=True
+deep random #107: n=9 D=22 s=27 runs=48 skipped=0 ok=True
+deep random #108: n=9 D=19 s=22 runs=42 skipped=0 ok=True
+deep random #109: n=4 D=29 s=38 runs=56 skipped=6 ok=True
+deep random #110: n=2 D=15 s=18 runs=34 skipped=0 ok=True
+deep random #111: n=2 D=28 s=31 runs=60 skipped=0 ok=True
+deep random #112: n=2 D=12 s=12 runs=28 skipped=0 ok=True
+deep random #113: n=8 D=11 s=14 runs=26 skipped=0 ok=True
+deep random #114: n=5 D=30 s=35 runs=64 skipped=0 ok=True
+deep random #115: n=6 D=16 s=17 runs=36 skipped=0 ok=True
+deep random #116: n=5 D=7 s=8 runs=18 skipped=0 ok=True
+deep random #117: n=5 D=17 s=18 runs=38 skipped=0 ok=True
+deep random #118: n=8 D=19 s=23 runs=42 skipped=0 ok=True
+deep random #119: n=7 D=18 s=21 runs=40 skipped=0 ok=True
+xor tree n=2: n=2 D=1 s=1 runs=6 skipped=0 ok=True
+xor tree n=3: n=3 D=2 s=2 runs=8 skipped=0 ok=True
+xor tree n=4: n=4 D=2 s=3 runs=8 skipped=0 ok=True
+xor tree n=5: n=5 D=3 s=4 runs=10 skipped=0 ok=True
+xor tree n=7: n=7 D=3 s=6 runs=10 skipped=0 ok=True
+xor tree n=8: n=8 D=3 s=7 runs=10 skipped=0 ok=True
+xor tree n=9: n=9 D=4 s=8 runs=12 skipped=0 ok=True
+xor tree n=12: n=12 D=4 s=11 runs=10 skipped=2 ok=True
+xor tree n=16: n=16 D=4 s=15 runs=10 skipped=2 ok=True
+and tree n=4: n=4 D=2 s=3 runs=8 skipped=0 ok=True
+nor tree n=4: n=4 D=2 s=3 runs=8 skipped=0 ok=True
+and tree n=8: n=8 D=3 s=7 runs=10 skipped=0 ok=True
+nor tree n=8: n=8 D=3 s=7 runs=10 skipped=0 ok=True
+and tree n=13: n=13 D=4 s=12 runs=10 skipped=2 ok=True
+nor tree n=13: n=13 D=4 s=12 runs=10 skipped=2 ok=True
+and tree n=16: n=16 D=4 s=15 runs=10 skipped=2 ok=True
+nor tree n=16: n=16 D=4 s=15 runs=10 skipped=2 ok=True
+cases=292 (r,tau) runs=8772 skipped (a block with > 10 arguments, or > 20000 gates)=74
+largest among cases that ran: n=16 D=33 s=38
+ALL OK: True

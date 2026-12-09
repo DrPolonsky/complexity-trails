@@ -1,0 +1,18 @@
+A_2 code  0: L(A_2)=1  L(pad x0^2)=1  L(pad x10)=1  L(A_2)+N-n=3  upper bound attained: False  OK=True
+A_2 code  1: L(A_2)=2  L(pad x0^2)=4  L(pad x10)=4  L(A_2)+N-n=4  upper bound attained: True  OK=True
+A_2 code  2: L(A_2)=2  L(pad x0^2)=4  L(pad x10)=4  L(A_2)+N-n=4  upper bound attained: True  OK=True
+A_2 code  3: L(A_2)=1  L(pad x0^2)=3  L(pad x10)=3  L(A_2)+N-n=3  upper bound attained: True  OK=True
+A_2 code  4: L(A_2)=2  L(pad x0^2)=4  L(pad x10)=4  L(A_2)+N-n=4  upper bound attained: True  OK=True
+A_2 code  5: L(A_2)=1  L(pad x0^2)=3  L(pad x10)=3  L(A_2)+N-n=3  upper bound attained: True  OK=True
+A_2 code  6: L(A_2)=4  L(pad x0^2)=6  L(pad x10)=6  L(A_2)+N-n=6  upper bound attained: True  OK=True
+A_2 code  7: L(A_2)=2  L(pad x0^2)=4  L(pad x10)=4  L(A_2)+N-n=4  upper bound attained: True  OK=True
+A_2 code  8: L(A_2)=2  L(pad x0^2)=4  L(pad x10)=4  L(A_2)+N-n=4  upper bound attained: True  OK=True
+A_2 code  9: L(A_2)=4  L(pad x0^2)=6  L(pad x10)=6  L(A_2)+N-n=6  upper bound attained: True  OK=True
+A_2 code 10: L(A_2)=1  L(pad x0^2)=3  L(pad x10)=3  L(A_2)+N-n=3  upper bound attained: True  OK=True
+A_2 code 11: L(A_2)=2  L(pad x0^2)=4  L(pad x10)=4  L(A_2)+N-n=4  upper bound attained: True  OK=True
+A_2 code 12: L(A_2)=1  L(pad x0^2)=3  L(pad x10)=3  L(A_2)+N-n=3  upper bound attained: True  OK=True
+A_2 code 13: L(A_2)=2  L(pad x0^2)=4  L(pad x10)=4  L(A_2)+N-n=4  upper bound attained: True  OK=True
+A_2 code 14: L(A_2)=2  L(pad x0^2)=4  L(pad x10)=4  L(A_2)+N-n=4  upper bound attained: True  OK=True
+A_2 code 15: L(A_2)=1  L(pad x0^2)=2  L(pad x10)=2  L(A_2)+N-n=3  upper bound attained: False  OK=True
+functions of 4 variables with L <= 7 found: 17222 of 65536
+all checks passed: True
