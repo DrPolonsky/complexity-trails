@@ -161,7 +161,7 @@ Proposed by hand-ins, or split off by the chair, and added by the chair.
 
 | ID | Issue | The hand-in must contain | Needs | Status |
 | --- | --- | --- | --- | --- |
-| K-03a | Scout. The composition table, part 1. Split off K-03 by the chair on 8 Dec: K-03 names eleven sources, too many for one run | Rows as in K-03 for: Håstad 1998 with Tal 2014; Edmonds and others 2001; Gavinsky and others 2017; Dinur, Meir 2018; Koroth, Meir (to locate) | | running |
+| K-03a | Scout. The composition table, part 1. Split off K-03 by the chair on 8 Dec: K-03 names eleven sources, too many for one run | Rows as in K-03 for: Håstad 1998 with Tal 2014; Edmonds and others 2001; Gavinsky and others 2017; Dinur, Meir 2018; Koroth, Meir (to locate) | | handed-in (run 195); not audited: the audit waits for the reset of the usage window |
 | K-03b | Scout. The composition table, part 2. Split off K-03 by the chair on 8 Dec | Rows as in K-03 for: de Rezende and others 2024; Meir 2025; Mihajlin, Smal (to locate); Filmus, Meir, Tal (to locate); Wu (to locate) | | open |
 
 ## Chair's notes
@@ -211,6 +211,6 @@ starts fresh and the usage watch is the limit that binds. Up to 4 agents at once
 | 192 | M-03 | auditor, second (the diff) | `2026-12-08-M-03-auditor-2.md` | pass, 19:34: all fourteen defects of the first audit closed, each fix holds in the source; no major defect; three minor ones. Of the scout's two notes against the first audit the first stands, the second in part |
 | 193 | K-02 | scout, third run (N1 to N4, by the chair's ruling) | `2026-12-08-K-02-scout-3.md` | handed in, 19:30: N1 to N4 taken up, none disputed; the gloss removed, the sentence of p. 7 quoted, both readings recorded as readings; only those four places changed, by the scout. Not audited yet |
 | 194 | K-02 | auditor, third (the diff of four places) | `2026-12-08-K-02-auditor-3.md` | pass, 19:32: N1 to N4 fixed, each checked against the source; the diff touches only those four places; no new defect. The scout's note against the second audit stands (a count on p. 6); it does not change N1 |
-| 195 | K-03a | scout | `2026-12-08-K-03a-scout-1.md` | running |
+| 195 | K-03a | scout | `2026-12-08-K-03a-scout-1.md` | handed in, 19:46: sourced at the depth "sections" for each of the five papers and Tal 2014, in author copies, report versions and one publisher copy; the identifier of Koroth, Meir located and resolved; printed journal and conference texts not opened. Not audited yet |
 | 196 | M-04 | scout | `2026-12-08-M-04-scout-1.md` | running |
 | 197 | K-04 | scout (what is in print, before the builder) | `2026-12-08-K-04-scout-1.md` | running |
