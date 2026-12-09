@@ -1,0 +1,20 @@
+n=1 N=4 marker form: upper bound L(A)+N-n attained for 2 of 2 non-constant A
+n=1 N=4 zero form: upper bound L(A)+N-n attained for 2 of 2 non-constant A
+n=2 N=4 marker form: upper bound L(A)+N-n attained for 14 of 14 non-constant A
+n=2 N=4 zero form: upper bound L(A)+N-n attained for 14 of 14 non-constant A
+n=3 N=4 marker form: upper bound L(A)+N-n attained for 236 of 236 non-constant A
+n=3 N=4 zero form: upper bound L(A)+N-n attained for 236 of 236 non-constant A
+L(constant 0) = 1, L(constant 1) = 1; L(parity of 3) = 10; max L over 3-variable functions = 10
+Part 1 (Lemma P (a)-(c) on 258 functions x 2 forms): pass
+Remark B5: count < 2^(2^n) for all 9 <= n < 400: True; S+1 >= exp(sqrt n) from n = 19 on (checked to 399): True
+Remark B4: min a_j/a_k over the grid (n >= 10) = 1.000000 (>= 1: True)
+Section 4 item 2, d=2: Theorem A bound < exp(n^(1/(d-1))) at n=2^((d-1)m) from m=1 on (checked to m=79): True
+Section 4 item 2, d=3: Theorem A bound < exp(n^(1/(d-1))) at n=2^((d-1)m) from m=5 on (checked to m=79): True
+Section 4 item 2, d=4: Theorem A bound < exp(n^(1/(d-1))) at n=2^((d-1)m) from m=6 on (checked to m=79): True
+Section 4 item 2, d=5: Theorem A bound < exp(n^(1/(d-1))) at n=2^((d-1)m) from m=6 on (checked to m=79): True
+Section 4 item 2, d=6: Theorem A bound < exp(n^(1/(d-1))) at n=2^((d-1)m) from m=7 on (checked to m=79): True
+Section 4 item 2, d=7: Theorem A bound < exp(n^(1/(d-1))) at n=2^((d-1)m) from m=7 on (checked to m=79): True
+Section 4 item 2, d=8: Theorem A bound < exp(n^(1/(d-1))) at n=2^((d-1)m) from m=7 on (checked to m=79): True
+Corollary A1 (ii) chain of inequalities on a grid: True
+Part 2: pass
+ALL OK: True
