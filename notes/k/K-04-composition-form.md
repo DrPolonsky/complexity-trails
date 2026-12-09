@@ -1,12 +1,15 @@
 # K-04. The composition form of the bridge (seed N7, S-K)
 
-Builder run 1 of 8 Dec 2026, run 206, branch `run/206-K-04`. Every statement proved here
-has the status **derived** (argued here, not audited). The two scripts in `checks/` have
-the status **computed** once an auditor reruns them. Nothing here is built on a seed of
+Builder run 1 of 8 Dec 2026, run 206, branch `run/206-K-04`; revised in run 221 (branch
+`run/221-K-04`) for the ten minor defects of `ledger/2026-12-08-K-04-auditor-3.md`, and
+Section 11 rewritten from the audited scout's note. Every statement argued here has the
+status **derived** (argued here); Lemma 1U and what rests on it
+have the status **derived, sketch**. The two scripts in `checks/` have the status
+**computed** once an auditor reruns them. Nothing here is built on a seed of
 `e2/STATE.md`. Statements taken from the audited sheet K-02 carry its status (sourced,
 author copy of the journal version). Statements taken from the scout's note
-`notes/k/K-04-prior-art.md` are **unaudited** and are marked so where used; none is
-used in a proof.
+`notes/k/K-04-prior-art.md` (passed its third audit, `ledger/2026-12-08-K-04-auditor-4.md`)
+are the scout's and are marked so where used; none is used in a proof.
 
 Logarithms are base 2. $\ell=\log N$ and $\lambda=\log\log N$ (real numbers).
 
@@ -16,12 +19,12 @@ Logarithms are base 2. $\ell=\log N$ and $\lambda=\log\log N$ (real numbers).
 | --- | --- | --- |
 | Definitions | made exact: encoding, input length, padding for every $N$ | Section 1 |
 | $H(t)$ | kept; a weaker form $H'(t)$ (distinct functions per level) suffices for claims 3 to 5 | 1.5 |
-| 1 | correct, with constants: size $\le\frac{3n^2}{2k}$, depth $2km$; or depth $k(m+1+\lceil\log m\rceil)$. Uniformity: logspace, for the corrected parameters of P2 only | Lemma 1, Lemma 1U |
+| 1 | correct, with constants: size $\le\frac{3n^2}{2k}$, depth $2km$; or depth $k(m+1+\lceil\log m\rceil)$. Uniformity (derived, sketch): logspace, for the family $T_{m,k}$ indexed by $(m,k)$ and for the padded family of P2; for the padded family of P1, not established | Lemma 1, Lemma 1U and the remark after it |
 | 2 | correct, with constants allowed at the leaves (or removed by propagation) | Lemma 2 |
 | 3 | correct for $N\ge16$, with the error term $1-\frac{2\lambda}{\ell}$; corrected in one point: $t$ must be evaluated at the integer $m(N)$, or $t$ must be non-decreasing and evaluated at $\lceil\ell-\lambda-1\rceil$ | Lemma P1, Prop. 3 |
-| 4 | correct for the non-uniform lower bound. "Uniform $\mathsf{NC}^2$" is not established for the seed's parameters (the floor of $\log N/\log\log N$); it holds, logspace-uniform, for the parameters of P2 | Theorem 4, Lemma P2 |
+| 4 | correct for the non-uniform lower bound. "Uniform $\mathsf{NC}^2$" is not established for the seed's parameters (the floor of $\log N/\log\log N$); for the parameters of P2 it is argued, logspace-uniform (derived, sketch) | Theorem 4, Lemma P2, Lemma 1U |
 | 5 | correct as arithmetic: $D(T_N)\ge C(\log N-\log\log N-2)$ (P2). The word "only" is correct as a statement about this route (Prop. 5b), not about $D(T_N)$. The record sentence rests on N6, a seed; it is used for the number 3 only | Prop. 5 |
-| 6 | not a statement as written: "the full conjecture" has no exact form in K-02. What remains is proved: $t(m)\le m+\lceil\log m\rceil$ always; an additive form with loss $o(m)$ gives $t(m)=m-o(m)$ | Section 7 |
+| 6 | not a statement as written: "the full conjecture" has no exact form in K-02. What remains is derived: $t(m)\le m+\lceil\log m\rceil$ always; an additive form with loss $o(m)$ gives $t(m)=m-o(m)$ | Section 7 |
 | 7 | correct, with the quantifiers fixed: "a hardest $h$" is not needed, any $h$ will do; the case $j\ge1$ plus $D(h)\ge t(m)$ | Lemma 7 |
 | In one line | sufficiency correct; "must" correct only relative to this route; "trivial upper bound $m$" correct up to $\lceil\log m\rceil$ | Section 9 |
 
@@ -155,14 +158,17 @@ $t(\lceil\ell-\lambda-1\rceil)$ in Prop. 3 needs $t$ non-decreasing.
 $H(t)$ implies $H'(t)$ (take $h_i=h$). Everything in Sections 4 to 6 uses only $H'(t)$.
 The $k$ tables of $T_{m,k}$ are what make $H'$ enough; with one table for all levels (as
 in the functions that the scout's note records from Meir 2020, Mihajlin and Smal, and
-Barak and others; unaudited) one needs $H(t)$.
+Barak and others; that note passed its third audit) one needs $H(t)$.
 
 ### 1.6 Classes
 
 Following N1 (a seed, used here only as notation). $\mathsf{NC}^1/\mathrm{poly}$: languages
 $A$ with $c$ and circuits $C_N$ for $A\cap\{0,1\}^N$ of size $\le N^c$ and depth
-$\le c\log N$ for all $N\ge2$, in any of the conventions of Lemma 0; by Lemma 0 the class
-is the same in all of them. Logspace-uniform $\mathsf{NC}^2$: the same with depth
+$\le c\log N$ for all $N\ge2$, in any of the conventions of Lemma 0. The class is the
+same in all of them: depth by Lemma 0, which changes $c\log N$ into at most
+$2c\log N+1$; size because a circuit of depth $d$ has at most $2^d-1$ gates on which
+the output depends (fan-in at most 2; delete the other gates), so depth
+$\le2c\log N+1$ gives size $\le2N^{2c}$. Logspace-uniform $\mathsf{NC}^2$: the same with depth
 $\le c\log^2N$, and a deterministic Turing machine that on input $1^N$ writes a
 description of $C_N$ (the list of gates with their type and inputs) in space
 $O(\log N)$. DLOGTIME-uniformity is not treated here.
@@ -245,6 +251,12 @@ $x$ at position $k2^m+pm+j-1$ when $i=k$. (iv) The machine loops over all names.
 machine is described, not written out. **Not verified** in the sense of a written
 machine; an auditor should check (iii) against the construction of Lemma 1A.
 
+**Remark (claim 1: the family indexed by $(m,k)$; derived, sketch).** Steps (ii) to
+(iv) do not use P2. Given $m\ge2$ and $k\ge1$ in unary instead of $1^N$, skip step
+(i); the same machine writes the circuit of Lemma 1A for $T_{m,k}$ in space
+$O(\log n(m,k))$. So the uniformity of claim 1, which concerns $T_{m,k}$ as a family
+indexed by $(m,k)$, does not depend on the padding.
+
 **The seed's parameters P1 and uniformity.** $m_1(N)$ is the largest $m$ with
 $N^{2^m}\le2^N$, an integer comparison that a machine can make in time polynomial in
 $N$. $k_1(N)+1$ is the largest $j$ with $(\log N)^j\le N$. For $N$ not a power of 2
@@ -252,9 +264,9 @@ this compares a power of the irrational number $\log N$ with $N$ ($\log N=p/q$ w
 give $N^q=2^p$). Deciding it needs $\log N$ to a precision that depends on how close
 $(\log N)^j$ comes to $N$, and I have no bound on that. I found no
 argument that this comparison, hence $k_1(N)$, is computable in time polynomial in $N$
-(I did not search the literature for one). So for P1 the claims "uniform" (claim 1) and
-"in uniform $\mathsf{NC}^2$" (claim 4) are **not established here**. P2 avoids the
-question. The non-uniform statements do not depend on it.
+(I did not search the literature for one). So for P1 the claim "in uniform
+$\mathsf{NC}^2$" (claim 4), about the padded family indexed by $N$, is **not established
+here**. Claim 1's "uniform" is not affected (remark above). P2 avoids the question. The non-uniform statements do not depend on it.
 
 $T\in\mathsf P$ also directly: compute $L,\Lambda,m,k$ as in (i), then evaluate the tree
 bottom-up, $\frac{m^k-1}{m-1}\le N$ table lookups.
@@ -320,18 +332,41 @@ $\log L\le\lambda$. (4) From (3) and $\log m\le\log L$:
 $k>\frac{L-1}{\log m}-1\ge\frac{L-1}{\log L}-1$; then $L-1>\ell-2$, $\log L\le\lambda$.
 $m=L-\Lambda>(\ell-1)-(\log L+1)\ge\ell-\lambda-2$. $\square$
 
-*Computed.* `checks/K-04_parameters.py` checks every item of P1 for all
-$16\le N\le2^{18}$, every item of P2 for all $128\le N\le2^{18}$, and both for
+*Computed.* `checks/K-04_parameters.py` (version 2, run 221) checks every inequality of
+Lemma P1 (items 1 to 6, both inequalities of item 3) for all $16\le N\le2^{18}$, every
+inequality of Lemma P2 (items 1 to 4, both inequalities of items 3 and 4, and the
+natural-number forms below) for all $128\le N\le2^{18}$, and both for
 $N=2^j-1,2^j,2^j+1$ ($8\le j\le1200$) and 3000 random $N$ of up to 1200 bits. Real
 floors are computed with $0.302\,b+80$ digits for $N$ of $b$ bits; the script asserts a
 distance $>10^{-(0.302b+40)}$ from the nearest integer, except for $N=2^{2^b}$, where
-it computes them exactly. (A first version at a fixed 80 digits stopped at
-$N=2^{256}-1$, where $\ell-\lambda$ lies within about $10^{-77}$ of 248.) Log:
-`checks/K-04_parameters.log`, all assertions hold, 20 s. The log also shows that P1
-degenerates below 16 ($k=0$ for $5\le N\le15$), and that P2 has $m=1$ for $N<16$.
+it computes them exactly. Each real inequality is rewritten with both sides of size
+$O(\log N)$ or $O(1)$ (for example $2^m\le N/\ell$ as $m\le\ell-\lambda$) and is
+accepted only if the computed margin exceeds that tolerance, or, when the margin lies
+within it, by an exact integer comparison (cases $N=2^a$); otherwise the script stops.
+No tolerance is granted in the permissive direction. Log: `checks/K-04_parameters.log`,
+all assertions hold, 29 s. The log also shows that P1 degenerates below 16 ($k=0$ for
+$5\le N\le15$), and that P2 has $m=1$ for $N<16$. (Version 1, run 206, checked fewer
+inequalities and allowed the tolerance in the permissive direction: audit m3. Before
+version 1, a draft at a fixed 80 digits stopped at $N=2^{256}-1$, where $\ell-\lambda$
+lies within about $10^{-77}$ of 248.)
 
-For formalization, P2 is the easier statement: it uses only `Nat.log 2`, `Nat.clog 2`
-and a maximum over natural numbers. P1 needs real logarithms and floors.
+**Which items are statements about natural numbers.** P1: $m$ and $k$ are defined with
+real logarithms and floors. Once $m,k$ are given, item 1 and the second inequality of
+item 3 ($k2^m+m^k\le\frac34N$) are statements about natural numbers; items 2, 4, 5, 6
+and the first inequality of item 3 use the real numbers $\ell,\lambda$, and item 6
+also $\log m$. P2: $L,\Lambda,m,k$ are defined in natural numbers (`Nat.log 2`,
+`Nat.clog 2`, a maximum). Items 1 and 2 are statements about natural numbers. In item
+3 the first inequality, $k\log m>L-1-\log L$, is equivalent to the natural-number
+statement $m^kL>2^{L-1}$; the second inequality uses $\ell,\lambda$. In item 4 the
+first inequality, $k>\frac{L-1}{\log L}-1$, is equivalent to $L^{k+1}>2^{L-1}$; the
+second inequality and $m\ge\ell-\lambda-2$ use $\ell,\lambda$. Both natural-number
+forms follow from $m^{k+1}>2^{L-1}$ (maximality of $k$) and $m\le L$:
+$m^kL\ge m^{k+1}>2^{L-1}$ and $L^{k+1}\ge m^{k+1}>2^{L-1}$.
+
+For formalization, the definitions of P2 use only `Nat.log 2`, `Nat.clog 2` and a
+maximum over natural numbers, and its items 1, 2 and the first inequalities of items 3
+and 4 have the natural-number forms above. P1 needs real logarithms and floors
+throughout.
 
 ### 4.2 The bound
 
@@ -374,17 +409,18 @@ $\le c\log N$ in one of the conventions of Lemma 0, then $D(T_N)\le2c\log N+1$, 
 contradiction for large $N$. $\square$
 
 *Against the seed.* The lower bound and "$\notin\mathsf{NC}^1/\mathrm{poly}$" hold for
-the seed's family. "In uniform $\mathsf{NC}^2$" is established here only for $T$ (P2), in
+the seed's family. "In uniform $\mathsf{NC}^2$" is argued here only for $T$ (P2), in
 the logspace sense, by a sketch. DLOGTIME-uniformity is not treated.
 
 ## 6. Claim 5: a gain of $C\log m$ per level
 
 **Proposition 5.** Let $C>0$.
 
-(a) If $H'(t)$ holds with threshold $m_0$ and $t(m)\ge C\log m$ for all $m\ge m_1$, then
+(a) If $H'(t)$ holds with threshold $m_0$ and $t(m)\ge C\log m$ for all $m\ge m_C$, then
 $D(T_N)\ge C(\log N-\log\log N-2)$ for every $N\ge128$ with
-$m_2(N)\ge\max(m_0,m_1)$; and $D(T^{\mathrm{P1}}_N)\ge C(\log N-2\log\log N-3)$ for every
-$N\ge256$ with $m_1(N)\ge\max(m_0,m_1)$.
+$m_2(N)\ge\max(m_0,m_C)$; and $D(T^{\mathrm{P1}}_N)\ge C(\log N-2\log\log N-3)$ for every
+$N\ge256$ with $m_1(N)\ge\max(m_0,m_C)$. (Here $m_C$ is a threshold for $t$; $m_1(N)$,
+$m_2(N)$ are the parameters of P1, P2.)
 
 (b) (The ceiling of the route.) If $t(m)\le C\log m$ for all $m\ge2$, then for all
 $m\ge2$, $k\ge1$ with $n(m,k)\le N$: $k\,t(m)\le C\log N$. So the bound that Lemma 2
@@ -405,7 +441,7 @@ to formula size (balancing of formulas) is **to be sourced** and is not used.
 
 *The record of N6.* N6 is a seed (status: to be sourced, memory; audit K-03). Of it I use
 only the number 3 in "$(3-o(1))\log n$", to state (c). Whether that record is in the
-same convention as $D$, and for which function, is K-03's task. Nothing proved here
+same convention as $D$, and for which function, is K-03's task. Nothing argued here
 rests on N6. Note also: (a) is conditional on $H'(t)$, while the record is
 unconditional; "passes the record" compares a conditional bound with a proved one.
 
@@ -415,7 +451,7 @@ unconditional; "passes the record" compares a conditional bound with a proved on
 all $f,g$". The audited K-02 sheet (Section 2 and Section 6, N5 sentence 1) records that
 the 1995 paper states no conjecture in this form and leaves "close" unmeasured; the
 nearest are form G (p. 2), the belief B (pp. 6, 11), and the hypotheses C and D of
-Theorems 5.1 and 5.2. The scout's note (unaudited) records later papers that state
+Theorems 5.1 and 5.2. The scout's note (passed its third audit) records later papers that state
 $D(f\diamond g)\approx D(f)+D(g)$ with "$\approx$" left vague (Meir 2020, Conj. 1.1;
 Gavinsky and others 2017, Conj. 1.3 and footnote 3). So "the full conjecture" has no
 exact statement, and claim 6 is not a mathematical statement as written. What remains
@@ -441,7 +477,10 @@ so $k\,t(m)\le k(m+\lceil\log m\rceil)$. (b) A circuit of depth $\le d$ unfolds 
 formula of depth $\le d$, which can be made a complete binary tree of depth $d$ by
 replacing a leaf $u$ above depth $d$ by $u\wedge u$. Such trees number at most
 $2^{2^d-1}(2m+2)^{2^d}<2^{2^d(1+\log(2m+2))}$. If $2^d(1+\log(2m+2))\le2^m$, this is
-$<2^{2^m}$, so some $h$ has $D(h)>d$. Take $d=\lfloor m-\log(1+\log(2m+2))\rfloor$.
+$<2^{2^m}$, so some $h$ has $D(h)>d$. Take $d=\lfloor m-\log(1+\log(2m+2))\rfloor$. If
+$d<0$, which happens only for $m=1$ (there $m-\log(1+\log(2m+2))=1-\log3<0$; for $m\ge2$
+the quantity is at least $2-\log(1+\log6)>0$ and increases with $m$), the claim holds
+for every $h$, since $D(h)\ge0$; otherwise $d\ge0$ and the counting applies.
 (c) For $m$ with $t(m)=0$, $H(t)$ asks $D(h^{\diamond k})\ge0$, which is trivial. Otherwise
 $t(m)=s(m)-e(m)$, $D(h)\ge s(m)\ge t(m)$, and $D(h\diamond h^{\diamond j})\ge
 D(h^{\diamond j})+t(m)$; apply Lemma 7. For $e(m)=o(m)$: $s(m)-e(m)\ge m-\log(1+\log(2m+2))-e(m)=m-o(m)$. $\square$
@@ -455,8 +494,9 @@ through Lemma 7 $H(t)$ with $t(m)=\lceil\varepsilon D(h)\rceil$, linear in $m$ f
 hard $h$, far above the threshold of Section 9.
 Hypothesis C of Theorem 5.1 is multiplicative and for $f\diamond f$; iterated with
 Lemma A it gives $D(f^{\diamond2^s})\ge(1+\varepsilon)^sD(f)$, which grows like
-$k^{\log(1+\varepsilon)}$ in $k=2^s$, sublinearly when $\varepsilon<1$. It does not give
-$H(t)$ for any $t>0$. It still gives $\omega(\log n)$ in Theorem 5.1, because there
+$k^{\log(1+\varepsilon)}$ in $k=2^s$, sublinearly when $\varepsilon<1$. So this
+iteration does not show $H(t)$ for any $t>0$; whether hypothesis C implies some $H(t)$
+is not settled here. It still gives $\omega(\log n)$ in Theorem 5.1, because there
 $D(f)=\Omega(\log n)$ and $k^{\log(1+\varepsilon)}\to\infty$: the average gain per
 level is still $\omega(\log m)$ (Section 9), but not uniformly in $k$. (These two
 readings are mine; K-02 records the hypotheses, not these consequences. That
@@ -512,8 +552,10 @@ $D(h_1\diamond\dots\diamond h_k)=\sum_{i=1}^k\delta_i$ with
 $\delta_i=D(g_i)-D(g_{i+1})$, $g_i=h_i\diamond\dots\diamond h_k$, $g_{k+1}$ the identity
 on one bit. Under P2, $\ell-\lambda-2<k\log m\le\ell$ (Lemma P2). So the restriction
 bound of Lemma 2 is $\omega(\log N)$ iff $\frac1k\sum_i\delta_i=\omega(\log m)$. A
-hypothesis that grants this average but not each level (as hypothesis C of KRW,
-Section 7) also works. It is not shown that a separation needs it by any other route;
+hypothesis that grants this average but not each level, such as hypothesis C of KRW
+(Section 7), may also give $D(T_N)=\omega(\log N)$; this is **not argued** here (for
+hypothesis C one must, for example, handle $k_2(N)$ not a power of 2, say by dictator
+tables at the extra levels; not checked). It is not shown that a separation needs it by any other route;
 in particular $D(T_N)$ may exceed every restriction bound. "The
 trivial upper bound is $m$": $m+\lceil\log m\rceil$ by item 3 (DNF); a sharper upper
 bound for the hardest function is to be sourced. "A cost of $C\log m$ gives only a
@@ -522,52 +564,95 @@ here.
 
 ## 10. Comparison with K-02 (Karchmer, Raz, Wigderson 1995)
 
-Status of what is taken from K-02: sourced, audited, author copy of the journal version;
-K-02's "scout's remarks" are unaudited and are marked when used. Verdicts are mine.
+Status of what is taken from K-02: sourced, audited, author copy of the journal version.
+The second column is the verdict of K-02, Section 5. K-02 says that these verdicts are
+its scout's comparison and that the paper makes none of them. The third column gives
+only what the K-02 sheet records, with its section. A reading of mine is marked "my
+reading"; a scout's remark inside K-02 is marked "K-02's reading".
 
-| N7 part | Verdict | Against what K-02 records |
+| N7 part (here) | K-02's verdict | What K-02 records; my readings marked |
 | --- | --- | --- |
-| Definitions, $T_{m,k}$ | close to the paper | Theorem 5.2's proof: $f_1\diamond\dots\diamond f_k$, $f_i$ on $\log n$ bits, $f_1$ at the root (also Lemma 6.1). Remark on uniformity (p. 8): tables as input. Differences: no named function, no input length, no encoding, no padding; the paper's $n$ counts composition variables only |
-| $H(t)$, $H'(t)$ | not in the paper in this form | The paper's hypotheses are C (multiplicative, $f\diamond f$, every $f$) and D (additive, random $f$, every $g$). Plan of Section 9: direct sum $\omega(k\log n)$, limit variable not stated (form E). No hypothesis on $D(h^{\diamond k})$ with a general $t$ |
-| 1 (Lemma 1, 1U) | close to the paper, as membership only | "readily seen to be in $\mathsf{NC}^2$" (p. 7), "uniform $\mathsf{NC}^2$" (p. 8). No construction, size, depth or uniformity notion in the paper |
-| 2 (Lemma 2) | not stated in the paper | K-02 Section 5 records it as implicit in the remark of p. 8 |
-| 3 (P1, P2, Prop. 3) | close to the paper | $k=\log n/\log\log n$, arity $\log n$ (Thms 5.1, 5.2); integrality not addressed; no padding; bounds only for hypotheses C and D: $\Omega(\log^{1+\varepsilon'}n/\log\log n)$ and $\Omega(\log^2n/\log\log n)$ |
-| 4 (Theorem 4) | close to the paper | Conclusion "non-uniform $\mathsf{NC}^1$ against uniform $\mathsf{NC}^2$" is the remark of p. 8, for hypotheses C, D. Not stated with a general $t$ or the threshold $\omega(\log m)$. Uniformity notion not named in the paper |
-| 5 (Prop. 5) | not in the paper | — |
-| 6 (Lemma 6) | not in the paper | The paper names no full conjecture (K-02, Section 6) |
-| 7 (Lemma 7) | in the paper, in the variant with distinct functions | Proof of Thm 5.2: induction with $f=f_1$, $g=f_2\diamond\dots\diamond f_k$, per-level gain $\varepsilon C(R_{f_i})$. N7's version, one $h$ and gain $t(m)$, differs only in these parameters |
-| Threshold (Section 9) | not in the paper | Form E has $\omega(k\log n)$ for the direct sum, if the limit is in $n$ (K-02's reading, unaudited) |
+| Definitions, $T_{m,k}$ (Section 1) | close | $f_1\diamond\dots\diamond f_k$ with $f_1$ at the root: Lemma 6.1 (p. 8) and the proof of Thm 5.2 (p. 8). Tables as input: one sentence on p. 8 (Section 5) and one on p. 12 (proof of Thm 8.6, monotone case); no named function, no input length (K-02, Sections 3 to 5). K-02's reading: the paper's $n$ counts composition variables only. My reading: the encoding of 1.3 and the padding of 1.4 are not among what K-02 records |
+| $H(t)$, $H'(t)$ (1.5) | close, in direct-sum form | Hypothesis C of Thm 5.1 (p. 7): for some $1\ge\varepsilon>0$, every $f$ has $C(R_{f\diamond f})\ge(1+\varepsilon)C(R_f)$. Hypothesis D of Thm 5.2 (p. 8): for a random $f$ and every $g$, $C(R_{f\diamond g})\ge\varepsilon C(R_f)+C(R_g)$. Plan of Section 9 (form E, pp. 12 to 13): a hard $f\in B_n$ with $C(R_f^{(k)})=\omega(k\log n)$; the limit variable is not stated in the source. K-02's reading: a per-copy cost $\omega(\log(\text{arity}))$ for the direct sum, if the limit is in $n$; the composition version is not stated. My reading: neither C nor D is a lower bound on $D(h^{\diamond k})$ with a general rate $t$ (Section 7) |
+| 1 (Lemma 1, Lemma 1U) | close | "readily seen to be in $\mathsf{NC}^2$" (p. 7), "in $\mathsf{NC}^2$" (p. 8), "uniform $\mathsf{NC}^2$" (p. 8). K-02, Section 3: no construction and no size bound; the upper-bound row gives size and depth "not stated in the source beyond membership in $\mathsf{NC}^2$" and uniformity "uniform, by the remark on p. 8 only". K-02, Section 5: no size, no depth in $k,m$, no selector construction. K-02 does not record whether the paper names a uniformity notion |
+| 2 (Lemma 2) | not stated | K-02, Section 5: implicit in the remark of p. 8 |
+| 3 (Lemmas P1, P2, Prop. 3) | close | Same $k=\log n/\log\log n$ and arity $\log n$ (Thms 5.1, 5.2). No padding; integrality not addressed; $n$ counts composition variables only. The bound is given only for hypotheses C and D: $\Omega(\log^{1+\varepsilon'}n/\log\log n)$ and $\Omega(\log^2n/\log\log n)$ (K-02, Sections 3, 5) |
+| 4 (Theorem 4) | close | The conclusion "non-uniform $\mathsf{NC}^1$ against uniform $\mathsf{NC}^2$" is the remark on p. 8. Thms 5.1 and 5.2 use hypotheses C and D, not a general $t$; not stated as a theorem with a general $t$ (K-02, Sections 3, 5). K-02's reading on form E: as in the row on $H(t)$. K-02 records the uniformity as "uniform, by the remark on p. 8 only" and does not record whether the paper names a uniformity notion |
+| 5 (Prop. 5) | not stated | — |
+| 6 (Lemma 6) | not stated | The paper names no "full conjecture" (K-02, Sections 5, 6). K-02's reading: in the proof of Thm 5.2, hypothesis D with $C(R_{f_i})=\Omega(\log n)$ charges $\varepsilon\,\Omega(m)$ per level, $m=\log n$ |
+| 7 (Lemma 7) | close | Proof of Thm 5.2 (p. 8): the same induction, with $f=f_1$, $g=f_2\diamond\dots\diamond f_k$, distinct random $f_i$ per level, and per-level cost $\varepsilon\,C(R_{f_i})$ (K-02, Sections 3, 5). My reading: the variant of Lemma 7 with distinct functions per level (Section 8) has this shape; N7's version differs in using one $h$ and the gain $t(m)$ |
+| "In one line"; threshold (Section 9) | not stated | — (K-02, Section 5). K-02's reading on form E: as in the row on $H(t)$ |
 
 ## 11. What is in print elsewhere, and the novelty protocol
 
-**Source of this section.** The scout's note `notes/k/K-04-prior-art.md`. I read the
-live file `/Users/andrewpolonsky/ai/CT/complexity-trails/.wt/k/notes/k/K-04-prior-art.md`
-at 23:00 on 8 Dec 2026. It was then identical (SHA-1 `84772cdf…`) to the version of
-commit `667a84a`, the version that the first audit
-(`ledger/2026-12-08-K-04-auditor-1.md`) failed. The second scout run had not changed it.
-**No row of the note is audited.** I did not open the sources. Everything below is the
-note's, or the audit's where said.
+**Source of this section.** Section 4 of the scout's note `notes/k/K-04-prior-art.md`,
+in the state of commit `ded38f3`, the state that passed its third audit
+(`ledger/2026-12-08-K-04-auditor-4.md`, verdict pass, four minor defects). The
+comparison is the scout's ("Scout's comparison. Status: derived", note, Section 4); the
+statements it cites are sourced there (note, Sections 1 and 2, with versions and read
+depths). I did not open the sources. I add no source and no claim; every entry below
+restates the note's table, row by row. This section is not used in any proof.
 
-The note's search list (its Section 4): weak KRW conjecture; multiplexor relation;
-iterated multiplexor; tree-evaluation function; composition of random functions with
-depth and $\log n/\log\log n$; $\omega(\log n)$ per level; $c\log n$ per level;
-$3\log n$ with composition; oracle gates of small fan-in with depth and locality; the
-expositions "Mathematics and Computation" and "On the works of Avi Wigderson". The audit
-reports that the exposition search was not carried out in full (defect m9) and that
-the queries themselves are not recorded (m10).
+**The four minor defects of the third audit**, and where they touch this section:
+1. Wegener, Theorem 5.1, p. 78: the depth is $\log n+\lceil\log\log n\rceil+1$; the note
+   writes $\log n+\log\log n+1$ (ceiling lost in the text layer). Touches the row of
+   claim 1; corrected there below as the audit reads it.
+2. Wegener, uniformity: the note's Section 3 says "not stated in the source"; it should
+   say "not stated on pp. 76 to 78" (Section 9.8 of the book, "Uniform circuits", was
+   not read). Touches the row of claim 1, which uses "pp. 76 to 78".
+3. Pich's depth, a scout's reading in the note's Section 2.14. Touches only the row of
+   N8, which is not used here.
+4. Row N8, "depth lower-bound methods" for bounds on size. Touches only the row of N8,
+   which is not used here.
 
-| N7 part | Nearest statement in print, as the unaudited note names it | Protocol |
+**Search terms**, as the note records them (its Section 0). "R1" names the six search
+names of the scout's run 1: (1) the weak forms of the conjecture ("KRW conjecture"
+with "weak version", "weak KRW conjecture", "suffices", "P not in NC1"); (2) truth
+tables as input ("multiplexor relation", "iterated multiplexor", "tree-evaluation
+function", "truth table" with "composition"); (3) iterated composition of random
+functions ("composition of random functions", "depth", "log n/log log n"); (4) the
+per-level threshold ("omega(log n)" per level of composition; "c log n" per level;
+"3 log n" with composition; "(1+eps) log n"); (5) the oracle-gate reading; (6)
+expositions. Q1 to Q12 are the scout's run-2 web queries, word for word in the note's
+Section 0:
+- Q1 `"iterated multiplexor" "one function per level" truth table composition depth`
+- Q2 `"tree evaluation" "same function" each level truth table input circuit depth lower bound composition KRW`
+- Q3 `KRW conjecture "truth tables" given as input composition "log n/log log n" levels uniform NC2`
+- Q4 `"self-composition" KRW conjecture depth "f ⋄ f" iterated composition lower bound`
+- Q5 `"iterated composition" "same function" depth complexity KRW weak hypothesis "P not in NC1"`
+- Q6 `Karchmer Raz Wigderson "f ◇ f" OR "f composed with itself" depth "(1+epsilon)" NC1 NC2`
+- Q7 `"multiplexer function" circuit size "O(2^n)" depth "O(n)" truth table selector lower bound textbook`
+- Q8 `"iterated multiplexor" AC1 circuit construction size depth Edmonds Impagliazzo Rudich Sgall`
+- Q9 `"tree evaluation" "NC^2" OR "SAC^1" OR "LogDCFL" circuit k-ary tree function at each node Karchmer Raz Wigderson conjecture`
+- Q10 `"KRW conjecture" "ω(log n)" per composition weak version suffices P ⊄ NC1 folklore`
+- Q11 `composition "c log n" per level depth only polynomial formula lower bound "KRW" "3 log n" barrier better-than-3 log n`
+- Q12 `composition of parity "function not in NC" depth "d(2 log n)" gain via composition`
+
+**Sources named** (identifiers and versions read as in the note's Section 1): KRW,
+doi 10.1007/BF01206317 (K-02; journal p. 197, owner's copy, in the note); Meir 2020,
+doi 10.1007/s00037-020-00194-8, read in ECCC TR19-120 revision 2; Edmonds, Impagliazzo,
+Rudich, Sgall (EIRS), doi 10.1007/s00037-001-8195-x, read in the author copy of 8 Aug
+2000; Gavinsky, Meir, Weinstein, Wigderson (GMWW), doi 10.1137/15M1018319, read in ECCC
+TR13-190 revision 11; Mihajlin, Smal, doi 10.4230/LIPIcs.CCC.2021.38; Koroth, Meir,
+doi 10.4230/LIPIcs.APPROX-RANDOM.2018.48; Meir 2025, doi 10.1137/23M158615X, read in
+arXiv 2306.00615 v5; Barak, Kalai, Raz, Vadhan, Vishnoi (BKRVV), arXiv 2307.09524 v1;
+Chukhin, Kulikov, Mihajlin, doi 10.4230/LIPIcs.STACS.2025.26; Cook, Mertz,
+doi 10.1137/24M1690126, read in an author copy of the journal version (cm25), and
+ECCC TR23-174; Wegener 1987, "The Complexity of Boolean Functions" (no DOI found;
+ECCC facsimile).
+
+| N7 part | Nearest statement in print, as the scout's note gives it | Difference (the scout's), or the protocol |
 | --- | --- | --- |
-| Definitions, $T_{m,k}$ | Meir 2020 (ECCC TR19-120 rev. 2), Def. A.1: $\mathit{IMUX}_{n,d}$, one table per node; Edmonds and others 2001, p. 2: Iterated Multiplexor; Mihajlin, Smal 2021, Thm 12: one table per level, XOR-composition; one table for all levels in Meir 2020 Eq. (2), Mihajlin, Smal p. 38:2, Barak and others 2023. KRW Thm 5.2 with the remark of p. 8 (audit m1: nearer than the others) | No source found with $k$ per-level tables, $\diamond$ and input length $k2^m+m^k$, after a search under the note's list |
-| $H(t)$ | Meir 2020, App. A: $\alpha(n)=\omega(\log n)$ per step, Prop. A.2 | No source found stating a hypothesis on $D(h^{\diamond k})$ for all $k$ with a general $t$, after a search under the note's list |
-| 1 | membership only ($\mathsf{AC}^1$ in Edmonds and others; $\mathbf P$ in Meir 2020, Mihajlin, Smal; $\mathsf{NC}^2$ in KRW) | No source found with the construction, size and depth, after a search under the note's list; the note made no separate search for the construction (audit m5) |
-| 2 | Mihajlin, Smal p. 38:2 (formulas, hard-wiring); Meir 2020 p. 13 ($[L]$ hard-wired) | Same step in print, in passing |
-| 3 | Meir 2020, App. A, p. 13: $d-1=n/\log n$, $N=\Theta(2^{2n})$, bound $(d-1)\alpha(n)$ | No source found with these parameters, the padding and the error term, after a search under the note's list |
-| 4 | Meir 2020, Conj. 2.8, Prop. 2.9, App. A: $\omega(\log n)$ per step suffices for $\mathsf P\not\subseteq\mathsf{NC}^1$, step adding inner functions, $\forall f\,\forall n\,\exists g_1..g_m$; credited there to KRW and folklore | Threshold of the same order in print. Differences in the note's row 4. By Lemma A the top/bottom difference vanishes for iterates of one $h$; it remains for Meir's per-node choices |
-| 5 | Meir 2025, p. 5 ($3.04\log n$); Edmonds and others p. 4; and, by the audit (M1), Edmonds and others p. 2: $d$ nested parities have depth $d\cdot2\log n$, "to gain via composition, we need to start with a function not in $\mathsf{NC}$" | The audit reports EIRS p. 2 as the necessity half for $C=2$ (not verified by me). For Prop. 5 as stated, with $C>3$: no source found after a search under the note's list |
-| 6 | Meir 2025 Conj. 1.2 ($n-O(\log(mn))$); Meir 2020 Conj. 2.2; Edmonds and others p. 2 | No source found for the correspondence in the terms of $H(t)$, after a search under the note's list |
-| 7 | KRW Thm 5.2 (K-02, audited); Gavinsky and others fn. 3; Barak and others p. 64 | No source found with the restriction to iterates of one $h$, after a search under the note's list |
-| Threshold | Meir 2020 (sufficiency of $\omega(\log n)$); Edmonds and others p. 2 (audit M1) | For the two-sided statement of Section 9: no source found after a search under the note's list |
+| Definitions, $T_{m,k}$ | KRW Thm 5.2 with the remark after it, journal p. 197 (author copy p. 8): $k$ random $f_1,\dots,f_k$ on $\log n$ variables, $\diamond$-composed, $f_1$ at the root, each "described with only $n$ bits". EIRS p. 2: the Iterated Multiplexor with fixed tables, identical on each level, "becomes a composition". Cook, Mertz, Lemma 6.3, p. 17 (cm25): $\mathrm{TreeEval}_{2,d,h}$ with each node at height $\ell$ fixed to $f_\ell$. Mihajlin, Smal, proof of Thm 12, p. 38:5: one table per level in the input. Meir 2020, Def. A.1, p. 13, and EIRS p. 2: one table per node. Meir 2020, Eq. (2), p. 2; Mihajlin, Smal, p. 38:2; BKRVV, pp. 64 to 65: one table for all levels | KRW has $k$ per-level functions, $\diamond$, and the tables as input bits; it names no function and states no input length. EIRS and Cook, Mertz get one function per level by restriction from a table per node, so the unrestricted input holds $\Theta(m^{k-1})$ tables. Mihajlin, Smal use XOR-composition with multi-output functions. Meir 2020 Eq. (2) and the others have one table. No source states a function with exactly $k$ per-level tables as input and input length $k2^m+m^k$: no source found after a search under: R1 names 2 and 3; Q1, Q2, Q3, Q8, Q9 |
+| $H(t)$ | KRW, journal p. 197: Thm 5.1 concludes about the iterate of one hardest $f$ from $C(R_{f\diamond f})\ge(1+\varepsilon)C(R_f)$ for every $f$. Meir 2020, p. 2 ($F$), and Mihajlin, Smal, p. 38:2: the iterate of one fixed function of maximal depth. BKRVV, p. 64: $D(f^{(d)})\ge\frac\varepsilon2dk$ for one random $f$. Meir 2020, App. A, p. 13: $\alpha(n)=\omega(\log n)$ and a labelling with $C\ge(d-1)\alpha(n)$. KRW form E (K-02): direct sum, $\omega(k\log n)$ | The sources state bounds on iterates of one function as consequences of a hypothesis on one composition step; none takes a lower bound on $D(h^{\diamond k})$ for all $k$, with a general rate $t$, as the hypothesis. Meir's App. A is per step, for every outer $f$, with inner functions per node. No source found for $H(t)$ as stated, after a search under: R1 names 1, 3, 4; Q4, Q5, Q6, Q10 |
+| 1 (Lemma 1; uniformity, Lemma 1U, a sketch here) | One selector: Wegener 1987, Lemma 5.1, p. 77: the storage access function $\mathrm{SA}_n$ (Def. 5.1, p. 76) has a circuit of size $3n-3$ and depth $2\log n$, by the recursion (5.1), (5.2); Thm 5.1, p. 78: size $2n+O(n^{1/2})$, depth $\log n+\lceil\log\log n\rceil+1$ (with the ceiling, as the third audit reads the page image; minor 1). Whole function: EIRS, p. 2 and abstract, "in $\mathsf{AC}^1$"; Meir 2020, p. 13, "in $\mathbf P$"; Mihajlin, Smal, pp. 38:2, 38:5, in $\mathbf P$; GMWW rev. 11, p. 3, polynomial time; KRW, journal p. 197, "readily seen to be in $\mathsf{NC}^2$", "uniform $\mathsf{NC}^2$"; Cook, Mertz, proof of Thm 6.5, p. 20, $\mathrm{TreeEval}_{2,d,h}\in\mathsf L$. One node: Meir 2020, p. 3, $C(\mathrm{MUX}_n)\le n+2$, and p. 4, $C(f\diamond\mathrm{MUX}_n)\le C(KW_f)+n+2$ | The per-node selector is in print: Wegener's $\mathrm{SA}_n$ with $n=2^m$ has size $3\cdot2^m-3$ and depth $2m$, by an explicit recursion. It is one selector; Wegener does not assemble selectors into a tree, and states neither a basis nor uniformity on pp. 76 to 78 (minor 2: the book's Section 9.8 was not read). The other entries are membership statements, and for one node communication upper bounds. No source gives size $O(N^2)$ or depth $O(km)$ for the whole function, or a uniformity statement for the circuits: no source found after a search under: Q7, Q8, Q9; R1 name 2 |
+| 2 (Lemma 2) | Mihajlin, Smal, p. 38:2: any formula for $h$ computes $\tilde f\diamond\cdots\diamond\tilde f$ when $f=\tilde f$ is hard-wired. EIRS, p. 2: fixing the tables turns the Iterated Multiplexor into a composition. Cook, Mertz, Lemma 6.3, p. 17. Meir 2020, p. 2 ("fix $f$") and p. 13 ($\mathit{IMUX}_{n,d}[L]$). BKRVV, p. 65; GMWW rev. 11, p. 3 | The same step, used in passing, for formulas (Mihajlin, Smal; Cook, Mertz) or circuits (EIRS). No source found that states it as a lemma with a depth convention, after a search under: R1 name 2; Q1, Q2, Q3 |
+| 3 (Lemmas P1, P2, Prop. 3) | Meir 2020, App. A, p. 13: $d-1=n/\log n$, $N=\Theta(2^{2n})$, bound $(d-1)\alpha(n)$ with a general $\alpha$. Cook, Mertz, Thm 6.5, p. 20: $d=\Theta(\log n)$, $h=\Theta(\log n/\log\log n)$, $d^h2^d=n$, bound $\Omega(dh)$. Meir 2020, p. 2; EIRS, p. 2; KRW Thm 5.2. Padding: the ECCC report of Cook, Mertz, proof of Thm 2 and Thm 19, p. 15: $\mathrm{TreeEval}_{2,d,h}$ padded with $2^{(h+d)\log d}$ zeroes, the bound stated in the padded length | Meir's general-$\alpha$ bound is the nearest in form; his arity is about $\frac12\log N$, one table per node. Cook, Mertz use the same orders of arity and height, with one table per node and $\Theta$ constants. Neither gives a $(1-o(1))$ constant. In Cook, Mertz the padding serves the space bound, not the choice of $m,k$. No source found with N7's choice of $m,k$, the padding and the constant $1-o(1)$, after a search under: R1 names 2 to 4; Q1, Q2, Q3, Q9 |
+| 4 (Theorem 4) | Meir 2020, Conj. 2.8 and Prop. 2.9, p. 6, proof in App. A, pp. 12 to 13: per-step gain $\omega(\log n)$, $n$ the inner arity, gives $\omega(\log N)$ and $\mathsf P\not\subseteq\mathsf{NC}^1$; Conj. 2.3 and 2.5, p. 5: $\omega(\log n)$ for $f\diamond\mathrm{MUX}_n$. Cook, Mertz, cm25 p. 20: any weakening of Conj. 6.1 that gives superlogarithmic depth for $\mathrm{TreeEval}_{2,d,h}$ suffices. KRW, journal p. 197: "a separation between non-uniform $\mathsf{NC}^1$ and uniform $\mathsf{NC}^2$". KRW form E (K-02). Meir 2025, p. 7 | Threshold of the same order, $\omega(\log(\text{arity}))$ per level, in Meir 2020. Differences: Meir's step adds inner functions at the bottom, N7 claim 7 adds $h$ at the top; Meir's hypothesis is $\forall f\,\forall n\,\exists g_1,\dots,g_m$, N7 fixes one $h$ per $m$; Meir concludes "a function in $\mathbf P$". The conclusion non-uniform $\mathsf{NC}^1$ against uniform $\mathsf{NC}^2$ is KRW's, drawn from hypotheses C and D, not from a general $t$. Meir 2020 credits the implication to KRW and folklore (p. 6). The note gives no "no source found" sentence for this row |
+| 5 (Prop. 5) | EIRS, p. 2 (parity): $d$ levels of parity on $n$ bits have depth "roughly $2\log n^d=d(2\log n)$"; "to gain via composition, we need to start with a function not in $NC$". The record: Chukhin and others, p. 26:1 (Håstad, $(3-o(1))\log n$); Meir 2025, p. 5: $3.04\cdot\log n$ would not be enough for the separation; Meir 2025, p. 6; EIRS, p. 4: a loss $2^{O(d)}$ per level gives at most $\Omega(\log n\log\log n)$ | EIRS p. 2 is the arithmetic of claim 5 for one family, $C=2$, as an upper-bound remark, not the implication from a lower-bound hypothesis $t(m)\ge C\log m$. No source states that a per-level gain $C\log m$ yields $(C-o(1))\log N$ and no more, or the threshold $C>3$: no source found for those, after a search under: R1 name 4; Q10, Q11, Q12 |
+| 6 (Lemma 6) | Meir 2025, Conj. 1.2, p. 3: gain $n-O(\log(m\cdot n))$. Meir 2020, Conj. 2.2, p. 5: $n-O(\log\log n)$ for $\mathrm{MUX}_n$; p. 3: $C(\mathrm{MUX}_n)\ge n-\log\log n+\Theta(1)$; p. 6: Conj. 2.8 follows from Conj. 1.1. EIRS, p. 2: random $k$-bit functions need $k-o(k)$; p. 4, Thm 1.2, for $\mathrm{UCR}_{d,k}$. GMWW rev. 11, p. 3. Cook, Mertz, Lemma 6.3: $d/2-O(1)$ per level | A per-level gain near the arity is in print as a hypothesis, with explicit error terms, and proved for the universal relation (EIRS Thm 1.2). No source found that states the correspondence in N7's terms, with $H(t)$ and $t(m)=m-o(m)$, after a search under: R1 names 1 and 4; Q10, Q11 |
+| 7 (Lemma 7) | KRW Thm 5.2 proof, journal p. 197: outer random $f_1$, inner $g=f_2\diamond\dots\diamond f_k$. KRW Thm 5.1, p. 197: hypothesis on $f\diamond f$ for every $f$, applied to iterates. BKRVV, p. 64: random outer $f$, any inner $g$, applied with $g=f^{(d-1)}$. GMWW fn. 3, rev. 11 p. 2. Mihajlin, Smal, p. 38:2. Cook, Mertz, Lemma 6.3: random inner function, added at the bottom. Koroth, Meir, p. 48:5: outer random, inner arbitrary "seems farther from our reach" | KRW 5.2, BKRVV, GMWW (i) and Mihajlin, Smal use the same induction, adding the hard function at the top, with a gain $\varepsilon D(f)$ asked for every inner $g$. KRW 5.1 restricts to $f\diamond f$ and doubles the levels per step. Cook, Mertz add at the bottom. No source states the hypothesis restricted to $g$ of the form $h^{\diamond j}$, one level at the top, additive gain $t(m)$: no source found after a search under: R1 names 1 and 3; Q4, Q5, Q6 |
+| "In one line"; Section 9 | Sufficiency: Meir 2020, Conj. 2.3, 2.5, 2.8 (pp. 5, 6) with App. A; Cook, Mertz, cm25 p. 20. Trivial upper bound beside it: Meir 2020, p. 4, "the same obvious protocol", $C(f\diamond\mathrm{MUX}_n)\le C(KW_f)+n+2$. Necessity, for one family: EIRS, p. 2 (parity). Meir 2025, p. 5. EIRS, p. 4 | The sufficiency half is in print (Meir 2020), for inner additions and per-node choices. The necessity half is in print as the EIRS observation on parity, $C=2$, for one family. The trivial upper bound is printed beside the sufficiency half (Meir 2020, pp. 4 to 5). The two halves are not stated together. No source found for the dichotomy as one statement, after a search under: R1 names 1 and 4; Q10, Q11, Q12 |
 
 ## 12. Status, and what an audit must check first
 
@@ -586,7 +671,8 @@ the queries themselves are not recorded (m10).
 | Lemma 6 | derived | Section 7 |
 | Lemma 7 | derived | Section 8 |
 | Threshold statement | derived | Section 9 |
-| Sections 10, 11 | the builder's comparison; Section 11 rests on an unaudited note | — |
+| Section 10 | K-02's verdicts and records; my readings marked | K-02 (audited) |
+| Section 11 | the scout's comparison, restated; not used in any proof | `notes/k/K-04-prior-art.md` at `ded38f3`, passed its third audit |
 
 An audit should check first:
 1. Lemma 2 with Lemma R: the restriction is the whole lower-bound side. Check that the
