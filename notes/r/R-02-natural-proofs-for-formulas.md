@@ -1,9 +1,11 @@
 # R-02. Statement sheet: natural proofs for formulas
 
-Scout run of 9 Dec 2026. Status claimed: sourced for Razborov, Rudich (author copy of the
-journal version, read in full); sourced at the depth "sections" for the other sources, as
-given per row. Everything marked "scout's remark" or "my reading" is my own and is
-unaudited. No proofs. No ranking. No verdict on any hypothesis.
+Scout runs of 9 Dec 2026: the first run, and a second run after the audit
+`ledger/2026-12-09-R-02-auditor-1.md`. Status claimed: sourced (version read: author copy
+of the journal version) for Razborov, Rudich, read in full; sourced (version read: ICALP
+2018 text) for Bogdanov, read in full; sourced at the depth "sections" for the other
+sources, with the version read named per row. Everything marked "scout's remark" or "my
+reading" is my own and is unaudited. No proofs. No ranking. No verdict on any hypothesis.
 
 Notation. $F_n$ is the set of Boolean functions on $n$ variables; $N=2^n$. $\mathsf{P/poly}$,
 $\mathsf{NC}^1$, $\mathsf{TC}^0$, $\mathsf{AC}^0[m]$ are non-uniform unless said. A PRF is a
@@ -16,7 +18,7 @@ pseudo-random function family. "Formula" without a basis is the source's own wor
 | Version | Identifier | Date | Open copy | Opened |
 | --- | --- | --- | --- | --- |
 | Conference, STOC 1994, pp. 204 to 213 | doi 10.1145/195058.195134 (Crossref: "Natural proofs", Razborov, Rudich, 1994; match) | 1994 | Unpaywall: closed. The ACM page refused an automated fetch (HTTP 403) | no |
-| Report, ECCC TR94-010 | eccc.weizmann.ac.il/report/1994/010 | report page: published 12 Dec 1994; no revisions listed. Title page: "Received December ..., 1994" (day not legible at 80 dpi). No date in the file's metadata (producer "ESP Ghostscript 7.05") | yes | yes; compared on page images (pp. 1, 9, 12, 13, 14, 19) |
+| Report, ECCC TR94-010 | eccc.weizmann.ac.il/report/1994/010 | report page: published 12 Dec 1994; no revisions listed. Title page: "Received December 13, 1994" (read at 250 dpi in the second run). No date in the file's metadata (producer "ESP Ghostscript 7.05") | yes | yes; compared on page images (pp. 1, 9, 12, 13, 14, 19; printed p. 19 is file page 20) |
 | Journal, J. Comput. Syst. Sci. 55(1):24 to 35 | doi 10.1006/jcss.1997.1494 (Crossref: "Natural Proofs", Razborov, Rudich, August 1997; match) | Aug 1997 | Crossref licence: Elsevier open-archive licence from 17 Jul 2013; Unpaywall: "bronze". ScienceDirect refused an automated fetch (HTTP 403) | no |
 | Author copy of the journal version, Razborov's page, `files/int.ps`, 26 pp. | people.cs.uchicago.edu/~razborov/files/int.ps; the page lists it as JCSS 55(1), 1997, pp. 24 to 35 | title page "September 11, 1999"; PostScript CreationDate 11 Sep 1999 | yes | **yes, read in full** (all six sections, acknowledgements, references) |
 
@@ -40,7 +42,10 @@ refused). All page numbers below are those of the author copy.
 - ECCC Section 4.1 is titled "Natural proofs are nor applicable ..." (typo); the author
   copy has "not".
 - The conclusion with the $\mathsf{NC}^1$, $\mathsf{TC}^0$ paragraph is present in both
-  (ECCC p. 19, citing [12] for subset sum; author copy p. 22, citing [16]).
+  (ECCC p. 19, citing [12] for subset sum; author copy p. 22, citing [16]). The wording on
+  subset sum differs. ECCC p. 19: it is argued "that a pseudo-random function exists in
+  $TC^0\subseteq NC^1$". Author copy p. 22: that one "should exist in $TC^0\subseteq NC^1$".
+  (Both read on page images in the second run.)
 - Other differences: **not determined**. The ECCC text layer is not machine-readable
   (Type 3 fonts); I compared six pages as images only.
 
@@ -56,6 +61,54 @@ Version read: the author copy, file named "jacm". Differences from the printed J
 **not determined**. A third-party PDF of the JACM pages turned up in a search on a site
 that is neither the publisher nor an author; I did not use it.
 
+### Bogdanov, "Small bias requires large formulas" (added in the second run)
+
+| Version | Identifier | Date | Open copy | Opened |
+| --- | --- | --- | --- | --- |
+| Report, ECCC TR17-091, original | eccc.weizmann.ac.il/report/2017/091 | report page: 17 May 2017. File metadata: CreationDate 17 May 2017 | yes | yes; Section 1 compared with the other versions |
+| Report, ECCC TR17-091, revision 1 | same report page | report page: 26 Apr 2018. File metadata: CreationDate 26 Apr 2018. Changes noted on the page: a corrected high-probability shrinkage lemma, a generalized Proposition 2, fixed calculations and references | yes | yes; Section 1 compared |
+| Conference, ICALP 2018, LIPIcs 107, Article 22, pp. 22:1 to 22:12 | doi 10.4230/LIPIcs.ICALP.2018.22 (DataCite: "Small Bias Requires Large Formulas", Bogdanov, 2018, available 4 Jul 2018; match). Licence CC BY 3.0 | file metadata: CreationDate 25 Jun 2018 | yes | **yes, read in full** (pp. 22:1 to 22:12) |
+
+No journal version found: an OpenAlex title search lists only the ICALP item; one web
+search found none; DBLP refused automated access. **Version read:** the ICALP text, the
+latest version found. Page numbers below are those of the ICALP text.
+
+**Differences seen in both files (ECCC original against revision 1 and ICALP).** In
+Section 1 only; other sections were not compared.
+- Original: "However, these barriers are not of the natural type since our function F is
+  not cryptographically pseudorandom". Revision 1 and ICALP p. 22:3: "In the notation of
+  Razborov and Rudich, our barriers are $\oplus$-natural, where $\oplus$ is the class of
+  parity functions. However, they are not quasipolynomial-size-natural since our function F
+  is not cryptographically pseudorandom".
+- Original: whether the bounds can be matched by a construction "plausibly secure with
+  respect to all polynomial-size circuits". Revision 1 and ICALP: "all subexponential-size
+  circuits".
+- Original: four models, including "Boolean formulas of fan-in two"; the barrier for
+  "lower bounds (1) and (2)". Revision 1 and ICALP: three models; "lower bound (1)".
+- Original: candidates of Naor, Reingold [NR99] and Banerjee, Peikert, Rosen, "two such
+  candidate families based on the Decisional Diffie Hellman and Learning With Errors
+  hardness assumptions". Revision 1 adds [NRR02] and "hardness of factoring"; ICALP cites
+  [16, 17] and [5] with the same three assumptions.
+- Original p. 1: Nečiporuk gave the $\Omega(n^2/\log n)$ bound for element distinctness "in
+  the same work". ICALP p. 22:1: "Boppana and Sipser [8] applied a variant of this method".
+- Original: in the extreme regime the general and De Morgan formula sizes of $F$ are
+  "$\Theta(n^4)$ and $\tilde\Theta(n^7)$". Revision 1 and ICALP: both "$\tilde\Theta(n^4)$".
+- Numbering: original Theorems 12 and 13; revision 1 Theorems 1 and 2; ICALP Theorems 1
+  and 6.
+- Scout's remark: ICALP reference [16] is Naor, Reingold, "On the construction of
+  pseudorandom permutations: Luby-Rackoff revisited", J. Cryptology 1999, not the
+  number-theoretic PRF paper. As printed.
+
+### Loff, Sherif, Talebanfard, Ugazio (added in the second run)
+
+"The Switching Lemma shows what the Switching Lemma cannot prove: an unconditional
+natural-proofs barrier". arXiv 2606.12631; the abstract page lists v1 only, 10 Jun 2026,
+34 pages. File metadata: producer pikepdf, no creation date found. No conference or
+journal version found (one web search). **Version read:** v1. Read: Section 1 in full
+(pp. 3 to 7), Sections 2.2 and 2.3 (pp. 8 to 9), Section 3 opening and 3.1.1 (pp. 10 to
+11), Section 7 (p. 25), and a full-text search for "formula", "branching", "cubic",
+"quadratic". The copy in `sources/pdf/` is byte-identical to the one I downloaded.
+
 ### Other sources opened
 
 | Source | Identifier checked | Version opened | Read |
@@ -63,11 +116,17 @@ that is neither the publisher nor an author; I did not use it.
 | Naor, Reingold, Rosen, Pseudorandom functions and factoring | doi 10.1137/S0097539701389257 (Crossref: SICOMP 31(5):1383 to 1404, Jan 2002; match). STOC 2000 version not resolved | author copy `prff.ps` on Naor's page, dated May 9, 2001, via the Internet Archive | title page; text layer searched for "TC", "NC", "natural" |
 | Banerjee, Peikert, Rosen, Pseudorandom functions and lattices | doi 10.1007/978-3-642-29011-4_42 (Crossref: EUROCRYPT 2012, LNCS, pp. 719 to 737; match; Unpaywall closed). ePrint 2011/401, received 28 Jul 2011, last of 2 revisions 10 Aug 2011, licence CC BY | ePrint version dated August 10, 2011. ePrint refused an automated fetch (403); opened through the Internet Archive snapshot of 20 Apr 2026 | pp. 1 to 6, 14 to 17 |
 | Miles, Viola, Substitution-permutation networks, pseudorandom functions, and natural proofs | doi 10.1145/2792978 (Crossref: J. ACM 62(6), 2015; match; Unpaywall bronze at ACM, not fetched) | author copy on Viola's page `papers/spn.pdf`, dated August 20, 2015, 33 pp. | pp. 1 to 4; Candidate 3 passages pp. 10 to 11, 19 by text search |
-| Fan, Li, Yang, The exact complexity of pseudorandom functions and the black-box natural proof barrier ... | ECCC TR21-125: original 29 Aug 2021, titled "... and Tight Barriers to Lower Bound Proofs"; revision 1 of 12 Jun 2022 with the longer title. doi 10.1145/3519935.3520010 (STOC 2022, pp. 962 to 975; Crossref match). doi 10.1137/22M1537515 (SICOMP, special issue, issued 4 Dec 2026 per Crossref, pp. STOC22-366 to STOC22-423; Unpaywall closed) | ECCC revision 1, 62 pp. | pp. 1 to 10, 15 to 23 (Section 3), Corollary 6.2 (p. 37) |
-| Allender, Koucký 2010 | doi 10.1145/1706591.1706594 (resolved in Appendix D; the audited sheet M-01 records the versions) | author copy J-a, already in `sources/pdf/` | Section 8, pp. 30 to 32, read myself |
-| Chen, Hirahara, Oliveira, Pich, Rajgopal, Santhanam 2022 | doi 10.1145/3538391 (resolved in M-06) | version of record, already in `sources/pdf/` | pp. 25:3 to 25:6, read myself |
+| Fan, Li, Yang, The exact complexity of pseudorandom functions and the black-box natural proof barrier ... | ECCC TR21-125: original 29 Aug 2021, titled "... and Tight Barriers to Lower Bound Proofs"; revision 1 of 12 Jun 2022 with the longer title. doi 10.1145/3519935.3520010 (STOC 2022, pp. 962 to 975; Crossref match). doi 10.1137/22M1537515 (SICOMP, special issue, issued 4 Dec 2026 per Crossref, pp. STOC22-366 to STOC22-423; Unpaywall closed) | ECCC revision 1, 62 pp. | pp. 1 to 10; pp. 15 to 25, that is all of Section 3 (pp. 15 to 24; it ends on p. 24) and Section 4 up to the paragraph on $U_2$-formulas in 4.1.2 (pp. 24 to 25); Corollary 6.2 (p. 37); the paragraph of Lemma 8.3 (p. 44). The first run claimed Section 3 at pp. 15 to 23; the second run read pp. 15 to 25 in full |
+| Allender, Koucký 2010 | doi 10.1145/1706591.1706594 (resolved in Appendix D; the audited sheet M-01 records the versions) | published text, J. ACM 57(3), Article 14, March 2010 (owner copy in `sources/pdf/`). The first run read the author copy J-a | Section 8, pp. 14:31 to 14:33, and the opening of Section 9 (p. 14:33) |
+| Chen, Hirahara, Oliveira, Pich, Rajgopal, Santhanam 2022 | doi 10.1145/3538391 (resolved in M-06) | version of record, already in `sources/pdf/` | pp. 25:3 to 25:6 |
 | Gavinsky, Meir, Weinstein, Wigderson 2017 | doi 10.1137/15M1018319 (Appendix D) | published SICOMP pages on the IAS site, already in `sources/pdf/` | p. 115 with footnote 4 |
 | Ignatiev, Mihajlin, Smal, Super-cubic lower bound for generalized Karchmer-Wigderson games | ECCC TR22-016, revision 1 dated December 6, 2022 | revision 1 | p. 2 |
+| Golovnev, Hirsch, Knop, Kulikov, On the limits of gate elimination (second run) | ECCC TR16-119: original 1 Aug 2016; revision 1 of 4 Jun 2020, which adds a limitation result and a decision-tree bound (report page). MFCS 2016 (LIPIcs; a copy is in `sources/pdf/`, not reopened). J. Comput. Syst. Sci. 2018, doi 10.1016/j.jcss.2018.04.005 (Crossref record: title, Golovnev, Hirsch, Knop, Kulikov, Sep 2018; match; not opened) | ECCC revision 1, the latest by date | Section 4, pp. 11 to 12 |
+| Carmosino, Dang, Jackman, Convergent gate elimination and constructive circuit lower bounds (second run) | arXiv 2602.17942, v1 of 20 Feb 2026 only | v1 | p. 23:6 ("Barriers Against Gate Elimination"); full-text search for "natural" |
+| Carmosino, Dang, Jackman, Constructive separations from gate elimination (second run) | arXiv 2604.23958, v1 of 27 Apr 2026 only | v1 | full-text search for "natural": no statement on the natural-proofs barrier |
+| Ball, Holmgren, Ishai, Liu, Malkin, On the complexity of decomposable randomized encodings, or: how friendly can a garbling-friendly PRF be? (second run) | doi 10.4230/LIPIcs.ITCS.2020.86 (DataCite: title, Ball, 2020; match). No other version found (one web search) | ITCS 2020, LIPIcs 151, pp. 86:1 to 86:22 | abstract (p. 86:1); Section 1.1 to p. 86:4 with footnote 3; opening of Section 4.2 (p. 86:11); full-text search for "natural", "formula" |
+| Blum, On the approximation method and the P versus NP problem (second run) | arXiv 1708.03486: v1 11 Aug 2017; v2 30 Aug 2017 (withdrawn); v3 15 Jun 2020 | v3 | pp. 4 to 5 (the discussion of natural proofs) |
+| Chen, Chen, Kumar, Patro, Speelman, Fine-grained complexity via quantum natural proofs (second run) | arXiv 2504.10363: v1 14 Apr 2025; v2 15 Sep 2025 | v2 | full-text search for "formula", "natural": no statement on formula lower bounds |
 
 ### Located, not opened (for the owner)
 
@@ -86,6 +145,9 @@ that is neither the publisher nor an author; I did not use it.
   (Crossref match). Not opened.
 - The JCSS print of Razborov, Rudich; the JACM print of Naor, Reingold; the SICOMP
   version of Fan, Li, Yang (later than the version read; closed).
+- Raz, "A note on natural-proofs for super-linear lower bounds for linear functions",
+  ECCC, cited by Loff and others as [49] (p. 6). Located in their reference list only. It
+  concerns circuits computing linear functions, not formulas. Not opened.
 
 ## 1. Razborov, Rudich: the definitions
 
@@ -133,13 +195,16 @@ uniform in $\{0,1\}^{2k}$.
 
 **Half-exponential** (Section 4.1, p. 18). $t(n)$ non-decreasing with
 $t^{-1}(n^C)\le o(\log t(n))$ for every $C>0$, where $t^{-1}(n)=\max\{x\mid t(x)\le n\}$.
-Example given: $2^{2^{\sqrt{\log n}}}$ is half-exponential, $2^{(\log n)^C}$ is not
-(pp. 18 to 19; formulas from the extracted text only).
+Example given (p. 18): $t(n)=2^{n^\epsilon}$ is half-exponential, whereas
+$t(n)=2^{(\log n)^C}$ is not. (Definition and example read on the page image of p. 18 in
+the second run. The function $2^{2^{\sqrt{\log n}}}$ appears in the proof of Corollary 4.6,
+p. 19, not as the example of p. 18.)
 
 **Formal complexity measure** (Section 5, pp. 19 to 20). An integer-valued $\mu$ on $F_n$
 with $\mu(f)\le 1$ for $f$ a literal $x_i$ or $\neg x_i$, and $\mu(f*g)\le\mu(f)+\mu(g)$ for
 all $f,g$ and $*\in\{\wedge,\vee\}$. The paper says $\mu(f)$ is then a lower bound on the
-formula size of $f$ (p. 20). (The inequality sign on p. 19 is from the extracted text only.)
+formula size of $f$ (p. 20). (The inequality sign on p. 19 is from the extracted text only;
+the part on p. 20 was read on the page image.)
 
 ## 2. Razborov, Rudich: the main theorems
 
@@ -149,14 +214,19 @@ generator $G_k:\{0,1\}^k\to\{0,1\}^{2k}$ in $\mathsf{P/poly}$.
 - Hypothesis on the property: constructive in $\mathsf{P/poly}$ (non-uniform circuits
   polynomial in $2^n$), largeness $2^{-O(n)}$ (the default), useful against
   $\mathsf{P/poly}$ (every polynomial bound).
-- Strength of the assumption: one generator in $\mathsf{P/poly}$ with
-  $H(G_k)>2^{k^{\epsilon}}$ for some $\epsilon>0$ (my reading of the negation of
-  "$2^{k^{o(1)}}$"; the paper says: "In particular, if $2^{n^\epsilon}$-hard functions
-  exist then there is no $P/poly$-natural proof (against $P/poly$)", p. 15).
+- Strength of the assumption. My reading of the negation of the "unless" clause: there is
+  a generator $G_k$ in $\mathsf{P/poly}$ and an $\epsilon>0$ such that
+  $H(G_k)>2^{k^{\epsilon}}$ for infinitely many $k$. The paper itself says only: "In
+  particular, if $2^{n^\epsilon}$-hard functions exist then there is no $P/poly$-natural
+  proof (against $P/poly$)", p. 15.
 - The proof (pp. 15 to 16) builds from $G_k$ the function generator of Goldreich,
   Goldwasser, Micali with $n=\lceil k^\epsilon\rceil$ and obtains $H(G_k)\le 2^{O(n)}\le
-  2^{O(k^\epsilon)}$ for every $\epsilon>0$. Quantifiers: for every polynomial-time
-  computable generator; $\epsilon$ arbitrary.
+  2^{O(k^\epsilon)}$ for every $\epsilon>0$; $\epsilon$ is arbitrary.
+- Quantifiers, and a clash of two phrases inside the source. The statement of the theorem
+  quantifies over every pseudo-random generator $G_k$ "in $P/poly$". The proof, on the
+  same page, starts from "a polynomial time computable pseudo-random generator". The paper
+  does not comment on the difference. (Read on the page image of p. 15 in the second run.)
+  The ECCC version states the theorem with "polynomial time computable" (see Section 0).
 - What "no natural proof" means: no natural combinatorial property with these parameters
   exists (p. 4).
 - The default of Section 2.1 asks constructivity in $\mathsf P$; the theorem allows
@@ -215,7 +285,7 @@ has $\bigwedge S_0$ with at most $O(\log\frac{|B|}{|S|})$ atoms.
 | Aspnes, Beigel, Furst, Rudich: small constant-depth circuits with one majority gate do not approximate parity | constant depth plus one majority gate | weak degree $d_w(f)$ above a threshold | $\mathsf P$ (linear programming); paper doubts an $\mathsf{NC}$ choice. Theorem 3.1: $\mathbf P[d_w(f_n)\ge n/20]>1-2^{-2^{\Omega(n)}}$ | 11 to 12 | depth |
 | Andreev; improved by Nisan, Impagliazzo and Paterson, Zwick; Håstad "nearly optimal lower bound (almost $n^3$) of the formula size for Andreev's function" | formulas (basis not named in the section; scout's remark: the cited works are on De Morgan formulas) | $C_{2n}$: some restriction of the $b$'s such that every extension leaving a free variable in each group of $a$'s gives a formula of size $\Omega(n/\log n)$; shrinkage factor $T=\tilde\Omega(n^2)$ | $\mathsf{AC}^0$ (heading "$AC^0$-natural"); constructivity "easy" since there are $2^{O(n)}$ formulas of size $<n/\log n$; largeness "easy to prove" | 12 to 13 | **formulas** |
 | Hajnal, Maass, Pudlák, Szegedy, Turán: inner product needs exponential-size depth-2 threshold circuits | depth-2 threshold | matrix of $f$ "almost Hadamard" | $\mathsf{TC}^0$ | 13 to 14 | depth |
-| Razborov 1990; Karchmer, Wigderson (span programs): size $\Omega(n\alpha(n))$ for symmetric functions | switching-and-rectifier networks, nondeterministic branching programs | a restriction-extension property built on a MINIMUM COVER characterization | $\mathsf{AC}^0$ | 14 | no (branching programs) |
+| Razborov 1990 [30]: size $\Omega(n\alpha(n))$ for a large variety of symmetric functions; "a similar result" by Karchmer, Wigderson [18] (span programs) | switching-and-rectifier networks, in particular nondeterministic branching programs ([30]); $\oplus$-branching programs ([18]) | a restriction-extension property built on a MINIMUM COVER characterization | $\mathsf{AC}^0$ | 14 | no (branching programs) |
 
 Rule 4 for the rows above. Uniformity: the paper's classes are non-uniform (p. 3). Size
 measure: the paper's words ("size", "formula size", "formula complexity"); leaves or gates
@@ -232,14 +302,22 @@ analogue of largeness. Counting arguments are "presumably not" natural (p. 6).
 
 - Formulas: the row of Section 3.4 above (pp. 12 to 13); Section 5 (pp. 19 to 21) on
   formal complexity measures, which the paper says bound formula size and cover "many known
-  lower bounds, both for monotone and non-monotone formulae" (p. 20). The paper names no
-  particular measure there; it cites Wegener's book, Section 8.8, and Razborov 1992.
-- $\mathsf{NC}^1$, $\mathsf{TC}^0$: only in the conclusion (p. 22). A natural proof against
-  a class $\Lambda$ "implicitly shows" that $\Lambda$ contains no strong pseudo-random
-  function generators. "Even a natural proof against $NC^1$ (or $TC^0$) becomes difficult or
-  impossible." Impagliazzo, Naor "argued based on the hardness of subset sum that a
-  pseudo-random function should exist in $TC^0\subseteq NC^1$". The paper calls "plausible"
-  the conjecture that some $f\in\mathsf{NC}^1$ (or $\mathsf{TC}^0$) makes
+  lower bounds, both for monotone and non-monotone formulae" (p. 20). For examples it
+  points to Wegener's book, Section 8.8, and Razborov 1992. It names one family itself
+  (p. 20): for any approximation model $\mathfrak M$ (citing [39, 32]),
+  $\rho(f*g,\mathfrak M)\le\rho(f,\mathfrak M)+\rho(g,\mathfrak M)+1$, hence
+  $\rho(f,\mathfrak M)+1$ is a formal complexity measure (read on the page image of p. 20).
+- $\mathsf{TC}^0$ appears in the notation (p. 3: $\mathsf{AC}^0[m]$, $\mathsf{TC}^0$ and
+  $\mathsf{P/poly}$ are classes of polynomial-size circuits), as the constructivity class
+  of Section 3.5 ("$TC^0$-natural", pp. 13 to 14), and in the conclusion (p. 22).
+  $\mathsf{NC}^1$ appears only in the conclusion (p. 22). (Pages 2 and 3 name "$NC$"
+  without an index; pp. 7 to 11 name $\mathsf{NC}^2$.)
+- The conclusion (p. 22). A natural proof against a class $\Lambda$ "implicitly shows" that
+  $\Lambda$ contains no strong pseudo-random function generators. "Even a natural proof
+  against $NC^1$ (or $TC^0$) becomes difficult or impossible." Impagliazzo, Naor "argued
+  based on the hardness of subset sum that a pseudo-random function should exist in
+  $TC^0\subseteq NC^1$" (the ECCC version has "exists", see Section 0). The paper calls
+  "plausible" the conjecture that some $f\in\mathsf{NC}^1$ (or $\mathsf{TC}^0$) makes
   $G_{n,s}(x)=f(s\#x)$ a pseudo-random function generator, and says a natural proof of
   $\mathsf P\ne\mathsf{NC}^1$ or $\mathsf P\ne\mathsf{TC}^0$ would break it.
 - What it leaves open, with the security level: the conclusion does not say how secure the
@@ -253,54 +331,92 @@ analogue of largeness. Counting arguments are "presumably not" natural (p. 6).
 
 | Source | Number, page | Assumption, with strength | Class, uniformity | Security claimed | Natural-proofs consequence drawn by the source |
 | --- | --- | --- | --- | --- | --- |
-| Naor, Reingold (author copy of JACM) | Construction 4.1 (p. 14): key $\langle P,Q,g,\vec a\rangle$, $P$ an $n$-bit prime, $Q\mid P-1$ prime, $g$ of order $Q$, $\vec a\in Z_Q^{n+1}$; $f(x)=(g^{a_0})^{\prod_{x_i=1}a_i}$. Theorem 4.1 (p. 15); Theorem 4.3 (p. 16, for the hashed Construction 4.2) | Assumption 3.1 (p. 12), decisional Diffie-Hellman: every probabilistic polynomial-time algorithm has advantage $<1/n^c$ for every constant $c$ and almost all $n$, over $\langle P,Q,g\rangle\sim IG(1^n)$ | Theorem 4.5 (p. 21): there are a polynomial $p$ and an integer such that for every $n$ and every $f\in F_n$ a threshold circuit of that constant depth and size $\le p(n)$ computes $f$ (the statement names the integer $i$ and the depth $d$; as printed). After preprocessing of the key ($g^{2^i}$). Per key, so non-uniform in the key (my reading). Pages 21 to 22: depth 5 with more preprocessing; Krause, Lucks reduce it to four; "pseudo-random functions cannot be evaluated in $TC^0_2$" (citing Krause, Lucks); open: PRFs in $TC^0_3$ (not settled in the sections read; the rest of the paper not checked) | Theorem 4.1: polynomial-time oracle distinguishers have advantage $<1/n^c$; "moreover", a time-$t$ distinguisher with advantage $\epsilon$ gives a time $\mathrm{poly}(n)\cdot t$ algorithm against DDH with advantage $\epsilon/n$ | **Yes, p. 6**: if GDH holds against a subexponential-time adversary (in particular if factoring is sufficiently hard), "there are no Natural Proofs for separating $TC^0$ from $P/poly$". It adds that a similar result under factoring can be extracted from Kharitonov |
-| Naor, Reingold, Section 5 | Construction 5.1; Theorem 5.2 (GDH); Theorem 5.4 (GDH in $Z_N^*$); Theorem 5.5 and Corollary 5.6 (factoring), pp. 22 to 28 | Assumption 5.1, generalized Diffie-Hellman, polynomial-time oracle adversaries; Corollary 5.6: if the Construction 5.2 family is not an efficiently computable PRF ensemble, a polynomial-time algorithm factors $N=PQ\sim FIG(1^n)$ with probability $>1/n^c$ for infinitely many $n$ | Remark 4.3 (p. 22): "similar analysis holds" for depth | as in the theorems | the p. 6 statement above names GDH and factoring |
+| Naor, Reingold (author copy of JACM) | Construction 4.1 (p. 14): key $\langle P,Q,g,\vec a\rangle$, $P$ an $n$-bit prime, $Q\mid P-1$ prime, $g$ of order $Q$, $\vec a\in Z_Q^{n+1}$; $f(x)=(g^{a_0})^{\prod_{x_i=1}a_i}$. Theorem 4.1 (p. 15); Theorem 4.3 (p. 16, for the hashed Construction 4.2) | Assumption 3.1 (p. 12), decisional Diffie-Hellman: every probabilistic polynomial-time algorithm has advantage $<1/n^c$ for every constant $c$ and almost all $n$, over $\langle P,Q,g\rangle\sim IG(1^n)$ | Theorem 4.5 (p. 21): there are a polynomial $p$ and an integer such that for every $n$ and every $f\in F_n$ a threshold circuit of that constant depth and size $\le p(n)$ computes $f$ (the statement names the integer $i$ and the depth $d$; as printed). After preprocessing of the key ($g^{2^i}$). Per key, so non-uniform in the key (my reading). Pages 21 to 22: depth 5 with more preprocessing; Krause, Lucks reduce it to four; "pseudo-random functions cannot be evaluated in $TC^0_2$" (citing Krause, Lucks); open: PRFs in $TC^0_3$ (not settled in the sections read; the rest of the paper not checked) | Theorem 4.1: polynomial-time oracle distinguishers have advantage $<1/n^c$; "moreover", a time-$t$ distinguisher with advantage $\epsilon$ gives a time $\mathrm{poly}(n)\cdot t$ algorithm against DDH with advantage $\epsilon/n$ | none drawn for DDH in the sections read. The p. 6 consequence is drawn under GDH and factoring: see the next row |
+| Naor, Reingold, Section 5 | Construction 5.1; Theorem 5.2 (GDH); Theorem 5.4 (GDH in $Z_N^*$); Theorem 5.5 and Corollary 5.6 (factoring), pp. 22 to 28 | Assumption 5.1, generalized Diffie-Hellman, polynomial-time oracle adversaries; Corollary 5.6: if the Construction 5.2 family is not an efficiently computable PRF ensemble, a polynomial-time algorithm factors $N=PQ\sim FIG(1^n)$ with probability $>1/n^c$ for infinitely many $n$ | Remark 4.3 (p. 22): "similar analysis holds" for depth | as in the theorems | **Yes, p. 6**: if GDH holds against a subexponential-time adversary (in particular if factoring is sufficiently hard), "there are no Natural Proofs for separating $TC^0$ from $P/poly$". It adds that a similar result under factoring can be extracted from Kharitonov |
 | Naor, Reingold, Rosen (author copy of SICOMP) | not determined | factoring Blum integers (Assumption 4.1, Theorem 5.1, by text search) | no class claim found: the text layer has no "TC" or "NC" (searched) | not recorded | none found (searched "natural") |
 | Banerjee, Peikert, Rosen (ePrint, Aug 2011) | Definition 5.1 (p. 16): $F_{A,\{S_i\}}(x)=\lfloor A^t\prod_{i=1}^k S_i^{x_i}\rceil_p$. Theorem 5.2 (p. 17) | $S_i$ entries from $D_{\mathbb Z,r}$; $q\ge p\cdot k(Cr\sqrt n)^k\cdot n^{\omega(1)}$; hardness of decision-LWE$_{n,q,\chi}$. Theorem 5.3: ring version, $q\ge p\cdot k(r\sqrt n\cdot\omega(\sqrt{\log n}))^k\cdot n^{\omega(1)}$, decision-RLWE. (The theorem says "Definition 5.2"; the definition printed is 5.1.) | Section 5.2 (p. 17): the matrix version "at worst" in $\mathsf{TC}^1$; the ring version, with preprocessing, in $\mathsf{TC}^0$ "matching (asymptotically)" Naor, Reingold and Naor, Reingold, Rosen. Section 4.3, "Efficiency" (pp. 14 to 15): the synthesizer in $\mathsf{TC}^0$; the tree PRF in $\mathsf{TC}^1$. P. 16: matrix multi-product in $\mathsf{TC}^0$ would give $\mathsf{TC}^0=\mathsf{NC}^1$ | pseudorandom against efficient adversaries (polynomial). P. 3: LWR "may be exponentially hard" for $p=\mathrm{poly}(n)$, stated as the state of attacks, not proved | none found in pp. 1 to 6, 14 to 17; text layer searched for "natural proof", "Razborov": none |
 | Miles, Viola (author copy of JACM) | Candidate 3 (pp. 10, 19); Theorem 3.4 (p. 11): $(3,2^{-\Omega(n)})$-wise independence | security conjectured, not proved from a standard assumption; the paper proves resistance to some attacks (abstract, p. 1) | $\mathsf{TC}^0$ circuits of size $n^{1+\epsilon}$, depth $d(\epsilon)$, key length $O(n)$ (pp. 4, 19) | conjectured exponential | **Yes, pp. 3 to 4**: see item 7 |
 | Krause, Lucks 2001 | not opened | not read | reported by Naor, Reingold p. 21 (depth four for the Naor, Reingold functions) and by Fan, Li, Yang p. 10 (no PRFs in unweighted depth-2 threshold circuits) | not read | title names "cryptographic limitations to proving lower bounds"; content not read |
 | Impagliazzo, Naor (subset sum) | not opened | subset sum, as Razborov, Rudich p. 22 report | $\mathsf{TC}^0$, as Razborov, Rudich p. 22 report | not read | not read |
-| Fan, Li, Yang (ECCC rev. 1) | Corollary 6.2 (p. 37); Theorem 1.1 (p. 5, informal) | existence of a PRF in $\mathsf{NC}^1$ (resp. uniform); security: probabilistic $s(n)$-time oracle adversary, polynomial by default (p. 3) | $\mathsf{NC}^1$ PRF of size $2n+o(n)$ and depth $(1+\varepsilon)\log n$ for every $\varepsilon>0$. Theorem 1.1: from a depth-$d_0$ $\mathsf{TC}^0$ PRF, for $d\ge d_0+4$ a depth-$d$ $\mathsf{TC}^0$ PRF with $n^{1+c\phi^{-d}}$ wires, $\phi=(1+\sqrt5)/2$. Uniform if the original is (p. 5) | as the input PRF | **Yes**: black-box natural proofs, item 6 and item 7 |
+| Fan, Li, Yang (ECCC rev. 1) | Corollary 6.2 (p. 37); Theorem 1.1 (p. 5, informal) | existence of a PRF in $\mathsf{NC}^1$ (resp. uniform); security: probabilistic $s(n)$-time oracle adversary, polynomial by default (p. 3); p. 24: "Without further clarification", PRFs are secure against uniform probabilistic polynomial-time adversaries | $\mathsf{NC}^1$ PRF of size $2n+o(n)$ and depth $(1+\varepsilon)\log n$ for every $\varepsilon>0$. Theorem 1.1: from a depth-$d_0$ $\mathsf{TC}^0$ PRF, for $d\ge d_0+4$ a depth-$d$ $\mathsf{TC}^0$ PRF with $n^{1+c\phi^{-d}}$ wires, $\phi=(1+\sqrt5)/2$. Uniform if the original is (p. 5) | as the input PRF | **Yes**: black-box natural proofs, item 6 and item 7 |
 
 What the sources say is the standard assumption for $\mathsf{TC}^0$ and $\mathsf{NC}^1$:
 - Fan, Li, Yang p. 3: candidates in $\mathsf{NC}^1$, $\mathsf{TC}^0$ or even
   $\mathsf{AC}^0[2]$ of polynomial size "follow from standard assumptions like Decisional
   Diffie-Hellman or Ring Learning-with-Error" [NRR00; NR04; BPR12; Vio15]. P. 10: from DDH,
   PRFs in $\mathsf{TC}^0$ [NR04; NRR00]; with a sub-exponential assumption, in
-  $\mathsf{AC}^0[2]$ with quasi-polynomial security [Vio15].
+  $\mathsf{AC}^0[2]$ with quasi-polynomial security [Vio15]. P. 23: "Assume that PRFs can
+  be constructed in $TC^0$ (following from standard cryptographic assumptions such as DDH,
+  factoring, and ring learning-with-errors)".
 - Miles, Viola p. 3: [NR04] and [BPR12] are implementable in $\mathsf{TC}^0$, with seed
   length $s=O(n^2)$ and hardness $2^{\Omega(n)}$ "under certain conjectures related to
   elliptic curves (for [NR04]) and lattices (for [BPR12])".
-- Allender, Koucký p. 30: the Naor, Reingold generator is "a good candidate" computable in
-  $\mathsf{TC}^0$; for $\mathsf{TC}^0$ the barrier is "a serious impediment".
+- Allender, Koucký, published text p. 14:31: "for $TC^0$, this is a serious impediment,
+  since Naor and Reingold [2004] have presented a good candidate pseudorandom function
+  generator that is computable in $TC^0$".
+- Bogdanov p. 22:2 (second run): $\mathsf{NC}^1$, "equivalent in power to polynomial-size
+  formula families, is believed to contain pseudorandom functions"; candidate families of
+  Naor, Reingold [16, 17] and Banerjee, Peikert, Rosen [5] "based on the Decisional Diffie
+  Hellman, hardness of factoring, and Learning With Errors hardness assumptions,
+  respectively". The values of the exponent "for the requisite levels of hardness" are
+  "apparently rather large"; no value is stated in the source.
+- Loff and others p. 3 (second run): "the widely believed assumption that sufficiently
+  secure PRFs are computable by polynomial-size log-depth ($NC^1$) circuits". Footnote 1,
+  p. 3: candidate PRFs in depth $(1+\epsilon)\log n$ (citing Fan, Li, Yang) "are PRFs with
+  a different notion of security": the distinguisher makes polynomially many queries,
+  while the distinguishers of their paper read the whole truth table. P. 6: "it is
+  believed that $TC_0$ contains such PRFs". Scout's remark: this footnote bears on how the
+  $\mathsf{NC}^1$ PRFs of Fan, Li, Yang enter a natural-proofs argument; I record both
+  sources and do not judge.
 - Scout's remark: Fan, Li, Yang cite [NRR00] for $\mathsf{TC}^0$; in the Naor, Reingold,
   Rosen author copy I found no class claim by text search. Not resolved here.
 
 ## 6. Which formula bounds the literature calls natural, or not
 
-The judgment in each row is the source's. I make none.
+The judgment in each row is the source's. I make none. Rows marked (2) were added in the
+second run.
 
 | Bound | Source, place | What it says |
 | --- | --- | --- |
 | Shrinkage bounds for Andreev's function (Andreev; Nisan, Impagliazzo; Paterson, Zwick; Håstad, almost $n^3$) | Razborov, Rudich, Section 3.4, pp. 12 to 13 | heading "Lower bounds on formula size: $AC^0$-natural"; property and constructivity as in item 3 |
-| Håstad's nearly cubic formula bound | Allender, Koucký J-a, Section 8, p. 31 | names it with the Impagliazzo, Paturi, Saks bound: "These are natural proofs" |
+| Håstad's nearly cubic formula bound | Allender, Koucký, published text, Section 8, p. 14:32 (J-a p. 31) | names it with the Impagliazzo, Paturi, Saks bound: "These are natural proofs" |
+| All formula size lower bounds known at the time of Razborov, Rudich (2) | Bogdanov p. 22:2 | "Razborov and Rudich [21] observed that all formula size lower bounds (known at the time) are natural, meaning that the formulas to which the bounds apply cannot compute cryptographically pseudorandom functions". [21] is the STOC 1994 version. Scout's remark: the author copy of Razborov, Rudich says "all lower bound proofs known to date against non-monotone Boolean circuits" (p. 2); the words "formula size lower bounds" are Bogdanov's |
+| Nečiporuk's bound for general formulas of fan-in $c$; Tal's De Morgan bound $\Omega(n^3/(\log n)(\log\log n)^2)$; Tal's correlation bound (2) | Bogdanov, Theorem 1 (p. 22:2) and p. 22:3 | Theorem 1: any small-biased generator $SB_{n,2^{-15n}}:\{0,1\}^{O(n)}\to\{0,1\}$ requires fan-in-$c$ formulas of size $\Omega(n^2/2^c\log n)$, De Morgan formulas of size $\Omega(n^3/\log n\,(\log\log n)^2)$, and has correlation at most $2^{-\Omega(k)}$ with De Morgan formulas of size at most $n^3/(\log n)^{O(1)}k^2$, for $\omega(\log n)\le k\le n$. P. 22:3: item 1 "matches" Nečiporuk's bound, item 2 "matches" Tal [28], item 3 is "a minor improvement" over Tal [27]. "The value of Theorem 1 is in explaining hardness against formulas by a single natural property, namely small bias." P. 22:3 also: "natural (both in the common and technical sense)" |
+| The known properties that separate small formulas from random functions (2) | Bogdanov p. 22:2 with footnote 3 | "From the perspective of natural proofs", they are "local": "a bounded number of non-adaptive queries to the function". Footnote 3: the correlation bounds [13, 14] "in fact apply adaptive queries of a restricted type". P. 22:4: the two techniques for general formulas that the author knows are Nečiporuk's and the variant of Boppana, Sipser; "both imply lower bounds on the formula size of almost locally independent functions" |
 | Cubic bounds for $U_2$ (De Morgan) formulas [And87; IN93; PZ93; Hås98; Tal14] | Fan, Li, Yang, p. 20 | "natural in the sense of [RR97]". They do not seem black-box natural, the paper says, because they use non-constructive counting on particular functions. The underlying shrinkage exponent is black-box natural against probabilistic $U_2$-formulas of size $n^{2+\varepsilon}$ |
 | Formula bounds for Andreev functions [And87; Hås98; Tal14] | Fan, Li, Yang, p. 8 | among techniques "not being black-box natural (at least in our eyes)" |
-| Tal's shrinkage theorem (expected size $O(p^2L+p\sqrt L)$) | Fan, Li, Yang, p. 22 | "This property is black-box natural": simulate restrictions with $p=n^{o(1)-1}$ and test for a constant |
+| Andreev's function lower bounds from the shrinkage exponent [And87; Hås98; Tal14] (2) | Fan, Li, Yang, Section 3.5, p. 21 | with the $\mathsf{AC}^0[2]$ bound from the polynomial method, among "practical techniques" that "do not induce such efficient PRF distinguishers"; so "the concept of the black-box natural property is less general than the natural property" |
+| Tal's shrinkage theorem (expected size $O(p^2L+p\sqrt L)$), and the $n^{2-o(1)}$ bound of Chen, Jin, Williams for MCSP against probabilistic $U_2$-formulas that rests on it (2: the bound) | Fan, Li, Yang, Section 3.5.1, p. 22 | the MCSP bound "is proved by a derandomized version of shrinkage theorem for $U_2$-formulas [Hås98; Tal14]". Of Tal's theorem: "This property is black-box natural": simulate restrictions with $p=n^{o(1)-1}$ and test for a constant. "The gap between them cannot be closed unless there is no PRF in $NC^1$" |
+| The $n^{3-o(1)}$ $U_2$-formula bound of Oliveira, Pich, Santhanam for Gap-MKtP "with different parameters" (2) | Fan, Li, Yang, Section 3.5.3, pp. 23 to 24 | the bound comes from the pseudorandom generator of Impagliazzo, Meka, Zuckerman, which "essentially follows from the shrinkage exponent of $U_2$ formulas". The magnification result "cannot be perfectly captured by our black-box natural proof barrier" (p. 23). P. 24: "the current proof follows from an $n^{2-o(1)}$ probabilistic $U_2$ formula lower bound, which is black-box natural, so at least we can say that this part cannot be improved" |
 | Shrinkage of $U_2$-formulas, switching lemma | Fan, Li, Yang, p. 18 | imply PRF distinguishers "much more efficient than the requirements of natural proofs" |
 | Nechiporuk's quadratic bound for $B_2$ (full binary basis) formulas | Fan, Li, Yang, p. 20 | "natural in the sense of [RR97]", not seemingly black-box natural (same sentence as above); shrinkage gives black-box naturalness against probabilistic $B_2$-formulas of size $n^{1+\varepsilon}$ |
-| Formula-type bounds in the magnification frontiers of Chen and others: B3 ($\mathrm{InnerProduct}\notin\mathrm{Formula\text{-}XOR}[N^{1.99}]$), C3 ($\mathrm{PARITY}\notin N^{0.01}\text{-Almost-Formula}[N^{1.01}]$), D3.1 ($\mathrm{Andreev}_N\notin\mathrm{GapAND}_{O(N)}\text{-Formula}[N^{2.99}]$), B4, C4 ($\mathrm{MCSP}\notin\mathrm{Formula}[N^{1.99}]$), D4 | Chen and others 2022, footnote 7, p. 25:6 (frontiers on pp. 25:3 to 25:4) | "lower bounds from HM frontiers A3–E3 and A4–D4 do naturalize"; B3 through learning algorithms of their [34]; C3 through Lemma 52 of [34] (functions approximable by formulas of size $n^{1.99}$ correlate with a parity) |
+| Nečiporuk's method, in the model of decomposable randomized encodings (DRE), not formulas (2) | Ball, Holmgren, Ishai, Liu, Malkin, p. 86:4, footnote 3 | the authors prove $\Omega(n^2/\log n)$ DRE-size bounds by adapting Nečiporuk's method. Footnote 3 speaks of "an average-case variant of the natural property used in Nečiporuk's method". The source states this for DRE size only. Scout's remark: whether it bears on formula size is not stated in the source |
+| Formula-type bounds in the magnification frontiers of Chen and others: B3 ($\mathrm{InnerProduct}\notin\mathrm{Formula\text{-}XOR}[N^{1.99}]$), C3 ($\mathrm{PARITY}\notin N^{0.01}\text{-Almost-Formula}[N^{1.01}]$), D3.1 ($\mathrm{Andreev}_N\notin\mathrm{GapAND}_{O(N)}\text{-Formula}[N^{2.99}]$), D3.2 ($\mathrm{MCSP}[2^n/n^4]\notin\mathrm{GapAND}_{O(N)}\text{-Formula}[N^{2.99}]$, "implicit in Reference [18]"), B4, C4 ($\mathrm{MCSP}\notin\mathrm{Formula}[N^{1.99}]$), D4 | Chen and others 2022, footnote 7, p. 25:6 (frontiers on pp. 25:3 to 25:4; D3.2 read on the page image of p. 25:4) | "lower bounds from HM frontiers A3–E3 and A4–D4 do naturalize"; B3 through learning algorithms of their [34]; C3 through Lemma 52 of [34] (functions approximable by formulas of size $n^{1.99}$ correlate with a parity) |
 | Lower bounds from formal complexity measures | Razborov, Rudich, Theorem 5.1, p. 20 | any property based on such a measure satisfies largeness; nothing on constructivity |
-| Khrapchenko's bound | none | no statement found after a search under: "Khrapchenko" with "natural proof", "natural property", "naturalize", "Razborov Rudich"; and in the full text of Razborov, Rudich (no mention of Khrapchenko; Section 5 is general) |
-| Bounds through the communication task of a function (Karchmer, Wigderson) | none for a proved bound | no statement found for a proved bound after a search under: "Karchmer-Wigderson" with "natural proofs", "naturalize", "natural property". Found only on the KRW route (a conjectured route, not a bound): Gavinsky, Meir, Weinstein, Wigderson p. 115 and footnote 4, the argument "does not seem to fall into the framework of 'natural proofs'", it "seems" to violate largeness (a lower bound for one artificial function); Ignatiev, Mihajlin, Smal p. 2, it "does not seem to break" natural proofs, the function "is very special, so the argument does not satisfy 'largeness'" |
-| Nechiporuk's bound for branching programs | none | no statement found after a search under: "Nechiporuk" or "Neciporuk" with "natural proof", "natural property", "naturalizes". Scout's remark: Razborov, Rudich p. 14 treat switching-and-rectifier networks through another method, not Nechiporuk's |
+| The same (2) | Blum, arXiv 1708.03486 v3, pp. 4 to 5 | disputes the inference: Razborov, Rudich "do not formalize what they mean that a property is based on a formal complexity measure"; the property used to prove $\mu(f)\ge t$ need not contain the functions of the same measure; "Hence, Theorem 1 does not imply the largeness property for $C_n$" (his Theorem 1 restates Theorem 5.1(a)). The two sources disagree; I record both |
+| Khrapchenko's bound | none names it | no statement found that names it after a search under: "Khrapchenko" with "natural proof", "natural property", "naturalize", "Razborov Rudich"; and, in the second run, the queries of the search record below; and in the full text of Razborov, Rudich (no mention of Khrapchenko; Section 5 is general). Statements that cover it without naming it (scout's reading of their scope): Razborov, Rudich p. 2, "all lower bound proofs known to date against non-monotone Boolean circuits are natural, or can be represented as natural"; p. 6, "all known lower bound proofs against non-monotone circuits are natural by our definition"; p. 7, "unaware of a lower bound proof" without a $\mathsf P$-natural $C_n^*$ of density close to one; Bogdanov p. 22:2, "all formula size lower bounds (known at the time) are natural". Nearest source found (2): Golovnev and others, ECCC TR16-119 rev. 1, p. 12: convex measures, "including the measure used by Khrapchenko", cannot give superquadratic bounds (citing Hrubeš and others); this is a limit of the method, not a statement on naturalness |
+| Bounds through the communication task of a function (Karchmer, Wigderson) | none for a proved bound | no statement found for a proved bound after a search under: "Karchmer-Wigderson" with "natural proofs", "naturalize", "natural property"; and, in the second run, "KRW conjecture" with "natural proofs". Found only on the KRW route (a conjectured route, not a bound): Gavinsky, Meir, Weinstein, Wigderson p. 115 and footnote 4, the argument "does not seem to fall into the framework of 'natural proofs'", it "seems" to violate largeness (a lower bound for one artificial function); Ignatiev, Mihajlin, Smal p. 2, it "does not seem to break" natural proofs, the function "is very special, so the argument does not satisfy 'largeness'". Statements that cover proved formula bounds without naming the method: Razborov, Rudich pp. 2, 6, 7 and Bogdanov p. 22:2, as in the Khrapchenko row (scout's reading of their scope) |
+| Nechiporuk's bound for branching programs | none names it | no statement found that names it after a search under: "Nechiporuk" or "Neciporuk" with "natural proof", "natural property", "naturalizes"; and, in the second run, "branching programs" with "natural proofs" and "super-quadratic". Scout's remark: Razborov, Rudich p. 14 treat switching-and-rectifier networks through another method, not Nečiporuk's. Statements that cover it without naming it: Razborov, Rudich pp. 2, 6, 7 (scout's reading: whether "non-monotone circuits" there includes branching programs is not said in those passages). Nearest sources (2): Loff and others p. 6, the barrier "does not seem to address" why super-quadratic branching-program bounds since Nečiporuk are missing (item 7); Ball and others, the DRE row above |
 
 Rule 4 for the rows above, as the sources fix it. Fan, Li, Yang: $U_2$ is the binary basis
 without XOR and its complement, "also known as de Morgan formulas"; $B_2$ is the full
-binary basis (p. 7, footnote 3; p. 4, footnote 1); size measure "size" (leaves or gates not
-stated in the source); non-uniform unless said (p. 5). Chen and others: Formula-XOR$[s]$
-counts leaves, $s$ at most, each leaf an XOR of inputs (p. 25:3). Razborov, Rudich and
-Allender, Koucký: basis and size measure not stated in the source.
+binary basis (p. 7, footnote 3; p. 4, footnote 1). Size measure: the size of a
+$B_2$-formula "is defined as the number of leaves in the tree", and a $U_2$-formula is a
+$B_2$-formula without $\oplus$-type gates (p. 25, Section 4.1.2; read in the second run,
+which corrects the first run's "not stated in the source"). The same paragraph says "the
+class of polynomial-size $B_2$ circuits is equivalent to $NC^1$" (as printed, in the
+paragraph on $B_2$-formulas). A probabilistic $U_2$-formula
+is a distribution on $U_2$-formulas that computes $h$ if $\Pr[f(x)=h(x)]\ge 2/3$ for all $x$
+(p. 21). Non-uniform unless said (p. 5). Chen and others: Formula-XOR$[s]$ counts leaves,
+$s$ at most, each leaf an XOR of inputs (p. 25:3); $\mathrm{GapAND}_{O(N)}$-Formula$[s]$ is
+a $\mathrm{GapAND}_{O(N)}$ gate on formulas of size $s$ (p. 25:4). Bogdanov: general formulas
+allow "any gate of some pre-specified fan-in $c$"; De Morgan formulas "only use NOT gates
+and AND/OR gates of fan-in two" (p. 22:1); size is "the number of leaves" (p. 22:4); a
+random function has formula size at most $s$ if every function in its support has
+(p. 22:5); uniformity of the formulas: not stated in the source; the generator is
+"strongly explicit" if its seed has length $O(n+\log 1/\varepsilon)$ and it is uniformly
+polynomial-time computable (p. 22:4). Razborov, Rudich and Allender, Koucký: basis and size
+measure not stated in the source. Ball and others: DRE size, a different model.
 
 ## 7. Thresholds
 
@@ -316,12 +432,16 @@ open: not stated in the source.
   $\mathrm{SIZE}(t)$, $t$ half-exponential, or $\bigcap_\epsilon\mathrm{SIZE}(2^{n^\epsilon})$,
   for properties hitting infinitely many discrete-log bits (Theorem 4.5, Corollary 4.6).
   No fixed-polynomial threshold is stated.
-- Allender, Koucký p. 31: the Razborov, Rudich argument needs one natural property useful
-  against size $n^k$ "for every $k$"; bounds for fixed $k$ give PRF lower bounds "so weak as
-  to be uninformative"; a QuasiP-natural property useful against $\mathsf{TC}^0$ circuits
-  of size $O(n^{1.5})$ is exhibited (pp. 31 to 32), and "one can easily come up with a
-  QuasiP-natural property that will be useful against any class of circuits of a fixed
-  polynomial size".
+- Allender, Koucký, published text p. 14:32: it is "absolutely essential" for the argument
+  of Razborov, Rudich "that there be a single natural property $T$ that is useful against
+  $TC^0$ circuits of size $n^k$ for every $k$"; bounds for fixed $k$ give PRF lower bounds
+  "so weak as to be uninformative". Notion: QuasiP-natural, $|T_n^*|\ge|F_n|/2^{\epsilon n}$
+  and a deterministic decision in time $2^{n^c}$ (p. 14:32, page image). A property
+  "QuasiP-natural and useful against $TC^0$ circuits of size $O(n^{1.5})$" is defined on
+  p. 14:32 (no circuits of depth $\log^* n$ and size $n^2$ of MAJ and NOT gates); it is
+  called natural and useful on p. 14:33. P. 14:33: "one can easily come up with a Quasi
+  P-natural property that will be useful against any class of circuits of a fixed
+  polynomial size". (First run: J-a pp. 30 to 31; the published pages differ.)
 - Miles, Viola p. 3: from PRFs of security $2^{s^{\Omega(1)}}$ in seed length $s$, with
   $s:=n^c$: "no natural proof exists against circuits of size $n^c$, for some constant
   $c\ge 2$". For superlinear circuit bounds one would need a PRF in linear-size circuits
@@ -335,38 +455,118 @@ open: not stated in the source.
   "natural proofs may not be able to prove even weaker lower bounds, say $NP\not\subseteq
   SIZE[n\log^{10}n]$" (read on the page image). P. 18: with stronger assumptions [MV15],
   natural proofs are ruled out for $\mathsf{TC}^0_d$ with $n^{1+O(1/d)}$ wires and
-  $\tilde O(n)$-size circuits.
+  $\tilde O(n)$-size circuits. P. 18 (second run): the natural proof barrier "cannot
+  capture many interesting bootstrapping results requiring only mild lower bounds due to
+  our limited knowledge about the complexity of exponentially-secure PRFs"; "In most cases,
+  we do not know plausible candidates of exponentially strong PRFs with such small
+  complexity".
 - Fan, Li, Yang, black-box natural properties (definition p. 19: an oracle probabilistic
   polynomial-time algorithm accepts every $f\in P_n$ with probability $\ge 2/3$ and a random
-  function with probability $\le 1/3$; usefulness as in Razborov, Rudich). Proposition 3.1
-  (p. 20): if standard PRFs have $s(n)$-size $\mathcal C$-circuits, there is no black-box
-  natural property against $s(n)$-size $\mathcal C$-circuits. Examples (p. 20): none
-  against $\mathrm{SIZE}[2n+o(n)]$ if PRFs exist; none against $n^{1+\varepsilon}$-size
-  $B_2$-formulas or $n^{2+\varepsilon}$-size $U_2$-formulas, every $\varepsilon>0$, if
-  $\mathsf{NC}^1$ PRFs exist; none against depth-$d$ $\mathsf{TC}^0$ with
-  $n^{1+O(\phi^{-d})}$ wires if $\mathsf{TC}^0$ PRFs exist. P. 19: standard PRFs can be
-  built in "$n^{1.01}$ size $B_2$ formulas".
+  function with probability $\le 1/3$; usefulness as in Razborov, Rudich). In the source's
+  convention $P_n$ is the side that contains the functions of $\Lambda$ for infinitely many
+  $n$ (pp. 17, 19), and the restatement of Razborov, Rudich on p. 17 calls the size
+  condition "Smallness" (from extracted text; my reading: the complement of the property of
+  Razborov, Rudich). Proposition 3.1 (p. 20): if standard PRFs have $s(n)$-size
+  $\mathcal C$-circuits, there is no black-box natural property against $s(n)$-size
+  $\mathcal C$-circuits. Examples (p. 20): none against $\mathrm{SIZE}[2n+o(n)]$ if PRFs
+  exist; none against $n^{1+\varepsilon}$-size $B_2$-formulas or $n^{2+\varepsilon}$-size
+  $U_2$-formulas, every $\varepsilon>0$, if $\mathsf{NC}^1$ PRFs exist; none against
+  depth-$d$ $\mathsf{TC}^0$ with $n^{1+O(\phi^{-d})}$ wires if $\mathsf{TC}^0$ PRFs exist.
+  P. 19: standard PRFs can be built in "$n^{1.01}$ size $B_2$ formulas". Theorem 3.3
+  (p. 21): if $\mathcal C$ computes PRFs in polynomial size, a bootstrapping result whose
+  byproduct puts error-correcting codes or almost universal hash functions in
+  $\mathcal C$-circuits of size $s_{th}(n)-n^{\Omega(1)}$, and an explicit result for
+  $s_{tr}(n)$-size $\mathcal C$-circuits resting on a black-box natural property, give
+  $s_{th}(n)>s_{tr}(n)$. P. 24: their barrier limits improving the $n^{3+\varepsilon}$
+  magnification threshold of Oliveira, Pich, Santhanam by a better code, "since we can prove
+  PRF lower bound against probabilistic $U_2$-formulas of size $n^{2-o(1)}$".
+- Bogdanov (2), ICALP text. P. 22:2: the $\mathsf{NC}^1$ candidates "suggest that explicit
+  size $n^C$ lower bounds for formulas is out of reach for current techniques for
+  sufficiently large values of the exponent $C$"; the values of $C$ "are apparently rather
+  large, so they are unlikely to explain the perceived barriers of $n^2$ and $n^3$ for
+  general and De Morgan formula size, respectively". No value of $C$ is stated in the
+  source. Theorem 6 (p. 22:10): for every $n$, $k$, $\varepsilon$ there is a
+  $(2^k,\varepsilon)$-biased $F:\{0,1\}^n\to\{0,1\}$ of fan-in-two formula size
+  $O(nk^2\cdot\log 1/\varepsilon)$; unconditional. P. 22:3 and p. 22:11: in the parameter
+  regimes of items 1 and 2 of Theorem 1, $F$ has formula size $O((n\log n)^2)$ (fan-in two)
+  and De Morgan formula size $O(n^4(\log n)^3)$. P. 22:3: "We view this as a barrier to
+  proving super-quadratic lower bounds for general formulas, and super-quartic ones for De
+  Morgan formulas." Notion: "In the notation of Razborov and Rudich, our barriers are
+  $\oplus$-natural, where $\oplus$ is the class of parity functions. However, they are not
+  quasipolynomial-size-natural", since $F$ is in $\mathsf{AC}^0[\oplus]$ (polynomial size,
+  depth 3), which "is known not to contain cryptographic pseudorandom functions". Open, as
+  the source says: whether the bounds can be matched by a construction "plausibly secure
+  with respect to all subexponential-size circuits". Size: leaves (p. 22:4). Uniformity of
+  $F$: not stated in the source.
+- Loff, Sherif, Talebanfard, Ugazio (2), v1, p. 6, "Related work": the barrier "rules out
+  natural proofs of lower bounds against strong complexity classes that contain
+  sufficiently secure PRFs"; "However, the barrier does not seem to address why even for
+  weaker classes we are stuck. For example, we have failed to prove super-quadratic
+  lower-bounds against branching programs since Nečiporuk in 1966 [42, 50], or super-cubic
+  lower-bounds against Boolean formulas [55, 35, 5, 33, 44, 21, 56], or super-linear
+  lower-bounds against Boolean circuits (we are stuck at $5n$ [38, 34]). It is conceivable
+  that there are PRFs precisely at these thresholds." The cited formula works are
+  Subbotovskaya, Khrapchenko, Andreev, Impagliazzo and Nisan, Paterson and Zwick, Håstad,
+  Tal (reference list). Basis, size measure and uniformity: not stated in the passage. The
+  paper proves nothing on formulas; its theorems are for $\mathsf{AC}^0$-natural proofs
+  against depth-$d$ circuits (abstract; Theorem 3, p. 5).
 - On $n^{1+\varepsilon}$ bounds: the statements found are those of Miles, Viola p. 3
   (circuits; $\mathsf{TC}^0$) and of Fan, Li, Yang (black-box, $B_2$-formulas and circuits).
-  On fixed-degree polynomial bounds: Allender, Koucký p. 31 and Miles, Viola p. 3 above.
-- For Razborov-Rudich naturalness (truth-table access, time $2^{O(n)}$) against De Morgan
-  formulas of a fixed size $n^{c}$: no source found that states a threshold exponent, after
-  a search under: "natural proofs" with "formula size" and "threshold", "cubic", "super-cubic",
-  "$n^{3+\varepsilon}$", "De Morgan formulas"; and in the full texts above.
+  On fixed-degree polynomial bounds: Allender, Koucký p. 14:32 to 14:33 and Miles, Viola
+  p. 3 above.
+- For Razborov-Rudich naturalness with $\mathsf P$ or quasi-polynomial constructivity
+  against De Morgan formulas of a fixed size $n^{c}$: no source found that states a
+  threshold exponent under a cryptographic assumption, after a search under: "natural
+  proofs" with "formula size" and "threshold", "cubic", "super-cubic",
+  "$n^{3+\varepsilon}$", "De Morgan formulas"; and, in the second run, the queries of the
+  search record below. The nearest statements are Bogdanov p. 22:2 (no value of $C$), his
+  $\oplus$-natural barrier at super-quartic size (p. 22:3), Loff and others p. 6 (the
+  question stated, not answered), and Fan, Li, Yang p. 20 (black-box notion, $n^{2+\varepsilon}$).
+
+### Search record (second run)
+
+Web queries, word for word:
+1. `Bogdanov "Small bias requires large formulas" journal version`
+2. `"The Switching Lemma shows what the Switching Lemma cannot prove" Loff Sherif Talebanfard Ugazio`
+3. `"natural proofs" "De Morgan formulas" barrier "pseudorandom functions" formula size lower bounds`
+4. `"natural proofs barrier" formulas "super-cubic" OR "cubic" formula lower bounds pseudorandom`
+5. `"naturalizes" OR "naturalizable" "formula lower bound" shrinkage "natural property" Andreev`
+6. `"pseudorandom functions" "formula size" "natural proofs" quadratic Nechiporuk Khrapchenko barrier`
+7. `Ball Holmgren Ishai Liu Malkin decomposable randomized encodings "natural proof" super-quadratic Nechiporuk formula`
+8. `"KRW conjecture" OR "Karchmer-Raz-Wigderson" "natural proofs" formula lower bounds largeness barrier`
+9. `par.nsf.gov 10337890 natural proofs formulas`
+10. `"How Friendly Can a Garbling-Friendly PRF Be" eprint OR arxiv OR ECCC`
+11. `"branching programs" "natural proofs" barrier "super-quadratic" OR "quadratic" lower bounds pseudorandom functions Nechiporuk`
+12. `Khrapchenko bound parity formula "natural property" OR "natural proof" largeness constructivity "formal complexity measure"`
+13. `"gate elimination" "natural proofs" OR "natural property" OR "naturalize" circuit lower bound barrier`
+
+Names under which the statement was searched: "natural proofs" for formulas; "natural
+proofs barrier" at cubic or super-cubic size; "naturalizes" or "naturalizable" formula
+bound; "natural property" with formal complexity measures; PRFs of small formula size.
+Opened from these results: Bogdanov (ICALP, both ECCC versions); Ball and others (ITCS);
+Blum (arXiv v3); Chen and others, quantum natural proofs (arXiv v2): no statement on
+formula bounds. Already in the sheet or in the audit's record: Fan, Li, Yang; Filmus,
+Meir, Tal; Gavinsky and others; Dinur, Meir; Loff and others. Not opened: Chow, "Almost
+natural proofs" (arXiv 0805.1385; on circuits in general, per the result snippets only);
+the record par.nsf.gov 10337890 (the search did not identify it).
 
 ## Seed check
 
 ### `e2/STATE.md` N19
 
 1. "Under standard assumptions there are pseudo-random functions in $\mathsf{NC}^1$, even in
-   $\mathsf{TC}^0$ (Naor, Reingold)." Split.
-   - "in $\mathsf{TC}^0$ (Naor, Reingold)": **confirmed**. Naor, Reingold, Construction 4.1
-     (p. 14), Theorem 4.1 (p. 15), Theorem 4.3 (p. 16) under DDH (Assumption 3.1, p. 12),
-     and Theorem 4.5 (p. 21, $\mathsf{TC}^0$ after preprocessing of the key). Section 5 gives
-     the same under GDH and factoring. Security is against polynomial-time adversaries.
-   - "in $\mathsf{NC}^1$": **confirmed** as a consequence printed in the sources:
-     Razborov, Rudich p. 22 write "$TC^0\subseteq NC^1$"; Naor, Reingold p. 21 cite Beame,
-     Cook, Hoover for multiple product in $\mathsf{NC}^1$.
+   $\mathsf{TC}^0$ (Naor, Reingold)." **Confirmed.** Naor, Reingold, Construction 4.1
+   (p. 14), Theorems 4.1 (p. 15) and 4.3 (p. 16) under DDH (Assumption 3.1, p. 12), and
+   Theorem 4.5 (p. 21: $\mathsf{TC}^0$ after preprocessing of the key); Section 5 gives the
+   same under GDH and factoring; security against polynomial-time adversaries. $\mathsf{NC}^1$
+   by the inclusion $TC^0\subseteq NC^1$ printed by Razborov, Rudich p. 22 (Naor, Reingold
+   p. 21 cite Beame, Cook, Hoover for multiple product in $\mathsf{NC}^1$). Fan, Li, Yang
+   p. 3 and p. 23 call DDH, factoring and ring LWE "standard". Recorded with the verdict,
+   not as separate verdicts: Razborov, Rudich's own sentence on subset sum is "exists" in
+   the ECCC version (p. 19) and "should exist" in the author copy (p. 22); Bogdanov
+   p. 22:2 says $\mathsf{NC}^1$ "is believed to contain pseudorandom functions"; Loff and
+   others p. 3, footnote 1, say the depth-$(1+\epsilon)\log n$ PRFs of Fan, Li, Yang have "a
+   different notion of security".
 2. "Then no constructive and large property is useful against polynomial-size formulas
    (Razborov, Rudich)." **Corrected.** Razborov, Rudich prove no theorem for formulas or
    for $\mathsf{NC}^1$. Their Theorems 4.1 and 4.4 concern $\Lambda=\mathsf{P/poly}$. For
@@ -375,48 +575,66 @@ open: not stated in the source.
    remark (p. 17) asks PRFs "sufficiently secure against $\Gamma$-attack", unquantified.
    The consequence for $\mathsf{TC}^0$ is drawn by Naor, Reingold (p. 6), and needs the
    assumption against a subexponential-time adversary: then "there are no Natural Proofs
-   for separating $TC^0$ from $P/poly$". The phrase "polynomial-size formulas" is in
-   neither source.
+   for separating $TC^0$ from $P/poly$". The consequence for formulas is drawn by others,
+   not by Razborov, Rudich: Bogdanov p. 22:2, the $\mathsf{NC}^1$ candidates "suggest" that
+   explicit $n^C$ formula bounds are "out of reach for current techniques" for sufficiently
+   large $C$, with no value of $C$; Fan, Li, Yang p. 20, for black-box natural properties
+   and $n^{1+\varepsilon}$-size $B_2$- or $n^{2+\varepsilon}$-size $U_2$-formulas, if
+   $\mathsf{NC}^1$ PRFs exist. The phrase "polynomial-size formulas" is not in Razborov,
+   Rudich or in Naor, Reingold; Bogdanov p. 22:2 says $\mathsf{NC}^1$ is "equivalent in
+   power to polynomial-size formula families".
 3. "By memory, the shrinkage bound is natural." **Confirmed.** Razborov, Rudich Section 3.4,
    pp. 12 to 13 ($\mathsf{AC}^0$-natural, for the bounds on Andreev's function up to Håstad's
-   almost $n^3$). Also Allender, Koucký p. 31 and Fan, Li, Yang p. 20 (natural in the sense
-   of Razborov, Rudich; not, it seems, black-box natural).
+   almost $n^3$). Also Allender, Koucký, published p. 14:32; Fan, Li, Yang p. 20 (natural in
+   the sense of Razborov, Rudich; not, it seems, black-box natural; see also p. 21);
+   Bogdanov p. 22:3 (Theorem 1 matches Tal's De Morgan bound and explains hardness "by a
+   single natural property, namely small bias").
 
 ### `e2/STATE.md` N20 (only: does a source call the row's lemma natural)
 
 | Row | Lemma | Statement found |
 | --- | --- | --- |
-| Circuits, full binary basis | gate elimination | none calls it natural. Fan, Li, Yang p. 8: "not being black-box natural (at least in our eyes)"; p. 20: the bounds above $2n$ "highly rely on a non-black-box procedure". Razborov, Rudich: gate elimination not discussed (read in full) |
-| De Morgan formulas | shrinkage | natural: Razborov, Rudich pp. 12 to 13; Allender, Koucký p. 31; Fan, Li, Yang p. 20 |
-| Formulas, full binary basis | Nechiporuk | natural "in the sense of [RR97]": Fan, Li, Yang p. 20 |
-| Branching programs | Nechiporuk | no statement found (search terms in item 6) |
-| Threshold circuits, depth $d$ | Impagliazzo, Paturi, Saks | natural: Allender, Koucký p. 31 ("These are natural proofs") |
-| Unbounded fan-in, depth $d$ | switching lemma | $\mathsf{AC}^0$-natural: Razborov, Rudich pp. 7 to 8 (bounds of Furst, Saxe, Sipser, Yao, Håstad thesis); Fan, Li, Yang p. 18 (distinguishers more efficient than natural proofs require) |
+| Circuits, full binary basis | gate elimination | none calls it natural, after a search under: "gate elimination" with "natural proofs", "natural property", "naturalize" (query 13 of the search record in item 7; it returned the two sources below). Fan, Li, Yang p. 8: "not being black-box natural (at least in our eyes)"; p. 20: the bounds above $2n$ "highly rely on a non-black-box procedure". Razborov, Rudich: gate elimination not discussed (read in full). Golovnev, Hirsch, Knop, Kulikov, ECCC TR16-119 rev. 1, p. 11: "The natural proofs argument implies the following limitation for the gate elimination method": if subexponentially strong one-way functions exist, then for any class of predicates containing at least a $\frac1n$ fraction of $B_n$, any measure computable in time $2^{O(n)}$ and any family of substitutions enumerable in time $2^{O(n)}$, gate elimination "cannot prove lower bounds better than $O(n)$"; "the measures considered in this work are not known to be effective" (page image). Carmosino, Dang, Jackman, arXiv 2602.17942 v1, p. 23:6: the relativization, natural proofs and algebrization barriers "are not known to apply to gate elimination" |
+| De Morgan formulas | shrinkage | natural: Razborov, Rudich pp. 12 to 13; Allender, Koucký, published p. 14:32; Fan, Li, Yang p. 20 (sense of Razborov, Rudich), p. 22 (Tal's shrinkage theorem "black-box natural"); Bogdanov p. 22:3 (small bias, "a single natural property", reproves Tal's bounds). Not black-box natural: Fan, Li, Yang pp. 8, 20, 21 for the bounds on Andreev's function |
+| Formulas, full binary basis | Nechiporuk | natural "in the sense of [RR97]": Fan, Li, Yang p. 20. Bogdanov p. 22:3: Theorem 1, item 1 matches Nečiporuk's bound for fan-in-$c$ formulas and rests on "a single natural property, namely small bias". In another model (DRE size), Ball and others p. 86:4, footnote 3: "the natural property used in Nečiporuk's method" |
+| Branching programs | Nechiporuk | no source names Nečiporuk's branching-program bound as natural (search terms in item 6). Loff and others p. 6 name the missing super-quadratic branching-program bound and say the barrier "does not seem to address" it. Blanket statements of Razborov, Rudich pp. 2, 6, 7: scope as in item 6 |
+| Threshold circuits, depth $d$ | Impagliazzo, Paturi, Saks | natural: Allender, Koucký, published p. 14:32 ("These are natural proofs"). Fan, Li, Yang p. 20 call the restriction lemma of their Lemma 8.3 (p. 44; "variants" in [CSS18; Tel18; HHTT21]) black-box natural against $\mathsf{TC}^0$ of wire complexity $n^{1+\Omega(c^{-d})}$; they do not name Impagliazzo, Paturi, Saks there (scout's remark) |
+| Unbounded fan-in, depth $d$ | switching lemma | $\mathsf{AC}^0$-natural: Razborov, Rudich pp. 7 to 8 (bounds of Furst, Saxe, Sipser, Yao, Håstad thesis); Fan, Li, Yang p. 18 (distinguishers more efficient than natural proofs require); Loff and others, Section 3.1.1, pp. 10 to 11: the switching-lemma proof for parity gives a natural property testable by an $\mathsf{AC}^0$ circuit of depth 2 and size $O(N^2)$, "That this proof is $AC^0$-natural had already been observed by Razborov and Rudich" |
 
 ### `e2/CHARTER.md` X2 (only what the sources say; no verdict)
 
 - Fan, Li, Yang p. 20: assuming $\mathsf{NC}^1$ PRFs exist, no black-box natural property
   against $U_2$-formulas of size $n^{2+\varepsilon}$; the cubic bounds are natural in the
-  sense of Razborov, Rudich but do not seem black-box natural.
+  sense of Razborov, Rudich but do not seem black-box natural. Pp. 22 to 24: the $n^{2-o(1)}$
+  probabilistic $U_2$-formula bounds behind two magnification results are black-box natural.
 - Razborov, Rudich p. 22: a natural proof against $\mathsf{NC}^1$ "becomes difficult or
   impossible", under a plausible conjecture; no size threshold given.
 - Miles, Viola p. 3: no natural proof against circuits of size $n^c$ for some constant
   $c\ge2$, from PRFs of security $2^{s^{\Omega(1)}}$; nothing specific to formulas.
-- Allender, Koucký p. 31: natural properties useful against any fixed polynomial size
-  exist; the barrier needs one property for every $n^k$.
+- Allender, Koucký pp. 14:32 to 14:33: natural properties useful against any fixed
+  polynomial size exist; the barrier needs one property for every $n^k$.
 - Chen and others, footnote 7, p. 25:6: their formula-type frontier bounds naturalize.
 - Gavinsky, Meir, Weinstein, Wigderson p. 115; Ignatiev, Mihajlin, Smal p. 2: the KRW
   route to super-polynomial formula bounds does not seem to fall in the framework
   (largeness).
+- Bogdanov pp. 22:2 to 22:3: the $\mathsf{NC}^1$ PRF candidates are "unlikely to explain the
+  perceived barriers of $n^2$ and $n^3$"; an unconditional $\oplus$-natural barrier at
+  super-quadratic size for general formulas and super-quartic size for De Morgan formulas,
+  "not quasipolynomial-size-natural".
+- Loff and others p. 6: the barrier "does not seem to address" the super-cubic formula,
+  super-quadratic branching-program and super-linear circuit thresholds; "It is conceivable
+  that there are PRFs precisely at these thresholds."
 - For Razborov-Rudich naturalness against De Morgan formulas above cubic size, no source
-  states a threshold (search terms in item 7).
+  states a threshold exponent under a cryptographic assumption (search terms in item 7).
 
 ## Abstract against full text
 
 - Razborov, Rudich. Abstract: under a hardness assumption natural proofs cannot prove
-  super-polynomial bounds for general circuits. Full text: Theorem 4.1 asks
-  $\mathsf{P/poly}$-constructivity and an exponentially hard generator,
-  $H(G_k)>2^{k^{\epsilon}}$ (p. 15); the default definition asks only $\mathsf P$.
+  super-polynomial bounds for general circuits. Full text: Theorem 4.1 is stated for
+  $\mathsf{P/poly}$-natural proofs and needs an exponentially hard generator,
+  $H(G_k)>2^{k^{\epsilon}}$ (p. 15). It rules out properties constructive in
+  $\mathsf{P/poly}$, a larger class than the $\mathsf P$ of the default definition, so it is
+  stronger than the same statement for $\mathsf P$-natural proofs (scout's remark).
 - Abstract: without the assumption, no exponential bounds for discrete log. Full text:
   "exponential" means usefulness against $\bigcap_{\epsilon>0}\mathrm{SIZE}(2^{n^\epsilon})$
   or against $\mathrm{SIZE}(t)$, $t$ half-exponential, and the property must contain
@@ -429,29 +647,47 @@ open: not stated in the source.
   fraction, or $\Omega(t/(n+\log\frac1\epsilon)^2)-n$ on a $1-\epsilon$ fraction.
 - Fan, Li, Yang. Abstract (rev. 1): "black-box natural proof barrier". Full text: black-box
   constructivity is oracle access in probabilistic polynomial time (p. 19); the formula
-  consequences are drawn in the text (p. 20), not in the abstract.
+  consequences are drawn in the text (pp. 20 to 24), not in the abstract.
+- Bogdanov. Abstract: "a natural-type barrier against substantially stronger lower bounds
+  for general formulas". Full text p. 22:3: the barrier is $\oplus$-natural and "not
+  quasipolynomial-size-natural"; it also covers De Morgan formulas, at super-quartic size.
+  The ECCC original calls the same barriers "not of the natural type".
+- Loff and others. Abstract: an unconditional barrier for $\mathsf{AC}^0$-natural proofs
+  against constant-depth circuits. Full text: formulas appear only in "Related work"
+  (p. 6), as a question; no result on formulas.
 
 ## Not verified
 
 - The printed JCSS version of Razborov, Rudich: not opened. Differences from the author
   copy not determined.
-- ECCC TR94-010: compared on six page images only.
-- Page images read: Razborov, Rudich author copy pp. 3, 4, 7, 12, 13, 15, 16, 17, 20, 22;
-  ECCC pp. 1, 9, 12 to 14, 19; Naor, Reingold pp. 6, 14, 21, 22; Banerjee, Peikert, Rosen
-  p. 16; Fan, Li, Yang pp. 3, 20. Formulas on every other page cited were taken from
-  extracted text only: Razborov, Rudich pp. 5, 6, 8 to 11, 14, 18, 19, 21 (in particular
-  the definitions of half-exponential and of formal complexity measure, the example
-  $2^{2^{\sqrt{\log n}}}$); Naor, Reingold pp. 12, 15, 16, 22 to 28; Banerjee, Peikert,
-  Rosen pp. 3, 5, 14, 15, 17 (Theorems 5.2, 5.3, the $\mathsf{TC}^0$/$\mathsf{TC}^1$
-  superscripts); Miles, Viola pp. 1, 3, 4, 10, 11, 19; Fan, Li, Yang pp. 5, 8, 10, 17 to
-  19, 22, 37; Allender, Koucký pp. 30 to 32; Chen and others pp. 25:3 to 25:6; Gavinsky and
-  others p. 115; Ignatiev and others p. 2.
+- ECCC TR94-010: compared on page images only (pp. 1, 9, 12 to 14, 19).
+- Page images read. First run: Razborov, Rudich author copy pp. 3, 4, 7, 12, 13, 15, 16,
+  17, 20, 22; ECCC pp. 1, 9, 12 to 14, 19; Naor, Reingold pp. 6, 14, 21, 22; Banerjee,
+  Peikert, Rosen p. 16; Fan, Li, Yang pp. 3, 20. Second run: Razborov, Rudich author copy
+  pp. 2, 14, 15, 18, 20; ECCC title page (250 dpi) and printed p. 19; Bogdanov pp. 22:2,
+  22:3; Loff and others p. 6; Fan, Li, Yang pp. 21 to 24; Allender, Koucký published
+  p. 14:32; Chen and others pp. 25:3, 25:4; Golovnev and others p. 11.
+- Formulas taken from extracted text only: Razborov, Rudich pp. 5, 6, 8 to 11, 19, 21 (in
+  particular the definition of formal complexity measure on p. 19); Naor, Reingold
+  pp. 12, 15, 16, 22 to 28; Banerjee, Peikert, Rosen pp. 3, 5, 14, 15, 17 (Theorems 5.2,
+  5.3, the $\mathsf{TC}^0$/$\mathsf{TC}^1$ superscripts); Miles, Viola pp. 1, 3, 4, 10, 11,
+  19; Fan, Li, Yang pp. 5, 8, 10, 17 to 19, 37, 44 (in particular "Smallness" on p. 17);
+  Allender, Koucký p. 14:33; Chen and others pp. 25:5, 25:6; Gavinsky and others p. 115;
+  Ignatiev and others p. 2; Bogdanov pp. 22:4, 22:10, 22:11; Loff and others pp. 3, 5,
+  10 to 11; Golovnev and others p. 12; Ball and others pp. 86:1, 86:4, 86:11; Blum pp. 4
+  to 5.
 - Naor, Reingold, Theorem 4.5: the integer named "$i$" and the depth "$d$" are as printed;
   I did not resolve which constant the source means.
-- Krause, Lucks; Impagliazzo, Naor; Kharitonov: not opened. Every statement about them is
-  reported by another source.
+- Krause, Lucks; Impagliazzo, Naor; Kharitonov; Raz (ECCC note): not opened. Every
+  statement about them is reported by another source.
 - Naor, Reingold, Rosen: only the title page was read; the absence of a $\mathsf{TC}^0$
   claim rests on a text search.
 - Miles, Viola: security of the candidates is conjectural in the source.
 - The Internet Archive copies (Naor's page, the ePrint PDF) were taken as faithful copies
   of the open originals.
+- Bogdanov: the ECCC versions were compared with the ICALP text in Section 1 only.
+- Loff and others: Sections 3.1.2 to 6 and the appendices were not read; the absence of
+  further formula statements rests on a text search.
+- Golovnev and others: the JCSS version (2018) and the MFCS version were not compared with
+  ECCC revision 1. Ball and others, Blum: read only at the places named; other versions not
+  searched beyond one query each.
