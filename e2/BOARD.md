@@ -40,7 +40,7 @@ the abstract says that the full text qualifies.
 | ID | Issue | The hand-in must contain | Needs | Status |
 | --- | --- | --- | --- | --- |
 | K-01 | Scout. Read Karchmer, Wigderson 1990 in full | Statement sheet: depth equals communication; the monotone version; the bound for connectivity | | open |
-| K-02 | Scout. Read Karchmer, Raz, Wigderson 1995 in full (journal) | Statement sheet: the conjecture in the authors' form; the theorem that it implies the separation, with parameters and the function used; the universal relation; versions compared | | audited-fail on the first audit (run 181; defects in `2026-12-08-K-02-auditor-1.md`); second scout run running (run 187) |
+| K-02 | Scout. Read Karchmer, Raz, Wigderson 1995 in full (journal) | Statement sheet: the conjecture in the authors' form; the theorem that it implies the separation, with parameters and the function used; the universal relation; versions compared | | second scout run handed in (run 187); second audit, a diff read, running (run 189) |
 | K-03 | Scout. The composition table | One row per proved composition theorem: outer, inner, notion of composition, bound, source at full-text depth. The sources of N6, and those marked "to locate" in trail C1 | | open |
 | K-04 | Builder. Seed S-K (N7) in full | Definitions; the proposition with every parameter; the proof; the threshold $\omega(\log m)$ and what $C\log m$ gives; the comparison with K-02; the novelty protocol | K-02 | open |
 | K-05 | Builder. Seeds S-K' and N9 | The oracle-gate formulation with its cost conventions; its equivalence with S-K; a lemma saying what the cubic bound charges for; what is proved for two random levels | K-03, K-04, M-06 | open |
@@ -198,5 +198,6 @@ starts fresh and the usage watch is the limit that binds. Up to 4 agents at once
 | 184 | M-01 | scout, second run (the defects of run 182) | `2026-12-08-M-01-scout-2.md` | running |
 | 185 | M-02 | scout, second run (the defects of run 183) | `2026-12-08-M-02-scout-2.md` | handed in, 19:23: all ten defects taken up, none disputed; Chen, Tell now read in full in the report version; three inferences of the scout moved out of the sheet into proposed follow-ups. Not audited yet |
 | 186 | M-03 | scout, second run (the defects of run 180) | `2026-12-08-M-03-scout-2.md` | running |
-| 187 | K-02 | scout, second run (the defects of run 181) | `2026-12-08-K-02-scout-2.md` | running |
+| 187 | K-02 | scout, second run (the defects of run 181) | `2026-12-08-K-02-scout-2.md` | handed in, 19:23: all thirteen defects taken up, none disputed; the ranking remark removed and replaced by the passages where the paper relates its forms; a second ranking of the same kind removed; forms G, H, I added. The publisher page did not open for the scout. Not audited yet |
 | 188 | M-02 | auditor, second (the diff) | `2026-12-08-M-02-auditor-2.md` | running |
+| 189 | K-02 | auditor, second (the diff) | `2026-12-08-K-02-auditor-2.md` | running |
