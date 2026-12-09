@@ -323,10 +323,12 @@ $m=L-\Lambda>(\ell-1)-(\log L+1)\ge\ell-\lambda-2$. $\square$
 *Computed.* `checks/K-04_parameters.py` checks every item of P1 for all
 $16\le N\le2^{18}$, every item of P2 for all $128\le N\le2^{18}$, and both for
 $N=2^j-1,2^j,2^j+1$ ($8\le j\le1200$) and 3000 random $N$ of up to 1200 bits. Real
-floors are computed at 80 digits; the script asserts a distance $>10^{-40}$ from the
-nearest integer, except for $N=2^{2^b}$, where it computes them exactly. Log:
-`checks/K-04_parameters.log`. The log also shows that P1 degenerates below 16 ($k=0$
-for $8\le N\le15$).
+floors are computed with $0.302\,b+80$ digits for $N$ of $b$ bits; the script asserts a
+distance $>10^{-(0.302b+40)}$ from the nearest integer, except for $N=2^{2^b}$, where
+it computes them exactly. (A first version at a fixed 80 digits stopped at
+$N=2^{256}-1$, where $\ell-\lambda$ lies within about $10^{-77}$ of 248.) Log:
+`checks/K-04_parameters.log`, all assertions hold, 20 s. The log also shows that P1
+degenerates below 16 ($k=0$ for $5\le N\le15$), and that P2 has $m=1$ for $N<16$.
 
 For formalization, P2 is the easier statement: it uses only `Nat.log 2`, `Nat.clog 2`
 and a maximum over natural numbers. P1 needs real logarithms and floors.
