@@ -86,6 +86,11 @@ major defect makes a fail. Do not repair defects. Do not soften a fail.
   that puts the content outside the repository.
 - A notice of the usage watch may reach you (a line that asks for a checkpoint or a
   stop). It is for the chair. Finish your run and hand in; change nothing in git.
+- Save your output file to disk early, and again after each section. A cut of power
+  or of usage then loses little. The chair commits; you do not.
+- Wrap any command that may run longer than a few minutes in `caffeinate -i`, for
+  example `caffeinate -i python3 script.py`. Never start `caffeinate` without a
+  command or a time limit.
 - Begin every shell command with `cd <the worktree> &&`. Run no git command that
   changes anything. `git diff` and `git log` only read; you may run them.
 - `pdftotext` and `gh` are absent. Text of a PDF or PostScript file:

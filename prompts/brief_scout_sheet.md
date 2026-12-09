@@ -31,6 +31,11 @@ answer the defects those audits found.
   that puts the content outside the repository.
 - A notice of the usage watch may reach you (a line that asks for a checkpoint or a
   stop). It is for the chair. Finish your run and hand in; change nothing in git.
+- Save your output file to disk early, and again after each section. A cut of power
+  or of usage then loses little. The chair commits; you do not.
+- Wrap any command that may run longer than a few minutes in `caffeinate -i`, for
+  example `caffeinate -i python3 script.py`. Never start `caffeinate` without a
+  command or a time limit.
 
 ## Read first, in your worktree
 

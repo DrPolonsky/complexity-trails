@@ -169,6 +169,37 @@ number here.
     18:26 and 19:14, and the chair went on at 19:14. Whether runs in flight outlive a
     sleep of the machine is not tested yet.
 
+### Owner's word of 8 Dec 2026, about 20:09 EST (said to the chair)
+
+- On usage, in full: "You can proceed to 99% of the window credit, start throttling at
+  90% and watch usage carefully past 95%. I do need to reserve 50% of the window
+  tomorrow between 10AM and noon, and later that afternoon. So do stop the morning
+  session around 50% mark."
+- On keeping the machine awake, in full: "Regarding the wake, I'll keep the lid open and
+  power connected through the night. Wrap any job expected to run longer than a few
+  minutes in caffeinate -i, and never leave a bare caffeinate without a time limit."
+- The owner also asked: "I assume builders commit regularly so that nothing is lost in
+  case battery or usage runs out?"
+- The chair's reading, applied until the owner says otherwise:
+  - **Marks of the five-hour window, for the chair's dispatching.** Up to 90 percent:
+    as before, up to 4 agents at once. From 90 percent: throttled, at most two runs at
+    once, short ones first. Past 95 percent: one run at a time, and only a run that is
+    expected to end well inside the margin. Nothing is started that could carry the
+    window past 99 percent. These replace the marks 70 and 85 of Checkpoint 9. The
+    watch script still prints its notices at 70 and 85; it is not changed, and its
+    notices no longer stop the chair.
+  - **9 Dec.** In a window that overlaps 10:00 to noon the chair stops at about 50
+    percent. The same holds for the windows of that afternoon, until the owner says
+    otherwise.
+  - **Awake.** Every job that may run longer than a few minutes is wrapped in
+    `caffeinate -i`. No `caffeinate` runs without a command or a time limit. The
+    chair's timers are of the form `caffeinate -i sleep N`.
+  - **Against loss.** Agents do not run git (`ops/LESSONS.md`, section 4). The chair
+    commits each hand-in when it lands and pushes. What a cut can lose is the part of a
+    run that is not yet on disk. So the briefs now tell every agent to save its file
+    early and after each section, and the chair commits files in progress of a long run
+    when it passes by.
+
 ## Teams with their own chair
 
 Teams listed here are run from their own sessions. The expedition chair does not
