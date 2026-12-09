@@ -84,8 +84,10 @@ major defect makes a fail. Do not repair defects. Do not soften a fail.
 - Publish nothing. Write files with the file tools only. Do not use an artifact
   tool, a document connector or any upload, also not to edit a file of your own:
   that puts the content outside the repository.
-- A notice of the usage watch may reach you (a line that asks for a checkpoint or a
-  stop). It is for the chair. Finish your run and hand in; change nothing in git.
+- A notice of the usage watch may reach you: a line that asks for a checkpoint or a
+  stop, also one that tells a subagent to wrap up. It is for the chair, who keeps
+  the count. Do not cut your run short because of it: do the whole task of your
+  dispatch, then hand in. Change nothing in git.
 - Save your output file to disk early, and again after each section. A cut of power
   or of usage then loses little. The chair commits; you do not.
 - Wrap any command that may run longer than a few minutes in `caffeinate -i`, for
