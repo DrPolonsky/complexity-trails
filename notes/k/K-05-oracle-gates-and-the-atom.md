@@ -32,16 +32,16 @@ gives them, and the sheet. I did not open the sources. Logarithms are base 2.
 | N8, model | made exact: $D_{h,w}$, gates for $h$ and $\neg h$, additive charge $w$ | 1.1 |
 | N8, "$h^{\diamond k}$ has depth $kw$" | **corrected**: at most $kw$; at least $k\log m$ when $h$ depends on all its variables and $w\ge\log m$; can be less than $kw$ | Lemma O1 |
 | N8, "$w=\lceil\log m\rceil$, the depth of an AND of $m$ bits" | **confirmed**: $D(\mathrm{AND}_m)=\lceil\log m\rceil$ | Lemma O2 (c) |
-| N8, "this is $\log(m^k)\le\log N$" | **corrected**: true for the charge $w=\log m$; for $w=\lceil\log m\rceil$ the depth is $<(1+\frac1{\log m})\log N$ under P2, and exceeds $\log N$ for some $N$ (first $N=256$) | Lemma O3; `checks/K-05_oracle_depth.py` |
+| N8, "this is $\log(m^k)\le\log N$" | **corrected**: true for the charge $w=\log m$; for $w=\lceil\log m\rceil$ the charge sum $kw=k\lceil\log m\rceil$ (the upper bound of Lemma O1 a) is $<(1+\frac1{\log m})\log N$ under P2, and exceeds $\log N$ for some $N$ (first $N=256$). For the depth $D_{h,w}(h^{\diamond k})$ itself only $k\log m\le D_{h,w}(h^{\diamond k})\le kw$ is derived (Lemma O1 c); whether it exceeds $\log N$ is not determined (changed in run 2; first audit, minor m4) | Lemma O3; `checks/K-05_oracle_depth.py` |
 | N8, reading of $H(t)$ | **corrected**: "a hardest function" is not needed; exact form with all quantifiers | Lemma O4 |
-| N8, consequence for methods | **corrected and proved** in an exact form: robustness against gates for the one function $h$ at charge $\le c\log m$ limits a method to $t(m)\le c\log m$; this limits the restriction route of K-04, not $D(T_N)$ | Def. R, Lemma M, Cor. M |
+| N8, consequence for methods | **corrected**, derived in an exact form (run 2; run 1's form was degenerate, first audit, defect M1): with gate fan-in at most $\lfloor\log n\rfloor$ and charge $c\log\log n$ for functions on $n$ bits (Definition R), a method robust against gates for one function at a time certifies $H(t)$ only if $t(m)\le c(1+\log m)$ for large $m$; the definition does not bound every robust method by $O(\log n)$ (Lemma R0); nothing is derived on $\mu(T_N)$ | Def. R, Lemma R0, Lemma M, Cor. M |
 | N8, audit line "the formal definition of the locality barrier (M-06)" | **corrected**: M-06 records that the paper has no formal definition of the barrier; the nearest formal object, Def. 11, has no depth charge | 4.3 |
-| "Equivalence with S-K" | made exact and **proved**: $\exists t\,[t(m)/\log m\to\infty\wedge H(t)]$ iff $\exists\rho\,[\rho\to\infty\wedge O(\rho)]$ | Lemma N, Prop. E |
-| N9, sentence 1 | part 1.1 confirmed (K-03a); part 1.2 **corrected**: the bound charges $\log L(h)-O(1)$ in depth for the outer level, by counting, beyond $D(\oplus_m)$ | Lemma C, Section 6 |
+| "Equivalence with S-K" | made exact and **derived**: $\exists t\,[t(m)/\log m\to\infty\wedge H(t)]$ iff $\exists\rho\,[\rho\to\infty\wedge O(\rho)]$ | Lemma N, Prop. E |
+| N9, sentence 1 | part 1.1 confirmed (K-03a); part 1.2 **corrected**: the bound charges $\log L(h)-O(1)$ in depth for the outer level, by counting, beyond $D(\oplus_m)$ (Ta-1 reading) | Lemma C, Section 6 |
 | N9, sentences 2 to 4 | as K-03a 5.3: corrected, confirmed, corrected | Section 6 |
-| N9, sentence 5 (no bound with $g$ random or a composition) | **refuted as written** for $g$ a composition: $g=\oplus_a^{\diamond j}$ gives a proved gain $\log L(h)-O(1)$; **corrected** form stated | Lemma C, Cor. C, Section 6 |
-| N9, sentence 6 (the atom) | **corrected**: the existential two-level case is trivial; the open case in the sheets is two independent random levels, stated exactly; nothing beyond gain 0 is proved | Section 7 |
-| N9, audit line (adversary bounds) | sumPI and ADV: per-level limit **proved** from sourced ingredients except one definition; $\mathrm{ADV}^\pm$: one ingredient has no source in the sheets; maxPI: no composition statement | Section 8 |
+| N9, sentence 5 (no bound with $g$ random or a composition) | **refuted as written**, for $g$ random and for $g$ a composition (run 2): every non-constant $g$ with $D(g)\le D(h)-\omega(\log m)$ gets a derived gain $\omega(\log m)$ (Lemma T$'$), e.g. $g$ random on $\lfloor m/2\rfloor$ bits or $\oplus_a^{\diamond j}$ with $a^j\le2^{m/3}$; inner parity of every size gets $\log L(h)-O(1)$ (Lemma C, Ta-1 reading). **Corrected** form: these two cases; none derived when $D(g)\ge D(h)-O(\log m)$ and $g$ is not a parity; no source found for $g$ random on $m'\ge m$ bits or $g$ an iterate of a hard function | Lemma T$'$, Lemma C, Cor. C, Section 6 |
+| N9, sentence 6 (the atom) | **corrected**: the existential two-level case is trivial; a case the sheets leave open is two independent random levels, stated exactly; nothing beyond gain 0 is derived here or recorded in the sheets; "first" is not supported by any sheet | Section 7 |
+| N9, audit line (adversary bounds) | sumPI and ADV: per-level limit **derived** from sourced ingredients except one definition; $\mathrm{ADV}^\pm$: one ingredient has no source in the sheets; maxPI: no composition statement | Section 8 |
 
 ## 1. The oracle-gate model
 
@@ -169,12 +169,16 @@ $k\log m\le L-1$ and $k\le\frac{L-1}{\log m}$; then (a). $L\le\log N$. (b$'$)
 $m^k\le N/\ell$ (K-04 Lemma P1, item 2) and $k\le\frac\ell\lambda-1$; then (a). (c)
 Computed. $\square$
 
-*Computed.* `checks/K-05_oracle_depth.py` checks (b) and counts the cases of (c) for every
-$N\in[128,2^{20}]$ and for $N=2^j-1,2^j,2^j+1$, $8\le j\le400$; integer comparisons
-except the last inequality of (b), which is checked in floating point with a printed
-margin (smallest margin 5.68). Log `checks/K-05_oracle_depth.log`: 33890 values of $N$
-with $k\lceil\log m\rceil>\log N$; the largest ratio $k\lceil\log m\rceil/\log N$ seen is
-1.1364. Since $m_2(N)\to\infty$, the ratio is $1+o(1)$ by (b).
+*Computed* (counts corrected in run 2; first audit, minor m2). `checks/K-05_oracle_depth.py`
+checks (b) and counts the cases of (c) for every $N\in[128,2^{20}]$ and for
+$N=2^j-1,2^j,2^j+1$ above $2^{20}$, $j\le400$, each $N$ once; integer comparisons except
+the last inequality of (b), which is checked in floating point with a printed margin
+(smallest margin 5.68). Log `checks/K-05_oracle_depth.log`: 33884 distinct values of $N$
+with $k\lceil\log m\rceil>\log N$, of which 33024 in $[128,2^{20}]$ and 860 above. The
+largest ratio $k\lceil\log m\rceil/\log N$ is 1.125 on $[128,2^{20}]$ (at $N=2^8$) and
+1.1364 among the values above $2^{20}$ (at $N=2^{22}$). Run 1 counted 6 values twice
+(33890) and gave 1.1364 as if in $[128,2^{20}]$. Since $m_2(N)\to\infty$, the ratio is
+$1+o(1)$ by (b).
 
 *Against N8.* "This is $\log(m^k)\le\log N$" holds for the charge $w=\log m$: then
 $kw=\log(m^k)\le L-1$. For $w=\lceil\log m\rceil$ it is false as written (c); the
@@ -634,7 +638,7 @@ removes, and whether it removes exactly the outer charge is not shown (changed i
 first audit, minor m5). So the bound of Lemma C, read as a depth bound
 $\mu(h\diamond\oplus_m)=\log(c_1L(h)m^2)$, is not robust in the sense of Definition R
 for any parameters that allow the gate $h$ for $h\diamond\oplus_m$ (that is,
-$r\le\ell(rm)$ and $q(rm),a(rm)\ge1$) at a charge $w(rm)\le\log L(h)+\log c_1-2$: the
+$rm\ge n_1$, $r\le\ell(rm)$ and $q(rm),a(rm)\ge1$) at a charge $w(rm)\le\log L(h)+\log c_1-2$: the
 circuit of Lemma C has one oracle gate and weighted depth below
 $w(rm)+2\log m+2$. It charges for one level, the outer one; it
 gets the inner level's cost from the easy parity, whose iterates are themselves parity
@@ -905,7 +909,7 @@ ingredient with no source in the sheets: $Q_\epsilon(h)\le m$** (the query compl
 a function on $m$ bits is at most $m$), or any direct $\mathrm{ADV}^\pm(h)=O(m)$. With it,
 Lemma A holds for $\mathrm{ADV}^\pm$ with $c_\epsilon m$ in place of $m$, giving
 $2\log m+O(1)$ per level. This agrees with K-05-PA 5.3 (scout's inference), which I have
-now proved for sumPI and ADV with the one definitional gap stated.
+now derived for sumPI and ADV with the one definitional gap stated.
 
 **maxPI**: no composition statement in the sheets; its growth per level is not
 determined here.
