@@ -359,3 +359,72 @@ corrected (run 169); the second audit of A-11 passed with three minor defects (r
   10.1109/SCT.1991.160273). Each scout read an author copy or a report version and
   says which.
 
+## Checkpoint 9, 8 Dec 2026, 19:53 EST: the checkpoint mark of the usage window (block 5, wave 1 under way)
+
+- **Profile.** `standard`, with the owner's words of 17:57 and 19:14 (`ops/LOAD.md`): the
+  count is fresh, the usage watch is the limit that binds, and the chair goes on across
+  the resets of the window. Usage watch now: 78 percent of the five-hour window (resets
+  22:40), 50 percent of the week. The watch passed its checkpoint mark at about 19:42;
+  nothing was dispatched after that.
+- **Runs.** 176 to 197, as the run log of `e2/BOARD.md` lists them (22 rows). Nothing is
+  in flight.
+- **Audited-pass, merged to `main`.** Four statement sheets, each with the status
+  "sourced (version read: ...)":
+  - M-01, Allender, Koucký 2010: `notes/m/M-01-allender-koucky-2010.md`. Two audits.
+  - M-02, Chen, Tell 2019 with Impagliazzo, Paturi, Saks 1997:
+    `notes/m/M-02-chen-tell-2019.md`. Two audits.
+  - M-03, Lipton, Williams 2013: `notes/m/M-03-lipton-williams-2013.md`. Two audits.
+  - K-02, Karchmer, Raz, Wigderson 1995:
+    `notes/k/K-02-karchmer-raz-wigderson-1995.md`. Three audits and a ruling.
+  Every first audit was a fail. The minor defects still open are listed in the last
+  audit of each issue.
+- **Handed in, not audited.** On `team/m` and `team/k`, not merged: M-06 (Chen and others
+  2022), M-04 (magnification sheet I), K-03a (the composition table, part 1), and the
+  scout run for K-04 (what is in print on seed N7). Nothing in them is a finding yet.
+- **Rulings.**
+  - `ledger/2026-12-08-K-02-chair-1.md`: K-02 was stuck after two fails; a third
+    attempt limited to four places; it passed.
+  - `ledger/2026-12-08-M-03-chair-1.md`: a sheet read in an author copy or a report
+    version, where the latest version has no open copy, is "sourced (version read:
+    ...)"; the latest version stays owed; nothing leaves the repository on such a sheet
+    before a comparison. The owner may overrule it.
+- **What the audited sheets say against the seeds.** In the section "Seed check" of each
+  sheet. In short: N5 corrected (the paper of 1995 states no conjecture of the form
+  $D(f\diamond g)\approx D(f)+D(g)$; it has two conditional theorems, 5.1 and 5.2); N7
+  has close counterparts in that paper (the scout's comparison, Section 5 of the K-02
+  sheet); N10 corrected (the problem is BFE, balanced formulas in a fixed encoding);
+  N11 corrected in two sentences (the constant depends on the target; the proved bound
+  comes from parity with $c=1+\sqrt2$); N12 confirmed, with seed S-L derived and not
+  printed; N16 corrected in one sentence (the paper cuts the run of a machine).
+- **Split.** K-03 into K-03a and K-03b: it names eleven sources.
+- **New files of the chair.** `prompts/brief_scout_sheet.md` and
+  `prompts/brief_auditor_sheet.md`: the common part of a dispatch, with the rules that
+  answer the defects of the first four audits. `sources/README.md` has a section for
+  the 40 files that the scouts of this block saved.
+- **Slips, and what was done.**
+  - An auditor (run 192) edited its own hand-in through an artifact tool. That also
+    posted the hand-in as a private page: https://claude.ai/artifact/LUDCFph3pz3xBe9PNYYCxd.
+    The file on disk is correct. The chair did not delete the page: that is the owner's
+    call. The briefs now say: publish nothing.
+  - The chair wrote clock times before reading the clock, several times. Each was
+    corrected in the files. The rule of `ops/LESSONS.md` stands: read `date` first.
+  - A notice of the usage watch reached a scout. It did not act on it. The briefs now
+    say that the notice is for the chair.
+- **Open disputes.** None between agents. One point about a published text is held in
+  the repository: the M-02 sheet records the scout's doubt that Theorem 4 of Chen, Tell
+  (report version) follows from Theorem 44 as stated, and the first audit of M-02 finds
+  the mismatch in the text. Not compared with the conference version. Not for
+  release.
+- **Next, after the reset of 22:40.** Audits, each in a fresh context: M-06, M-04,
+  K-03a, the K-04 scout note. The K-04 builder run. Scouts: M-05, K-03b, R-02, K-01,
+  and the scout runs that precede M-07 and M-08. Then as the board says. The follow-up
+  issues that the hand-ins propose are added to the board as their hand-ins pass.
+- **For the owner.**
+  - The private page above: delete it or keep it.
+  - Copies that no open source provides. First: Chen, Tell, STOC 2019
+    (10.1145/3313276.3316333), because the sheet rests on the earlier report version.
+    Then the published texts of Allender, Koucký (10.1145/1706591.1706594), Lipton,
+    Williams (10.1007/s00037-013-0069-5), Karchmer, Raz, Wigderson
+    (10.1007/BF01206317), and of Chen and others (10.1145/3538391).
+  - Whether runs in flight outlive a sleep of the machine is still not tested.
+
