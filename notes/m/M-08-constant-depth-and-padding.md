@@ -13,7 +13,7 @@ the audited scout note `notes/m/M-08-prior-art.md` (third audit, pass,
 | --- | --- | --- |
 | S-D (a): fan-in 2, depth $c\log n$ $\Rightarrow$ for every $r$, depth $r+1$, size $2^{O(n^{c/r})}\cdot\mathrm{poly}$ | Right as stated, for $\log=\log_2$. Exact form: depth $\le r+1$, at most $((r-1)s+1)\,2^{2^{\lceil D/r\rceil}}+1\le(rn^c+1)\,2^{2n^{c/r}}$ gates. The constant in $O$ is $2$, absolute; it is $1$ when $r\lceil D/r\rceil\le c\log_2 n$. Any basis of fan-in $\le2$ | Theorem A, Corollary A1 (Section 2) |
 | S-D (b): $f\in\mathsf P$, depth-$d$ bounds $\exp(n^{\varepsilon_d})$, $d\varepsilon_d\to\infty$ $\Rightarrow f\notin\mathsf{NC}^1/\mathrm{poly}$ | Right, and more than needed. $\sup_d d\,\varepsilon_d=\infty$ suffices, with bounds for infinitely many $n$ at each $d$. "$f\in\mathsf P$" is not used in the implication | Proposition B, Corollary B2 (Section 3) |
-| S-D (b), what a bounded $d\varepsilon_d$ gives | With $\sup_d(d-1)\varepsilon_d=M<\infty$ the route gives only $D(f_n)\ge(M-o(1))\log_2 n$. For $M\le1$ it gives nothing: parity is in $\mathsf{NC}^1$ and meets every such hypothesis | Proposition B3, Remark B4 |
+| S-D (b), what a bounded $d\varepsilon_d$ gives | With $\sup_d(d-1)\varepsilon_d=M<\infty$ the route gives only $D(f_n)\ge(M'-o(1))\log_2 n$ for every $M'<M$. With all $(d-1)\varepsilon_d<1$ it gives nothing: parity is in $\mathsf{NC}^1/\mathrm{poly}$ and meets every such hypothesis. For $1<M<\infty$: not determined | Proposition B3, Remark B4 |
 | S-D (c): best proved $\varepsilon_d=1/(d-1)$ (Håstad 1986), so $d\varepsilon_d\to1$ | Corrected. In the seed's form $\exp(n^{\varepsilon_d})$, Håstad's bound for parity gives every $\varepsilon_d<1/(d-1)$, not $\varepsilon_d=1/(d-1)$; for parity, $\varepsilon_d=1/(d-1)$ is false. Preprints of 2026 (unrefereed) give exactly $1/(d-1)$ for functions in $\mathsf P$. The limit $d\varepsilon_d\to1$ stands | Section 4 |
 | S-pad: $L(A_{\mathrm{pad}},N)\le N+L(A,N^{1/C})$ | Right, for $N=n^C$. Sharper: $\max(L(A,n),N-n)\le L(A_{\mathrm{pad}},N)\le L(A,n)+N-n$ when $A_n\not\equiv0$ | Lemma P (Section 5) |
 | S-pad: "a bound $N^{1+\varepsilon}$ for every $C$ is a superpolynomial bound in disguise" | Right, in this exact form: for each fixed $\varepsilon>0$, "for every $C$, $L(A_{\mathrm{pad},C},N)\ge N^{1+\varepsilon}$ i.o." is equivalent to "$A$ has no De Morgan formulas of polynomial size". The rest of the seed's sentence is a reading, not a theorem | Proposition P2 (Section 5) |
@@ -33,11 +33,14 @@ from a leaf to the output. $D(f)$ is the least depth.
 function of one or two inputs: all of $B_2$, and $\neg$ as a gate of fan-in 1. Every
 gate counts in depth and in size, $\neg$ included. $D'(f)$ is the least depth. A model-F
 circuit is a model-F' circuit with the same depth and size. A circuit over $B_2$ with
-variables at the leaves is a model-F' circuit with the same depth and size. K-04 Lemma 0
-(b), (c) (proved; ruling `ledger/2026-12-09-K-04-chair-2.md`) relates the depths:
-$D'\le D\le 2D_{B_2}$, where $D_{B_2}$ is the least depth over $B_2$ with variable
-leaves. I state Theorem A for model F', so it covers every one of these conventions
-directly and the comparison is not needed in its proof.
+variables at the leaves is a model-F' circuit with the same depth and size. So
+$D'(f)\le D(f)$. Conversely $D(f)\le2D'(f)+2$: replace each leaf $\neg x_i$ by a $\neg$
+gate on $x_i$ (depth grows by at most 1; a $\neg$ gate is a gate of $B_2$ with a
+repeated input), then apply K-04 Lemma 0 (c) (proved; ruling
+`ledger/2026-12-09-K-04-chair-2.md`): $D\le2D_{B_2}$, where $D_{B_2}$ is the least depth
+over $B_2$ with variables and constants at the leaves. I state Theorem A for model F',
+so it covers each of these conventions directly, and the comparison is not used in its
+proof.
 
 For a node $v$ of a model-F' circuit, $\mathrm{dp}(v)$ is the largest number of gates on
 a path from a leaf to $v$ (leaves: $0$). For a gate, $\mathrm{dp}(v)\ge1$, and
@@ -78,9 +81,9 @@ $A\subseteq\{0,1\}^*$, $A_n:\{0,1\}^n\to\{0,1\}$ is its slice, and $L(A,n)=L(A_n
 **Classes.** A family $f=(f_n)_{n\ge1}$, $f_n:\{0,1\}^n\to\{0,1\}$, is in
 $\mathsf{NC}^1/\mathrm{poly}$ when there are $c>0$ and $n_0$ with $D(f_n)\le c\log n$
 for all $n\ge n_0$ (item N1 of `e2/STATE.md`: fan-in 2, polynomial size, depth
-$O(\log n)$, non-uniform). Polynomial size follows from the depth bound (Corollary A1
-(i)). By K-04 Lemma 0 the class does not change if model F' or $B_2$ is used: the
-depths differ by a factor at most 2.
+$O(\log n)$, non-uniform; N1 is a seed, used here only as the definition). Polynomial
+size follows from the depth bound (Corollary A1 (i)). The class does not change if
+model F' is used: $D'\le D\le2D'+2$ (above).
 
 ## 2. S-D (a): the depth reduction
 
@@ -268,8 +271,8 @@ applies. $\square$
 What the seed asks, answered:
 - **The condition.** $d\varepsilon_d\to\infty$ is sufficient. It is more than needed:
   $\sup_d d\varepsilon_d=\infty$ suffices, bounds for infinitely many $n$ suffice at each
-  $d$, and bounds at the depths of any unbounded set of $d$ suffice (step (3) uses one
-  $d$ per $c$). The exact threshold that Theorem A gives is Corollary B1: for every $c$,
+  $d$, and bounds only at the depths of a set of $d$ on which $\sup d\varepsilon_d=\infty$
+  suffice (step (3) uses one $d$ per $c$). The exact threshold that Theorem A gives is Corollary B1: for every $c$,
   some $d$ with $s_d(f_n)>((d-1)n^c+1)2^{2n^{c/(d-1)}}$ i.o. In the exponent form this is
   $\sup_d(d-1)\varepsilon_d=\infty$.
 - **Where "$f\in\mathsf P$" enters.** Not in Proposition B or Corollaries B1, B2: they
@@ -291,10 +294,11 @@ Here $2^D<n^{r\varepsilon}$ and $2^t<2\cdot2^{D/r}<2n^{\varepsilon-\delta/r}$. S
 $n^\varepsilon<\ln(rn^{r\varepsilon}+1)+2\ln2\cdot n^{\varepsilon-\delta/r}$. The right
 side is $o(n^\varepsilon)$: false for large $n$. $\square$
 
-So if $M=\sup_d(d-1)\varepsilon_d<\infty$ (bounds for all large $n$ at each $d$), the
-route through Theorem A gives $D'(f_n)\ge(M'-o(1))\log n$ for each $M'<M$ attained, and no
-more: a lower bound on the constant in front of $\log n$, not $f\notin\mathsf{NC}^1/
-\mathrm{poly}$. By K-04 Lemma 0, $D(f_n)\ge D'(f_n)$.
+So if the bounds hold for all large $n$ at each $d$ and
+$M=\sup_d(d-1)\varepsilon_d<\infty$, the route through Theorem A gives
+$D'(f_n)\ge(M'-o(1))\log n$ for every $M'<M$, and no more: a lower bound on the
+constant in front of $\log n$, not $f\notin\mathsf{NC}^1/\mathrm{poly}$. Since
+$D\ge D'$ (Section 1), the same holds for $D(f_n)$.
 
 **Remark B4 (parity: the threshold $M\le1$ gives nothing).** Derived from Theorem A and
 from Håstad's theorem as the scout's note records it.
@@ -302,9 +306,12 @@ from Håstad's theorem as the scout's note records it.
   "sections"; sourced, audited; the copy is the 1989 text by its own words; the STOC 1986
   text was not opened): there is an absolute $n_0$ such that for $n>n_0^k$ there are no
   depth-$k$ parity circuits of size $2^{(1/10)^{k/(k-1)}n^{1/(k-1)}}$, in model U.
-- Step, not verified on the source: I read "depth-$k$" as "depth at most $k$". If it means
-  "depth exactly $k$", the same follows for depth $j\in[2,k]$, since the bound decreases
-  in $k$ and $n>n_0^k\ge n_0^j$ (assuming $n_0\ge1$); depth 1 cannot compute parity of
+- Step, not verified on the source: I read "depth-$k$" as "depth at most $k$", and "of
+  size $S$" as "of size at most $S$". If "depth-$k$" means "depth exactly $k$", the same
+  follows for every depth $j\in[2,k]$ when $n\ge10$ and $n>n_0^k\ge n_0^j$ (assuming
+  $n_0\ge1$). Indeed, write the bound as $2^{a_k}$ with
+  $a_k=(1/10)^{k/(k-1)}n^{1/(k-1)}$; then $a_j/a_k=(n/10)^{1/(j-1)-1/(k-1)}\ge1$, so the
+  bound at depth $j$ is at least the bound at depth $k$. Depth 1 cannot compute parity of
   $n\ge2$ bits.
 - So for every $d\ge2$ and every $\varepsilon<1/(d-1)$:
   $s_d(\mathrm{PAR}_n)\ge\exp(n^\varepsilon)$ for all large $n$, because
@@ -324,13 +331,15 @@ from Håstad's theorem as the scout's note records it.
   bounds $\exp(n^{\varepsilon_d})$, $(d-1)\varepsilon_d\ge M>1$; the scout's note records
   none.
 
-**Remark B5 (the hypothesis without $f\in\mathsf P$).** Model-U circuits with $S$ gates
-on $n$ variables number at most $S\cdot2^{S(S+2n+3)}$: each gate picks a type and a set
-of inputs among at most $S+2n+2$ nodes; one gate is the output. For $S=2^{n/3}$ this is
-less than $2^{2^n}$ once $n\ge9$ ($\log_2$ of it is at most $n+2^{2n/3}+(2n+3)2^{n/3}$).
-So for $n\ge9$ some $f_n$ has $s_d(f_n)>2^{n/3}$ at every depth, and a family of such
-$f_n$ meets Corollary B2 with $\varepsilon_d=1/2$ for all $d$. The content of S-D (b) lies
-in $f\in\mathsf P$. (Derived; the inequality at $n\ge9$ is by hand, not by script.)
+**Remark B5 (the hypothesis without $f\in\mathsf P$).** Let $u=2^{n/3}$ and
+$S=\lfloor u\rfloor$. Model-U circuits with at most $S$ gates on $n$ variables number at
+most $S^2\cdot2^{S(S+2n+3)}$: the number of gates ($\le S$ choices), the output ($\le S$
+choices), and for each gate a type and a set of inputs among at most $S+2n+2$ nodes.
+So $\log_2$ of the number is at most $2n/3+u^2+(2n+3)u$. For $n\ge9$: $u\ge8$ and
+$n=3\log_2u\le1.2u$, so this is at most $3.4u^2+4.2u<u^3=2^n$, since
+$3.4u+4.2<u^2$ for $u\ge8$. So for $n\ge9$ some $f_n$ has $s_d(f_n)>S>2^{n/3}-1$ at
+every depth, and a family of such $f_n$ meets Corollary B2 with $\varepsilon_d=1/2$ for
+all $d$. The content of S-D (b) lies in $f\in\mathsf P$. (Derived, by hand.)
 
 **Comparison with what is in print (scout's note §§3.0 to 3.6 and §5, with its marks).**
 
@@ -518,12 +527,12 @@ What an audit must check first:
 - `checks/M-08_depth_reduction.py`, log `checks/M-08_depth_reduction.log`. Implements
   the construction of Theorem A. Test set: 60 random model-F' circuits with
   $n\in[2,6]$ and up to 14 gates, 60 deeper random ones with $n\in[3,7]$ and up to 16
-  gates (depths 1 to 12 in all), and XOR trees for parity of 2, 3, 4, 5, 8 bits. For
-  every $r=1,\dots,D$ and both output types it checks: the same function on all $2^n$
-  inputs; depth at most $r+1$; gates at most $(r-1)sK+K+1$ and at most the count
-  $1+\sum_{(j,v)}2^{|X_t(v)|}$; wires at most gates$\cdot2^tK$. Result: 125 circuits, 614
-  pairs $(r,\tau)$, all checks pass, none skipped. Deterministic (fixed seed). Run:
-  `python3 checks/M-08_depth_reduction.py`.
+  gates (depths 1 to 12 in all; at most 12 gates reach the output), and XOR trees for
+  parity of 2, 3, 4, 5, 8 bits. For every $r=1,\dots,D$ and both output types it
+  checks: the same function on all $2^n$ inputs; depth at most $r+1$; gates at most
+  $(r-1)sK+K+1$ and at most the count $1+\sum_{(j,v)}2^{|X_t(v)|}$; wires at most
+  gates$\cdot2^tK$. Result: 125 circuits, 1228 pairs $(r,\tau)$, all checks pass, none
+  skipped. Deterministic (fixed seed). Run: `python3 checks/M-08_depth_reduction.py`.
 - `checks/M-08_padding.py`, log `checks/M-08_padding.log`. Exact leaf counts for 4
   variables by dynamic programming; checks Lemma P (a) to (c) at $n=2$, $C=2$. Run:
   `python3 checks/M-08_padding.py`.
