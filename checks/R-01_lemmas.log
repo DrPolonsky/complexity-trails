@@ -1,0 +1,4 @@
+A: 1646 pairs (n, l) checked; smallest margin in (A1): 17.743
+A: a + sum_{s'=1}^{s} a^{s'} <= a^{s+1} for 3<=a<=50, 1<=s<=6: ok
+B: 3289 pairs (n, m) checked; exhaustive evaluation for n <= 12: ok
+ALL OK
