@@ -1,8 +1,9 @@
 # K-02. Statement sheet: Karchmer, Raz, Wigderson 1995
 
-Scout run of 8 Dec 2026. Status claimed: sourced, with the read depth given per item in
-Section 8. Everything marked "scout's remark" is my own reading and is unaudited. No
-proofs are given here.
+Scout runs 1 and 2 of 8 Dec 2026 (run 2 answers `ledger/2026-12-08-K-02-auditor-1.md`).
+Status claimed: sourced. Section 8 gives one read depth for the whole sheet. Everything
+marked "scout's remark" or "scout's reading" is my own and is unaudited. No proofs are
+given here.
 
 ## 0. Identification and versions
 
@@ -10,7 +11,7 @@ proofs are given here.
 | --- | --- | --- | --- | --- |
 | Conference | doi 10.1109/SCT.1991.160273 | Crossref: "Super-logarithmic depth lower bounds via direct sum in communication complexity", M. Karchmer, R. Raz, A. Wigderson, Proc. Sixth Annual Structure in Complexity Theory Conference, 1991, pp. 299 to 304 (no issue date in Crossref) | title, first author, year match | no |
 | Journal | doi 10.1007/BF01206317 | Crossref: "Super-logarithmic depth lower bounds via the direct sum in communication complexity", Mauricio Karchmer, Ran Raz, Avi Wigderson, computational complexity 5 (3-4), pp. 191 to 204, published in print September 1995 | title, first author, year match | publisher copy: no |
-| Author copy of the journal text | `https://www.math.ias.edu/~avi/PUBLICATIONS/MYPAPERS/KRW91/krw91.ps` | PostScript, 15 pages. DSC header: title `dirsumrev.dvi`, TeX output 20 Feb 1996, dvips run 7 Aug 2000. Typeset in the journal's style (key words, subject class 68Q99, running head "Depth Bounds via Direct Sum", "Manuscript received 15 December 1994"). Its acknowledgements say a preliminary version appeared in the 6th Structure in Complexity Theory. Pages numbered 1 to 15, not 191 to 204 | title and authors match the journal | **yes: this is the copy read** |
+| Author copy of the journal text | `https://www.math.ias.edu/~avi/PUBLICATIONS/MYPAPERS/KRW91/krw91.ps` | PostScript, 15 pages. DSC header: title `dirsumrev.dvi`, TeX output 20 Feb 1996, dvips run 7 Aug 2000. It has key words, subject class 68Q99, running head "Depth Bounds via Direct Sum", "Manuscript received 15 December 1994"; scout's reading: this is the journal's house style. Its acknowledgements say a preliminary version appeared in the 6th Structure in Complexity Theory. Pages numbered 1 to 15, not 191 to 204 | title and authors match the journal | **yes: this is the copy read** |
 | Abstract only | `https://www.math.ias.edu/~avi/PUBLICATIONS/ABSTRACT/krw95.pdf` | one page: title, authors, abstract | match | yes |
 | Corrections | none found | Crossref metadata of the journal DOI has empty `relation` and `update-to` fields. No further search for errata | not determined | n/a |
 
@@ -20,25 +21,51 @@ Communication Complexity", without page numbers. Crossref gives the shorter titl
 Which title is printed in the proceedings is not verified.
 
 **Version read.** Every statement below was read in the author copy. It is the latest
-open version. The printed journal text (Springer) was not opened: the publisher page
-redirects to a login. Whether the author copy equals the printed text word for word is
-not verified. Its date (TeX output 20 Feb 1996) is after the print date (September 1995)
-that Crossref gives; the file name `dirsumrev` suggests a revised file. Page numbers below
-are pages of the author copy ("p. 7" means page 7 of 15). The journal's page numbers
-could not be checked.
+open version that I found. The printed journal text (Springer) was not opened. Whether
+the author copy equals the printed text word for word is not verified. Its date (TeX
+output 20 Feb 1996) is after the print date (September 1995) that Crossref gives. Scout's
+remark: the file name `dirsumrev` suggests a revised file; nothing in the file says so.
+Page numbers below are pages of the author copy ("p. 7" means page 7 of 15). The
+journal's page numbers could not be checked.
+
+**Partial comparison with the printed version.**
+- Publisher's landing page, `https://link.springer.com/article/10.1007/BF01206317`: not
+  opened in either run. A plain request returned a script check page ("Client
+  Challenge"). The fetch tool got a redirect to an authorization endpoint of the
+  publisher; following that redirect was refused by the permission system of this
+  session, and I did not try other ways round it. The audit
+  (`ledger/2026-12-08-K-02-auditor-1.md`) reports the landing page open, with: the
+  abstract identical to the author copy's; received 15 Dec 1994; issue date September
+  1995; issue "3"; 22 references in the author copy's order; [13] and [14] worded "Ann.
+  IEEE Conf." against "Ann. Symp."; the PDF closed. Not verified by me.
+- Crossref record of doi 10.1007/BF01206317 (metadata deposited by the publisher, read
+  in full on 8 Dec 2026): volume 5, issue "3-4", pages 191 to 204, print date September
+  1995, 22 references. The 22 references are in the same order as those of the author
+  copy (pp. 13 to 14, read on the page images) and name the same works. Wording differs
+  in three: [5] "Personal communication, 1990" in Crossref against "Private
+  communication, (1990)" in the author copy; [13] "Proc. 7th Ann. IEEE Conf. Structure
+  in Complexity Theory" in Crossref against "Proc. 7th Ann. Symp. Structure in
+  Complexity Theory" in the author copy; [14] the same pair with "6th". The rest differ only in punctuation and the encoding of
+  $\pi$. Not verified: that the Crossref deposit reproduces the printed reference list.
+- The text of the theorems in print could not be compared.
 
 **How the conference version differs.** Not read, so not compared statement by
-statement. The journal text itself reports one difference (p. 9): in the conference
-version the authors conjectured that the upper bound $C(U_{k,n})\le kn(1+o(1))$ for the
+statement. The journal text reports one difference (p. 9): in the conference version
+([14]) the authors conjectured that the upper bound $C(U_{k,n})\le kn(1+o(1))$ for the
 universal relation for composition (Section 1 below) is tight; the journal reports that
 conjecture as proved by Edmonds, Impagliazzo, Rudich, Sgall (FOCS 1991) and cites a
-stronger bound of Håstad and Wigderson. So Section 6 of the journal postdates the
-conference version. The journal also cites Håstad, FOCS 1993 and a 1992 personal
-communication of Pudlák, both later than the conference.
+stronger bound of Håstad and Wigderson. Scout's inference from that sentence, not
+checked in the conference version: $U_{k,n}$ was defined there; the report of Theorems
+6.2 and 6.3 and the remark after them were written later. The journal also cites Håstad,
+FOCS 1993 (Theorem 4.3, p. 7) and a 1992 personal communication of Pudlák (p. 6),
+both dated after 1991, the year of the conference. Scout's inference, not checked in the
+conference version: those two passages are not in the conference version in their
+present form.
 
 **Numbering.** All theorem-like items share one counter per section (Definition 2.4,
 Lemma 2.5, Theorem 2.6, ...). There is no environment named "Conjecture" in the
-journal text.
+journal text. The word occurs in the body only on p. 9 (form F below), and in the title
+of reference [3] (Bshouty, "On the Extended Direct Sum Conjecture", p. 13).
 
 ## 1. Definitions
 
@@ -52,12 +79,20 @@ communication complexity of this game. The paper does not say "deterministic" in
 definition. Scout's remark: every bound in the paper is used as deterministic
 complexity; the word is absent. Logarithms are base 2 (footnote 1, p. 2).
 
+**1.1a Rank bound** (Proposition 2.1, p. 2, cited from Mehlhorn and Schmidt [16]). For
+a function $F\colon X\times Y\to Z$, take any field $K$ with $Z\subseteq K$ and the
+matrix $M(F)$ with rows indexed by $X$, columns by $Y$, entry $F(x,y)$. Then
+$C(F)\ge\log\operatorname{rk}M(F)$, rank over $K$. The proofs of Proposition 3.4
+(p. 5) and Theorem 7.2 (p. 10) use it by number.
+
 **1.2 Depth** (p. 2; no number). For $f\colon\{0,1\}^n\to\{0,1\}$, $d(f)$ is "the
 minimal depth of a boolean circuit computing $f$". The paper states **no** convention on
 fan-in, basis or negations. For monotone $f$, $d_m(f)$ is the least depth of a monotone
 circuit (p. 3). Our notation: $d(f)=D(f)$ when the convention of Karchmer and Wigderson
 is read in (fan-in 2, $\wedge,\vee$, negated inputs); this reading is the scout's and
-is not stated in the paper. Size measure: none; the paper bounds depth only.
+is not stated in the paper. Size measure: the paper's statements bound depth and
+communication only. Page 7 says that Theorems 4.2 and 4.3 have formula-size versions,
+and does not state them.
 
 **1.3 The communication task of a function** (p. 3; no number). $[n]=\{1,\dots,n\}$.
 $R_f\subseteq f^{-1}(1)\times f^{-1}(0)\times[n]$ with $(x,y,i)\in R_f$ iff
@@ -127,40 +162,103 @@ intersect. $M(I^{(\wedge k)}_n)$ is the $k$-th tensor power of $M(I_n)$.
 
 ## 2. The conjecture in the authors' form
 
-The journal text calls none of the following a conjecture. The word "conjectured"
-appears once, for the universal relation (form F below). The other forms are an open
-question, a stated belief, and the hypotheses of Theorems 5.1 and 5.2.
+The journal text labels none of the following a conjecture. In the body, the words
+"conjectured" and "conjecture" occur only on p. 9, for the universal relation (form F
+below). The other forms are an observation that motivates the paper, open questions,
+stated beliefs and intuitions, the hypotheses of Theorems 5.1 and 5.2, and a plan.
+Forms A to F keep the labels of run 1; G, H, I were added in run 2.
 
 - **A. Open Question 4.1** (p. 6). What is the relation between $C(R_{f\diamond g})$
-  and $C(R_f)+C(R_g)$? No quantifier, no error term.
-- **B. Belief** (p. 6, sentence before Open Question 4.1): $C(R_{f\diamond g})$ "may be
-  related to" $C(R_f)+C(R_g)$. Repeated on p. 11 as "our belief that
-  $C(R_{f\diamond g})$ is close to $C(R_f)+C(R_g)$". No quantifier, no error term.
+  and $C(R_f)+C(R_g)$? Quantifier over $f,g$: not stated in the source. Error term:
+  not stated in the source.
+- **B. Belief** (p. 6, the sentence that opens the second paragraph of the page; the
+  next paragraph ends with "A natural question here to ask is", and Open Question 4.1
+  follows): $C(R_{f\diamond g})$ "may be related to" $C(R_f)+C(R_g)$. Repeated on p. 11 as "our belief that
+  $C(R_{f\diamond g})$ is close to $C(R_f)+C(R_g)$". Quantifier and error term: not
+  stated in the source.
   Context given on p. 6: $C(R_{f\diamond g})\le C(R_f)+C(R_g)$ always; Sipser: strict
   inequality for $f=g=x_1\oplus x_2\oplus x_3$; Pudlák: for $f=g=T^n_2$ (threshold 2 on
   $n$ bits), $C(R_{f\diamond g})\le C(R_f)+C(R_g)-\log\log n$. "We know of no example
-  that achieves a bigger gap" (p. 6). The paragraph ends: if $C(R_{f\diamond g})$ is
-  not too far from $C(R_f)+C(R_g)$, then $\mathsf{NC}^1\ne\mathsf P$.
+  that achieves a bigger gap" (p. 6). The paragraph ends by announcing that the next
+  section argues: if $C(R_{f\diamond g})$ is not too far from $C(R_f)+C(R_g)$, then
+  $\mathsf{NC}^1\ne\mathsf P$.
 - **C. Hypothesis of Theorem 5.1** (p. 7). For some $\varepsilon$ with
   $1\ge\varepsilon>0$, every $f$ satisfies
   $C(R_{f\diamond f})\ge(1+\varepsilon)\,C(R_f)$. Self-composition only;
-  multiplicative; quantifiers: $\exists\varepsilon\,\forall f$, $f$ of every arity.
-- **D. Hypothesis of Theorem 5.2** (p. 8). "For a random function $f$ and for every
+  multiplicative; quantifiers: $\exists\varepsilon\,\forall f$. The statement says
+  "every $f$" and fixes no arity.
+- **D. Hypothesis of Theorem 5.2** (p. 8). "for a random function $f$ and for every
   $g$", $C(R_{f\diamond g})\ge\varepsilon\cdot C(R_f)+C(R_g)$. Additive in $C(R_g)$, a
   fraction $\varepsilon$ of $C(R_f)$. The statement does not quantify $\varepsilon$ and
   does not define "random function". In the proof the hypothesis is applied with $f$
   one of $k$ random functions on $\log n$ variables and $g$ a composition of the others.
-- **E. Plan of Section 9** (pp. 12 to 13). (1) Show $C(R_{f^{(k)}})$ is close to
-  $C(R_f^{(k)})$ (composition against direct sum). (2) Show there is a hard $f\in B_n$
-  with $C(R_f^{(k)})=\omega(k\log n)$; only existence is asked. "Close" is not
-  quantified. Open Question 9.1 (p. 13): is there $f\in B_n$ with
-  $\Phi(R_f)=\omega(\log n)$? The monotone analogue (p. 11): a monotone $f$ with
-  $C((R^m_f)^{(k)})=\omega(k\log n)$ would give $m\mathsf{NC}^1\ne m\mathsf P$.
+- **E. Plan of Section 9** (pp. 12 to 13). Stated target: a "plan to show
+  $\mathsf{NC}^1\ne\mathsf{NC}^2$" (p. 12). It follows two intuitions named just before
+  it (p. 12): (i) to solve $R_{f\diamond g}$ one has to solve an instance of $R_f$ and
+  one of $R_g$; (ii) one cannot save much by solving two problems together. The plan:
+  (1) show that $C(R_{f^{(k)}})$ is close to $C(R_f^{(k)})$ (composition against
+  direct sum); (2) show there is a hard $f\in B_n$ with $C(R_f^{(k)})=\omega(k\log n)$.
+  Quantifiers as the source gives them. In (1): $f$ and $k$ are not quantified, and
+  "close" is not measured: not stated in the source. In (2): there exists $f\in B_n$;
+  $k$ is not quantified; which variable tends to infinity in $\omega(k\log n)$, $n$ or
+  $k$ or both, is not stated in the source. The paper notes that item (2) asks for
+  existence, not an explicit construction (p. 13). Open Question 9.1 (p. 13): is there
+  $f\in B_n$ with $\Phi(R_f)=\omega(\log n)$? The variable of the limit is not stated
+  in the source. The monotone analogue (p. 11): if a monotone $f$ had
+  $C((R^m_f)^{(k)})=\omega(k\log n)$, then $m\mathsf{NC}^1\ne m\mathsf P$ would follow
+  "by the above considerations". There the quantifiers over $f$ and $k$, the limit, and
+  the meaning of $n$ are not stated in the source.
 - **F. The conjecture of the conference version**, as reported on p. 9:
-  $C(U_{k,n})\le kn(1+o(1))$ is tight. Reported as proved (Theorem 6.2).
+  $C(U_{k,n})\le kn(1+o(1))$ is tight. Reported as proved (Theorem 6.2). The
+  quantifiers over $k$ and $n$ and the form of "tight" are not stated in the source.
+- **G. Key observation** (p. 2, Introduction). In terms of depth: if the depth of the
+  composition of two functions is close to the sum of their depths, then
+  $\mathsf{NC}^1\ne\mathsf P$. The paper adds that this gives an explicit family of
+  functions, quite different from $\mathsf P$-complete ones, on which the approach can
+  lead to super-logarithmic lower bounds. Quantifier over the two functions and the
+  meaning of "close": not stated in the source.
+- **H. Open Question 3.3** (p. 4). What is the relation between $C(R\otimes R')$ and
+  $C(R)+C(R')$? Quantifier over $R,R'$: not stated in the source. Context on p. 4:
+  $C(R\otimes R')\le C(R)+C(R')$, "clearly"; Feder, Kushilevitz and Naor give an
+  example with $C(R\otimes R)=C(R)+O(1)$, where $C(R)=O(\log n)$; for
+  non-deterministic complexity, they proved that the saving is never more than an
+  additive $O(\log n)$.
+- **I. Belief about amortized complexity** (p. 13). "We believe that $\Phi$ is not far
+  from $C$." Quantifier over $R$ and the measure of "not far": not stated in the
+  source. Context on p. 13: Khrapchenko's bound is additive under $\otimes$, so
+  $\Phi(R_{\oplus_n})\ge2\log n$; $\Phi(U_{1,n})\ge n-1$ is "not hard to show".
 
-Scout's remark: in the arity $n$ of $f$, the per-copy cost $\omega(\log n)$ of form E
-is far below the trivial bound $n$; form E is a weaker demand than forms C and D.
+**How the paper itself relates its forms.** Only what the text says, with pages. No
+ranking of mine.
+
+- pp. 1 to 2: the authors' main interest is in relations, because communication
+  complexity of relations is equivalent to circuit depth; in particular they
+  "informally relate" the direct-sum question to the complexity of composition.
+- p. 6: the reason given for B. If the inputs are such that $x_i=y_i$ forces
+  $\vec X_i=\vec Y_i$, an answer $(i,j)$ to $R_{f\diamond g}$ gives an answer $i$ to
+  $R_f$ and an answer $j$ to an instance of $R_g$. The paragraph after Open Question
+  4.1 ends with the announcement that the next section argues: if
+  $C(R_{f\diamond g})$ is not too far from $C(R_f)+C(R_g)$, then
+  $\mathsf{NC}^1\ne\mathsf P$.
+- p. 7, before Theorem 5.1: the theorem shows that "some possible answers to question
+  4.1" imply $\mathsf{NC}^1\ne\mathsf P$; the condition needed is "much weaker than the
+  separation provided by the examples in the previous section", that is, Theorems 4.2
+  and 4.3.
+- p. 7, after the proof of Theorem 5.1: $f$ need not be explicit and could be random;
+  the full strength of the assumption is not needed; the assumptions can be weakened
+  "in many ways without weakening the conclusion"; Theorem 5.2 is given as an example.
+  After its proof (p. 8): "And so on and so forth."
+- p. 9: the conjecture F was made "with the obvious motivation of testing our approach";
+  Lemma 6.1 reduces $R_{f_1\diamond\dots\diamond f_k}$ to $U_{k,n}$.
+- p. 11: in the monotone case, intuition (i) is proved: Lemma 8.1,
+  $R^m_f\otimes R^m_g\le R^m_{f\diamond g}$. A non-monotone analogue is not stated in
+  the source.
+- p. 13: an affirmative answer to Open Question 9.1 "will put us half way through our
+  plan"; a negative answer "will break most of our intuition".
+
+Beyond these passages the paper states no implication between forms C, D and E, and
+none between them and forms A, B, G, H, I. Whether one form implies another is not
+settled in this sheet. A comparison is proposed as a follow-up issue in the hand-in.
 
 ## 3. The theorems that the conjecture implies the separation
 
@@ -174,9 +272,10 @@ $C(R_{f\diamond f})\ge(1+\varepsilon)C(R_f)$, then $\mathsf{NC}^1\ne\mathsf{NC}^
 - Depth bound (proof): $C(R_{f^{(k)}})\ge(1+\varepsilon)^{\log k}C(R_f)
   =k^{\log(1+\varepsilon)}\,\Omega(\log n)=\Omega(\log^{1+\varepsilon'}n/\log\log n)$.
   $\varepsilon'$ is not defined in the text. Scout's remark: $\varepsilon'=\log(1+\varepsilon)$
-  fits. The chain applies the hypothesis to $f^{(k/2)}\diamond f^{(k/2)}$, so it uses
-  the hypothesis for functions of many variables, and tacitly $k$ a power of 2 and
-  integral $\log n$, $k$.
+  fits. Scout's remark: the chain applies the hypothesis to
+  $f^{(k/2)}\diamond f^{(k/2)}$, so it uses the hypothesis for functions of many
+  variables, and tacitly $k$ a power of 2 and integral $\log n$, $k$; the paper says
+  none of this.
 - Upper bound: "$f^{(k)}$ ... is readily seen to be in $\mathsf{NC}^2$" (p. 7). No
   construction and no size bound are given.
 
@@ -208,11 +307,14 @@ paper does not write $\mathsf P\not\subseteq\mathsf{NC}^1/\mathrm{poly}$.
 
 Threshold record (rule 4):
 
-| Item | Problem | Model, basis | Size measure | Depth | Uniformity |
-| --- | --- | --- | --- | --- | --- |
-| Thm 5.1, lower | $f^{(k)}$, $f\in B_{\log n}$ hardest, $k=\log n/\log\log n$, $n$ variables | Boolean circuits; basis, fan-in and negations not stated (implicit via Thm 2.2) | none | $\Omega(\log^{1+\varepsilon'}n/\log\log n)$, under hypothesis C | non-uniform |
-| Thm 5.2, lower | $f_1\diamond\dots\diamond f_k$, $f_i\in B_{\log n}$ random, $k=\log n/\log\log n$ | same | none | $\Omega(\log^2n/\log\log n)$, under hypothesis D | non-uniform |
-| Upper (both) | same functions; tables as extra input bits | Boolean circuits | polynomial (implicit in $\mathsf{NC}^2$; no bound given) | $O(\log^2 n)$ (implicit in $\mathsf{NC}^2$) | uniform, by the remark on p. 8 only |
+| Item | Problem | Model | Basis | Size measure | Depth | Uniformity |
+| --- | --- | --- | --- | --- | --- | --- |
+| Thm 5.1, lower | $f^{(k)}$, $f\in B_{\log n}$ hardest, $k=\log n/\log\log n$, $n$ variables | Boolean circuits ("boolean circuit", p. 2), through $d(f)=C(R_f)$ | not stated in the source (fan-in and negations too) | not stated in the source; the statement bounds depth only | $\Omega(\log^{1+\varepsilon'}n/\log\log n)$, under hypothesis C | non-uniform (remark, p. 8) |
+| Thm 5.2, lower | $f_1\diamond\dots\diamond f_k$, $f_i\in B_{\log n}$ random, $k=\log n/\log\log n$ | same | not stated in the source | not stated in the source | $\Omega(\log^2n/\log\log n)$, under hypothesis D | non-uniform (remark, p. 8) |
+| Upper (both) | same functions; tables as extra input bits | Boolean circuits | not stated in the source | not stated in the source beyond membership in $\mathsf{NC}^2$ | not stated in the source beyond membership in $\mathsf{NC}^2$ | uniform, by the remark on p. 8 only |
+
+Scout's remark: by the usual definition, membership in $\mathsf{NC}^2$ means polynomial
+size and depth $O(\log^2 n)$; the paper does not restate the definition.
 
 ## 4. What the paper proves or reports without the conjecture
 
@@ -245,9 +347,11 @@ Proved in the paper:
   $f$ "could be given as extra $n$ input bits" (p. 12). The paper says (p. 11) this
   bound is weaker than the $\Omega(\log^2 n)$ of Karchmer and Wigderson for
   st-connectivity, and can be "slightly improved". Rule 4: problem $f^{(k)}$; model
-  monotone circuits, basis not stated; size measure none; depth
-  $\Omega(\log n\log\log n)$; non-uniform lower bound, membership in $m\mathsf P$
-  asserted.
+  monotone circuits, through $d_m(f)=C(R^m_f)$ (Theorem 2.3); basis not stated in the
+  source; size measure not stated in the source; depth $\Omega(\log n\log\log n)$;
+  uniformity of the lower bound not stated in the source. Membership of $f^{(k)}$ in
+  $m\mathsf P$ is asserted by the statement; the proof does not argue it, apart from the
+  remark on the truth table (p. 12).
   Scout's remark: how a truth table enters a monotone circuit is not addressed.
 
 Stated without proof in the paper:
@@ -264,6 +368,9 @@ Stated without proof in the paper:
 Cited from other papers (statements as KRW give them; not checked against the
 originals):
 
+- **Proposition 2.1** (p. 2, Mehlhorn and Schmidt [16]): $C(F)\ge\log
+  \operatorname{rk}M(F)$; see 1.1a.
+- **Theorem 2.6** (p. 4, Kantor [11]) and its Corollary 2.7: see 1.6.
 - **Theorem 4.2** (p. 6, "implicit in" Andreev 1987):
   $C(R_{f\diamond\oplus_n})\ge C(R_f)+\frac34C(R_{\oplus_n})-O(\log\log n)$.
 - **Theorem 4.3** (p. 7, Håstad, FOCS 1993):
@@ -284,7 +391,28 @@ originals):
   $O(\log n)$.
 
 Two references in proofs are dangling: "Propositions 2.1 and 2" (p. 10) and
-"Proposition 2" (p. 12). Scout's remark: Proposition 3.4 is probably meant.
+"Proposition 2" (p. 12). Scout's remark: Proposition 3.4 is probably meant. One
+citation is off by one: p. 13 has "Khrapchenko's lower bound [11]", but [11] is Kantor
+and [10] is Khrapchenko (p. 14).
+
+Rule 4 for the bounds of this section. "n/a" marks a field that does not apply to a
+communication bound; the model of $C$ is two-party communication, deterministic by the
+scout's reading (1.1), not by the source's words.
+
+| Item | Problem | Model | Basis | Size measure | Depth; "(C)" marks a communication bound instead | Uniformity |
+| --- | --- | --- | --- | --- | --- | --- |
+| Prop 2.1 (p. 2) | any function $F\colon X\times Y\to Z$ | communication | n/a | n/a | (C) $C(F)\ge\log\operatorname{rk}M(F)$ | n/a |
+| Cor 2.7 (p. 4) | $I_n$, $I_{l,n}$ ($l\le n/2$) | communication | n/a | n/a | (C) $C(I_n)\ge n$, $C(I_{l,n})\ge\log\binom nl$ | n/a |
+| Prop 3.4, Cor 3.5 (p. 5) | $R\otimes R'$, $R$, $R'$ functions | communication | n/a | n/a | (C) rank bounds above | n/a |
+| Thm 3.6 (p. 5) | a function $R$ with $C(R)\ge2(\log n)^2$, $n$ the input size | amortized communication $\Phi$ | n/a | n/a | (C) $\Phi(R)=\Omega(\sqrt{C(R)})$ | n/a |
+| Thm 4.2 (p. 6) | $f\diamond\oplus_n$; arity of $f$ and quantifier over $f$ not stated in the source | stated for $C(R_{\cdot})$; Boolean circuit depth through Thm 2.2 (scout's reading) | not stated in the source | not stated in the source; p. 7 says a formula-size version exists, not stated | (C) $C(R_{f\diamond\oplus_n})\ge C(R_f)+\frac34C(R_{\oplus_n})-O(\log\log n)$ | not stated in the source |
+| Thm 4.3 (p. 7) | same | same | not stated in the source | same | (C) $C(R_{f\diamond\oplus_n})\ge C(R_f)+C(R_{\oplus_n})-O(\log\log n)$ | not stated in the source |
+| Thm 6.2 (p. 9) | $U_{k,n}$, no function attached | communication | n/a | n/a | (C) $C(U_{k,n})\ge kn-O(k^2\sqrt{n\log n})$ | n/a |
+| Thm 6.3 (p. 9) | $U_{k,n}$ | communication | n/a | n/a | (C) $C(U_{k,n})\ge kn-O(k^3\log k)$ | n/a |
+| Upper bound (p. 9) | $U_{k,n}$ | communication | n/a | n/a | (C) $C(U_{k,n})\le kn(1+o(1))$; the limit variable is not stated in the source | n/a |
+| Thm 7.2 (p. 10) | $U^m_{k,n}$, all $k,n$ | communication | n/a | n/a | (C) $C(U^m_{k,n})\ge nk-2$ | n/a |
+| $\Phi$ bounds (p. 13) | $R_{\oplus_n}$; $U_{1,n}$ | amortized communication | n/a | n/a | (C) $\Phi(R_{\oplus_n})\ge2\log n$; $\Phi(U_{1,n})\ge n-1$ | n/a |
+| Thm 8.6 (p. 12) | see above | monotone circuits | not stated in the source | not stated in the source | $\Omega(\log n\log\log n)$ | not stated in the source |
 
 ## 5. Comparison with seed N7
 
@@ -292,18 +420,20 @@ The nearest object in the paper is the function of Theorem 5.2 with the uniformi
 remark: $f_1\diamond\dots\diamond f_k$, $f_i\in B_{\log n}$, $k=\log n/\log\log n$,
 tables given as extra bits. Scout's remark: with $m=\log n$ this has the shape of
 $T_{m,k}$ ($k$ tables of $2^m=n$ bits and $m^k=n$ composition variables). The paper
-does not define $T_{m,k}$ and does not fix its input length.
+does not define $T_{m,k}$ and does not fix its input length. Every verdict in the table
+below ("close", "not stated") is the scout's comparison; the paper makes none of these
+comparisons.
 
 | N7 claim | In the paper? | Where, and the difference |
 | --- | --- | --- |
-| Definitions ($h_1\diamond\dots\diamond h_k$ on $m^k$ bits; $T_{m,k}$) | close | $f_1\diamond\dots\diamond f_k$ with $f_1$ at the root: Lemma 6.1 (p. 8), proof of Thm 5.2 (p. 8). Tables as input: one sentence (p. 8), no named function, no input length |
-| $H(t)$ | close, in direct-sum form | Plan of Section 9 (pp. 12 to 13): a hard $f\in B_n$ with $C(R_f^{(k)})=\omega(k\log n)$, $n$ the arity. That is per-copy cost $\omega(\log(\text{arity}))$, for the direct sum $R_f^{(k)}$, not for $f^{(k)}$; the passage from one to the other is item (1), "close", unquantified. The composition version is not stated |
+| Definitions ($h_1\diamond\dots\diamond h_k$ on $m^k$ bits; $T_{m,k}$) | close | $f_1\diamond\dots\diamond f_k$ with $f_1$ at the root: Lemma 6.1 (p. 8), proof of Thm 5.2 (p. 8). Tables as input: one sentence on p. 8 (Section 5) and one on p. 12 (proof of Thm 8.6, monotone case); no named function, no input length |
+| $H(t)$ | close, in direct-sum form | Plan of Section 9 (pp. 12 to 13): a hard $f\in B_n$ with $C(R_f^{(k)})=\omega(k\log n)$, $n$ the arity of $f$. Scout's reading: if the limit is taken in $n$, which the source does not state (form E), this is a per-copy cost $\omega(\log(\text{arity}))$, for the direct sum $R_f^{(k)}$, not for $f^{(k)}$; the passage from one to the other is item (1), "close", unquantified. The composition version is not stated |
 | 1. Uniform circuits, size $O(N^2)$, depth $O(km)$ | close | "readily seen to be in $\mathsf{NC}^2$" (p. 7), "in $\mathsf{NC}^2$" (p. 8), "uniform $\mathsf{NC}^2$" (p. 8). No size, no depth in $k,m$, no selector construction |
 | 2. Fixing tables is a restriction | not stated | implicit in the remark of p. 8 |
 | 3. Choice of $m,k$, padding, bound $(1-o(1))\frac{\log N}{\log\log N}t(\cdot)$ | close | Same $k=\log n/\log\log n$ and arity $\log n$. No padding; integrality not addressed; $n$ counts composition variables only. The bound is given only for hypotheses C and D: $\Omega(\log^{1+\varepsilon'}n/\log\log n)$ and $\Omega(\log^2n/\log\log n)$ |
-| 4. $t(m)/\log m\to\infty$ gives $\omega(\log N)$, $T\notin\mathsf{NC}^1/\mathrm{poly}$, $T$ in uniform $\mathsf{NC}^2$ | close | The threshold $\omega(\log(\text{arity}))$ per copy appears in form E (Section 9), for the direct sum. The monotone sentence on p. 11 has the same shape, but there the meaning of $n$ is not fixed. The conclusion "non-uniform $\mathsf{NC}^1$ against uniform $\mathsf{NC}^2$" is on p. 8. Theorems 5.1 and 5.2 themselves assume more (constant-factor hypotheses). Not stated as a theorem with a general $t$ |
+| 4. $t(m)/\log m\to\infty$ gives $\omega(\log N)$, $T\notin\mathsf{NC}^1/\mathrm{poly}$, $T$ in uniform $\mathsf{NC}^2$ | close | Scout's reading: the threshold $\omega(\log(\text{arity}))$ per copy appears in form E (Section 9), for the direct sum, if the limit there is in $n$; the source does not state the limit. The monotone sentence on p. 11 has the same shape, but there the meaning of $n$ is not fixed. The conclusion "non-uniform $\mathsf{NC}^1$ against uniform $\mathsf{NC}^2$" is on p. 8. Theorems 5.1 and 5.2 use hypotheses C and D, not a general $t$. Not stated as a theorem with a general $t$ |
 | 5. $t(m)\ge C\log m$ gives $(C-o(1))\log N$; passes the record when $C>3$ | not stated | — |
-| 6. The full conjecture is $t(m)=m-o(m)$ | not stated | The paper names no "full conjecture". Hypothesis D with $C(R_{f_i})=\Omega(\log n)$ gives a per-level cost $\varepsilon\,\Omega(m)$ |
+| 6. The full conjecture is $t(m)=m-o(m)$ | not stated | The paper names no "full conjecture". Scout's reading: in the proof of Thm 5.2, hypothesis D with $C(R_{f_i})=\Omega(\log n)$ charges $\varepsilon\,\Omega(m)$ per level, $m=\log n$ |
 | 7. $H(t)$ from $D(h)\ge t(m)$ and $D(h\diamond g)\ge D(g)+t(m)$ for $g=h^{\diamond j}$ | close | Proof of Thm 5.2 (p. 8): the same induction, with $f=f_1$, $g=f_2\diamond\dots\diamond f_k$, distinct random $f_i$ per level, and per-level cost $\varepsilon\,C(R_{f_i})$ |
 | "In one line": cost $C\log m$ per level gives a polynomial only | not stated | — |
 
@@ -312,51 +442,69 @@ Not done here: whether N7 is correct. That is K-04.
 ## 6. Seed check
 
 **N5, sentence 1.** "Conjecture: $D(f\diamond g)\approx D(f)+D(g)$ for all $f,g$."
-Corrected. The journal text states no conjecture in this form and uses the word
-"conjecture" only for the universal relation (form F, p. 9). What it states: Open
-Question 4.1 (p. 6); the belief that $C(R_{f\diamond g})$ is related to, or close to,
+Corrected. The journal text states no conjecture in this form. In its body the word
+"conjecture" is used only for the universal relation (form F, p. 9); reference [3] has
+it in a title (p. 13). The sentence of the paper closest to the seed is the key
+observation G (p. 2), in terms of depth, with no quantifier over the functions and no
+measure of "close". What else it states: Open Question 4.1 (p. 6); the belief that $C(R_{f\diamond g})$ is related to, or close to,
 $C(R_f)+C(R_g)$ (pp. 6, 11); and the hypotheses C and D of Theorems 5.1 and 5.2, which
 fix the error term: a factor $1+\varepsilon$ for $f\diamond f$ over all $f$, or an
 additive loss of $(1-\varepsilon)C(R_f)$ for random $f$ and all $g$. $D$ and $C(R)$
 agree by Theorem 2.2 under the Karchmer and Wigderson convention, which this paper does
-not restate. The name of the conjecture is later usage; which later paper fixed it was
-not checked.
+not restate. The name "KRW conjecture" does not occur in the paper. Where the name
+comes from was not checked.
 
 **N5, sentence 2.** "In print: the conjecture implies
-$\mathsf P\not\subseteq\mathsf{NC}^1$ (Karchmer, Raz, Wigderson 1995)." Confirmed with
-two corrections. Theorems 5.1 and 5.2 (pp. 7 to 8) conclude
-$\mathsf{NC}^1\ne\mathsf{NC}^2$, and the remark on p. 8 upgrades this to non-uniform
-$\mathsf{NC}^1$ against uniform $\mathsf{NC}^2$. The implication uses forms C or D, not
-"$\approx$ for all $f,g$".
+$\mathsf{P}\not\subseteq\mathsf{NC}^1$ (Karchmer, Raz, Wigderson 1995)." Split in two.
 
-**N5, status line.** "The abstracts of de Rezende and others 2024 and of Meir 2025
-restate it." Not checked here; those are other sources.
+- 2a, the conclusion "$\mathsf P\not\subseteq\mathsf{NC}^1$, in print in this paper":
+  confirmed. The paper writes $\mathsf{NC}^1\ne\mathsf P$ as the consequence on p. 2
+  (form G), p. 6 and p. 7. Theorems 5.1 and 5.2 (pp. 7 to 8) conclude
+  $\mathsf{NC}^1\ne\mathsf{NC}^2$, and the remark on p. 8 gives non-uniform
+  $\mathsf{NC}^1$ against uniform $\mathsf{NC}^2$. Scout's remark: since
+  $\mathsf{NC}^1\subseteq\mathsf{NC}^2\subseteq\mathsf P$, each of these gives
+  $\mathsf P\not\subseteq\mathsf{NC}^1$; the paper does not write this inclusion.
+- 2b, the hypothesis "the conjecture", that is the form of sentence 1: corrected. The
+  theorems in print use forms C (Theorem 5.1) or D (Theorem 5.2), not
+  "$\approx$ for all $f,g$". The informal links on pp. 2 and 6 use "close" and "not too
+  far", with no quantifier.
 
-**N3, the parts restated.** The definition of $KW_f$ is confirmed ($R_f$, p. 3). The
-equality $D(f)=C(KW_f)$ is restated as Theorem 2.2 (p. 3), cited from Karchmer and
-Wigderson, with no circuit convention given. The monotone form differs: here the
-players hold a minterm and a maxterm and find $i\in p\cap q$ (Theorem 2.3, p. 3); N3
-gives inputs $x\in f^{-1}(1)$, $y\in f^{-1}(0)$ with $x_i=1$, $y_i=0$. Whether the two
-are equal in complexity is not stated here. "A formula is a protocol with the same
-tree": not found in this paper.
+**N5, status line.** "the abstracts of de Rezende and others 2024 and of Meir 2025
+restate it". Not found: it concerns other sources, not opened in this run.
+
+**N3, the parts restated.** One verdict per sentence of N3.
+
+- The definition of $KW_f$: confirmed ($R_f$, p. 3).
+- "$D(f)$ equals the deterministic communication complexity of $KW_f$": confirmed as
+  Theorem 2.2 (p. 3), $d(f)=C(R_f)$, cited from Karchmer and Wigderson. The words
+  "deterministic" and the circuit convention are not stated in the source.
+- "A formula is a protocol with the same tree": not found in this paper.
+- The monotone sentence ($x_i=1$, $y_i=0$ on inputs $x\in f^{-1}(1)$,
+  $y\in f^{-1}(0)$): not found in this form. The paper states the monotone task with a
+  minterm $p$ and a maxterm $q$ and an answer $i\in p\cap q$ (Theorem 2.3, p. 3).
+  Whether the two forms have equal complexity is not stated in this paper.
 
 **N4.** The definition is confirmed (p. 5), with the arity letters reversed.
 $D(f\diamond g)\le D(f)+D(g)$: confirmed as $C(R_{f\diamond g})\le C(R_f)+C(R_g)$,
 "clearly" (p. 6). $L(f\diamond g)\le L(f)L(g)$: not found.
 
-**N6, the parts restated** (not asked; recorded for K-03). The parity case is cited as
-Theorem 4.3 from Håstad, FOCS 1993, not Håstad 1998. N6 lists "the universal relation
-(Edmonds and others 2001; ...)" as an inner function; this paper cites Edmonds and
-others from FOCS 1991, and for $U_{k,n}$, where every level is universal. It is not the
-composition of an arbitrary function with a universal relation.
+**N6, the parts restated** (not asked; recorded for K-03).
+
+- Parity as inner function, "(Håstad 1998; ...)": not found in this form. The paper
+  cites the parity case as Theorem 4.3 from Håstad, FOCS 1993 ("The Shrinkage Constant
+  is 2"); it does not cite Håstad 1998.
+- "the universal relation (Edmonds and others 2001; ...)" as an inner function: not
+  found in this form. The paper cites Edmonds and others from FOCS 1991, for
+  $U_{k,n}$, where every level is universal; it states no composition of an arbitrary
+  function with a universal relation.
 
 ## 7. Abstract against full text
 
 The abstract says an approach to separating $\mathsf{NC}^1$ from $\mathsf P$ "is
 outlined"; the full text gives conditional theorems whose conclusion is
-$\mathsf{NC}^1\ne\mathsf{NC}^2$ under hypotheses C or D, and the monotone proof that the abstract announces, for
-$m\mathsf{NC}^1\ne m\mathsf P$, gives only $\Omega(\log n\log\log n)$ (p. 11). The
-one-page abstract file on the author page begins "It is easier", where the paper has
+$\mathsf{NC}^1\ne\mathsf{NC}^2$ under hypotheses C or D, and the monotone proof that
+the abstract announces, for $m\mathsf{NC}^1\ne m\mathsf P$, gives only
+$\Omega(\log n\log\log n)$ (p. 11). The one-page abstract file on the author page begins "It is easier", where the paper has
 "Is it easier".
 
 ## 8. Read depth and what is not verified
@@ -364,17 +512,22 @@ one-page abstract file on the author page begins "It is easier", where the paper
 Read depth: full text of the author copy, pages 1 to 15, including all statements and
 the short proofs of Section 5, Lemma 6.1, Theorem 7.2, Section 8. The text layer was
 extracted with Ghostscript; every formula quoted above was read on rendered page images
-(pages 1 to 13). Pages 13 to 15 (references, addresses) were read in the text layer.
+(pages 1 to 13, run 1). Pages 13 to 15 (references, addresses) were read in the text
+layer in run 1. Run 2 checked the passages it adds against the page images of pp. 2,
+4, 6, 7, 11, 12 and 13 rendered in run 1, and read p. 14 (references) on its image.
 
 Not verified:
 
-- That the author copy equals the printed journal text. The printed copy is behind the
-  publisher's login. Page numbers here are those of the author copy.
+- That the author copy equals the printed journal text. The printed PDF was not
+  opened; the audit reports it closed. Page numbers here are those of the author copy.
+- The publisher's landing page: not opened in either run (Section 0). The audit's report
+  of its content is not verified by me.
+- That the Crossref reference deposit reproduces the printed reference list.
 - The conference version: not opened; no open copy found. Its title in print is not
   verified.
 - Errata: only the Crossref metadata was checked.
-- Every cited theorem (2.2, 2.3, 2.6, 3.6, 4.2, 4.3, 6.2, 6.3, 8.4) as KRW state it;
-  none was checked against its source.
+- Every cited statement (Proposition 2.1; Theorems 2.2, 2.3, 2.6, 3.6, 4.2, 4.3, 6.2,
+  6.3, 8.4) as KRW state it; none was checked against its source.
 - The circuit convention behind $d(f)$; the paper states none.
 - The $\mathsf{NC}^2$ upper bounds; the paper asserts them without construction.
 - All scout's remarks.
