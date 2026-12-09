@@ -950,43 +950,51 @@ determined here.
 
 ## 9. Status, and what an audit must check first
 
+Table updated in run 2. "Run 2" marks a statement that run 2 added or changed.
+
 | Statement | Status | Evidence |
 | --- | --- | --- |
 | Definition 1.1, Lemma O0 | derived | Section 1.1 |
 | Lemma O2 | derived | Section 1.2 |
 | Lemma O1 | derived | Section 2 |
-| Lemma O3 | derived; (c) and (b) on the range computed | Section 2; `checks/K-05_oracle_depth.py`, `.log` |
+| Lemma O3 | derived; (c) and (b) on the range computed | Section 2; `checks/K-05_oracle_depth.py`, `.log` (counts corrected in run 2) |
 | Lemma O4 | derived | Section 2 |
 | Lemma N | derived; small cases computed | Section 3; `checks/K-05_constructions.py`, `.log` (A) |
 | Proposition E | derived | Section 3 |
-| Remark 1 of Section 3 ($H'$ version) | derived, not written out | Section 3 |
-| Definition R, Lemma M, Corollary M | derived | Section 4.1 |
+| Remark 1 of Section 3 ($H'$ version), run 2: argument written out | derived | Section 3 |
+| Definition R, Lemma M, Corollary M of run 1 | **withdrawn** (degenerate; first audit, M1) | Section 4.1 |
+| Definition R (run 2), Lemma R0 (run 2), Lemma M (run 2), Corollary M (run 2) | derived; arithmetic steps of R0 and Cor. M (b) computed on a range; the P2 count of "What Corollary M does not say" computed | Section 4.1; `checks/K-05_constructions.py` (C4, C5); `checks/K-05_oracle_depth.py` (5) |
 | Table 4.2 | statements of the sheets (sourced); last column my comparison (derived) | M-06, K-05-PA |
 | Lemma D, Lemma P, Lemma F | derived; Lemma P's circuit computed | Section 5.2; `checks/K-05_constructions.py` (B) |
-| Lemma C, Corollary C | derived, resting on Ta-1 (sourced) for the constant $c_1$ | Section 5.3 |
-| Verdict on the scout's remark (row B5) | derived | Section 5.4 |
-| Section 6, verdicts on N9 | derived (sentences 2 to 4 restate K-03a, sourced) | Section 6 |
-| Lemma T, Lemma T2, Atom$(t)$ as stated | derived | Section 7 |
+| Lemma C, Corollary C | derived; the first display of Lemma C and Cor. C (a), (b) on the **Ta-1 reading** (a reading of a sourced statement; run 2 marks it); the upper bounds of Lemma C and Cor. C (c) without it | Section 5.3 |
+| Verdict on the scout's remark (row B5) | derived; precision (2) on the Ta-1 reading | Section 5.4 |
+| Section 6, verdicts on N9; corrected form of sentence 5 (run 2) | derived (sentences 2 to 4 restate K-03a, sourced); sentence 5 case (ii) on the Ta-1 reading; its arithmetic facts computed on a range | Section 6; `checks/K-05_constructions.py` (C1 to C3) |
+| Lemma T, Lemma T$'$ (run 2), Lemma T2, Atom$(t)$ as stated | derived | Section 7 |
 | Lemma A | derived from sourced statements; one definition without source | Section 8 |
 
-**An audit should check first:**
-1. Lemma C and Corollary C: the reading of Ta-1 as giving a universal $c_1$ for all
-   $r,h,m$ (K-03a row Ta-1: "none on $h,r,m$"; "some universal constant $C$"). Section 6,
-   sentence 5 rests on it.
-2. Proposition E with Lemma N: the restriction in Lemma N, and that $O(\rho)$ needs
-   "depends on all variables" for (b).
-3. Lemma O2 (a) for real $w\ge\log m$, and Lemma O1 (b) (dependence of $h^{\diamond k}$ on
-   all $m^k$ variables).
-4. Corollary M: that Definition R is a fair formalization of N8's "stays valid when ...
-   gates are added", and that the limitation is for the route, not for $D(T_N)$.
-5. Lemma A: the use of HLS Cor. 4 with equal $g_i$; LLS Lemma 14's direction; the
-   definition of $C_b$.
-6. Lemma T2's counting, taken from the proof of K-04 Lemma 6b.
-7. The verdicts of Section 6 against K-03a 5.3 and K-05-PA Table B.
+**An audit should check first** (run 2):
+1. Definition R (run 2): that it ties the gate fan-in and the charge to the input length
+   as N8 and Def. 11 (M-06 1.1) do; the degenerate cases (i) to (iii); Lemma R0's count,
+   in particular the leaf bound $2^{\beta d}$ and the label count.
+2. Corollary M (run 2): that $k=\lceil m/\log m\rceil$ is in $K(m)$ in N8's case, and that
+   "What Corollary M does not say" claims no more than is shown.
+3. Section 6, sentence 5: the three cases of the corrected form; that every statement of
+   the note agrees with them (the check at the end of sentence 5); the FMT-1 comparison
+   in case (iii), with its reading of the $O$-notation.
+4. Lemma T$'$: that the proof of "$\ge D(h)$" in Lemma T uses neither $m'=m$ nor that
+   $h$ is non-constant.
+5. Remark 1 of Section 3, now written out: the restriction (N$'$) with a different
+   relevant set per level.
+6. The marks of the Ta-1 reading, and the list of what stands without it (Section 5.3).
 
 **Not verified here.** Every statement of a source is taken from a sheet; I opened no
-source. The constant $c_1$ of Ta-1 is not stated in the source. Remark 1 of Section 3 is
-not written out. The HLS 2007 p. 2 bound $\mathrm{ADV}\le\sqrt{C_0C_1}$ is a cited
-statement, read by the scout on the text layer. The floating-point step of
-`checks/K-05_oracle_depth.py` (the last inequality of Lemma O3 b) is checked with a
-margin, not in exact arithmetic; the inequality itself is proved in the text.
+source. The constant $c_1$ is a reading of Ta-1 (Section 5.3), supported by the first
+audit's reading of Tal's page images, not stated in the source. The HLS 2007 p. 2 bound
+$\mathrm{ADV}\le\sqrt{C_0C_1}$ is a cited statement, read by the scout on the text layer.
+In Section 6, sentence 5 (iii): the reading that the $O(m^4)$ of FMT-1 is at least 1
+and its exponent at least 1; MS-1 is not used, and the two steps that would connect it
+to depth are not taken. The floating-point step of `checks/K-05_oracle_depth.py` (the
+last inequality of Lemma O3 b) is checked with a margin, not in exact arithmetic; the
+inequality itself is argued in the text. Part C of `checks/K-05_constructions.py` checks
+on finite ranges, in floating point except C5's first test; the facts are argued in the
+text for all values.
