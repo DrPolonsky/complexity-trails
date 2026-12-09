@@ -25,7 +25,7 @@ the abstract says that the full text qualifies.
 | ID | Issue | The hand-in must contain | Needs | Status |
 | --- | --- | --- | --- | --- |
 | M-01 | Scout. Read Allender, Koucký 2010 in full (journal) | Statement sheet: the self-reducibility property; the main theorem with size measure, depth blow-up, uniformity; the corollary for formula evaluation; what is said on natural proofs; versions compared | | audited-fail on the first audit (run 182; defects in `2026-12-08-M-01-auditor-1.md`); second scout run running (run 184) |
-| M-02 | Scout. Read Chen, Tell 2019 in full | Statement sheet: both bootstrapping theorems with constants and functions; the bound of Impagliazzo, Paturi, Saks 1997 read in its source | | audited-fail on the first audit (run 183; defects in `2026-12-08-M-02-auditor-1.md`); second scout run running (run 185) |
+| M-02 | Scout. Read Chen, Tell 2019 in full | Statement sheet: both bootstrapping theorems with constants and functions; the bound of Impagliazzo, Paturi, Saks 1997 read in its source | | second scout run handed in (run 185); second audit, a diff read, running (run 188) |
 | M-03 | Scout. Read Lipton, Williams 2013 in full (journal) | Statement sheet: the self-reduction of circuit evaluation with size, depth and advice; the amplification theorem; where the depth stays nearly linear; versions compared | | audited-fail on the first audit (run 180; defects in `2026-12-08-M-03-auditor-1.md`); second scout run running (run 186) |
 | M-04 | Scout. Magnification sheet I: Oliveira, Santhanam 2018; Oliveira, Pich, Santhanam 2021 | One row per theorem: problem, model, basis, measure, threshold, conclusion, the best bound in that model as the paper reports it | | open |
 | M-05 | Scout. Magnification sheet II: McKay, Murray, Williams 2019; Chen, Jin, Williams 2019 and 2020 | As M-04 | | open |
@@ -196,6 +196,7 @@ starts fresh and the usage watch is the limit that binds. Up to 4 agents at once
 | 182 | M-01 | auditor, first | `2026-12-08-M-01-auditor-1.md` | fail, 18:25: one major defect (the sheet names the proof system $S^1_2$ where the source, p. 32, has $S^2_2$; the page was read from extracted text), nine minor. Definitions 3.1 and 3.2, Theorem 4.2, Corollaries 4.3 and 4.4, Proposition 3.9, the encoding, the pages and the seed verdicts are confirmed, by the auditor |
 | 183 | M-02 | auditor, first | `2026-12-08-M-02-auditor-1.md` | fail, 18:24: two major defects (A1: a difference between the two versions of Impagliazzo, Paturi, Saks is reported wrongly, and the real one is missing; A2: Chen, Tell read at the depth "sections" where the issue asks for the full text), eight minor. The theorem statements, constants, quantifier order and pages of Sections 1, 2 and 4 of the sheet are confirmed, by the auditor |
 | 184 | M-01 | scout, second run (the defects of run 182) | `2026-12-08-M-01-scout-2.md` | running |
-| 185 | M-02 | scout, second run (the defects of run 183) | `2026-12-08-M-02-scout-2.md` | running |
+| 185 | M-02 | scout, second run (the defects of run 183) | `2026-12-08-M-02-scout-2.md` | handed in, 19:23: all ten defects taken up, none disputed; Chen, Tell now read in full in the report version; three inferences of the scout moved out of the sheet into proposed follow-ups. Not audited yet |
 | 186 | M-03 | scout, second run (the defects of run 180) | `2026-12-08-M-03-scout-2.md` | running |
 | 187 | K-02 | scout, second run (the defects of run 181) | `2026-12-08-K-02-scout-2.md` | running |
+| 188 | M-02 | auditor, second (the diff) | `2026-12-08-M-02-auditor-2.md` | running |
