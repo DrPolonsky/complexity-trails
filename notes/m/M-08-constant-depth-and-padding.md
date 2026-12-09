@@ -189,7 +189,7 @@ Remarks.
 **Corollary A1.** Let $n\ge2$, $c>0$ real, $r\ge1$ integer. Let $C$ be a model-F'
 circuit on $n$ variables of depth $1\le D\le c\log n$.
 (i) At most $2^D-1\le n^c-1$ gates of $C$ reach the output.
-(ii) $f$ has a model-U circuit of depth at most $r+1$, with output of either type, and
+(ii) The function of $C$ has a model-U circuit of depth at most $r+1$, with output of either type, and
 at most
 $$\big((r-1)(n^c-1)+1\big)\,2^{2^{\lceil D/r\rceil}}+1\;\le\;(rn^c+1)\,2^{2n^{c/r}}$$
 gates. If $r\lceil D/r\rceil\le c\log n$ (for instance $D=c\log n$ and $r\mid D$), the
@@ -219,14 +219,14 @@ audited; I did not reread it.
 
 | Source, place (scout's note) | Printed form | Relation to Theorem A and Corollary A1 |
 | --- | --- | --- |
-| IMP11 arXiv v1 p. 15, unnumbered, "folklore" (§2.3; sourced) | $\mathsf{NC}^1$ circuit to depth $d$, size $2^{n^{O(1/(d-1))}}$; $d-1$ groups of $D/(d-1)$ layers, each replaced by depth-two circuits of size $\mathrm{poly}(n)2^{2^{D/(d-1)}}$, alternating, merged | The same construction, $d=r+1$. Corollary A1 gives the constants: $c$ in the exponent of $n$, factor 2 from the ceiling, polynomial $rn^c+1$. It implies the printed form: $(rn^c+1)2^{2n^{c/r}}\le2^{n^{c'/r}}$ for every $c'>c$ and all large $n$. The printed block size omits the ceiling of $D/(d-1)$ |
+| IMP11 arXiv v1 p. 15, unnumbered, "folklore" (§2.3; sourced) | $\mathsf{NC}^1$ circuit to depth $d$, size $2^{n^{O(1/(d-1))}}$; $d-1$ groups of $D/(d-1)$ layers, each replaced by depth-two circuits of size $\mathrm{poly}(n)2^{2^{D/(d-1)}}$, alternating, merged | The same construction, $d=r+1$. Corollary A1 gives the constants: $c$ in the exponent of $n$, factor 2 from the ceiling, polynomial $rn^c+1$. It implies the printed form: $(rn^c+1)2^{2n^{c/r}}\le2^{n^{c'/r}}$ for every $c'>c$ and all large $n$. The printed block size is written as if $(d-1)\mid D$; the ceiling costs the factor 2 |
 | OS18 Lemma 14, ECCC p. 13, "Folklore" (§2.1; sourced) | fan-in 2, depth $O(\log n)$, $d\ge2$: depth $d$, size $2^{n^{O(1/(d-1))}}$, gates | As for IMP11; $d\ge2$ is $r\ge1$. Corollary A1 says how the constant in $O(1/(d-1))$ depends on the constant of $O(\log n)$: any $c'>c$, for large $n$ |
 | LSTU26 p. 3 (§2.5; unrefereed; no proof printed) | depth $c\log n$ to depth $d$, size $2^{n^{c/(d-1)}}$ | Corollary A1 gives $(rn^c+1)2^{n^{c/r}}$ when $r\lceil D/r\rceil\le c\log n$, and $(rn^c+1)2^{2n^{c/r}}$ in general. The printed form, without the polynomial factor and without the factor 2, does not follow from Theorem A. Whether it holds as printed: not determined here. With any $c'>c$ in place of $c$ it holds for large $n$ |
 | Te20 Theorem 4 p. 4 (§2.4; exposition, unrefereed) | via Barrington: depth $d\ge3$, size $2^{O(2^{2d_0/(d-1)})}$ for depth $d_0$ | With $d_0=c\log n$: $2^{O(n^{2c/(d-1)})}$ (scout's arithmetic; I agree). Theorem A gives the exponent $2^{\lceil d_0/(d-1)\rceil}\le2n^{c/(d-1)}$, for every $d\ge2$. For Te20 Theorem 2 ($d\ge6$, lower bounds $2^{\Omega(n^{4/(d-1)})}$ against depth $2\log n$): by Corollary A1 with $c=2$, any $d\ge2$ and $s_d(f_n)>((d-1)n^2+1)2^{2n^{2/(d-1)}}$ already rule out depth $2\log n$ at that $n$ |
 | FPS p. A:5 (§2.4c; sourced; no proof printed) | polynomial-size formulas to depth $d$, size $\exp(n^{O(1/d)})$ | Theorem A covers formulas of depth $O(\log n)$. That polynomial-size formulas have depth $O(\log n)$ is not in the files I may use: to be sourced, not used |
 | AHM08 Lemma 8.1, GW13 Theorem A.1 (unrefereed), Vi09 p. 6 (§§2.2, 2.4a, 2.4b) | $\mathsf{NL}$ to depth $d$, size $2^{n^\varepsilon}$ or $\exp(n^{c/d})$ | Other hypothesis ($\mathsf{NL}$, not depth $c\log n$). Not comparable to Theorem A without an inclusion that I do not use |
 | Vio19 slide 23 (§2.5a; slides, not a paper) | "Folklore: $NC^1$ has circuits of size $2^{n^{O(\frac1d)}}$" | Consistent with Corollary A1 |
-| GKW Theorem 2.1, Valiant (§2.6) | linear size, depth $c\log n$ to depth 3 | Another statement (linear size, depth 3, $2^{\Theta(n/\log\log n)}$); not compared |
+| GKW Theorem 2.1, Valiant (§2.6) | linear size, depth $c\log n$ to depth 3 | Another statement (linear size, depth 3, top fan-in as the scout's note records it); not compared |
 
 The seed's form, "for every $r$, depth $r+1$, $2^{O(n^{c/r})}$ times a polynomial", in
 those words: the scout's note records no source that prints it (§5): no source found
@@ -389,9 +389,11 @@ What follows for $\varepsilon_d$ in the seed's form $\exp(n^{\varepsilon_d})$
    below $\exp(n^{1/(d-1)})$ for large $m$, since $1-\ln2>0$. So
    $s_d(\mathrm{PAR}_n)<\exp(n^{1/(d-1)})$ for infinitely many $n$. (This agrees with the
    printed upper bounds above.)
-3. The 2026 bounds (unrefereed) give exactly $\varepsilon_d=1/(d-1)$ for $d\ge3$:
-   $a_d(n\log n)^{1/(d-1)}\ge n^{1/(d-1)}$ once $(\log n)^{1/(d-1)}\ge1/a_d$. They give no
-   $\varepsilon_d>1/(d-1)$.
+3. The 2026 bounds (unrefereed) give exactly $\varepsilon_d=1/(d-1)$ for $d\ge3$: a bound
+   $2^{a_d(n\log n)^{1/(d-1)}}=\exp\big(a_d\ln2\,(n\log n)^{1/(d-1)}\big)$, $a_d>0$, is at
+   least $\exp(n^{1/(d-1)})$ once $(\log n)^{1/(d-1)}\ge1/(a_d\ln2)$. They give no
+   $\varepsilon_d>1/(d-1)$, since $n^{\varepsilon}$ outgrows $(n\log n)^{1/(d-1)}$ for
+   $\varepsilon>1/(d-1)$.
 4. So $(d-1)\varepsilon_d<1$ (refereed: Hå86), or $=1$ (unrefereed, $d\ge3$), and
    $d\varepsilon_d\to1$ along the best values. The seed's "$d\varepsilon_d\to1$" stands.
    Its "$\varepsilon_d=1/(d-1)$ (Håstad 1986)" needs the correction of item 1: Håstad's
