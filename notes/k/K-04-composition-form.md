@@ -340,7 +340,8 @@ $k>\frac{L-1}{\log m}-1\ge\frac{L-1}{\log L}-1$; then $L-1>\ell-2$, $\log L\le\l
 $m=L-\Lambda>(\ell-1)-(\log L+1)\ge\ell-\lambda-2$. $\square$
 
 *Computed.* `checks/K-04_parameters.py` (version 2, run 221) checks every inequality of
-Lemma P1 (items 1 to 6, both inequalities of item 3) for all $16\le N\le2^{18}$, every
+Lemma P1 (items 1 to 6, both inequalities of item 3, and their composite
+$4(k2^m+m^k)\le3N$ in exact integers) for all $16\le N\le2^{18}$, every
 inequality of Lemma P2 (items 1 to 4, both inequalities of items 3 and 4, and the
 natural-number forms below) for all $128\le N\le2^{18}$, and both for
 $N=2^j-1,2^j,2^j+1$ ($8\le j\le1200$) and 3000 random $N$ of up to 1200 bits. Real
@@ -358,10 +359,12 @@ version 1, a draft at a fixed 80 digits stopped at $N=2^{256}-1$, where $\ell-\l
 lies within about $10^{-77}$ of 248.)
 
 **Which items are statements about natural numbers.** P1: $m$ and $k$ are defined with
-real logarithms and floors. Once $m,k$ are given, item 1 and the second inequality of
-item 3 ($k2^m+m^k\le\frac34N$) are statements about natural numbers; items 2, 4, 5, 6
-and the first inequality of item 3 use the real numbers $\ell,\lambda$, and item 6
-also $\log m$. P2: $L,\Lambda,m,k$ are defined in natural numbers (`Nat.log 2`,
+real logarithms and floors. Once $m,k$ are given, item 1 and the composite of item 3,
+$k2^m+m^k\le\frac34N$ (that is, $4(k2^m+m^k)\le3N$; a consequence of the two
+inequalities of item 3), are statements about natural numbers. Items 2, 4, 5, 6 and
+both inequalities of item 3 ($k2^m+m^k\le N/\lambda+N/\ell$ and
+$N/\lambda+N/\ell\le\frac34N$) use the real numbers $\ell,\lambda$, and item 6 also
+$\log m$. P2: $L,\Lambda,m,k$ are defined in natural numbers (`Nat.log 2`,
 `Nat.clog 2`, a maximum). Items 1 and 2 are statements about natural numbers. In item
 3 the first inequality, $k\log m>L-1-\log L$, is equivalent to the natural-number
 statement $m^kL>2^{L-1}$; the second inequality uses $\ell,\lambda$. In item 4 the
@@ -456,13 +459,24 @@ unconditional; "passes the record" compares a conditional bound with a proved on
 
 **Which statement.** N5 writes the conjecture as "$D(f\diamond g)\approx D(f)+D(g)$ for
 all $f,g$". The audited K-02 sheet (Section 2 and Section 6, N5 sentence 1) records that
-the 1995 paper states no conjecture in this form and leaves "close" unmeasured; the
-nearest are form G (p. 2), the belief B (pp. 6, 11), and the hypotheses C and D of
-Theorems 5.1 and 5.2. The scout's note (passed its third audit) records later papers that state
-$D(f\diamond g)\approx D(f)+D(g)$ with "$\approx$" left vague (Meir 2020, Conj. 1.1;
-Gavinsky and others 2017, Conj. 1.3 and footnote 3). So "the full conjecture" has no
-exact statement, and claim 6 is not a mathematical statement as written. What remains
-is the following.
+the 1995 paper states no conjecture in this form. In K-02's words (Section 6): the
+sentence of the paper closest to the seed is the key observation G (p. 2), in terms of
+depth, with no quantifier over the functions and no measure of "close". What else it
+states: Open Question 4.1 (p. 6); the belief B that $C(R_{f\diamond g})$ is related to,
+or close to, $C(R_f)+C(R_g)$ (pp. 6, 11); and the hypotheses C and D of Theorems 5.1
+and 5.2, which fix the error term. The scout's note (passed its third audit) records
+later papers that state $D(f\diamond g)\approx D(f)+D(g)$ with "$\approx$" left vague
+(Meir 2020, Conj. 1.1; Gavinsky and others 2017, Conj. 1.3 and footnote 3); Meir 2025
+(p. 3) and de Rezende and others (p. 4) say that it is left vague on purpose (the
+note's Sections 2.1, 2.3, 2.6, 2.7). The same note records one exact variant under
+the name "KRW Conjecture": Cook, Mertz, Conj. 6.1 (cm25, p. 16; the note's Section
+2.12): for large enough $n_1,n_2$, every outer $g_1$ and at least a $2/3$ fraction of
+inner $g_2$, $\mathrm{depth}(g_1\circ g_2)\ge\mathrm{depth}(g_1)+\mathrm{depth}(g_2)
+-O(1)$. So, in the sources read here (K-02 and the scout's note), "the full
+conjecture" has no single exact statement: the 1995 paper states none, and the later
+papers leave "$\approx$" vague or fix one variant (this last clause is my reading).
+Claim 6 is therefore not a mathematical statement as written. What remains is the
+following.
 
 **Lemma 6.** For every $m\ge1$:
 
