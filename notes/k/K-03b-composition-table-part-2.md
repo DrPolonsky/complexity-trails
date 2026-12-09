@@ -1,8 +1,10 @@
 # K-03b. The composition table, part 2
 
-Scout run 1 of 8 Dec 2026; revised in scout run 2 of the same day, after the first
-audit (`ledger/2026-12-08-K-03b-auditor-1.md`). The changes are listed in
-`ledger/2026-12-08-K-03b-scout-2.md`. Status claimed: sourced, at the read depth given
+Scout run 1 of 8 Dec 2026; revised in scout run 2 (8 to 9 Dec 2026), after the first
+audit (`ledger/2026-12-08-K-03b-auditor-1.md`), with the changes listed in
+`ledger/2026-12-09-K-03b-scout-2.md`; revised in scout run 3 (9 Dec 2026), after the
+second audit (`ledger/2026-12-09-K-03b-auditor-2.md`), with the changes listed in
+`ledger/2026-12-09-K-03b-scout-3.md`. Status claimed: sourced, at the read depth given
 per paper in Section 7. Everything marked "scout's remark" or "scout's reading" is my
 own and is unaudited. No proofs. The sources of the first half (Håstad, Tal, Dinur and
 Meir, Gavinsky and others, Edmonds and others, Koroth and Meir) are not read here; they
@@ -43,7 +45,7 @@ otherwise. A difference is reported only where it was seen in both files.
 | --- | --- | --- | --- | --- | --- |
 | arXiv v1 | arXiv 2007.02740v1 | 6 Jul 2020 (listing); title page "July 7, 2020"; 57 pp. | | yes | **yes: statements compared (run 2)** |
 | arXiv v2 | arXiv 2007.02740v2 | 27 Jan 2021 (listing); title page "January 29, 2021"; 57 pp. | | yes | **yes: statements compared (run 2)** |
-| ECCC TR20-099 and revision 1 | | 6 Jul 2020; 27 Jan 2021 (K-04-prior-art; not re-queried) | | yes | no |
+| ECCC TR20-099 and revision 1 | | ECCC record (fetched in run 3): report 6 Jul 2020 14:01, publication 14:22; revision 1 accepted 27 Jan 2021 22:06, note "Many minor fixes."; 57 pp. each | | yes (held, `222f0a18`, `2491616f`) | **yes: row statements compared (run 3)** |
 | Conference | doi 10.1109/FOCS46700.2020.00013 | Crossref: "KRW Composition Theorems via Lifting", Susanna F. de Rezende, Or Meir, Jakob Nordstrom, Toniann Pitassi, Robert Robere; 2020 IEEE 61st FOCS, pp. 43 to 49, Nov 2020. Matches | | not found | no |
 | Journal | doi 10.1007/s00037-024-00250-7 | Crossref: "KRW Composition Theorems via Lifting", same five authors (Crossref splits the first name as given "Susanna F. de", family "Rezende"); computational complexity 33, issue 1, article 4; online 29 Apr 2024; print Jun 2024. Matches | CreationDate 2024-04-29, ModDate 2024-06-29 | **yes**: the typeset journal text on NSF PAR, `https://par.nsf.gov/servlets/purl/10596072` (97 pp.; title page "comput. complex. (2024) 33:4", "published online April 29, 2024") | **yes: read** |
 | arXiv v3 | arXiv 2007.02740v3 | 7 May 2025 (stamp on p. 1); title page "May 8, 2025"; 58 pp. | CreationDate 2025-05-07 | yes (held) | **yes: statements compared** |
@@ -53,20 +55,30 @@ The earlier run's finding that the journal text has an open copy is right. The h
 file (SHA-256 prefix `d4148734`) carries the journal's running heads ("Page $k$ of
 97") and the publisher's notes (pp. 1, 91). Journal page $k$ is PDF page $k$.
 
-Version read: the journal text, the version of record. arXiv v3 is later by date and
-is an author version in another layout.
+Version read: the journal text, the version of record; the row pages are its pages.
+arXiv v3 is later by date (7 May 2025) and is the latest version with an open copy; it
+is an author version in another layout. In run 3 the statement of every row was read
+in v3 as well, on page images at 100 dpi (pp. 20, 21, 23, 24, 26, 32, 33, 34, 41, 49,
+51, 53, 54): Thms 3.1, 3.2, Remark 3.3, Def. 3.4, Prop. 3.5, Def. 3.6, Thm 3.7, Cor.
+3.10, Def. 3.12, Lemma 3.14, Prop. 3.19, Thm 4.1, Def. 4.2, Thm 5.1 (p. 41, and as
+restated on p. 32 with $d=4$), Thms 6.7, 6.10, 6.13, 6.14. Each has the hypotheses,
+quantifiers and bounds of the journal statement that the row gives, under the numbers
+mapped below.
 
 Comparison of the row statements (text layers):
 
 - **arXiv v3 against the journal**: Thms 3.1, 3.2, 4.1, 5.1, 6.7, 6.10, 6.13, Prop. 3.5
   and the structure theorem have the same wording and bounds. The numbering differs:
-  introduction (arXiv v3: Conj. 1.1, Thm 1.2, Conj. 1.4, Thm 1.5; journal: Conj. 1.2,
-  Thm 1.4, Conj. 1.7, Thm 1.9); Sect. 3 (arXiv v3 Thm 3.7, Lemma 3.9, Cor. 3.10, Lemma
+  introduction (arXiv v3: Conj. 1.1, Thm 1.2, Def. 1.3, Conj. 1.4, Thm 1.5, Thm 1.6;
+  journal: Conj. 1.2, Thm 1.4, Def. 1.6, Conj. 1.7, Thm 1.9, Thm 1.10); Sect. 3 (arXiv v3 Thm 3.7, Lemma 3.9, Cor. 3.10, Lemma
   3.11, Lemmas 3.13, 3.14, Props. 3.15, 3.16, 3.19; journal Thm 3.8, Lemma 3.11, Cor.
   3.12, Lemma 3.13, Lemmas 3.16, 3.17, Props. 3.18, 3.21, 3.26); Sect. 4 (arXiv v3 Props.
   4.3 to 4.6; journal 4.4 to 4.6, 4.9); Sect. 6 (arXiv v3 Thm 6.14; journal Thm 6.15).
-  Definition numbers in arXiv v3 were not listed; whether Defs. 3.7 and 4.3 have other
-  numbers there: not determined.
+  Definitions that the rows use (run 3, text layer of v3): journal Def. 3.4 is v3 Def.
+  3.4 (p. 21); journal Def. 3.7 (live transcript) is v3 Def. 3.6 (p. 23); journal Def.
+  3.15 (collection, hard collection) is v3 Def. 3.12 (p. 26); journal Def. 4.3 is v3
+  Def. 4.2 (p. 34); journal Def. 1.6 is v3 Def. 1.3 (p. 8); Defs. 2.7, 2.15, 2.16 have
+  the same numbers (pp. 13, 14).
 - **arXiv v1 and v2 against the journal**: Thms 3.1, 3.2, Prop. 3.5 and the structure
   theorem (v1, v2: Thm 3.7) read the same; Cor. 3.10, Lemma 3.14 and Prop. 3.20 (v1)
   read as journal Cor. 3.12, Lemma 3.17, Prop. 3.26. Differences seen in both files:
@@ -85,15 +97,29 @@ Comparison of the row statements (text layers):
     $\Omega(k)$. Journal Thm 6.10: there is $\varepsilon>0$, $k\le2^{\varepsilon\sqrt{\log n}}$,
     bounds $\Omega(k)$.
   - Gen, semi-monotone (v1 Thm A.14): "for almost all $n$"; v2 Thm A.14 and journal Thm
-    6.15: "every sufficiently large $n$". v1 Thm A.13: not compared.
-  - Other differences: not determined. ECCC and FOCS texts: not opened.
+    6.15: "every sufficiently large $n$".
+  - Gen, monotone (v1 Thm A.13, p. 53, page image, run 3): "There exists $\varepsilon>0$
+    such that the following holds. For every non-constant monotone function $f$ ... it
+    holds that for almost all $n\in\mathbb N$", with the bound
+    $\log L(mKW_f\diamond mKW_{\mathrm{Gen}_n})=\log L(mKW_f)+\Omega(n^\varepsilon)$. v2
+    Thm A.13 (p. 53, text) and journal Thm 6.13: "There exists $\varepsilon>0$ such
+    that, for every non-constant monotone function $f$ ... and every sufficiently large
+    $n$"; the same bound.
+  - Other differences: not determined. FOCS text: not opened.
+- **ECCC TR20-099 against arXiv v1 and v2** (run 3, text layers, statement by
+  statement: Thms 3.1, 3.2, 3.7, 4.1, 5.1, A.7, A.10, A.13, A.14, Prop. 3.5, Cor. 3.10,
+  Lemma 3.14). The report reads as arXiv v1, with $q$-CNF and $-\log q$ in Thm 4.1 and
+  "for almost all $n$" in Thms A.7, A.13, A.14. Revision 1 reads as arXiv v2. Seen
+  differences are of encoding only ($\diamond$ dropped, $\circledast$ and $\ell$ replaced
+  by other characters in the ECCC text layers); every statement whose character count
+  differed by more than three was read. Other differences: not determined.
 
 ### 0.2 Meir 2025 (Me)
 
 | Version | Identifier | Date | File metadata | Open copy | Opened |
 | --- | --- | --- | --- | --- | --- |
 | arXiv v1 to v4 | arXiv 2306.00615v1 to v4 | 1 Jun, 27 Jun, 11 Jul, 27 Jul 2023 (K-04-prior-art); title pages "June 2, 2023", "June 28, 2023", "July 13, 2023", "July 28, 2023"; 48, 49, 49, 48 pp. | | yes | **yes: statements compared (run 2)** |
-| ECCC TR23-078, report and revisions 1 to 5 | | 30 May 2023 to 12 Feb 2025 (same record) | | yes | no |
+| ECCC TR23-078, report and revisions 1 to 5 | | ECCC record (fetched in run 3): report 30 May 2023; rev. 1 27 Jun 2023, "Minor corrections."; rev. 2 11 Jul 2023, "Minor fixes, and added credit to [ILO20] for introducing the graph equality problem."; rev. 3 27 Jul 2023, "Simplified the lower bound on the co-non-deterministic complexity of graph equality, gave credit to de Wolf for the introduction of this problem, and added a few acknowledgements."; rev. 4 11 Feb 2025, "Added a comparison between the techniques of this paper and previous papers, and fixed several typos."; rev. 5 12 Feb 2025, "Added acknowledgement to Lê Minh Quý."; 49, 49, 49, 48, 52, 52 pp. | | yes (held) | **yes: row statements compared (run 3)** |
 | Conference | doi 10.1109/FOCS57990.2023.00064 (K-04-prior-art, Crossref title search; not re-resolved here) | FOCS 2023. v5 footnote, p. 1: "A preliminary version of this work appeared in FOCS 2023" | | not found | no |
 | arXiv v5 | arXiv 2306.00615v5 | 12 Feb 2025 (stamp, p. 1); title page "February 13, 2025" | CreationDate 2025-02-12 | yes (held, `821ab345`) | **yes: read** |
 | Journal | doi 10.1137/23M158615X | Crossref: "Toward Better Depth Lower Bounds: A KRW-like Theorem For Strong Composition", Or Meir; SIAM J. Comput. 54(5), pp. 1193 to 1240; online 5 Sep 2025; print 31 Oct 2025. Matches | | **not found** (one web search; it returned the arXiv and ECCC records, a repository listing and no open copy) | no |
@@ -110,45 +136,130 @@ in v1 to v4 and $\omega(\mathcal G_{\pi_1})$ in v5 (remark after Lemma 4.2); pag
 numbers differ (Thm 3.9 on p. 22 in v1 to v4, p. 26 in v5). Other differences: not
 determined.
 
+ECCC TR23-078 against arXiv (run 3, text layers): Thms 1.6, 3.1, 3.9, Lemmas 3.3, 4.2,
+4.4, Props. 4.10, 7.1 were compared in the report and revisions 1 to 5 with the arXiv
+version of the same date (report with v1, revisions 1, 2, 3 with v2, v3, v4, revisions
+4 and 5 with v5). Each was cut at its last formula and compared as a multiset of
+characters; every larger count was read. The seen differences are of encoding only
+(subscripts moved, "$\ne$" encoded differently, a dropped ligature). One wording
+difference was seen, between arXiv versions: v1 Lemmas 4.2, 4.4 say "as in 4.1", "as in
+4.3", where the later versions say "as in Definition 4.1", "4.3". Revision 4 has no arXiv
+counterpart; its statements read as v5's. Definitions were not compared. Other
+differences: not determined.
+
 ### 0.3 Mihajlin, Smal (MS)
 
 | Version | Identifier | Date | File metadata | Open copy | Opened |
 | --- | --- | --- | --- | --- | --- |
-| ECCC TR20-116, report | | 1 Aug 2020 (K-04-prior-art); title page "August 1, 2020"; 20 pp. | | yes | **yes: statements compared (run 2)** |
-| ECCC TR20-116, revision 1 | | 25 Nov 2020; title page "November 25, 2020"; 21 pp. | | yes | **yes: statements compared (run 2)** |
-| ECCC TR20-116, revision 2 | | 19 May 2021 (title page) | CreationDate 2021-05-19 | yes (held, `c36add40`) | yes: statements compared |
+| ECCC TR20-116, report | | ECCC record: 1 Aug 2020 01:05, publication 2 Aug 2020 09:10; title page "August 1, 2020"; 20 pp. | | yes (held, `1e4ae08b`) | **yes: statements compared on page images (run 3)** |
+| ECCC TR20-116, revision 1 | | ECCC record: accepted 25 Nov 2020 12:46; note "Multiple typos fixed."; title page "November 25, 2020"; 21 pp. | | yes (held, `8c67b7b8`) | **yes: statements compared on page images (run 3)** |
+| ECCC TR20-116, revision 2 | | ECCC record: accepted 19 May 2021 06:55; note "Fix in the proof of the main theorem + lots of minor improvements"; title page 19 May 2021; 26 pp. | CreationDate 2021-05-19 | yes (held, `c36add40`) | yes: statements compared |
 | Conference | doi 10.4230/LIPIcs.CCC.2021.38 | **Resolved here.** Not in Crossref ("Resource not found"); registered at DataCite. DataCite: "Toward Better Depth Lower Bounds: The XOR-KRW Conjecture", Ivan Mihajlin, Alexander Smal; Schloss Dagstuhl; issued 2021; available 8 Jul 2021; `IsVersionOf` `https://eccc.weizmann.ac.il/report/2020/116/`. The doi.org handle points to the DROPS page. Matches | XMP CreateDate 2021-06-29 | yes (held, `128c9efb`) | **yes: read** |
 
 The seed's note in Appendix D ("the registry returned no title") is explained: the DOI
-is a DataCite DOI, and Crossref does not hold it. Version read: LIPIcs, CCC 2021, pp.
-38:1 to 38:24, the latest open version. Its p. 38:1 names ECCC TR20-116 as the full
-version.
+is a DataCite DOI, and Crossref does not hold it. Its p. 38:1 names ECCC TR20-116 as
+the full version.
 
-Comparison of the row statements (text layers):
+**Other versions** (run 3). One web search under "Mihajlin Smal XOR-KRW conjecture arXiv
+OR journal" returned the CCC (DROPS) pages, the ECCC record and its downloads, and no
+arXiv or journal version. dblp refused automated access and was not read. Also held in
+`sources/pdf/`: talk slides "The KRW conjecture", Ivan Mihajlin, May 28, 2021, 36 pp.
+They are not a version of the paper and were not compared.
 
-- **Revision 2 against LIPIcs**: Thms 9, 21, 23, 40, 43, 49, 51, Lemmas 35, 42, 45, 46
-  and Conjs. 11, 14, 15 read the same; Thm 40 prints $\frac1{\log\frac52}$ in both
-  (LIPIcs p. 38:17, page image). Reference labels differ.
-- **Report and revision 1 against revision 2 and LIPIcs.** Differences seen in both files:
-  - Thm 9: report and revision 1 state $CC(KW_{f\diamond M_n})\ge\log L(f)+n-O(\log n)$;
-    revision 2 and LIPIcs state $-O(\log^*n)$.
-  - Conj. 11: report and revision 1 end "$D(f\boxplus g)\ge D(f)+\epsilon k-O(1)$";
-    revision 2 and LIPIcs have $D(f\boxplus_m g)\ge D(f)+\epsilon k$.
+**What the ECCC record says** (page `eccc.weizmann.ac.il/report/2020/116/`, fetched
+9 Dec 2026): three entries, the report and revisions 1 and 2, with the same abstract.
+"Changes to previous version": revision 1, "Multiple typos fixed."; revision 2, "Fix in
+the proof of the main theorem + lots of minor improvements". No later entry. The record
+does not say which change is the fix.
+
+**Version read.** Every MS row was read in LIPIcs, CCC 2021, pp. 38:1 to 38:24. It is the
+latest version with an open copy: the ECCC record ends with revision 2 (19 May 2021);
+LIPIcs was created 29 Jun 2021 (XMP) and made available 8 Jul 2021 (DataCite); no
+journal version was found.
+
+Comparison of the row statements:
+
+- **Revision 2 against LIPIcs** (text layers; run 3 also page images of rev. 2 pp. 4, 6,
+  14, 19 and LIPIcs pp. 38:4, 38:6, 38:14, 38:18, 38:19, 38:23): Thms 9, 21, 23, 40, 43,
+  49, 51, Lemmas 35, 42, 45, 46, Defs. 7, 34, 44, 50 and Conjs. 11, 14, 15 read the
+  same; Thm 40 prints $\frac1{\log\frac52}$ in both (LIPIcs p. 38:17, page image).
+  Reference labels differ: the closing bound of the proof of Thm 9 is cited "from
+  [KM18]" (rev. 2) and "from [13]" (LIPIcs; [13] is Koroth, Meir).
+- **Revision 1 against the report** (text layers of every page, diffed sentence by
+  sentence; page images of report pp. 4 to 7, 12, 13, 15 to 17 and revision 1 pp. 4 to
+  7, 12, 16, 17). The diff shows only typos, spacing, page breaks, a footnote and a
+  reference, the last sentences of Defs. 19 and 21, the end of Def. 10 ("and $\oplus$
+  denotes bit-wise XOR" added), and three formulas (text layer): in the proof of Lemma
+  25 "$i\ne j$" becomes "$i=j$"; in the proofs of Thm 31 and Lemma 45 "$\ge\sqrt N$"
+  becomes "$\ge\log\sqrt N$"; on p. 2 the weaker versions
+  "$D(f\diamond g)\approx D(f)+\epsilon\cdot D(g)$" become "$\ge$". Thm 43 of Sect. 1.3
+  is on p. 6 of the report and p. 7 of revision 1. No statement in the table below
+  differs between the two. Below, "the report" stands for both.
+- **The report against revision 2 and LIPIcs.** Each difference below was seen in both
+  files: the report on page images unless said otherwise, LIPIcs on page images.
+  - *The composed problems.* The report defines two (Sect. 3: report p. 12, page image;
+    revision 1 p. 12, page image, and p. 13 for Def. 30, text layer).
+    - Def. 29, $UF^g_n$ for $g\colon\mathbb B^n\to\mathbb B^n$, "the XOR-composition
+      of $U'_n$ and $KW_g$": Alice $x_a,y_a$, Bob $x_b,y_b$; find $i\in[2n]$ with
+      $(x_a\circ y_a)_i\ne(x_b\circ y_b)_i$; $\bot$ allowed if
+      $x_a\oplus g(y_a)=x_b\oplus g(y_b)$. This is LIPIcs Def. 50, $U_n\boxplus KW'_g$
+      (p. 38:23): the same inputs, goal and $\bot$ condition.
+    - Def. 30, $UM_n$: the inputs add $g_a,g_b\colon\mathbb B^n\to\mathbb B^n$; $\bot$
+      allowed if $x_a\oplus g_a(y_a)=x_b\oplus g_b(y_b)$ or $g_a\ne g_b$. This is
+      LIPIcs Def. 34, $U_n\boxplus MUX'_n$ (p. 38:14).
+    - Before Def. 29 the report argues in words, for functions: a lower bound for
+      $f(x+g(y))$ (revision 1: $f(x\oplus g(y))$) "for some $g$ it will also imply a
+      lower bound for $f(g'(x,b_0)\oplus g'(y,b_1))$", with $g'(z,1)=g(z)$,
+      $g'(z,0)=z$; "We will use this simplification in the definition of both
+      problems below." No numbered statement there concerns the communication
+      problems.
+  - *Absent from the report and revision 1* (text search of every page; report pp. 4,
+    6 and revision 1 pp. 5, 6 also on images):
+    LIPIcs Def. 19 ($KW_g$ for $g\colon\{0,1\}^n\to\{0,1\}^k$), Def. 20
+    ($U_n\boxplus KW_g$) and Def. 22 ($U_n\boxplus MUX_n$). No problem in the report
+    has the $\bot$ condition $g(x_a)\oplus g(y_a)=g(x_b)\oplus g(y_b)$; every $\bot$ of
+    the report was listed. Also absent: Lemma 35 (row MS-10), and App. A with Def. 48
+    and Thm 49 (row MS-6). The report's own Lemma 35 (p. 13) is another lemma: it
+    extracts a set $H$ from a domain graph (rev. 2 Lemma 39, text layer).
+  - *The multiplexer game.* Report Def. 7 (p. 3, text; revision 1 p. 4, image):
+    $MUX_n$ with the promise that both players get the same function; no $\bot$. Def. 8
+    (report p. 4, revision 1 p. 4): the non-promise game $MUX'_n$, "or output $\bot$
+    if $f\ne g$". Revision 2 and LIPIcs Def. 7 (rev. 2 p. 4, LIPIcs p. 38:4): $MUX_n$
+    with "or output $\bot$ if $f\ne g$", and "Remark 8" where Def. 8 was. So the
+    report's $MUX'_n$ is the LIPIcs $MUX_n$. In LIPIcs the prime marks the
+    $x\oplus g(y)$ variant (Def. 34), which the report calls $UM_n$.
+  - *Statement by statement, for the rows of this paper:*
+
+    | Row | LIPIcs (= rev. 2) | Report and revision 1 | Same, or how it differs |
+    | --- | --- | --- | --- |
+    | MS-1 | Thm 9 (p. 38:4): $CC(KW_{f\diamond M_n})\ge\log L(f)+n-O(\log^*n)$ | Thm 9 (p. 4 in both): the same hypotheses, $\ge\log L(f)+n-O(\log n)$ | The bound differs. The proof has the same two steps in all four versions (App. A in the report, App. B in LIPIcs; text layers). Its closing bound $CC(KW_f\diamond U_n)\ge\log L(f)+n-O(\log^*n)$ is cited "from [GMWW17, KM18]" in the report and revision 1 |
+    | MS-2 | Thm 21: for all $n$ some $g$ with $CC(U_n\boxplus KW_g)\ge1.5n-O(\log n)$; problem Def. 20 | none | Absent: the problem of Def. 20 is not defined. The report's main theorem is Thm 43 (report pp. 6, 17; revision 1 pp. 7, 17): for all $n$ some $g$ with $CC(UF^g_n)\ge1.5n-O(\log n)$. Its problem is LIPIcs Def. 50, so its content is that of Thm 51 (row MS-7) |
+    | MS-3 | Thm 23: $CC(U_n\boxplus MUX_n)\ge1.5n-o(n)$; problem Def. 22 | Thm 31 (report pp. 7, 13; revision 1 p. 7): $CC(UM_n)\ge1.5n-o(n)$; restated p. 13 as $CC(UM_n)\ge CC_{\mathcal R}(UM_n)\ge1.5n-o(n)$ | The same bound. The problem differs: $UM_n$ is LIPIcs $U_n\boxplus MUX'_n$ (Def. 34), not Def. 22 |
+    | MS-10 | Lemma 35 | none | Absent (see the paragraph before Def. 29 above) |
+    | MS-4 | Thm 40: $CC^{hd}(U_n\boxplus MUX_n)\ge(\frac1{\log\frac52}+\frac14)n-O(1)\ge1.006n-O(1)$ | Thm 36 (report p. 15, revision 1 p. 16): $CC^{hd}(UM_n)\ge(\frac1{\log\frac52}+\frac14)n-O(1)\ge1.006n-O(1)$ | The same bound. The problem is $UM_n$. LIPIcs proves the bound for $U_n\boxplus MUX'_n$ and ends "Finally, we use Lemma 35 to translate this lower bound" (p. 38:18); the report's proof (p. 16) has no such step |
+    | MS-11 | Lemma 42: some $g$ with $CC(U_n\boxplus KW_g)\ge CC^{hd}(U_n\boxplus MUX_n)-O(\log n)$; proof given | Lemma 38 (report p. 16, revision 1 p. 17): some $g$ with $CC(UF^g_n)\ge CC^{hd}(UM_n)$ | The problems differ (Defs. 29, 30). No $-O(\log n)$ term. No proof: "almost identical to the proof of Lemma 25 and we will omit it" |
+    | MS-5 | Thm 43: some $g$ with $CC(U_n\boxplus KW_g)\ge1.006n$ | Thm 39 (report p. 16, revision 1 p. 17): some $g$ with $CC(UF^g_n)\ge1.006n$ | The same bound; the problem is $UF^g_n$. "Immediately we get the following theorem" in both |
+    | MS-12 | Lemma 45: some $g$ with $CC(U_n\boxplus KW_g)\ge CC^{phd}(U_n\boxplus MUX_n)-O(\log n)$ | Lemma 41 (report p. 16, revision 1 p. 17): some $g$ with $CC(UF^g_n)\ge CC^{phd}(UM_n)$ | The problems differ. No $-O(\log n)$ term. Proof one sentence: "Similarly to the proof of Lemma 26, we only need to notice that the protocol for $UM_n$ that would appear in the proof of Lemma 38 is partially half-duplex" |
+    | MS-13 | Lemma 46: every partially half-duplex protocol for $U_n\boxplus MUX_n$ has depth at least $\frac32n-O(\log n)$; model Def. 44 | Lemma 42 (report p. 17, revision 1 p. 17): "The shortest partially half-duplex protocol for $UM_n$ has length $\frac32n-O(\log n)$"; model Def. 40, for $UM_n$ | The problem is $UM_n$. The wording "has length" is printed; its proof ends with $d\ge1.5n-O(\log n)$ (report p. 18, text). The proofs were not compared: the report uses its Lemmas 44, 45 (p. 17); LIPIcs uses Lemma 47 and pp. 38:20 to 38:21 |
+    | MS-2, MS-13 | "Together with Lemma 42, this lemma immediately implies our main result" (p. 38:19) | "Together with Lemma 38, this lemma immediately implies our main result" (report p. 17, revision 1 p. 17) | Both name the half-duplex lemma, not the partially half-duplex one (doubt in row MS-2) |
+    | MS-6 | Thm 49 and Def. 48 (App. A) | none | Absent. Report p. 7 and revision 1 p. 7: "A corresponding result for the block-composition is unknown" |
+    | MS-7 | Thm 51: for all $n$ some $g$ with $CC(U_n\boxplus KW'_g)\ge1.5n-O(\log n)$; Def. 50 | Thm 43 with Def. 29 | The same problem, quantifiers and bound. In the report it is the main theorem, derived from Lemma 42 "Together with Lemma 38" (p. 17). In LIPIcs it is proved by reference: "If we do not use Lemma 35 in the proof of Theorem 21" (p. 38:23) |
+    | MS-9 | Thm 17 (p. 38:6): "Conjecture 15 implies that $L(\mathrm{Andr}_{\boxplus m})=\Omega(n^{3+\epsilon})$ for some $m\in\mathbb N$"; Def. 16 | Thm 17 and Def. 16 (p. 6 in both) | The same statement, the same proof sentence. Its hypothesis, Conj. 15, differs in the order of quantifiers. Report and revision 1: "For all $n\in\mathbb N$, there exists $\epsilon>0$ such that for every non-constant function $f$ ... there exists $m\in\mathbb N$ and non-constant function $g$". Revision 2 and LIPIcs: "There exists $m\in\mathbb N$ and $\epsilon>0$, such that for all $n\in\mathbb N$, for any non-constant function $f$ ... there exists a non-constant function $g$". The inequality $L(f\boxplus_m g)\ge2^{\epsilon n}\cdot L(f)$ is the same |
+    | Thm 12 (Sect. 1.5) | Thm 12 (p. 38:5) | Thm 12 (p. 5 in both) | The same statement (LIPIcs by text layer). The proofs were not compared. Its hypothesis, Conj. 11, differs (below) |
+
+  - Conj. 11: report and revision 1 (p. 5 in both, page images) end
+    "$D(f\boxplus_m g)\ge D(f)+\epsilon k-O(1)$"; revision 2 and LIPIcs have
+    $D(f\boxplus_m g)\ge D(f)+\epsilon k$.
   - Conj. 14: report: "For all $n$, there exists $\epsilon>0$ such that for every
     non-constant function $f$ ... there exists $m$ and non-constant function $g$" (an
     existential $g$); revision 2 and LIPIcs: "There exists $m$ and $\epsilon>0$ such
     that for all $n$, for any non-constant functions $f$ ... and $g$". Revision 1: the
-    same opening as the report.
-  - Numbering and notation: in the report and revision 1 the main theorem is Thm 43,
-    for an XOR-composition of $U'_n$ and $KW_g$ (Def. 29; the text layer renders its
-    symbol as "UFg"); the multiplexer bound is Thm 31, the half-duplex bound Thm 36, the
-    $1.006n$ bound Thm 39, and the $\frac32n-O(\log n)$ bound for partially half-duplex
-    protocols Lemma 42. Lemma 38 and Lemma 41 there print
-    $CC(\cdot)\ge CC^{hd}(\cdot)$ and $CC(\cdot)\ge CC^{phd}(\cdot)$ without the
-    $-O(\log n)$ of LIPIcs Lemmas 42 and 45 (text layer; not checked on an image).
-  - Block composition: the report and revision 1 say "A corresponding result for the
-    block-composition is unknown"; revision 2 and LIPIcs have App. A with Thm 49.
+    same as the report (p. 6, page image).
   - Other differences: not determined.
+
+Scout's remark, unaudited: the ECCC note of revision 2 and the change of problem in the
+main theorem (Def. 29 to Def. 20, with Lemma 35 added) were both seen; that the note
+refers to this change is not stated in the record.
 
 ### 0.4 Filmus, Meir, Tal (FMT), located in run 1
 
@@ -195,9 +306,17 @@ Comparison of the row statements:
     (pp. 4, 34): size $O(n^3)$; the journal's proof (p. 35) also aims at
     $O(\frac{n^3}{\log^3n})$.
   - Cors. 7.10, 7.11 of v1, v2 read as journal Cors. 8.8, 8.9.
-- **ITCS 2021** (text layer): Thm 1 has the statement of Thm 1.1 (size $O(n^3)$). The
-  composition theorem is described in words only, for inner functions "bounded tightly
-  by the 'soft-adversary method'"; no formula of it was found in the 7 pages.
+- **ITCS 2021** (text layer; p. 89:4 on a page image, run 3): Thm 1 has the statement
+  of Thm 1.1 (size $O(n^3)$). The composition theorem is not a numbered statement. It
+  is stated in the text of p. 89:4: for outer $f$ "any function" and $g$ "a function
+  whose formula complexity is bounded tightly by the min-entropy Khrapchenko bound";
+  more generally for $g$ "bounded tightly by the 'soft-adversary method'"; "We thus
+  show that $L(f\diamond g)\gtrsim L(f)\cdot\mathrm{Adv}_s(g)$, and in particular, if
+  $\mathrm{Adv}_s(g)\approx L(g)$, then $L(f\diamond g)\gtrsim L(f)\cdot L(g)$". It has
+  $\mathrm{Adv}_s(g)$ to the first power, as arXiv v1, v2 Thm 7.1 do; journal Thm 8.1
+  has $\mathrm{Adv}_s^2(g)$. The 7 pages do not define $\mathrm{Adv}_s$ (text search), so
+  which normalization is meant: not determined. No other page prints a formula of the
+  theorem (text search).
 
 ### 0.5 Wu (Wu), located in run 1
 
@@ -240,8 +359,17 @@ of which at least one is composed. "Composed problem" means a composition in one
 notions of Sect. 2: of functions, of KW relations, of a KW relation with a universal
 relation or a multiplexor, monotone, semi-monotone, strong, or XOR composition. A lifted
 search problem $S\diamond\mathrm{gd}$ alone is not a composed problem here. Statements
-of that kind without a proof in the version read go to Sect. 1.2; statements cited from
-other papers to Sect. 1.3. Numbered statements whose conclusion concerns one
+of that kind for which the version read prints no proof go to Sect. 1.2; statements cited
+from other papers to Sect. 1.3. A proof is printed when the version read gives a proof
+environment, also one that names a change and refers to another proof for the rest
+(MS-12, marked), or derives the statement from numbered statements of the paper that it
+names (MS-2, FMT-3), unless one of them is in Sect. 1.2 (FMT-6, FMT-7). No proof is
+printed when the text says only that the statement follows "immediately" without naming
+from what (MS-5), or points to another proof in place of one: "identical to", "very
+similar to", "if we do not use" (MS-7, MS-9, FMT-5); or when nothing is printed (Wu-6,
+Wu-7). A row with parts is placed by its proved part; its parts without a printed proof
+are marked in the row and listed in Sect. 1.4 (dR-4, dR-5, Me-2). Applied in this form
+in run 3. Numbered statements whose conclusion concerns one
 non-composed problem, or sets, matrices, ranks, graphs, densities, or the existence of
 transcripts, nodes or protocols, get no row; Sect. 1.5 lists them by number. The lists
 of numbered statements were made by text search of each version read.
@@ -259,12 +387,12 @@ applicable and is written "n/a".
 | dR-8 | dR Prop. 3.5, p. 34 | monotone $f$ | $S_{\mathrm{gd}}=S\diamond\mathrm{gd}$, which reduces to $mKW_g$ | reduction: $mKW_f\circledast S_{\mathrm{gd}}$ (Def. 3.4, p. 34) reduces to $mKW_f\circledast mKW_g$ | reduction | no bound | Page image p. 34. Proof given, pp. 34 to 35 (not read beyond p. 34). Rule 4 as dR-2 |
 | dR-9 | dR Thm 3.8 (structure theorem), p. 37 | monotone $f$ | $S_{\mathrm{gd}}$ | $mKW_f\circledast S_{\mathrm{gd}}$ | length of a protocol after a transcript | For every protocol $\Pi$ for $mKW_f\circledast S_{\mathrm{gd}}$ and every live transcript $\pi_1$ of $\Pi$ there is a suffix $\pi_2$ of length at least $\Omega(q\cdot t)$ with $\pi_1\circ\pi_2$ a transcript of $\Pi$ | Page image p. 37. "Live" (Def. 3.7, p. 37): $\gamma(\pi)=\frac1{\lvert\Lambda^{m\times\ell}\rvert}\sum_{W\in\Lambda^{m\times\ell}}mL(\mathcal A_{\pi,W}\times\mathcal B_{\pi,W})\ge4m^2$. $q=Q(S)$ (p. 53, extracted text). Proof: from Lemmas 3.16 and 3.17 (p. 43). Rule 4: model deterministic protocols; basis n/a; size n/a; depth: transcript length; uniformity n.s. |
 | dR-10 | dR Cor. 3.12, p. 39 | monotone $f$ | $S_{\mathrm{gd}}$ | $mKW_f\circledast S_{\mathrm{gd}}$ | number of full transcripts below a transcript | For every live transcript $\pi_1$ of $\Pi$ there are at least $2^{\Omega(q\cdot t)}$ suffixes $\pi_2$ with $\pi_1\circ\pi_2$ a full transcript of $\Pi$ | Page image p. 39. Proof given (pp. 39 to 40), from dR-9 and protocol balancing (Fact 2.6). Rule 4: model deterministic protocols; basis n/a; size: leaves of the subtree; uniformity n.s. |
-| dR-11 | dR Lemma 3.17, p. 43 | monotone $f$ | $S_{\mathrm{gd}}$ | $mKW_f\circledast S_{\mathrm{gd}}$ | length after a transcript | If a transcript $\pi_1$ supports a hard collection, there is a suffix $\pi_2$ of length at least $\Omega(q\cdot t)$ with $\pi_1\circ\pi_2$ a transcript of $\Pi$ | Page image p. 43. "Hard collection" (Def. 3.15, pp. 42 to 43; read on p. 43 only): revealed rows $R$; for every $I\subseteq[m]-R$, $\mathrm{rAvgDeg}_{I\times[\ell]}(\mathcal W|_{([m]-R)\times[\ell]})\ge\frac1{4^{\lvert I\rvert}}$, and $a^W|_R\le b^{W'}|_R$ for all $W,W'\in\mathcal W$. Proof: Sect. 3.4 (not read beyond Prop. 3.26 and Claim 3.28). Rule 4 as dR-9 |
+| dR-11 | dR Lemma 3.17, p. 43 | monotone $f$ | $S_{\mathrm{gd}}$ | $mKW_f\circledast S_{\mathrm{gd}}$ | length after a transcript | If a transcript $\pi_1$ supports a hard collection, there is a suffix $\pi_2$ of length at least $\Omega(q\cdot t)$ with $\pi_1\circ\pi_2$ a transcript of $\Pi$ | Page image p. 43. Def. 3.15 (pp. 42 to 43; p. 42 on a page image in run 3): a collection is a set of matrices $\mathcal W\subseteq\Lambda^{m\times\ell}$ with column vectors $a^W\in f^{-1}(1)$, $b^W\in f^{-1}(0)$ for each $W\in\mathcal W$; a transcript $\pi_1$ with rectangle $\mathcal X_{\pi_1}\times\mathcal Y_{\pi_1}$ supports it if $(W,a^W)\in\mathcal X_{\pi_1}$ and $(W,b^W)\in\mathcal Y_{\pi_1}$ for every $W\in\mathcal W$. "Hard": revealed rows $R$; for every $I\subseteq[m]-R$, $\mathrm{rAvgDeg}_{I\times[\ell]}(\mathcal W|_{([m]-R)\times[\ell]})\ge\frac1{4^{\lvert I\rvert}}$, and $a^W|_R\le b^{W'}|_R$ for all $W,W'\in\mathcal W$. Proof: Sect. 3.4 (not read beyond Prop. 3.26 and Claim 3.28). Rule 4 as dR-9 |
 | dR-12 | dR Prop. 3.26, p. 52 | monotone $f$ | $S_{\mathrm{gd}}$ | reduction: the problem $H$ reduces to solving $mKW_f\circledast S_{\mathrm{gd}}$ on $\mathcal X_{\pi_1}\times\mathcal Y_{\pi_1}$ | reduction | no bound. $H$ (p. 52): Alice $X'\in\mathcal W'$, Bob $Y'\in\mathcal W'$ (the matrices of the hard collection restricted to the unrevealed rows $U=[m]-R$); output $(i,o)\in U\times\mathcal O$ with $o\in S_{\mathrm{gd}}(X'_i,Y'_i)$ | Page image p. 52. Proof given, p. 52. Rule 4 as dR-2 |
 | dR-3 | dR Thm 4.1, p. 54 (formal form of Thm 1.9, p. 13) | universal relation $U_m$ (non-monotone) | $g\colon\{0,1\}^n\to\{0,1\}$ non-constant monotone, with an **injective** reduction from $S_\phi\diamond\mathrm{eq}$ to $mKW_g$ | **semi-monotone composition** $U_m\diamond mKW_g$ (Def. 1.6 with the promise $a\ne b$ in place of $f(a)=1,f(b)=0$, p. 12; sub-problem Def. 4.3, pp. 55 to 56) | $\log L$ | Let $m\in\mathbb N$, $g$ as stated, $\mathrm{eq}$ the equality function on strings of length $t$. If some CNF contradiction $\phi$ over $\ell$ variables has $S_\phi\diamond\mathrm{eq}$ reducing to $mKW_g$ by an injective reduction and $t\ge2\log\ell$, then (4.2) $\log L(U_m\diamond mKW_g)\ge m+\Omega(NS_{\mathbb F_2}(\phi)\cdot t)$. Constant in $\Omega$: n.s. | Page image p. 54. arXiv v1 differs (Sect. 0.1). $NS_{\mathbb F_2}$: Nullstellensatz degree over $\mathbb F_2$ (Def. 2.23, p. 25). Proof via the Razborov rank measure over $\mathbb F_2$ (p. 56); Sects. 4.1 to 4.3 not read. The paper proves Conj. 1.7 "only ... for the case where the outer relation $KW_f$ is replaced with the (non-monotone) universal relation" (p. 12). Rule 4: model deterministic protocols; basis n/a; size: leaves of the protocol (Def. 2.5); depth: none; uniformity n.s. |
-| dR-4 | dR Thm 6.7, p. 81 | (i) every non-constant monotone $f\colon\{0,1\}^m\to\{0,1\}$; (ii) $U_m$ | $\mathrm{stConn}_n$: adjacency matrix of a directed graph on $n$ vertices with distinguished $s,t$; whether $s,t$ are connected (p. 80) | (i) monotone; (ii) semi-monotone | (i) $\log L$; (ii) $CC$ | For every such $f$ and every sufficiently large $n$: (i) $\log L(mKW_f\diamond mKW_{\mathrm{stConn}_n})=\log L(mKW_f)+\Omega(\log L(mKW_{\mathrm{stConn}_n}))$; (ii) $CC(U_m\diamond mKW_{\mathrm{stConn}_n})\ge m+\Omega(CC(mKW_{\mathrm{stConn}_n}))$ | Page images pp. 81 to 83. Line (i) is printed with "$=$" and an $\Omega$ term (also in arXiv v1 to v3); scout's reading: a lower bound, as in the proof's "$\ge$" (p. 82). The proof takes $c$ as "the maximum between 2 and the constant obtained from our monotone composition theorem for $\eta=\frac12$" (p. 81). Proof status: (i) and (ii) proved for $n=\ell\cdot2^t+2$ (p. 82); (i) extended to all large $n$ by padding (pp. 82 to 83); for (ii) the extension is "The lower bound for the semi-monotone version can be proved similarly" (p. 83). Threshold of "sufficiently large": n.s. Rule 4: model deterministic protocols; monotone formulas for (i); basis n/a for (ii); size: leaves (i), depth of the protocol (ii); uniformity n.s. |
+| dR-4 | dR Thm 6.7, p. 81 | (i) every non-constant monotone $f\colon\{0,1\}^m\to\{0,1\}$; (ii) $U_m$ | $\mathrm{stConn}_n$: adjacency matrix of a directed graph on $n$ vertices with distinguished $s,t$; whether $s,t$ are connected (p. 80) | (i) monotone; (ii) semi-monotone | (i) $\log L$; (ii) $CC$ | For every such $f$ and every sufficiently large $n$: (i) $\log L(mKW_f\diamond mKW_{\mathrm{stConn}_n})=\log L(mKW_f)+\Omega(\log L(mKW_{\mathrm{stConn}_n}))$; (ii) $CC(U_m\diamond mKW_{\mathrm{stConn}_n})\ge m+\Omega(CC(mKW_{\mathrm{stConn}_n}))$ | Page images pp. 81 to 83. Line (i) is printed with "$=$" and an $\Omega$ term (also in arXiv v1 to v3); scout's reading: a lower bound, as in the proof's "$\ge$" (p. 82). The proof takes $c$ as "the maximum between 2 and the constant obtained from our monotone composition theorem for $\eta=\frac12$" (p. 81). Proof status: (i) proved for $n=\ell\cdot2^t+2$ (p. 82) and extended to all large $n$ by padding (pp. 82 to 83); (ii) for $n=\ell\cdot2^t+2$ only by one sentence, "Similarly, our semi-monotone composition theorem implies that", and one display (p. 82, page image, run 3), and for general $n$ by "The lower bound for the semi-monotone version can be proved similarly" (p. 83). Threshold of "sufficiently large": n.s. Rule 4: model deterministic protocols; monotone formulas for (i); basis n/a for (ii); size: leaves (i), depth of the protocol (ii); uniformity n.s. |
 | dR-5 | dR Thm 6.10, p. 85 | (i) every non-constant monotone $f$; (ii) $U_m$ | $\mathrm{Clique}_{n,k}$: adjacency matrix of an $n$-vertex graph; whether it has a $k$-clique (p. 83) | (i) monotone; (ii) semi-monotone | (i) $\log L$; (ii) $CC$ | There is $\varepsilon>0$ such that for every such $f$, every sufficiently large $n$ and every $k\le2^{\varepsilon\sqrt{\log n}}$: (i) $\log L(mKW_f\diamond mKW_{\mathrm{Clique}_{n,k}})=\log L(mKW_f)+\Omega(k)$; (ii) $CC(U_m\diamond mKW_{\mathrm{Clique}_{n,k}})\ge m+\Omega(k)$ | Page images pp. 85 to 87. "$=$" read as in dR-4. The proof takes $c$ as the maximum between 2 and the constant of dR-1 for $\eta=\frac12$, and $\varepsilon=\sqrt{1/(10c)}$ (p. 85). Proof status: (i) proved for $n=2^{d+(d-1)t}$, $k=2^d$ (pp. 85 to 86) and extended by padding, with $n$ large enough that $m\le2^{\varepsilon\sqrt{\log n}}$ (p. 86); (ii) for the special $n,k$ only by "a similar calculation" (one line, p. 86), and for general $n,k$ "The lower bound for the semi-monotone version can be proved similarly" (p. 87). arXiv v1, v2 differ (Sect. 0.1). Rule 4 as dR-4 |
-| dR-6 | dR Thm 6.13, p. 88 | every non-constant monotone $f$ | $\mathrm{Gen}_n$: input $T\subseteq[n]^3$; whether $T$ generates $n$ (p. 87) | monotone | $\log L$ | There is $\varepsilon>0$ such that for every such $f$ and every sufficiently large $n$: (6.14) $\log L(mKW_f\diamond mKW_{\mathrm{Gen}_n})=\log L(mKW_f)+\Omega(n^\varepsilon)$ | Page images pp. 88, 89. The proof takes $c$ from dR-1 with $\eta=\frac12$ and $\varepsilon=\frac1{4c+2}$ (p. 88). Proof given for $n=\ell\cdot2^t+2$ and extended by padding (pp. 88 to 89). Rule 4: monotone formulas via deterministic protocols; size: leaves; depth: none; uniformity n.s. |
+| dR-6 | dR Thm 6.13, p. 88 | every non-constant monotone $f$ | $\mathrm{Gen}_n$: input $T\subseteq[n]^3$; whether $T$ generates $n$ (p. 87) | monotone | $\log L$ | There is $\varepsilon>0$ such that for every such $f$ and every sufficiently large $n$: (6.14) $\log L(mKW_f\diamond mKW_{\mathrm{Gen}_n})=\log L(mKW_f)+\Omega(n^\varepsilon)$ | Page images pp. 88, 89. The proof takes $c$ from dR-1 with $\eta=\frac12$ and $\varepsilon=\frac1{4c+2}$ (p. 88). Proof given for $n=\ell\cdot2^t+2$ and extended by padding (pp. 88 to 89). arXiv v1 differs: "for almost all $n$" (Sect. 0.1). Rule 4: monotone formulas via deterministic protocols; size: leaves; depth: none; uniformity n.s. |
 | dR-7 | dR Thm 6.15, p. 89 (arXiv v3: Thm 6.14; v1, v2: Thm A.14) | $U_m$ | $\mathrm{Gen}_n$ | semi-monotone | $CC$ | For every $m\in\mathbb N$ and every sufficiently large $n$: $CC(U_m\diamond mKW_{\mathrm{Gen}_n})\ge m+\Omega(n^{1/6})$ | Page image p. 89. Proof via dR-3 with $\mathrm{Peb}_{\Delta_h}$, $NS_{\mathbb F_2}\ge\Omega(h)$, $t=\lceil2\log\ell\rceil$, $n=\Theta(h^6)$, general $n$ "using padding as in the proof of Theorem 6.13" (p. 89). Rule 4: model deterministic protocols; basis n/a; size: depth of the protocol; uniformity n.s. |
 | Me-1 | Me Thm 3.1, p. 24 (formal form of Thm 1.6, p. 5) | every non-constant $f\colon\{0,1\}^m\to\{0,1\}$ | **some** $g\colon\{0,1\}^n\to\{0,1\}$ (existence) | **strong composition** $KW_f\circledast KW_g$ (Def. 1.5, p. 5) | $CC$ | There is a constant $\gamma>0.04$ such that for every non-constant $f$ and every $n\in\mathbb N$ there is $g$ with (5) $CC(KW_f\circledast KW_g)\ge\log L(KW_f)-(1-\gamma)\cdot m+n-O(\log(m\cdot n))$ | Page image p. 24. Proof: Sect. 3.3, pp. 27 to 28, from Lemma 3.3 and Thm 3.9; it assumes without loss of generality $\log L(KW_f)>(1-\gamma)m$ (S-Me4). $L(KW_f)=L(f)$ (Thm 2.20, p. 20). The informal Thm 1.6 (p. 5) has $CC(KW_f)$ in place of $\log L(KW_f)$; p. 6: that is "the only difference". Me p. 5: $KW_f\circledast KW_g$ "is not a KW relation, and hence our result does not imply depth lower bounds". Rule 4: model deterministic protocols; basis n/a; $L(f)$: de Morgan formulas (Defs. 2.5, 2.6, p. 17: leaves are literals, gates AND, OR, size = leaves); uniformity n.s. |
 | Me-2 | Me Lemma 3.3, p. 25 | non-constant $f$ | some $g$ on $n$ bits | (a) $KW_f\diamond KW_g$ against $KW_f\diamond MUX_n$; (b) $KW_f\circledast KW_g$ against $KW_f\circledast MUX_n$ (Def. 3.2, p. 25) | $CC$ against $CC^{phd}$ (Def. 2.31, p. 24) | (a) there is $g$ with $CC(KW_f\diamond KW_g)\ge CC^{phd}(KW_f\diamond MUX_n)-\log(m\cdot n)-3$; (b) there is $g$ with $CC(KW_f\circledast KW_g)\ge CC^{phd}(KW_f\circledast MUX_n)-\log(m\cdot n)-4$ | Page image p. 25. **Proof given for (b) only; (a) "can be proved similarly"** (p. 25). The proof builds a protocol of complexity $c+\lceil\log(m\cdot n)\rceil+3$; scout's remark: $\lceil x\rceil+3\le x+4$ gives the $-4$ of (b). Remark 3.4: "a straightforward adaptation of the proofs in [MS21]". Rule 4: models deterministic and partially half-duplex protocols; basis n/a; uniformity n.s. |
@@ -272,21 +400,19 @@ applicable and is written "n/a".
 | Me-4 | Me Lemmas 4.2 and 4.4, p. 29 | $f$ | multiplexor | 4.2: $KW_f\diamond MUX_n$; 4.4: $KW_f\circledast MUX_n$ | length of a partially half-duplex protocol | For every transcript $\pi_1$ with $\mathcal V_{\pi_1}\ne\emptyset$, the complexity of $\Pi$ is at least $\lvert\pi_1\rvert+\log\log\chi(\mathcal G_{\pi_1})-\log\log\log\chi(\mathcal G_{\pi_1})-4$; $\chi$ the chromatic number of the characteristic graph (Defs. 4.1, 4.3, p. 29) | Page image p. 29. Def. 4.1: $g_A,g_B\in\mathcal V_{\pi_1}$ adjacent iff $\mathcal X_{\pi_1}(g_A)\cap\mathcal Y_{\pi_1}(g_B)\ne\emptyset$ or $\mathcal X_{\pi_1}(g_B)\cap\mathcal Y_{\pi_1}(g_A)\ne\emptyset$. Def. 4.3: adjacent iff some $X\in\mathcal X_{\pi_1}(g_A)$, $Y\in\mathcal Y_{\pi_1}(g_B)$ have $X_i=Y_i$ for every $i$ with $a_i\ne b_i$, $a=g_A(X)$, $b=g_B(Y)$ (or with $g_A,g_B$ exchanged). Proof: Sect. 4.2, from p. 31 (not read). Me p. 29: "[MS21] implicitly proved a similar result" with the clique number in place of $\chi$. Rule 4 as Me-2 |
 | Me-5 | Me Prop. 4.10, p. 31 | $f\colon\{0,1\}^m\to\{0,1\}$ | multiplexor | $KW_f\diamond MUX_n$ | length of a **standard** deterministic protocol | For every standard deterministic protocol $\Pi$ solving $KW_f\diamond MUX_n$, $n\in\mathbb N$, and every transcript $\pi_1$ of $\Pi$: the complexity of $\Pi$ is at least $\lvert\pi_1\rvert+\log\log\chi(\mathcal G_{\pi_1})-2$ | Page image p. 31. Proof given, pp. 31 to 32 ("As a warm-up ... a simpler result that only holds for standard protocols"); read on p. 31 only. Rule 4: model deterministic protocols; basis n/a; uniformity n.s. |
 | MS-1 | MS Thm 9, p. 38:4; proof App. B, p. 38:24 | non-constant $f\colon\{0,1\}^m\to\{0,1\}$ | the multiplexer **function** $M_n\colon\{0,1\}^{2^n}\times\{0,1\}^n\to\{0,1\}$, $M_n(f,x)=f_x$ (Def. 6, p. 38:4) | composition of functions, $KW_{f\diamond M_n}$ | $CC$ | For all $m,n\in\mathbb N$ with $n\ge6\log m$ and every non-constant $f$: $CC(KW_{f\diamond M_n})\ge\log L(f)+n-O(\log^*n)$ | Page images pp. 38:4, 38:24. **The proof rests on a cited bound.** It reduces $KW_f\diamond U_n$ to $KW_{f\diamond M_n}$: "Using two extra bits" and "$\log n$ bits", so $CC(KW_f\diamond U_n)\le CC(KW_{f\diamond M_n})+O(\log n)$; then it uses "the following bound from [13]": $CC(KW_f\diamond U_n)\ge\log L(f)+n-O(\log^*n)$. The first step cites "[5, 13]" (GMWW; Koroth, Meir); [13] is Koroth, Meir, APPROX-RANDOM 2018 (p. 38:23). Scout's remarks, unaudited: (1) K-03a records that bound as KM-3 (Thm 6, loss $O(\log^*m)$, $n\ge6\log m$), with its proof deferred to a full version not found; MS writes $O(\log^*n)$; (2) the two printed steps give $\log L(f)+n-O(\log n)$, not $O(\log^*n)$; (3) the report and revision 1 of MS state $-O(\log n)$ (Sect. 0.3). Rule 4: model deterministic protocols; $L(f)$ "the minimal size of De Morgan formula computing $f$" (p. 38:4); size measure for $L$ n.s.; uniformity n.s. |
-| MS-2 | MS Thm 21, p. 38:7; restated p. 38:19 | $U_n$ | **some** $g\colon\{0,1\}^n\to\{0,1\}^n$ (existence) | **XOR-composition** $U_n\boxplus KW_g$ (Def. 20, p. 38:7) | $CC$ | For all $n\in\mathbb N$ there is $g$ with $CC(U_n\boxplus KW_g)\ge1.5n-O(\log n)$ | Page images pp. 38:7, 38:19. Proof: from Lemma 42 (MS-11) and Lemma 46 (MS-13), "immediately" (p. 38:19). Trivial upper bound $CC(KW_g)+n+O(\log n)\le2n+O(\log n)$ (p. 38:7). Rule 4: model deterministic protocols; basis n/a; uniformity n.s. |
-| MS-3 | MS Thm 23, p. 38:8; restated p. 38:14 | $U_n$ | $MUX_n$, the same-function multiplexer game (Def. 7, p. 38:4) | XOR-composition $U_n\boxplus MUX_n$ (Def. 22, p. 38:8) | $CC$ | For all $n\in\mathbb N$: $CC(U_n\boxplus MUX_n)\ge1.5n-o(n)$ | Page images pp. 38:8, 38:14. Proof: Sect. 3, pp. 38:14 to 38:16 (not read beyond p. 38:14). Rate in $o(n)$: n.s. Rule 4 as MS-2 |
-| MS-10 | MS Lemma 35, p. 38:14 | $U_n$ | $MUX_n$ and $MUX'_n$ (Def. 34: $g(x)\oplus g(y)$ replaced by $x\oplus g(y)$) | XOR-composition | $CC^*$, one of $CC$, $CC^{hd}$, $CC^{phd}$ | For all $n\in\mathbb N$: $CC^*(U_n\boxplus MUX_n)\ge CC^*(U_n\boxplus MUX'_n)-O(1)$ | Page image p. 38:14. Proof given, p. 38:14 (it simulates a protocol for $U_{n+1}\circ MUX_{n+1}$, printed with $\diamond$-like symbol; scout's reading: $\boxplus$ meant). Rule 4: models deterministic, half-duplex, partially half-duplex protocols; uniformity n.s. |
-| MS-4 | MS Thm 40, p. 38:17; proof p. 38:18 | $U_n$ | $MUX_n$ | XOR-composition | $CC^{hd}$, half-duplex with adversary | For all $n$: $CC^{hd}(U_n\boxplus MUX_n)\ge(\frac1{\log\frac52}+\frac14)n-O(1)\ge1.006n-O(1)$ | Page images pp. 38:17, 38:18 (the proof writes $\log2.5$). Proof given, p. 38:18, via Lemma 41 (from [8, Thm 22], cited) and Lemma 35. Rule 4: model half-duplex protocols; basis n/a; uniformity n.s. |
-| MS-11 | MS Lemma 42, p. 38:18 | $U_n$ | some $g\colon\mathbb B^n\to\mathbb B^n$ | XOR-composition: $U_n\boxplus KW_g$ against $U_n\boxplus MUX_n$ | $CC$ against $CC^{hd}$ | There is $g$ with $CC(U_n\boxplus KW_g)\ge CC^{hd}(U_n\boxplus MUX_n)-O(\log n)$ | Page image p. 38:18. Proof given, p. 38:18 ("almost identical to the proof of Lemma 31"). Rule 4: models deterministic and half-duplex protocols; uniformity n.s. |
-| MS-5 | MS Thm 43, p. 38:18 | $U_n$ | some $g\colon\mathbb B^n\to\mathbb B^n$ | XOR-composition | $CC$ | There is $g$ with $CC(U_n\boxplus KW_g)\ge1.006n$ | Page image p. 38:18. **No written proof**: "Immediately we get the following theorem", after MS-4 and MS-11. Scout's remark: the statement has no error term, while MS-11 loses $O(\log n)$; $\frac1{\log_2 2.5}+\frac14=1.00647$, so the slack over $1.006$ is about $0.00047n$, which absorbs $O(\log n)$ for large $n$; for small $n$ the statement as printed is not argued in the source. Rule 4 as MS-2 |
-| MS-12 | MS Lemma 45, p. 38:19 | $U_n$ | some $g\colon\mathbb B^n\to\mathbb B^n$ | XOR-composition: $U_n\boxplus KW_g$ against $U_n\boxplus MUX_n$ | $CC$ against $CC^{phd}$ | There is $g$ with $CC(U_n\boxplus KW_g)\ge CC^{phd}(U_n\boxplus MUX_n)-O(\log n)$ | Page image p. 38:19. **Proof by reference**: the protocol in the proof of Lemma 42 is partially half-duplex; "The rest of the proof is identical to the proof of Lemma 42" (p. 38:19). Rule 4: models deterministic and partially half-duplex protocols; uniformity n.s. |
-| MS-13 | MS Lemma 46, p. 38:19 | $U_n$ | $MUX_n$ | XOR-composition | depth of a partially half-duplex protocol | Every partially half-duplex protocol for $U_n\boxplus MUX_n$ has depth at least $\frac32n-O(\log n)$ | Page image p. 38:19. Proof pp. 38:19 to 38:21 (not read beyond p. 38:19; it uses Lemma 47 and the proof of Thm 23). Rule 4: model partially half-duplex protocols (Def. 44, p. 38:19); uniformity n.s. |
-| MS-6 | MS Thm 49, App. A, p. 38:23; proof pp. 38:23 to 38:24 | $U_n$ | **some** Boolean $f$ (existence) | **block composition** $U_n\diamond g_m$ with rejection (Def. 48, p. 38:23) | $CC$ | There is $f\colon\{0,1\}^n\to\{0,1\}$ with $CC(U_n\diamond f_n)\ge1.5n-O(\log n)$ | Page images pp. 38:23, 38:24. Def. 48: $A,B\in\{0,1\}^{n\times m}$; output $(i,j)$ with $A[i,j]\ne B[i,j]$, or $\bot$ if $g(A[i])=g(B[i])$ for all $i\in[n]$. The proof builds $f\colon\{0,1\}^{n+\log n+1}\to\{0,1\}$, $f(x)=b_x\oplus g(x')[i_x]$, from the $g$ of MS-7, and ends with $CC(U_l\diamond f_l)\ge1.5n-O(\log n)$, $l=n+\log n+1$, "and hence" the statement (p. 38:24). Scout's reading: the last step renames the input length, for lengths of the form $n+\log n+1$. Not in the report or revision 1 (Sect. 0.3). Rule 4 as MS-2 |
-| MS-7 | MS Thm 51, p. 38:23 | $U_n$ | some $g\colon\mathbb B^n\to\mathbb B^n$ | XOR-composition, variant $U_n\boxplus KW'_g$ (Def. 50: $\bot$ allowed only if $x_a\oplus g(y_a)=x_b\oplus g(y_b)$) | $CC$ | For all $n$ there is $g$ with $CC(U_n\boxplus KW'_g)\ge1.5n-O(\log n)$ | Page image p. 38:23. **Proof by reference**: "If we do not use Lemma 35 in the proof of Theorem 21 then we prove the following lower bound" (p. 38:23). Rule 4 as MS-2 |
+| MS-2 | MS Thm 21, p. 38:7; restated p. 38:19 | $U_n$ | **some** $g\colon\{0,1\}^n\to\{0,1\}^n$ (existence) | **XOR-composition** $U_n\boxplus KW_g$ (Def. 20, p. 38:7) | $CC$ | For all $n\in\mathbb N$ there is $g$ with $CC(U_n\boxplus KW_g)\ge1.5n-O(\log n)$ | Page images pp. 38:7, 38:19. Proof as printed: "Together with Lemma 42, this lemma immediately implies our main result" (p. 38:19, page image), "this lemma" being Lemma 46; so from Lemma 42 (MS-11) and Lemma 46 (MS-13). **Scout's doubt, unaudited:** the printed step does not give the theorem. Lemma 42 bounds $CC$ by $CC^{hd}$, and Lemma 46 bounds partially half-duplex depth. Every partially half-duplex protocol is a half-duplex protocol (Def. 44), so $CC^{hd}\le CC^{phd}$, and the two lemmas together give no bound on $CC^{hd}$. Lemma 45 (MS-12), "the following analogue of Lemma 42", with Lemma 46 gives the bound. The report and revision 1 print the same step with their Lemma 38 (Sect. 0.3). Not in the report or revision 1: there the problem of Def. 20 is not defined (Sect. 0.3). Trivial upper bound $CC(KW_g)+n+O(\log n)\le2n+O(\log n)$ (p. 38:7). Rule 4: model deterministic protocols; basis n/a; uniformity n.s. |
+| MS-3 | MS Thm 23, p. 38:8; restated p. 38:14 | $U_n$ | $MUX_n$, the same-function multiplexer game (Def. 7, p. 38:4) | XOR-composition $U_n\boxplus MUX_n$ (Def. 22, p. 38:8) | $CC$ | For all $n\in\mathbb N$: $CC(U_n\boxplus MUX_n)\ge1.5n-o(n)$ | Page images pp. 38:8, 38:14. Proof: Sect. 3, pp. 38:14 to 38:16 (not read beyond p. 38:14). Rate in $o(n)$: n.s. Report and revision 1: Thm 31, the same bound for $UM_n$, which is LIPIcs $U_n\boxplus MUX'_n$ (Sect. 0.3). Rule 4 as MS-2 |
+| MS-10 | MS Lemma 35, p. 38:14 | $U_n$ | $MUX_n$ and $MUX'_n$ (Def. 34: $g(x)\oplus g(y)$ replaced by $x\oplus g(y)$) | XOR-composition | $CC^*$, one of $CC$, $CC^{hd}$, $CC^{phd}$ | For all $n\in\mathbb N$: $CC^*(U_n\boxplus MUX_n)\ge CC^*(U_n\boxplus MUX'_n)-O(1)$ | Page image p. 38:14. Proof given, p. 38:14. It simulates a protocol for $U_{n+1}\circ MUX_{n+1}$, printed with a small circle (page image at 300 dpi; revision 2 p. 14 the same); scout's reading: $\boxplus$ meant. Not in the report or revision 1 (Sect. 0.3). Rule 4: models deterministic, half-duplex, partially half-duplex protocols; uniformity n.s. |
+| MS-4 | MS Thm 40, p. 38:17; proof p. 38:18 | $U_n$ | $MUX_n$ | XOR-composition | $CC^{hd}$, half-duplex with adversary | For all $n$: $CC^{hd}(U_n\boxplus MUX_n)\ge(\frac1{\log\frac52}+\frac14)n-O(1)\ge1.006n-O(1)$ | Page images pp. 38:17, 38:18 (the proof writes $\log2.5$). Proof given, p. 38:18, via Lemma 41 (from [8, Thm 22], cited) and Lemma 35. Report and revision 1: Thm 36, the same bound for $UM_n$, without the step through Lemma 35 (Sect. 0.3). Rule 4: model half-duplex protocols; basis n/a; uniformity n.s. |
+| MS-11 | MS Lemma 42, p. 38:18 | $U_n$ | some $g\colon\mathbb B^n\to\mathbb B^n$ | XOR-composition: $U_n\boxplus KW_g$ against $U_n\boxplus MUX_n$ | $CC$ against $CC^{hd}$ | There is $g$ with $CC(U_n\boxplus KW_g)\ge CC^{hd}(U_n\boxplus MUX_n)-O(\log n)$ | Page image p. 38:18. Proof given, p. 38:18 ("almost identical to the proof of Lemma 31"). Report and revision 1: Lemma 38, for $UF^g_n$ and $UM_n$, without $-O(\log n)$, proof omitted (Sect. 0.3). Rule 4: models deterministic and half-duplex protocols; uniformity n.s. |
+| MS-12 | MS Lemma 45, p. 38:19 | $U_n$ | some $g\colon\mathbb B^n\to\mathbb B^n$ | XOR-composition: $U_n\boxplus KW_g$ against $U_n\boxplus MUX_n$ | $CC$ against $CC^{phd}$ | There is $g$ with $CC(U_n\boxplus KW_g)\ge CC^{phd}(U_n\boxplus MUX_n)-O(\log n)$ | Page image p. 38:19. **Proof by reference**: the protocol in the proof of Lemma 42 is partially half-duplex; "The rest of the proof is identical to the proof of Lemma 42" (p. 38:19). Report and revision 1: Lemma 41, for $UF^g_n$ and $UM_n$, without $-O(\log n)$ (Sect. 0.3). Rule 4: models deterministic and partially half-duplex protocols; uniformity n.s. |
+| MS-13 | MS Lemma 46, p. 38:19 | $U_n$ | $MUX_n$ | XOR-composition | depth of a partially half-duplex protocol | Every partially half-duplex protocol for $U_n\boxplus MUX_n$ has depth at least $\frac32n-O(\log n)$ | Page image p. 38:19. Proof pp. 38:19 to 38:21 (not read beyond p. 38:19; it uses Lemma 47 and the proof of Thm 23). Report and revision 1: Lemma 42, "has length $\frac32n-O(\log n)$", for $UM_n$ (Sect. 0.3). Rule 4: model partially half-duplex protocols (Def. 44, p. 38:19); uniformity n.s. |
+| MS-6 | MS Thm 49, App. A, p. 38:23; proof pp. 38:23 to 38:24 | $U_n$ | **some** Boolean $f$ (existence) | **block composition** $U_n\diamond g_m$ with rejection (Def. 48, p. 38:23) | $CC$ | There is $f\colon\{0,1\}^n\to\{0,1\}$ with $CC(U_n\diamond f_n)\ge1.5n-O(\log n)$ | Page images pp. 38:23, 38:24. Def. 48: $A,B\in\{0,1\}^{n\times m}$; output $(i,j)$ with $A[i,j]\ne B[i,j]$, or $\bot$ if $g(A[i])=g(B[i])$ for all $i\in[n]$. The proof builds $f\colon\{0,1\}^{n+\log n+1}\to\{0,1\}$, $f(x)=b_x\oplus g(x')[i_x]$, from the $g$ of MS-7, and ends with $CC(U_l\diamond f_l)\ge1.5n-O(\log n)$, $l=n+\log n+1$, "and hence" the statement (p. 38:24). Scout's reading: the last step renames the input length, for lengths of the form $n+\log n+1$. The proof uses Thm 51 (MS-7), which has no printed proof of its own (Sect. 1.2). Not in the report or revision 1 (Sect. 0.3). Rule 4 as MS-2 |
 | FMT-1 | FMT Thm 8.1, p. 33 | every non-constant $f\colon\{0,1\}^m\to\{0,1\}$ | every non-constant $g\colon\{0,1\}^n\to\{0,1\}$ | composition of functions (p. 32) | $L$, formula size | $L(f\diamond g)^{1+O\left(\frac1{\sqrt{\log L(f\diamond g)}}\right)}\ge\frac1{O(m^4)}\cdot L(f)\cdot\mathrm{Adv}_s^2(g)$ | Page image p. 33. arXiv v1, v2 differ (Sect. 0.4). Proof given, p. 33, from Lemma 7.6, Lemma 6.3, Cor. 3.13; it has "a constant $C>0$ such that for all non-constant $f$ and $g$", value n.s. Rule 4: model de Morgan formulas with bounded fan-in: binary tree, leaves literals, gates AND, OR; size = number of leaves (Def. 2.1, p. 6, page image); depth: none; uniformity: not applicable to $L$ of a single function |
 | FMT-2 | FMT Cor. 8.2, p. 34 | as FMT-1 | $g$ with $\mathrm{Adv}_s^2(g)\ge L(g)^{1-O(1/\sqrt{\log L(g)})}$ | composition of functions | $L$ | $L(f\diamond g)\ge\frac1{O(m^4)}\cdot L(f)^{1-O(1/\sqrt{\log L(f)})}\cdot L(g)^{1-O(1/\sqrt{\log L(g)})}$ | Page image p. 34. Proof given, p. 34. Called "a special case of the KRW conjecture for inner functions $g$ for which the soft-adversary bound is almost tight" (p. 33). Rule 4 as FMT-1 |
 | FMT-3 | FMT Cor. 8.3, p. 34 | as FMT-1 | every non-constant $g$; second part: $\mathrm{Khr}(g)\ge L(g)^{1-O(1/\sqrt{\log L(g)})}$ | composition of functions | $L$ | $L(f\diamond g)^{1+O(1/\sqrt{\log L(f\diamond g)})}\ge\frac1{O(m^4)}L(f)\,\mathrm{Khr}(g)$; and, under the condition, the bound of FMT-2 | Page image p. 34. "Immediate" from "the fact that $\mathrm{Khr}(g)\le\mathrm{Adv}_s^2(g)$ (Proposition 7.11)" (p. 34); no further proof. Scout's remark: Prop. 7.11 (p. 32, page image) gives $\mathrm{Adv}_u(f)\ge\sqrt{\mathrm{Khr}(f)}/4$, and Prop. 7.4 (p. 30) $\mathrm{Adv}_s\ge\mathrm{Adv}_u$, so $\mathrm{Khr}\le16\,\mathrm{Adv}_s^2$; the factor 16 is absorbed by $\frac1{O(m^4)}$. Rule 4 as FMT-1 |
 | FMT-4 | FMT Thm 1.1, p. 4; restated p. 34, proof pp. 35 to 36 | a maximally hard function (truth table part of the input) | $\mathrm{Surj}_n$, the Surjectivity function (Def. 8.4, p. 35) | a variant of the Andreev function with Parity replaced by Surjectivity (p. 4); for fixed $f$, $h_n=f\diamond\mathrm{Surj}_{2^k}$ (p. 35) | $L$ | There is a family $h_n\colon\{0,1\}^n\to\{0,1\}$ such that (1) $h_n$ has uniform depth-4 unbounded fan-in formulas of size $O(n^3)$; (2) the formula size of $h_n$ is at least $n^{3-o(1)}$ | Page images pp. 4, 34, 35. The proof rests on cited results: Lemma 8.5 ([6], Beame, Machmouchi), $\mathrm{Adv}_u(\mathrm{Surj}_{[s],2s-2})=\Omega(s)$ (p. 35), and a function with $L(f)=\Theta(2^k/\log k)$ by counting, "see [30, Theorem 1.23]" ([30] Jukna 2012; p. 36, extracted text); it applies Cor. 8.2. The proof aims at size $O(\frac{n^3}{\log^3n})$ (p. 35). Rule 4: problem $h_n$; model formulas; basis (1) unbounded fan-in AND, OR, depth 4, "variables or their negation at the leaves" (footnote 2, p. 4); (2) de Morgan formulas (Def. 2.1); size (1) $O(n^3)$ (2) $n^{3-o(1)}$; depth (1) 4 (2) none; uniformity (1) "uniform", the notion n.s.; (2) non-uniform lower bound |
-| Wu-5 | Wu Lemma 3.2 (boosting lemma), p. 15 | $U_m$ | $MUX_{\mathcal F}$, multiplexor restricted to a set $\mathcal F$ of functions $\{0,1\}^n\to\{0,1\}$ (p. 5) | $U_m\diamond MUX_{\mathcal F}$ | depth of a partially half-duplex protocol | Let $\Pi$ be a partially half-duplex protocol solving $U_m\diamond MUX_{\mathcal F}$, $\mathcal X=\{0,1\}^{m\times n}$, $\tau\in\{0,1\}^s$ a partial transcript after $s\le m$ rounds, $\mathcal S\subseteq\mathcal F\times\mathcal X$ with every input $((f,X),(f,X))$, $(f,X)\in\mathcal S$, consistent with $\tau$, and $\mathcal H\subseteq\mathcal U_{\mathcal S}$ such that every two distinct $f,g\in\mathcal H$ have some $X$ with $(f,X),(g,X)\in\mathcal S$ and $f(X)\ne g(X)$. If $d$ is the depth of $\Pi$ and $d-s\le n$, then $d\ge s+\log\log\mathcal H-\log m-\log n-6$ | Page image p. 15. As printed "$\log\log\mathcal H$"; scout's reading: $\log\log\lvert\mathcal H\rvert$. Domain graph $\Gamma_{\mathcal S}=(\mathcal U_{\mathcal S},\mathcal V_{\mathcal S},\mathcal E_{\mathcal S})$, Def. 3.1, p. 15. Proof given, pp. 15 to 16 (not read beyond p. 15). The original report differs (Sect. 0.5). Rule 4: model partially half-duplex protocols; uniformity n.s. |
+| Wu-5 | Wu Lemma 3.2 (boosting lemma), p. 15 | $U_m$ | $MUX_{\mathcal F}$, multiplexor restricted to a set $\mathcal F$ of functions $\{0,1\}^n\to\{0,1\}$ (p. 5) | $U_m\diamond MUX_{\mathcal F}$ | depth of a partially half-duplex protocol | Let $\Pi$ be a partially half-duplex protocol solving $U_m\diamond MUX_{\mathcal F}$, $\mathcal X=\{0,1\}^{m\times n}$, $\tau\in\{0,1\}^s$ a partial transcript after $s\le m$ rounds, $\mathcal S\subseteq\mathcal F\times\mathcal X$ with every input $((f,X),(f,X))$, $(f,X)\in\mathcal S$, consistent with $\tau$, and $\mathcal H\subseteq\mathcal U_{\mathcal S}$ such that every two distinct $f,g\in\mathcal H$ have some $X$ with $(f,X),(g,X)\in\mathcal S$ and $f(X)\ne g(X)$. If $d$ is the depth of $\Pi$ and $d-s\le n$, then $d\ge s+\log\log\mathcal H-\log m-\log n-6$ | Page image p. 15. As printed "$\log\log\mathcal H$"; scout's reading: $\log\log\lvert\mathcal H\rvert$. Domain graph $\Gamma_{\mathcal S}=(\mathcal U_{\mathcal S},\mathcal V_{\mathcal S},\mathcal E_{\mathcal S})$, Def. 3.1, p. 15. Proof given, pp. 15 to 16 (not read beyond p. 15). The original report differs (Sect. 0.5). Rule 4: model partially half-duplex protocols with adversary, as Wu defines them (Def. 2.24, p. 11, and p. 14; Sect. 2.7); uniformity n.s. |
 | Wu-1 | Wu Thm 3.5 (boosting theorem), p. 21 | $U_m$ | $MUX_{\mathcal F}$ | $U_m\diamond MUX_{\mathcal F}$ (p. 5) | $CC^{phd}$ | Let $m\ge1$, $n>2\log m+2$, $\epsilon\in(\frac{\log m+2}n,1-\frac{\log m}n)$, integers $c\ge\frac{2m+\log m}{\epsilon n-\log m-2}$, $t\ge c+4$, $s\le m-t-1$; $\lvert\mathcal F\rvert\ge2^{-2^{(1-\epsilon)n}}\cdot2^{2^n}$; $\mathcal X=\{0,1\}^{m\times n}$. If $CC^{phd}(U_m\diamond MUX_{\mathcal F})\ge s$ then $CC^{phd}(U_m\diamond MUX_{\mathcal F})\ge s+(1-\epsilon)n-\log m-\log n-6$ | Page image p. 21 (200 dpi). Proof given, p. 21, from Lemmas 3.2, 3.4; it ends with the same bound. The original report has $-\log m-2\log n-4$ (Sect. 0.5). Rule 4 as Wu-5 |
 | Wu-2 | Wu Thm 3.6, pp. 21 to 22 (= Thm 1.6, p. 5) | $U_m$ | $MUX_{\mathcal F}$ | as Wu-1 | $CC^{phd}$ | Let $m\ge1$, $n>2\log m+\log n+9$, $\epsilon\in(\frac{\log m+2}n,1-\frac{\log m+\log n+7}n)$, $\lvert\mathcal F\rvert\ge2^{-2^{(1-\epsilon)n}}\cdot2^{2^n}$. Then $CC^{phd}(U_m\diamond MUX_{\mathcal F})\ge m+n-\left\lceil\frac{2m+\log m}{\epsilon n-\log m-2}\right\rceil-\epsilon n-\log m-\log n-11$. Furthermore, for $m=\omega(\log^2n)$, $n=\omega(\sqrt m)$, $\epsilon=\frac{\sqrt m}n$: $\ge m+n-\lceil\frac{2m+\log m}{\sqrt m-\log m-2}\rceil-\sqrt m-\log m-\log n-11=m+n-O(\sqrt m)$ | Page images pp. 21, 22. Proof given, p. 22, by repeated use of Wu-1. Thm 1.6 (p. 5) states the asymptotic form with $\lvert\mathcal F\rvert\ge2^{2^n-2^{(1-\epsilon)n}}$. Rule 4 as Wu-5 |
 | Wu-3 | Wu Lemma 4.1, p. 22 | $U_m$ | $f\in\mathcal F$ | $U_m\diamond KW_f$ against $U_m\diamond MUX_{\mathcal F}$ | $CC$ against $CC^{phd}$ | For every set $\mathcal F$ of functions $\{0,1\}^n\to\{0,1\}$: $\max_{f\in\mathcal F}CC(U_m\diamond KW_f)\ge CC^{phd}(U_m\diamond MUX_{\mathcal F})-\log mn-2$ | Page image p. 22. Proof given, pp. 22 to 23. Footnote 1, p. 22: the proof of "a similar lemma in [MS21]" lets both players receive after reaching leaves, which "is problematic" when they get the same function. Rule 4: models deterministic and partially half-duplex protocols; uniformity n.s. |
@@ -296,11 +422,14 @@ applicable and is written "n/a".
 
 | # | Source, no., page | Statement |
 | --- | --- | --- |
-| MS-9 | MS Thm 17, p. 38:6 | Conjecture 15 implies $L(\mathrm{Andr}_{\boxplus m})=\Omega(n^{3+\epsilon})$ for some $m$. "The proof of this theorem is identical to the original proof of Håstad" (p. 38:6, page image). $\mathrm{Andr}_{\boxplus m}$ is Def. 16, p. 38:6. Rule 4: model de Morgan formulas (scout's reading of $L$, p. 38:4); size n.s.; uniformity n.s. |
+| MS-5 | MS Thm 43, p. 38:18 | There is $g\colon\mathbb B^n\to\mathbb B^n$ with $CC(U_n\boxplus KW_g)\ge1.006n$. Outer $U_n$, XOR-composition, measure $CC$. Page image p. 38:18. **No written proof**: "Immediately we get the following theorem", after MS-4 and MS-11; the text names neither. Scout's remark: the statement has no error term, while MS-11 loses $O(\log n)$; $\frac1{\log_2 2.5}+\frac14=1.00647$, so the slack over $1.006$ is about $0.00047n$, which absorbs $O(\log n)$ for large $n$; for small $n$ the statement as printed is not argued in the source. Report and revision 1: Thm 39, the same bound for $UF^g_n$ (Sect. 0.3). Rule 4: model deterministic protocols; basis n/a; uniformity n.s. (as MS-2). In Sect. 1.1 until run 3 |
+| MS-7 | MS Thm 51, p. 38:23 | For all $n$ there is $g\colon\mathbb B^n\to\mathbb B^n$ with $CC(U_n\boxplus KW'_g)\ge1.5n-O(\log n)$. Outer $U_n$; XOR-composition, variant $U_n\boxplus KW'_g$ (Def. 50: $\bot$ allowed only if $x_a\oplus g(y_a)=x_b\oplus g(y_b)$); measure $CC$. Page image p. 38:23. **Proof by reference**: "If we do not use Lemma 35 in the proof of Theorem 21 then we prove the following lower bound" (p. 38:23); the scout's doubt on the printed proof of Thm 21 carries here (row MS-2). In the report and revision 1 this is the main theorem, Thm 43, with Def. 29 ($UF^g_n$, the same problem); there it is derived from Lemma 42 "Together with Lemma 38" (Sect. 0.3). Rule 4 as MS-5. In Sect. 1.1 until run 3 |
+| MS-9 | MS Thm 17, p. 38:6 | Conjecture 15 implies $L(\mathrm{Andr}_{\boxplus m})=\Omega(n^{3+\epsilon})$ for some $m$. "The proof of this theorem is identical to the original proof of Håstad" (p. 38:6, page image). $\mathrm{Andr}_{\boxplus m}$ is Def. 16, p. 38:6. Report and revision 1: Thm 17 and Def. 16 the same; Conj. 15 differs in the order of quantifiers (Sect. 0.3). Rule 4: model de Morgan formulas (scout's reading of $L$, p. 38:4); size n.s.; uniformity n.s. |
 | FMT-5 | FMT Thm 8.7, p. 37 | For every $g\colon\{0,1\}^n\to\{0,1\}$ and integer $k=\log n+O(1)$, the "$g$-based Andreev function" $F(f,x_1,\dots,x_k)=(f\diamond g)(x_1,\dots,x_k)$, $f\colon\{0,1\}^k\to\{0,1\}$, $F\colon\{0,1\}^{2^k+nk}\to\{0,1\}$ on $N=\Theta(n\log n)$ variables satisfies: (1) if $\mathrm{Adv}_s^2(g)$ or $\mathrm{Khr}(g)$ is at least $\Omega(n^{2-o(1)})$ then $L(F)=\Omega(N^{3-o(1)})$; (2) if $L(g)=O(n^{2+o(1)})$ then $L(F)=O(N^{3+o(1)})$. "very similar to the proof of Theorem 1.1, and so we leave it to the reader" (p. 37, page image). Rule 4 as FMT-1 |
 | FMT-6 | FMT Cor. 8.8, p. 37 | "The formula complexity of the $\mathrm{Parity}_n$-based Andreev function is $\Theta(N^{3\pm o(1)})$." One sentence from FMT-5 and $\mathrm{Khr}(\mathrm{Parity})\ge n^2$ (p. 37). Inherits FMT-5 |
 | FMT-7 | FMT Cor. 8.9, p. 37 | For odd $m\ge3$ the Majority-based Andreev function has formula complexity $\Omega(N^{3-o(1)})$, from $\mathrm{Khr}(\mathrm{Majority})\ge\Omega(n^2)$ [33]. Inherits FMT-5. Scout's remark: the statement writes $\mathrm{Majority}_n\colon\{0,1\}^m\to\{0,1\}$ and then "$\mathrm{Majority}_n$-based" (page image; the same in arXiv v1, v2 Cor. 7.11 and v3) |
 | Wu-6 | Wu Fact 2.20, p. 10 | For an $(m,n)$ function bundle $F=(F_1,\dots,F_m)$ (Def. 2.19) and $h\colon\{0,1\}^{\log m+n}\to\{0,1\}$, $h(i,x)=F_i(x)$: $CC(U_m\diamond KW_h)\ge CC(KW_F)$. "implicit in [MS21]"; no proof (p. 10, page image). Rule 4: model deterministic protocols; uniformity n.s. |
+| Wu-7 | Wu Fact 2.23, p. 10 | Let $\mathcal P$ be the set of permutations of $\{0,1\}^n$, and $\mathcal F$ a set of $(n,n+1)$ function bundles, each $F=(F_1,\dots,F_n)$ generated from some $G\in\mathcal P$ by $F_i(x\circ z)=G(x)_i\oplus z$, $x\in\{0,1\}^n$, $z\in\{0,1\}$. Let $\mathcal X=\{X\in\{0,1\}^{n\times(n+1)}\mid x,a\in\{0,1\}^n,\ \forall i,\ X_i=x\circ a_i\}$. "Then the communication problem $MUX_{\mathcal F,\mathcal X}$ is essentially the same as the communication problem $U_n\boxplus MUX'_n$." $MUX_{\mathcal F,\mathcal X}$ is Def. 2.21; $U_n\boxplus MUX'_n$ is Def. 2.22, credited to [MS21], with permutations $F,G$ and $\bot$ allowed if $F\ne G$ or $a\oplus F(x)=b\oplus G(y)$. No proof; "essentially the same" is not made precise (p. 10, page image, run 3). Rule 4: model n.s.; uniformity n.s. Listed in Sect. 1.5 until run 3 |
 
 ### 1.3 Reported from other papers (as the paper reports; not sourced here)
 
@@ -322,7 +451,7 @@ applicable and is written "n/a".
 | Me Prop. 1.3, p. 3 | the weak KRW conjecture implies $\mathsf P\not\subseteq\mathsf{NC}^1$ ("folklore") | Meir 2020, Prop. 2.10 |
 | Me p. 6 | $U\diamond U$ (EIRS, alternative proof HW93); $KW_f\diamond U$ (GMWW, improved by KM18); $KW_f\diamond KW_{\mathrm{parity}}$ implicitly by Håstad, alternative proof DM16 | as named |
 | Me p. 6 | FMT21 generalized Håstad's result to $KW_f\diamond KW_g$ for every $f$ and every $g$ "for which the soft quantum adversary bound is tight"; that does not imply the weak conjecture, "since the only functions $g$ that satisfy the latter condition are relatively easy to compute ($D(g)\le2\log n$)" | FMT21 |
-| Me p. 6 | "Mihajlin and Smal [MS21] ... proved the weak KRW conjecture for compositions of the form $U\diamond KW_g$". Scout's remark: the bounds read in MS (LIPIcs) are $1.5n-O(\log n)$ with outer $U_n$ and inner length $n$ (MS-2, MS-6); the two descriptions differ; not argued here | MS21 |
+| Me p. 6 | "Mihajlin and Smal [MS21] ... proved the weak KRW conjecture for compositions of the form $U\diamond KW_g$". Scout's remark: the bounds read in MS (LIPIcs) are $1.5n-O(\log n)$ with outer $U_n$ and inner length $n$ (MS-2, MS-6; the scout doubts the printed derivation of MS-2, see that row); the two descriptions differ; not argued here | MS21 |
 | Me p. 6 | dR proved the monotone conjecture for every outer $f$ and a large family of inner $g$, and a semi-monotone conjecture for $U\diamond mKW_g$ | dRMN+20 |
 | Me Lemma 1.7, p. 8; Lemmas 2.30, 2.32, pp. 23 to 24 | the clique-number lower bound for $KW_f\diamond MUX_n$ ("implicit in [MS21]"); $CC(KW_g)\ge CC^{hd}(MUX_n)-O(\log n)$ and $CC(KW_g)\ge CC^{phd}(MUX_n)-O(\log n)$ for some $g$ (page image p. 24 for 2.32) | MS21 |
 | Me Def. 2.23, p. 21 | $CC(MUX_n)=n+\Theta(1)$: upper bound from Tardos, Zwick; lower bound "from the techniques of [MS21] (see Lemma 33 there)" (page image) | TZ97; MS21 |
@@ -356,7 +485,7 @@ applicable and is written "n/a".
 | S-dR6 | dR p. 55 | allowing failure when $a=b$ changes the complexity of $U_m\diamond mKW_g$ by at most two bits | cited to Håstad, Wigderson 1993; "It is not hard to see" |
 | S-dR7 | dR p. 14 | the observation of KRW95 (forcing a row with $a_i>b_i$) fails for semi-monotone composition | stated; Remark 3.3 (p. 34) repeats it |
 | S-dR8 | dR p. 90 | the Razborov rank measure "cannot prove interesting lower bounds for non-monotone KW relations" | cited to Razborov 1992 |
-| S-dR9 | dR pp. 83, 86, 87 | the semi-monotone parts of Thms 6.7 (general $n$) and 6.10 | "can be proved similarly"; "a similar calculation" (see dR-4, dR-5) |
+| S-dR9 | dR pp. 82, 83, 86, 87 | the semi-monotone parts of Thms 6.7 and 6.10 | "Similarly, our semi-monotone composition theorem implies that" (p. 82); "can be proved similarly" (pp. 83, 87); "a similar calculation" (p. 86) (see dR-4, dR-5) |
 | S-Me1 | Me p. 5 | if Thm 1.6 were proved for standard composition, it "will imply a new depth lower bound of $3.04\cdot\log n$" | no proof |
 | S-Me2 | Me p. 5 | Thm 1.6 can be strengthened to hold when $g$ is a random function, with high probability | "We believe ... we did not verify it" |
 | S-Me3 | Me p. 5 | the proof of Thm 1.6 "can be adapted to monotone circuits in a straightforward manner", so the main result holds for standard composition in the monotone setting; believed also for a random (slice) function | no proof |
@@ -378,11 +507,14 @@ applicable and is written "n/a".
 | S-Wu1 | Wu p. 23 | with the method, Dinur, Meir's Conjecture 9.4 holds with high probability "when choosing $f,\mathcal X$ randomly" | no proof |
 | S-Wu2 | Wu p. 23 | a similar result holds for most function bundles: $CC(KW_F)$ about $m+n-O(\sqrt m)$ | "can be done with a slightly different way of restriction"; no proof |
 | S-Wu3 | Wu p. 23 | the result can be extended to a slightly weaker bound in terms of protocol size | "We also suspect ... we haven't fully verify it" |
-| S-Wu4 | Wu p. 10 | Fact 2.20 (Wu-6), "implicit in [MS21]"; Fact 2.23: $U_n\boxplus MUX'_n$ "is essentially the same as" a multiplexor of function bundles $MUX_{\mathcal F,\mathcal X}$ | stated, no proof (page image) |
+| S-Wu4 | Wu p. 10 | Fact 2.20 (Wu-6), "implicit in [MS21]"; Fact 2.23 (Wu-7): a multiplexor of function bundles $MUX_{\mathcal F,\mathcal X}$ "is essentially the same as" $U_n\boxplus MUX'_n$ | stated, no proof (page image) |
 
 ### 1.5 Numbered statements without a row, by the rule of the table
 
-- **dR.** Claim 2.10 (subadditive measures); Thm 2.17, Thm 2.25, Thm 2.26, Cor. 2.27
+- **dR.** Thm 1.10, p. 15 (informal generalized lifting: a lifted search problem
+  $S\diamond\mathrm{gd}$ restricted to inputs $\mathcal X\times\mathcal Y$ of large average
+  degree needs $\Omega(Q(S)\cdot t)$ bits; extracted text, run 3; its formal form is Thm
+  5.1, below; arXiv v3 Thm 1.6, p. 10); Claim 2.10 (subadditive measures); Thm 2.17, Thm 2.25, Thm 2.26, Cor. 2.27
   (cited, Sect. 1.3); Facts 2.6, 2.21, 2.28 to 2.31, 2.35 to 2.38, 2.40 to 2.43; Lemma
   3.11 (existence of a live transcript of length $\lfloor\log L(mKW_f)-2\log m-2\rfloor$
   or a live leaf; p. 38, extracted text); Lemma 3.13 (cited); Lemma 3.16 and Props.
@@ -422,7 +554,8 @@ applicable and is written "n/a".
   **Lemma 7.6, p. 30**: a $q$-hiding projection to one variable with
   $q=1/\mathrm{Adv}_s(f)$ and $f|_\pi$ non-constant. Page images. The appendices were not
   listed.
-- **Wu.** Thm 2.7, Fact 2.9 (cited); Facts 2.23, 2.28, 2.29 (sets, protocols); Lemma 3.4
+- **Wu.** Thm 2.7, Fact 2.9 (cited); Facts 2.28, 2.29 (sets, protocols; Fact 2.23 is
+  row Wu-7 since run 3); Lemma 3.4
   (extraction lemma: sets of functions; not read).
 
 ## 2. Definitions the rows depend on
@@ -493,7 +626,19 @@ pair of full 4-ary trees $\Pi_A,\Pi_B$. Me Def. 2.31, p. 24 (page image), credit
 "[MS21, Lemma 32]": inputs are pairs $(g_A,x)$, $(g_B,y)$; a half-duplex protocol is
 partially half-duplex if on inputs with $g_A=g_B$ all rounds are classical; $CC^{phd}$
 the least complexity. MS Def. 44, p. 38:19 (page image): the same for
-$U_n\boxplus MUX_n$.
+$U_n\boxplus MUX_n$. Wu (run 3, page images pp. 11 to 14): Def. 2.24 (pp. 11 to 12),
+"half-duplex protocol with adversary": a pair of full 4-ary trees $(\Pi_A,\Pi_B)$ of the
+same depth $d$, edges labelled $\mathtt{r(0)},\mathtt{r(1)},\mathtt{s(0)},\mathtt{s(1)}$;
+each node's set of inputs is split by the action taken; rounds are classical, wasted
+(both send) or silent (both receive; the adversary chooses a bit for each player);
+$\Pi$ solves $S$ if for every input both leaves reached carry the same $z$ with
+$(x,y,z)\in S$, whatever the adversary chooses; $CC^{hd}(\Pi)=d$, $CC^{hd}(S)$ the least.
+"Partially half-duplex communication" (p. 14): Alice gets $(f,x)$, Bob $(g,y)$; "when
+$f=g$, the protocol is only allowed to perform classical rounds"; $CC^{phd}$ the
+complexity in that model. Scout's remark, unaudited: the restriction is worded as in
+MS Def. 44 and Me Def. 2.31; whether the three models agree in every detail was not
+determined. Wu's footnote 1 (p. 22) disputes a step of a proof in [MS21] (row Wu-3),
+not the definition.
 
 **2.8 XOR-composition** (MS). Def. 10, p. 38:4 (page image): for $k\mid n$, $f\colon
 \{0,1\}^n\to\{0,1\}$, $g\colon\{0,1\}^k\to\{0,1\}^k$, $(f\boxplus_m g)(x_{1,1},\dots,
@@ -576,7 +721,8 @@ or itself a composition of functions?
   monotone: "we believe this is true even when $g$ is a random (slice) function". Not
   proved.
 - **MS**: not found. MS-2, MS-5, MS-6, MS-7, MS-11, MS-12 give **some** $g$ or $f$
-  (existence). Thm 12 (Sect. 1.5) uses an iterated XOR-composition, conditional on
+  (existence; MS-5 and MS-7 have no printed proof, Sect. 1.2; the scout doubts the
+  printed derivation of MS-2). Thm 12 (Sect. 1.5) uses an iterated XOR-composition, conditional on
   Conjecture 11. MS-1 has the fixed inner multiplexer function $M_n$.
 - **FMT**: not found as a stated case. FMT-1 holds for every non-constant $g$, with the
   bound in terms of $\mathrm{Adv}_s^2(g)$. Scout's remark: the source states nothing for
@@ -699,7 +845,8 @@ given there.
 - **MS** abstract (p. 38:1): "there exists a function $g$ such that the composition of
   the universal relation with $g$ is significantly harder than just a universal
   relation". Full text: $1.5n-O(\log n)$ for the XOR-composition with $g\colon\{0,1\}^n
-  \to\{0,1\}^n$ (Thm 21) and for a block composition with an $f$ built from $g$ (Thm 49);
+  \to\{0,1\}^n$ (Thm 21; its printed derivation is doubted by the scout, row MS-2) and
+  for a block composition with an $f$ built from $g$ (Thm 49, through Thm 51, row MS-7);
   the trivial upper bound is $2n+O(\log n)$ (p. 38:7).
 - **FMT** abstract (p. 1, extracted text; the symbols are garbled in the text layer and
   read here as $\tilde\Omega(n^3)$): an $\tilde\Omega(n^3)$ formula size lower bound
@@ -725,8 +872,12 @@ given there.
   printed loss $O(\log^*n)$ does not follow from the two printed steps of the proof
   (scout's remark; the report and revision 1 state $O(\log n)$). Not resolved.
 - MS-5: the statement without an error term for small $n$ (scout's remark).
+- MS-2: the printed derivation ("Together with Lemma 42") does not give Thm 21; Lemma 45
+  does (scout's doubt, run 3). The doubt carries to MS-7, proved by reference to the
+  proof of Thm 21. The report and revision 1 print the same step with Lemma 38.
 - dR-4, dR-5, dR-6: "$=$" with an $\Omega$ term read as a lower bound (scout's reading).
-- The semi-monotone parts of dR-4 (general $n$) and dR-5 rest on "proved similarly".
+- The semi-monotone parts of dR-4 and dR-5 rest on one-sentence steps and on "proved
+  similarly".
 - Proofs not read in full: dR Sects. 3.2 to 3.4, 4.1 to 4.3, 5; Me Sects. 4.2, 5, 6;
   MS pp. 38:9 to 38:16, 38:20 to 38:21; Wu Lemma 3.2 proof beyond p. 15, Lemma 3.4;
   FMT Sects. 3 to 6.
@@ -735,8 +886,9 @@ given there.
   still not with the majority of them)". Not read here; it disagrees with Wu's title and
   Thm 4.2. Recorded for a later run; no verdict.
 - Journal and conference texts not opened: Meir 2025 (SICOMP, closed); the FOCS 2020
-  text of dR; the FOCS 2023 text of Me; the ECCC versions of dR and Me. Differences from
-  the versions read: not determined.
+  text of dR; the FOCS 2023 text of Me. Differences from the versions read: not
+  determined. The ECCC versions of dR and Me were compared in run 3 by text layer only,
+  for the row statements named in Sects. 0.1 and 0.2.
 - Earlier versions compared by text layer only (Sect. 0), except where page images are
   named.
 
@@ -746,15 +898,18 @@ given there.
   17); Sect. 2.1 (pp. 18 to 20), Sect. 2.3 (pp. 21 to 22), Defs. 2.19, 2.20, 2.23, Sect.
   2.7 to Cor. 2.27 (pp. 23 to 28); Sect. 3 opening, 3.1 (pp. 32 to 34); Def. 3.7, Thm
   3.8, Remark 3.9, the start of Sect. 3.2.2 (p. 37); Lemma 3.11 statement (p. 38); p.
-  39 (Cor. 3.12); Lemma 3.13 statement (p. 40); p. 43 (Lemmas 3.16, 3.17); p. 52 (Prop.
+  39 (Cor. 3.12); Lemma 3.13 statement (p. 40); Def. 3.15 (p. 42, run 3); p. 43 (Lemmas
+  3.16, 3.17); p. 52 (Prop.
   3.26 and proof); Thm 3.27 and the end of Sect. 3 (pp. 53 to 54); Sect. 4 opening to
   Prop. 4.4 (pp. 54 to 56); Thm 5.1 (p. 66); Sect. 6.2 to 6.4 with Thms 6.7, 6.10, 6.13,
   6.15 and their proofs (pp. 80 to 89); Sect. 7 (pp. 89 to 90).
   Page images (run 1, 110 dpi): pp. 4, 12, 13, 32, 54, 81, 85, 88, 89. Page images (run
   2, 100 to 200 dpi): pp. 11, 20, 22, 26, 27, 33, 34, 37, 39, 43, 52, 56, 66, 82, 83, 86,
-  87. Extracted text only: pp. 5 to 10, 14 to 19, 21, 23 to 25, 28, 38, 40, 53, 55, 80,
-  90.
-- **dR, arXiv v1, v2, v3**: statements of the rows, text layers.
+  87. Page images (run 3, 110 dpi): pp. 42, 82, 86. Extracted text only: pp. 5 to 10, 14
+  to 19, 21, 23 to 25, 28, 38, 40, 53, 55, 80, 90.
+- **dR, arXiv v1, v2**: statements of the rows, text layers; v1 Thm A.13 on a page
+  image (p. 53, run 3). **arXiv v3**: statements of the rows on page images (run 3;
+  pages in Sect. 0.1); definitions numbered by text layer.
 - **Me, arXiv v5**: abstract, Sect. 1 to the start of 1.2.3 (pp. 1 to 8), Remarks 1.9,
   1.13 (pp. 9, 12); Defs. 2.5 to 2.7, Prop. 2.9 (p. 17); Thm 2.20 (p. 20); the end of
   p. 20, Def. 2.23, Sect. 2.4 opening and Def. 2.24 (pp. 20 to 22); Lemma 2.30 to Thm
@@ -770,7 +925,11 @@ given there.
   38:22); references 13 to 18; App. A and App. B in full (pp. 38:23 to 38:24). Page
   images: pp. 38:2, 38:4 to 38:8, 38:18, 38:23, 38:24 (run 1); 38:3, 38:14, 38:17, 38:19
   (run 2). Extracted text only: pp. 38:1, 38:21, 38:22.
-- **MS, ECCC report, revisions 1 and 2**: statements named in Sect. 0.3, text layers.
+- **MS, ECCC report and revision 1**: every page by text layer, diffed against each
+  other; the statements of Sect. 0.3 on page images (run 3): report pp. 4 to 7, 12,
+  13, 15 to 17; revision 1 pp. 4 to 7, 12, 16, 17. Proofs not read beyond the pages
+  named. **Revision 2**: the statements of Sect. 0.3 by text layer; page images pp. 4,
+  6, 14, 19 (run 3).
 - **FMT, journal**: abstract (p. 1, extracted text); Sect. 1.1.1 to 1.4 and Def. 2.1
   (pp. 3 to 6); Sect. 3.3.2 to 3.3.3 (p. 14); Sect. 7.1 from Def. 7.3 to Lemma 7.6 (p.
   30); Sect. 7.2 (p. 32); Sect. 8 in full (pp. 32 to 37; p. 36 extracted text). Page
@@ -778,7 +937,8 @@ given there.
 - **FMT, arXiv v1, v2, ITCS**: statements of the rows, text layers. **arXiv v3**: bitmap
   comparison and page images pp. 32, 34, 37.
 - **Wu, revision 1**: abstract (p. 1); Sect. 1 to "Our approach" (pp. 3 to 5); p. 10
-  (Defs. 2.19 to 2.22, Facts 2.20, 2.23); p. 15 (Def. 3.1, Lemma 3.2); Thms 3.5, 3.6
+  (Defs. 2.19 to 2.22, Facts 2.20, 2.23); Sect. 2.3 with Def. 2.24 and the partially
+  half-duplex model (pp. 11 to 14; page images, run 3); p. 15 (Def. 3.1, Lemma 3.2); Thms 3.5, 3.6
   with proofs (pp. 21 to 22); Sect. 4 in full (pp. 22 to 23); Sect. 5 (pp. 23 to 24).
   Page images: pp. 4, 5, 21, 22, 23 (run 1); 3, 10, 15, 21 at 200 dpi (run 2).
   Extracted text only: pp. 1, 9, 24.
@@ -808,7 +968,10 @@ given there.
   \{0,1\}^n$", $D(f\boxplus_m g)\ge D(f)+\epsilon n$ (scout's remark: here $g$ is
   universally quantified, in Conj. 11 and Conj. 15 existentially; the same wording in
   revision 2; the report and revision 1 quantify $g$ existentially, Sect. 0.3). Conj. 15,
-  p. 38:6: there is $g$ with $L(f\boxplus_m g)\ge2^{\epsilon n}\cdot L(f)$.
+  p. 38:6 (page image, run 3): there are $m$ and $\epsilon>0$ such that for all $n$ and
+  every non-constant $f$ there is $g$ with $L(f\boxplus_m g)\ge2^{\epsilon n}\cdot L(f)$
+  (the report and revision 1 put "for all $n$" first and choose $m$ after $f$, Sect.
+  0.3).
 - **FMT** p. 3 (page image): formula-size form: "the formula size of the resulting
   function, $f\diamond g$, is (roughly) the product of the formula sizes of $f$ and
   $g$"; credited to Karchmer, Raz, Wigderson [31]; footnote 1: "the original KRW
