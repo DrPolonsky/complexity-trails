@@ -508,3 +508,38 @@ corrected (run 169); the second audit of A-11 passed with three minor defects (r
   80 and 95. Sources with no open copy are listed in the hand-ins of runs 229, 233,
   235 and 238.
 
+## Checkpoint 12, 9 Dec 2026, 09:22 EST: the morning window, stopped at about half (block 5)
+
+- **Profile.** `standard`, with the owner's word of 8 Dec, 20:09 (`ops/LOAD.md`): in a
+  window that overlaps 10:00 to noon the chair stops at about 50 percent. Usage watch
+  now: 47 percent of the five-hour window (resets 13:40), 84 percent of the
+  week. Nothing is in flight.
+- **Runs.** 242 to 249, as the run log of `e2/BOARD.md` lists them.
+- **No hand-in passed in this window.** Each of the four lines moved one step:
+  - K-05, the builder's note on seeds N8 and N9: failed its first audit on two major
+    defects, both mathematical. A second builder run is handed in and merged into
+    `team/k` from its run branch. Its audit is owed.
+  - M-07, the scout note on a superlinear size threshold: failed its first audit. A
+    second scout run is handed in. Its audit is owed.
+  - M-08, the scout note on the two seeds of N15: failed its first audit. A second
+    scout run is handed in. Its audit is owed.
+  - R-02, natural proofs for formulas: failed its second audit on a missed source.
+    Stuck; the ruling `2026-12-09-R-02-chair-1.md` allows a third attempt. Owed.
+- **One audited fact.** The first audit of M-07 read the theorem that the note names
+  as its answer on the page image and confirms that it is of the asked form: Allender,
+  Koucký 2010, Theorem 4.5, a wire bound of $n^{1+\varepsilon}$ against non-uniform
+  $\mathsf{NC}^1$ circuits for a matrix problem in $\mathsf{NL}$. The hypothesis bounds
+  size at logarithmic depth. The note itself has not passed.
+- **Chair's notes added to the board.** Slides and talks as sources.
+- **Where gate E2-1 stands.** As at checkpoint 11: none of M-10, K-06, R-01 is
+  started. M-10 waits for M-07 and M-08; K-06 for K-05 and M-10; R-01 for R-02.
+- **Slips.** The four runs of this window that revised or audited search notes cost
+  more than the chair planned, so the audits of the three revisions did not fit.
+- **Next, in the window of 13:40.** The chair stops at about 50 percent there too,
+  until the owner says otherwise. In this order: the second audits of K-05, M-07 and
+  M-08; the third scout run of R-02 and its audit; the builder run of M-08; then M-10,
+  R-01 and K-06.
+- **For the owner.** The week stands at 84 percent. A half window of the chair
+  adds about 6 percent. The watch's weekly stop mark is 95. Without a reset of the
+  weekly figure the chair has room for one half window and part of another.
+
