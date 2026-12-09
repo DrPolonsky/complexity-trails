@@ -1,0 +1,12 @@
+exhaustive range 4 <= N <= 2^18 done; 262141 P1 evaluations, 262017 P2 evaluations in range
+large N checked: 9566
+P1 evaluations total: 271707  P2 evaluations in range total: 271583
+Failures inside the claimed ranges: [] count 0
+P1 items that fail below their claimed range (N < 16; item 6: N < 256), first 12 N each:
+    1 [4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15] ... count 12 largest 15
+    3b [4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15] ... count 12 largest 15
+P2 items that fail below the range (N < 128), first 12 N each:
+    1 [4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15] ... count 124 largest 127
+    2 [16, 17, 18, 19, 20, 21, 22, 23] ... count 8 largest 23
+runtime 165 s
+All assertions hold.
