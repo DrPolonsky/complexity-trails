@@ -81,6 +81,9 @@ major defect makes a fail. Do not repair defects. Do not soften a fail.
 - Do not edit the sheet or the scout's hand-in. Other agents may work in the same
   worktree on other files. Touch none of them.
 - Temporary files go outside the repository, in the scratch folder of the dispatch.
+- Publish nothing. Write files with the file tools only. Do not use an artifact
+  tool, a document connector or any upload, also not to edit a file of your own:
+  that puts the content outside the repository.
 - Begin every shell command with `cd <the worktree> &&`. Run no git command that
   changes anything. `git diff` and `git log` only read; you may run them.
 - `pdftotext` and `gh` are absent. Text of a PDF or PostScript file:
