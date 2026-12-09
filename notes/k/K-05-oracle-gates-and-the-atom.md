@@ -661,29 +661,95 @@ add what this note proves.
    random function has that cost up to a constant factor, with probability
    $1-2^{-2^{r-1}}$.
 5. "The analysis session knows no proved bound $D(h\diamond g)\ge D(g)+\omega(\log m)$ in
-   which $g$ is a random function or a composition." **Refuted as written, for $g$ a
-   composition.** By Lemma C and Corollary C (a), (c), for $m\ge3$, the $h$ of Lemma F
-   (a) on $m$ bits (N9's letters) and $g=\oplus_a^{\diamond j}$, $a\ge2$, $j\ge1$:
-   $D(h\diamond g)>D(g)+m-1-\log(4+\log(m+1))+\log c_1-2$, a gain $\omega(\log m)$. It
-   rests on Ta-1 (sourced) and on Lemmas C, D, F, P (derived here).
-   **Corrected form.** In the audited sheets and in this note, a proved bound
-   $D(h\diamond g)\ge D(g)+\omega(\log m)$, with $h$ a function on $m$ bits, is had only
-   for $g$ a parity function, which includes every composition of parities (Lemma C).
-   For inner majority, Gál, Tal, Trejo Nuñez Thm 3.1 give a formula-size factor
-   $m^2/\mathrm{polylog}$, but no depth gain over $D(\mathrm{Maj}_m)$ follows, since the
-   sheets give no upper bound on $D(\mathrm{Maj}_m)$ near $2\log m$ (GTT p. 35:12 records
-   a formula upper bound $O(n^{3.91})$; my comparison). For $g$ a random function on any
-   number of bits, or $g$ a composition of functions not all parity: no source found
-   after a search under: S6 to S9; T5, T10 (K-05-PA Section 0); and the sources of
-   K-03a and K-03b. In particular no sheet has such a bound with $g=h^{\diamond j}$ and
-   $h$ hard, the case Lemma 7 of K-04 needs. For $h=\oplus_a$ itself,
+   which $g$ is a random function or a composition." **Refuted as written, for $g$
+   random and for $g$ a composition** (changed in run 2; run 1 refuted it for
+   compositions only, and its corrected form was false: first audit, defect M2). Here $h$
+   is on $m$ bits (N9's letters), and $g$ is non-constant on $m'$ bits, $m'$ free. Write
+   $\delta(x)=1+\log(1+\log(2x+2))$; then $x-\delta(x)$ increases for $x\ge1$ (its
+   derivative is $1-1/((\ln2)^2(x+1)(1+\log(2x+2)))>0$).
+
+   **Corrected form (derived).** The note derives a gain $D(h\diamond g)-D(g)=\omega(\log m)$
+   in exactly two cases, (i) and (ii); the case (iii) is left.
+
+   (i) *Every inner function of smaller depth.* $D(h\diamond g)-D(g)\ge D(h)-D(g)$
+   (Lemma T$'$). So for every function $s$, a gain $\ge s(m)$ holds for every non-constant
+   $g$ with $D(g)\le D(h)-s(m)$, random, composed or other. Let $h$ satisfy
+   $D(h)>m-\delta(m)$: a uniformly random $h$ does with probability $>1-2^{-2^{m-1}}$
+   (Lemma T2), and some $h$ does (K-04 Lemma 6b). Then:
+   - $g$ uniformly random on $m'\le m$ bits: $D(g)\le m'+\lceil\log m'\rceil$ (K-04
+     Lemma 6a), and $g$ is non-constant with probability $1-2^{1-2^{m'}}$. Gain
+     $>m-m'-\lceil\log m\rceil-\delta(m)$, which is $\omega(\log m)$ when
+     $m-m'=\omega(\log m)$. For $m'=\lfloor m/2\rfloor$: gain
+     $>\lceil m/2\rceil-\lceil\log m\rceil-\delta(m)$.
+   - $g=\oplus_a^{\diamond j}=\oplus_{a^j}$, $a\ge2$, $j\ge1$, with $a^j\le2^{m/3}$:
+     $D(g)\le2\lceil j\log a\rceil\le\frac{2m}3+2$ (Lemma P, Corollary C c). Gain
+     $>\frac m3-2-\delta(m)$. No use of the Ta-1 reading.
+   - every composition $g=g_1\diamond g_2$ of non-constant functions with
+     $D(g_1)+D(g_2)\le D(h)-s(m)$ (K-04 Lemma S): gain $\ge s(m)$.
+
+   (ii) *Inner parity of every size* (**Ta-1 reading**, Section 5.3). For every
+   non-constant $h$ on $m$ bits and every $m'\ge1$:
+   $D(h\diamond\oplus_{m'})-D(\oplus_{m'})>\log L(h)+\log c_1-2$ (Lemma C). For the $h$
+   of Lemma F (a), $m\ge3$: $>m-3-\log(4+\log(m+1))+\log c_1$ (Corollary C a), which is
+   $\omega(\log m)$, for every $m'$, also when $D(\oplus_{m'})\ge D(h)$; the same for
+   $g=\oplus_a^{\diamond j}$ (Corollary C c). This is where inner parity differs from (i):
+   the gain does not depend on the inner size. Without the Ta-1 reading, inner parity is
+   covered only by (i), that is for $2\lceil\log m'\rceil\le D(h)-\omega(\log m)$.
+
+   (iii) *Left: $g$ not a parity, with $D(g)\ge D(h)-C\log m$ for a constant $C$.* Here
+   Lemma T$'$ gives at most $C\log m$, and the note derives no gain $\omega(\log m)$. Two
+   cases of this class, with the reason they are in it:
+   - $g$ uniformly random on $m'\ge m$ bits. With probability $>1-2^{-2^{m'-1}}$,
+     $D(g)>m'-\delta(m')\ge m-\delta(m)\ge D(h)-\lceil\log m\rceil-\delta(m)$ (Lemma T2;
+     monotonicity of $x-\delta(x)$; $D(h)\le m+\lceil\log m\rceil$ by K-04 Lemma 6a).
+     The case $m'=m$ is two random levels, Section 7.
+   - $g=h_2^{\diamond j}$, $j\ge1$, with $h_2$ on $m\ge3$ bits and $D(h_2)>m-\delta(m)$.
+     As $m-\delta(m)\ge0$ for $m\ge3$, $h_2$ is not constant, nor are its iterates (proof
+     of Lemma O1 b). So $D(g)\ge D(h_2)$ (Lemma T$'$ for $j\ge2$), and $D(g)\ge D(h)-\lceil\log m\rceil-
+     \delta(m)$ as above. This is the case that K-04 Lemma 7 needs, with $h_2=h$.
+
+   What the sheets record for class (iii). Formula-size bounds with a general inner
+   function: FMT-1, FMT-3 (every non-constant $g$, measured by $\mathrm{Adv}_s(g)$ or
+   $\mathrm{Khr}(g)$; K-03b), FMT-2 ($g$ with $\mathrm{Adv}_s^2(g)\ge
+   L(g)^{1-O(1/\sqrt{\log L(g)})}$); with inner majority or majority-like functions:
+   Gál, Tal, Trejo Nuñez Thms 3.1, 4.2 (K-05-PA 2.8, row B5 b); a communication bound
+   with the multiplexer function as inner function: MS-1 (K-03b), whose proof rests on
+   the bound KM-3, with its proof deferred to a version not found (K-03b, scout's
+   remarks). I derive no depth gain from any of them. MS-1, with the equality of depth
+   and the communication complexity of the Karchmer–Wigderson relation and an upper
+   bound $D(M_n)\le n+O(\log n)$, might give one for $g=M_n$; neither step is taken from
+   a sheet or written out here, so I make no claim either way for $g=M_n$. For $g$
+   uniformly random on $m'\ge m$ bits, FMT-1 cannot give one (my comparison): it bounds
+   $L(h\diamond g)^{1+O(1/\sqrt{\log L(h\diamond g)})}$ from below by
+   $L(h)\,\mathrm{Adv}_s^2(g)/O(m^4)$, with $\mathrm{Adv}_s(g)\le m'$ (Remark 7.8, as
+   K-05-PA records it; reading: the $O(m^4)$ is at least 1 and the exponent is at least
+   1); through Lemma D this
+   certifies at most $\log L(h)+2\log m'\le m+\lceil\log m\rceil+2\log m'$ (Lemma D, K-04
+   Lemma 6a), which exceeds $m'-\delta(m')$ by at most
+   $\lceil\log m\rceil+2\log m+\delta(m)$ for $m\ge4$, since $2\log x+\delta(x)-x$
+   decreases for $x\ge4$.
+   **No source found** that states a gain $D(h\diamond g)\ge D(g)+\omega(\log m)$ for $g$
+   uniformly random on $m'\ge m$ bits, or for $g=h_2^{\diamond j}$ with $h_2$ as above,
+   after a search under: S6 to S9; T5, T10 (K-05-PA Section 0); and the sources of K-03a
+   and K-03b. For the other functions of class (iii) I make no claim either way.
+
+   Run 1's last remark stands: for $h=\oplus_a$ itself,
    $D(\oplus_a^{\diamond k})=D(\oplus_{a^k})\le2\lceil k\log a\rceil<2k\log a+2$ (Lemma P,
    Corollary C c), so $D(\oplus_a^{\diamond k})\ge k\,t(a)$ for all $k$ forces
    $t(a)\le2\log a$: the case $C=2$ of K-04 Prop. 5.
+
+   *Check against the other statements of this note* (run 2). Lemma C and Corollary C
+   are case (ii). Section 7, "Why both levels must be random", is case (i). Lemma T,
+   "What is derived for two random levels" and Atom$(t)$ are case (iii) with $m'=m$; they
+   derive gain 0 there, which (iii) allows. Lemma A and Section 8 give upper limits on
+   what adversary bounds certify, not gains. Section 5.3 ("no gain for a second hard
+   level") is about parity iterates, case (ii). No statement of the note derives a gain
+   $\omega(\log m)$ in class (iii).
 6. "If that is right, the first open case, the atom, is two random levels."
    **Corrected**, Section 7: the existential two-level case is trivial; with both
-   levels independent random functions on $m$ bits, the sheets and this note prove a
-   gain of 0 and no more; Atom$(t)$ below is the exact statement. That it is "the first"
+   levels independent random functions on $m$ bits, this note derives a gain of 0, and
+   no more is derived here or recorded in the sheets (case iii of sentence 5);
+   Atom$(t)$ below is the exact statement. That it is "the first"
    open case: no source names it so, after a search under: S7, S9; T5, T10 (K-05-PA,
    row B6). The sheets name one random level (random inner with arbitrary outer, or
    random outer with arbitrary inner) as sufficient and not proved (K-03a Sect. 3, 4:
@@ -706,6 +772,13 @@ block. The restriction is $h$ of the literals $x_{i,p}$ (or of their negations);
 the literals at the leaves of a circuit for $h$ shows that $h(\neg z)$ has depth $D(h)$.
 $\square$
 
+**Lemma T$'$ (added in run 2).** For every $m,m'\ge1$, every $h$ on $m$ bits and every
+non-constant $g$ on $m'$ bits: $D(h\diamond g)\ge D(h)$.
+
+*Proof.* The proof of "$\ge D(h)$" in Lemma T. It uses only that $g$ depends on some
+position $p$, which holds as $g$ is not constant, and not that $m'=m$; nor that $h$ is
+not constant. $\square$
+
 **Lemma T2 (random levels have depth near $m$).** For a uniformly random $h$ on $m\ge1$
 bits, $D(h)>m-1-\log(1+\log(2m+2))$ with probability greater than $1-2^{-2^{m-1}}$.
 
@@ -717,7 +790,7 @@ $2^{d+1}(1+\log(2m+2))>2^{m-1}$, so $d+1>m-1-\log(1+\log(2m+2))$; and $D(h)\ge d
 the other functions. Case 2: no such $d$; then $1+\log(2m+2)>2^{m-1}$, so
 $m-1-\log(1+\log(2m+2))<0\le D(h)$ for every $h$. $\square$
 
-**What is proved for two random levels.** From Lemmas T, T2 (derived here), for
+**What is derived for two random levels.** From Lemmas T, T2 (derived here), for
 independent uniform $h,g$ on $m$ bits, with probability greater than
 $1-2\cdot2^{-2^{m-1}}$:
 $$m-1-\log(1+\log(2m+2))\ <\ D(h\diamond g)\ \le\ 2(m+\lceil\log m\rceil),\qquad D(h\diamond g)-D(g)\ \ge\ 0.$$
@@ -738,11 +811,13 @@ recorded; comparisons mine):
   random functions.
 - Adversary bounds: at most $2\log m+O(1)$ per level in depth (Section 8).
 
-**The first case the sheets leave open, exactly.** For $t\colon\mathbb N\to\mathbb N$:
+**A case the sheets leave open, stated exactly** (heading changed in run 2; run 1 wrote
+"the first case", which no sheet supports: first audit, minor m7). For
+$t\colon\mathbb N\to\mathbb N$:
 $$\mathrm{Atom}(t):\quad\exists m_0\ \forall m\ge m_0:\quad\Pr_{h,g}\big[D(h\diamond g)\ge D(g)+t(m)\big]\ \ge\ \tfrac12,$$
-$h,g$ independent and uniform on $\{0,1\}^m\to\{0,1\}$, $D$ as in K-04, 1.1. Proved:
-Atom$(0)$ (Lemma T). For no $t$ with $t(m)\ge1$ for all large $m$ is Atom$(t)$ proved
-in the sheets or here: no source found after a search under: S7, S9; T5, T10 (K-05-PA
+$h,g$ independent and uniform on $\{0,1\}^m\to\{0,1\}$, $D$ as in K-04, 1.1. Derived
+here: Atom$(0)$ (Lemma T). For no $t$ with $t(m)\ge1$ for all large $m$ is Atom$(t)$
+recorded in the sheets or derived here: no source found after a search under: S7, S9; T5, T10 (K-05-PA
 Section 0); K-03a and K-03b sources. The case that K-04's threshold names is
 $t(m)/\log m\to\infty$.
 
