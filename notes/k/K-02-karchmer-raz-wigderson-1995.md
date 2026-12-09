@@ -45,8 +45,11 @@ journal's page numbers could not be checked.
   in three: [5] "Personal communication, 1990" in Crossref against "Private
   communication, (1990)" in the author copy; [13] "Proc. 7th Ann. IEEE Conf. Structure
   in Complexity Theory" in Crossref against "Proc. 7th Ann. Symp. Structure in
-  Complexity Theory" in the author copy; [14] the same pair with "6th". The rest differ only in punctuation and the encoding of
-  $\pi$. Not verified: that the Crossref deposit reproduces the printed reference list.
+  Complexity Theory" in the author copy; [14] the same pair with "6th". The rest
+  differ only in form: punctuation, the encoding of $\pi$, an "and" before the last
+  author in Crossref ([2], [4], [6], [7], [9], [13] to [16], [18]), and "Personal"
+  capitalized in Crossref in [17] and [20] where the author copy has "personal". Not
+  verified: that the Crossref deposit reproduces the printed reference list.
 - The text of the theorems in print could not be compared.
 
 **How the conference version differs.** Not read, so not compared statement by
@@ -241,15 +244,27 @@ ranking of mine.
   $C(R_{f\diamond g})$ is not too far from $C(R_f)+C(R_g)$, then
   $\mathsf{NC}^1\ne\mathsf P$.
 - p. 7, before Theorem 5.1: the theorem shows that "some possible answers to question
-  4.1" imply $\mathsf{NC}^1\ne\mathsf P$; the condition needed is "much weaker than the
-  separation provided by the examples in the previous section", that is, Theorems 4.2
-  and 4.3.
+  4.1" imply $\mathsf{NC}^1\ne\mathsf P$. The next sentence reads: "Note that the
+  condition we need is much weaker than the separation provided by the examples in the
+  previous section." The source does not say which examples are meant. Two readings
+  follow; neither is stated by the source, and this sheet does not choose between them.
+  - Reading 1 (scout's reading, after audit 2): the examples are the gap constructions
+    of Section 4, Sipser's and Pudlák's (p. 6). Section 4 uses the word "example" for
+    Pudlák's construction and in "We know of no example that achieves a bigger gap".
+    On this reading the hypothesis of Theorem 5.1 tolerates a far larger gap than these
+    examples show.
+  - Reading 2 (scout's reading, after audit 2): the examples are the parity results,
+    Theorems 4.2 and 4.3 (pp. 6 to 7). Section 4 calls them a "case" (p. 6) and
+    "results" (p. 7), not examples. On this reading the hypothesis asks far less than
+    the near-additivity proved there.
 - p. 7, after the proof of Theorem 5.1: $f$ need not be explicit and could be random;
   the full strength of the assumption is not needed; the assumptions can be weakened
   "in many ways without weakening the conclusion"; Theorem 5.2 is given as an example.
   After its proof (p. 8): "And so on and so forth."
-- p. 9: the conjecture F was made "with the obvious motivation of testing our approach";
-  Lemma 6.1 reduces $R_{f_1\diamond\dots\diamond f_k}$ to $U_{k,n}$.
+- pp. 8 to 9: Section 6 opens with "One way to test our approach" and introduces
+  $U_{k,n}$ (p. 8); Lemma 6.1, stated on p. 8 with its proof ending on p. 9, reduces
+  $R_{f_1\diamond\dots\diamond f_k}$ to $U_{k,n}$. On p. 9 the conjecture F is said to
+  have been made "with the obvious motivation of testing our approach".
 - p. 11: in the monotone case, intuition (i) is proved: Lemma 8.1,
   $R^m_f\otimes R^m_g\le R^m_{f\diamond g}$. A non-monotone analogue is not stated in
   the source.
@@ -470,7 +485,7 @@ $\mathsf{P}\not\subseteq\mathsf{NC}^1$ (Karchmer, Raz, Wigderson 1995)." Split i
   far", with no quantifier.
 
 **N5, status line.** "the abstracts of de Rezende and others 2024 and of Meir 2025
-restate it". Not found: it concerns other sources, not opened in this run.
+restate it". Not checked here; those are other sources.
 
 **N3, the parts restated.** One verdict per sentence of N3.
 
