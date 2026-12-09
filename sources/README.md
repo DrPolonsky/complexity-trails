@@ -262,3 +262,17 @@ This list has 40 files, saved up to checkpoint 9.
 | `Mihajlin-Smal-2021-XOR-KRW-conjecture-CCC-LIPIcs.pdf` | Mihajlin, Smal 2021, doi 10.4230/LIPIcs.CCC.2021.38 | K-04 scout (run 197) |
 | `Barak-Kalai-Raz-Vadhan-Vishnoi-2023-works-of-Wigderson-arXiv2307.09524v1.pdf` | Barak, Kalai, Raz, Vadhan, Vishnoi, arXiv 2307.09524v1, an exposition | K-04 scout (run 197) |
 | `Chukhin-Kulikov-Mihajlin-2025-STACS-LIPIcs.STACS.2025.26.pdf` | Chukhin, Kulikov, Mihajlin 2025, doi 10.4230/LIPIcs.STACS.2025.26 | K-04 scout (run 197) |
+
+## Received from the owner, 8 Dec 2026 (after checkpoint 9)
+
+Four files, placed in `sources/pdf/` by the owner at about 19:56 and renamed by the
+chair. Identified from the first page only; not read. They are the latest versions that
+the ruling `ledger/2026-12-08-M-03-chair-1.md` lists as owed. Each identifier is still
+to be resolved and compared by the scout who uses the file.
+
+| File in `sources/pdf/` | Name as received | Work, as its first page states it | Serves |
+| --- | --- | --- | --- |
+| `Chen-Tell-2019-bootstrapping-threshold-circuits-STOC-published-owner-copy.pdf` | `3313276.3316333.pdf` | Chen, Tell, "Bootstrapping results for threshold circuits 'just beyond' known lower bounds", STOC 2019 proceedings text, doi 10.1145/3313276.3316333; 8 pages | the comparison owed for M-02 |
+| `Allender-Koucky-2010-amplifying-lower-bounds-self-reducibility-JACM-57-3-published-owner-copy.pdf` | `1706591.1706594.pdf` | Allender, Koucký, "Amplifying lower bounds by means of self-reducibility", J. ACM, article 14, the published text, doi 10.1145/1706591.1706594; 36 pages | the comparison owed for M-01 |
+| `Lipton-Williams-2013-amplifying-circuit-lower-bounds-computational-complexity-22-published-owner-copy.pdf` | `s00037-013-0069-5.pdf` | Lipton, Williams, "Amplifying circuit lower bounds against polynomial time, with applications", comput. complex. 22 (2013), 311 to 343, the published text, doi 10.1007/s00037-013-0069-5; 33 pages | the comparison owed for M-03 |
+| `Karchmer-Raz-Wigderson-1995-direct-sum-depth-computational-complexity-5-published-owner-copy.pdf` | `BF01206317.pdf` | Karchmer, Raz, Wigderson, "Super-logarithmic depth lower bounds via the direct sum in communication complexity", comput. complexity 5 (1995), 191 to 204, the printed text (a scan), doi 10.1007/BF01206317; 14 pages | the comparison owed for K-02 |
