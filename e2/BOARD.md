@@ -40,7 +40,7 @@ the abstract says that the full text qualifies.
 | ID | Issue | The hand-in must contain | Needs | Status |
 | --- | --- | --- | --- | --- |
 | K-01 | Scout. Read Karchmer, Wigderson 1990 in full | Statement sheet: depth equals communication; the monotone version; the bound for connectivity | | open |
-| K-02 | Scout. Read Karchmer, Raz, Wigderson 1995 in full (journal) | Statement sheet: the conjecture in the authors' form; the theorem that it implies the separation, with parameters and the function used; the universal relation; versions compared | | stuck (two fails: runs 181 and 189). Chair's ruling `2026-12-08-K-02-chair-1.md`: a third attempt, limited to the four defects N1 to N4 of `2026-12-08-K-02-auditor-2.md`; third scout run running (run 193) |
+| K-02 | Scout. Read Karchmer, Raz, Wigderson 1995 in full (journal) | Statement sheet: the conjecture in the authors' form; the theorem that it implies the separation, with parameters and the function used; the universal relation; versions compared | | stuck (two fails: runs 181 and 189); third attempt by the chair's ruling `2026-12-08-K-02-chair-1.md`: third scout run handed in (run 193); third audit, a diff read of four places, running (run 194) |
 | K-03 | Scout. The composition table | One row per proved composition theorem: outer, inner, notion of composition, bound, source at full-text depth. The sources of N6, and those marked "to locate" in trail C1 | | open |
 | K-04 | Builder. Seed S-K (N7) in full | Definitions; the proposition with every parameter; the proof; the threshold $\omega(\log m)$ and what $C\log m$ gives; the comparison with K-02; the novelty protocol | K-02 | open |
 | K-05 | Builder. Seeds S-K' and N9 | The oracle-gate formulation with its cost conventions; its equivalence with S-K; a lemma saying what the cubic bound charges for; what is proved for two random levels | K-03, K-04, M-06 | open |
@@ -204,4 +204,5 @@ starts fresh and the usage watch is the limit that binds. Up to 4 agents at once
 | 190 | M-01 | auditor, second (the diff) | `2026-12-08-M-01-auditor-2.md` | running |
 | 191 | M-06 | scout | `2026-12-08-M-06-scout-1.md` | running |
 | 192 | M-03 | auditor, second (the diff) | `2026-12-08-M-03-auditor-2.md` | running |
-| 193 | K-02 | scout, third run (N1 to N4, by the chair's ruling) | `2026-12-08-K-02-scout-3.md` | running |
+| 193 | K-02 | scout, third run (N1 to N4, by the chair's ruling) | `2026-12-08-K-02-scout-3.md` | handed in, 19:30: N1 to N4 taken up, none disputed; the gloss removed, the sentence of p. 7 quoted, both readings recorded as readings; only those four places changed, by the scout. Not audited yet |
+| 194 | K-02 | auditor, third (the diff of four places) | `2026-12-08-K-02-auditor-3.md` | running |
