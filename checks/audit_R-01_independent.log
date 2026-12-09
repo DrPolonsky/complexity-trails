@@ -1,0 +1,22 @@
+P1: L1 counting chain, exact, 4<=n<=200: 19496 pairs ok; min slack 44
+P2: n=6, l=2, s0=0: a chain of k=1 fan-in-1 oracle gates has cost 0 <= s0 under (a) and 1 > s0 gates; the step 'cost <= s0 implies gates <= s0' fails
+P3: L2 by a second construction and by the builder's, 2<=n<=300, 2<=m<=12: 3289 pairs ok (fan-in, gates, total fan-in, depth = ceil(log_m n), 20 random inputs each)
+P4(i): d, nu_d, IPS exponent 1/(nu_d-1), phi^(-d), ratio phi^(-d)/(1/(nu_d-1))
+  d= 2 nu_d=      3 ips=5.000e-01 phi^-d=3.820e-01 ratio=0.76
+  d= 3 nu_d=      7 ips=1.667e-01 phi^-d=2.361e-01 ratio=1.42
+  d= 4 nu_d=     17 ips=6.250e-02 phi^-d=1.459e-01 ratio=2.33
+  d= 5 nu_d=     41 ips=2.500e-02 phi^-d=9.017e-02 ratio=3.61
+  d= 6 nu_d=     99 ips=1.020e-02 phi^-d=5.573e-02 ratio=5.46
+  d= 7 nu_d=    239 ips=4.202e-03 phi^-d=3.444e-02 ratio=8.20
+  d= 8 nu_d=    577 ips=1.736e-03 phi^-d=2.129e-02 ratio=12.26
+  d= 9 nu_d=   1393 ips=7.184e-04 phi^-d=1.316e-02 ratio=18.31
+  d=10 nu_d=   3363 ips=2.974e-04 phi^-d=8.131e-03 ratio=27.34
+  d=11 nu_d=   8119 ips=1.232e-04 phi^-d=5.025e-03 ratio=40.79
+  d=12 nu_d=  19601 ips=5.102e-05 phi^-d=3.106e-03 ratio=60.87
+P4(ii): log2 of n^3/(log2^2 n * log2 log2 n) divided by log2 n
+  n=2^10: ratio 2.1624
+  n=2^20: ratio 2.4622
+  n=2^40: ratio 2.6736
+  n=2^80: ratio 2.8087
+  n=2^160: ratio 2.8905
+DONE
