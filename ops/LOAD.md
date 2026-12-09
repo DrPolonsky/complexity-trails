@@ -144,6 +144,28 @@ number here.
     the dial.
   - Audits are not saved on (`ops/LESSONS.md`, section 3).
 
+### Owner's word of 8 Dec 2026, about 18:28 EST (said to the chair)
+
+- The chair had asked two things: whether the machine stays awake while the owner
+  changes place, and whether the chair may go on across the resets of the five-hour
+  window on its own (checkpoint at each mark, wait for the reset, go on).
+- The owner's answer, in full: "You can resume now. For your questions: 1. I don't
+  know. I think we'll need to test this. 2. Yes, you may continue after usage is
+  restored. When I need to reserve some credit, I will let you know. I plan to do a
+  reset tomorrow, and I have one more available that expires the day after. So let's
+  try to get as much done as possible."
+- The chair's reading, applied until the owner says otherwise:
+  - The chair goes on across window resets without waiting for the owner. At the
+    checkpoint mark of a window it dispatches nothing further, lets the runs in flight
+    end, commits, merges what has passed its audit, writes a checkpoint and pushes.
+    After the reset it reads the watch and goes on.
+  - The resets the owner speaks of are of the weekly figure: one planned for 9 Dec,
+    one more that expires on 10 Dec.
+  - If the machine sleeps, runs in flight are cut. On wake the chair looks for their
+    hand-ins on disk and resumes each cut agent by its ID.
+  - "Up to 4 agents at once" stays. At about a quarter of an hour per run it is not
+    what limits a window; the marks of the watch are.
+
 ## Teams with their own chair
 
 Teams listed here are run from their own sessions. The expedition chair does not
