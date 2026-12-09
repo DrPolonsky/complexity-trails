@@ -104,6 +104,10 @@ that the dispatch names sentence by sentence. Each sentence gets exactly one ver
 confirmed (number and page), corrected (the right statement), or not found. Split a
 sentence rather than mix verdicts. Leave no sentence without a verdict.
 
+A statement that is printed only in an abstract, or only in an earlier version, gets
+"not found" for the version read, with the place where it is printed. Whether it
+follows from what the version read does print is not for the sheet.
+
 ## The hand-in
 
 - The format of `ledger/README.md`. The summary has at most five lines.
