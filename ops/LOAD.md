@@ -144,7 +144,7 @@ number here.
     the dial.
   - Audits are not saved on (`ops/LESSONS.md`, section 3).
 
-### Owner's word of 8 Dec 2026, about 18:28 EST (said to the chair)
+### Owner's word of 8 Dec 2026, about 19:14 EST (said to the chair)
 
 - The chair had asked two things: whether the machine stays awake while the owner
   changes place, and whether the chair may go on across the resets of the five-hour
@@ -165,6 +165,9 @@ number here.
     hand-ins on disk and resumes each cut agent by its ID.
   - "Up to 4 agents at once" stays. At about a quarter of an hour per run it is not
     what limits a window; the marks of the watch are.
+  - The session outlived the owner's change of place: nothing was in flight between
+    18:26 and 19:14, and the chair went on at 19:14. Whether runs in flight outlive a
+    sleep of the machine is not tested yet.
 
 ## Teams with their own chair
 
