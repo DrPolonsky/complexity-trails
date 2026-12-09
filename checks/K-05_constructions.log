@@ -1,0 +1,3 @@
+(A) functions h on 3 bits with 1 <= r < 3 checked, k = 2 and 3: 72
+(B) parity two-rail circuit, depth 2*ceil(log2 m), m = 1.. 64
+all assertions hold
