@@ -33,8 +33,8 @@ import tempfile
 import time
 
 # ---------------------------------------------------------------- configuration
-FIVE_HOUR_CHECKPOINT = float(os.environ.get("PIH_5H_CHECKPOINT", 70))   # commit, continue
-FIVE_HOUR_STOP = float(os.environ.get("PIH_5H_STOP", 85))               # commit, report, stop
+FIVE_HOUR_CHECKPOINT = float(os.environ.get("PIH_5H_CHECKPOINT", 90))   # commit, continue
+FIVE_HOUR_STOP = float(os.environ.get("PIH_5H_STOP", 95))               # commit, report, stop
 SEVEN_DAY_CHECKPOINT = float(os.environ.get("PIH_7D_CHECKPOINT", 80))
 SEVEN_DAY_STOP = float(os.environ.get("PIH_7D_STOP", 95))
 SESSION_USD_STOP = os.environ.get("PIH_SESSION_USD_STOP")               # e.g. "40"; unset = off

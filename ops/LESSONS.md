@@ -100,3 +100,7 @@ chair's reading of the record; the record itself is `BOARD.md` and `ledger/`.
 
 Rules that follow from these lessons and from the owner's review of 8 Dec are in
 `ops/PROTOCOL.md`, "Rules added for expedition 2".
+
+Changed on 8 Dec 2026, in expedition 2, by the owner's word: the marks of the usage
+watch are 90 and 95 for the five-hour window; builders commit on run branches of
+their own. See `ops/LOAD.md` and "Chair's notes" of `e2/BOARD.md`.

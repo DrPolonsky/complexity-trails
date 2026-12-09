@@ -178,6 +178,16 @@ Proposed by hand-ins, or split off by the chair, and added by the chair.
   repository. Agents do not run git. The chair commits each hand-in to the team
   branch, merges to `main` with `--no-ff` and pushes. Between merges a worktree's copy
   of this file goes stale: agents read this file at the repository root.
+- **Run branches for builders (the chair's call of 8 Dec, on the owner's suggestion).**
+  From run 202 on, a builder works in a worktree of its own, `.wt/run-<N>`, on a branch
+  `run/<N>-<issue>` that the chair cuts from the team branch. The builder commits its
+  own files there as it goes, at least after each section, and never pushes, merges,
+  or touches another branch or worktree. At hand-in the chair merges the run branch
+  into the team branch with `--no-ff` and removes the worktree. A formalizer commits
+  on `team/l` in `.wt/l`, because the build cache lives there. Scouts and auditors
+  still write in the team worktree and do not run git: their runs are short, and they
+  save their one file early and after each section. The chair extends run branches to
+  scouts if the first builder runs go well.
 - **Order (chair opening, step 3; rule 2 of "Rules added for expedition 2").** Wave 1
   is scouts only: M-01 to M-06, K-01, K-02, R-02, P-01, P-02, Z-20. M-01, M-02, M-03
   and K-02 go first. Every issue that asks for a proof, a construction or a statement

@@ -200,6 +200,19 @@ number here.
     early and after each section, and the chair commits files in progress of a long run
     when it passes by.
 
+### Owner's word of 8 Dec 2026, about 20:32 EST (said to the chair)
+
+- The chair had reported that the watch still told subagents to wrap up at 85 percent,
+  and that two audits cut themselves short on that notice. The owner: "yes, do raise
+  the usage constants."
+- Done by the chair: in `tools/usage_watch.py` the marks of the five-hour window are
+  now 90 (checkpoint) and 95 (stop), up from 70 and 85. The weekly marks are unchanged
+  (80 and 95). The lines of `ops/LESSONS.md`, section 1, that name 70 and 85 are
+  history.
+- The owner also said: "you could also let the agents git branch, commit more often,
+  and then merge when they're done. i'll leave the call to you, but it might be a
+  better discipline." The chair's call is under "Chair's notes" of `e2/BOARD.md`.
+
 ## Teams with their own chair
 
 Teams listed here are run from their own sessions. The expedition chair does not
