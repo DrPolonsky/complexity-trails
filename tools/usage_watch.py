@@ -281,7 +281,7 @@ def mode_selftest():
         rc, out, err = run("hook", hook_in, d)
         check("hook is silent below the thresholds", rc == 0 and out == "", out + err)
 
-        run("statusline", sl(71, 41.2), d)
+        run("statusline", sl(FIVE_HOUR_CHECKPOINT + 1, 41.2), d)
         rc, out, err = run("hook", hook_in, d)
         good = False
         try:
@@ -294,7 +294,7 @@ def mode_selftest():
         rc, out, err = run("hook", hook_in, d)
         check("checkpoint tier is announced once", rc == 0 and out == "", out + err)
 
-        run("statusline", sl(86, 41.2), d)
+        run("statusline", sl(FIVE_HOUR_STOP + 1, 41.2), d)
         rc, out, err = run("hook", hook_in, d)
         check("hook announces the stop tier", rc == 0 and "STOP threshold" in out, out + err)
         rc, out, err = run("hook", hook_in, d)
@@ -305,7 +305,7 @@ def mode_selftest():
         run("statusline", x, d)
         rc, out, err = run("hook", hook_in, d)
         check("a new window is silent again", rc == 0 and out == "", out + err)
-        x["rate_limits"]["five_hour"]["used_percentage"] = 72
+        x["rate_limits"]["five_hour"]["used_percentage"] = FIVE_HOUR_CHECKPOINT + 2
         run("statusline", x, d)
         rc, out, err = run("hook", hook_in, d)
         check("a new window re-arms the checkpoint tier", rc == 0 and "Checkpoint threshold" in out, out + err)
