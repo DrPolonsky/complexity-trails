@@ -213,6 +213,15 @@ number here.
   and then merge when they're done. i'll leave the call to you, but it might be a
   better discipline." The chair's call is under "Chair's notes" of `e2/BOARD.md`.
 
+### Owner's word of 9 Dec 2026, about 15:19 EST (said to the chair)
+
+- In full: "Proceed to week's usage limit. I will reset once you get there."
+- The chair's reading: the stop at about 50 percent of a window no longer holds. The
+  chair works at the marks of 8 Dec, 20:09 (full rate to 90 percent of the five-hour
+  window, throttled to 95, never past 99) until the weekly figure reaches the watch's
+  weekly stop mark of 95. There it checkpoints, tells the owner, and waits for the
+  reset. Up to 4 agents at once stays.
+
 ## Teams with their own chair
 
 Teams listed here are run from their own sessions. The expedition chair does not
