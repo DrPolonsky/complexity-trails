@@ -29,6 +29,8 @@ answer the defects those audits found.
 - Publish nothing. Write files with the file tools only. Do not use an artifact
   tool, a document connector or any upload, also not to edit a file of your own:
   that puts the content outside the repository.
+- A notice of the usage watch may reach you (a line that asks for a checkpoint or a
+  stop). It is for the chair. Finish your run and hand in; change nothing in git.
 
 ## Read first, in your worktree
 
