@@ -23,7 +23,7 @@ built on a seed of `e2/STATE.md`: N8 and N9 are checked, not used.
   Section 2 is **sourced**; Section 2.6 (Laplante, Lee, Szegedy) is **sourced (version
   read: the preprint)**, arXiv quant-ph/0501057 v2, and every use below carries that
   status. Its Tables A, B and Section 5.3 are the scout's comparison and inference,
-  **derived**; I take leads from them and prove what I use.
+  **derived**; I take leads from them and argue what I use.
 
 Where a sheet records a statement, I cite the source's number and page as the sheet
 gives them, and the sheet. I did not open the sources. Logarithms are base 2.
