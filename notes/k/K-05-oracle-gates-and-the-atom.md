@@ -1,6 +1,9 @@
 # K-05. Oracle gates, what the cubic bound charges for, and the atom (seeds N8, N9)
 
-Builder run 1 of 9 Dec 2026, run 241, branch `run/241-K-05`. Every statement argued
+Builder run 1 of 9 Dec 2026, run 241, branch `run/241-K-05`. Repaired in builder run 2
+of 9 Dec 2026, run 246, branch `run/246-K-05`, after the first audit
+(`ledger/2026-12-09-K-05-auditor-4.md`, verdict fail: defects M1, M2, m1 to m7). Every
+change of run 2 is marked "run 2" at its place. Every statement argued
 here has the status **derived** (argued here, not audited). The two scripts in
 `checks/` have the status **computed** once an auditor reruns them. Nothing here is
 built on a seed of `e2/STATE.md`: N8 and N9 are checked, not used.
@@ -257,10 +260,38 @@ $\rho(m)=t(m)/\lceil\log m\rceil\ge t(m)/(2\log m)\to\infty$; values of $\rho$ b
 threshold are irrelevant. ($\Leftarrow$) By (b), $t(m)\ge\rho(m)\log m-1$, so
 $t(m)/\log m\to\infty$. The constants: $\lceil\log m\rceil<\log m+1$. $\square$
 
-**Remarks.** (1) The same proofs give the version with distinct functions per level:
-$H'(t)$ against gates for $h_1,\dots,h_k$ each charged $w_m$ ($D_{\{h_i\},w_m}$), with
-Lemma N applied to each $h_i$ (the restriction argument per level is the same; **not
-written out**). (2) Why "depends on all variables" is in $O(\rho)$: without it, (b)
+**Remarks.** (1) *The version with distinct functions per level* (argument written out
+in run 2; run 1 marked it derived without one: first audit, minor m6). Let $O'(\rho)$
+say: there is $m_0$ such that for every $m\ge m_0$ and every $k\ge1$ there are
+$h_1,\dots,h_k$ on $m$ bits, each depending on all $m$ variables, with
+$D(h_1\diamond\dots\diamond h_k)\ge\rho(m)\,D_{\{h_i\},w_m}(h_1\diamond\dots\diamond h_k)$.
+*Claim:* $\exists t\,[t(m)/\log m\to\infty\wedge H'(t)]$ iff
+$\exists\rho\,[\rho(m)\to\infty\wedge O'(\rho)]$, with the constants of Prop. E.
+*Argument.* (N$'$) Let $h_1,\dots,h_k$ on $m$ bits be non-constant, $S_i$ the set of
+variables $h_i$ depends on, $h_i'(x)=h_i(x)\wedge\bigwedge_{j\notin S_i}x_j$. Each $h_i'$
+depends on all $m$ variables (Lemma N, first part, for each $i$). A composition of
+non-constant functions is non-constant (the inner one is onto), so each
+$h'_i\diamond\dots\diamond h'_k$ takes the value 1 on some input $e_i$; let $e_{k+1}=1$.
+In the tree of $h'_1\diamond\dots\diamond h'_k$ (K-04, 1.2), for every node $u$ reached
+from the root through children $u_1\in S_1,\dots,u_{|u|}\in S_{|u|}$, and every child
+$uj$ with $j\notin S_{|u|+1}$, fix the leaves below $uj$ to $e_{|u|+2}$, so that $uj$
+takes the value 1. Since $h_i'(y)=h_i(y)$ when $y_j=1$ for $j\notin S_i$, by induction from
+the bottom each such $u$ computes on the free leaves below it what node $u$ of
+$h_1\diamond\dots\diamond h_k$ computes. The free leaves are those in
+$S_1\times\dots\times S_k$, and $h_1\diamond\dots\diamond h_k$ depends only on them (node
+$u$ ignores its children outside $S_{|u|+1}$). So, as in Lemma N, K-04 Lemma R and
+Lemma 0d give $D(h_1'\diamond\dots\diamond h_k')\ge D(h_1\diamond\dots\diamond h_k)$.
+(O1$'$) If each $h_i$ depends on all $m$ variables and $w\ge\log m$, then
+$k\log m\le D_{\{h_i\},w}(h_1\diamond\dots\diamond h_k)\le kw$: the upper bound by the
+tree with an $h_{|u|+1}$-gate at node $u$; the lower bound by Lemma O2 a, whose
+induction holds verbatim for gates of several functions of fan-in $m$, each charged $w$,
+and by the path argument of Lemma O1 b with $h_{|u|+1}$ at node $u$, which shows that the
+composition depends on all $m^k$ variables. ($\Rightarrow$) Given $h_1,\dots,h_k$ from
+$H'(t)$ with $t(m)\ge1$: the composition has depth $\ge1$, so it is not constant, so no
+$h_i$ is constant (a constant $h_i$ makes every node at level $i$, hence the root,
+constant). Apply (N$'$) and the upper bound of (O1$'$) with $w=w_m$:
+$\rho(m)=t(m)/w_m$, as in Prop. E (a), (c). ($\Leftarrow$) The lower bound of (O1$'$)
+with $w_m\ge\log m$, as in Prop. E (b), (c). Status: derived. (2) Why "depends on all variables" is in $O(\rho)$: without it, (b)
 fails in its proof, since Lemma O1b needs it; an $h$ with few relevant variables has
 small $D_{h,w_m}(h^{\diamond k})$ and the ratio says little about $t$. Lemma N is what
 makes (a) still hold. (3) My reading: (SK$'$) is about the iterate of one fixed $h$ per
