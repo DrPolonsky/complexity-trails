@@ -2,7 +2,10 @@
 
 Builder run 1 of 8 Dec 2026, run 206, branch `run/206-K-04`; revised in run 221 (branch
 `run/221-K-04`) for the ten minor defects of `ledger/2026-12-08-K-04-auditor-3.md`, and
-Section 11 rewritten from the audited scout's note. Every statement argued here has the
+Section 11 rewritten from the audited scout's note; revised again in run 230 (branch
+`run/230-K-04`) for the minor defects n1 to n6 of `ledger/2026-12-09-K-04-auditor-5.md`
+and m1 to m6 of `ledger/2026-12-09-K-04-auditor-6.md`, in wording and marks only; no
+numbered statement and no proof changed. Every statement argued here has the
 status **derived** (argued here); Lemma 1U and what rests on it
 have the status **derived, sketch**. The two scripts in `checks/` have the status
 **computed** once an auditor reruns them. Nothing here is built on a seed of
@@ -19,12 +22,12 @@ Logarithms are base 2. $\ell=\log N$ and $\lambda=\log\log N$ (real numbers).
 | --- | --- | --- |
 | Definitions | made exact: encoding, input length, padding for every $N$ | Section 1 |
 | $H(t)$ | kept; a weaker form $H'(t)$ (distinct functions per level) suffices for claims 3 to 5 | 1.5 |
-| 1 | correct, with constants: size $\le\frac{3n^2}{2k}$, depth $2km$; or depth $k(m+1+\lceil\log m\rceil)$. Uniformity (derived, sketch): logspace, for the family $T_{m,k}$ indexed by $(m,k)$ and for the padded family of P2; for the padded family of P1, not established | Lemma 1, Lemma 1U and the remark after it |
+| 1 | correct, with constants, for all $m\ge2$, $k\ge1$: size $\le\frac{3n^2}{2k}$, depth $2km$; or depth $k(m+1+\lceil\log m\rceil)$. Uniformity (derived, sketch): for the padded family of P2, logspace in the sense of 1.6 (input $1^N$, space $O(\log N)$); for the family $T_{m,k}$ indexed by $(m,k)$, a machine with input $1^m,1^k$ and space $O(\log n(m,k))$, logarithmic in the input length of $T_{m,k}$, not in the length of the machine's input; for the padded family of P1, not established | Lemma 1, Lemma 1U and the remark after it |
 | 2 | correct, with constants allowed at the leaves (or removed by propagation) | Lemma 2 |
-| 3 | correct for $N\ge16$, with the error term $1-\frac{2\lambda}{\ell}$; corrected in one point: $t$ must be evaluated at the integer $m(N)$, or $t$ must be non-decreasing and evaluated at $\lceil\ell-\lambda-1\rceil$ | Lemma P1, Prop. 3 |
-| 4 | correct for the non-uniform lower bound. "Uniform $\mathsf{NC}^2$" is not established for the seed's parameters (the floor of $\log N/\log\log N$); for the parameters of P2 it is argued, logspace-uniform (derived, sketch) | Theorem 4, Lemma P2, Lemma 1U |
-| 5 | correct as arithmetic: $D(T_N)\ge C(\log N-\log\log N-2)$ (P2). The word "only" is correct as a statement about this route (Prop. 5b), not about $D(T_N)$. The record sentence rests on N6, a seed; it is used for the number 3 only | Prop. 5 |
-| 6 | not a statement as written: "the full conjecture" has no exact form in K-02. What remains is derived: $t(m)\le m+\lceil\log m\rceil$ always; an additive form with loss $o(m)$ gives $t(m)=m-o(m)$ | Section 7 |
+| 3 | correct, under $H'(t)$ with threshold $m_0$, for every $N\ge16$ with $m_1(N)\ge m_0$, with the error term $1-\frac{2\lambda}{\ell}$; corrected in one point: $t$ must be evaluated at the integer $m(N)$, or $t$ must be non-decreasing and evaluated at $\lceil\ell-\lambda-1\rceil$ | Lemma P1, Prop. 3 |
+| 4 | correct for the non-uniform lower bound, under $H'(t)$ and $t(m)/\log m\to\infty$. "Uniform $\mathsf{NC}^2$" is not established for the seed's parameters (the floor of $\log N/\log\log N$); for the parameters of P2 it is argued, logspace-uniform (derived, sketch) | Theorem 4, Lemma P2, Lemma 1U |
+| 5 | correct as arithmetic: under $H'(t)$ with threshold $m_0$ and $t(m)\ge C\log m$ for $m\ge m_C$, $D(T_N)\ge C(\log N-\log\log N-2)$ for every $N\ge128$ with $m_2(N)\ge\max(m_0,m_C)$ (P2). The word "only" is correct as a statement about this route (Prop. 5b), not about $D(T_N)$. The record sentence rests on N6, a seed; it is used for the number 3 only | Prop. 5 |
+| 6 | not a statement as written: "the full conjecture" has no exact form in K-02. What remains is derived: if $H(t)$ or $H'(t)$ holds with threshold $m_0$, then $t(m)\le m+\lceil\log m\rceil$ for every $m\ge m_0$; an additive form with loss $o(m)$, for a hard $h$ and inner iterates of $h$, gives $t(m)=m-o(m)$ | Section 7 |
 | 7 | correct, with the quantifiers fixed: "a hardest $h$" is not needed, any $h$ will do; the case $j\ge1$ plus $D(h)\ge t(m)$ | Lemma 7 |
 | In one line | sufficiency correct; "must" correct only relative to this route; "trivial upper bound $m$" correct up to $\lceil\log m\rceil$ | Section 9 |
 
@@ -254,8 +257,12 @@ machine; an auditor should check (iii) against the construction of Lemma 1A.
 **Remark (claim 1: the family indexed by $(m,k)$; derived, sketch).** Steps (ii) to
 (iv) do not use P2. Given $m\ge2$ and $k\ge1$ in unary instead of $1^N$, skip step
 (i); the same machine writes the circuit of Lemma 1A for $T_{m,k}$ in space
-$O(\log n(m,k))$. So the uniformity of claim 1, which concerns $T_{m,k}$ as a family
-indexed by $(m,k)$, does not depend on the padding.
+$O(\log n(m,k))$. This space is logarithmic in the input length $n(m,k)$ of $T_{m,k}$.
+It is not logarithmic in the length of the machine's input $(1^m,1^k)$, about $m+k$:
+$\log n(m,k)\ge\max(m,k\log m)$. It is not uniformity in the sense of 1.6, whose
+machine gets $1^N$; it is the analogue for a family indexed by $(m,k)$, with space
+measured in the circuit's input length. So the uniformity of claim 1, in this sense,
+does not depend on the padding.
 
 **The seed's parameters P1 and uniformity.** $m_1(N)$ is the largest $m$ with
 $N^{2^m}\le2^N$, an integer comparison that a machine can make in time polynomial in
@@ -266,7 +273,7 @@ $(\log N)^j$ comes to $N$, and I have no bound on that. I found no
 argument that this comparison, hence $k_1(N)$, is computable in time polynomial in $N$
 (I did not search the literature for one). So for P1 the claim "in uniform
 $\mathsf{NC}^2$" (claim 4), about the padded family indexed by $N$, is **not established
-here**. Claim 1's "uniform" is not affected (remark above). P2 avoids the question. The non-uniform statements do not depend on it.
+here**. Claim 1's "uniform", in the sense of the remark above, is not affected. P2 avoids the question. The non-uniform statements do not depend on it.
 
 $T\in\mathsf P$ also directly: compute $L,\Lambda,m,k$ as in (i), then evaluate the tree
 bottom-up, $\frac{m^k-1}{m-1}\le N$ table lookups.
@@ -388,7 +395,7 @@ Lemma P2 (4). $\square$
 
 *Against the seed.* N7 writes $t(\log N-\log\log N-1)$. That argument is not an integer,
 so for $t\colon\mathbb N\to\mathbb N$ it is undefined. Corrected: $t(m_1(N))$, or, for
-non-decreasing $t$, $t(\lceil\log N-\log\log N-1\rceil)$. "For large $N$" is $N\ge16$.
+non-decreasing $t$, $t(\lceil\log N-\log\log N-1\rceil)$. "For large $N$" is $N\ge16$ with $m_1(N)\ge m_0$.
 The $o(1)$ is $\frac{2\log\log N}{\log N}$. With these readings claim 3 holds.
 
 ## 5. Claim 4: the passage to $\omega(\log N)$
@@ -535,29 +542,32 @@ the leaves; by Lemma 0 within $+1$ of the depth with NOT gates counted, and with
 factor 2 of the depth over all binary gates). Problem: $T=T^{\mathrm{P2}}$, in
 logspace-uniform $\mathsf{NC}^2$ (Lemma 1U, a sketch), size $\le\frac32N^2$, depth
 $\le\log^2N$. Lower bounds: non-uniform, any size. Let $t\colon\mathbb N\to\mathbb N$
-satisfy $H'(t)$.
+satisfy $H'(t)$ with threshold $m_0$.
 
 1. If $t(m)/\log m\to\infty$, then $D(T_N)=\omega(\log N)$, so
    $T\in\mathsf P\setminus\mathsf{NC}^1/\mathrm{poly}$ (Theorem 4).
-2. If $t(m)\ge C\log m$ for large $m$, then $D(T_N)\ge C(\log N-\log\log N-2)$ for large
-   $N$ (Prop. 5a). If $t(m)\le C\log m$ for all $m\ge2$, no $T_{m,k}$ with
+2. If $t(m)\ge C\log m$ for all $m\ge m_C$, then $D(T_N)\ge C(\log N-\log\log N-2)$ for
+   every $N\ge128$ with $m_2(N)\ge\max(m_0,m_C)$, hence for all large $N$ (Prop. 5a).
+   If $t(m)\le C\log m$ for all $m\ge2$, no $T_{m,k}$ with $m\ge2$, $k\ge1$ and
    $n(m,k)\le N$ gets a bound above $C\log N$ from $H'(t)$ (Prop. 5b). So a per-level
    gain $\Theta(\log m)$ gives $\Theta(\log N)$ through this route, nothing more.
-3. Every $t$ for which $H'(t)$ can hold has $t(m)\le m+\lceil\log m\rceil$ (Lemma 6a).
+3. $t(m)\le m+\lceil\log m\rceil$ for every $m\ge m_0$ (Lemma 6a). Below $m_0$,
+   $H'(t)$ puts no bound on $t$.
 
 **Against "In one line" of N7.** "Each composition with a hard function of $m$ bits must
 cost $\omega(\log m)$ in depth": sufficiency is item 1. "Must" holds relative to this
 route (item 2), in an averaged sense: write
 $D(h_1\diamond\dots\diamond h_k)=\sum_{i=1}^k\delta_i$ with
 $\delta_i=D(g_i)-D(g_{i+1})$, $g_i=h_i\diamond\dots\diamond h_k$, $g_{k+1}$ the identity
-on one bit. Under P2, $\ell-\lambda-2<k\log m\le\ell$ (Lemma P2). So the restriction
+on one bit. Under P2, for every $N\ge128$, $\ell-\lambda-2<k\log m\le\ell$ (Lemma P2). So the restriction
 bound of Lemma 2 is $\omega(\log N)$ iff $\frac1k\sum_i\delta_i=\omega(\log m)$. A
 hypothesis that grants this average but not each level, such as hypothesis C of KRW
 (Section 7), may also give $D(T_N)=\omega(\log N)$; this is **not argued** here (for
 hypothesis C one must, for example, handle $k_2(N)$ not a power of 2, say by dictator
 tables at the extra levels; not checked). It is not shown that a separation needs it by any other route;
 in particular $D(T_N)$ may exceed every restriction bound. "The
-trivial upper bound is $m$": $m+\lceil\log m\rceil$ by item 3 (DNF); a sharper upper
+trivial upper bound is $m$": every $h$ on $m$ bits has $D(h)\le m+\lceil\log m\rceil$,
+for every $m\ge1$ (Lemma 6a, DNF), hence item 3; a sharper upper
 bound for the hardest function is to be sourced. "A cost of $C\log m$ gives only a
 polynomial": item 2, as depth $(C-o(1))\log N$; the formula-size reading is not made
 here.
