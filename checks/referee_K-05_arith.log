@@ -1,0 +1,40 @@
+== A. P2 counts ==
+values: 1048449 in [128,2^20], 1141 above, total 1049590
+(b) middle inequality holds on the whole range: True
+(c) first N with k*ceil(log m) > log N: (256, 8, 5, 3, 9)
+(c) count: 33024 in [128,2^20], 860 above, total 33884
+(c) largest ratio in [128,2^20]: 1.125 at N=256
+(c) largest ratio above 2^20: 1.1363636 at N=2^22
+Cor M (1): 2^m <= m^k for 1033146 of 1049590; some failures [(16384, 10, 3), (16385, 10, 3), (16386, 10, 3)]
+P2 at 256: (8, 5, 3), at 2^22: (22, 17, 5), at 2^14: (14, 10, 3), at 128: (7, 4, 3)
+== B. Lemma O3 (b') under P1 ==
+(b') violations: 0 over 66073 values; min margin first 1.0, second 2.0
+== C. Corollary M (b) ==
+m in [2,3000]: failures 0
+== D. Lemma R0 ==
+log log n + n + 1 <= 2^(n-1), 4<=n<=2000: failures 0
+  n=4: (n-2-log log(2n+6)) = 0.0712109; floor(log n)=2; log log n=1.0
+  n=5: (n-2-log log(2n+6)) = 1.0; floor(log n)=2; log log n=1.21532
+  n=6: (n-2-log log(2n+6)) = 1.93998; floor(log n)=2; log log n=1.37014
+  n=7: (n-2-log log(2n+6)) = 2.88832; floor(log n)=2; log log n=1.48921
+  n=8: (n-2-log log(2n+6)) = 3.84314; floor(log n)=3; log log n=1.58496
+  n=4: 2^(bd+1) log(2n+6) = 8.0 vs 2^(n-1) = 8
+  n=10: 2^(bd+1) log(2n+6) = 512.0 vs 2^(n-1) = 512
+  n=50: 2^(bd+1) log(2n+6) = 5.62949953421e+14 vs 2^(n-1) = 562949953421312
+== E. delta ==
+delta(1)=2.5849625, delta(2)=2.841958, delta(3)=3.0
+1-delta'(1) = 0.653105; derivative of 2log x+delta-x at 4 = -0.182336
+monotonicity and sign checks: failures 0
+m - delta(m) for m=1..5: ['-1.585', '-0.84196', '0.0', '0.88832', '1.8031']
+== F. Lemma F, Corollary C ==
+  r=1: S>=1 in (a): False; S>=1 in (b): False
+  r=2: S>=1 in (a): False; S>=1 in (b): False
+  r=3: S>=1 in (a): True; S>=1 in (b): False
+  r=4: S>=1 in (a): True; S>=1 in (b): True
+  r=5: S>=1 in (a): True; S>=1 in (b): True
+  r=6: S>=1 in (a): True; S>=1 in (b): True
+  r=7: S>=1 in (a): True; S>=1 in (b): True
+Catalan C_{s-1} <= 4^(s-1) for s<=29: ok
+ceil(log m) <= 2 log m for 2<=m<1e5: failures 0
+== G. Under P1 (N7's parameters): does k*ceil(log m) exceed log N? ==
+P1: N in [16,2^18] and 2^j+-1, j<=400: count with k*ceil(log m) > log N: 538; first: ('2^74', 68, 11, 77)
