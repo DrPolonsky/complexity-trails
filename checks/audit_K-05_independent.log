@@ -1,0 +1,39 @@
+Part 1: P2
+  (a),(b) exact for L = 7..2000 (N in [2^7, 2^2001)): failures of (b): []
+  (c) distinct N in [128, 2^20] with k*ceil(log m) > log2 N: 33024
+      first (N, L, m, k, w, kw): (256, 8, 5, 3, 3, 9) ; largest ratio 1.1250 at N = 256
+      N = 2^j-1, 2^j, 2^j+1 inside [128, 2^20] (counted twice by a loop over both sets): 6
+      N = 2^j-1, 2^j, 2^j+1, 21 <= j <= 400, with kw > log2 N: 860 ; largest ratio there 1.1364 (j = 22)
+      total over the multiset [128,2^20] + {2^j-1,2^j,2^j+1 : 8<=j<=400}: 33890
+  (d) P1, N in [16, 2^16]: failures of Lemma O3 (b'): [] count 0
+Part 2: exact depth classes (closure); n <= 3 complete, n = 4 up to depth 3
+  n=1: number of functions of depth <= d: [4, 4]
+  n=2: number of functions of depth <= d: [6, 14, 16]
+  n=3: number of functions of depth <= d: [8, 32, 126, 238, 256]
+  n=4: number of functions of depth <= d, d <= 3: [10, 58, 742, 17806] of 65536
+  m=1: D(AND)=0 (ceil log=0); D(XOR)=0, 2log m=0.000, 2ceil(log m)=0
+  m=2: D(AND)=1 (ceil log=1); D(XOR)=2, 2log m=2.000, 2ceil(log m)=2
+  m=3: D(AND)=2 (ceil log=2); D(XOR)=4, 2log m=3.170, 2ceil(log m)=4
+  m=4: D(AND)=2 (ceil log=2); D(XOR)=> 3, 2log m=4.000, 2ceil(log m)=4
+  K-04 Lemma 6b count holds for m <= 3 (all d) and m = 4 (d <= 3)
+  T2 m=1: threshold -1.585, fraction 1.000000, claimed > 0.500000
+  T2 m=2: threshold -0.842, fraction 1.000000, claimed > 0.750000
+  T2 m=3: threshold 0.000, fraction 0.968750, claimed > 0.937500
+  T2 m=4: threshold 0.888; fraction of depth <= 1 (the complement of the event): 58/65536
+  Lemma T at m=2: lower bound holds for all 196 pairs of non-constant h, g; upper bound checked exactly for the 192 pairs with D(h)+D(g) <= 3
+  m=2: Pr[three facts of 'what is proved'] = 236/256 = 0.9219, claimed > 0.5000
+  m=2: Pr[D(h<>g) >= D(g)] = 0.9219; Pr[D(h<>g) >= D(g)+1] = 0.5469 (information)
+Part 3: Lemma N
+  Lemma N: 72 cases (functions x k) checked; restriction equals h^{<>k} on every assignment of the free leaves
+Part 4: Lemma F
+  r=1: S_a=0 (>=1: False), S_b=0 (>=1: False)
+  r=2: S_a=0 (>=1: False), S_b=0 (>=1: False)
+  r=3: S_a=1 (>=1: True), S_b=0 (>=1: False)
+  r=4: S_a=2 (>=1: True), S_b=1 (>=1: True)
+  r=5: S_a=4 (>=1: True), S_b=2 (>=1: True)
+  formula counts and geometric sum: hold for r < 8, s < 30
+  Lemma P circuit: depth 2*ceil(log2 m) for m <= 1024; computes XOR_m and its negation for m <= 16 (all inputs)
+Part 5: Definition R
+  XOR_4 has depth > 3: True; one XOR_4-gate on the 4 leaves at charge ceil(log2 4) = 2 has weighted depth 2
+  so a mu robust at charge w(m) <= c log m from m_1 has mu(f) <= D_{f,w(n)}(f) <= c log n for every f on n >= m_1 bits (take m = n, h = f)
+done
