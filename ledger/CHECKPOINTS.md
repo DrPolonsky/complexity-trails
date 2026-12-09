@@ -474,3 +474,37 @@ corrected (run 169); the second audit of A-11 passed with three minor defects (r
   1985 (10.1016/S0019-9958(85)80041-3); the journal text of Meir 2025
   (10.1137/23M158615X); the full version of Koroth, Meir 2018. The hand-ins list more.
 
+## Checkpoint 11, 9 Dec 2026, 04:59 EST: the usage window of 03:40 is spent (block 5)
+
+- **Profile.** `standard`, with the owner's marks of 8 Dec, 20:09 (`ops/LOAD.md`). Usage
+  watch now: 95 percent of the five-hour window (resets 08:40), 78 percent
+  of the week. One run is in flight: the audit of R-02 (run 240).
+- **Runs.** 223 to 241, as the run log of `e2/BOARD.md` lists them.
+- **Proved.** K-04, seed N7 in full: the chair's ruling `2026-12-09-K-04-chair-2.md`,
+  on a first audit, two diff reads and a blind referee. The ruling lists each numbered
+  statement of `notes/k/K-04-composition-form.md` with the place of its proof and the
+  audits that read it. The uniformity lemma stays a sketch.
+- **Audited-pass since checkpoint 10, merged to `main`.** K-03b (third audit, after a
+  ruling): the composition table is complete, K-03 is done. M-05 (second audit). The
+  scout note of K-05 (third audit, after a ruling).
+- **Handed in, not audited.** The builder's note of K-05 on seeds N8 and N9, merged
+  into `team/k` from its run branch. The scout notes of M-07 and M-08. The sheet of
+  R-02, whose audit is in flight. Nothing in them is a finding yet.
+- **Rulings.** `2026-12-09-K-03b-chair-1.md`, `2026-12-09-K-05-chair-1.md` (third
+  attempts). `2026-12-09-K-04-chair-2.md` (proved).
+- **Where gate E2-1 stands.** Its evidence is M-10, K-06 and R-01, audited. M-10 needs
+  M-07 and M-08: both have their scout notes; audits, builder runs and their audits
+  are owed. K-06 needs K-05, whose builder's note awaits its audit, and M-10. R-01
+  needs R-02, in audit, and M-06, which has passed. None of the three is started.
+- **Not done.** The comparisons with the owner's four published copies (M-11, M-12,
+  M-13, K-10). The scouts K-01, K-07, R-03, P-01, P-02, Z-20 of wave 1.
+- **Slips.** Again no room at the end of the window to keep the chair's context warm:
+  the next window opens with a cold read, about a tenth of it.
+- **Next, in the window of 08:40.** By the owner's word the chair stops at about 50
+  percent in a window that overlaps 10:00 to noon. In this order: the audits of the
+  K-05 builder's note and of the scout notes of M-07 and M-08; what the audit of R-02
+  asks; the builder runs of M-07 and M-08; then M-10 and R-01.
+- **For the owner.** The week stands at 78 percent; the watch's weekly marks are
+  80 and 95. Sources with no open copy are listed in the hand-ins of runs 229, 233,
+  235 and 238.
+
