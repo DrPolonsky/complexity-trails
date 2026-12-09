@@ -1,6 +1,9 @@
 # K-05. Oracle gates, what the cubic bound charges for, and the atom (seeds N8, N9)
 
-Builder run 1 of 9 Dec 2026, run 241, branch `run/241-K-05`. Every statement argued
+Builder run 1 of 9 Dec 2026, run 241, branch `run/241-K-05`. Repaired in builder run 2
+of 9 Dec 2026, run 246, branch `run/246-K-05`, after the first audit
+(`ledger/2026-12-09-K-05-auditor-4.md`, verdict fail: defects M1, M2, m1 to m7). Every
+change of run 2 is marked "run 2" at its place. Every statement argued
 here has the status **derived** (argued here, not audited). The two scripts in
 `checks/` have the status **computed** once an auditor reruns them. Nothing here is
 built on a seed of `e2/STATE.md`: N8 and N9 are checked, not used.
@@ -20,7 +23,7 @@ built on a seed of `e2/STATE.md`: N8 and N9 are checked, not used.
   Section 2 is **sourced**; Section 2.6 (Laplante, Lee, Szegedy) is **sourced (version
   read: the preprint)**, arXiv quant-ph/0501057 v2, and every use below carries that
   status. Its Tables A, B and Section 5.3 are the scout's comparison and inference,
-  **derived**; I take leads from them and prove what I use.
+  **derived**; I take leads from them and argue what I use.
 
 Where a sheet records a statement, I cite the source's number and page as the sheet
 gives them, and the sheet. I did not open the sources. Logarithms are base 2.
@@ -32,16 +35,16 @@ gives them, and the sheet. I did not open the sources. Logarithms are base 2.
 | N8, model | made exact: $D_{h,w}$, gates for $h$ and $\neg h$, additive charge $w$ | 1.1 |
 | N8, "$h^{\diamond k}$ has depth $kw$" | **corrected**: at most $kw$; at least $k\log m$ when $h$ depends on all its variables and $w\ge\log m$; can be less than $kw$ | Lemma O1 |
 | N8, "$w=\lceil\log m\rceil$, the depth of an AND of $m$ bits" | **confirmed**: $D(\mathrm{AND}_m)=\lceil\log m\rceil$ | Lemma O2 (c) |
-| N8, "this is $\log(m^k)\le\log N$" | **corrected**: true for the charge $w=\log m$; for $w=\lceil\log m\rceil$ the depth is $<(1+\frac1{\log m})\log N$ under P2, and exceeds $\log N$ for some $N$ (first $N=256$) | Lemma O3; `checks/K-05_oracle_depth.py` |
+| N8, "this is $\log(m^k)\le\log N$" | **corrected**: true for the charge $w=\log m$; for $w=\lceil\log m\rceil$ the charge sum $kw=k\lceil\log m\rceil$ (the upper bound of Lemma O1 a) is $<(1+\frac1{\log m})\log N$ under P2, and exceeds $\log N$ for some $N$ (first $N=256$). For the depth $D_{h,w}(h^{\diamond k})$ itself only $k\log m\le D_{h,w}(h^{\diamond k})\le kw$ is derived (Lemma O1 c); whether it exceeds $\log N$ is not determined (changed in run 2; first audit, minor m4) | Lemma O3; `checks/K-05_oracle_depth.py` |
 | N8, reading of $H(t)$ | **corrected**: "a hardest function" is not needed; exact form with all quantifiers | Lemma O4 |
-| N8, consequence for methods | **corrected and proved** in an exact form: robustness against gates for the one function $h$ at charge $\le c\log m$ limits a method to $t(m)\le c\log m$; this limits the restriction route of K-04, not $D(T_N)$ | Def. R, Lemma M, Cor. M |
+| N8, consequence for methods | **corrected**, derived in an exact form (run 2; run 1's form was degenerate, first audit, defect M1): with gate fan-in at most $\lfloor\log n\rfloor$ and charge $c\log\log n$ for functions on $n$ bits (Definition R), a method robust against gates for one function at a time certifies $H(t)$ only if $t(m)\le c(1+\log m)$ for large $m$; the definition does not bound every robust method by $O(\log n)$ (Lemma R0); nothing is derived on $\mu(T_N)$ | Def. R, Lemma R0, Lemma M, Cor. M |
 | N8, audit line "the formal definition of the locality barrier (M-06)" | **corrected**: M-06 records that the paper has no formal definition of the barrier; the nearest formal object, Def. 11, has no depth charge | 4.3 |
-| "Equivalence with S-K" | made exact and **proved**: $\exists t\,[t(m)/\log m\to\infty\wedge H(t)]$ iff $\exists\rho\,[\rho\to\infty\wedge O(\rho)]$ | Lemma N, Prop. E |
-| N9, sentence 1 | part 1.1 confirmed (K-03a); part 1.2 **corrected**: the bound charges $\log L(h)-O(1)$ in depth for the outer level, by counting, beyond $D(\oplus_m)$ | Lemma C, Section 6 |
+| "Equivalence with S-K" | made exact and **derived**: $\exists t\,[t(m)/\log m\to\infty\wedge H(t)]$ iff $\exists\rho\,[\rho\to\infty\wedge O(\rho)]$ | Lemma N, Prop. E |
+| N9, sentence 1 | part 1.1 confirmed (K-03a); part 1.2 **corrected**: the bound charges $\log L(h)-O(1)$ in depth for the outer level, by counting, beyond $D(\oplus_m)$ (Ta-1 reading) | Lemma C, Section 6 |
 | N9, sentences 2 to 4 | as K-03a 5.3: corrected, confirmed, corrected | Section 6 |
-| N9, sentence 5 (no bound with $g$ random or a composition) | **refuted as written** for $g$ a composition: $g=\oplus_a^{\diamond j}$ gives a proved gain $\log L(h)-O(1)$; **corrected** form stated | Lemma C, Cor. C, Section 6 |
-| N9, sentence 6 (the atom) | **corrected**: the existential two-level case is trivial; the open case in the sheets is two independent random levels, stated exactly; nothing beyond gain 0 is proved | Section 7 |
-| N9, audit line (adversary bounds) | sumPI and ADV: per-level limit **proved** from sourced ingredients except one definition; $\mathrm{ADV}^\pm$: one ingredient has no source in the sheets; maxPI: no composition statement | Section 8 |
+| N9, sentence 5 (no bound with $g$ random or a composition) | **refuted as written**, for $g$ random and for $g$ a composition (run 2): every non-constant $g$ with $D(g)\le D(h)-\omega(\log m)$ gets a derived gain $\omega(\log m)$ (Lemma T$'$), e.g. $g$ random on $\lfloor m/2\rfloor$ bits or $\oplus_a^{\diamond j}$ with $a^j\le2^{m/3}$; inner parity of every size gets $\log L(h)-O(1)$ (Lemma C, Ta-1 reading). **Corrected** form: these two cases; none derived when $D(g)\ge D(h)-O(\log m)$ and $g$ is not a parity; no source found for $g$ random on $m'\ge m$ bits or $g$ an iterate of a hard function | Lemma T$'$, Lemma C, Cor. C, Section 6 |
+| N9, sentence 6 (the atom) | **corrected**: the existential two-level case is trivial; a case the sheets leave open is two independent random levels, stated exactly; nothing beyond gain 0 is derived here or recorded in the sheets; "first" is not supported by any sheet | Section 7 |
+| N9, audit line (adversary bounds) | sumPI and ADV: per-level limit **derived** from sourced ingredients except one definition; $\mathrm{ADV}^\pm$: one ingredient has no source in the sheets; maxPI: no composition statement | Section 8 |
 
 ## 1. The oracle-gate model
 
@@ -169,12 +172,16 @@ $k\log m\le L-1$ and $k\le\frac{L-1}{\log m}$; then (a). $L\le\log N$. (b$'$)
 $m^k\le N/\ell$ (K-04 Lemma P1, item 2) and $k\le\frac\ell\lambda-1$; then (a). (c)
 Computed. $\square$
 
-*Computed.* `checks/K-05_oracle_depth.py` checks (b) and counts the cases of (c) for every
-$N\in[128,2^{20}]$ and for $N=2^j-1,2^j,2^j+1$, $8\le j\le400$; integer comparisons
-except the last inequality of (b), which is checked in floating point with a printed
-margin (smallest margin 5.68). Log `checks/K-05_oracle_depth.log`: 33890 values of $N$
-with $k\lceil\log m\rceil>\log N$; the largest ratio $k\lceil\log m\rceil/\log N$ seen is
-1.1364. Since $m_2(N)\to\infty$, the ratio is $1+o(1)$ by (b).
+*Computed* (counts corrected in run 2; first audit, minor m2). `checks/K-05_oracle_depth.py`
+checks (b) and counts the cases of (c) for every $N\in[128,2^{20}]$ and for
+$N=2^j-1,2^j,2^j+1$ above $2^{20}$, $j\le400$, each $N$ once; integer comparisons except
+the last inequality of (b), which is checked in floating point with a printed margin
+(smallest margin 5.68). Log `checks/K-05_oracle_depth.log`: 33884 distinct values of $N$
+with $k\lceil\log m\rceil>\log N$, of which 33024 in $[128,2^{20}]$ and 860 above. The
+largest ratio $k\lceil\log m\rceil/\log N$ is 1.125 on $[128,2^{20}]$ (at $N=2^8$) and
+1.1364 among the values above $2^{20}$ (at $N=2^{22}$). Run 1 counted 6 values twice
+(33890) and gave 1.1364 as if in $[128,2^{20}]$. Since $m_2(N)\to\infty$, the ratio is
+$1+o(1)$ by (b).
 
 *Against N8.* "This is $\log(m^k)\le\log N$" holds for the charge $w=\log m$: then
 $kw=\log(m^k)\le L-1$. For $w=\lceil\log m\rceil$ it is false as written (c); the
@@ -253,10 +260,38 @@ $\rho(m)=t(m)/\lceil\log m\rceil\ge t(m)/(2\log m)\to\infty$; values of $\rho$ b
 threshold are irrelevant. ($\Leftarrow$) By (b), $t(m)\ge\rho(m)\log m-1$, so
 $t(m)/\log m\to\infty$. The constants: $\lceil\log m\rceil<\log m+1$. $\square$
 
-**Remarks.** (1) The same proofs give the version with distinct functions per level:
-$H'(t)$ against gates for $h_1,\dots,h_k$ each charged $w_m$ ($D_{\{h_i\},w_m}$), with
-Lemma N applied to each $h_i$ (the restriction argument per level is the same; **not
-written out**). (2) Why "depends on all variables" is in $O(\rho)$: without it, (b)
+**Remarks.** (1) *The version with distinct functions per level* (argument written out
+in run 2; run 1 marked it derived without one: first audit, minor m6). Let $O'(\rho)$
+say: there is $m_0$ such that for every $m\ge m_0$ and every $k\ge1$ there are
+$h_1,\dots,h_k$ on $m$ bits, each depending on all $m$ variables, with
+$D(h_1\diamond\dots\diamond h_k)\ge\rho(m)\,D_{\{h_i\},w_m}(h_1\diamond\dots\diamond h_k)$.
+*Claim:* $\exists t\,[t(m)/\log m\to\infty\wedge H'(t)]$ iff
+$\exists\rho\,[\rho(m)\to\infty\wedge O'(\rho)]$, with the constants of Prop. E.
+*Argument.* (N$'$) Let $h_1,\dots,h_k$ on $m$ bits be non-constant, $S_i$ the set of
+variables $h_i$ depends on, $h_i'(x)=h_i(x)\wedge\bigwedge_{j\notin S_i}x_j$. Each $h_i'$
+depends on all $m$ variables (Lemma N, first part, for each $i$). A composition of
+non-constant functions is non-constant (the inner one is onto), so each
+$h'_i\diamond\dots\diamond h'_k$ takes the value 1 on some input $e_i$; let $e_{k+1}=1$.
+In the tree of $h'_1\diamond\dots\diamond h'_k$ (K-04, 1.2), for every node $u$ reached
+from the root through children $u_1\in S_1,\dots,u_{|u|}\in S_{|u|}$, and every child
+$uj$ with $j\notin S_{|u|+1}$, fix the leaves below $uj$ to $e_{|u|+2}$, so that $uj$
+takes the value 1. Since $h_i'(y)=h_i(y)$ when $y_j=1$ for $j\notin S_i$, by induction from
+the bottom each such $u$ computes on the free leaves below it what node $u$ of
+$h_1\diamond\dots\diamond h_k$ computes. The free leaves are those in
+$S_1\times\dots\times S_k$, and $h_1\diamond\dots\diamond h_k$ depends only on them (node
+$u$ ignores its children outside $S_{|u|+1}$). So, as in Lemma N, K-04 Lemma R and
+Lemma 0d give $D(h_1'\diamond\dots\diamond h_k')\ge D(h_1\diamond\dots\diamond h_k)$.
+(O1$'$) If each $h_i$ depends on all $m$ variables and $w\ge\log m$, then
+$k\log m\le D_{\{h_i\},w}(h_1\diamond\dots\diamond h_k)\le kw$: the upper bound by the
+tree with an $h_{|u|+1}$-gate at node $u$; the lower bound by Lemma O2 a, whose
+induction holds verbatim for gates of several functions of fan-in $m$, each charged $w$,
+and by the path argument of Lemma O1 b with $h_{|u|+1}$ at node $u$, which shows that the
+composition depends on all $m^k$ variables. ($\Rightarrow$) Given $h_1,\dots,h_k$ from
+$H'(t)$ with $t(m)\ge1$: the composition has depth $\ge1$, so it is not constant, so no
+$h_i$ is constant (a constant $h_i$ makes every node at level $i$, hence the root,
+constant). Apply (N$'$) and the upper bound of (O1$'$) with $w=w_m$:
+$\rho(m)=t(m)/w_m$, as in Prop. E (a), (c). ($\Leftarrow$) The lower bound of (O1$'$)
+with $w_m\ge\log m$, as in Prop. E (b), (c). Status: derived. (2) Why "depends on all variables" is in $O(\rho)$: without it, (b)
 fails in its proof, since Lemma O1b needs it; an $h$ with few relevant variables has
 small $D_{h,w_m}(h^{\diamond k})$ and the ratio says little about $t$. Lemma N is what
 makes (a) still hold. (3) My reading: (SK$'$) is about the iterate of one fixed $h$ per
@@ -273,50 +308,175 @@ mine.
 
 ### 4.1 Definition and limitation
 
-A **depth bound** is a map $\mu$ from Boolean functions to $\mathbb R\cup\{-\infty\}$ with
-$\mu(f)\le D(f)$ for all $f$ (the bound a method proves for $f$; a method that proves
-nothing for $f$ has $\mu(f)=-\infty$).
+*Changed in builder run 2.* Run 1's Definition R let the gate fan-in $m$ range over all
+$m\ge m_1$, with no tie to the input length $n$ of $f$. With $m=n$ and $h=f$ it gave
+$\mu(f)\le D_{f,w(n)}(f)\le w(n)$ for every $f$; so every method robust in that sense was
+bounded by $c\log n$ on every function on $n$ bits, and run 1's proof of Corollary M (a)
+used exactly that case ($k=1$). First audit, defect M1. Run 1's Definition R, Lemma M and
+Corollary M are **withdrawn**; what follows replaces them.
 
-**Definition R.** Let $w\colon\mathbb N\to\mathbb R_{\ge0}$ and $m_1\ge1$. $\mu$ is
-**robust at charge $w$ from $m_1$** if for every $m\ge m_1$, every $h$ on $m$ bits and
-every Boolean $f$: $\mu(f)\le D_{h,w(m)}(f)$.
+A **Boolean function on $n$ bits** is a map $f\colon\{0,1\}^n\to\{0,1\}$; the number $n$
+is part of $f$. A **depth bound** is a map $\mu$ from Boolean functions to
+$\mathbb R\cup\{-\infty\}$ with $\mu(f)\le D(f)$ for all $f$ (the bound a method proves
+for $f$; a method that proves nothing for $f$ has $\mu(f)=-\infty$).
 
-This asks validity against gates for one function at a time, but for every choice of
-that function. It is weaker than validity against arbitrary gates of fan-in $m$ in one
-circuit, so the limitation below covers methods valid in that stronger sense too. By
-Lemma O0b, robust at charge $w$ implies robust at every charge $w'\ge w$.
+**Restricted oracle depth.** For $h$ on $m$ bits, $w\ge0$ and
+$q,a\in\mathbb N\cup\{\infty\}$, $D^{q,a}_{h,w}(f)$ is the least weighted depth (1.1) of
+an $h$-circuit computing $f$ that has at most $q$ oracle gates ($h$- and $\bar h$-gates
+together) and at most $a$ oracle gates on every path from a leaf to the output. So
+$D^{\infty,\infty}_{h,w}=D_{h,w}$, and $D_{h,w}(f)\le D^{q,a}_{h,w}(f)\le D(f)$, since a
+circuit without oracle gates is allowed.
 
-**Lemma M.** If $\mu$ is robust at charge $w$ from $m_1$, then for every $m\ge m_1$,
-every $h$ on $m$ bits and every $k\ge1$: $\mu(h^{\diamond k})\le k\,w(m)$.
+**Definition R (run 2).** The parameters are four functions of the input length $n$ and
+a threshold:
+- $\ell\colon\mathbb N\to\mathbb N$, the bound on the fan-in of oracle gates ("locality"
+  in Def. 11 of Chen and others, M-06 1.1);
+- $w\colon\mathbb N\to\mathbb R_{\ge0}$, the depth charge of an oracle gate;
+- $q,a\colon\mathbb N\to\mathbb N\cup\{\infty\}$, the number of oracle gates and the number
+  on a path ("quantity" and "adaptivity" in Def. 11);
+- $n_1\ge1$.
 
-*Proof.* Lemma O1a with $D_{h,w(m)}(h^{\diamond k})\le kw(m)$. $\square$
+A depth bound $\mu$ is **robust with parameters $(\ell,w,q,a)$ from $n_1$** if for every
+$n\ge n_1$, every $f$ on $n$ bits, every $m$ with $1\le m\le\ell(n)$ and every $h$ on $m$
+bits:
+$$\mu(f)\ \le\ D^{q(n),a(n)}_{h,w(n)}(f).$$
 
-**Corollary M.** Let $\mu$ be robust at charge $w$ from $m_1$, with $w(m)\le c\log m$ for
-all $m\ge m_1$ ($c>0$). Say that $\mu$ **certifies $H(t)$** if there is $m_0$ such that
-for every $m\ge m_0$ there is $h$ on $m$ bits with $\mu(h^{\diamond k})\ge k\,t(m)$ for
-every $k\ge1$. Then:
-(a) if $\mu$ certifies $H(t)$, then $t(m)\le c\log m$ for every $m\ge\max(m_0,m_1)$; so
-$\mu$ certifies $H(t)$ for no $t$ with $t(m)/\log m\to\infty$, and for no $t$ with
-$t(m)>c\log m$ for infinitely many $m$;
-(b) the bound on $D(T_N)$ that the route of K-04 (Lemma 2 with $H'(t)$ or $H(t)$) gets
-from such a certificate is at most $c\log N$ for every $T_{m,k}$ with $n(m,k)\le N$,
-$m\ge\max(m_0,m_1,2)$.
+**N8's case, with a constant $c>0$:** $\ell(n)=\lfloor\log n\rfloor$, $q=a=\infty$, and
+$w(n)=c\log\log n$ for $n\ge4$. N8 writes fan-in $\log N$; the floor is my reading, since
+a fan-in is an integer. N8's "cost $O(\log\log N)$" is a function of the input length, so
+$w$ is one too.
 
-*Proof.* (a) Lemma M at $k=1$: $t(m)\le\mu(h)\le w(m)\le c\log m$. (b) By (a),
-$t(m)\le c\log m$; then $k\,t(m)\le c\log(m^k)\le c\log N$, as in K-04 Prop. 5b. $\square$
+**Remarks.** (1) Robust with $(\ell,w,q,a)$ implies robust with $(\ell',w',q',a')$ when
+$\ell'\le\ell$, $w'\ge w$, $q'\le q$, $a'\le a$ pointwise: fewer circuits are allowed, or
+they cost more (Lemma O0b). In particular a method robust at a charge
+$w(n)\le c\log\log n$ is robust at $c\log\log n$. (2) The definition asks validity
+against gates for one function $h$ per circuit, but for every choice of $h$. Validity
+against gates for several functions in one circuit (N8's "arbitrary gates"; Def. 11 with
+one language $\mathcal O$, so one function per fan-in) is a stronger requirement. So
+every limitation below covers methods valid in that stronger sense too, with the same
+parameters. (3) Beside Def. 11 (M-06 1.1): the same parameters $q,\ell,a$ as functions of
+the input length; Def. 11 has no charge and asks $E_n\in\mathcal C$; here the class is
+the fan-in-2 circuits of 1.1 with oracle gates, measured by weighted depth.
+
+**The degenerate cases, checked.**
+(i) *The gate equal to the target; fan-in equal to the input length.* For $f$ on $n$
+bits, $h=f$ is an allowed gate iff $n\le\ell(n)$. Then $\mu(f)\le D^{q,a}_{f,w(n)}(f)\le
+w(n)$ whenever $q(n),a(n)\ge1$ (one gate over the leaves). This was run 1's case. It does
+not occur when $\ell(n)<n$, in particular not in N8's case.
+(ii) *$k=1$.* Lemma M below at $k=1$ has $f=h$ on $m$ bits with a gate of fan-in $m$; it
+needs $m\le\ell(m)$, the case (i). In N8's case Lemma M applies only when
+$m\le\lfloor k\log m\rfloor$, so $k\ge m/\log m$.
+(iii) *Padding.* Let $f$ be on $n$ bits and $f^+$ on $n'>n$ bits with
+$f^+(x,y)=f(x)$. If $n\le\ell(n')$, then $h=f$ is an allowed gate for $f^+$, and
+$\mu(f^+)\le w(n')$ when $q(n'),a(n')\ge1$. In N8's case this needs $n'\ge2^n$. So the
+definition does bound $\mu$ on functions with exponentially many dummy variables. Lemma M
+does not use this: if $h$ depends on all $m$ variables, then $h^{\diamond k}$ depends on
+all $m^k$ (proof of Lemma O1 b).
+(iv) *The definition does not bound every robust method by $O(\log n)$.* Lemma R0.
+
+**Lemma R0 (most functions keep a large robust bound).** Let $n\ge4$; let
+$1\le\ell(n)\le\log n$, $w(n)>0$, and $q(n),a(n)$ arbitrary; let
+$\beta=\max\big(1,\log\ell(n)/w(n)\big)$. For $f$ on $n$ bits let
+$$\mu^*(f)=\min\big\{D^{q(n),a(n)}_{h,w(n)}(f):\ 1\le m\le\ell(n),\ h\text{ on }m\text{ bits}\big\}.$$
+Then $\mu^*(f)\le D(f)$; every depth bound robust with $(\ell,w,q,a)$ from some
+$n_1\le n$ satisfies $\mu(f)\le\mu^*(f)$ for all $f$ on $n$ bits; and more than half of
+the functions $f$ on $n$ bits have
+$$\mu^*(f)\ >\ \frac{n-2-\log\log(2n+6)}{\beta}.$$
+In N8's case $\beta\le\max(1,1/c)$, since $\log\lfloor\log n\rfloor\le\log\log n$. So for
+every $n\ge4$ more than half of the functions on $n$ bits have
+$\mu^*(f)>\min(1,c)\,(n-2-\log\log(2n+6))$.
+
+*Proof.* $\mu^*\le D$: $D^{q,a}_{h,w}(f)\le D(f)$. The second claim is Definition R.
+The count: fix $m\le\ell(n)$ and $h$ on $m$ bits; write $w=w(n)$.
+If $m=1$, $h$ is a constant or a literal, so $D(h)=0\le w$, and
+$D^{q,a}_{h,w}(f)\ge D_{h,w}(f)=D(f)$ by Lemma O0c.
+If $m\ge2$, take an $h$-circuit for $f$ of weighted depth $d$ and unfold it into a tree
+(copy shared subcircuits); the function and the weighted depth stay the same. By
+induction over the tree, a node of weighted depth $d'$ has at most $2^{\beta d'}$ leaves
+below it: a leaf has 1; a fan-in-2 gate at most $2\cdot2^{\beta(d'-1)}\le2^{\beta d'}$,
+as $\beta\ge1$; an oracle gate at most $m\,2^{\beta(d'-w)}\le2^{\beta d'}$, as
+$\log m\le\log\ell(n)\le\beta w$. So the tree has $s\le S:=\lfloor2^{\beta d}\rfloor$
+leaves. Every inner node has 2 or $m\ge2$ children, so the tree has at most $2s-1$
+nodes. Its labels in preorder determine it, since a label fixes the number of children;
+there are $b=2n+6$ labels ($\wedge,\vee,h,\bar h$, $2n$ literals, 2 constants). The
+sequences of length 1 to $2S-1$ number $\sum_{j=1}^{2S-1}b^j<b^{2S}$. So fewer than
+$(2n+6)^{2^{\beta d+1}}$ functions on $n$ bits have $D_{h,w}\le d$. The same bound holds
+for $D\le d$ (the case $m=1$), by the same count without oracle labels, as $\beta\ge1$.
+The pairs $(m,h)$ number $\sum_{m=1}^{\ell(n)}2^{2^m}\le\ell(n)\,2^{2^{\ell(n)}}\le
+\log n\cdot2^n$. So fewer than $2^E$ functions have $\mu^*(f)\le d$, with
+$E=\log\log n+n+2^{\beta d+1}\log(2n+6)$. Take $\beta d=n-2-\log\log(2n+6)$; then
+$2^{\beta d+1}\log(2n+6)=2^{n-1}$. For $n\ge4$, $\log\log n+n+1\le2^{n-1}$ (at $n=4$:
+$6\le8$; going from $n$ to $n+1$ the left side grows by less than 2 and the right side by
+$2^{n-1}\ge8$; computed check for $n\le2000$: `checks/K-05_constructions.py`, part C4). So $E\le2^n-1$, and fewer than half of the $2^{2^n}$ functions have
+$\mu^*(f)\le d$. $\square$
+
+Lemma R0 shows only that robustness in N8's case leaves room. It says nothing about
+$\mu^*$ of a given function, such as $T_N$.
+
+**Lemma M (run 2).** Let $\mu$ be robust with parameters $(\ell,w,q,a)$ from $n_1$. Let
+$m\ge2$, $k\ge1$ and $n=m^k$, with
+$$n\ge n_1,\qquad m\le\ell(n),\qquad q(n)\ge\frac{m^k-1}{m-1},\qquad a(n)\ge k.$$
+Then $\mu(h^{\diamond k})\le k\,w(n)$ for every $h$ on $m$ bits.
+
+*Proof.* $h^{\diamond k}$ is a function on $n=m^k$ bits. The tree of Lemma O1a is an
+$h$-circuit for it with one $h$-gate at each inner node: $\sum_{i=0}^{k-1}m^i=
+\frac{m^k-1}{m-1}$ oracle gates, $k$ on every path from a leaf to the output, weighted
+depth $k\,w(n)$. So $D^{q(n),a(n)}_{h,w(n)}(h^{\diamond k})\le k\,w(n)$. Definition R
+with $f=h^{\diamond k}$ and the gate $h$, allowed since $m\le\ell(n)$. $\square$
+
+**Corollary M (run 2).** Let $\mu$ be robust with parameters $(\ell,w,q,a)$ from $n_1$.
+Say that $\mu$ **certifies $H(t)$** if there is $m_0$ such that for every $m\ge m_0$
+there is $h$ on $m$ bits with $\mu(h^{\diamond k})\ge k\,t(m)$ for every $k\ge1$. For
+$m\ge2$ let $K(m)$ be the set of $k\ge1$ that satisfy the hypotheses of Lemma M, and
+$W(m)=\inf\{w(m^k):k\in K(m)\}$, with $W(m)=+\infty$ if $K(m)$ is empty.
+(a) If $\mu$ certifies $H(t)$ with threshold $m_0$, then $t(m)\le W(m)$ for every
+$m\ge\max(m_0,2)$.
+(b) In N8's case, $W(m)\le c\,(1+\log m)$ for every $m\ge\max(2,\log n_1)$. Hence if $\mu$
+certifies $H(t)$, then $t(m)\le c(1+\log m)\le2c\log m$ for every
+$m\ge\max(m_0,2,\log n_1)$. So $\mu$ certifies $H(t)$ for no $t$ with
+$t(m)/\log m\to\infty$, and for no $t$ with $t(m)>c(1+\log m)$ for infinitely many $m$.
+(c) In N8's case, if $\mu$ certifies $H(t)$, then for every $m\ge\max(m_0,2,\log n_1)$
+and $k\ge1$ the bound $D(T_{m,k})\ge k\,t(m)$ that K-04 Lemma 2 gives from the certified
+$h$ is at most $2c\log n(m,k)$; for $T_N$ under P2, with $m_2(N)\ge\max(m_0,2,\log n_1)$,
+it is at most $2c\log N$.
+
+*Proof.* (a) For $k\in K(m)$, with the certified $h$: $k\,t(m)\le\mu(h^{\diamond k})\le
+k\,w(m^k)$ by Lemma M. Divide by $k$ and take the infimum.
+(b) Let $k=\lceil m/\log m\rceil$. Then $k\log m\ge m$, so $\lfloor\log m^k\rfloor\ge m$,
+as $m$ is an integer: $m\le\ell(m^k)$. Also $m^k=2^{k\log m}\ge2^m\ge\max(n_1,4)$, and
+$q=a=\infty$. So $k\in K(m)$ and $W(m)\le w(m^k)=c\log(k\log m)$. Now
+$k\log m<(\frac m{\log m}+1)\log m=m+\log m\le2m$, so $W(m)\le c\log(2m)=c(1+\log m)$.
+Then (a). For $m\ge2$, $1+\log m\le2\log m$. (Computed check of $2^m\le m^k$ and
+$k\log m\le2m$ for $2\le m\le3000$: `checks/K-05_constructions.py`, part C5.)
+(c) $k\,t(m)\le c\,k(1+\log m)\le2c\,k\log m=2c\log m^k\le2c\log n(m,k)$, as
+$m^k\le n(m,k)=k2^m+m^k$ (K-04, 1.3). Under P2, $n(m_2(N),k_2(N))\le N$ (K-04, 1.4).
+$\square$
+
+*What Corollary M does not say.* (1) It uses the certificate only at
+$k\ge m/\log m$ (degenerate case ii). A method that proves $D(h^{\diamond k})\ge k\,t(m)$
+only for smaller $k$ is not limited by it. K-04's route uses one pair
+$(m_2(N),k_2(N))$ per $N$. For that pair the gate of fan-in $m_2(N)$ is allowed for
+$h^{\diamond k_2(N)}$ in N8's case iff $2^{m}\le m^k$. Computed: this holds for 1033146
+of the 1049590 values of $N$ checked (all $N\in[128,2^{20}]$, and $N=2^j-1,2^j,2^j+1$
+above $2^{20}$, $j\le400$), and fails for instance at $N=2^{14}$ ($m=10$, $k=3$);
+`checks/K-05_oracle_depth.py`, its log. (2) It says nothing on $H'(t)$: the tree for
+$h_1\diamond\dots\diamond h_k$ needs gates for $k$ functions, and Definition R allows one.
+(3) It says nothing on $\mu(T_N)$. Whether a method robust in N8's case can have
+$\mu(T_N)=\omega(\log N)$ is **not argued** here. Lemma R0 shows only that robustness
+in N8's case does not by itself bound $\mu$ by $O(\log n)$ on all functions; it does not
+show that $\mu^*(T_N)$ is large, which would give $D(T_N)=\omega(\log N)$.
 
 *Against N8.* N8: "a lower-bound method for depth that stays valid when arbitrary gates
 of fan-in $\log N$ are added at cost $O(\log\log N)$ cannot prove $H(t)$ for such $t$."
-Corrected and proved as Corollary M: (i) the gates are of fan-in $m$, the arity of
-$H(t)$; under P2, $m=m_2(N)\le\log N$ and $w_m=\lceil\log m\rceil\le\lceil\log\log N\rceil$.
-N8's cost $O(\log\log N)$ is $O(\log m)$ under P2, since $m_2(N)\ge\log N-\log\log N-2$
-(K-04 Prop. 3), so $\log\log N\le2\log m$ for large $N$; it is the case of a constant
-$c$ of the corollary; the charge $\lceil\log m\rceil$ is the case $c=2$ (for $m\ge2$,
-$\lceil\log m\rceil\le2\log m$); (ii) robustness against gates for the single function
-$h$, for each $h$, suffices; "arbitrary gates" is more than needed; (iii) "cannot prove
-$H(t)$" is made exact as "does not certify $H(t)$"; (iv) the corollary limits the route
-through iterates of fixed functions. It does not say that such a method cannot prove
-$D(T_N)=\omega(\log N)$ by another route; that is **not argued** here.
+Corrected, and derived as Corollary M (b): (i) the fan-in bound and the charge are
+functions of the input length of the function computed: $\ell(n)=\lfloor\log n\rfloor$,
+$w(n)=c\log\log n$; no bound on the number of oracle gates or on the number per path;
+(ii) robustness against gates for one function at a time, for each function, suffices;
+"arbitrary gates" is more than needed (Remark 2); (iii) "cannot prove $H(t)$" is made
+exact as "does not certify $H(t)$", and the certificate is used only for
+$k\ge m/\log m$; (iv) the limitation is $t(m)\le c(1+\log m)$ for large $m$. It is a limit
+on certifying $H(t)$, and on the bound that K-04's route draws from such a certificate
+(c). It is not a limit on $D(T_N)$ or on $\mu(T_N)$ (3 above).
 
 ### 4.2 What the sheets record as surviving oracle gates, and with which charge
 
@@ -335,17 +495,21 @@ Statements of sources as the sheets record them (K-05-PA Sects. 2, 5.2; M-06 Sec
 | MCSP in $\mathsf{AC}^0_d$, Chen and others, Thm 53, p. 25:36 | yes, $\prod O_i\le N/(\log N)^{\omega(1)}$ | levels (reading: one per oracle) | constant depth |
 | MCSP formulas, Chen and others, Thm 60, p. 25:39 | yes, adaptivity $o(\log N/\log\log N)$ | $\mathrm{SIZE}_3$: fan-in $\beta$ multiplies by $\beta^2$ | size; note the adaptivity bound: the tree for $h^{\diamond k}$ under P2 has adaptivity $k_2(N)>\frac{\log N-2}{\log\log N}-1$ (K-04 Lemma P2 item 4), at that threshold's order |
 | Nechiporuk, Hrubeš, Rao, Thm 3, p. 383 | yes, arbitrary gates of fan-in $k$ | formulas, leaves; 1 per gate | size |
-| Oracle iteration, Aehlig, Cook, Nguyen, Thm 14, p. 10 | yes, for all oracles | every gate one level, size $<2^n$ | depth, charge 1, sequential iteration: a lower bound $d\ge\ell$ that holds for every oracle, one level per iterate, which is the most that Lemma M allows a method robust at $w=1$ (the iterate is computed with $\ell$ oracle gates in sequence); not the fan-in-2 model, and not the tree composition |
+| Oracle iteration, Aehlig, Cook, Nguyen, Thm 14, p. 10 | yes, for all oracles | every gate one level, size $<2^n$ | depth, charge 1, sequential iteration: a lower bound $d\ge\ell$ that holds for every oracle, one level per iterate (the iterate is computed with $\ell$ oracle gates in sequence). Compare Lemma M with $w\equiv1$: at most $k$ for the tree composition $h^{\diamond k}$, when $m\le\ell(m^k)$. Not the fan-in-2 model, and not the tree composition |
 | Monotone bounds, Yao 1989, as reported by Chen and others, p. 25:9, and Pich, p. 8 | yes, monotone oracles of bounded fan-in | not opened | monotone |
 | Wire bound for parity in $\mathsf{TC}^0_d$ [IPS97], Chen and others, p. 25:10 | **no**: "cannot be extended to circuits containing a certain number of oracles of fan-in $n^\varepsilon$, for a large enough depth $d$" | wires; depth charge not stated on the page | constant depth with majority gates |
 | Chen and others, Thm 50, p. 25:34 | **no**: "does not localize in the sense of Theorem 48" | size charge not stated; no construction printed | size; its function is a fixed hard function over parities (reading); Lemma C below is a depth analogue |
 | Uniform lower bound of [Oli19], Chen and others, fn. 14, p. 25:11 | **no** | uniform randomized algorithms | not circuits |
 
-**My comparison.** None of the bounds recorded in the sheets is a depth lower bound in
-the fan-in-2 model of 1.1 that is stated to survive gates charged
-$\lceil\log m\rceil$ or $\log m$. No source found that states a depth method robust in
-the sense of Definition R, after a search under the terms of K-05-PA Section 0: S1 to S5;
-T2 to T4, T8, T9; K-04 search Q13 to Q15.
+**My comparison** (changed in run 2). None of the bounds recorded in the sheets is a
+depth lower bound in the fan-in-2 model of 1.1 that is stated to survive oracle gates
+charged $\lceil\log m\rceil$, $\log m$ or $O(\log\log n)$. Two robust depth bounds are
+immediate here, and neither is a method from a source: $\log r(f)$ is robust with
+parameters $(\ell,w,\infty,\infty)$ whenever $w(n)\ge\log\ell(n)$ for all $n$ (Lemma O2 b,
+which needs $w\ge\log m$ for each allowed fan-in $m$), so in N8's case with $c\ge1$; and
+$\mu^*$ of Lemma R0 is robust by definition. No source found that states a depth lower
+bound for the model of 1.1 as valid in the sense of Definition R, after a search under
+the terms of K-05-PA Section 0: S1 to S5; T2 to T4, T8, T9; K-04 search Q13 to Q15.
 
 ### 4.3 Against "the formal definition of the locality barrier (M-06)"
 
@@ -355,12 +519,15 @@ oracle circuits $E_n\in\mathcal C$ with at most $q(n)$ oracle gates of fan-in at
 $\ell(n)$ and adaptivity at most $a(n)$ compute $L$ for some language $\mathcal O$; how
 an oracle gate counts towards size or depth is not stated (M-06 1.1, 1.4).
 
-My comparison. The tree of Lemma O1a is such an oracle circuit for $h^{\diamond k}$, with
-$q=\frac{m^k-1}{m-1}$ gates, locality $\ell=m$, adaptivity $a=k$, and
-$\mathcal O\cap\{0,1\}^m=h^{-1}(1)$; one $h$ per $m$ fits Def. 11's single language.
-Def. 11 fixes no depth charge, and its circuits are indexed by input length, not by
-$(m,k)$. Definition R adds the charge $w$ and is my formalization; it is not
-Def. 11 and not the barrier, which has no formal form in the source.
+My comparison (changed in run 2). The tree of Lemma O1a is such an oracle circuit for
+$h^{\diamond k}$, on $n=m^k$ inputs, with $q=\frac{m^k-1}{m-1}$ gates of fan-in $m$,
+adaptivity $a=k$, and $\mathcal O\cap\{0,1\}^m=h^{-1}(1)$; one $h$ per $m$ fits Def. 11's
+single language. It meets a locality bound $\ell(n)$ only if $m\le\ell(m^k)$; for
+$\ell(n)=\lfloor\log n\rfloor$ that needs $k\ge m/\log m$. Definition R (run 2) takes
+Def. 11's parameters $q,\ell,a$ as functions of the input length, adds the charge $w$,
+uses the fan-in-2 circuits of 1.1 with weighted depth in place of a class $\mathcal C$,
+and allows one gate function per circuit. It is my formalization; it is not Def. 11 and
+not the barrier, which has no formal form in the source.
 
 ## 5. What the cubic bound charges for
 
@@ -437,23 +604,38 @@ is what I use.
 
 ### 5.3 The lemma: what the bound gives in depth for $h\diamond\oplus_m$
 
-Let $c_1>0$ be a constant with $L(h\circ\oplus_m)\ge c_1\,L(h)\,m^2$ for all $r$, all $h$
-on $r$ bits and all $m\ge1$. **Its existence is Ta-1 as recorded** (the lower half of
-$\Theta$, with no condition on $h,r,m$; a universal constant in the proof); its value is
-not stated in the source.
+**The Ta-1 reading** (changed in run 2: run 1 presented it as a record; first audit,
+minor m1). *Reading:* there is a constant $c_1>0$ with
+$L(h\circ\oplus_m)\ge c_1\,L(h)\,m^2$ for all $r$, all $h$ on $r$ bits and all $m\ge1$.
+This is a reading of Ta-1, not a record. K-03a records Ta-1 with no condition on
+$h,r,m$, and the constants of $\Theta$ as "not stated". The "universal constant $C$" of
+Tal's proof (p. 13) is an additive constant, not this factor. The first audit read
+Tal's pp. 12 to 13 on page images and found the reading supported: the proof's case
+$1\le L(h)<2C$ gives a factor $1/(2C)$, and Tal's Thm 7.2 applies the lemma to an $h$
+that depends on the input length (`ledger/2026-12-09-K-05-auditor-4.md`, Evidence). The
+source does not state it in words. The value of $c_1$ is not stated. Every statement
+that uses $c_1$ is marked "(Ta-1 reading)".
 
-**Lemma C.** For every $r\ge1$, every non-constant $h$ on $r$ bits and every $m\ge1$:
+*What stands without the reading:* the upper bounds of Lemma C; Lemmas D, P, F;
+Corollary C (c); Lemma T$'$; and the corrected form of N9 sentence 5, case (i), which
+covers inner parity $\oplus_{m'}$ when $2\lceil\log m'\rceil\le D(h)-\omega(\log m)$
+(Section 6). *What needs it:* the first display of Lemma C; Corollary C (a), (b); the
+outer charge in "What the cubic bound charges for" below; precision (2) of 5.4; the depth
+display of Section 6, sentence 1; case (ii) of Section 6, sentence 5.
+
+**Lemma C** (the first display: Ta-1 reading; the upper bounds: without it). For
+every $r\ge1$, every non-constant $h$ on $r$ bits and every $m\ge1$:
 $$D(h\diamond\oplus_m)\ \ge\ \log L(h)+2\log m+\log c_1\ >\ D(\oplus_m)+\log L(h)+\log c_1-2,$$
 while
 $$D(h\diamond\oplus_m)\le D(h)+D(\oplus_m)\qquad\text{and}\qquad D_{h,w}(h\diamond\oplus_m)\le w+D(\oplus_m)\ \ (w\ge0).$$
 
 *Proof.* $h\diamond\oplus_m$ is not constant ($h$ is not, and $\oplus_m$ is onto). Lemma D,
-then Ta-1 with $c_1$: $D\ge\log(c_1L(h)m^2)$. By Lemma P,
+then the Ta-1 reading: $D\ge\log(c_1L(h)m^2)$. By Lemma P,
 $2\log m\ge D(\oplus_m)-2(\lceil\log m\rceil-\log m)>D(\oplus_m)-2$. Upper bounds: K-04
 Lemma S; and one $h$-gate over $r$ copies of the circuit of Lemma P (positive rails as
 inputs). $\square$
 
-**Corollary C.** (a) For every $r\ge3$, the function $h$ on $r$ bits of Lemma F (a)
+**Corollary C** ((a), (b): Ta-1 reading; (c): without it). (a) For every $r\ge3$, the function $h$ on $r$ bits of Lemma F (a)
 satisfies, for every $m\ge1$,
 $$D(h\diamond\oplus_m)-D(\oplus_m)\ >\ r-3-\log(4+\log(r+1))+\log c_1;$$
 for $r\ge4$, a uniformly random $h$ on $r$ bits satisfies, with probability at least
@@ -477,14 +659,20 @@ $2\log m>2\lceil\log m\rceil-2$. (c) Induction on $j$ with K-04 Lemma A:
 $(\oplus_a\diamond\oplus_{a^{j}})(x)=\bigoplus_i\bigoplus_\ell x_{i,\ell}=\oplus_{a^{j+1}}(x)$.
 $\square$
 
-**What the cubic bound charges for, in the terms of K-04** (my reading of Lemma C). In
-depth, the bound charges $D(\oplus_m)$ up to 2 for the inner parity, and
+**What the cubic bound charges for, in the terms of K-04** (my reading of Lemma C; Ta-1
+reading). In depth, the bound charges $D(\oplus_m)$ up to 2 for the inner parity, and
 $\log L(h)-O(1)$ for the outer level. For a hard outer $h$ on $r$ bits that is
 $r-O(\log\log r)$, the counting bound for one function; for a random $h$ the same with
-probability $1-2^{-2^{r-1}}$. By (b), this outer charge is exactly what an $h$-gate at
-the price of an AND of $r$ bits removes, up to $\lceil\log r\rceil+2-\log c_1$: the
-bound is not robust (Definition R) at charge $\lceil\log r\rceil$ once
-$\log L(h)>\lceil\log r\rceil+2-\log c_1$. It charges for one level, the outer one; it
+probability $1-2^{-2^{r-1}}$. By (b), an $h$-gate at the price of an AND of $r$ bits
+lowers the depth of $h\diamond\oplus_m$ by more than
+$\log L(h)-\lceil\log r\rceil+\log c_1-2$; that is a lower bound on what the gate
+removes, and whether it removes exactly the outer charge is not shown (changed in run 2;
+first audit, minor m5). So the bound of Lemma C, read as a depth bound
+$\mu(h\diamond\oplus_m)=\log(c_1L(h)m^2)$, is not robust in the sense of Definition R
+for any parameters that allow the gate $h$ for $h\diamond\oplus_m$ (that is,
+$rm\ge n_1$, $r\le\ell(rm)$ and $q(rm),a(rm)\ge1$) at a charge $w(rm)\le\log L(h)+\log c_1-2$: the
+circuit of Lemma C has one oracle gate and weighted depth below
+$w(rm)+2\log m+2$. It charges for one level, the outer one; it
 gets the inner level's cost from the easy parity, whose iterates are themselves parity
 (c), so it gives no gain for a second hard level.
 
@@ -496,9 +684,9 @@ The remark: "Lemma 7.1, $D\ge\log_2L$, and the standard bound $D(\oplus_m)\le
 Trejo Nuñez p. 35:6 [...] put $n=2^r$, a gain $\omega(\log r)$ over $D(g)$."
 
 Verdict: **correct**, with four precisions. (1) $h$ must be non-constant, for
-$\log L(h)$ and for Lemma D. (2) The $O(1)$ is $2-\log c_1$, with $c_1$ the unstated
-constant of Ta-1 (Lemma C). (3) $D(\oplus_m)\le2\lceil\log m\rceil$ is proved here
-(Lemma P), so the remark no longer rests on an unread fact. (4) Gál, Tal, Trejo Nuñez's
+$\log L(h)$ and for Lemma D. (2) The $O(1)$ is $2-\log c_1$, with $c_1$ the constant of
+the Ta-1 reading (Lemma C; Ta-1 reading). (3) $D(\oplus_m)\le2\lceil\log m\rceil$ is
+derived here (Lemma P), so the remark no longer rests on an unread fact. (4) Gál, Tal, Trejo Nuñez's
 statement gives $\log L(h)\ge r-1-\log\log r$ for $r\ge2$, which implies the remark's
 $r-\log r-1$; Lemma F gives a self-contained $r-1-\log(4+\log(r+1))$. What it means for
 N9 is in Section 6, sentence 5.
@@ -514,7 +702,8 @@ add what this note proves.
    says "at least as hard as" (K-05-PA, minor n6 of the third audit). Part 1.2:
    **corrected**. The corrected statement: in formula size the bound charges $L(h)$
    for the outer function and $\Theta(m^2)$ for the inner parity (Ta-1); in depth it
-   gives $D(h\diamond\oplus_m)>D(\oplus_m)+\log L(h)+\log c_1-2$ (Lemma C). The level
+   gives $D(h\diamond\oplus_m)>D(\oplus_m)+\log L(h)+\log c_1-2$ (Lemma C; Ta-1
+   reading). The level
    charged beyond $D(\oplus_m)$ is the outer one; its cost comes from counting over a
    hard function, which a random function is with probability $1-2^{-2^{r-1}}$
    (Lemma F b); the random object in the proofs is the restriction (K-05-PA, row B1).
@@ -530,29 +719,97 @@ add what this note proves.
    random function has that cost up to a constant factor, with probability
    $1-2^{-2^{r-1}}$.
 5. "The analysis session knows no proved bound $D(h\diamond g)\ge D(g)+\omega(\log m)$ in
-   which $g$ is a random function or a composition." **Refuted as written, for $g$ a
-   composition.** By Lemma C and Corollary C (a), (c), for $m\ge3$, the $h$ of Lemma F
-   (a) on $m$ bits (N9's letters) and $g=\oplus_a^{\diamond j}$, $a\ge2$, $j\ge1$:
-   $D(h\diamond g)>D(g)+m-1-\log(4+\log(m+1))+\log c_1-2$, a gain $\omega(\log m)$. It
-   rests on Ta-1 (sourced) and on Lemmas C, D, F, P (derived here).
-   **Corrected form.** In the audited sheets and in this note, a proved bound
-   $D(h\diamond g)\ge D(g)+\omega(\log m)$, with $h$ a function on $m$ bits, is had only
-   for $g$ a parity function, which includes every composition of parities (Lemma C).
-   For inner majority, Gál, Tal, Trejo Nuñez Thm 3.1 give a formula-size factor
-   $m^2/\mathrm{polylog}$, but no depth gain over $D(\mathrm{Maj}_m)$ follows, since the
-   sheets give no upper bound on $D(\mathrm{Maj}_m)$ near $2\log m$ (GTT p. 35:12 records
-   a formula upper bound $O(n^{3.91})$; my comparison). For $g$ a random function on any
-   number of bits, or $g$ a composition of functions not all parity: no source found
-   after a search under: S6 to S9; T5, T10 (K-05-PA Section 0); and the sources of
-   K-03a and K-03b. In particular no sheet has such a bound with $g=h^{\diamond j}$ and
-   $h$ hard, the case Lemma 7 of K-04 needs. For $h=\oplus_a$ itself,
+   which $g$ is a random function or a composition." **Refuted as written, for $g$
+   random and for $g$ a composition** (changed in run 2; run 1 refuted it for
+   compositions only, and its corrected form was false: first audit, defect M2). Here $h$
+   is on $m$ bits (N9's letters), and $g$ is non-constant on $m'$ bits, $m'$ free. Write
+   $\delta(x)=1+\log(1+\log(2x+2))$; then $x-\delta(x)$ increases for $x\ge1$ (its
+   derivative is $1-1/((\ln2)^2(x+1)(1+\log(2x+2)))$, positive at $x=1$ and increasing;
+   computed check: `checks/K-05_constructions.py`, part C1).
+
+   **Corrected form (derived).** The note derives a gain $D(h\diamond g)-D(g)=\omega(\log m)$
+   in exactly two cases, (i) and (ii); the case (iii) is left.
+
+   (i) *Every inner function of smaller depth.* $D(h\diamond g)-D(g)\ge D(h)-D(g)$
+   (Lemma T$'$). So for every function $s$, a gain $\ge s(m)$ holds for every non-constant
+   $g$ with $D(g)\le D(h)-s(m)$, random, composed or other. Let $h$ satisfy
+   $D(h)>m-\delta(m)$: a uniformly random $h$ does with probability $>1-2^{-2^{m-1}}$
+   (Lemma T2), and some $h$ does (K-04 Lemma 6b). Then:
+   - $g$ uniformly random on $m'\le m$ bits: $D(g)\le m'+\lceil\log m'\rceil$ (K-04
+     Lemma 6a), and $g$ is non-constant with probability $1-2^{1-2^{m'}}$. Gain
+     $>m-m'-\lceil\log m\rceil-\delta(m)$, which is $\omega(\log m)$ when
+     $m-m'=\omega(\log m)$. For $m'=\lfloor m/2\rfloor$: gain
+     $>\lceil m/2\rceil-\lceil\log m\rceil-\delta(m)$.
+   - $g=\oplus_a^{\diamond j}=\oplus_{a^j}$, $a\ge2$, $j\ge1$, with $a^j\le2^{m/3}$:
+     $D(g)\le2\lceil j\log a\rceil\le\frac{2m}3+2$ (Lemma P, Corollary C c). Gain
+     $>\frac m3-2-\delta(m)$. No use of the Ta-1 reading.
+   - every composition $g=g_1\diamond g_2$ of non-constant functions with
+     $D(g_1)+D(g_2)\le D(h)-s(m)$ (K-04 Lemma S): gain $\ge s(m)$.
+
+   (ii) *Inner parity of every size* (**Ta-1 reading**, Section 5.3). For every
+   non-constant $h$ on $m$ bits and every $m'\ge1$:
+   $D(h\diamond\oplus_{m'})-D(\oplus_{m'})>\log L(h)+\log c_1-2$ (Lemma C). For the $h$
+   of Lemma F (a), $m\ge3$: $>m-3-\log(4+\log(m+1))+\log c_1$ (Corollary C a), which is
+   $\omega(\log m)$, for every $m'$, also when $D(\oplus_{m'})\ge D(h)$; the same for
+   $g=\oplus_a^{\diamond j}$ (Corollary C c). This is where inner parity differs from (i):
+   the gain does not depend on the inner size. Without the Ta-1 reading, inner parity is
+   covered only by (i), that is for $2\lceil\log m'\rceil\le D(h)-\omega(\log m)$.
+
+   (iii) *Left: $g$ not a parity, with $D(g)\ge D(h)-C\log m$ for a constant $C$.* Here
+   Lemma T$'$ gives at most $C\log m$, and the note derives no gain $\omega(\log m)$. Two
+   cases of this class, with the reason they are in it:
+   - $g$ uniformly random on $m'\ge m$ bits. With probability $>1-2^{-2^{m'-1}}$,
+     $D(g)>m'-\delta(m')\ge m-\delta(m)\ge D(h)-\lceil\log m\rceil-\delta(m)$ (Lemma T2;
+     monotonicity of $x-\delta(x)$; $D(h)\le m+\lceil\log m\rceil$ by K-04 Lemma 6a).
+     The case $m'=m$ is two random levels, Section 7.
+   - $g=h_2^{\diamond j}$, $j\ge1$, with $h_2$ on $m\ge3$ bits and $D(h_2)>m-\delta(m)$.
+     As $m-\delta(m)\ge0$ for $m\ge3$ ($=0$ at $m=3$, then increasing; part C3), $h_2$ is not constant, nor are its iterates (proof
+     of Lemma O1 b). So $D(g)\ge D(h_2)$ (Lemma T$'$ for $j\ge2$), and $D(g)\ge D(h)-\lceil\log m\rceil-
+     \delta(m)$ as above. This is the case that K-04 Lemma 7 needs, with $h_2=h$.
+
+   What the sheets record for class (iii). Formula-size bounds with a general inner
+   function: FMT-1, FMT-3 (every non-constant $g$, measured by $\mathrm{Adv}_s(g)$ or
+   $\mathrm{Khr}(g)$; K-03b), FMT-2 ($g$ with $\mathrm{Adv}_s^2(g)\ge
+   L(g)^{1-O(1/\sqrt{\log L(g)})}$); with inner majority or majority-like functions:
+   Gál, Tal, Trejo Nuñez Thms 3.1, 4.2 (K-05-PA 2.8, row B5 b); a communication bound
+   with the multiplexer function as inner function: MS-1 (K-03b), whose proof rests on
+   the bound KM-3, with its proof deferred to a version not found (K-03b, scout's
+   remarks). I derive no depth gain from any of them. MS-1, with the equality of depth
+   and the communication complexity of the Karchmer–Wigderson relation and an upper
+   bound $D(M_n)\le n+O(\log n)$, might give one for $g=M_n$; neither step is taken from
+   a sheet or written out here, so I make no claim either way for $g=M_n$. For $g$
+   uniformly random on $m'\ge m$ bits, FMT-1 cannot give one (my comparison): it bounds
+   $L(h\diamond g)^{1+O(1/\sqrt{\log L(h\diamond g)})}$ from below by
+   $L(h)\,\mathrm{Adv}_s^2(g)/O(m^4)$, with $\mathrm{Adv}_s(g)\le m'$ (Remark 7.8, as
+   K-05-PA records it; reading: the $O(m^4)$ is at least 1 and the exponent is at least
+   1); through Lemma D this
+   certifies at most $\log L(h)+2\log m'\le m+\lceil\log m\rceil+2\log m'$ (Lemma D, K-04
+   Lemma 6a), which exceeds $m'-\delta(m')$ by at most
+   $\lceil\log m\rceil+2\log m+\delta(m)$ for $m\ge4$, since $2\log x+\delta(x)-x$
+   decreases for $x\ge4$ (its derivative $\frac2{x\ln2}+\delta'(x)-1$ is negative at
+   $x=4$ and decreases; computed check: part C2 of the same script).
+   **No source found** that states a gain $D(h\diamond g)\ge D(g)+\omega(\log m)$ for $g$
+   uniformly random on $m'\ge m$ bits, or for $g=h_2^{\diamond j}$ with $h_2$ as above,
+   after a search under: S6 to S9; T5, T10 (K-05-PA Section 0); and the sources of K-03a
+   and K-03b. For the other functions of class (iii) I make no claim either way.
+
+   Run 1's last remark stands: for $h=\oplus_a$ itself,
    $D(\oplus_a^{\diamond k})=D(\oplus_{a^k})\le2\lceil k\log a\rceil<2k\log a+2$ (Lemma P,
    Corollary C c), so $D(\oplus_a^{\diamond k})\ge k\,t(a)$ for all $k$ forces
    $t(a)\le2\log a$: the case $C=2$ of K-04 Prop. 5.
+
+   *Check against the other statements of this note* (run 2). Lemma C and Corollary C
+   are case (ii). Section 7, "Why both levels must be random", is case (i). Lemma T,
+   "What is derived for two random levels" and Atom$(t)$ are case (iii) with $m'=m$; they
+   derive gain 0 there, which (iii) allows. Lemma A and Section 8 give upper limits on
+   what adversary bounds certify, not gains. Section 5.3 ("no gain for a second hard
+   level") is about parity iterates, case (ii). No statement of the note derives a gain
+   $\omega(\log m)$ in class (iii).
 6. "If that is right, the first open case, the atom, is two random levels."
    **Corrected**, Section 7: the existential two-level case is trivial; with both
-   levels independent random functions on $m$ bits, the sheets and this note prove a
-   gain of 0 and no more; Atom$(t)$ below is the exact statement. That it is "the first"
+   levels independent random functions on $m$ bits, this note derives a gain of 0, and
+   no more is derived here or recorded in the sheets (case iii of sentence 5);
+   Atom$(t)$ below is the exact statement. That it is "the first"
    open case: no source names it so, after a search under: S7, S9; T5, T10 (K-05-PA,
    row B6). The sheets name one random level (random inner with arbitrary outer, or
    random outer with arbitrary inner) as sufficient and not proved (K-03a Sect. 3, 4:
@@ -575,6 +832,13 @@ block. The restriction is $h$ of the literals $x_{i,p}$ (or of their negations);
 the literals at the leaves of a circuit for $h$ shows that $h(\neg z)$ has depth $D(h)$.
 $\square$
 
+**Lemma T$'$ (added in run 2).** For every $m,m'\ge1$, every $h$ on $m$ bits and every
+non-constant $g$ on $m'$ bits: $D(h\diamond g)\ge D(h)$.
+
+*Proof.* The proof of "$\ge D(h)$" in Lemma T. It uses only that $g$ depends on some
+position $p$, which holds as $g$ is not constant, and not that $m'=m$; nor that $h$ is
+not constant. $\square$
+
 **Lemma T2 (random levels have depth near $m$).** For a uniformly random $h$ on $m\ge1$
 bits, $D(h)>m-1-\log(1+\log(2m+2))$ with probability greater than $1-2^{-2^{m-1}}$.
 
@@ -586,7 +850,7 @@ $2^{d+1}(1+\log(2m+2))>2^{m-1}$, so $d+1>m-1-\log(1+\log(2m+2))$; and $D(h)\ge d
 the other functions. Case 2: no such $d$; then $1+\log(2m+2)>2^{m-1}$, so
 $m-1-\log(1+\log(2m+2))<0\le D(h)$ for every $h$. $\square$
 
-**What is proved for two random levels.** From Lemmas T, T2 (derived here), for
+**What is derived for two random levels.** From Lemmas T, T2 (derived here), for
 independent uniform $h,g$ on $m$ bits, with probability greater than
 $1-2\cdot2^{-2^{m-1}}$:
 $$m-1-\log(1+\log(2m+2))\ <\ D(h\diamond g)\ \le\ 2(m+\lceil\log m\rceil),\qquad D(h\diamond g)-D(g)\ \ge\ 0.$$
@@ -607,11 +871,13 @@ recorded; comparisons mine):
   random functions.
 - Adversary bounds: at most $2\log m+O(1)$ per level in depth (Section 8).
 
-**The first case the sheets leave open, exactly.** For $t\colon\mathbb N\to\mathbb N$:
+**A case the sheets leave open, stated exactly** (heading changed in run 2; run 1 wrote
+"the first case", which no sheet supports: first audit, minor m7). For
+$t\colon\mathbb N\to\mathbb N$:
 $$\mathrm{Atom}(t):\quad\exists m_0\ \forall m\ge m_0:\quad\Pr_{h,g}\big[D(h\diamond g)\ge D(g)+t(m)\big]\ \ge\ \tfrac12,$$
-$h,g$ independent and uniform on $\{0,1\}^m\to\{0,1\}$, $D$ as in K-04, 1.1. Proved:
-Atom$(0)$ (Lemma T). For no $t$ with $t(m)\ge1$ for all large $m$ is Atom$(t)$ proved
-in the sheets or here: no source found after a search under: S7, S9; T5, T10 (K-05-PA
+$h,g$ independent and uniform on $\{0,1\}^m\to\{0,1\}$, $D$ as in K-04, 1.1. Derived
+here: Atom$(0)$ (Lemma T). For no $t$ with $t(m)\ge1$ for all large $m$ is Atom$(t)$
+recorded in the sheets or derived here: no source found after a search under: S7, S9; T5, T10 (K-05-PA
 Section 0); K-03a and K-03b sources. The case that K-04's threshold names is
 $t(m)/\log m\to\infty$.
 
@@ -677,50 +943,58 @@ ingredient with no source in the sheets: $Q_\epsilon(h)\le m$** (the query compl
 a function on $m$ bits is at most $m$), or any direct $\mathrm{ADV}^\pm(h)=O(m)$. With it,
 Lemma A holds for $\mathrm{ADV}^\pm$ with $c_\epsilon m$ in place of $m$, giving
 $2\log m+O(1)$ per level. This agrees with K-05-PA 5.3 (scout's inference), which I have
-now proved for sumPI and ADV with the one definitional gap stated.
+now derived for sumPI and ADV with the one definitional gap stated.
 
 **maxPI**: no composition statement in the sheets; its growth per level is not
 determined here.
 
 ## 9. Status, and what an audit must check first
 
+Table updated in run 2. "Run 2" marks a statement that run 2 added or changed.
+
 | Statement | Status | Evidence |
 | --- | --- | --- |
 | Definition 1.1, Lemma O0 | derived | Section 1.1 |
 | Lemma O2 | derived | Section 1.2 |
 | Lemma O1 | derived | Section 2 |
-| Lemma O3 | derived; (c) and (b) on the range computed | Section 2; `checks/K-05_oracle_depth.py`, `.log` |
+| Lemma O3 | derived; (c) and (b) on the range computed | Section 2; `checks/K-05_oracle_depth.py`, `.log` (counts corrected in run 2) |
 | Lemma O4 | derived | Section 2 |
 | Lemma N | derived; small cases computed | Section 3; `checks/K-05_constructions.py`, `.log` (A) |
 | Proposition E | derived | Section 3 |
-| Remark 1 of Section 3 ($H'$ version) | derived, not written out | Section 3 |
-| Definition R, Lemma M, Corollary M | derived | Section 4.1 |
+| Remark 1 of Section 3 ($H'$ version), run 2: argument written out | derived | Section 3 |
+| Definition R, Lemma M, Corollary M of run 1 | **withdrawn** (degenerate; first audit, M1) | Section 4.1 |
+| Definition R (run 2), Lemma R0 (run 2), Lemma M (run 2), Corollary M (run 2) | derived; arithmetic steps of R0 and Cor. M (b) computed on a range; the P2 count of "What Corollary M does not say" computed | Section 4.1; `checks/K-05_constructions.py` (C4, C5); `checks/K-05_oracle_depth.py` (5) |
 | Table 4.2 | statements of the sheets (sourced); last column my comparison (derived) | M-06, K-05-PA |
 | Lemma D, Lemma P, Lemma F | derived; Lemma P's circuit computed | Section 5.2; `checks/K-05_constructions.py` (B) |
-| Lemma C, Corollary C | derived, resting on Ta-1 (sourced) for the constant $c_1$ | Section 5.3 |
-| Verdict on the scout's remark (row B5) | derived | Section 5.4 |
-| Section 6, verdicts on N9 | derived (sentences 2 to 4 restate K-03a, sourced) | Section 6 |
-| Lemma T, Lemma T2, Atom$(t)$ as stated | derived | Section 7 |
+| Lemma C, Corollary C | derived; the first display of Lemma C and Cor. C (a), (b) on the **Ta-1 reading** (a reading of a sourced statement; run 2 marks it); the upper bounds of Lemma C and Cor. C (c) without it | Section 5.3 |
+| Verdict on the scout's remark (row B5) | derived; precision (2) on the Ta-1 reading | Section 5.4 |
+| Section 6, verdicts on N9; corrected form of sentence 5 (run 2) | derived (sentences 2 to 4 restate K-03a, sourced); sentence 5 case (ii) on the Ta-1 reading; its arithmetic facts computed on a range | Section 6; `checks/K-05_constructions.py` (C1 to C3) |
+| Lemma T, Lemma T$'$ (run 2), Lemma T2, Atom$(t)$ as stated | derived | Section 7 |
 | Lemma A | derived from sourced statements; one definition without source | Section 8 |
 
-**An audit should check first:**
-1. Lemma C and Corollary C: the reading of Ta-1 as giving a universal $c_1$ for all
-   $r,h,m$ (K-03a row Ta-1: "none on $h,r,m$"; "some universal constant $C$"). Section 6,
-   sentence 5 rests on it.
-2. Proposition E with Lemma N: the restriction in Lemma N, and that $O(\rho)$ needs
-   "depends on all variables" for (b).
-3. Lemma O2 (a) for real $w\ge\log m$, and Lemma O1 (b) (dependence of $h^{\diamond k}$ on
-   all $m^k$ variables).
-4. Corollary M: that Definition R is a fair formalization of N8's "stays valid when ...
-   gates are added", and that the limitation is for the route, not for $D(T_N)$.
-5. Lemma A: the use of HLS Cor. 4 with equal $g_i$; LLS Lemma 14's direction; the
-   definition of $C_b$.
-6. Lemma T2's counting, taken from the proof of K-04 Lemma 6b.
-7. The verdicts of Section 6 against K-03a 5.3 and K-05-PA Table B.
+**An audit should check first** (run 2):
+1. Definition R (run 2): that it ties the gate fan-in and the charge to the input length
+   as N8 and Def. 11 (M-06 1.1) do; the degenerate cases (i) to (iii); Lemma R0's count,
+   in particular the leaf bound $2^{\beta d}$ and the label count.
+2. Corollary M (run 2): that $k=\lceil m/\log m\rceil$ is in $K(m)$ in N8's case, and that
+   "What Corollary M does not say" claims no more than is shown.
+3. Section 6, sentence 5: the three cases of the corrected form; that every statement of
+   the note agrees with them (the check at the end of sentence 5); the FMT-1 comparison
+   in case (iii), with its reading of the $O$-notation.
+4. Lemma T$'$: that the proof of "$\ge D(h)$" in Lemma T uses neither $m'=m$ nor that
+   $h$ is non-constant.
+5. Remark 1 of Section 3, now written out: the restriction (N$'$) with a different
+   relevant set per level.
+6. The marks of the Ta-1 reading, and the list of what stands without it (Section 5.3).
 
 **Not verified here.** Every statement of a source is taken from a sheet; I opened no
-source. The constant $c_1$ of Ta-1 is not stated in the source. Remark 1 of Section 3 is
-not written out. The HLS 2007 p. 2 bound $\mathrm{ADV}\le\sqrt{C_0C_1}$ is a cited
-statement, read by the scout on the text layer. The floating-point step of
-`checks/K-05_oracle_depth.py` (the last inequality of Lemma O3 b) is checked with a
-margin, not in exact arithmetic; the inequality itself is proved in the text.
+source. The constant $c_1$ is a reading of Ta-1 (Section 5.3), supported by the first
+audit's reading of Tal's page images, not stated in the source. The HLS 2007 p. 2 bound
+$\mathrm{ADV}\le\sqrt{C_0C_1}$ is a cited statement, read by the scout on the text layer.
+In Section 6, sentence 5 (iii): the reading that the $O(m^4)$ of FMT-1 is at least 1
+and its exponent at least 1; MS-1 is not used, and the two steps that would connect it
+to depth are not taken. The floating-point step of `checks/K-05_oracle_depth.py` (the
+last inequality of Lemma O3 b) is checked with a margin, not in exact arithmetic; the
+inequality itself is argued in the text. Part C of `checks/K-05_constructions.py` checks
+on finite ranges, in floating point except C5's first test; the facts are argued in the
+text for all values.
