@@ -568,23 +568,38 @@ is what I use.
 
 ### 5.3 The lemma: what the bound gives in depth for $h\diamond\oplus_m$
 
-Let $c_1>0$ be a constant with $L(h\circ\oplus_m)\ge c_1\,L(h)\,m^2$ for all $r$, all $h$
-on $r$ bits and all $m\ge1$. **Its existence is Ta-1 as recorded** (the lower half of
-$\Theta$, with no condition on $h,r,m$; a universal constant in the proof); its value is
-not stated in the source.
+**The Ta-1 reading** (changed in run 2: run 1 presented it as a record; first audit,
+minor m1). *Reading:* there is a constant $c_1>0$ with
+$L(h\circ\oplus_m)\ge c_1\,L(h)\,m^2$ for all $r$, all $h$ on $r$ bits and all $m\ge1$.
+This is a reading of Ta-1, not a record. K-03a records Ta-1 with no condition on
+$h,r,m$, and the constants of $\Theta$ as "not stated". The "universal constant $C$" of
+Tal's proof (p. 13) is an additive constant, not this factor. The first audit read
+Tal's pp. 12 to 13 on page images and found the reading supported: the proof's case
+$1\le L(h)<2C$ gives a factor $1/(2C)$, and Tal's Thm 7.2 applies the lemma to an $h$
+that depends on the input length (`ledger/2026-12-09-K-05-auditor-4.md`, Evidence). The
+source does not state it in words. The value of $c_1$ is not stated. Every statement
+that uses $c_1$ is marked "(Ta-1 reading)".
 
-**Lemma C.** For every $r\ge1$, every non-constant $h$ on $r$ bits and every $m\ge1$:
+*What stands without the reading:* the upper bounds of Lemma C; Lemmas D, P, F;
+Corollary C (c); Lemma T$'$; and the corrected form of N9 sentence 5, case (i), which
+covers inner parity $\oplus_{m'}$ when $2\lceil\log m'\rceil\le D(h)-\omega(\log m)$
+(Section 6). *What needs it:* the first display of Lemma C; Corollary C (a), (b); the
+outer charge in "What the cubic bound charges for" below; precision (2) of 5.4; the depth
+display of Section 6, sentence 1; case (ii) of Section 6, sentence 5.
+
+**Lemma C** (the first display: Ta-1 reading; the upper bounds: without it). For
+every $r\ge1$, every non-constant $h$ on $r$ bits and every $m\ge1$:
 $$D(h\diamond\oplus_m)\ \ge\ \log L(h)+2\log m+\log c_1\ >\ D(\oplus_m)+\log L(h)+\log c_1-2,$$
 while
 $$D(h\diamond\oplus_m)\le D(h)+D(\oplus_m)\qquad\text{and}\qquad D_{h,w}(h\diamond\oplus_m)\le w+D(\oplus_m)\ \ (w\ge0).$$
 
 *Proof.* $h\diamond\oplus_m$ is not constant ($h$ is not, and $\oplus_m$ is onto). Lemma D,
-then Ta-1 with $c_1$: $D\ge\log(c_1L(h)m^2)$. By Lemma P,
+then the Ta-1 reading: $D\ge\log(c_1L(h)m^2)$. By Lemma P,
 $2\log m\ge D(\oplus_m)-2(\lceil\log m\rceil-\log m)>D(\oplus_m)-2$. Upper bounds: K-04
 Lemma S; and one $h$-gate over $r$ copies of the circuit of Lemma P (positive rails as
 inputs). $\square$
 
-**Corollary C.** (a) For every $r\ge3$, the function $h$ on $r$ bits of Lemma F (a)
+**Corollary C** ((a), (b): Ta-1 reading; (c): without it). (a) For every $r\ge3$, the function $h$ on $r$ bits of Lemma F (a)
 satisfies, for every $m\ge1$,
 $$D(h\diamond\oplus_m)-D(\oplus_m)\ >\ r-3-\log(4+\log(r+1))+\log c_1;$$
 for $r\ge4$, a uniformly random $h$ on $r$ bits satisfies, with probability at least
@@ -608,14 +623,20 @@ $2\log m>2\lceil\log m\rceil-2$. (c) Induction on $j$ with K-04 Lemma A:
 $(\oplus_a\diamond\oplus_{a^{j}})(x)=\bigoplus_i\bigoplus_\ell x_{i,\ell}=\oplus_{a^{j+1}}(x)$.
 $\square$
 
-**What the cubic bound charges for, in the terms of K-04** (my reading of Lemma C). In
-depth, the bound charges $D(\oplus_m)$ up to 2 for the inner parity, and
+**What the cubic bound charges for, in the terms of K-04** (my reading of Lemma C; Ta-1
+reading). In depth, the bound charges $D(\oplus_m)$ up to 2 for the inner parity, and
 $\log L(h)-O(1)$ for the outer level. For a hard outer $h$ on $r$ bits that is
 $r-O(\log\log r)$, the counting bound for one function; for a random $h$ the same with
-probability $1-2^{-2^{r-1}}$. By (b), this outer charge is exactly what an $h$-gate at
-the price of an AND of $r$ bits removes, up to $\lceil\log r\rceil+2-\log c_1$: the
-bound is not robust (Definition R) at charge $\lceil\log r\rceil$ once
-$\log L(h)>\lceil\log r\rceil+2-\log c_1$. It charges for one level, the outer one; it
+probability $1-2^{-2^{r-1}}$. By (b), an $h$-gate at the price of an AND of $r$ bits
+lowers the depth of $h\diamond\oplus_m$ by more than
+$\log L(h)-\lceil\log r\rceil+\log c_1-2$; that is a lower bound on what the gate
+removes, and whether it removes exactly the outer charge is not shown (changed in run 2;
+first audit, minor m5). So the bound of Lemma C, read as a depth bound
+$\mu(h\diamond\oplus_m)=\log(c_1L(h)m^2)$, is not robust in the sense of Definition R
+for any parameters that allow the gate $h$ for $h\diamond\oplus_m$ (that is,
+$r\le\ell(rm)$ and $q(rm),a(rm)\ge1$) at a charge $w(rm)\le\log L(h)+\log c_1-2$: the
+circuit of Lemma C has one oracle gate and weighted depth below
+$w(rm)+2\log m+2$. It charges for one level, the outer one; it
 gets the inner level's cost from the easy parity, whose iterates are themselves parity
 (c), so it gives no gain for a second hard level.
 
@@ -627,9 +648,9 @@ The remark: "Lemma 7.1, $D\ge\log_2L$, and the standard bound $D(\oplus_m)\le
 Trejo Nuñez p. 35:6 [...] put $n=2^r$, a gain $\omega(\log r)$ over $D(g)$."
 
 Verdict: **correct**, with four precisions. (1) $h$ must be non-constant, for
-$\log L(h)$ and for Lemma D. (2) The $O(1)$ is $2-\log c_1$, with $c_1$ the unstated
-constant of Ta-1 (Lemma C). (3) $D(\oplus_m)\le2\lceil\log m\rceil$ is proved here
-(Lemma P), so the remark no longer rests on an unread fact. (4) Gál, Tal, Trejo Nuñez's
+$\log L(h)$ and for Lemma D. (2) The $O(1)$ is $2-\log c_1$, with $c_1$ the constant of
+the Ta-1 reading (Lemma C; Ta-1 reading). (3) $D(\oplus_m)\le2\lceil\log m\rceil$ is
+derived here (Lemma P), so the remark no longer rests on an unread fact. (4) Gál, Tal, Trejo Nuñez's
 statement gives $\log L(h)\ge r-1-\log\log r$ for $r\ge2$, which implies the remark's
 $r-\log r-1$; Lemma F gives a self-contained $r-1-\log(4+\log(r+1))$. What it means for
 N9 is in Section 6, sentence 5.
@@ -645,7 +666,8 @@ add what this note proves.
    says "at least as hard as" (K-05-PA, minor n6 of the third audit). Part 1.2:
    **corrected**. The corrected statement: in formula size the bound charges $L(h)$
    for the outer function and $\Theta(m^2)$ for the inner parity (Ta-1); in depth it
-   gives $D(h\diamond\oplus_m)>D(\oplus_m)+\log L(h)+\log c_1-2$ (Lemma C). The level
+   gives $D(h\diamond\oplus_m)>D(\oplus_m)+\log L(h)+\log c_1-2$ (Lemma C; Ta-1
+   reading). The level
    charged beyond $D(\oplus_m)$ is the outer one; its cost comes from counting over a
    hard function, which a random function is with probability $1-2^{-2^{r-1}}$
    (Lemma F b); the random object in the proofs is the restriction (K-05-PA, row B1).
