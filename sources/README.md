@@ -212,3 +212,53 @@ kickoff table; this table names the files.
 | `Williams-2010-alternation-trading-proofs-LP-arXiv1001.0746.pdf` | Williams, 2010, *Alternation-trading proofs, linear programming, and lower bounds*, STACS 2010, arXiv 1001.0746; recorded as not read | Z-06 scout (run 116) |
 | `Williams-2014-nonuniform-ACC-lower-bounds-JACM-authorcopy-Williams-page.pdf` | Williams, 2014, *Nonuniform ACC circuit lower bounds*, J. ACM 61(1), doi 10.1145/2559903; author copy | Z-06 scout (run 116) |
 | `Yung-2024-limits-sequential-local-algorithms-random-kXORSAT-ICALP-arXiv2404.17775v2.pdf` | Yung, 2024, *Limits of sequential local algorithms on the random $k$-XORSAT problem*, arXiv 2404.17775v2; ICALP 2024, doi 10.4230/LIPIcs.ICALP.2024.123 | Z-04 scout (run 115) |
+
+## Files saved by scouts, expedition 2 (from 8 Dec 2026)
+
+Written by the chair from the "Produced" sections of the hand-ins. Each file is
+identified as the scout that saved it states. The copies read for M-01, M-02, M-03 and
+K-02 were checked by the audits of those issues. The other rows are not audited yet.
+This list has 40 files, saved up to checkpoint 9.
+
+| File in `sources/pdf/` | Work and version, as the hand-in states it | Saved by |
+| --- | --- | --- |
+| `Allender-Koucky-2008-amplifying-lower-bounds-self-reducibility-ECCC-TR08-038-original.pdf` | Allender, Koucký, ECCC TR08-038, the original of 4 Apr 2008 | M-01 scout (run 176) |
+| `Allender-Koucky-2008-amplifying-lower-bounds-self-reducibility-ECCC-TR08-038-rev1.pdf` | the same report, revision 1 | M-01 scout (run 176) |
+| `Allender-Koucky-2009-amplifying-lower-bounds-self-reducibility-ECCC-TR08-038-rev2.pdf` | the same report, revision 2 | M-01 scout (run 176) |
+| `Allender-Koucky-2010-amplifying-lower-bounds-self-reducibility-JACM-authorcopy-Rutgers.pdf` | author copy of the journal version, doi 10.1145/1706591.1706594; the copy read for M-01 | M-01 scout (run 176) |
+| `Allender-Koucky-2008-amplifying-lower-bounds-self-reducibility-IM-ASCR-preprint-127-InternetArchive-20081015.pdf` | the institute preprint of May 2008, an archived copy | M-01 scout, second run (run 184) |
+| `Chen-Tell-2018-bootstrapping-threshold-circuits-ECCC-TR18-199.pdf` | Chen, Tell, ECCC TR18-199, the report version of doi 10.1145/3313276.3316333; the copy read for M-02 | M-02 scout (run 177) |
+| `Impagliazzo-Paturi-Saks-1997-size-depth-tradeoffs-threshold-SICOMP-authorcopy-Paturi-page.pdf` | Impagliazzo, Paturi, Saks 1997, doi 10.1137/S0097539792282965, a copy on an author's page; read for M-02 | M-02 scout (run 177) |
+| `Impagliazzo-Paturi-Saks-1993-size-depth-tradeoffs-threshold-STOC-authorcopy-Paturi-page.pdf` | the conference version of 1993, doi 10.1145/167088.167233, a copy on an author's page | M-02 scout (run 177) |
+| `Lipton-Williams-2013-amplifying-circuit-lower-bounds-journal-rev-authorcopy-Williams-page.pdf` | the authors' copy of the journal version, doi 10.1007/s00037-013-0069-5; the copy read for M-03 | M-03 scout (run 178) |
+| `Karchmer-Raz-Wigderson-1995-direct-sum-depth-journal-author-copy-IAS-krw91.ps` | an author copy in the journal's style, doi 10.1007/BF01206317; the copy read for K-02 | K-02 scout (run 179) |
+| `Karchmer-Raz-Wigderson-1995-direct-sum-depth-journal-author-copy-IAS-krw91-converted.pdf` | the file above converted to PDF; not a separate source | K-02 scout (run 179) |
+| `Karchmer-Raz-Wigderson-1995-direct-sum-depth-abstract-only-IAS-krw95.pdf` | one page, the abstract only | K-02 scout (run 179) |
+| `Chen-Hirahara-Oliveira-Pich-Rajgopal-Santhanam-2022-beyond-natural-proofs-JACM-accepted-WRAP-170343.pdf` | the accepted manuscript of the journal version, doi 10.1145/3538391, from an institutional repository; the copy read for M-06 | M-06 scout (run 191) |
+| `Chen-Hirahara-Oliveira-Pich-Rajgopal-Santhanam-2019-beyond-natural-proofs-arXiv1911.08297v1.pdf` | arXiv 1911.08297v1 | M-06 scout (run 191) |
+| `Chen-Hirahara-Oliveira-Pich-Rajgopal-Santhanam-2019-beyond-natural-proofs-ECCC-TR19-168.pdf` | ECCC TR19-168 | M-06 scout (run 191) |
+| `Chen-Hirahara-Oliveira-Pich-Rajgopal-Santhanam-2020-beyond-natural-proofs-ITCS-LIPIcs.ITCS.2020.70.pdf` | the conference version, doi 10.4230/LIPIcs.ITCS.2020.70 | M-06 scout (run 191) |
+| `Hastad-1998-shrinkage-exponent-2-authorcopy-KTH-shrinkgeneral.pdf` | Håstad 1998, doi 10.1137/S0097539794261556, an author copy | K-03a scout (run 195) |
+| `Tal-2014-shrinkage-spectral-ECCC-TR14-048-original.pdf` | Tal, ECCC TR14-048, the original | K-03a scout (run 195) |
+| `Tal-2014-shrinkage-spectral-ECCC-TR14-048-rev1.pdf` | the same report, revision 1 | K-03a scout (run 195) |
+| `Dinur-Meir-2016-KRW-cubic-ECCC-TR16-035-original.pdf` | Dinur, Meir, ECCC TR16-035, the original | K-03a scout (run 195) |
+| `Dinur-Meir-2017-KRW-cubic-ECCC-TR16-035-rev2.pdf` | the same report, revision 2 | K-03a scout (run 195) |
+| `Dinur-Meir-2016-KRW-cubic-CCC2016-LIPIcs.pdf` | the conference version of 2016 | K-03a scout (run 195) |
+| `Gavinsky-Meir-Weinstein-Wigderson-2017-universal-relation-SICOMP-IAS-copy.pdf` | Gavinsky, Meir, Weinstein, Wigderson 2017, doi 10.1137/15M1018319, the journal's typeset text on an institute page | K-03a scout (run 195) |
+| `Gavinsky-Meir-Weinstein-Wigderson-2013-universal-relation-ECCC-TR13-190-original.pdf` | ECCC TR13-190, the original | K-03a scout (run 195) |
+| `Gavinsky-Meir-Weinstein-Wigderson-2017-universal-relation-ECCC-TR13-190-rev11.pdf` | the same report, revision 11 | K-03a scout (run 195) |
+| `Edmonds-Impagliazzo-Rudich-Sgall-2001-communication-circuit-depth-journal-authorcopy-York.pdf` | Edmonds, Impagliazzo, Rudich, Sgall 2001, doi 10.1007/s00037-001-8195-x, an author copy | K-03a scout (run 195) |
+| `Koroth-Meir-2018-improved-composition-APPROX-RANDOM-LIPIcs.pdf` | Koroth, Meir 2018, doi 10.4230/LIPIcs.APPROX-RANDOM.2018.48 | K-03a scout (run 195) |
+| `Oliveira-Santhanam-2018-hardness-magnification-natural-problems-ECCC-TR18-139.pdf` | Oliveira, Santhanam, ECCC TR18-139, the report version of doi 10.1109/FOCS.2018.00016 | M-04 scout (run 196) |
+| `Oliveira-Santhanam-2018-hardness-magnification-natural-problems-FOCS-accepted-WRAP-129369.pdf` | the accepted manuscript of the conference paper, from an institutional repository | M-04 scout (run 196) |
+| `Oliveira-Pich-Santhanam-2018-hardness-magnification-near-state-of-the-art-authorpage-users.ox.ac.uk-coml0742-hm.pdf` | Oliveira, Pich, Santhanam, a copy of Sep 2018 on a user page; the owner of the page is not determined | M-04 scout (run 196) |
+| `Oliveira-Pich-Santhanam-2018-hardness-magnification-near-state-of-the-art-ECCC-TR18-158-original.pdf` | ECCC TR18-158, the original | M-04 scout (run 196) |
+| `Oliveira-Pich-Santhanam-2018-hardness-magnification-near-state-of-the-art-ECCC-TR18-158-rev1.pdf` | the same report, revision 1 | M-04 scout (run 196) |
+| `Oliveira-Pich-Santhanam-2019-hardness-magnification-near-state-of-the-art-CCC-LIPIcs.CCC.2019.27.pdf` | the conference version, doi 10.4230/LIPIcs.CCC.2019.27 | M-04 scout (run 196) |
+| `Oliveira-Pich-Santhanam-2021-hardness-magnification-near-state-of-the-art-ToC-v017a011.pdf` | the journal version, doi 10.4086/toc.2021.v017a011; the copy read for M-04 | M-04 scout (run 196) |
+| `Meir-2020-multiplexor-relation-ECCC-TR19-120-rev2.pdf` | Meir, ECCC TR19-120, revision 2 | K-04 scout (run 197) |
+| `Meir-2023-KRW-like-theorem-strong-composition-arXiv2306.00615v5.pdf` | Meir, arXiv 2306.00615v5; the journal version is doi 10.1137/23M158615X | K-04 scout (run 197) |
+| `deRezende-Meir-Nordstrom-Pitassi-Robere-2020-KRW-composition-via-lifting-arXiv2007.02740v3.pdf` | de Rezende, Meir, Nordström, Pitassi, Robere, arXiv 2007.02740v3 | K-04 scout (run 197) |
+| `Mihajlin-Smal-2021-XOR-KRW-conjecture-CCC-LIPIcs.pdf` | Mihajlin, Smal 2021, doi 10.4230/LIPIcs.CCC.2021.38 | K-04 scout (run 197) |
+| `Barak-Kalai-Raz-Vadhan-Vishnoi-2023-works-of-Wigderson-arXiv2307.09524v1.pdf` | Barak, Kalai, Raz, Vadhan, Vishnoi, arXiv 2307.09524v1, an exposition | K-04 scout (run 197) |
+| `Chukhin-Kulikov-Mihajlin-2025-STACS-LIPIcs.STACS.2025.26.pdf` | Chukhin, Kulikov, Mihajlin 2025, doi 10.4230/LIPIcs.STACS.2025.26 | K-04 scout (run 197) |
