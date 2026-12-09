@@ -13,7 +13,20 @@ Checked for every N in [16, 2^18] (P1) and [128, 2^18] (P2), and for N = 2^j - 1
 For N = 2^a, ell = a is used exactly; for N = 2^(2^b) both floors are computed exactly.
 For every other N the script works at 0.302 * (bits of N) + 80 digits and asserts that
 the real quantity is at distance > 10^-(0.302 * bits + 40) from the nearest integer, so
-that the floor is right; a tie or a nearer near-tie would stop the script. No claim on where ties occur is assumed.
+that the floor is right; a tie or a nearer near-tie would stop the script. No claim on
+where ties occur is assumed.
+
+Version 2 (run 221, audit ledger/2026-12-08-K-04-auditor-3.md, defect m3):
+- every inequality of Lemmas P1 and P2 as stated in the note is checked, item by item
+  (labels P1.1 to P1.6, P2.1 to P2.4 in the code);
+- every real inequality is rewritten so that both sides are O(log N) or O(1) (e.g.
+  2^m <= N/ell as m <= ell - lam), and is checked by geq(): the computed difference
+  must exceed TOL (a certified margin, since the computing error is far below TOL);
+  if it lies within TOL, an exact integer comparison decides when one exists (cases
+  N = 2^a), else the script stops. No tolerance is granted in the permissive
+  direction;
+- the natural-number forms of P2 (3) and (4), m^k L > 2^(L-1) and L^(k+1) > 2^(L-1),
+  are checked in exact integer arithmetic.
 
 Rerun: python3 checks/K-04_parameters.py > checks/K-04_parameters.log
 """
@@ -49,9 +62,10 @@ def safe_floor(y, exact_int=None):
     return int(f)
 
 
-def p1(N):
-    set_precision(N)
+def ell_lam(N):
+    """ell = log2 N, lam = log2 ell; exact when N = 2^a (a) and a = 2^b (b)."""
     a = exact_log2_if_power(N)
+    b = None
     if a is not None:
         ell = mp.mpf(a)
         b = exact_log2_if_power(a)
@@ -59,12 +73,29 @@ def p1(N):
     else:
         ell = mp.log(N, 2)
         lam = mp.log(ell, 2)
+    return ell, lam, a, b
+
+
+def geq(diff, exact=None, strict=False, label=""):
+    """Assert the real number diff is >= 0 (or > 0 if strict).
+    Accepted if the computed diff > TOL. If |diff| <= TOL, an exact integer
+    comparison (a function returning bool) must decide; else the script stops."""
+    if diff > TOL:
+        return
+    if abs(diff) <= TOL and exact is not None:
+        assert exact(), ("exact comparison fails", label)
+        return
+    raise AssertionError(("not certified", label, diff))
+
+
+def p1(N):
+    set_precision(N)
+    ell, lam, a, b = ell_lam(N)
     # exact cases: N = 2^a with a = 2^b, so ell = a and lam = b are integers
     y1 = ell - lam
     y2 = ell / lam
     ex1 = ex2 = None
-    if a is not None and exact_log2_if_power(a) is not None and a >= 2:
-        b = exact_log2_if_power(a)
+    if a is not None and b is not None and a >= 2:
         ex1 = a - b
         ex2 = a // b
     m = safe_floor(y1, ex1)
@@ -74,23 +105,39 @@ def p1(N):
 
 def check_p1(N, out):
     ell, lam, m, k = p1(N)
+    _, _, a, b = ell_lam(N)
+    pw = a is not None                    # N = 2^a, ell = a exact
+    ab = pw and b is not None             # also lam = b exact
+    # P1.1
     assert m >= 2 and k >= 1, (N, m, k)
+    # P1.2: 2^m <= N/ell  <=>  m <= ell - lam ;  m^k <= N/ell  <=>  k log m <= ell - lam
+    geq((ell - lam) - m, (lambda: 2**m * a <= N) if pw else None, label="P1.2a")
+    geq((ell - lam) - k * mp.log(m, 2), (lambda: m**k * a <= N) if pw else None, label="P1.2b")
+    # P1.3: k 2^m + m^k <= N/lam + N/ell <= 3N/4
     n = k * 2**m + m**k
-    assert n <= N, (N, n)
-    assert 4 * n <= 3 * N, (N, n)                       # n <= 3N/4
-    assert 2**m * ell <= N + TOL                         # 2^m <= N/ell
-    assert m**k * ell <= N + TOL                         # m^k <= N/ell
-    assert k >= ell / lam - 2 - TOL                      # k >= ell/lam - 2
-    assert m >= ell - lam - 1 - TOL                      # m >= ell - lam - 1
-    assert m >= mp.ceil(ell - lam - 1 - TOL)             # m >= ceil(ell-lam-1)
-    if ell >= 8:
-        assert k * mp.log(m, 2) >= ell - 2 * lam - 3 - TOL   # inequality (K1)
-    out["p1"] += 1
-    if ell >= 8:
+    geq((1 / lam + 1 / ell) - mp.mpf(n) / N, (lambda: n * a * b <= N * (a + b)) if ab else None,
+        label="P1.3a")
+    geq((mp.mpf(3) / 4) - (1 / lam + 1 / ell), (lambda: 4 * (a + b) <= 3 * a * b) if ab else None,
+        label="P1.3b")
+    assert 4 * n <= 3 * N and n <= N, (N, n)
+    # P1.4: k >= ell/lam - 2
+    geq(k - (ell / lam - 2), (lambda: (k + 2) * b >= a) if ab else None, label="P1.4")
+    # P1.5: m >= ell - lam - 1, and m >= ceil(ell - lam - 1)
+    geq(m - (ell - lam - 1), (lambda: m + 1 >= a - b) if ab else None, label="P1.5a")
+    if ab:
+        assert m >= a - b - 1
+    else:
+        assert m >= safe_floor(ell - lam - 1) + 1     # = ceil, since ell-lam is no integer here
+    # P1.6 (K1), N >= 256: k log m >= ell - 2 lam - 3
+    if N >= 256:
+        mp2 = exact_log2_if_power(m)
+        geq(k * mp.log(m, 2) - (ell - 2 * lam - 3),
+            (lambda: k * mp2 >= a - 2 * b - 3) if (ab and mp2 is not None) else None, label="P1.6")
         gap = k * mp.log(m, 2) - (ell - 2 * lam - 3)
         if out["p1_min_slack"] is None or gap < out["p1_min_slack"]:
             out["p1_min_slack"] = gap
             out["p1_min_slack_N"] = N
+    out["p1"] += 1
     return m, k, n
 
 
@@ -112,20 +159,32 @@ def p2(N):
 def check_p2(N, out):
     set_precision(N)
     L, Lam, m, k = p2(N)
+    # P2.1
     assert m >= 4 and k >= 1, (N, m, k)
-    assert m ** k <= 2 ** (L - 1) < m ** (k + 1)
+    # P2.2 (natural numbers)
+    assert m ** k <= 2 ** (L - 1) < m ** (k + 1)            # definition of k as a maximum
+    assert 2**m * L <= N                                   # 2^m <= N/L
+    assert 2 ** L <= N                                     # 2^(L-1) <= N/2
+    assert 2 * m**k <= N                                   # m^k <= N/2
+    assert 2 * k * 2**m <= N                               # k 2^m <= N/2
     n = k * 2**m + m**k
     assert n <= N, (N, n)
-    assert 2**m * L <= N                                   # 2^m <= N/L
-    assert 2 * k * 2**m <= N                               # k 2^m <= N/2
-    assert 2 * m**k <= N                                   # m^k <= N/2
-    ell = mp.log(N, 2)
-    lam = mp.log(ell, 2)
+    ell, lam, a, b = ell_lam(N)
     lk = k * mp.log(m, 2)
-    assert lk > L - 1 - mp.log(L, 2) - TOL                 # inequality (K2), first form
-    assert lk > ell - lam - 2 - TOL                        # inequality (K2)
-    assert k > (L - 1) / mp.log(L, 2) - 1 - TOL            # lower bound on k
-    assert m >= ell - lam - 2 - TOL
+    # P2.3, natural-number form of the first inequality: m^k L > 2^(L-1)
+    assert m**k * L > 2 ** (L - 1)
+    # P2.3, real forms: k log m > L - 1 - log L > ell - lam - 2
+    geq(lk - (L - 1 - mp.log(L, 2)), lambda: m**k * L > 2 ** (L - 1), strict=True, label="P2.3a")
+    geq((L - 1 - mp.log(L, 2)) - (ell - lam - 2), None, strict=True, label="P2.3b")
+    geq(lk - (ell - lam - 2), None, strict=True, label="P2.3c")
+    # P2.4, natural-number form of the first inequality: L^(k+1) > 2^(L-1)
+    assert L ** (k + 1) > 2 ** (L - 1)
+    # P2.4, real forms: k > (L-1)/log L - 1 > (ell-2)/lam - 1 ; m >= ell - lam - 2
+    geq(k - ((L - 1) / mp.log(L, 2) - 1), lambda: L ** (k + 1) > 2 ** (L - 1), strict=True,
+        label="P2.4a")
+    geq(((L - 1) / mp.log(L, 2)) - ((ell - 2) / lam), None, strict=True, label="P2.4b")
+    geq(k - ((ell - 2) / lam - 1), None, strict=True, label="P2.4c")
+    geq(m - (ell - lam - 2), None, label="P2.4d")
     out["p2"] += 1
     return L, Lam, m, k, n
 
@@ -151,10 +210,10 @@ def main():
             check_p1(N, out)
         if N >= 128:
             check_p2(N, out)
-    print("P1 checked for", out["p1"], "values of N; all assertions hold")
+    print("P1 checked for", out["p1"], "values of N; items P1.1 to P1.6: all assertions hold")
     print("P1 least slack in (K1) for N >= 256 among checked:", mp.nstr(out["p1_min_slack"], 8),
           "at N =", out["p1_min_slack_N"])
-    print("P2 checked for", out["p2"], "values of N; all assertions hold")
+    print("P2 checked for", out["p2"], "values of N; items P2.1 to P2.4, real and natural-number forms: all assertions hold")
     print()
     print("Sample table (P1 seed choice; P2 integer choice):")
     print(" log2N |  P1: m   k   n/N     k/(ell/lam)  | P2: m   k   n/N    k*log2(m)/log2(N)")

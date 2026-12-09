@@ -1,8 +1,8 @@
 P1 for N < 16 (m, k):  [(4, 1, 1), (5, 1, 0), (6, 1, 0), (7, 1, 0), (8, 1, 0), (9, 1, 0), (10, 1, 0), (11, 1, 0), (12, 1, 0), (13, 1, 0), (14, 1, 0), (15, 1, 0)]
 P2 for N < 128 (m, k):  [(4, 1, None), (8, 1, None), (16, 2, 3), (32, 2, 4), (64, 3, 3), (100, 3, 3), (127, 3, 3)]
-P1 checked for 268708 values of N; all assertions hold
+P1 checked for 268708 values of N; items P1.1 to P1.6: all assertions hold
 P1 least slack in (K1) for N >= 256 among checked: 1.4493544 at N = 23010472126237643618935106442099516590310105330461524130999050388189782503104123280986685097268164610703374576623538349780325090408245327679084471121852687920354290358382782115366684108959500047289994617866880738411283287339835248828660878149225886356908865367627046174713247480125403687018925610191900689563649
-P2 checked for 268596 values of N; all assertions hold
+P2 checked for 268596 values of N; items P2.1 to P2.4, real and natural-number forms: all assertions hold
 
 Sample table (P1 seed choice; P2 integer choice):
  log2N |  P1: m   k   n/N     k/(ell/lam)  | P2: m   k   n/N    k*log2(m)/log2(N)
@@ -14,4 +14,4 @@ Sample table (P1 seed choice; P2 integer choice):
    256 |   248   31    0.1226    0.9687  |   248   32    0.4871    0.9943
    512 |   503   55    0.1074    0.9668  |   503   56    0.1108    0.9816
   1024 |  1014  101   0.09866    0.9863  |  1014  102    0.1226    0.9947
-runtime 20 s
+runtime 29 s
