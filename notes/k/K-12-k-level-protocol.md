@@ -67,8 +67,8 @@ are claims of the analysis session. They are under test here and are used in no 
   node $u$ goes to the child $g_u(x)$ or $g_u(y)$. Its *transcript* is the word of bits
   read. $\mathcal T$ *solves* $R$ if for all $(x,y)$ the label $z$ of the leaf reached
   has $(x,y,z)\in R$.
-- *Cost* of $\mathcal T$: its depth, that is the largest number of bits on a run path.
-  This is the worst case over all inputs. $\ell^*(\mathcal T)$: the number of leaves
+- *Cost* of $\mathcal T$: its depth, the largest number of edges on a root-to-leaf path.
+  It bounds the number of bits of every run, so it is a worst case over all inputs. $\ell^*(\mathcal T)$: the number of leaves
   reached by at least one pair $(x,y)$.
 - *The game of $f$* (Karchmer, Wigderson): $X=f^{-1}(1)$, $Y=f^{-1}(0)$, $Z$ the set of
   variables, $(x,y,i)\in R$ iff $x_i\ne y_i$. *The monotone game* of a monotone $f$: the
@@ -111,9 +111,9 @@ are claims of the analysis session. They are under test here and are used in no 
   depth $k$ are its *leaves*; it has $2^k-1$ *inner nodes*. A *root-to-leaf path* is
   $v_0,\dots,v_k$ with $v_0$ the root, $v_k$ a leaf of $W$, $v_{j+1}$ a child of $v_j$
   in $W$. $W$ *fits* $x$ if $x_\ell=1$ for every leaf $\ell$ of $W$.
-- $W(x)$, for $x$ with $T^{\diamond k}(x)=1$: put the root in. For each node $v$ put in,
-  of depth below $k$, put in $vc$ and $vc'$, where $c<c'$ are the two least $c''$ with
-  $vc''$ heavy for $x$. This is well defined, and every node put in is heavy for $x$: by
+- $W(x)$, for $x$ with $T^{\diamond k}(x)=1$, is built top-down. The root is in $W(x)$.
+  If $v\in W(x)$ has depth below $k$, then $vc$ and $vc'$ are in $W(x)$, where $c<c'$
+  are the two least $c''$ with $vc''$ heavy for $x$. No other node is in $W(x)$. This is well defined, and every node put in is heavy for $x$: by
   induction on depth, the root is heavy since $T^{\diamond k}(x)=1$, and a heavy inner
   node has at least two heavy children. So $W(x)$ is a witness tree, all its nodes are
   heavy for $x$, and it fits $x$. **$W(x)$ is a function of $x$ alone.**
@@ -501,8 +501,10 @@ it.
   allow other conditions (section 4).
 - *"$c^*=4.4035$, the root of $c(1-H(1/c))=1$."* Computed (floating point, bisection):
   $c^*=4.403498$. **Confirmed.**
-- *"about $5.41k$ in place of $6k$."* With $ck$ in place of $5k$ the per-level cost is
-  $b+c+1$ plus the index; at $c^*$ this is $c^*+1=5.4035$. So "about $5.40k$".
+- *"about $5.41k$ in place of $6k$."* With $ck$ in place of $5k$ the total is
+  $kb+(c+1)k+\lceil\log b\rceil+1$: per level $b$ (Bob's bit and the rank), $c$ (unary)
+  and 1 (the index), and $\lceil\log b\rceil+1$ once. At $c^*$ the excess per level is
+  $c^*+1=5.4035$. So "about $5.40k$".
   **Corrected** in the second decimal; and only as a limit, since for $c$ slightly above
   $c^*$ the union bound falls below $\frac12$ only for large $k$. For finite $n$ the
   first-moment constant is smaller (K-15 §5, computed, not audited: 4.0576 at $n=16$).
