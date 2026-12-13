@@ -97,6 +97,7 @@ then stops. The owner decides.
 | E2-1 | Which form of the bridge statement is the working target. Whether the first-principles memo starts. Which defined trail, if any, wakes | The threshold ledger (M-10), audited. The note (K-06), audited. The reach table (R-01), audited |
 | E2-2 | Go or no-go on a concrete attack; or the ruling that a named technique cannot give the bridge | The first-principles memo (R-05), read by a blind referee. The small cases (K-08). The analysis column (P-03) |
 | E2-3 | Which single line gets the deep push | The Lean theorem of L-22. The verdicts on X1 to X4 |
+| E2-K1 | Whether K-13 and K-17 run. The chair writes half a page to the owner: is $\varepsilon(n)$ bounded, with the constants; found in print or not, and under which searches; the ceiling of N29, ruled or not; the chair's proposal for the small case of the bridge (section 6 of `WP-K1.md`) | K-11, audited. K-12 and K-14, ruled |
 
 At a gate the chair writes `notes/gates/e2-gate-N.md`, checkpoints, pushes, and stops
 the gated lines. The other lines keep running (the owner's rule of 7 Dec).

@@ -575,3 +575,17 @@ corrected (run 169); the second audit of A-11 passed with three minor defects (r
   and its audit. The audit of M-10. Then K-06 and its audit, then the gate file.
 - **For the owner.** The weekly figure needs the reset before the chair goes on.
 
+## Checkpoint 14, 9 Dec 2026, 19:02 EST: four short runs on the owner's word; the week is past its mark
+
+- **Usage watch.** 93 percent of the five-hour window (resets 20:10),
+  97 percent of the week. The watch's weekly stop mark of 95 is passed, on
+  the owner's word of about 18:50 ("schedule a few small tasks, I will reset once it's
+  done"). Nothing is in flight.
+- **Runs 264 to 267.** The comparisons of the sheets of M-02, M-01, M-03 and K-02 with
+  the owner's published copies: M-11, M-12, M-13, K-10. All four are handed in, on
+  `team/m` and `team/k`. None is audited; nothing in them is a finding yet.
+- **Next, after the reset of the weekly figure.** As checkpoint 13 says: the builder run
+  of M-10; the second builder run of R-01 and its audit; then K-06 and the gate file.
+  Beside them the audits of these four comparisons, and then the wording pass on the
+  four sheets that the comparisons call for.
+
