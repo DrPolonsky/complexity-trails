@@ -261,7 +261,7 @@ K-04-prior-art" (audited) or reads them itself. Status of each: sourced, as M-07
 records it; M-07's column "Step to a separation of $\mathsf P$" is the scout's where
 not marked "printed".
 
-| # (M-07) | Source, place | Problem; model | Hypothesis | Conclusion as recorded | Step to $\mathsf P\not\subseteq\mathsf{NC}^1$ |
+| Entry (M-07, Table A, row) | Source, place | 2, 3. Problem; model | 4. Hypothesis | 1. Conclusion as recorded | 1. Step to $\mathsf P\not\subseteq\mathsf{NC}^1$ |
 | --- | --- | --- | --- | --- | --- |
 | A8 | Cook, Mertz, cm25, Thm 1.4 p. 3, Lemma 6.3 p. 17, Thm 6.5 p. 20 (version read: cm25, author copy of the journal version) | $\mathrm{TreeEval}_{2,d,h}$, in $\mathsf L$ (Thm 6.4); fan-in-2 formulas over AND, OR, NOT; depth; non-uniform formulas | Conj. 6.1: for large $n_1,n_2$, every $g_1$ and at least $2/3$ of $g_2$: $\mathrm{depth}(g_1\circ g_2)\ge\mathrm{depth}(g_1)+\mathrm{depth}(g_2)-O(1)$; "any weakening which implies that $\mathrm{TreeEval}_{2,d,h}$ requires superlogarithmic formula depth is sufficient" (p. 20) | $\mathsf L\not\subseteq\mathsf{NC}^1$; a function in $\mathsf L$ needing depth $\Omega(\log^2n/\log\log n)$ | $\mathsf L\subseteq\mathsf P$ (M-07: scout's; the source itself relates KRW to $\mathsf P\not\subseteq\mathsf{NC}^1$, pp. 2, 4) |
 | A9 | Karchmer, Raz, Wigderson 1995, journal p. 197 (via K-02, K-04-prior-art 2.0) | the composition functions of K-02; depth through KW games | hypotheses C and D of KRW (K-02, Section 2) | "a separation between non-uniform $\mathsf{NC}^1$ and uniform $\mathsf{NC}^2$" | $\mathsf{NC}^2\subseteq\mathsf P$ (scout's) |
@@ -274,11 +274,28 @@ not marked "printed".
 | A19 | de Rezende, Meir, Nordström, Pitassi, Robere, arXiv v3, p. 5 (via K-04-prior-art 2.7) | $KW_f\diamond\mathrm{MUX}$; depth of fan-in-2 circuits | a KRW variant for $KW_f\diamond\mathrm{MUX}$, every non-constant $f$ | $\mathsf P\not\subseteq\mathsf{NC}^1$ | printed |
 | A20 | Mihajlin, Smal 2021, p. 38:2 (via K-04-prior-art 2.4) | $h(f,x)=(f\diamond\dots\diamond f)(x)$, $\log n/\log\log n$ copies, one table, $h\in\mathsf P$ ("not hard to see"); De Morgan formulas, depth | Conj. 2 (KRW), or $D(f\diamond g)\ge D(f)+\epsilon D(g)$ or $\ge\epsilon D(f)+D(g)$ | $h\notin\mathsf{NC}^1$ | printed |
 
-Columns 5 to 10 for these rows: as row LT1, columns 5 to 10, with two differences. Column
-5: for none of these problems does a permitted file record a proved depth bound of its
-own; the record for other functions is as in LT1, column 5. Column 9: the KRW-route
-sentences of LT1, column 9, are about these routes. **Kind:** depth (composition).
-**Amplification:** by composition. Column 11: waits for P-03.
+Columns 5 to 10, per entry (revised in run 277 after the first audit, defect M2: run 271
+copied row LT1's cells onto these problems, for which no file records them). "Not
+recorded" means: searched in the permitted files (Section 0) for this problem, under its
+name and the source's name, and not found. Column 10 for every entry: no permitted file
+states whether the implication relativizes (searched: "relativ" in M-01 to M-08, K-02 to
+K-05, R-02); not recorded: to be sourced. Column 11 for every entry: waits for P-03.
+**Kind:** depth, through composition, for every entry. **Amplification:** by composition
+(each hypothesis is a statement about composition; M-07 classes them "(c) depth", the
+scout's classing).
+
+| Entry | 5. Best proved, same problem and model | 6. Gap | 7. What sets it | 8. Local witness | 9. Natural proofs |
+| --- | --- | --- | --- | --- | --- |
+| M-07 A8 | not recorded: to be sourced (Cook, Mertz cm25, Sections 2 to 5 and 7, unread by M-07, Section 9; issue K-07) | no gap stated for this problem | Lemma 6.3: Conj. 6.1 implies $\mathrm{depth}(\mathrm{TreeEval}_{2,d,h})=\Omega(dh)$, input size $n=d^hk^d\log k$ (M-07, 2.4) | not recorded: to be sourced (M-06 Prop. 64 has no row for tree evaluation) | not recorded for this source; the KRW-route sentences of entry M-07 A9 concern the conjecture that Conj. 6.1 instantiates |
+| M-07 A9 | in the same (non-monotone) model: not recorded. In the monotone model (another model): KRW Thm 8.6, $m\mathsf{NC}^1\ne m\mathsf P$, depth $\Omega(\log n\log\log n)$ for $f^{(k)}$; Thm 7.2, $C(U^m_{k,n})\ge nk-2$ (K-02, Section 4) | no gap stated in the same model | the direct sum: hypotheses C, D (K-02, Section 2); Lemma 6.1, $R_{f_1\diamond\dots\diamond f_k}\le U_{k,n}$ (K-02, Section 4) | not recorded: to be sourced | on the KRW route, as R-02, Section 6 records: Gavinsky, Meir, Weinstein, Wigderson p. 115 and footnote 4, the argument "does not seem to fall into the framework of 'natural proofs'", it "seems" to violate largeness; Ignatiev, Mihajlin, Smal p. 2, "does not seem to break" natural proofs. R-02 items 6, 7: open at the end |
+| M-07 A10 | not recorded for $\mathit{IMUX}_{n,d}$. One level of a multiplexer, another problem: K-03b MS-1, $CC(KW_{f\diamond M_n})\ge\log L(f)+n-O(\log^*n)$ for $n\ge6\log m$ (Mihajlin, Smal Thm 9; "the proof rests on a cited bound", K-03b) | no gap stated for this problem | Conj. 2.8, per-step gain $\omega(\log n)$ (M-07 A10; K-04, Section 11) | not recorded: to be sourced | not recorded for this source |
+| M-07 A11 | for two levels, same model: $D(h\diamond g)\ge\max(D(h),D(g))$ for non-constant $h,g$ (K-05 Lemma T, proved); for two independent random levels the gain over $D(g)$ derived is 0 (K-05, Section 7, derived). For more levels: not recorded | for two levels: from $\max(D(g),D(f))$ (proved) to $\varepsilon D(g)+D(f)$ (hypothesis); for more levels no gap stated | the hypothesis on $g\diamond f$ (M-07 A11) | not recorded: to be sourced | Gavinsky, Meir, Weinstein, Wigderson p. 115 and footnote 4, as in entry M-07 A9 (R-02, Section 6) |
+| M-07 A12 | not recorded as proved; K-03b records Thm 12 as conditional: if Conj. 11 holds, $D(h_{\log n})\ge\epsilon\log^2n-O(\log n)$ | no gap stated | Conj. 11 (XOR-KRW) | not recorded: to be sourced | Mihajlin, Smal, CCC 2021, p. 38:2: the same sentence as Ignatiev, Mihajlin, Smal p. 2 (R-02, Section 6) |
+| M-07 A16 | not recorded for the Iterated Multiplexor. K-03a S-EI4: the bound of EI-1 "if proven for the Iterated Multiplexor" would give depth $\Omega((\log n)^{3/2}(\log\log n)^{-1/2})$ (no proof); EI-1 itself bounds the universal composition relation (K-03a 5.2) | no gap stated | depth "roughly additive" under composition (M-07 A16) | not recorded: to be sourced | Edmonds, Impagliazzo, Rudich, Sgall p. 4: "It would be interesting to see if this is because our techniques are 'natural' ... such a property might be implicit in our proofs" (R-02, Section 6) |
+| M-07 A17 | for functions in the same model: not recorded; K-03a records bounds for compositions with the universal relation (another problem) | no gap stated | the two relaxed KRW variants (M-07 A17) | not recorded: to be sourced | not recorded for this source |
+| M-07 A18 | not recorded in the same model. K-03b Me-1 proves the analogue for the strong composition $KW_f\circledast KW_g$, which "is not a KW relation, and hence our result does not imply depth lower bounds" (Meir p. 5): another problem | no gap stated | the weak KRW conjecture (M-07 A18) | not recorded: to be sourced | not recorded for this source |
+| M-07 A19 | for $KW_f\diamond MUX_n$, protocol length: K-03b Me-5 (Meir Prop. 4.10, p. 31), for standard deterministic protocols, every transcript $\pi_1$: complexity $\ge\lvert\pi_1\rvert+\log\log\chi(\mathcal G_{\pi_1})-2$; Me-4, the same kind for partially half-duplex protocols. No closed-form bound recorded | no gap stated | the KRW variant for $KW_f\diamond\mathrm{MUX}$ (M-07 A19) | not recorded: to be sourced | not recorded for this source |
+| M-07 A20 | not recorded for $h$ | no gap stated | KRW, or a weak additive form (M-07 A20); one table for all levels, so the form $H(t)$, not $H'(t)$, is the one that applies (K-04, 1.5) | not recorded: to be sourced | Mihajlin, Smal p. 38:2, as in entry M-07 A12 |
 
 The ruled comparison of the composition form LT1 with K-02 is K-04, Section 10; the
 search for it in print is K-04, Section 11 (audited scout note `K-04-prior-art.md`). I
