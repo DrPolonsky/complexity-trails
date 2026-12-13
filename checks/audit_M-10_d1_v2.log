@@ -1,0 +1,13 @@
+cases: 25216
+failures: [] count 0
+min margin (a2): 0.046498 at N of bit length 1090
+min margin (b):  0.139371 at N of bit length 1043
+first tested N with B (no log c1) > 2k log m: 32768
+tested N >= 2^16 with B <= 2k log m: [] 0
+  N=2^8 m=5 k=3 2klogm/ell=1.7414 B/ell=1.3211
+  N=2^12 m=8 k=3 2klogm/ell=1.5000 B/ell=1.3465
+  N=2^13 m=9 k=3 2klogm/ell=1.4630 B/ell=1.3698
+  N=2^14 m=10 k=3 2klogm/ell=1.4237 B/ell=1.3849
+  N=2^16 m=12 k=4 2klogm/ell=1.7925 B/ell=1.8478
+  N=2^3000 m=2988 k=259 2klogm/ell=1.9934 B/ell=2.9801
+exit 0
