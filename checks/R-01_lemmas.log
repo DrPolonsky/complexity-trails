@@ -1,4 +1,17 @@
 A: 1646 pairs (n, l) checked; smallest margin in (A1): 17.743
 A: a + sum_{s'=1}^{s} a^{s'} <= a^{s+1} for 3<=a<=50, 1<=s<=6: ok
 B: 3289 pairs (n, m) checked; exhaustive evaluation for n <= 12: ok
+C1: h^k in {id, h} for the four 1-bit h and 0 <= k <= 20: ok
+C2: 900 random circuits normalized; truth tables of all nodes equal; gates of fan-in >= 2 unchanged; fan-in-1 gates <= n + G2; (a)-cost >= G2: ok
+C3: n=6, l=2, s0=0: chains of k=1..5 fan-in-1 oracle gates have (a)-cost 0 and k > s0 gates: run 1's step fails
+C4: 19503 pairs (n, l), 4<=n<=200: n + 2*s0a <= s0 ok; s0a >= 0 for 19465; smallest n with s0a >= 0 at l=2: 10
+D: d= 2 nu_d=       3 1/(nu_d-1)=5.000e-01 phi^-d=3.820e-01 ratio=0.76
+D: d= 3 nu_d=       7 1/(nu_d-1)=1.667e-01 phi^-d=2.361e-01 ratio=1.42
+D: d= 4 nu_d=      17 1/(nu_d-1)=6.250e-02 phi^-d=1.459e-01 ratio=2.33
+D: d= 6 nu_d=      99 1/(nu_d-1)=1.020e-02 phi^-d=5.573e-02 ratio=5.46
+D: d= 8 nu_d=     577 1/(nu_d-1)=1.736e-03 phi^-d=2.129e-02 ratio=12.26
+D: d=10 nu_d=    3363 1/(nu_d-1)=2.974e-04 phi^-d=8.131e-03 ratio=27.34
+D: d=12 nu_d=   19601 1/(nu_d-1)=5.102e-05 phi^-d=3.106e-03 ratio=60.87
+D: d=16 nu_d=  665857 1/(nu_d-1)=1.502e-06 phi^-d=4.531e-04 ratio=301.70
+D: ratio phi^(-d)*(nu_d-1) increases for 2<=d<=16: ok
 ALL OK
