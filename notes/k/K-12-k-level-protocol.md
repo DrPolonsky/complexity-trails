@@ -11,6 +11,9 @@ are claims of the analysis session. They are under test here and are used in no 
 - `checks/K-12_exact_checks.py`, log `checks/K-12_exact_checks.log`: exact finite checks.
   Status computed, not audited. Only check C1 is a step of a proof (Lemma 3.5); the
   others stand beside the proofs.
+- `checks/K-12_general_n_protocol.py`, log `checks/K-12_general_n_protocol.log`: the
+  protocol for $n$ not a power of two, run on actual inputs in small cases. Computed, not
+  audited; beside the proof of section 6 only.
 - `notes/k/K-15-kernel-K1-computations.md` with `checks/K-15_*`: computed, **not
   audited**. Cited as a check beside a proof, never as a step.
 - `notes/k/K-11-prior-art-kernel-K1.md`: scout's sheet, handed in, **not audited**.
@@ -455,6 +458,18 @@ For $n=2^b$ this is Theorem 27. The seed's "expected" statement is confirmed.
 5. *Cost:* $(k+1+\lceil\log b'\rceil)+5k+k+k(b'-1)=kb'+6k+\lceil\log b'\rceil+1$.
 6. *Leaves:* per round the pairs (colour $\beta$, rank in $\chi^{-1}(\beta)$) number
    $A+B=n$. So, as in section 8, at most $t\binom{5k}kn^k=2b'\binom{5k}k(2n)^k$. $\square$
+
+*Check beside the proof* (computed, not audited): `checks/K-12_general_n_protocol.py`,
+log `checks/K-12_general_n_protocol.log`. G1, on all actual inputs, for
+$(n,k)=(3,1),(5,1),(6,1),(7,1),(3,2)$: the invariant at every node of every run, the leaf
+($x=1$, $y=0$), the bit count against $kb'+6k+\lceil\log b'\rceil+1$, prefix-free
+transcripts, and the formula of Lemma 2.1 built from the transcripts equals
+$T^{\diamond k}$ on all inputs (for $(3,2)$: 65536 runs, at most 14 bits against the
+bound 18; formula of depth 6 with 25 leaves). G2, every witness tree and every sequence of
+Bob's heavy children (Bob reduced, not actual inputs), for $(5,2),(6,2),(7,2),(3,3)$:
+covered, and the bound is met (attained, 21 bits, at $(5,2)$ and $(6,2)$). In these small
+cases the first system of the seeded family is good for every tree, so the covering part
+tests little.
 
 *Second proof of the depth bound (padding).* Let $N=2^{b'}\ge n$. Set to 0 every variable
 of $(T_2^N)^{\diamond k}$ that lies below a node with some letter $\ge n$. A subtree with
