@@ -194,8 +194,8 @@ on $n$ bits have such a circuit with at most $s_0$ gates.
 
 (a) If an oracle gate of fan-in $m$ costs $m-1$ and a binary gate costs 1, then at most
 half of the functions on $n$ bits have such a circuit of cost at most $s_0^{(a)}$
-(vacuous when $s_0^{(a)}<0$; it is $\ge0$ for instance for $\ell=2$ and $n\ge10$, part C4
-of the script).
+(vacuous when $s_0^{(a)}<0$; at $\ell=2$ the smallest $n$ with $s_0^{(a)}\ge0$ is 10, part
+C4 of the script).
 
 *The step of run 1 that fails* (r2: M2). Run 1 derived (a) from (u) by "a circuit of
 cost at most $s_0$ has at most $s_0$ gates". Under (a) an oracle gate of fan-in 1 costs
@@ -371,7 +371,9 @@ and row 1 carries the same bound as its explicit form.
   (LOGTIME-uniform circuits of size $O(t/\log^3t)$). If "circuits" in X2 includes
   restricted classes: row 10 (depth-$d$ threshold circuits, $n^{1+1/(\nu_d-1)}$ wires) and
   row 11 (depth-$k$ $\mathsf{AC}^0$, exponential size). Which reading the charter means
-  is not settled here.
+  is not settled here. Formula bounds (rows 4a, 5, 6) and the branching-program bound (row
+  4b) are not circuit-size bounds; formulas enter through the second clause. Row 2c is for
+  RAMs; rows 8a, 8b are reductions; row 3 is linear; row 7 bounds depth, not size.
 - *Rows above cubic size for De Morgan formulas.* None: row 6 is cubic up to
   polylogarithmic factors, rows 4a and 5 are quadratic.
 - *For each such row, a test it fails, by its cells.* Row 2a relativizes (MW17, as M-07
@@ -385,14 +387,15 @@ and row 1 carries the same bound as its explicit form.
   it does not survive oracle gates (row 10, locality), and its relativization is to be
   sourced (r2: hunt, M5). Row 11 is $\mathsf{AC}^0$-natural (RR pp. 7 to 8;
   LSTU; R-02 N20 row, **search record, open at the end**).
-- *So*: on the cells, no row is a refuter of the second kind. For row 2b (and row 1)
-  this rests on the derived relativization of Z-06-A2 and B-037 alone; if that step
-  failed, row 2b would be undetermined, not excluded. For row 11 it rests on the
-  naturalness statements quoted from R-02 (RR; LSTU pp. 10 to 11: a property testable by a
-  depth-2 $\mathsf{AC}^0$ circuit of size $O(N^2)$). For row 10 it rests on reading AK10's
-  "natural" in RR's sense, and is not determined otherwise. What would settle row 10: a
-  source that states IPS's property in RR's sense (polynomial time in $N$), or that the
-  method relativizes in some stated sense.
+- *So*: no row is shown by its cells to be a refuter of the second kind. Rows 2a and 11
+  are excluded on quoted statements: row 2a on MW17 as M-07 records it; row 11 on R-02
+  (RR; LSTU pp. 10 to 11: a property testable by a depth-2 $\mathsf{AC}^0$ circuit of size
+  $O(N^2)$). Row 2b (and row 1's explicit form) is excluded only by the derived
+  relativization of Z-06-A2 and B-037; if that step failed, it would be undetermined.
+  Row 10 is excluded only if AK10's "natural" is read in RR's or the charter's sense; it is
+  undetermined otherwise. What would settle row 10: a source that states IPS's property in
+  RR's sense (polynomial time in $N$), or that the method relativizes in some stated
+  sense.
 
 **A recurring stop that X2 does not name.** In rows 5 and 11 the bound is proved for
 parity and is tight or nearly tight for parity: in row 5 up to the factor $\frac98$
