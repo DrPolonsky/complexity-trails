@@ -1,0 +1,54 @@
+PART A. Tail bound: 2^(k-1) * P[Bin(c*k,1/2) <= k-1] must be < 1/2 for every k.
+  c=3: max over k=1..300 is 2.073e+66 at k=300; value at k=300 is 2.07e+66; below 1/2 throughout: False
+  c=4: max over k=1..300 is 9.044e+19 at k=300; value at k=300 is 9.04e+19; below 1/2 throughout: False
+  c=5: max over k=1..300 is 0.03125 at k=1; value at k=300 is 2.39e-38; below 1/2 throughout: True
+  c=6: max over k=1..300 is 0.01562 at k=1; value at k=300 is 1.48e-102; below 1/2 throughout: True
+  c=8: max over k=1..300 is 0.003906 at k=1; value at k=300 is 7.22e-243; below 1/2 throughout: True
+  critical constant c* (c*(1-H(1/c)) = 1): 4.4035;  5*(1-H(1/5)) = 1.3904
+PART B. Exhaustive small cases: every witness tree; first good system; every behaviour of Bob.
+   {'n': 4, 'levels': 2, 'colourings': 'balanced', 'systems_in_family': 16, 'witness_trees': 216, 'all_covered': True, 'systems_used': 1, 'largest_index_used': 0, 'worst_case_bits': 14, 'claimed_bound': 18, 'level_by_level_bits': 6, 'protocol_runs_checked': 5400, 'seconds': 0.0}
+   {'n': 4, 'levels': 2, 'colourings': 'linear', 'systems_in_family': 16, 'witness_trees': 216, 'all_covered': True, 'systems_used': 1, 'largest_index_used': 0, 'worst_case_bits': 12, 'claimed_bound': 18, 'level_by_level_bits': 6, 'protocol_runs_checked': 5400, 'seconds': 0.0}
+   {'n': 4, 'levels': 3, 'colourings': 'balanced', 'systems_in_family': 32, 'witness_trees': 279936, 'all_covered': True, 'systems_used': 1, 'largest_index_used': 0, 'worst_case_bits': 21, 'claimed_bound': 26, 'level_by_level_bits': 9, 'protocol_runs_checked': 35000, 'seconds': 0.3}
+   {'n': 4, 'levels': 3, 'colourings': 'linear', 'systems_in_family': 32, 'witness_trees': 279936, 'all_covered': True, 'systems_used': 1, 'largest_index_used': 0, 'worst_case_bits': 19, 'claimed_bound': 26, 'level_by_level_bits': 9, 'protocol_runs_checked': 35000, 'seconds': 0.3}
+   {'n': 8, 'levels': 2, 'colourings': 'balanced', 'systems_in_family': 24, 'witness_trees': 21952, 'all_covered': True, 'systems_used': 2, 'largest_index_used': 1, 'worst_case_bits': 21, 'claimed_bound': 21, 'level_by_level_bits': 10, 'protocol_runs_checked': 1782, 'seconds': 0.0}
+   {'n': 8, 'levels': 2, 'colourings': 'linear', 'systems_in_family': 24, 'witness_trees': 21952, 'all_covered': True, 'systems_used': 1, 'largest_index_used': 0, 'worst_case_bits': 21, 'claimed_bound': 21, 'level_by_level_bits': 10, 'protocol_runs_checked': 1782, 'seconds': 0.0}
+   {'n': 16, 'levels': 2, 'colourings': 'linear', 'systems_in_family': 32, 'witness_trees': 1728000, 'all_covered': True, 'systems_used': 3, 'largest_index_used': 2, 'worst_case_bits': 23, 'claimed_bound': 23, 'level_by_level_bits': 12, 'protocol_runs_checked': 500837, 'seconds': 1.4}
+PART C. Sampled cases (linear colourings): random witness tree, random system; exact worst case over Bob.
+   {'log_n': 4, 'levels': 5, 'samples': 200, 'share_good': 1.0, 'mean_maxpath_per_level': 2.713, 'max_maxpath_per_level': 5.0, 'worst_bits_over_good_samples': 53, 'claimed_bound': 53, 'level_by_level_bits': 30, 'lower_bound': 25, 'seconds': 0.0}
+   {'log_n': 6, 'levels': 6, 'samples': 200, 'share_good': 1.0, 'mean_maxpath_per_level': 3.053, 'max_maxpath_per_level': 5.0, 'worst_bits_over_good_samples': 76, 'claimed_bound': 76, 'level_by_level_bits': 54, 'lower_bound': 42, 'seconds': 0.0}
+   {'log_n': 8, 'levels': 8, 'samples': 200, 'share_good': 1.0, 'mean_maxpath_per_level': 3.354, 'max_maxpath_per_level': 5.0, 'worst_bits_over_good_samples': 116, 'claimed_bound': 116, 'level_by_level_bits': 88, 'lower_bound': 72, 'seconds': 0.1}
+   {'log_n': 16, 'levels': 10, 'samples': 100, 'share_good': 1.0, 'mean_maxpath_per_level': 3.511, 'max_maxpath_per_level': 4.4, 'worst_bits_over_good_samples': 219, 'claimed_bound': 225, 'level_by_level_bits': 200, 'lower_bound': 170, 'seconds': 0.2}
+   {'log_n': 64, 'levels': 12, 'samples': 40, 'share_good': 1.0, 'mean_maxpath_per_level': 3.448, 'max_maxpath_per_level': 4.167, 'worst_bits_over_good_samples': 837, 'claimed_bound': 847, 'level_by_level_bits': 840, 'lower_bound': 780, 'seconds': 0.6}
+   {'log_n': 128, 'levels': 12, 'samples': 40, 'share_good': 1.0, 'mean_maxpath_per_level': 3.61, 'max_maxpath_per_level': 4.167, 'worst_bits_over_good_samples': 1606, 'claimed_bound': 1616, 'level_by_level_bits': 1620, 'lower_bound': 1548, 'seconds': 0.7}
+   {'log_n': 256, 'levels': 14, 'samples': 20, 'share_good': 1.0, 'mean_maxpath_per_level': 3.571, 'max_maxpath_per_level': 4.0, 'worst_bits_over_good_samples': 3663, 'claimed_bound': 3677, 'level_by_level_bits': 3696, 'lower_bound': 3598, 'seconds': 2.2}
+PART D. Bounds in bits above k*log n.  new = 6k + ceil(loglog n) + 1;  level-by-level = k*ceil(loglog n);
+        lower = max(ceil(loglog n), about k).  The new bound wins only when ceil(loglog n) >= 7 and k is large.
+   {'log_n': 4, 'levels': 2, 'new': 15, 'level_by_level': 4, 'lower': 2}
+   {'log_n': 4, 'levels': 4, 'new': 27, 'level_by_level': 8, 'lower': 4}
+   {'log_n': 4, 'levels': 16, 'new': 99, 'level_by_level': 32, 'lower': 15}
+   {'log_n': 4, 'levels': 64, 'new': 387, 'level_by_level': 128, 'lower': 59}
+   {'log_n': 16, 'levels': 2, 'new': 17, 'level_by_level': 8, 'lower': 4}
+   {'log_n': 16, 'levels': 4, 'new': 29, 'level_by_level': 16, 'lower': 4}
+   {'log_n': 16, 'levels': 16, 'new': 101, 'level_by_level': 64, 'lower': 16}
+   {'log_n': 16, 'levels': 64, 'new': 389, 'level_by_level': 256, 'lower': 64}
+   {'log_n': 64, 'levels': 2, 'new': 19, 'level_by_level': 12, 'lower': 6}
+   {'log_n': 64, 'levels': 4, 'new': 31, 'level_by_level': 24, 'lower': 6}
+   {'log_n': 64, 'levels': 16, 'new': 103, 'level_by_level': 96, 'lower': 16}
+   {'log_n': 64, 'levels': 64, 'new': 391, 'level_by_level': 384, 'lower': 64}
+   {'log_n': 128, 'levels': 2, 'new': 20, 'level_by_level': 14, 'lower': 7}
+   {'log_n': 128, 'levels': 4, 'new': 32, 'level_by_level': 28, 'lower': 7}
+   {'log_n': 128, 'levels': 16, 'new': 104, 'level_by_level': 112, 'lower': 16}
+   {'log_n': 128, 'levels': 64, 'new': 392, 'level_by_level': 448, 'lower': 64}
+   {'log_n': 256, 'levels': 2, 'new': 21, 'level_by_level': 16, 'lower': 8}
+   {'log_n': 256, 'levels': 4, 'new': 33, 'level_by_level': 32, 'lower': 8}
+   {'log_n': 256, 'levels': 16, 'new': 105, 'level_by_level': 128, 'lower': 16}
+   {'log_n': 256, 'levels': 64, 'new': 393, 'level_by_level': 512, 'lower': 64}
+   {'log_n': 1024, 'levels': 2, 'new': 23, 'level_by_level': 20, 'lower': 10}
+   {'log_n': 1024, 'levels': 4, 'new': 35, 'level_by_level': 40, 'lower': 10}
+   {'log_n': 1024, 'levels': 16, 'new': 107, 'level_by_level': 160, 'lower': 16}
+   {'log_n': 1024, 'levels': 64, 'new': 395, 'level_by_level': 640, 'lower': 64}
+   {'log_n': 1048576, 'levels': 2, 'new': 33, 'level_by_level': 40, 'lower': 20}
+   {'log_n': 1048576, 'levels': 4, 'new': 45, 'level_by_level': 80, 'lower': 20}
+   {'log_n': 1048576, 'levels': 16, 'new': 117, 'level_by_level': 320, 'lower': 20}
+   {'log_n': 1048576, 'levels': 64, 'new': 405, 'level_by_level': 1280, 'lower': 64}
+ALL ASSERTIONS PASSED.  seconds: 6.4

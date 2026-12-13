@@ -168,6 +168,14 @@ Proposed by hand-ins, or split off by the chair, and added by the chair.
 | M-13 | Scout. Compare the audited sheet of M-03 with the published journal text of Lipton, Williams (the owner's copy) | As M-11, for every statement of the sheet | M-03 | handed-in (run 266); not audited |
 | M-14 | Scout, then builder (small). Does the item of the abstracts of 2018 and 2019, "Gap-MKtP $\notin\mathsf{TC}^0[N^{1+\varepsilon}]$ gives $\mathsf{EXP}\not\subseteq\mathsf{TC}^0[\mathrm{poly}]$", follow from item 4 of Theorem 1.1 of Oliveira, Pich, Santhanam 2021? By the ruling `2026-12-08-M-04-chair-1.md` | The derivation of `2026-12-08-M-04-auditor-1.md` checked step by step, with the definitions of the classes as the paper gives them; or the step that fails | M-04 | open |
 | K-10 | Scout. Compare the audited sheet of K-02 with the printed journal text of Karchmer, Raz, Wigderson (the owner's copy, a scan) | As M-11, for every statement of the sheet; the sentence of p. 7 with its two readings, as printed | K-02 | handed-in (run 267); not audited |
+| K-11 | Scout. Prior art for kernel K1 | A sheet with one row per claim of N24 to N30: found in print (source, place, exact statement, model: monotone or with negations), or "no source found after a search under: ...". At least: Krichevskii 1964 and Hansel 1964 (the bound $n\log n$: for which formulas; the exact value for $n$ not a power of two); Khrapchenko 1971 in the degree form; the place and wording of Pudlák's example in Karchmer, Raz, Wigderson 1995; Laplante, Lee, Szegedy 2006 and Ueno 2012 on the recursive majority of three; Feder and others 1995, Karchmer, Kushilevitz, Nisan 1995 and Newman 1991 (is N29 there, or the saving of N27 for direct sums); Newman, Ragde, Wigderson 1990; Chukhin and others 2026 in full, with a row for the composition table. Read depth for each | | open |
+| K-12 | Builder. Seeds N26 and N27 in full: the $k$-level protocol | Definitions; Lemmas 26.1 and 26.2 and Theorem 27 with every constant; $n$ not a power of two; the monotone and the general statement; the size corollary; the points 1 to 3 and 8 of section 4 of `WP-K1.md` answered one by one; a verdict table | K-11 | open |
+| K-13 | Builder. Kernel K1: lower bounds and the constant per level | N25 (a) and (b) with proofs; whether both hold together; a per-level constant above 1, or the obstacle (to try: Krichevskii's argument for iterates; graph entropy; the linear-programming bound); a scheme below 6 per level (blocks of $s$ levels with one announcement each; other shapes), or the reason why not; item 6 of N28 checked | K-11, K-12 | open |
+| K-14 | Builder. One-sided coins: N29 and N30 | The definition; Lemma 29.1 and Corollary 29.2 with proofs; N30 as a theorem with constants, or the step that fails; the kernel that is not monotone; threshold $t$ by perfect hashing; the existential kernels of N34, claims 2 to 5; the novelty protocol | K-11 | open |
+| K-15 | Computation. Kernel K1 | (i) `checks/K-15_k1_protocol_check.py` re-run, log filed, and its exhaustive part extended as far as it goes. (ii) Exact $D$ and $L$ of $T_2^n$ for $n\le8$ as far as exact methods reach, against the value from memory $n\lfloor\log n\rfloor+2(n-2^{\lfloor\log n\rfloor})$. (iii) For $T_2^3\diamond T_2^3$ and $T_2^4\diamond T_2^4$: a scout run first for published values; the best formulas found; the bounds $4^2$ and $6^2$ of N25 (b); the check that $D(T_2^4\diamond T_2^4)=6$. (iv) The distribution of the largest path cost of a random system for $k\le16$, against $c^*=4.4035$. (v) The table of item 4 of N28 | K-08 may absorb (ii) and (iii) | open |
+| K-16 | Builder. One page for the owner: what kernel K1 says about the bridge | N28 and N31 after the audits, in the terms of the note K-06: what is charged once; what per level; the ceiling; what replaces K1 as the small case; one paragraph for the catalogue on a test "is the excess of union-bound type" | K-12, K-14 | open |
+| K-17 | Scout, then builder. Second wave, on the owner's word. Threshold $t$ under iteration | The one-level bounds in print for $T_t^n$, with models (Friedman 1986; Boppana 1985; Radhakrishnan 1997; Newman, Ragde, Wigderson 1990); the iterated bound of N30 with splitters (Naor, Schulman, Srinivasan 1995); the gap between $O(t)$ and $\log t$ per level | K-14 | open |
+| K-18 | Scout. Kernels under self-composition: the table of N33 | Each row checked against the audited sheets (K-02, K-03a, K-03b) or against the source at full-text depth; the doubling factors of N32 for each row; a row added for every kernel with a proved bound on $h\diamond h$ or on $h^{\diamond k}$; composition and direct sum kept apart; a row for Chukhin and others 2026 once K-11 has read it; claim 6 of N34 against the sheets | K-11 | open |
 
 ## Chair's notes
 
@@ -205,6 +213,22 @@ Proposed by hand-ins, or split off by the chair, and added by the chair.
   of our own gets a scout run before its first builder run.
 - **Sources.** Identifiers and read depths at kickoff are in Appendix D of
   `EXPEDITION-2.md`. The glossary is its Appendix C.
+- **Work package K1 (the owner's word of 13 Dec, 14:35 EST).** The owner put
+  `WP-K1.md` in the root and said: act as its section 0 says. Done by the chair on
+  13 Dec: the script is `checks/K-15_k1_protocol_check.py`, run once, all assertions
+  passed, log beside it; its log differs from the analysis session's log
+  (`checks/K-15_k1_protocol_check.analysis-session.log`) in the seconds only. Seeds
+  N24 to N34 are appended to `e2/STATE.md` word for word. Issues K-11 to K-18 are in
+  "Follow-up issues". Gate E2-K1 is in `ops/PROTOCOL.md`. No number was taken; nothing
+  is renumbered. The seeds are claims of the analysis session, like N1 to N23: a
+  hand-in proves, corrects or refutes them and does not use them. No hand-in cites
+  `WP-K1.md` as a source for a statement in print.
+- **Order with the package (the chair, 13 Dec; the owner's word decides).** Wave A:
+  K-11, K-15, K-18 at once, K-12 after K-11 (a scout before a builder). Wave B: K-14,
+  K-13. Wave C: K-16; K-17 only on the owner's word. The work owed before the package
+  is not displaced: M-10, the second run of R-01, the audits of M-11, M-12, M-13 and
+  K-10, and K-06 run beside it, one or two at a time, until the owner says otherwise.
+  K-13 and K-17 wait for gate E2-K1.
 
 ## Run log, block 5 (standard; from 8 Dec, 18:05; expedition 2, wave 1)
 

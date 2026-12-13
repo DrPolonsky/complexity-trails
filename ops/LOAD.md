@@ -222,6 +222,20 @@ number here.
   weekly stop mark of 95. There it checkpoints, tells the owner, and waits for the
   reset. Up to 4 agents at once stays.
 
+### Owner's word of 13 Dec 2026, 14:35 EST (said to the chair)
+
+- In full: "Hello again. It is Sunday afternoon. Unfortunately the resets have expired
+  before I couldn't use them. Nevertheless, we proceed with the project. There have
+  been a few updates on the strategic level. Read WP-K1.md in full and act as its
+  section 0 says."
+- The chair's reading: no reset is in hand. The weekly window began again on its own
+  on Sunday at 09:00, so the count of the week is fresh. The marks stay: full rate to
+  90 percent of the five-hour window, at most two agents to 95, never past 99; the
+  week's marks 80 and 95. Up to 4 agents at once stays.
+- On 13 Dec the usage watch reports no data. Until it does, the chair counts runs,
+  keeps to at most 4 agents at once, checkpoints after each wave, and asks the owner
+  to read `/usage` at each checkpoint.
+
 ## Teams with their own chair
 
 Teams listed here are run from their own sessions. The expedition chair does not
