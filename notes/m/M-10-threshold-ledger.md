@@ -535,8 +535,8 @@ depth $O(\log n)$, non-uniform). $c_{CRR}$ is a universal constant, estimated $<
 
 Forms for neighbouring separations with the conclusion about $\mathsf{NP}$, $\oplus\mathsf P$
 or $\mathsf{EXP}$ against $\mathsf{NC}^1$ (MMW19 Thm 1.4 bullet 2, Thm 1.7 bullets 3 and
-6; CJW20 Thms 1.3, 1.4; OPS21 Thm 1.1; Chen and others, frontiers B to E) are rows LO9,
-LO12 and LO13 below. Lipton, Williams (size at depth $n^{1-\delta}$, conclusion
+6; CJW20 Thms 1.3, 1.4; OPS21 Thm 1.1; Chen and others, frontiers B to E; Atserias,
+Müller Thms 1, 25) are rows LO9, LO12, LO13, LO19 and LO21 below. Lipton, Williams (size at depth $n^{1-\delta}$, conclusion
 $\mathsf P\not\subseteq\mathsf{NC}/\mathrm{poly}$, which contains the target) is row LO8.
 
 ## 3. The seed rows of `e2/BOARD.md` 6.1, corrected against the sheets
