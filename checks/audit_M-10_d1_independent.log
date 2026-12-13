@@ -1,0 +1,15 @@
+cases: 25216
+failures: [] count 0
+min margin (a): 0.023249 at N with bit length 1090
+min margin (b): 0.139371 at N with bit length 1043
+Lemma P route (proved): 2 k log m against the bound k log m of D1 (a)
+  N=2^7 m=4 k=3  k log m/ell=0.8571  2k log m/ell=1.7143  2(ell-lam-2)/ell=0.6265
+  N=2^8 m=5 k=3  k log m/ell=0.8707  2k log m/ell=1.7414  2(ell-lam-2)/ell=0.7500
+  N=2^16 m=12 k=4  k log m/ell=0.8962  2k log m/ell=1.7925  2(ell-lam-2)/ell=1.2500
+  N=2^32 m=27 k=6  k log m/ell=0.8915  2k log m/ell=1.7831  2(ell-lam-2)/ell=1.5625
+  N=2^64 m=58 k=10  k log m/ell=0.9153  2k log m/ell=1.8306  2(ell-lam-2)/ell=1.7500
+  N=2^128 m=121 k=18  k log m/ell=0.9730  2k log m/ell=1.9459  2(ell-lam-2)/ell=1.8594
+  N=2^256 m=248 k=32  k log m/ell=0.9943  2k log m/ell=1.9885  2(ell-lam-2)/ell=1.9219
+  N=2^1024 m=1014 k=102  k log m/ell=0.9947  2k log m/ell=1.9894  2(ell-lam-2)/ell=1.9766
+  N=2^3000 m=2988 k=259  k log m/ell=0.9967  2k log m/ell=1.9934  2(ell-lam-2)/ell=1.9910
+exit 0
