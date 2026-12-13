@@ -85,54 +85,88 @@ what is proved, derived and open per form closes the section (2.8).
 
 ### 2.0 Claim D1: what is proved for the problem of the composition form (derived here)
 
-This claim fills column 5 of row LT1. It combines statements of K-04 and K-05 that the
-rulings list as proved, and, for part (b), one statement that is derived on the Ta-1
-reading (K-05, Section 5.3).
+This claim fills column 5 of row LT1. Part (a) combines only statements that the rulings
+list as proved. Part (b) adds one statement that the ruling of K-05 keeps at "derived, on
+the Ta-1 reading". Revised in run 277 after the first audit (defect M1): run 271 gave as
+part (a) the weaker bound $k\log m$ and called it the best proved bound; it was not.
 
 **Claim D1.** Let $T_N=T^{\mathrm{P2}}_N$ (K-04, 1.4), with $m=m_2(N)$, $k=k_2(N)$, for
 $N\ge128$.
 
-(a) $D(T_N)\ge k\log m>\log N-\log\log N-2$.
+(a) From proved statements only: $D(T_N)\ge D(\oplus_{m^k})\ge2k\log m>2\log N-2\log\log
+N-4$. So $D(T_N)\ge(2-o(1))\log N$, and $2\log m$ per level for the choice of parity at
+every level.
 
 (b) On the Ta-1 reading, with the constant $c_1>0$ of that reading:
 $$D(T_N)\ \ge\ m-1-\log\big(4+\log(m+1)\big)+2(k-1)\log m+\log c_1
 \ >\ 3\log N-5\log\log N-7-\log\big(4+\log(\log N+1)\big)+\log c_1 .$$
 So $D(T_N)\ge(3-o(1))\log N$ on that reading.
 
-*Proof.* (a) Let $h=\oplus_m$; it depends on all $m$ variables. K-04 Lemma 2 (proved):
-$D(T_N)\ge D(h^{\diamond k})$. K-05 Lemma O0 (a) (proved): $D(f)\ge D_{h,w}(f)$ for every
-$w\ge0$. K-05 Lemma O1 (b) (proved) with $w=\lceil\log m\rceil\ge\log m$:
-$D_{h,w}(h^{\diamond k})\ge k\log m$. K-04 Lemma P2 (3) (proved):
-$k\log m>\ell-\lambda-2$.
-(b) Choose the tables $\tau_1$ = the table of $h$, where $h$ on $m$ bits is the function
-of K-05 Lemma F (a) (proved), and $\tau_2=\dots=\tau_k$ = the table of $\oplus_m$. K-04
-Lemma 2: $D(T_N)\ge D(h\diamond\oplus_m^{\diamond(k-1)})$. K-05 Corollary C (c) (proved)
-with K-04 Lemma A (proved): $\oplus_m^{\diamond(k-1)}=\oplus_{m^{k-1}}$, so the function is
-$h\diamond\oplus_{m^{k-1}}$ (for $k=1$ read it as $h$; the bound below still holds, since
-then $2(k-1)\log m=0$ and $D(h)\ge\log L(h)$ by K-05 Lemma D). K-05 Lemma C, first
-display (derived, **Ta-1 reading**): $D(h\diamond\oplus_{m'})\ge\log L(h)+2\log
-m'+\log c_1$ for non-constant $h$; here $m'=m^{k-1}$. Lemma F (a):
-$L(h)\ge(2^m-1)/(4+\log(m+1))$, so $\log L(h)\ge m-1-\log(4+\log(m+1))$, as in the proof
-of K-05 Corollary C (a); $h$ is not constant since $L(h)\ge2$ for $m\ge3$ (same proof).
-This gives the first inequality. For the second: K-04 Lemma P2 (3), (4): $m\ge\ell-\lambda-2$
-and $k\log m>\ell-\lambda-2$; and $\log m\le\log L\le\lambda$ (K-04 Lemma P2, proof), and
-$m+1\le\ell+1$. So the middle term exceeds
-$(\ell-\lambda-2)-1-\log(4+\log(\ell+1))+2(\ell-\lambda-2)-2\lambda+\log c_1$, which is the
-right side. $\square$
+*Proof of (a).* Each step with its place and its status in the rulings
+(`ledger/2026-12-09-K-04-chair-2.md`, `ledger/2026-12-09-K-05-chair-2.md`).
+1. K-04 Lemma 2 (K-04 l. 283; proved): with every table $\tau_i$ the table of
+   $\oplus_m$, $D(T_N)\ge D(\oplus_m^{\diamond k})$.
+2. K-05 Corollary C (c) (K-05 l. 638; proved: the ruling lists "Lemma C, the upper
+   bounds; Corollary C (c)"), with K-04 Lemma A (K-04 l. 112; proved):
+   $\oplus_m^{\diamond k}=\oplus_{m^k}$, for $m\ge2$, $k\ge1$ (here $m\ge4$, K-04 Lemma P2
+   (1)).
+3. K-05 Lemma P (K-05 l. 576; proved): $D(\oplus_{m^k})\ge2\log(m^k)=2k\log m$. Its
+   lower bound is K-05 Lemma D (l. 568; proved) with $L(\oplus_n)\ge n^2$, which K-03a
+   records in the row Ta-1 from Tal's proof ("by Fact 4.1 and Khrapchenko"; sourced,
+   revision 1). K-05, 5.3 lists Lemmas D and P among the statements that stand without
+   the Ta-1 reading.
+4. K-04 Lemma P2 (3) (proved): $k\log m>\ell-\lambda-2$. $\square$
 
-*Computed.* `checks/M-10_tn_bounds.py` checks the two real inequalities (a) and (b),
-without the term $\log c_1$, for every $N$ in $[128,2^{16}]$ and for $N=2^j-1,2^j,2^j+1$,
-$7\le j\le4000$: 77390 cases, all hold; smallest margins $0.0086$ for (a) and $0.139$ for
-(b). It prints $k\log m/\ell$ and the middle term of (b) over $\ell$: at $N=2^{4000}$ they
-are $0.9988$ and $2.9873$. Log: `checks/M-10_tn_bounds.log`. The script checks the
-arithmetic only; the lemmas it rests on are those named in the proof.
+*Proof of (b).* Choose $\tau_1$ = the table of $h$, where $h$ on $m$ bits is the function
+of K-05 Lemma F (a) (proved), and $\tau_2=\dots=\tau_k$ = the table of $\oplus_m$. K-04
+Lemma 2: $D(T_N)\ge D(h\diamond\oplus_m^{\diamond(k-1)})$. K-05 Corollary C (c) with K-04
+Lemma A: $\oplus_m^{\diamond(k-1)}=\oplus_{m^{k-1}}$, so the function is
+$h\diamond\oplus_{m^{k-1}}$ (for $k=1$ read it as $h$; the bound below still holds, since
+then $2(k-1)\log m=0$ and $D(h)\ge\log L(h)$ by K-05 Lemma D; under P2, $k\ge2$, as the
+audit computed). **The one step that rests on the reading:** K-05 Lemma C, first display
+(K-05 l. 626; the ruling: "Lemma C, the lower bound, and Corollary C (a), (b) ... Status:
+derived, on that reading"): $D(h\diamond\oplus_{m'})\ge\log L(h)+2\log m'+\log c_1$ for
+non-constant $h$; here $m'=m^{k-1}$. Lemma F (a): $L(h)\ge(2^m-1)/(4+\log(m+1))$, so
+$\log L(h)\ge m-1-\log(4+\log(m+1))$, as in the proof of K-05 Corollary C (a); $h$ is not
+constant since $L(h)\ge2$ for $m\ge3$ (same proof). This gives the first inequality. For
+the second: K-04 Lemma P2 (3), (4): $m\ge\ell-\lambda-2$ and $k\log m>\ell-\lambda-2$; and
+$\log m\le\log L\le\lambda$ (K-04 Lemma P2, proof), and $m+1\le\ell+1$. So the middle term
+exceeds $(\ell-\lambda-2)-1-\log(4+\log(\ell+1))+2(\ell-\lambda-2)-2\lambda+\log c_1$, which
+is the right side. $\square$
+
+*What the reading carries.* The step from (a) to (b): the charge $\log L(h)\approx m$ for
+the one hard outer level, on top of the parity levels; that is, from $2\log N$ to
+$3\log N$, up to lower-order terms. Nothing in (a) uses it.
+
+*Remark (derived here; not checked by script).* The same $(3-o(1))\log N$ also follows
+without the Ta-1 reading, but on a reading of the same kind for another sourced
+statement. K-03a, row DM-1 (Dinur, Meir Thm 1.2, p. 4; sourced): for non-constant $f$ on
+$m$ bits, $L(f\diamond\oplus_n)\ge L(f)\cdot L(\oplus_n)/2^{\tilde O(\sqrt{m+\log n})}$, de
+Morgan formulas, leaves; K-03a records no condition on $f$ beyond non-constancy and no
+value of the constant in $\tilde O$. Read with one constant for all $f$ and $n$ (my
+reading), it gives with K-05 Lemma D and Lemma F (a) and $L(\oplus_{m'})\ge m'^2$:
+$D(T_N)\ge m-O(\log\log m)+2(k-1)\log m-\tilde O(\sqrt{m+(k-1)\log m})$, and
+$m+(k-1)\log m\le2\log N$, so $D(T_N)\ge3\log N-\tilde O(\sqrt{\log N})$ for all large $N$.
+So the step from 2 to 3 rests on a reading of a printed $\Theta$ or $\tilde O$ either way;
+the bound proved without any reading is (a).
+
+*Computed.* `checks/M-10_tn_bounds.py` (version 2, run 277) checks the real inequalities
+of (a) and (b), (b) without the term $\log c_1$, for every $N$ in $[128,2^{16}]$ and for
+$N=2^j-1,2^j,2^j+1$, $7\le j\le4000$; it prints $2k\log m/\ell$ and the middle term of
+(b) over $\ell$. Log: `checks/M-10_tn_bounds.log`. The script checks the arithmetic
+only; the lemmas it rests on are those named in the proofs. In the log, the estimate of
+(a) is the larger one for small $N$ ($1.74\,\ell$ against $1.32\,\ell$ at $N=2^8$) and that of
+(b) from $N=2^{16}$ on. The audit's independent
+script `checks/audit_M-10_d1_independent.py` checks the same with other code.
 
 *What D1 is not.* (b) rests on one hard level and $k-1$ parity levels. K-05, Section 5.3,
 says (Ta-1 reading) that the cubic bound charges for one level, the outer one, and gets
 the inner cost from the parity, "whose iterates are themselves parity", so "it gives no
 gain for a second hard level". D1 (b) is that statement applied to $T_N$, nothing more.
-Averaged over the $k$ levels (K-04, Section 9), (b) is about $3\log m$ per level and (a)
-is $\log m$ per level; the threshold of row LT1 asks for $\omega(\log m)$.
+Averaged over the $k$ levels (K-04, Section 9), (a) is $2\log m$ per level and (b) about
+$3\log m$; the threshold of row LT1 asks for $\omega(\log m)$. By K-04 Prop. 5 (b)
+(proved), a per-level gain $t(m)\le C\log m$ for all $m\ge2$ gives at most $C\log N$
+through this route.
 
 ### Row LT1. The composition form (K-04)
 

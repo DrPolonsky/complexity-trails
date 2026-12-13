@@ -1,12 +1,12 @@
 cases checked: 77390
-(a) holds in every case; smallest margin 0.008647 at N = 2^3766-1
+(a) holds in every case; smallest margin 0.017294 at N = 2^3766-1
 (b) holds in every case; smallest margin 0.139371 at N = 2^1043-1
-ratios U/log2 N and B/log2 N (B without log2 c1):
-  N = 2^8: m = 5, k = 3, U/ell = 0.8707, B/ell = 1.3211
-  N = 2^16: m = 12, k = 4, U/ell = 0.8962, B/ell = 1.8478
-  N = 2^32: m = 27, k = 6, U/ell = 0.8915, B/ell = 2.2003
-  N = 2^64: m = 58, k = 10, U/ell = 0.9153, B/ell = 2.4865
-  N = 2^128: m = 121, k = 18, U/ell = 0.9730, B/ell = 2.7484
-  N = 2^256: m = 248, k = 32, U/ell = 0.9943, B/ell = 2.8773
-  N = 2^1024: m = 1014, k = 102, U/ell = 0.9947, B/ell = 2.9554
-  N = 2^4000: m = 3988, k = 334, U/ell = 0.9988, B/ell = 2.9873
+ratios U/log2 N (U = 2 k log2 m) and B/log2 N (B without log2 c1):
+  N = 2^8: m = 5, k = 3, U/ell = 1.7414, B/ell = 1.3211
+  N = 2^16: m = 12, k = 4, U/ell = 1.7925, B/ell = 1.8478
+  N = 2^32: m = 27, k = 6, U/ell = 1.7831, B/ell = 2.2003
+  N = 2^64: m = 58, k = 10, U/ell = 1.8306, B/ell = 2.4865
+  N = 2^128: m = 121, k = 18, U/ell = 1.9459, B/ell = 2.7484
+  N = 2^256: m = 248, k = 32, U/ell = 1.9885, B/ell = 2.8773
+  N = 2^1024: m = 1014, k = 102, U/ell = 1.9894, B/ell = 2.9554
+  N = 2^4000: m = 3988, k = 334, U/ell = 1.9976, B/ell = 2.9873
