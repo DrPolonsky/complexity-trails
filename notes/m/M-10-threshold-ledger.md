@@ -29,7 +29,7 @@ ranks no form and recommends none: that is the note K-06 and the owner's gate.
 
 Not used: `notes/r/R-01-reach-table.md` (failed its audit); `notes/m/M-11-*`, `M-12-*`,
 `M-13-*` (not audited); the seeds of `e2/STATE.md` (N7 to N20 are checked against the
-sheets in Section 5, never used); seeds N24 to N34 and `WP-K1.md`.
+sheets in Section 6, never used); seeds N24 to N34 and `WP-K1.md`.
 
 I opened no source. Every statement about a paper is taken from a sheet, with the sheet's
 marks. Where a sheet takes a statement "via" another sheet, I cite both.
@@ -166,7 +166,8 @@ is $\log m$ per level; the threshold of row A1 asks for $\omega(\log m)$.
 5. **Best proved, same problem, model and measure.** Claim D1 (derived here, from proved
    statements): $D(T_N)>\log N-\log\log N-2$ for every $N\ge128$; on the Ta-1 reading
    $D(T_N)\ge3\log N-O(\log\log N)$. Per level, from the proved notes: $D(h^{\diamond k})\ge
-   k\log m$ for $h$ depending on all variables (K-05 Lemma O1 (b) with O0 (a), proved);
+   k\log m$ for $h$ depending on all variables (derived here from K-05 Lemma O1 (b) and
+   Lemma O0 (a), both proved; the step of Claim D1 (a));
    $D(h\diamond g)\ge\max(D(h),D(g))$ for non-constant $h,g$ (K-05 Lemma T, proved), so
    a gain $\omega(\log m)$ over $D(g)$ whenever $D(g)\le D(h)-\omega(\log m)$ (Lemma
    T$'$, proved, with K-05 Section 6); for two independent random levels, gain 0 only
@@ -428,7 +429,7 @@ Seed row 2 ($\mathsf{NC}^1$ against $\mathsf P$, $T_{m,k}$) is row A1; seed row 
 ($\mathsf{NC}^1$ against $\mathsf P$, unbounded fan-in) is row A3. The other five seed
 rows follow. Seed row 1 splits into two rows (B1, B2), since its two thresholds are in two
 models. Seed row 5 splits into one row per model (B9a to B9c). The corrections are listed
-in Section 5.
+in Section 6.
 
 ### Row B1. $\mathsf{TC}^0$ (majority gates) against $\mathsf{NC}^1$: Allender, Koucký, Corollary 4.3 (1)
 
