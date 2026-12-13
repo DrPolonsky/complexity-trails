@@ -197,26 +197,32 @@ through this route.
    ceiling of the route). A sufficient condition per level: K-04 Lemma 7 (proved), for
    $H(t)$ with one $h$ (the induction $D(h\diamond g)\ge D(g)+t(m)$ for $g=h^{\diamond j}$,
    with $D(h)\ge t(m)$).
-5. **Best proved, same problem, model and measure.** Claim D1 (derived here, from proved
-   statements): $D(T_N)>\log N-\log\log N-2$ for every $N\ge128$; on the Ta-1 reading
-   $D(T_N)\ge3\log N-O(\log\log N)$. Per level, from the proved notes: $D(h^{\diamond k})\ge
-   k\log m$ for $h$ depending on all variables (derived here from K-05 Lemma O1 (b) and
-   Lemma O0 (a), both proved; the step of Claim D1 (a));
-   $D(h\diamond g)\ge\max(D(h),D(g))$ for non-constant $h,g$ (K-05 Lemma T, proved), so
-   a gain $\omega(\log m)$ over $D(g)$ whenever $D(g)\le D(h)-\omega(\log m)$ (Lemma
-   T$'$, proved, with K-05 Section 6); for two independent random levels, gain 0 only
-   (K-05, Section 7, derived; the case is open in the sheets); adversary bounds certify
-   at most $2\log m$ per level (K-05 Lemma A, derived, one definition without a source).
-   **For other functions, same model:** $(3-o(1))\log n$, the state of the art for depth
-   "not improved except for the lower-order terms", as de Rezende and others p. 3, Meir
-   p. 3 and Wu p. 3 report it (K-03b, row "dR p. 3; Me p. 3; Wu p. 3"; as the papers
+5. **Best proved, same problem, model and measure.** Claim D1 (Section 2.0; derived
+   here): from proved statements only, $D(T_N)\ge2k\log m>2\log N-2\log\log N-4$ for
+   every $N\ge128$ (all tables parity; K-04 Lemmas 2, A, P2, K-05 Corollary C (c),
+   Lemma P, all proved); on the Ta-1 reading (K-05 Lemma C, first display, derived)
+   $D(T_N)\ge3\log N-O(\log\log N)$. Per level, from the proved notes:
+   $D(\oplus_m^{\diamond k})\ge2k\log m$ (the same lemmas); $D(h^{\diamond k})\ge
+   k\log m$ for every $h$ depending on all variables (derived here from K-05 Lemma O1
+   (b) and Lemma O0 (a), both proved); $D(h\diamond g)\ge\max(D(h),D(g))$ for
+   non-constant $h,g$ (K-05 Lemma T, proved), so a gain $\omega(\log m)$ over $D(g)$
+   whenever $D(g)\le D(h)-\omega(\log m)$ (Lemma T$'$, proved, with K-05 Section 6); for
+   two independent random levels, gain 0 only (K-05, Section 7, derived; the case is
+   open in the sheets); the adversary measures sumPI and ADV certify at most $2\log m$
+   per level (K-05 Lemma A, derived, one definition without a source); for
+   $\mathrm{ADV}^\pm$ the same would need $Q_\epsilon(h)\le m$, which has no source in
+   the sheets (K-05, 8.2).
+   **For other functions, same model:** $(3-o(1))\log n$, "not improved except for the
+   lower-order terms", as de Rezende and others p. 3 and Meir p. 3 report it; Wu p. 3
+   gives the same state of the art (K-03b, row "dR p. 3; Me p. 3; Wu p. 3"; as the papers
    report). In print it is a formula-size bound, $L(A)=\Omega(n^3/((\log n)^{7/2}(\log\log
-   n)^3))$ for Andreev's function (Håstad Thm 8.1, p. 16) and
-   $\Omega(n^3/(\log^2n\log\log n))$ (Tal Thm 7.2, revision 1); the depth form is a
-   scout's remark (K-03a, 5.1).
-6. **Gap.** From $\Theta(\log N)$ (proved: $(1-o(1))\log N$; on the Ta-1 reading
-   $(3-o(1))\log N$) to $\omega(\log N)$; per level, from $O(\log m)$ to $\omega(\log m)$
-   for every number $k$ of levels.
+   n)^3))$ for Andreev's function on $2n$ inputs (Håstad Thm 8.1, p. 16) and
+   $\Omega(n^3/(\log^2n\log\log n))$ (Tal Thm 7.2, revision 1) (K-03a, 5.1). The depth
+   form, which K-03a 5.1 gives as a scout's remark, follows from K-05 Lemma D (proved):
+   $D(A)\ge\log L(A)\ge3\log n-O(\log\log n)$ (derived here, one line).
+6. **Gap.** From $\Theta(\log N)$ (proved: $(2-o(1))\log N$; on the Ta-1 reading
+   $(3-o(1))\log N$) to $\omega(\log N)$; per level, from $2\log m$ (proved, parity at
+   every level) to $\omega(\log m)$ for every number $k$ of levels.
 7. **What sets the threshold.** Composition. Fixing the tables of $T_{m,k}$ is a
    restriction to any iterated composition (K-04 Lemma 2, proved), and with
    $m\approx\log N$, $k\approx\log N/\log\log N$ (Lemma P2) a per-level gain $t(m)$
@@ -235,20 +241,27 @@ through this route.
    for one function at a time; for $H'(t)$ with $k$ distinct functions the witness
    needs gates for $k$ functions ($D_{\{h_i\},w}$, K-05 1.1); whether Corollary M
    extends to $H'$ is not recorded.
-9. **Natural proofs.** For a proved bound through the communication task of a function:
-   "none for a proved bound" (R-02, Section 6, row "Bounds through the communication
-   task"). On the KRW route (a conjectured route): Gavinsky, Meir, Weinstein, Wigderson
-   p. 115 and footnote 4, the argument "does not seem to fall into the framework of
-   'natural proofs'", it "seems" to violate largeness; Ignatiev, Mihajlin, Smal p. 2;
-   Mihajlin, Smal p. 38:2 (R-02, Section 6; as R-02 records them). R-02's items 6 and 7
-   are a search record, **open at the end**. Against $\mathsf{NC}^1$ in general:
-   Naor, Reingold p. 6, if generalized Diffie-Hellman holds against subexponential
-   adversaries, "there are no Natural Proofs for separating $TC^0$ from $P/poly$"
-   (R-02, Section 5). Derived here, one step: a property useful against
-   $\mathsf{NC}^1/\mathrm{poly}$ is useful against $\mathsf{TC}^0$ if
-   $\mathsf{TC}^0\subseteq\mathsf{NC}^1/\mathrm{poly}$; that inclusion is not recorded in
-   the permitted files (to be sourced).
-10. **Relativization.** Not stated in the sheets for this form.
+9. **Natural proofs.** For the target itself: Razborov, Rudich, conclusion (p. 22): the
+   paper calls "plausible" the conjecture that some $f\in\mathsf{NC}^1$ (or
+   $\mathsf{TC}^0$) makes $G_{n,s}(x)=f(s\#x)$ a pseudo-random function generator, and
+   says that a natural proof of $\mathsf P\ne\mathsf{NC}^1$ or $\mathsf P\ne\mathsf{TC}^0$
+   would break it; Impagliazzo, Naor argued that one "should exist in
+   $TC^0\subseteq NC^1$" (R-02, Section 4; the inclusion as printed, uniformity n.s.).
+   Naor, Reingold p. 6: if generalized Diffie-Hellman holds against subexponential
+   adversaries, "there are no Natural Proofs for separating $TC^0$ from $P/poly$" (R-02,
+   Section 5). For a proved bound through the communication task of a function, R-02's
+   row "Bounds through the communication task" records: "none for a proved bound",
+   after its searches; statements that cover proved formula bounds without naming the
+   method: Razborov, Rudich pp. 2, 6, 7 and Bogdanov p. 22:2 (scout's reading of their
+   scope); Edmonds, Impagliazzo, Rudich, Sgall p. 4, on their communication techniques
+   for depth: "It would be interesting to see if this is because our techniques are
+   'natural' ... such a property might be implicit in our proofs". On the KRW route (a
+   conjectured route): Gavinsky, Meir, Weinstein, Wigderson p. 115 and footnote 4, the
+   argument "does not seem to fall into the framework of 'natural proofs'", it "seems" to
+   violate largeness; Ignatiev, Mihajlin, Smal p. 2; Mihajlin, Smal p. 38:2 (R-02,
+   Section 6). R-02's items 6 and 7 are a search record, **open at the end**.
+10. **Relativization.** Not recorded: no permitted file states whether K-04 Theorem 4 or
+    the route relativizes (searched: "relativ" in the files of Section 0); to be sourced.
 11. **Analysis counterpart.** Waits for P-03.
 
 **Kind:** depth, per level of composition. **Amplification:** by composition.
@@ -286,7 +299,7 @@ scout's classing).
 
 | Entry | 5. Best proved, same problem and model | 6. Gap | 7. What sets it | 8. Local witness | 9. Natural proofs |
 | --- | --- | --- | --- | --- | --- |
-| M-07 A8 | not recorded: to be sourced (Cook, Mertz cm25, Sections 2 to 5 and 7, unread by M-07, Section 9; issue K-07) | no gap stated for this problem | Lemma 6.3: Conj. 6.1 implies $\mathrm{depth}(\mathrm{TreeEval}_{2,d,h})=\Omega(dh)$, input size $n=d^hk^d\log k$ (M-07, 2.4) | not recorded: to be sourced (M-06 Prop. 64 has no row for tree evaluation) | not recorded for this source; the KRW-route sentences of entry M-07 A9 concern the conjecture that Conj. 6.1 instantiates |
+| M-07 A8 | not recorded: to be sourced (Cook, Mertz cm25, Sections 2 to 5 and 7, unread by M-07, Section 9; issue K-07) | no gap stated for this problem | Lemma 6.3: Conj. 6.1 implies $\mathrm{depth}(\mathrm{TreeEval}_{2,d,h})=\Omega(dh)$, input size $n=d^hk^d\log k$ (M-07, 2.4) | not recorded: to be sourced (M-06 Prop. 64 has no row for tree evaluation) | not recorded for this source (R-02's KRW-route sentences, entry M-07 A9, concern the KRW conjecture; that they bear on Conj. 6.1 is my reading, not recorded) |
 | M-07 A9 | in the same (non-monotone) model: not recorded. In the monotone model (another model): KRW Thm 8.6, $m\mathsf{NC}^1\ne m\mathsf P$, depth $\Omega(\log n\log\log n)$ for $f^{(k)}$; Thm 7.2, $C(U^m_{k,n})\ge nk-2$ (K-02, Section 4) | no gap stated in the same model | the direct sum: hypotheses C, D (K-02, Section 2); Lemma 6.1, $R_{f_1\diamond\dots\diamond f_k}\le U_{k,n}$ (K-02, Section 4) | not recorded: to be sourced | on the KRW route, as R-02, Section 6 records: Gavinsky, Meir, Weinstein, Wigderson p. 115 and footnote 4, the argument "does not seem to fall into the framework of 'natural proofs'", it "seems" to violate largeness; Ignatiev, Mihajlin, Smal p. 2, "does not seem to break" natural proofs. R-02 items 6, 7: open at the end |
 | M-07 A10 | not recorded for $\mathit{IMUX}_{n,d}$. One level of a multiplexer, another problem: K-03b MS-1, $CC(KW_{f\diamond M_n})\ge\log L(f)+n-O(\log^*n)$ for $n\ge6\log m$ (Mihajlin, Smal Thm 9; "the proof rests on a cited bound", K-03b) | no gap stated for this problem | Conj. 2.8, per-step gain $\omega(\log n)$ (M-07 A10; K-04, Section 11) | not recorded: to be sourced | not recorded for this source |
 | M-07 A11 | for two levels, same model: $D(h\diamond g)\ge\max(D(h),D(g))$ for non-constant $h,g$ (K-05 Lemma T, proved); for two independent random levels the gain over $D(g)$ derived is 0 (K-05, Section 7, derived). For more levels: not recorded | for two levels: from $\max(D(g),D(f))$ (proved) to $\varepsilon D(g)+D(f)$ (hypothesis); for more levels no gap stated | the hypothesis on $g\diamond f$ (M-07 A11) | not recorded: to be sourced | Gavinsky, Meir, Weinstein, Wigderson p. 115 and footnote 4, as in entry M-07 A9 (R-02, Section 6) |
