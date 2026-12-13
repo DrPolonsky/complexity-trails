@@ -421,3 +421,296 @@ or $\mathsf{EXP}$ against $\mathsf{NC}^1$ (MMW19 Thm 1.4 bullet 2, Thm 1.7 bulle
 6; CJW20 Thms 1.3, 1.4; OPS21 Thm 1.1; Chen and others, frontiers B to E) are rows B9,
 B12 and B13 below. Lipton, Williams (size at depth $n^{1-\delta}$, conclusion
 $\mathsf P\not\subseteq\mathsf{NC}/\mathrm{poly}$, which contains the target) is row B8.
+
+## 3. The seed rows of `e2/BOARD.md` 6.1, corrected against the sheets
+
+Seed row 2 ($\mathsf{NC}^1$ against $\mathsf P$, $T_{m,k}$) is row A1; seed row 3
+($\mathsf{NC}^1$ against $\mathsf P$, unbounded fan-in) is row A3. The other five seed
+rows follow. Seed row 1 splits into two rows (B1, B2), since its two thresholds are in two
+models. Seed row 5 splits into one row per model (B9a to B9c). The corrections are listed
+in Section 5.
+
+### Row B1. $\mathsf{TC}^0$ (majority gates) against $\mathsf{NC}^1$: Allender, Koucký, Corollary 4.3 (1)
+
+1. **Separation.** $\mathsf{TC}^0\ne\mathsf{NC}^1$; the same with $\mathsf{ACC}^0$ or
+   $\mathsf{CC}^0$ in place of $\mathsf{TC}^0$. The paper says these are equivalences, by
+   completeness (J-a p. 21). Sourced (M-01, Section 2; version read J-a; the published
+   text compared in M-12, not audited, not used).
+2. **Problem.** W5-STCONN (the product of $5\times5$ Boolean matrices), BFE, or
+   $W_{S_5}$. BFE is the balanced formula value problem over $\{\wedge,\vee,\oplus\}$ with
+   constant leaves and labels in a fixed recursive order (J-a pp. 8 to 9); the paper does
+   not know linear-size strong downward self-reductions for general formula evaluation
+   (p. 9) (M-01, Section 3).
+3. **Model.** $\mathsf{TC}^0$ as defined on J-a p. 6: unbounded fan-in MAJ gates and
+   unary NOT gates, constant depth, polynomial size; size = wires (p. 5); depth: every
+   constant (the scout's reading of "requires": every circuit family of the class, of
+   any constant depth, one $\varepsilon$; supported by p. 3 and the abstract); non-uniform
+   (p. 6).
+4. **Threshold.** For some $\varepsilon>0$, the problem requires $\mathsf{TC}^0$ circuits
+   with $\Omega(n^{1+\varepsilon})$ wires, one $\varepsilon$ for all depths (Cor. 4.3 (1),
+   J-a p. 21; p. 3: "$\varepsilon$ does not depend on $d$").
+5. **Best proved, same model and measure.** As the paper reports (J-a p. 3; M-01,
+   Section 5): for PARITY, hence BFE by a linear-size reduction, depth-$d$
+   $\mathsf{TC}^0$ circuits need $n^{1+\varepsilon_d}$ wires, $\varepsilon_d=\Omega(1/(2.5)^d)$
+   (Impagliazzo, Paturi, Saks); the basis of that bound is n.s. at p. 3, uniformity n.s.
+   In its own text (M-02, Section 4; journal version): Corollary 4, p. 703: parity needs
+   $(n/11)^{1+1/(\nu_d-1)}$ edges in any threshold circuit (real weights, unbounded
+   fan-in) of depth $d\ge2$, $\nu_1=1$, $\nu_2=3$, $\nu_{i+2}=2\nu_{i+1}+\nu_i$,
+   $\nu_i\in\Theta((1+\sqrt2)^i)$; non-uniform. **Recorded doubt** (M-02): the constant
+   11 for unlayered circuits. Model note, derived here: majority gates are threshold
+   gates; that the edge bound carries to AK10's circuits with unary NOT gates counted as
+   wires is not recorded.
+6. **Gap.** An exponent $\varepsilon_d$ that tends to 0 with $d$ (as reported,
+   $\Omega(1/2.5^d)$) against one $\varepsilon$ for all depths.
+7. **What sets the threshold.** Self-reduction. Prop. 3.9 (J-a p. 17): for every
+   $0<\varepsilon<1$, $\mathrm{BFE}_n$ is downward self-reducible to
+   $\mathrm{BFE}_{n^\varepsilon}$ by a Dlogtime-uniform pure reduction of depth
+   $O(1/\varepsilon)$ and $O(n)$ wires (credited to Szegedy); W5-STCONN and $W_M$ likewise
+   (Props. 3.6, 3.4). Theorem 4.2 with $s(n)=n$ turns polynomial size into
+   $O(n^{1+\varepsilon'})$ wires at depth $O(1/\varepsilon')$ (M-01, Sections 2, 3).
+8. **Local witness.** Chen and others, Proposition 64 (by inspection, no proof; M-06
+   Table 2B): for each $\Pi$ and every $\beta>0$,
+   $\Pi_n\in[O(n^{1-\beta}),\,n^{\beta},\,O(1/\beta)]\text{–}\mathsf{TC}^0[O(n)]$: at most
+   $O(n^{1-\beta})$ oracle gates, fan-in at most $n^{\beta}$, at most $O(1/\beta)$ on a
+   path; size measure n.s. in Prop. 64 (p. 25:10 says wires for the parity form);
+   charge: Definition 11 states none (M-06, 6). AK10 itself counts the wires into oracle
+   gates and charges an oracle gate depth 1 (footnote 3, p. 10; M-01, Section 1); M-01
+   seed check N14 (a) confirms the oracle circuit for BFE and MAJ.
+9. **Natural proofs.** AK10, Section 8 (M-01, Section 4): a plausibility argument; "it is
+   at least plausible that a natural proof could form the basis for a proof that
+   $\mathsf{NC}^1\ne\mathsf{TC}^0$"; the Razborov, Rudich argument needs one property
+   useful against size $n^k$ for every $k$; the IPS bound and Håstad's cubic bound are
+   called natural ("These are natural proofs", p. 14:32; R-02, Section 6). Miles, Viola
+   p. 3: the setting of AK10 is one "where the Natural Proofs barrier does not apply";
+   their Candidate 3 ($\mathsf{TC}^0$, size $n^{1+\epsilon}$, depth $d(\epsilon)$,
+   conjectured exponential security) narrows the gap (R-02, Sections 5, 7). Fan, Li,
+   Yang p. 20: no black-box natural property against depth-$d$ $\mathsf{TC}^0$ with
+   $n^{1+O(\phi^{-d})}$ wires if $\mathsf{TC}^0$ PRFs exist; p. 18: with the assumptions
+   of Miles, Viola, natural proofs are ruled out for $\mathsf{TC}^0_d$ with $n^{1+O(1/d)}$
+   wires (R-02, Section 7).
+10. **Relativization.** Not stated in the sheets for this row. Chen and others call the
+    locality barrier "a circuit-complexity analog of Relativization" (pp. 25:8, 25:10;
+    M-06, 5), a general sentence.
+11. Waits for P-03.
+
+**Kind:** size at fixed depth, one exponent for all depths. **Amplification:** by
+self-reduction.
+
+### Row B2. $\mathsf{TC}^0$ (threshold gates) against $\mathsf{NC}^1$: Chen, Tell, Theorem 2 and Corollary 3
+
+1. **Separation.** $\mathsf{TC}^0\ne\mathsf{NC}^1$ (Cor. 3, p. 3), through uniform
+   $\mathsf{NC}^1\not\subseteq\mathsf{TC}^0$ (footnote 6) and Prop. 15 (P-uniform). Sourced
+   (M-02, 1A; version read: the ECCC report, read in full; the STOC text not opened).
+2. **Problem.** One fixed $\Pi\in\{\mathrm{BFE},W_{S_5},\text{W5-STCONN}\}$, each in
+   uniform $\mathsf{NC}^1$. **Recorded doubt** (M-02, 2): the encoding of BFE is not
+   stated consistently in the paper; a user of Corollary 27 must fix one.
+3. **Model.** $\mathsf{TC}^0$ of Definition 12: linear threshold gates
+   $\mathrm{sgn}(\langle x,w\rangle-\theta)$, real weights, unbounded fan-in; size =
+   wires; depth $d$ a constant; non-uniform.
+4. **Threshold.** Cor. 3: if for every $c>1$ there are infinitely many $d$ such that
+   depth-$d$ circuits for $\Pi$ need more than $n^{1+c^{-d}}$ wires, then
+   $\mathsf{TC}^0\ne\mathsf{NC}^1$ (quantifiers $\forall c>1\ \exists^\infty d$). Thm 2
+   (p. 3), for one target: $\forall d_0,k\ \exists c>1$: a bound $n^{1+c^{-d}}$ for
+   infinitely many $d$ gives no depth-$d_0$ circuits with $n^k$ wires; Corollaries 21, 27
+   show that $c<e^{1/(kd_0)}$ suffices (the scout's inference by contraposition, M-02
+   1A). Example in the paper: $c\approx1.18$ for cubic bounds at depth 2.
+5. **Best proved, same model and measure.** As the paper reports (p. 3):
+   $n^{1+\Omega(c^{-d})}$, $c=1+\sqrt2$, for the three functions, from parity by a
+   reduction with linear overhead (footnote 5, citing AK10 Sec. 1.2, not read). For
+   parity, in its source: IPS Cor. 4, as row B1, column 5, with the recorded doubt on the
+   constant 11. Upper bound for parity, as the paper reports: $n^{1+O(\phi^{-d})}$,
+   $\phi\ge(1+\sqrt5)/2$, uniform [PS94] (M-02, 3).
+6. **Gap.** The constant $c$: needed every $c>1$ (Cor. 3), or $c<e^{1/(kd_0)}$ for one
+   target (Thm 2); proved $c=1+\sqrt2\approx2.414$, with an $\Omega$ in the exponent. In
+   the paper's words the gap "boils down to the precise constant $c>1$" (M-02, 3).
+7. **What sets the threshold.** Self-reduction, along a minimum-depth tree: Thm 19,
+   Cor. 20, Thm 26 (depth about $k\ln(1/\varepsilon)$ for cost $O(n^{1+\varepsilon})$,
+   pp. 7 to 8; optimal under two simplifying assumptions, Appendix B, Prop. 52) (M-02,
+   1A).
+8. **Local witness.** As row B1: Proposition 64 lists Chen, Tell [14] with AK10 [3]
+   (M-06, Table 2B).
+9. **Natural proofs.** As row B1. Also, as Chen, Tell report: a candidate pseudo-random
+   function with $n^{1+O(1/d)}$ wires [MV15] (M-02, 3); Fan, Li, Yang Theorem 1.1: from a
+   depth-$d_0$ $\mathsf{TC}^0$ PRF, for $d\ge d_0+4$ a depth-$d$ $\mathsf{TC}^0$ PRF with
+   $n^{1+c\phi^{-d}}$ wires (R-02, Section 5).
+10. **Relativization.** Not stated in the sheets.
+11. Waits for P-03.
+
+**Kind:** size at fixed depth; the exponent decays as $c^{-d}$, the threshold is on the
+base $c$. **Amplification:** by self-reduction.
+
+### Row B8. $\mathsf{NC}$ against $\mathsf P$: Lipton, Williams, Theorem 1.1 and Corollary 3.2
+
+1. **Separation.** Printed: $\mathsf{NC}\ne\mathsf P$ (Cor. 3.2, p. 9; uniformity of
+   $\mathsf{NC}$ n.s.); p. 2: P separated "from polynomial-size, $n^{o(1)}$-depth
+   circuits". $\mathsf P\not\subseteq\mathsf{NC}/\mathrm{poly}$: the scout's derivation
+   (M-03, 7 (b)). It contains the target: $\mathsf{NC}^1\subseteq\mathsf{NC}$ (M-07, row
+   A4, the scout's). Sourced (M-03; version read: V2).
+2. **Problem.** CircEval: a circuit given as a list of tuples $(i,j_1,j_2,g)$ and an
+   input $x$; $n$ = instance size; the basis of the instances is not named (M-03, 1).
+3. **Model.** "Boolean circuits": basis and fan-in n.s.; size measure n.s.; depth
+   $n^{1-\delta'}$; non-uniform, with $\tilde O(n^\varepsilon)$ bits of non-uniformity in
+   the amplified circuits (M-03, 3).
+4. **Threshold.** Theorem 1.1 (p. 2; p. 9): equivalence of (1) $\exists k\ge1\ \exists
+   \delta>0$: CircEval $\in\mathrm{SIZEDEPTH}[n^k,n^{1-\delta}]$ and (2) $\forall
+   \varepsilon>0\ \exists\delta'>0$: CircEval $\in\mathrm{SIZEDEPTH}[n^{1+\varepsilon},
+   n^{1-\delta'}]$. Printed thresholds: Cor. 3.2 (p. 9; no proof printed): if for every
+   $\delta>0$ CircEval has no circuits of size $n^{1.1}$ and depth $n^{1-\delta}$, then
+   $\mathsf{NC}\ne\mathsf P$; p. 2: CircEval $\notin\mathrm{SIZEDEPTH}[n^{1.001},
+   n^{1-o(1)}]$ for circuits with $n^{.001}$-bit descriptions. The form with
+   $\varepsilon$ free (seed S-L) is not printed; it is the scout's derivation (M-03, 7
+   (a)).
+5. **Best proved, same problem and model.** The paper reports no lower bound for
+   CircEval against non-uniform SIZEDEPTH (M-03, 6). For other problems, circuits
+   without a depth bound (a larger class), as papers report: $\mathsf
+   P\not\subseteq\mathsf{Circuit}[cN]$ [26, 18] (OPS21 Table 1; M-04, OPS-1);
+   $(3+1/86-o(1))n$ for NP (even $\mathsf E^{\mathsf{NP}}$) functions [FGHK16] (CJW19;
+   M-05, J-1); $5n$ for De Morgan circuits and $(3+1/86)n$ for $B_2$-circuits (CJW20
+   footnote 4; M-05, 13.3).
+6. **Gap.** No gap stated for this problem.
+7. **What sets the threshold.** Self-reduction of a machine computation: the Size
+   Reduction Lemma 3.1 (p. 7) cuts the run of an oblivious two-tape machine deciding
+   CircEval into $t'/b$ time blocks, each computed by $O(b)$ copies of one circuit for
+   CircEval on instances of size $b\cdot\mathrm{poly}(\log b)$; size $O(t\log t\cdot
+   s(\tilde b))$, depth $O(\frac{t\log t}{b}d(\tilde b))$; with $b=n^{\varepsilon/k}$
+   (M-03, 2 to 4).
+8. **Local witness.** Proposition 64 (by inspection; M-06 Table 2B): for every
+   $\delta>0$, $\mathsf{CircEval}_n\in[n\cdot\mathrm{poly}(\log n),\,n^{\delta},\,
+   n^{1-\delta}]\text{–}\mathsf{Circuit}[n\cdot\mathrm{poly}(\log n)]$; depth of the
+   oracle circuit n.s.; $\mathsf{Circuit}[s]$ counts gates of fan-in 2 over AND, OR, NOT
+   (M-06, 2); charge: none in Definition 11.
+9. **Natural proofs.** Not stated in M-03. For circuits without a depth bound (R-02,
+   Section 7): Fan, Li, Yang p. 20: no black-box natural property against
+   $\mathrm{SIZE}[2n+o(n)]$ if PRFs exist; p. 3: with exponentially secure candidates
+   "natural proofs may not be able to prove even weaker lower bounds, say
+   $NP\not\subseteq SIZE[n\log^{10}n]$".
+10. **Relativization.** Not stated in the sheets.
+11. Waits for P-03.
+
+Other forms of the same paper recorded by the sheets: Corollary 1.3 (p. 3): either QBF is
+not solvable in time $n^{1+\varepsilon}$ for some $\varepsilon>0$, or
+$\mathsf P\not\subseteq\mathsf{NC}/\mathrm{poly}$ (M-03, 5; M-07, A15: the reading as an
+implication is the scout's); Theorem 1.2 (QBF time against CircEval size and depth,
+p. 3). **Kind:** size at nearly linear depth (a size and depth pair). **Amplification:**
+by self-reduction.
+
+### Row B9. $\mathsf{EXP}$ against polynomial-size formulas: Oliveira, Pich, Santhanam, Theorem 1.1 items 2, 5, 6 (seed row 5)
+
+Common cells (M-04, rows OPS-2, OPS-5, OPS-6; Sections 4 to 8; version read: ToC 2021).
+
+- 1. **Separation.** $\mathsf{EXP}\not\subseteq\mathsf{Formula}[\mathrm{poly}]$, "Formula"
+  meaning De Morgan ($U_2$) formulas (p. 4); p. 10 writes the consequence of item 2 as
+  $\mathsf{EXP}\not\subseteq\mathsf{NC}^1$; for items 5, 6 the step to $\mathsf{NC}^1$ is
+  the scout's (M-04, 9.2).
+- 2. **Problem.** Gap-MKtP$[2^{\beta n},2^{\beta n}+cn]$, $N$ the input length (an
+  arbitrary string), $n=\log N$; one universal $c\ge1$; hypothesis $\exists\varepsilon>0\
+  \forall$ small enough $\beta>0$ (M-04, 6).
+- 3. Uniformity: non-uniform (the scout's reading, M-04, 4). Depth: n.s. Size: leaves.
+- 7. **What sets the threshold.** Item 1 "is a restatement of [46, Theorem 3]" (OS18);
+  the other items follow because the argument "scales to weaker circuit classes" (p. 5;
+  M-04, 7). As Chen and others state it (Proposition 64, by inspection; M-06 Table 2B,
+  row [43]): for every $\beta>0$ and constructive $s\le2^{\beta n}$,
+  $\mathsf{Gap\text{-}MKtP}\in[N,\,\mathrm{poly}(s),\,1]\text{–}\mathsf{Formula\text{-}XOR}
+  [N\cdot\mathrm{poly}(s)]$: a reduction to short instances of another problem.
+  **Amplification:** by compression of a gap problem.
+- 8. **Local witness.** That circuit: $N$ oracle gates of fan-in $\mathrm{poly}(s)$,
+  adaptivity 1, in Formula-XOR of size $N\cdot\mathrm{poly}(s)$ (leaves, each leaf an XOR
+  of inputs; M-06, 2); charge: none in Definition 11.
+- 9. **Natural proofs.** OPS21 p. 3: magnification may bypass the barrier, since it uses
+  properties of MCSP and MKtP that random functions lack; p. 8: the avoidance "has been,
+  in fact, formalized" in [15] (= Chen and others), which shows some magnification
+  theorems non-naturalizable (as the paper reports; M-04, 8). Fan, Li, Yang (R-02,
+  Sections 6, 7): no black-box natural property against $n^{1+\varepsilon}$-size
+  $B_2$-formulas or $n^{2+\varepsilon}$-size $U_2$-formulas if $\mathsf{NC}^1$ PRFs exist
+  (p. 20); the Gap-MKtP magnification "cannot be perfectly captured by our black-box
+  natural proof barrier" (p. 23); the $n^{2-o(1)}$ probabilistic $U_2$ bound on which the
+  proved bounds rest is black-box natural, "so at least we can say that this part cannot
+  be improved" (p. 24). Chen and others, footnote 7: the lower bounds of frontiers
+  A3 to E3 and A4 to D4 "do naturalize" (M-06, 5).
+- 10. **Relativization.** OPS21: not mentioned (M-04, 8).
+- 11. Waits for P-03. **Kind:** size at unbounded depth (formula size).
+
+| | B9a: item 5 | B9b: item 6 | B9c: item 2 |
+| --- | --- | --- | --- |
+| 3. Model | $B_2$-formulas: all two-bit gates; leaves | De Morgan ($U_2$) formulas: fan-in-2 AND, OR, literals at the leaves; leaves | $U_2$-Formula-$\oplus$: $U_2$ formulas whose leaves are literals, constants or parities of any arity; leaves |
+| 4. Threshold | $\notin B_2\text{-}\mathsf{Formula}[N^{2+\varepsilon}]$ (Thm 1.1 item 5, p. 5) | $\notin U_2\text{-}\mathsf{Formula}[N^{3+\varepsilon}]$ (item 6, p. 5) | $\notin U_2\text{-}\mathsf{Formula}\text{-}\oplus[N^{1+\varepsilon}]$ (item 2, p. 5) |
+| 5. Best proved, same model and measure | for Gap-MKtP only in another regime: Thm 1.2 item 2 ($s_1=2^{(1-\delta)n}$, $s_2=2^{n-1}$): $\notin B_2\text{-}\mathsf{Formula}[N^{2-\varepsilon}]$. Explicit functions in $\mathsf P$: $N^{2-o(1)}$ [44] (Table 1, as the paper reports) | for Gap-MKtP only in other regimes: Thm 1.2 item 1: $N^{3-\varepsilon}$; Thm 1.3 ($s_1=Cn^2$, $s_2=2^{(\alpha/2)n-2}$): $N^{2-\alpha}$. Explicit in $\mathsf P$: $N^{3-o(1)}$ [20, 58, 17] (Table 1, as the paper reports) | for Gap-MKtP: n.s.; the paper calls $N^{1.01}$ "obvious" in quotation marks (p. 10). Inner product: $\notin U_2\text{-}\mathsf{Formula}\text{-}\oplus[N^{1.99}]$, Tal [59] (p. 10, as the paper reports): another problem |
+| 6. Gap | for explicit functions in $\mathsf P$: exponent $2-o(1)$ against $2+\varepsilon$; for Gap-MKtP in the regime of the threshold: not stated | as CJW20 reports, before CJW20 "the 'gap' between the magnification threshold and known lower bounds was $n^{3+\varepsilon}$ versus $n^{2-\varepsilon}$" (M-05, 13.3) | no gap stated for Gap-MKtP |
+
+### Row B11. $\mathsf{NP}$ against $\mathsf P/\mathrm{poly}$: Gap-MCSP, Oliveira, Pich, Santhanam, Theorem 1.4 (seed row 6)
+
+1. **Separation.** $\mathsf{NP}\not\subseteq\mathsf{Circuit}[\mathrm{poly}]$ (Thm 1.4,
+   p. 6); "$\mathsf P/\mathrm{poly}=\mathsf{Circuit}[\mathrm{poly}]$" is stated in the CCC
+   version, not the ToC; the step is the scout's (M-04, 9.2).
+2. **Problem.** Gap-MCSP$[2^{\beta n}/cn,2^{\beta n}]$, input a truth table of length
+   $N=2^n$; universal $c\ge1$ ($c=10$ in the proof); $\exists\varepsilon>0\ \forall$ small
+   enough $\beta$ (M-04, 4, 6).
+3. **Model.** $\mathsf{Circuit}$: fan-in two, any fixed basis ("our results hold for
+   every fixed choice of basis"); size = gates; unbounded depth; non-uniform (the scout's
+   reading, M-04, 4).
+4. **Threshold.** $\notin\mathsf{Circuit}[N^{1+\varepsilon}]$ (Thm 1.4, p. 6).
+5. **Best proved, same model and measure.** For Gap-MCSP against circuits: n.s. (M-04,
+   9.2). For explicit functions in $\mathsf P$: $\mathsf P\not\subseteq\mathsf{Circuit}[cN]$
+   [26, 18] (Table 1, as the paper reports). CJW20, in its own voice, without proof: "it
+   is not hard to establish an $\Omega(n)$-size lower bound for MCSP$[n^{o(1)}]$" (p. 1337;
+   M-05, 13.3). For Gap-MCSP against $U_2$-formulas (another model): $N^{2-\alpha}$ for
+   $s_1=n^d$, $s_2=2^{(\alpha/2-o(1))n}$ (Thm 1.5, p. 7).
+6. **Gap.** From linear (explicit functions in $\mathsf P$; MCSP$[n^{o(1)}]$ by CJW20's
+   sentence) to $N^{1+\varepsilon}$; CJW20 p. 1337: "an $n^{1+\varepsilon}$-size lower
+   bound on MCSP seems *far*, relatively speaking" (M-05, 13.3).
+7. **What sets the threshold.** As Chen and others state it (Prop. 64, by inspection;
+   M-06 Table 2B, row [43]): for every constructive $s\le2^n/\mathrm{poly}(n)$,
+   $\mathsf{Gap\text{-}MCSP}\in[N\cdot\mathrm{poly}(s),\,\mathrm{poly}(s),\,
+   \mathrm{poly}(s)]\text{–}\mathsf{Circuit}[N\cdot\mathrm{poly}(s)]$. The proof of Thm 1.4
+   goes through circuits for Succinct-MCSP and Lemma 4.1 (M-04, 6). **Amplification:** by
+   compression of a gap problem.
+8. **Local witness.** That circuit: $N\cdot\mathrm{poly}(s)$ oracle gates of fan-in
+   $\mathrm{poly}(s)$, adaptivity $\mathrm{poly}(s)$, gates counted; charge: none in
+   Definition 11 (M-06).
+9. **Natural proofs.** As row B9, column 9, for OPS21.
+10. **Relativization.** Not mentioned in OPS21 (M-04, 8).
+11. Waits for P-03.
+
+**Kind:** size at unbounded depth (circuit size, gates).
+
+### Row B18. $\mathsf L$ against $\mathsf P$: tree evaluation (seed row 7)
+
+1. **Separation.** Cook, McKenzie, Wehr, Braverman, Santhanam (journal-layout author
+   copy; M-07, 2.3): Corollary 3.3 gives $BT_d(h,k)\notin\mathsf L$, hence
+   $\mathsf L\ne\mathsf{LogCFL}$ (Fact 1); p. A:41: proving the Thrifty Hypothesis for the
+   deterministic case "would separate L from P".
+2. **Problem.** $FT_d(h,k)$, $BT_d(h,k)$: a balanced $d$-ary tree of height $h$, each
+   inner node a function $[k]^d\to[k]$ as a table, leaves in $[k]$; input length
+   $\Theta(d^hk^d\log k)$; $BT_d(h,k)\in\mathsf{LogDCFL}$ (Thm 3.1).
+3. **Model.** Deterministic (nondeterministic) $k$-way branching programs; basis not
+   applicable; size measure: states; length n.s.; non-uniform for the programs ("all of
+   our lower bounds are nonuniform", p. A:3); the conclusion concerns uniform
+   $\mathsf L$.
+4. **Threshold.** Fix $d\ge2$ and any unbounded $r(h)$: if
+   $\#\mathrm{detFstates}^h_d(k)\in\Omega(k^{r(h)})$, then $BT_d(h,k)\notin\mathsf L$
+   (Cor. 3.3, p. A:12).
+5. **Best proved, same model and measure** (p. A:5, citing its Corollary 5.2; text
+   layer): for $h=3$, $\Theta(k^{2d-1}/\log k)$ states for deterministic BPs for
+   $BT^3_d(k)$, $\Theta(k^{2d-1})$ for $FT^3_d(k)$, $\Theta(k^{(3/2)d-1/2})$ for
+   nondeterministic BPs; upper bounds $O(k^p)$ from black pebbling with $p=\Theta(h)$
+   pebbles.
+6. **Gap.** From exponents fixed in $h$ (proved for $h=3$) to an exponent of $k$ that
+   grows without bound in $h$.
+7. **What sets the threshold.** Not an amplification: Theorem 3.2 turns membership in
+   $\mathsf L$ into a state bound $f_d(h)k^{c_d}$; the threshold is its negation
+   (M-07, 2.3).
+8. **Local witness.** None found in the sheets.
+9. **Natural proofs.** Not stated in the sheets.
+10. **Relativization.** Not stated in the sheets.
+11. Waits for P-03.
+
+**What the seed row says and the sheets do not hold.** The "conjectured bound
+$\Omega(\log^2n)$ that failed" and the "upper bound $O(\log n\log\log n)$": the sheets
+record only the title of Cook, Mertz as Crossref holds it, "Tree Evaluation Is in Space
+$O(\log n\cdot\log\log n)$" (M-07, 0.3), and Theorem 6.4 ($\mathrm{TreeEval}_{k,d,h}\in
+\mathsf L$ if $d\ge(\log k)^{\Omega(1)}$, p. 19; M-07, 2.4). The space bound as a
+statement, and the conjecture it refutes: not recorded, to be sourced (issue K-07). The
+depth form of tree evaluation under KRW (Cook, Mertz, Thm 6.5) is row A2, A8.
+
+**Kind:** another measure (branching-program states as a function of the height).
+**Amplification:** none.
