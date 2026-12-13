@@ -373,7 +373,8 @@ and row 1 carries the same bound as its explicit form.
   row 11 (depth-$k$ $\mathsf{AC}^0$, exponential size). Which reading the charter means
   is not settled here. Formula bounds (rows 4a, 5, 6) and the branching-program bound (row
   4b) are not circuit-size bounds; formulas enter through the second clause. Row 2c is for
-  RAMs; rows 8a, 8b are reductions; row 3 is linear; row 7 bounds depth, not size.
+  RAMs; rows 8a, 8b are reductions; row 3 is linear; row 7 bounds depth, not size; row 9
+is to be sourced.
 - *Rows above cubic size for De Morgan formulas.* None: row 6 is cubic up to
   polylogarithmic factors, rows 4a and 5 are quadratic.
 - *For each such row, a test it fails, by its cells.* Row 2a relativizes (MW17, as M-07
