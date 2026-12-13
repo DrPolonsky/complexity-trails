@@ -1,0 +1,102 @@
+A. Law of M_k (independent geometric r, MMAX = 192).  c* = 4.4035.
+  p=1/2
+    k= 1 mean/k=2.0000 q10/k=1.000 median/k=1.000 q90/k=4.000 P[M<=4k]=0.937500 P[M<=floor(c* k)]=0.937500 P[good: M<=5k]=0.96875000 union-bound 2^(k-1)P[Bin(5k,1/2)<=k-1]=0.0312 (1-P[good] <= union bound: True) tail>MMAX=1.6e-58
+    k= 2 mean/k=2.3333 q10/k=1.000 median/k=2.000 q90/k=4.000 P[M<=4k]=0.941376 P[M<=floor(c* k)]=0.941376 P[good: M<=5k]=0.98144341 union-bound 2^(k-1)P[Bin(5k,1/2)<=k-1]=0.0215 (1-P[good] <= union bound: True) tail>MMAX=6.1e-56
+    k= 3 mean/k=2.6045 q10/k=1.667 median/k=2.333 q90/k=3.667 P[M<=4k]=0.944211 P[M<=floor(c* k)]=0.966506 P[good: M<=5k]=0.98845626 union-bound 2^(k-1)P[Bin(5k,1/2)<=k-1]=0.0148 (1-P[good] <= union bound: True) tail>MMAX=1.2e-53
+    k= 4 mean/k=2.8113 q10/k=2.000 median/k=2.750 q90/k=3.750 P[M<=4k]=0.945484 P[M<=floor(c* k)]=0.966107 P[good: M<=5k]=0.99253102 union-bound 2^(k-1)P[Bin(5k,1/2)<=k-1]=0.0103 (1-P[good] <= union bound: True) tail>MMAX=1.5e-51
+    k= 5 mean/k=2.9734 q10/k=2.200 median/k=2.800 q90/k=3.800 P[M<=4k]=0.945578 P[M<=floor(c* k)]=0.978274 P[good: M<=5k]=0.99503055 union-bound 2^(k-1)P[Bin(5k,1/2)<=k-1]=0.00728 (1-P[good] <= union bound: True) tail>MMAX=1.4e-49
+    k= 6 mean/k=3.1037 q10/k=2.500 median/k=3.000 q90/k=3.833 P[M<=4k]=0.944768 P[M<=floor(c* k)]=0.977144 P[good: M<=5k]=0.99662554 union-bound 2^(k-1)P[Bin(5k,1/2)<=k-1]=0.0052 (1-P[good] <= union bound: True) tail>MMAX=1.0e-47
+    k= 7 mean/k=3.2108 q10/k=2.571 median/k=3.143 q90/k=3.857 P[M<=4k]=0.943220 P[M<=floor(c* k)]=0.975829 P[good: M<=5k]=0.99767304 union-bound 2^(k-1)P[Bin(5k,1/2)<=k-1]=0.00374 (1-P[good] <= union bound: True) tail>MMAX=6.4e-46
+    k= 8 mean/k=3.3004 q10/k=2.750 median/k=3.250 q90/k=3.875 P[M<=4k]=0.941028 P[M<=floor(c* k)]=0.983373 P[good: M<=5k]=0.99837600 union-bound 2^(k-1)P[Bin(5k,1/2)<=k-1]=0.00271 (1-P[good] <= union bound: True) tail>MMAX=3.4e-44
+    k= 9 mean/k=3.3764 q10/k=2.889 median/k=3.333 q90/k=3.889 P[M<=4k]=0.938245 P[M<=floor(c* k)]=0.982060 P[good: M<=5k]=0.99885567 union-bound 2^(k-1)P[Bin(5k,1/2)<=k-1]=0.00197 (1-P[good] <= union bound: True) tail>MMAX=1.6e-42
+    k=10 mean/k=3.4419 q10/k=3.000 median/k=3.400 q90/k=3.900 P[M<=4k]=0.934894 P[M<=floor(c* k)]=0.987339 P[good: M<=5k]=0.99918732 union-bound 2^(k-1)P[Bin(5k,1/2)<=k-1]=0.00144 (1-P[good] <= union bound: True) tail>MMAX=6.4e-41
+    k=11 mean/k=3.4988 q10/k=3.091 median/k=3.455 q90/k=3.909 P[M<=4k]=0.930979 P[M<=floor(c* k)]=0.986155 P[good: M<=5k]=0.99941908 union-bound 2^(k-1)P[Bin(5k,1/2)<=k-1]=0.00105 (1-P[good] <= union bound: True) tail>MMAX=2.3e-39
+    k=12 mean/k=3.5487 q10/k=3.167 median/k=3.500 q90/k=4.000 P[M<=4k]=0.926492 P[M<=floor(c* k)]=0.984835 P[good: M<=5k]=0.99958246 union-bound 2^(k-1)P[Bin(5k,1/2)<=k-1]=0.000774 (1-P[good] <= union bound: True) tail>MMAX=7.7e-38
+    k=13 mean/k=3.5930 q10/k=3.231 median/k=3.538 q90/k=4.000 P[M<=4k]=0.921411 P[M<=floor(c* k)]=0.989023 P[good: M<=5k]=0.99969848 union-bound 2^(k-1)P[Bin(5k,1/2)<=k-1]=0.000571 (1-P[good] <= union bound: True) tail>MMAX=2.3e-36
+    k=14 mean/k=3.6325 q10/k=3.286 median/k=3.571 q90/k=4.000 P[M<=4k]=0.915711 P[M<=floor(c* k)]=0.987868 P[good: M<=5k]=0.99978138 union-bound 2^(k-1)P[Bin(5k,1/2)<=k-1]=0.000421 (1-P[good] <= union bound: True) tail>MMAX=6.3e-35
+    k=15 mean/k=3.6680 q10/k=3.333 median/k=3.667 q90/k=4.000 P[M<=4k]=0.909355 P[M<=floor(c* k)]=0.991124 P[good: M<=5k]=0.99984093 union-bound 2^(k-1)P[Bin(5k,1/2)<=k-1]=0.000312 (1-P[good] <= union bound: True) tail>MMAX=1.6e-33
+    k=16 mean/k=3.7001 q10/k=3.438 median/k=3.688 q90/k=4.000 P[M<=4k]=0.902305 P[M<=floor(c* k)]=0.990122 P[good: M<=5k]=0.99988390 union-bound 2^(k-1)P[Bin(5k,1/2)<=k-1]=0.000231 (1-P[good] <= union bound: True) tail>MMAX=3.8e-32
+  p=n/(2(n-1)), n=16
+    k= 1 mean/k=1.8750 q10/k=1.000 median/k=1.000 q90/k=4.000 P[M<=4k]=0.952573 P[M<=floor(c* k)]=0.952573 P[good: M<=5k]=0.97786733 union-bound 2^(k-1)P[Bin(5k,1/2)<=k-1]=0.0312 (1-P[good] <= union bound: True) tail>MMAX=4.0e-60
+    k= 2 mean/k=2.1733 q10/k=1.000 median/k=2.000 q90/k=3.500 P[M<=4k]=0.961429 P[M<=floor(c* k)]=0.961429 P[good: M<=5k]=0.98936263 union-bound 2^(k-1)P[Bin(5k,1/2)<=k-1]=0.0215 (1-P[good] <= union bound: True) tail>MMAX=1.4e-59
+    k= 3 mean/k=2.4204 q10/k=1.667 median/k=2.333 q90/k=3.333 P[M<=4k]=0.967865 P[M<=floor(c* k)]=0.982017 P[good: M<=5k]=0.99461175 union-bound 2^(k-1)P[Bin(5k,1/2)<=k-1]=0.0148 (1-P[good] <= union bound: True) tail>MMAX=5.3e-59
+    k= 4 mean/k=2.6089 q10/k=1.750 median/k=2.500 q90/k=3.500 P[M<=4k]=0.972378 P[M<=floor(c* k)]=0.984023 P[good: M<=5k]=0.99715651 union-bound 2^(k-1)P[Bin(5k,1/2)<=k-1]=0.0103 (1-P[good] <= union bound: True) tail>MMAX=3.9e-57
+    k= 5 mean/k=2.7566 q10/k=2.000 median/k=2.600 q90/k=3.600 P[M<=4k]=0.975672 P[M<=floor(c* k)]=0.991621 P[good: M<=5k]=0.99845636 union-bound 2^(k-1)P[Bin(5k,1/2)<=k-1]=0.00728 (1-P[good] <= union bound: True) tail>MMAX=4.2e-55
+    k= 6 mean/k=2.8753 q10/k=2.333 median/k=2.833 q90/k=3.500 P[M<=4k]=0.978171 P[M<=floor(c* k)]=0.992238 P[good: M<=5k]=0.99914487 union-bound 2^(k-1)P[Bin(5k,1/2)<=k-1]=0.0052 (1-P[good] <= union bound: True) tail>MMAX=3.6e-53
+    k= 7 mean/k=2.9727 q10/k=2.429 median/k=2.857 q90/k=3.571 P[M<=4k]=0.980126 P[M<=floor(c* k)]=0.992761 P[good: M<=5k]=0.99951908 union-bound 2^(k-1)P[Bin(5k,1/2)<=k-1]=0.00374 (1-P[good] <= union bound: True) tail>MMAX=2.5e-51
+    k= 8 mean/k=3.0543 q10/k=2.625 median/k=3.000 q90/k=3.625 P[M<=4k]=0.981693 P[M<=floor(c* k)]=0.995931 P[good: M<=5k]=0.99972637 union-bound 2^(k-1)P[Bin(5k,1/2)<=k-1]=0.00271 (1-P[good] <= union bound: True) tail>MMAX=1.5e-49
+    k= 9 mean/k=3.1235 q10/k=2.667 median/k=3.111 q90/k=3.667 P[M<=4k]=0.982976 P[M<=floor(c* k)]=0.996126 P[good: M<=5k]=0.99984287 union-bound 2^(k-1)P[Bin(5k,1/2)<=k-1]=0.00197 (1-P[good] <= union bound: True) tail>MMAX=8.1e-48
+    k=10 mean/k=3.1830 q10/k=2.800 median/k=3.100 q90/k=3.600 P[M<=4k]=0.984043 P[M<=floor(c* k)]=0.997770 P[good: M<=5k]=0.99990910 union-bound 2^(k-1)P[Bin(5k,1/2)<=k-1]=0.00144 (1-P[good] <= union bound: True) tail>MMAX=3.8e-46
+    k=11 mean/k=3.2348 q10/k=2.909 median/k=3.182 q90/k=3.636 P[M<=4k]=0.984942 P[M<=floor(c* k)]=0.997848 P[good: M<=5k]=0.99994709 union-bound 2^(k-1)P[Bin(5k,1/2)<=k-1]=0.00105 (1-P[good] <= union bound: True) tail>MMAX=1.6e-44
+    k=12 mean/k=3.2803 q10/k=2.917 median/k=3.250 q90/k=3.667 P[M<=4k]=0.985709 P[M<=floor(c* k)]=0.997917 P[good: M<=5k]=0.99996904 union-bound 2^(k-1)P[Bin(5k,1/2)<=k-1]=0.000774 (1-P[good] <= union bound: True) tail>MMAX=5.9e-43
+    k=13 mean/k=3.3205 q10/k=3.000 median/k=3.308 q90/k=3.692 P[M<=4k]=0.986369 P[M<=floor(c* k)]=0.998773 P[good: M<=5k]=0.99998181 union-bound 2^(k-1)P[Bin(5k,1/2)<=k-1]=0.000571 (1-P[good] <= union bound: True) tail>MMAX=2.0e-41
+    k=14 mean/k=3.3565 q10/k=3.071 median/k=3.357 q90/k=3.714 P[M<=4k]=0.986943 P[M<=floor(c* k)]=0.998802 P[good: M<=5k]=0.99998927 union-bound 2^(k-1)P[Bin(5k,1/2)<=k-1]=0.000421 (1-P[good] <= union bound: True) tail>MMAX=6.4e-40
+    k=15 mean/k=3.3888 q10/k=3.133 median/k=3.333 q90/k=3.733 P[M<=4k]=0.987444 P[M<=floor(c* k)]=0.999288 P[good: M<=5k]=0.99999365 union-bound 2^(k-1)P[Bin(5k,1/2)<=k-1]=0.000312 (1-P[good] <= union bound: True) tail>MMAX=1.8e-38
+    k=16 mean/k=3.4180 q10/k=3.125 median/k=3.375 q90/k=3.688 P[M<=4k]=0.987884 P[M<=floor(c* k)]=0.999300 P[good: M<=5k]=0.99999623 union-bound 2^(k-1)P[Bin(5k,1/2)<=k-1]=0.000231 (1-P[good] <= union bound: True) tail>MMAX=5.0e-37
+B. Samples with actual colourings, n = 16.  Columns: mean/k, min/k, max/k, share good, and the law of A (p = n/(2(n-1))) for comparison.
+    k= 1 linear  fixed W  samples=1000 mean/k=1.9320 min/k=1.000 max/k=12.000 good=0.9800   law: mean/k=1.8750 P[good]=0.9779  0 s
+    k= 1 linear  random W samples=1000 mean/k=1.9170 min/k=1.000 max/k=10.000 good=0.9740   law: mean/k=1.8750 P[good]=0.9779  0 s
+    k= 1 uniform fixed W  samples=1000 mean/k=1.9500 min/k=1.000 max/k=8.000 good=0.9770   law: mean/k=1.8750 P[good]=0.9779  0 s
+    k= 1 uniform random W samples=1000 mean/k=1.9930 min/k=1.000 max/k=10.000 good=0.9720   law: mean/k=1.8750 P[good]=0.9779  0 s
+    k= 2 linear  fixed W  samples=1000 mean/k=2.2380 min/k=1.000 max/k=7.000 good=0.9880   law: mean/k=2.1733 P[good]=0.9894  0 s
+    k= 2 linear  random W samples=1000 mean/k=2.1685 min/k=1.000 max/k=7.500 good=0.9880   law: mean/k=2.1733 P[good]=0.9894  0 s
+    k= 2 uniform fixed W  samples=1000 mean/k=2.1645 min/k=1.000 max/k=7.500 good=0.9810   law: mean/k=2.1733 P[good]=0.9894  0 s
+    k= 2 uniform random W samples=1000 mean/k=2.1965 min/k=1.000 max/k=6.500 good=0.9920   law: mean/k=2.1733 P[good]=0.9894  0 s
+    k= 3 linear  fixed W  samples=1000 mean/k=2.3990 min/k=1.000 max/k=6.333 good=0.9960   law: mean/k=2.4204 P[good]=0.9946  0 s
+    k= 3 linear  random W samples=1000 mean/k=2.4110 min/k=1.000 max/k=7.000 good=0.9960   law: mean/k=2.4204 P[good]=0.9946  0 s
+    k= 3 uniform fixed W  samples=1000 mean/k=2.3893 min/k=1.000 max/k=6.333 good=0.9960   law: mean/k=2.4204 P[good]=0.9946  0 s
+    k= 3 uniform random W samples=1000 mean/k=2.4083 min/k=1.000 max/k=6.333 good=0.9960   law: mean/k=2.4204 P[good]=0.9946  0 s
+    k= 4 linear  fixed W  samples=1000 mean/k=2.5775 min/k=1.250 max/k=6.250 good=0.9970   law: mean/k=2.6089 P[good]=0.9972  0 s
+    k= 4 linear  random W samples=1000 mean/k=2.6110 min/k=1.250 max/k=5.500 good=0.9990   law: mean/k=2.6089 P[good]=0.9972  0 s
+    k= 4 uniform fixed W  samples=1000 mean/k=2.6033 min/k=1.250 max/k=5.500 good=0.9980   law: mean/k=2.6089 P[good]=0.9972  0 s
+    k= 4 uniform random W samples=1000 mean/k=2.5947 min/k=1.250 max/k=6.000 good=0.9930   law: mean/k=2.6089 P[good]=0.9972  0 s
+    k= 5 linear  fixed W  samples=1000 mean/k=2.7268 min/k=1.400 max/k=5.400 good=0.9980   law: mean/k=2.7566 P[good]=0.9985  0 s
+    k= 5 linear  random W samples=1000 mean/k=2.7690 min/k=1.600 max/k=5.400 good=0.9980   law: mean/k=2.7566 P[good]=0.9985  0 s
+    k= 5 uniform fixed W  samples=1000 mean/k=2.7928 min/k=1.600 max/k=5.600 good=0.9950   law: mean/k=2.7566 P[good]=0.9985  0 s
+    k= 5 uniform random W samples=1000 mean/k=2.7188 min/k=1.400 max/k=5.800 good=0.9980   law: mean/k=2.7566 P[good]=0.9985  1 s
+    k= 6 linear  fixed W  samples=1000 mean/k=2.8928 min/k=1.500 max/k=5.167 good=0.9990   law: mean/k=2.8753 P[good]=0.9991  1 s
+    k= 6 linear  random W samples=1000 mean/k=2.8713 min/k=1.667 max/k=5.000 good=1.0000   law: mean/k=2.8753 P[good]=0.9991  1 s
+    k= 6 uniform fixed W  samples=1000 mean/k=2.8522 min/k=1.833 max/k=4.500 good=1.0000   law: mean/k=2.8753 P[good]=0.9991  1 s
+    k= 6 uniform random W samples=1000 mean/k=2.8768 min/k=1.667 max/k=5.167 good=0.9990   law: mean/k=2.8753 P[good]=0.9991  1 s
+    k= 7 linear  fixed W  samples=1000 mean/k=2.9970 min/k=2.000 max/k=5.000 good=1.0000   law: mean/k=2.9727 P[good]=0.9995  1 s
+    k= 7 linear  random W samples=1000 mean/k=2.9646 min/k=1.857 max/k=4.714 good=1.0000   law: mean/k=2.9727 P[good]=0.9995  1 s
+    k= 7 uniform fixed W  samples=1000 mean/k=2.9480 min/k=1.857 max/k=5.286 good=0.9990   law: mean/k=2.9727 P[good]=0.9995  1 s
+    k= 7 uniform random W samples=1000 mean/k=2.9774 min/k=2.000 max/k=4.714 good=1.0000   law: mean/k=2.9727 P[good]=0.9995  2 s
+    k= 8 linear  fixed W  samples=1000 mean/k=3.0311 min/k=2.000 max/k=4.625 good=1.0000   law: mean/k=3.0543 P[good]=0.9997  2 s
+    k= 8 linear  random W samples=1000 mean/k=3.0460 min/k=2.125 max/k=4.625 good=1.0000   law: mean/k=3.0543 P[good]=0.9997  2 s
+    k= 8 uniform fixed W  samples=1000 mean/k=3.0518 min/k=2.125 max/k=4.750 good=1.0000   law: mean/k=3.0543 P[good]=0.9997  3 s
+    k= 8 uniform random W samples=1000 mean/k=3.0649 min/k=2.250 max/k=4.750 good=1.0000   law: mean/k=3.0543 P[good]=0.9997  3 s
+    k= 9 linear  fixed W  samples= 200 mean/k=3.0733 min/k=2.444 max/k=4.111 good=1.0000   law: mean/k=3.1235 P[good]=0.9998  3 s
+    k= 9 linear  random W samples= 200 mean/k=3.1306 min/k=2.222 max/k=4.556 good=1.0000   law: mean/k=3.1235 P[good]=0.9998  4 s
+    k= 9 uniform fixed W  samples= 200 mean/k=3.1422 min/k=2.333 max/k=4.556 good=1.0000   law: mean/k=3.1235 P[good]=0.9998  4 s
+    k= 9 uniform random W samples= 200 mean/k=3.1011 min/k=2.444 max/k=4.000 good=1.0000   law: mean/k=3.1235 P[good]=0.9998  4 s
+    k=10 linear  fixed W  samples= 200 mean/k=3.1610 min/k=2.300 max/k=4.200 good=1.0000   law: mean/k=3.1830 P[good]=0.9999  4 s
+    k=10 linear  random W samples= 200 mean/k=3.1615 min/k=2.600 max/k=4.700 good=1.0000   law: mean/k=3.1830 P[good]=0.9999  4 s
+    k=10 uniform fixed W  samples= 200 mean/k=3.1910 min/k=2.600 max/k=4.800 good=1.0000   law: mean/k=3.1830 P[good]=0.9999  5 s
+    k=10 uniform random W samples= 200 mean/k=3.1885 min/k=2.600 max/k=4.200 good=1.0000   law: mean/k=3.1830 P[good]=0.9999  5 s
+    k=11 linear  fixed W  samples= 200 mean/k=3.2132 min/k=2.545 max/k=4.455 good=1.0000   law: mean/k=3.2348 P[good]=0.9999  6 s
+    k=11 linear  random W samples= 200 mean/k=3.2255 min/k=2.636 max/k=4.545 good=1.0000   law: mean/k=3.2348 P[good]=0.9999  6 s
+    k=11 uniform fixed W  samples= 200 mean/k=3.2527 min/k=2.636 max/k=4.455 good=1.0000   law: mean/k=3.2348 P[good]=0.9999  7 s
+    k=11 uniform random W samples= 200 mean/k=3.2495 min/k=2.636 max/k=4.545 good=1.0000   law: mean/k=3.2348 P[good]=0.9999  8 s
+    k=12 linear  fixed W  samples= 200 mean/k=3.3017 min/k=2.583 max/k=4.833 good=1.0000   law: mean/k=3.2803 P[good]=1.0000  8 s
+    k=12 linear  random W samples= 200 mean/k=3.3108 min/k=2.750 max/k=4.333 good=1.0000   law: mean/k=3.2803 P[good]=1.0000  9 s
+    k=12 uniform fixed W  samples= 200 mean/k=3.2704 min/k=2.583 max/k=4.417 good=1.0000   law: mean/k=3.2803 P[good]=1.0000  11 s
+    k=12 uniform random W samples= 200 mean/k=3.2521 min/k=2.667 max/k=4.167 good=1.0000   law: mean/k=3.2803 P[good]=1.0000  13 s
+    k=13 linear  fixed W  samples=  40 mean/k=3.3596 min/k=2.923 max/k=4.154 good=1.0000   law: mean/k=3.3205 P[good]=1.0000  14 s
+    k=13 linear  random W samples=  40 mean/k=3.3231 min/k=2.769 max/k=3.846 good=1.0000   law: mean/k=3.3205 P[good]=1.0000  14 s
+    k=13 uniform fixed W  samples=  40 mean/k=3.3327 min/k=2.846 max/k=4.538 good=1.0000   law: mean/k=3.3205 P[good]=1.0000  15 s
+    k=13 uniform random W samples=  40 mean/k=3.2596 min/k=2.846 max/k=3.692 good=1.0000   law: mean/k=3.3205 P[good]=1.0000  16 s
+    k=14 linear  fixed W  samples=  40 mean/k=3.3875 min/k=2.857 max/k=4.071 good=1.0000   law: mean/k=3.3565 P[good]=1.0000  16 s
+    k=14 linear  random W samples=  40 mean/k=3.4089 min/k=3.000 max/k=4.143 good=1.0000   law: mean/k=3.3565 P[good]=1.0000  16 s
+    k=14 uniform fixed W  samples=  40 mean/k=3.3357 min/k=2.857 max/k=3.786 good=1.0000   law: mean/k=3.3565 P[good]=1.0000  18 s
+    k=14 uniform random W samples=  40 mean/k=3.3107 min/k=2.929 max/k=3.786 good=1.0000   law: mean/k=3.3565 P[good]=1.0000  20 s
+    k=15 linear  fixed W  samples=  40 mean/k=3.4600 min/k=2.933 max/k=4.067 good=1.0000   law: mean/k=3.3888 P[good]=1.0000  20 s
+    k=15 linear  random W samples=  40 mean/k=3.4183 min/k=2.867 max/k=3.933 good=1.0000   law: mean/k=3.3888 P[good]=1.0000  21 s
+    k=15 uniform fixed W  samples=  40 mean/k=3.4483 min/k=2.933 max/k=4.000 good=1.0000   law: mean/k=3.3888 P[good]=1.0000  25 s
+    k=15 uniform random W samples=  40 mean/k=3.3933 min/k=2.933 max/k=4.333 good=1.0000   law: mean/k=3.3888 P[good]=1.0000  29 s
+    k=16 linear  fixed W  samples=  40 mean/k=3.4516 min/k=3.000 max/k=4.250 good=1.0000   law: mean/k=3.4180 P[good]=1.0000  30 s
+    k=16 linear  random W samples=  40 mean/k=3.4688 min/k=3.125 max/k=3.938 good=1.0000   law: mean/k=3.4180 P[good]=1.0000  32 s
+    k=16 uniform fixed W  samples=  40 mean/k=3.4234 min/k=2.938 max/k=3.938 good=1.0000   law: mean/k=3.4180 P[good]=1.0000  39 s
+    k=16 uniform random W samples=  40 mean/k=3.4234 min/k=3.000 max/k=4.125 good=1.0000   law: mean/k=3.4180 P[good]=1.0000  47 s
+DONE. seconds: 46.5
+exit 0

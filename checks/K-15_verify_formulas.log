@@ -24,5 +24,11 @@ K-15_composed_formulas.txt: T2_3 prefix-code: target T2_3, N=3, depth 3, leaves 
 K-15_composed_formulas.txt: T2_3o3 composed: target T2_3o3, N=9, depth 6, leaves 25, monotone True, correct on all 2^9 inputs: True
 K-15_composed_formulas.txt: T2_4 prefix-code: target T2_4, N=4, depth 3, leaves 8, monotone True, correct on all 2^4 inputs: True
 K-15_composed_formulas.txt: T2_4o4 composed: target T2_4o4, N=16, depth 6, leaves 64, monotone True, correct on all 2^16 inputs: True
-26 formulas, 0 wrong
+K-15_formulas_restricted_depth.txt: T2_5 D|P=4: target T2_5, N=5, depth 4, leaves 15, monotone True, correct on all 2^5 inputs: True
+K-15_formulas_restricted_depth.txt: T2_6 D|P=4: target T2_6, N=6, depth 4, leaves 16, monotone True, correct on all 2^6 inputs: True
+K-15_formulas_restricted_size.txt: T2_5 Lm=12: target T2_5, N=5, depth 7, leaves 12, monotone True, correct on all 2^5 inputs: True
+K-15_formulas_restricted_size.txt: T2_6 Lm=16: target T2_6, N=6, depth 8, leaves 16, monotone True, correct on all 2^6 inputs: True
+K-15_formulas_restricted_size.txt: T2_4 L|P=8: target T2_4, N=4, depth 5, leaves 8, monotone True, correct on all 2^4 inputs: True
+K-15_formulas_restricted_size.txt: T2_5 L|P=12: target T2_5, N=5, depth 7, leaves 12, monotone True, correct on all 2^5 inputs: True
+32 formulas, 0 wrong
 exit 0
