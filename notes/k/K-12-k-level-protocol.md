@@ -336,7 +336,8 @@ $\Sigma=(\sigma_0,\dots,\sigma_{t-1})$ of systems of length $5k$ such that every
 tree of height $k$ has a good system in $\Sigma$. The same holds with linear systems.
 
 *Proof.* Draw $\sigma_0,\dots,\sigma_{t-1}$ independently at random. For a fixed $W$,
-by Lemma 26.1, $\Pr[\text{none is good for }W]<(2^{-1.39})^t\le2^{-t}$. By the union
+by Lemma 26.1 and the independence of the $t$ systems (a finite product space, as in
+Lemma 3.2), $\Pr[\text{none is good for }W]=\Pr[\sigma_0\text{ not good}]^t<(2^{-1.39})^t\le2^{-t}$. By the union
 bound over the $N_k$ trees, $\Pr[\text{some }W\text{ has none}]<N_k2^{-t}\le
 2^{(2^{k+1}-2)b-2^{k+1}b}=2^{-2b}<1$. So some
 choice of $\Sigma$ covers every tree. $\square$
