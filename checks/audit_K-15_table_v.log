@@ -1,0 +1,70 @@
+DEPTH: least k (k <= 1000) with N27 strictly below, for every b in each range of l
+  l= 0 b in [1,1]: least k = None  (closed form None)
+  l= 1 b in [2,2]: least k = None  (closed form None)
+  l= 2 b in [3,4]: least k = None  (closed form None)
+  l= 3 b in [5,8]: least k = None  (closed form None)
+  l= 4 b in [9,16]: least k = None  (closed form None)
+  l= 5 b in [17,32]: least k = None  (closed form None)
+  l= 6 b in [33,64]: least k = None  (closed form None)
+  l= 7 b in [65,128]: least k = 9  (closed form 9)
+  l= 8 b in [129,256]: least k = 5  (closed form 5)
+  l= 9 b in [257,512]: least k = 4  (closed form 4)
+  l=10 b in [513,1024]: least k = 3  (closed form 3)
+  l=11 b in [1025,2048]: least k = 3  (closed form 3)
+  l=12 b in [2049,4096]: least k = 3  (closed form 3)
+  l=13 b in [4097,8192]: least k = 3  (closed form 3)
+  l=14 b in [8193,16384]: least k = 2  (closed form 2)
+  l=15 b in [16385,32768]: least k = 2  (closed form 2)
+  l=16 b in [32769,65536]: least k = 2  (closed form 2)
+  l=17 b in [65537,131072]: least k = 2  (closed form 2)
+  l=18 b in [131073,262144]: least k = 2  (closed form 2)
+  l=19 b in [262145,524288]: least k = 2  (closed form 2)
+  l=20 b in [524289,1048576]: least k = 2  (closed form 2)
+SIZE: b <= 40, k <= 2000
+  b= 1: least k = None, win for all larger k <= 2000: -, max ratio for k<=400 = 0.0500 at k=1
+  b= 2: least k = None, win for all larger k <= 2000: -, max ratio for k<=400 = 0.0500 at k=1
+  b= 3: least k = None, win for all larger k <= 2000: -, max ratio for k<=400 = 0.0500 at k=1
+  b= 4: least k = None, win for all larger k <= 2000: -, max ratio for k<=400 = 0.0500 at k=1
+  b= 5: least k = None, win for all larger k <= 2000: -, max ratio for k<=400 = 0.0500 at k=1
+  b= 6: least k = None, win for all larger k <= 2000: -, max ratio for k<=400 = 0.0500 at k=1
+  b= 7: least k = None, win for all larger k <= 2000: -, max ratio for k<=400 = 0.0500 at k=1
+  b= 8: least k = None, win for all larger k <= 2000: -, max ratio for k<=400 = 0.0500 at k=1
+  b= 9: least k = None, win for all larger k <= 2000: -, max ratio for k<=400 = 0.0500 at k=1
+  b=10: least k = None, win for all larger k <= 2000: -, max ratio for k<=400 = 0.0500 at k=1
+  b=11: least k = None, win for all larger k <= 2000: -, max ratio for k<=400 = 0.0500 at k=1
+  b=12: least k = None, win for all larger k <= 2000: -, max ratio for k<=400 = 0.0500 at k=1
+  b=13: least k = None, win for all larger k <= 2000: -, max ratio for k<=400 = 0.0500 at k=1
+  b=14: least k = None, win for all larger k <= 2000: -, max ratio for k<=400 = 0.0500 at k=1
+  b=15: least k = None, win for all larger k <= 2000: -, max ratio for k<=400 = 0.0500 at k=1
+  b=16: least k = None, win for all larger k <= 2000: -, max ratio for k<=400 = 0.0500 at k=1
+  b=17: least k = None, win for all larger k <= 2000: -, max ratio for k<=400 = 0.0500 at k=1
+  b=18: least k = None, win for all larger k <= 2000: -, max ratio for k<=400 = 0.0500 at k=1
+  b=19: least k = None, win for all larger k <= 2000: -, max ratio for k<=400 = 0.0528 at k=2
+  b=20: least k = None, win for all larger k <= 2000: -, max ratio for k<=400 = 0.0556 at k=2
+  b=21: least k = None, win for all larger k <= 2000: -, max ratio for k<=400 = 0.0606 at k=3
+  b=22: least k = None, win for all larger k <= 2000: -, max ratio for k<=400 = 0.0689 at k=5
+  b=23: least k = None, win for all larger k <= 2000: -, max ratio for k<=400 = 0.0865 at k=8
+  b=24: least k = None, win for all larger k <= 2000: -, max ratio for k<=400 = 0.1536 at k=29
+  b=25: least k = 49, win for all larger k <= 2000: True
+  b=26: least k = 25, win for all larger k <= 2000: True
+  b=27: least k = 18, win for all larger k <= 2000: True
+  b=28: least k = 14, win for all larger k <= 2000: True
+  b=29: least k = 12, win for all larger k <= 2000: True
+  b=30: least k = 11, win for all larger k <= 2000: True
+  b=31: least k = 10, win for all larger k <= 2000: True
+  b=32: least k = 9, win for all larger k <= 2000: True
+  b=33: least k = 8, win for all larger k <= 2000: True
+  b=34: least k = 8, win for all larger k <= 2000: True
+  b=35: least k = 7, win for all larger k <= 2000: True
+  b=36: least k = 7, win for all larger k <= 2000: True
+  b=37: least k = 7, win for all larger k <= 2000: True
+  b=38: least k = 6, win for all larger k <= 2000: True
+  b=39: least k = 6, win for all larger k <= 2000: True
+  b=40: least k = 6, win for all larger k <= 2000: True
+limit of C(5k+5,k+1)/C(5k,k) = 3125/256 = 12.20703125 ; times 2 = 3125/128 = 24.4140625
+  k=10: ratio C(5k+5,k+1)/C(5k,k) = 11.648201
+  k=100: ratio C(5k+5,k+1)/C(5k,k) = 12.146555
+  k=1000: ratio C(5k+5,k+1)/C(5k,k) = 12.200933
+  k=10000: ratio C(5k+5,k+1)/C(5k,k) = 12.206421
+C(5k,k) <= (5^5/4^4)^k for k <= 300: True
+DONE

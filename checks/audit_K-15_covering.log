@@ -1,0 +1,16 @@
+  COVER (n,k)=(4,1) linear: trees 6, all covered, largest first-good index 0, 0 s
+  COVER (n,k)=(4,1) uniform: trees 6, all covered, largest first-good index 0, 0 s
+  COVER (n,k)=(8,1) linear: trees 28, all covered, largest first-good index 0, 0 s
+  COVER (n,k)=(8,1) uniform: trees 28, all covered, largest first-good index 1, 0 s
+  COVER (n,k)=(4,2) linear: trees 216, all covered, largest first-good index 0, 0 s
+  COVER (n,k)=(4,2) uniform: trees 216, all covered, largest first-good index 0, 0 s
+  COVER (n,k)=(8,2) linear: trees 21952, all covered, largest first-good index 0, 0 s
+  COVER (n,k)=(8,2) uniform: trees 21952, all covered, largest first-good index 1, 0 s
+  COVER (n,k)=(4,3) linear: trees 279936, all covered, largest first-good index 0, 1 s
+  COVER (n,k)=(4,3) uniform: trees 279936, all covered, largest first-good index 0, 2 s
+  COVER (n,k)=(16,2) linear: trees 1728000, all covered, largest first-good index 2, 5 s
+  COVER (n,k)=(16,2) uniform: trees 1728000, all covered, largest first-good index 2, 8 s
+  PROTO (n,k)=(4,2) linear: distinct W 216, zeros 6125, runs 1323000, max bits 13, bound 18, prefix-free True, 16 s
+  PROTO (n,k)=(4,2) uniform: distinct W 216, zeros 6125, runs 1323000, max bits 12, bound 18, prefix-free True, 22 s
+DONE 22.3 s
+exit 0

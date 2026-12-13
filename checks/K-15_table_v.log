@@ -1,0 +1,70 @@
+DEPTH.  N27 = kb+6k+L+1 vs level by level k(b+L), L = ceil(log2 b).
+  L    b range          least k with N27 < LbL   (checked for k <= 400)
+   0   b in [1, 1]             none for k <= 400
+   1   b in [2, 2]             none for k <= 400
+   2   b in [3, 4]             none for k <= 400
+   3   b in [5, 8]             none for k <= 400
+   4   b in [9, 16]            none for k <= 400
+   5   b in [17, 32]           none for k <= 400
+   6   b in [33, 64]           none for k <= 400
+   7   b in [65, 128]          9
+   8   b in [129, 256]         5
+   9   b in [257, 512]         4
+  10   b in [513, 1024]        3
+  11   b in [1025, 2048]       3
+  12   b in [2049, 4096]       3
+  13   b in [4097, 8192]       3
+  14   b in [8193, 16384]      2
+  15   b in [16385, 32768]     2
+  16   b in [32769, 65536]     2
+  17   b in [65537, 131072]    2
+  18   b in [131073, 262144]   2
+  19   b in [262145, 524288]   2
+  20   b in [524289, 1048576]  2
+
+SIZE.  N27 remark 1: 2b C(5k,k) (2n)^k  vs  level by level (nb)^k.
+  b    least k with N27 < LbL (k <= 2000)   holds for all larger k <= 2000   max_k b^k/(2b C(5k,k) 2^k) if never
+    1      None                        -        max ratio 0.05 at k=1 (k<=400)
+    2      None                        -        max ratio 0.05 at k=1 (k<=400)
+    3      None                        -        max ratio 0.05 at k=1 (k<=400)
+    4      None                        -        max ratio 0.05 at k=1 (k<=400)
+    5      None                        -        max ratio 0.05 at k=1 (k<=400)
+    6      None                        -        max ratio 0.05 at k=1 (k<=400)
+    7      None                        -        max ratio 0.05 at k=1 (k<=400)
+    8      None                        -        max ratio 0.05 at k=1 (k<=400)
+    9      None                        -        max ratio 0.05 at k=1 (k<=400)
+   10      None                        -        max ratio 0.05 at k=1 (k<=400)
+   11      None                        -        max ratio 0.05 at k=1 (k<=400)
+   12      None                        -        max ratio 0.05 at k=1 (k<=400)
+   13      None                        -        max ratio 0.05 at k=1 (k<=400)
+   14      None                        -        max ratio 0.05 at k=1 (k<=400)
+   15      None                        -        max ratio 0.05 at k=1 (k<=400)
+   16      None                        -        max ratio 0.05 at k=1 (k<=400)
+   17      None                        -        max ratio 0.05 at k=1 (k<=400)
+   18      None                        -        max ratio 0.05 at k=1 (k<=400)
+   19      None                        -        max ratio 0.05278 at k=2 (k<=400)
+   20      None                        -        max ratio 0.05556 at k=2 (k<=400)
+   21      None                        -        max ratio 0.06058 at k=3 (k<=400)
+   22      None                        -        max ratio 0.06889 at k=5 (k<=400)
+   23      None                        -        max ratio 0.08647 at k=8 (k<=400)
+   24      None                        -        max ratio 0.1536 at k=29 (k<=400)
+   25        49                        True        
+   26        25                        True        
+   27        18                        True        
+   28        14                        True        
+   29        12                        True        
+   30        11                        True        
+   31        10                        True        
+   32         9                        True        
+   33         8                        True        
+   34         8                        True        
+   35         7                        True        
+   36         7                        True        
+   37         7                        True        
+   38         6                        True        
+   39         6                        True        
+   40         6                        True        
+
+Least b with a size win for some k <= 2000: 25
+Limit of C(5k+5,k+1)/C(5k,k): 12.20703125  so 2*limit = 24.4140625
+DONE

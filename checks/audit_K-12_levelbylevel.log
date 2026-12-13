@@ -1,0 +1,9 @@
+5.5 (2,1) mode=all: runs=3, every run exactly 1 bits = k(b+ceil(log b)); transcripts 2 <= (nb)^k = 2; formula = f on all inputs: True
+5.5 (2,3) mode=all: runs=255, every run exactly 3 bits = k(b+ceil(log b)); transcripts 8 <= (nb)^k = 8; formula = f on all inputs: True
+5.5 (4,1) mode=all: runs=30, every run exactly 3 bits = k(b+ceil(log b)); transcripts 8 <= (nb)^k = 8; formula = f on all inputs: True
+5.5 (4,2) mode=all: runs=1323000, every run exactly 6 bits = k(b+ceil(log b)); transcripts 64 <= (nb)^k = 64; formula = f on all inputs: True
+5.5 (8,1) mode=all: runs=252, every run exactly 5 bits = k(b+ceil(log b)); transcripts 24 <= (nb)^k = 24; formula = f on all inputs: True
+5.5 (16,1) mode=all: runs=2040, every run exactly 6 bits = k(b+ceil(log b)); transcripts 64 <= (nb)^k = 64; formula = f on all inputs: True
+5.5 (8,2) mode=sampled: runs=90000, every run exactly 10 bits = k(b+ceil(log b)); transcripts 33 <= (nb)^k = 576; formula = f on all inputs: None
+5.5 (4,3) mode=sampled: runs=90000, every run exactly 9 bits = k(b+ceil(log b)); transcripts 69 <= (nb)^k = 512; formula = f on all inputs: None
+ALL ASSERTIONS PASSED

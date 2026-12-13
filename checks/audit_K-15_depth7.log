@@ -1,0 +1,19 @@
+== n=5
+|S_1| = 92  (0 s)
+|S_2| = 1202  (0 s)
+|S_3| = 18822  (0 s)
+OR-side vectors 791, AND-side vectors 26; OR cover exists: True; AND cover exists: True
+T|P in S_4 (0 s)
+== n=6
+|S_1| = 134  (0 s)
+|S_2| = 2934  (0 s)
+|S_3| = 199716  (1 s)
+OR-side vectors 6466, AND-side vectors 22; OR cover exists: True; AND cover exists: False
+T|P in S_4 (1 s)
+== n=7
+|S_1| = 184  (0 s)
+|S_2| = 6106  (0 s)
+|S_3| = 1237308  (3 s)
+OR-side vectors 34042, AND-side vectors 29; OR cover exists: False; AND cover exists: False
+D|P(T_2^7) >= 5 (3 s)
+exit 0

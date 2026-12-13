@@ -1,0 +1,6 @@
+|S_1| = 242  (0 s)
+|S_2| = 11358  (0 s)
+|S_3| = 5389264  (13 s)
+OR-side vectors 132588, AND-side vectors 37; OR cover exists: False; AND cover exists: False
+D|P(T_2^8) >= 5 (15 s)
+exit 0
