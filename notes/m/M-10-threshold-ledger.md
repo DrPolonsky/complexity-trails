@@ -340,12 +340,16 @@ add nothing to them.
    in the form of column 4 this is every $\varepsilon_d<1/(d-1)$, and
    $\varepsilon_d=1/(d-1)$ is false for parity (M-08, Section 4, items 1, 2; derived).
    Functions in $\mathsf P$: CLMZ26 Revision 1 Theorems 1.1, 1.2 and LZ26 v1 Theorem 1.1
-   (**unrefereed** preprints of Oct to Dec 2026; CLMZ26 Revision 1 merges LZ26):
-   $2^{\Omega((n\log n)^{1/(d-1)})}$ for every fixed $d\ge3$, which is
+   (**unrefereed** preprints of Oct to Dec 2026; CLMZ26 Revision 1 merges LZ26, so they
+   are not two independent results; CLMZ26 Theorem 1.1 read on an image, the rest in
+   text only): $2^{\Omega((n\log n)^{1/(d-1)})}$ for every fixed $d\ge3$, the constant
+   possibly depending on $d$, which is
    $\varepsilon_d=1/(d-1)$ exactly (M-08, Section 4, item 3; derived arithmetic).
 6. **Gap.** Needed $\sup_d(d-1)\varepsilon_d=\infty$; proved $(d-1)\varepsilon_d<1$
    (refereed, parity) or $=1$ (unrefereed, $d\ge3$). With $\sup_d(d-1)\varepsilon_d=M<\infty$
-   the route gives only $D'(f_n)\ge(M'-o(1))\log n$ for every $M'<M$ (Proposition B3);
+   the route gives only $D'(f_n)\ge(M'-o(1))\log n$ for every $M'<M$ (Proposition B3,
+   which needs the bound $s_d(f_n)\ge\exp(n^{\varepsilon})$ for all $n\ge n_1$ at the depth
+   used);
    with all $(d-1)\varepsilon_d<1$ it gives nothing (Remark B4: parity meets every such
    hypothesis and is in $\mathsf{NC}^1/\mathrm{poly}$); for $1<M<\infty$ not determined
    (M-08, Section 0).
@@ -354,14 +358,20 @@ add nothing to them.
    depth-two circuits) puts $\mathsf{NC}^1/\mathrm{poly}$ into depth $d$ with size
    $((d-1)n^c+1)2^{2n^{c/(d-1)}}$ (Proposition B). No self-reduction, compression or
    composition.
-8. **Local witness.** None found in the sheets.
-9. **Natural proofs.** For the threshold: not stated in the sheets. For the proved bounds
+8. **Local witness.** Not recorded: to be sourced. Searched M-06 Tables 2A, 2B and
+   Section 3: their oracle circuits are for magnification problems. Related, not a
+   witness: M-06, Section 3, row E3$^{\mathcal O}$ (Chen and others, Prop. 51,
+   p. 25:34): $\mathsf{Parity}\notin(\mathsf{AC}^0)^{\mathcal O}[\mathrm{poly}(n)]$ "if the
+   total number of input wires in the circuit feeding the $\mathcal O$-gates is
+   $n/(\log n)^{\omega(1)}$", a lower bound of the kind of column 5 that survives oracle
+   gates of that total fan-in.
+9. **Natural proofs.** For the threshold: not recorded (searched R-02, Sections 6, 7). For the proved bounds
    of column 5: Carmosino, Impagliazzo, Kabanets, Kolokolova, Section 1.3, p. 10:6, list
    "parity not in $\mathsf{AC}^0$" among results that "belong to the natural proofs
    framework"; Chen, Kabanets, Kolokolova, Shaltiel, Zuckerman list the random-restriction
    bounds for $\mathsf{AC}^0$ (Håstad 1986 among them) among those from which they extract
    compression (R-02, Section 6; as R-02 records). The 2026 preprints: not recorded.
-10. **Relativization.** Not stated in the sheets.
+10. **Relativization.** Not recorded: to be sourced (searched as in row LT1, column 10).
 11. Waits for P-03.
 
 **Kind:** size at fixed depth, for every depth, with an exponent that must grow with the
@@ -372,9 +382,17 @@ depth. **Amplification:** none (a simulation).
 1. **Separation.** $A$ has no De Morgan formulas of polynomial size; with $A\in\mathsf P$
    (Lemma P (d): then $\mathrm{pad}_CA\in\mathsf P$), a language of $\mathsf P$ without
    polynomial-size De Morgan formulas. Derived (M-08, audited once). The step to
-   $\mathsf P\not\subseteq\mathsf{NC}^1$ needs that $\mathsf{NC}^1/\mathrm{poly}$ equals
-   polynomial-size formulas: not recorded in the permitted files; to be sourced (K-04
-   Prop. 5 remark; M-08, Section 2.4, row FPS).
+   $\mathsf P\not\subseteq\mathsf{NC}^1/\mathrm{poly}$ needs one inclusion,
+   $\mathsf{NC}^1/\mathrm{poly}\subseteq$ polynomial-size De Morgan formulas, and that is
+   K-05 Lemma D (K-05 l. 568; proved): $L(f)\le2^{D(f)}$ for non-constant $f$; depth
+   $\le2c\log N+1$ in the convention of K-04 1.6 gives at most $2N^{2c}$ leaves (derived
+   here, one line; run 271 called this step "not recorded", which was false: first
+   audit, defect M3). The equality is also recorded: Oliveira, Pich, Santhanam, CCC
+   version, "$\mathsf{NC}^1=U_2$-$\mathsf{Formula}[\mathrm{poly}]=B_2$-$\mathsf{Formula}
+   [\mathrm{poly}]$" "in the non-uniform case" (p. 27:9, page image; M-04, 9.1, 9.2; not
+   in the ToC version); Bogdanov p. 22:2, $\mathsf{NC}^1$ "equivalent in power to
+   polynomial-size formula families" (R-02, Section 5); Atserias, Müller p. 1,
+   "$\mathsf{NC}^1=\mathsf{FML}[n^{O(1)}]$" (M-07, 2.5).
 2. **Problem.** $\mathrm{pad}_C(A)=\{x\,0^{|x|^C-|x|}:x\in A\}$, $C\ge1$ an integer;
    slices constant 0 at lengths not of the form $n^C$ (M-08, Section 5).
 3. **Model.** De Morgan formulas: fan-in-2 $\wedge,\vee$, literals and constants at the
@@ -393,9 +411,11 @@ depth. **Amplification:** none (a simulation).
 7. **What sets the threshold.** Padding; no computation by the weak model beyond a
    conjunction with literals (M-08, Section 5). M-08 calls the further words of the seed
    "a reading", not a theorem.
-8. **Local witness.** None found in the sheets.
-9. **Natural proofs.** Not stated in the sheets for this form.
-10. **Relativization.** Not stated in the sheets.
+8. **Local witness.** Not recorded: to be sourced (searched M-06; M-08 Section 6).
+9. **Natural proofs.** Not recorded for this form: to be sourced (searched R-02,
+   Sections 6, 7; M-08 Section 6 records only that OS18 §1.3 says padding "does not
+   offer a better approach to lower bounds").
+10. **Relativization.** Not recorded: to be sourced (searched as in row LT1).
 11. Waits for P-03.
 
 **Kind:** size at unbounded depth (formula size). **Amplification:** none (padding).
@@ -414,8 +434,9 @@ depth. **Amplification:** none (a simulation).
    input length $N=n\cdot2^{2\sqrt{\log n}}=n^{1+o(1)}$ (M-07, Section 5). Membership in
    $\mathsf P$: the scout's.
 3. **Model.** $\mathsf{NC}^1$ circuits: fan-in-2 AND, OR, unary NOT; size = wires;
-   depth $O(\log n)$, every constant $c$ in $c\log n$; non-uniform (J pp. 14:5, 14:7; M-07
-   2.1a step 1).
+   depth $O(\log n)$ (J p. 14:7); the reading "every constant $c$ in $c\log n$" is the
+   scout's (M-07 2.1, rule 4, and Table A, the classing); non-uniform (J pp. 14:5, 14:7;
+   M-07 2.1a step 1).
 4. **Threshold.** "If for some $\varepsilon>0$ $\mathrm{BIMM}_{n,2^{\sqrt{\log n}}}$
    requires $\mathsf{NC}^1$ circuits of size $\Omega(n^{1+\varepsilon})$" (Allender,
    Koucký 2010, Theorem 4.5 and the paragraph after it, J p. 14:23; sourced, read in the
@@ -425,21 +446,34 @@ depth. **Amplification:** none (a simulation).
 5. **Best proved, same model and measure.** Not stated in the source: no lower bound for
    BIMM or IMM against $\mathsf{NC}^1$ circuits (M-07, 5.3; the audit found none either).
    Another problem and uniform: SAT has no logspace-uniform $\mathsf{NC}^1$ circuits of
-   size $n^{1+o(1)}$ (Fortnow, as AK10 reports, p. 14:4; M-01, Section 5).
+   size $n^{1+o(1)}$ (Fortnow, as AK10 reports, p. 14:4; M-01, Section 5). Other sources
+   on the same gap, for size at logarithmic depth (M-07, Section 5): Murray, Williams
+   p. 8:4, "it is open whether every language in $\mathsf{NTIME}[2^n]$ has non-uniform
+   $O(n)$-size $O(\log n)$-depth circuits"; McKay, Murray, Williams p. 3, lower bounds
+   for $O(N)$-size $O(\log N)$-depth circuits remain "an open challenge" (via M-05, rows
+   M-3 and M-14).
 6. **Gap.** No gap stated for this problem.
-7. **What sets the threshold.** Self-reduction: $\mathrm{BIMM}_{n,d}$ is downward
-   self-reducible by a reduction of size $O(nd^2)$ with $O(n)$ oracle gates (AK10 Prop.
-   3.10, p. 19; the clause says "Similarly ... by a reduction", without "pure" and
-   without "Dlogtime-uniform"; M-01, Section 3). The proof of Theorem 4.5 uses its
+7. **What sets the threshold.** Self-reduction: for $0<\varepsilon<1$,
+   $\mathrm{BIMM}_{n,d}$ is reducible to $\mathrm{BIMM}_{n^\varepsilon,d}$ by a reduction
+   of depth $O(1/\varepsilon)$ and size $O(nd^2)$ using $O(n)$ oracle gates (AK10
+   Prop. 3.10, J p. 14:19, J-a p. 19; the clause has neither "pure" nor
+   "Dlogtime-uniform", while the proof of Theorem 4.5 calls it "a pure reduction"; M-07
+   2.1; M-01, Section 3). The proof of Theorem 4.5 uses its
    hypothesis $\mathsf{NL}\subseteq\mathsf{NC}^1$ only to get circuits of size $O(n^k)$
    for $\mathrm{BIMM}_{n,n}$ (M-07, 2.1a, the scout's reading of the proof).
-8. **Local witness.** None found in the sheets for BIMM: M-06 Table 2B gives local
-   circuits for BFE, $W_{S_5}$, W5-STCONN [3] and for CircEval [39], not for BIMM. The
-   oracle circuit of Prop. 3.10 has $O(n)$ oracle gates for
-   $\mathrm{BIMM}_{\ell,d}$, $\ell\le n^{\varepsilon}$ (M-01, Section 3); its depth and its
-   cost convention are not recorded: to be sourced.
-9. **Natural proofs.** Not stated in the sheets for this problem.
-10. **Relativization.** Not stated in the sheets.
+8. **Local witness.** As a local circuit in the sense of Definition 11 of Chen and
+   others: not recorded (M-06 Table 2B gives local circuits for BFE, $W_{S_5}$,
+   W5-STCONN [3] and for CircEval [39], not for BIMM). The oracle circuit itself is
+   recorded: the reduction of Prop. 3.10, depth $O(1/\varepsilon)$, size $O(nd^2)$ wires,
+   $O(n)$ oracle gates for $\mathrm{BIMM}_{n^\varepsilon,d}$ (M-07 2.1); AK10's cost
+   convention: an oracle gate counts depth 1 (footnote 3, p. 10), and the wires into
+   oracle gates are counted (M-01, Section 1). Fan-in of each oracle gate, from the
+   definition of $\mathrm{BIMM}_{n^\varepsilon,d}$: $n^\varepsilon d^2=n^{\varepsilon+o(1)}$
+   bits (derived here, arithmetic). Size $O(nd^2)=N$ at depth $O(1/\varepsilon)$: below the
+   threshold $\Omega(n^{1+\varepsilon})$ of column 4 (derived here).
+9. **Natural proofs.** Not recorded for this problem: to be sourced (searched R-02,
+   Sections 6, 7; M-01, Section 4, which concerns BFE and $\mathsf{TC}^0$).
+10. **Relativization.** Not recorded: to be sourced (searched as in row LT1).
 11. Waits for P-03.
 
 Caveat printed with the theorem: it "is for $\mathsf{NC}^1$ *circuit* size; it does not
@@ -456,16 +490,16 @@ depth $O(\log n)$, non-uniform). $c_{CRR}$ is a universal constant, estimated $<
 
 | | LT6 | LT7 |
 | --- | --- | --- |
-| 1 | $\#\mathsf L\not\subseteq\mathsf{NC}^1$ (the reading of "separate" is the scout's); $\mathsf P\not\subseteq\mathsf{NC}^1$ derived (M-07 2.1a) | $\mathsf{GapNC}^1\not\subseteq\mathsf{NC}^1$ (contraposition, the scout's); $\mathrm{IMM}_{n,3,n}\notin\mathsf{NC}^1$ by completeness under $\le_m^{\mathsf{AC}^0}$ (printed, proof p. 14:24); $\mathsf P\not\subseteq\mathsf{NC}^1$ derived (M-07 2.1a) |
+| 1 | $\#\mathsf L\not\subseteq\mathsf{NC}^1$ (the reading of "separate" is the scout's); $\mathsf P\not\subseteq\mathsf{NC}^1$ derived (M-07 2.1a) | $\mathsf{GapNC}^1\not\subseteq\mathsf{NC}^1$ (contraposition, the scout's); printed (proof p. 14:24): $\mathrm{IMM}_{n,3,n}$ is complete for $\mathsf{GapNC}^1$ under $\le_m^{\mathsf{AC}^0}$; the closure of $\mathsf{NC}^1$ under these reductions and the conclusion $\mathrm{IMM}_{n,3,n}\notin\mathsf{NC}^1$ are the scout's (M-07 2.1a, Thm 4.7, step 3); $\mathsf P\not\subseteq\mathsf{NC}^1$ derived (M-07 2.1a) |
 | 2 | $\mathrm{IMM}_{n,2^{\sqrt{\log n}},n}$: product of $n$ matrices of dimension $2^{\sqrt{\log n}}$, non-negative $n$-bit integer entries | $\mathrm{IMM}_{n,3,n}$: product of $n$ matrices of dimension 3, non-negative $n$-bit integer entries |
 | 3 | as LT5 | as LT5 |
 | 4 | a lower bound $\omega(n^{2c_{CRR}+4})$ on the size of $\mathsf{NC}^1$ circuits (Thm 4.6, "Similarly for $\mathsf{NC}^1$", p. 14:24) | no $\mathsf{NC}^1$ circuits of size $O(n^{2c_{CRR}+3})$ (Thm 4.7, an equivalence, p. 14:24) |
 | 5 | not stated in the source (M-07, 5.3) | not stated in the source; the source reports the conjecture that $\mathsf{GapNC}^1$ coincides with $\mathsf{NC}^1$ (p. 14:24), under which the threshold is false (M-07, 2.1a, the scout's) |
 | 6 | no gap stated | no gap stated |
 | 7 | the $\mathsf{TC}^0$ reduction of IMM (Lemma 3.11: not pure; size $O(d(n)^2n^{3+2c_{CRR}})$, $O(n^3)$ oracle gates; M-01 Section 3) | as LT6 |
-| 8 | none found in the sheets | none found in the sheets |
-| 9 | not stated in the sheets | not stated in the sheets |
-| 10 | not stated in the sheets | not stated in the sheets |
+| 8 | as a local circuit in the $\mathsf{NC}^1$ model: not recorded: to be sourced. Recorded: the reduction of Lemma 3.11 is a $\mathsf{TC}^0$ oracle circuit with $O(n^3)$ oracle gates (M-01, Section 3); for the $\mathsf{NC}^1$ case the proof replaces each $\mathrm{MAJ}_\ell$ gate by $\mathsf{NC}^1$ circuitry of size $O(\ell)$ (M-07 2.1) | as LT6 |
+| 9 | not recorded: to be sourced (searched R-02, Sections 6, 7) | the same |
+| 10 | not recorded: to be sourced (searched as in row LT1) | the same |
 | 11 | waits for P-03 | waits for P-03 |
 | Kind | size at fixed depth (logarithmic), a fixed polynomial | the same |
 | Amplification | self-reduction | self-reduction |
@@ -474,10 +508,10 @@ depth $O(\log n)$, non-uniform). $c_{CRR}$ is a universal constant, estimated $<
 
 | Form | Separation it is for | Proved | Derived | Open |
 | --- | --- | --- | --- | --- |
-| LT1 composition (K-04) | $\mathsf P\not\subseteq\mathsf{NC}^1/\mathrm{poly}$ | the implication $H'(t)$, $t/\log m\to\infty$ $\Rightarrow$ $T\notin\mathsf{NC}^1/\mathrm{poly}$, $T\in\mathsf P$; the per-level threshold and the ceiling of the route (Prop. 5); the local witness and the limit for robust methods (K-05 O1, O3, M, Cor. M) | $T$ in logspace-uniform $\mathsf{NC}^2$ (sketch); Claim D1 here; Ta-1-reading statements of K-05 | $H'(t)$ for any $t$ with $t(m)/\log m\to\infty$; any per-level gain above $O(\log m)$ for $k\ge3$ hard levels; Atom$(t)$ for any $t\ge1$ (K-05, Section 7) |
+| LT1 composition (K-04) | $\mathsf P\not\subseteq\mathsf{NC}^1/\mathrm{poly}$ | the implication $H'(t)$, $t/\log m\to\infty$ $\Rightarrow$ $T\notin\mathsf{NC}^1/\mathrm{poly}$, $T\in\mathsf P$; the per-level threshold and the ceiling of the route (Prop. 5); the local witness and the limit for robust methods (K-05 O1, O3, M, Cor. M) | $T$ in logspace-uniform $\mathsf{NC}^2$ (sketch); Claim D1 here: (a) $D(T_N)\ge(2-o(1))\log N$ from proved statements only, (b) $(3-o(1))\log N$ on the Ta-1 reading; the Ta-1-reading statements of K-05 | $H'(t)$ for any $t$ with $t(m)/\log m\to\infty$; a per-level gain $\omega(\log m)$ with $k\ge3$ hard (non-parity) levels; Atom$(t)$ for any $t\ge1$ (K-05, Section 7) |
 | LT2 composition in print | $\mathsf P\not\subseteq\mathsf{NC}^1$; $\mathsf L\not\subseteq\mathsf{NC}^1$; $\mathsf{AC}^1$ against $\mathsf{NC}^1$; non-uniform $\mathsf{NC}^1$ against uniform $\mathsf{NC}^2$ | the implications as printed (sourced, via M-07 and K-04-prior-art) | the steps marked "scout's" in M-07 Table A | every hypothesis (KRW and its variants) |
 | LT3 constant depth (M-08) | $\mathsf P\not\subseteq\mathsf{NC}^1/\mathrm{poly}$ for $f\in\mathsf P$ | the bounds of column 5 (Håstad, sourced via the scout's note; 2026 preprints unrefereed) | the implication (Cor. B1, B2), the exponent analysis (Section 4), Prop. B3 (audited once, no ruling) | $\sup_d(d-1)\varepsilon_d=\infty$ for any $f\in\mathsf P$; the case $1<M<\infty$ |
-| LT4 padding (M-08) | no polynomial-size De Morgan formulas for a language of $\mathsf P$ | nothing beyond the sheets | Lemma P, Prop. P2 (audited once, no ruling) | the separation itself (P2 is an equivalence); the step to $\mathsf{NC}^1$ (to be sourced) |
+| LT4 padding (M-08) | no polynomial-size De Morgan formulas for a language of $\mathsf P$ | the step from formulas to $\mathsf{NC}^1/\mathrm{poly}$: K-05 Lemma D | Lemma P, Prop. P2 (audited once, no ruling) | the separation itself (P2 is an equivalence) |
 | LT5 Thm 4.5 (M-07) | printed: $\mathsf{NL}$ against $\mathsf{NC}^1$ | the theorem and its threshold (sourced, J p. 14:23) | the step to $\mathsf P\not\subseteq\mathsf{NC}^1$ (M-07 2.1a, audited) | any lower bound for BIMM against $\mathsf{NC}^1$ circuits; the threshold itself |
 | LT6, LT7 Thms 4.6, 4.7 | $\#\mathsf L$, $\mathsf{GapNC}^1$ against $\mathsf{NC}^1$ | the theorems (sourced) | the steps to $\mathsf P$ | the thresholds (fixed polynomials) |
 
