@@ -1,46 +1,72 @@
 # R-01. The reach table
 
-Builder run 1 of 9 Dec 2026 (run 262), on the branch `run/262-R-01`. Issue R-01 of
-`e2/BOARD.md`. Evidence for gate E2-1; a test of hypothesis X2 of `e2/CHARTER.md`.
+Builder run 1 of 9 Dec 2026 (run 262), on the branch `run/262-R-01`. Builder run 2 of
+13 Dec 2026 (run 284), on the branch `run/284-R-01`, after the audit
+`ledger/2026-12-09-R-01-auditor-1.md` (fail: major defects M1 to M6, minor m1 to m21).
+Issue R-01 of `e2/BOARD.md`. Evidence for gate E2-1; a test of hypothesis X2 of
+`e2/CHARTER.md`.
+
+Run 2 marks each place it changed with "(r2: ...)", naming the defect, or "(r2: hunt)"
+for a change found by searching the note for a defect of the same kind. The hand-in
+`ledger/2026-12-13-R-01-builder-2.md` lists every change.
 
 **Status claimed.** Every cell either quotes a statement recorded in an audited file of
 the repository, with the file, its place and its status, or is marked **derived** (an
-argument of this run, not audited), or is marked **to be sourced**. Nothing is written
-from memory as known. The four lemmas of Section 2 are mine: **derived**. The reading of
-each row against X2 (Section 4) is mine: **derived**; it gives no overall verdict (that
-is R-04). I read no source in this run. I write "the files" for the audited files listed
-in Section 0.2.
+argument of this note, not audited), or is marked **to be sourced** with what would have
+to be read, or reads **not determined** with what would have to be shown. Nothing is
+written from memory as known. The four lemmas of Section 2 are mine: **derived**. The
+reading of each row against X2 (Section 4) is mine: **derived**; it gives no overall
+verdict (that is R-04). No source was opened in either run. I write "the files" for the
+audited files listed in Section 0.2.
 
 ## 0. Conventions and what is built on
 
-### 0.1 Notation and the three tests
+### 0.1 Notation, the three tests, and two reading rules
 
 Notation as in the opening paragraph of `e2/STATE.md`: $D(f)$ is the least depth of a
 fan-in-2 circuit over $\{\wedge,\vee\}$ with negations at the inputs; $L(f)$ the least
 number of leaves of such a formula (De Morgan, $U_2$). $B_2$ is the full binary basis.
 $N=2^n$ is the input length of a truth table. Every bound keeps the model of its source;
-rule 4 of the added rules of `ops/PROTOCOL.md` is applied in Section 1.2, row by row.
+rule 4 of the added rules of `ops/PROTOCOL.md` is applied in Section 1.2.
 
-- **Locality test** (charter, test 5). Gates of fan-in at most $n^{\beta}$ that compute
-  arbitrary functions are added. Two cost conventions: **(u)** an oracle gate costs one
-  unit (one gate, one level); **(a)** it costs what an AND of the same fan-in costs
-  ($m-1$ binary gates, or depth $\lceil\log m\rceil$). Where a source fixes another
-  convention (wires; $\mathrm{SIZE}_t$; a depth charge $w$), I name it. For formulas
-  measured in leaves, an oracle gate adds no leaf under (u) or (a): the leaves are the
-  inputs it reads (derived, from the definitions of size in M-06 Section 6).
-  "Survives" means: the source states the bound for the model with oracle gates.
+- **Locality test** (`e2/CHARTER.md`, test 5). Gates of fan-in at most $n^{\beta}$ that
+  compute arbitrary functions are added. Two cost conventions: **(u)** an oracle gate
+  costs one unit (one gate, one level); **(a)** it costs what an AND of the same fan-in
+  costs ($m-1$ binary gates, or depth $\lceil\log m\rceil$). Under (a) an oracle gate of
+  fan-in 1 costs 0 (r2: M2). Where a source fixes another convention (wires;
+  $\mathrm{SIZE}_t$; a depth charge $w$), I name it. For formulas measured in leaves, an
+  oracle gate adds no leaf under (u) or (a): the leaves are the inputs it reads (derived,
+  from the definitions of size in M-06 Section 6). "Survives" means: the source states the
+  bound for the model with oracle gates.
 - **Naturalness test.** Razborov, Rudich's notion (R-02 Section 1). Where a source uses
   another notion (black-box natural of Fan, Li, Yang; $\oplus$-natural of Bogdanov; the
   notion of Bogdanov, Rosen; compression of Chen, Kabanets, Kolokolova, Shaltiel,
   Zuckerman), I name it, as R-02 Section 6 does.
 - **Relativization test.** For a statement about classes of uniform machines: the
   standard sense, oracle machines. For a non-uniform bound on one explicit function there
-  is no standard sense in the files. The reading of `catalogue/entries/B-030` (gates for
-  a fixed oracle language $A$) makes it a case of the locality test with $\beta=1$, where
-  it is uninformative (Lemma R in Section 2). So the column records the standard sense
-  only, and for the circuit rows says so.
+  is no standard sense in the files. The reading of `catalogue/entries/B-030` allows gates
+  for a fixed oracle language $A$, of any fan-in. For one function it gives the same
+  conclusion as the locality test at $\beta=1$: no bound above one gate survives every
+  oracle language (Lemma R in Section 2). As tests the two differ: the locality test
+  allows arbitrary functions of fan-in at most $n^{\beta}$, one per gate (r2: m17). So the
+  column records the standard sense only, and for the circuit rows says so.
+- **Reading rule 1: the mark of R-02** (r2: M3). R-02 items 6 and 7 (its Sections 6 and
+  7, with the search record at the end of Section 7, and the seed-check rows N20 and X2
+  that rest on them) are "a search record, open at the end": three audits each found a
+  source the sheet lacked (board, row R-02; `ledger/2026-12-09-R-02-chair-2.md`). Every
+  place of this note that uses them carries the words **search record, open at the end**.
+  A negative result ("no source names it") from these items is the result of that search
+  only.
+- **Reading rule 2: passing a test** (my reading, derived; r2: M1). Root `CHARTER.md`
+  tests 1 and 2 and `e2/CHARTER.md` test 5 say what stops a lemma: it survives an oracle
+  that makes the target cheap (it relativizes); its property is constructive and large
+  (it is natural); it survives oracle gates of fan-in $n^{\beta}$ (it localizes). I read
+  "the lemma passes the test" as: the lemma is not of the kind the test names. So it
+  passes the oracle test if it does not relativize, the natural-proofs test if it is not
+  natural, the locality test if its bound does not survive the oracle gates. Section 4
+  uses this reading for X2's second kind of refuter.
 
-### 0.2 Files built on, with their status on the board (`e2/BOARD.md`, rows read 9 Dec)
+### 0.2 Files built on, with their status on the board (`e2/BOARD.md`, rows read 9 Dec; the first audit found them matching)
 
 | Short name | File | Status |
 | --- | --- | --- |
@@ -53,12 +79,12 @@ rule 4 of the added rules of `ops/PROTOCOL.md` is applied in Section 1.2, row by
 | M-07 | `notes/m/M-07-search-superlinear-threshold.md` | audited-pass, sourced; Murray, Williams 2017 read in full (its Section 2.2) |
 | M-08-PA | `notes/m/M-08-prior-art.md` | audited-pass on its third audit (run 257); sourced where read in full text; rows marked "as the paper reports", "abstract only", "slides" or "unrefereed" are not sourced |
 | K-02 | `notes/k/K-02-karchmer-raz-wigderson-1995.md` | audited-pass, sourced |
-| K-03a, K-03b | `notes/k/K-03a-composition-table-part-1.md`, `notes/k/K-03b-composition-table-part-2.md` | audited-pass, sourced |
+| K-03a, K-03b | `notes/k/K-03a-composition-table-part-1.md`, `notes/k/K-03b-composition-table-part-2.md` | audited-pass, sourced; K-03b Section 1.3 is "as the paper reports; not sourced here" |
 | K-04 | `notes/k/K-04-composition-form.md` | proved, for the statements of `ledger/2026-12-09-K-04-chair-2.md` |
 | K-05 | `notes/k/K-05-oracle-gates-and-the-atom.md` | proved, for the statements of `ledger/2026-12-09-K-05-chair-2.md` (among them Definition R, Lemmas R0, M, D, P, F, O2, Corollary M); Lemma C (lower bound), Corollary C (a), (b), Lemma A: derived |
 | K-05-PA | `notes/k/K-05-prior-art.md` | audited-pass on its third audit (run 239); Section 2 sourced; Sections 3, 4, 5.3 the scout's comparison, derived |
 | Z-06 | `notes/z/Z-06-unrestricted-bridges.md` with `ledger/2026-12-07-Z-06-auditor-2.md` (Z-06-A2) | audited-pass (run 152); the $d$-form of row 1, the gadget argument and its repair stay derived |
-| B-030, B-032, B-037 | `catalogue/entries/` | entries of Z-06, audited with it |
+| B-030, B-032, B-037 | `catalogue/entries/` | entries of Z-06, audited with it (Z-06-A2 audited B-030 to B-037; the entries' own fields still say "not audited since") |
 
 Abbreviations of sources, as the files use them: RR (Razborov, Rudich), FLY (Fan, Li,
 Yang), CKKSZ (Chen, Kabanets, Kolokolova, Shaltiel, Zuckerman), CIKK (Carmosino,
@@ -68,87 +94,165 @@ Rajgopal, Santhanam 2022), GHKK (Golovnev, Hirsch, Knop, Kulikov), CDJ (Carmosin
 Jackman), MW17 (Murray, Williams 2017), HR (Hrubeš, Rao), GTT (Gál, Tal, Trejo Nuñez),
 FMT (Filmus, Meir, Tal), LLS (Laplante, Lee, Szegedy), GKW (Golovnev, Kulikov,
 Williams), Vi09 (Viola 2009), IPS (Impagliazzo, Paturi, Saks), OPS19 (Oliveira, Pich,
-Santhanam), AK10 (Allender, Koucký).
+Santhanam), AK10 (Allender, Koucký), GW13 (Goldreich, Wigderson).
 
 ## 1. The table
 
 ### 1.1 Main table
 
 Each cell names its file and place. "Derived" marks my own step. "Not recorded" means no
-file of 0.2 speaks to the cell.
+file of 0.2 speaks to the cell; it is followed by what would have to be read (r2: m15).
 
 | # | Lemma | Code class, cost | Best bound, as recorded | Cost where it stops | Locality | Naturalness | Relativization |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | Counting | any class with few codes of cost $\le b$; formulas (leaves), circuits with oracle gates (weighted depth) | non-explicit: some $h$ on $r$ bits has $L(h)\ge\frac{2^r-1}{4+\log(r+1)}$ (K-05 Lemma F, proved). With oracle gates: more than half the functions on $n$ bits keep a robust depth bound above $(n-2-\log\log(2n+6))/\beta$ (K-05 Lemma R0, proved). Explicit, in the files, only through a hierarchy: $\Sigma^p_2\not\subseteq\mathrm{SIZE}[n^k]$ for each fixed $k$ (Kannan, Z-06 row 2: read only in an exposition, **not sourced**) | explicitness. The files reach an explicit function only by a diagonal choice in $\Sigma_3$ with a collapse (Z-06 row 2), or by plugging a hard function on $O(\log n)$ bits into a composition (K-05 5.1; CHOPRS Thm 50 proof, "a simple counting argument", K-05-PA 2.2) | **survives.** Depth: K-05 Lemma R0 (proved): fan-in $\ell(n)\le\log n$, charge $w(n)$, any $q,a$; loss factor $\beta=\max(1,\log\ell/w)$. Size: Lemma L1 below (derived): fan-in $\ell\le n-2$, convention (u) or (a), loss factor $\ell$. CHOPRS Thm 48 (2) proof counts oracle formulas for a fixed $\mathcal O$ (K-05-PA 2.2, p. 25:33) | RR p. 6: counting arguments are "presumably not" natural (R-02 Section 3, last paragraph). Kannan's obstruction (brute force over truth tables on $O(\log n)$ bits): not determined (B-037, natural-proofs test) | Kannan's route relativizes: **derived** (Z-06-A2 table row 2; B-037 oracle test), step not checked: the relativized complete sets. The oracle that stops it above fixed polynomials: **to be sourced** |
-| 2a | Simulation and hierarchy: time hierarchy against uniform circuits | LOGTIME-uniform circuits, size | a problem solvable in time $t$ without LOGTIME-uniform circuits of size $O(t/\log^3t)$ (MW17 p. 8:3, M-07 Section 2.2, as the paper reports). $\mathsf P\not\subseteq$ P-uniform $\mathrm{SIZE}[O(n)]$ (Santhanam, Williams, as MW17 pp. 8:2, 8:4 report; M-07) | the simulation: every time-$t$ problem has LOGTIME-uniform circuits of size $O(t\log t)$ (MW17 p. 8:3, M-07). For non-uniform circuits the files reach a bound only with a collapse (row 2b) (my reading, derived) | not recorded | not applicable: the codes are uniform machines and the bound is not a property of one truth table (the reading of B-032, natural-proofs test; applied here by me, derived) | **relativizes**: Santhanam, Williams' result is "non-constructive and relativizing" (MW17 pp. 8:2, 8:20, M-07). Oracle: MW17 Thm 19 (p. 8:19, M-07): for every $k$ an oracle $B$ with every language of $\mathsf{TIME}[n^k]^B$ in $O(n)$-size $B$-oracle circuits constructible in $\mathsf{LOGSPACE}^B$ |
-| 2b | Simulation and hierarchy: collapse (Karp, Lipton) with counting (Kannan) | circuits, size | $\Sigma^p_2\not\subseteq\mathrm{SIZE}[n^k]$, each fixed $k$ (Z-06 row 2; Kannan read only in lecture notes, **not sourced**). Lemma: Karp, Lipton 1982, Thm 6.1 (sourced, Z-06) | fixed polynomials (Z-06-A2 table row 2; B-037 reach) | not recorded | lemma: not applicable (a property of classes, B-037); obstruction: not determined (B-037) | relativizes: **derived** (Z-06-A2; B-037). Oracle: **to be sourced** |
-| 2c | Simulation and hierarchy: alternation trading | RAMs, time $n^c$ with space $n^{o(1)}$ | SAT not in time $n^c$ and space $n^{o(1)}$ for every $c<2\cos(\pi/7)\approx1.8019$ (Williams 2008, Thms 1.2, 7.3; Z-06 row 4, sourced) | $c=2\cos(\pi/7)$: the rules R0 to R2 refute exactly for $c<2\cos(\pi/7)$ (Buss, Williams 2015, Thm 1.1, Thm 5.5; Z-06 row 4, sourced) | not recorded | not applicable (B-032) | **not determined** (Z-06 row 4; B-032: whether the query tape fits the space bound is the open point) |
-| 3 | Gate elimination | $B_2$ circuits, gates | an affine disperser for sublinear dimension needs $3.1n-o(n)$ gates (Li, Yang Thm 1.1; Z-06 row 1, sourced at the depth "sections"). The form for every $d$: fewer than $3.1n-26.1d-25.6$ gates force a constant affine subspace of dimension $d$ (Z-06-A2, **derived**) | linear. GHKK Thms 3, 5, Cor 7 bound the gain per step on gadget compositions; they bound Li, Yang's argument only in its last $O(d)$ substitutions (Z-06-A2 (2), **derived**, not independently audited) | B-030 (oracle test): one oracle gate of fan-in $n$ computing the disperser kills the lemma (**derived**). For $0<\beta<1$: not recorded | none calls it natural (R-02 N20 row, search terms there). FLY p. 8: "not being black-box natural (at least in our eyes)". GHKK (ECCC TR16-119 p. 11; MFCS §4): if subexponentially strong one-way functions exist, gate elimination with measures computable in time $2^{O(n)}$ and substitutions enumerable in time $2^{O(n)}$ proves at most $O(n)$; "the measures considered in this work are not known to be effective" (R-02 N20 row). PRFs needed: subexponentially strong one-way functions (GHKK, as recorded) | not recorded. CDJ arXiv 2602.17942 p. 23:6: the relativization, natural proofs and algebrization barriers "are not known to apply to gate elimination" (R-02 N20 row) |
-| 4a | Nechiporuk, formulas | formulas of fan-in $c$, any gates; leaves | Bogdanov Thm 1 item 1: small-bias generators need fan-in-$c$ formulas of size $\Omega(n^2/2^c\log n)$, which "matches" Nečiporuk's bound (R-02 item 6). HR Thm 3 (p. 383): some $f\in\mathsf P$ has $L_k(f)=\Omega(n^2/(k\log n))$ for formulas whose gates are arbitrary of fan-in at most $k$ (K-05-PA 2.4, sourced). Nečiporuk 1966 itself: **to be sourced** | quadratic. Bogdanov p. 22:3: unconditional $\oplus$-natural barrier at super-quadratic size for general formulas (R-02 item 7). OPS19 threshold $B_2$-$\mathsf{Formula}[N^{2+\varepsilon}]$ (M-06 Table 2B) | **survives**: HR Thm 3, arbitrary gates of fan-in $k$, 1 per gate, leaves (K-05-PA 2.4; K-05 4.2; Pich p. 8 calls it a localization, K-05-PA 2.1). With $k=n^{\beta}$: $\Omega(n^{2-\beta}/\log n)$ (arithmetic, derived) | "natural in the sense of [RR97]" (FLY p. 20); not seemingly black-box natural (FLY p. 20). Bogdanov p. 22:3: one natural property, small bias. Ball and others p. 86:4 fn. 3: "the natural property used in Nečiporuk's method". CKKSZ: a natural property for complete-basis formulas of size $n^d$, $d<2$, by compression (R-02 item 6). PRFs: no black-box natural property against $B_2$-formulas of size $n^{1+\varepsilon}$ if $\mathsf{NC}^1$ PRFs exist (FLY p. 20, R-02 item 7) | not recorded: **to be sourced** |
-| 4b | Nechiporuk, branching programs | branching programs, nodes (CKKSZ p. 12) or length (AK10) | for width-5 branching programs "nothing better than $\Omega(n^2/\log n)$ is known", credited Nečiporuk 1966, Razborov 1991 (AK10 p. 32; M-01 Section 5 table, basis and uniformity not stated) | quadratic. "Breaking the Nečiporuk $\Omega(n^2)$ barrier for branching programs" named as the next step (Cook, McKenzie, Wehr, Braverman, Santhanam on tree evaluation, conclusion p. A:41, as M-07 records). OPS19 threshold $\mathsf{BP}[N^{2+\varepsilon}]$ (M-06 Table 2B) | not recorded | CKKSZ p. 4, Thm 3.6, p. 46: compression of branching programs of size $n^d$, $d<2$, gives a $\mathcal C$-useful natural property; the source names Nečiporuk 1966 among the proofs it compresses (R-02 item 6, N20 row "Branching programs"). LSTU p. 6: the barrier "does not seem to address" the missing super-quadratic bound; "It is conceivable that there are PRFs precisely at these thresholds" (R-02 item 7) | not recorded: **to be sourced** |
-| 5 | Khrapchenko | De Morgan formulas, leaves | $m^2\le L(\oplus_m)\le\frac98m^2$, recalled in Tal's proof of Lemma 7.1 "by Fact 4.1 and Khrapchenko" (K-03a 1.1, row Ta-1, p. 12); used in K-05 Lemma P (proved). $L(\oplus_m)=m^2$ credited to Khrapchenko 1972 (K-03a 1.3, GM rev. 11 p. 8, "as the paper reports; not sourced here"). $L(f)\ge\mathrm{Khr}(f)$ for non-constant $f$ (FMT Thm 7.10; K-03b). Khrapchenko 1972 itself: **to be sourced** | quadratic, by limits of the measure: "Khrapchenko's method cannot give larger than quadratic lower bounds" (GTT p. 35:2); at most $C_0(f)C_1(f)$ (Schürfeld, as LLS p. 11 report); at most $s_0(f)s_1(f)$ (LLS Sect. 6.1) (K-05-PA 5.1 item 6). Convex measures, "including the measure used by Khrapchenko", give no superquadratic bound (GHKK TR16-119 p. 12, R-02 item 6) | **does not survive**: Lemma L2 below (derived): $\oplus_n$ has a formula with $\oplus$-gates of fan-in $\le m$ and $n$ leaves, for every $m\ge2$, under (u) and (a); so already $\beta=0$ | no source names it, after the search of R-02 item 6 (Khrapchenko row). Covered only by blanket statements: RR pp. 2, 6, 7; Bogdanov p. 22:2 (scout's reading of their scope, R-02) | not recorded |
-| 6 | Shrinkage (random restrictions; Andreev's function) | De Morgan formulas ($U_2$), leaves | $L(A)=\Omega(n^3/((\log n)^{7/2}(\log\log n)^3))$ (Håstad Thm 8.1, row Hå-1 of K-03a); $\Omega(n^3/(\log^2n\log\log n))$ (Tal Thm 7.2, row Ta-2 of K-03a) | cubic. FMT Remark 8.6: "our methods cannot prove formula lower bounds that are better than cubic" (K-05-PA 5.1 item 7). Tal Lemma 7.1 is two-sided, $\Theta(L(h)m^2)$ (K-03a Ta-1). OPS19 threshold $U_2$-$\mathsf{Formula}[N^{3+\varepsilon}]$ (M-06 Table 2B) | **survives**: CHOPRS Thm 48 (2): $\mathsf{Andreev}_N\notin\mathsf{GapAND}_{O(N)}\text{-}\mathcal O_{N^{\beta}}\text{-}\mathsf{Formula}[N^{3-\varepsilon}]$ for $0<\beta<\varepsilon<1$, proof given (M-06 Section 3). Size charge of an oracle gate: not stated in the source (M-06 Section 6). A variant that does not survive: Thm 50 (M-06 Section 4) | natural: RR Section 3.4 ("$AC^0$-natural", pp. 12 to 13); AK10 p. 14:32; FLY p. 20 (sense of RR; not, it seems, black-box); CIKK p. 10:6; CKKSZ (compression, $d<2.5$); BR p. 39: AND/OR formulas of size $k^{3-\varepsilon}$ are not $(2^{O(k)},\frac12)$-pseudorandom, unconditional (all R-02 item 6). PRFs: no black-box natural property against $U_2$-formulas of size $n^{2+\varepsilon}$ if $\mathsf{NC}^1$ PRFs exist (FLY p. 20); GK, ECCC original p. 17, rules out super-strong PRFs in De Morgan formulas of size $O(n^{3-o(1)})$; above cubic size **no source found** (R-02 item 7: "For Razborov-Rudich naturalness ... no source found that states a threshold exponent under a cryptographic assumption"; **a search record, open at the end**) | not recorded: **to be sourced** |
-| 7 | Karchmer, Wigderson | fan-in-2 circuits, depth; communication | $d(f)=C(R_f)$ and $d_m(f)=C(R^m_f)$ (KRW Thms 2.2, 2.3, cited from Karchmer, Wigderson; K-02 1.3, 1.4). Karchmer, Wigderson 1990 itself: **to be sourced** (issue K-01 open). Non-monotone depth bounds in the files: $D\ge\log L$ (K-05 Lemma D, proved) with row 6 gives $D\ge(3-o(1))\log n$ for Andreev's function (arithmetic, derived) | about $3\log n$ for explicit functions, as far as the files go (row 6 with K-05 Lemma D; derived). Super-logarithmic depth for a function of $\mathsf P$ is what the KRW conjecture would give (K-02; open) | **K-05 Corollary M (proved)**: a depth bound robust with fan-in $\ell(n)=\lfloor\log n\rfloor$, charge $w(n)=c\log\log n$, $q=a=\infty$ certifies $H(t)$ for no $t$ with $t(m)/\log m\to\infty$. Monotone: the bound for ST-CONN extends to monotone oracles of bounded fan-in (Yao, as CHOPRS p. 25:9 report; M-06 Section 3; Yao not opened) | no statement for a proved bound, after the search of R-02 item 6 (KW row). On the KRW route: "does not seem to fall into the framework" (largeness) (GMWW p. 115; IMS p. 2; MS p. 38:2); EIRS p. 4: "such a property might be implicit in our proofs" (R-02 item 6) | not recorded: **to be sourced** |
-| 8a | Valiant's depth reduction | fan-in-2 circuits of size $cn$, depth $c\log n$; reduced to depth 3, unbounded fan-in | a reduction, not a bound: such a circuit is an $\mathrm{OR}_{2^{\delta n/\log\log n}}\circ\mathrm{AND}\circ\mathrm{OR}_{n^{\varepsilon}}$ circuit (GKW Thm 2.1, credited [Val77, Cal08, Vio09]; M-08-PA 2.6). Vi09 Thm 25 (text only): depth 3, size $2^{c'n/\log\log n}$ (M-08-PA 3.1a). Valiant 1977 not opened | the depth-3 bound needed, $2^{\Omega(n)}$ (Vi09 p. 32 reading, M-08-PA 3.1a), against depth-3 bounds of order $2^{\sqrt n}$ (PPSZ 2005 as CLMZ26 report, not opened; CLMZ26 $2^{\Omega(\sqrt{n\log n})}$, unrefereed; M-08-PA 4.1) | not recorded for the reduction. Nearest: HR Prop. 7: a function with fan-in-2 circuits of linear size and logarithmic depth has circuits of $O(n\log(1/\varepsilon)/\log\log n)$ arbitrary gates of fan-in $n^{\varepsilon}$ (K-05-PA 2.4, sourced) | not recorded | not recorded |
-| 8b | Depth reduction, log depth to constant depth (folklore) | fan-in-2 circuits of depth $O(\log n)$ to depth-$d$ $\mathsf{AC}^0$, gates | depth-$d$ circuits of size $2^{n^{O(1/(d-1))}}$ (OS18 Lemma 14, "Folklore"; IMP11 p. 15; M-08-PA 2.1, 2.3, sourced) | used with row 11. That a depth-$d$ bound $\exp(n^{\varepsilon_d})$ with $d\varepsilon_d\to\infty$ for a function of $\mathsf P$ would separate it from $\mathsf{NC}^1/\mathrm{poly}$ is seed S-D (b) of `e2/STATE.md` N15, not audited (the builder note of M-08 is in audit); the nearest statements in print are in M-08-PA Section 5 (GW13 Cor. A.2, with a conclusion about $\mathsf{NL}$) | not recorded | LSTU p. 3 (**unrefereed**): conditional on $\mathsf{NC}^1$ PRFs, no natural proof of depth-$d$ bounds above $2^{n^{c/(d-1)}}$ (M-08-PA 3.3) | not recorded |
+| 1 | Counting | any class with few codes of cost $\le b$; formulas (leaves), circuits with oracle gates (gates; weighted depth) | non-explicit: some $h$ on $r$ bits has $L(h)\ge\frac{2^r-1}{4+\log(r+1)}$ (K-05 Lemma F, proved). With oracle gates: for $n\ge4$, $1\le\ell(n)\le\log n$, $w(n)>0$, more than half the functions on $n$ bits have $\mu^*(f)>(n-2-\log\log(2n+6))/\lambda$. Here $\mu^*(f)$ is the least weighted depth of $f$ over circuits with gates for one function $h$ on $m\le\ell(n)$ bits, at charge $w(n)$; every robust depth bound is at most $\mu^*$, and $\mu^*$ is robust by definition (K-05 Lemma R0, proved; K-05 4.2); $\lambda$ is below (r2: hunt, the hypotheses of R0 restored). Explicit, in the files, only through a hierarchy: $\Sigma^p_2\not\subseteq\mathrm{SIZE}[n^k]$ for each fixed $k$ (Kannan, Z-06 row 2: read only in an exposition, **not sourced**) | explicitness. The files reach an explicit function only by a diagonal choice in $\Sigma_3$ with a collapse (Z-06 row 2), or by plugging a hard function on $O(\log n)$ bits into a composition (K-05 5.1; CHOPRS Thm 50 proof, "a simple counting argument", K-05-PA 2.2) | **survives.** Depth: K-05 Lemma R0 (proved): fan-in $\ell(n)\le\log n$, charge $w(n)$, any $q,a$; loss factor $\lambda=\max(1,\log\ell/w)$ (K-05 writes $\beta$; renamed here, since $\beta$ is the locality exponent; r2: m18). Size: Lemma L1 below (derived; r2: M2): fan-in $\ell\le n-2$. Under (u): at most half the functions have circuits of at most $s_0$ gates, $s_0\approx2^n/(4\ell n)$. Under (a): at most half have circuits of cost at most $\lfloor(s_0-n)/2\rfloor$. Run 1 claimed $s_0$ under (a) by a false step (counterexample in Section 2). CHOPRS Thm 48 (2) proof counts oracle formulas for a fixed $\mathcal O$ (K-05-PA 2.2, p. 25:33) | RR p. 6: counting arguments are "presumably not" natural (R-02 Section 3, last paragraph). Kannan's obstruction (brute force over truth tables on $O(\log n)$ bits): not determined (B-037, natural-proofs test) | Kannan's route relativizes: **derived** (Z-06-A2 table row 2; B-037 oracle test), step not checked: the relativized complete sets. The oracle that stops it above fixed polynomials: **to be sourced** (Section 5 item 9) |
+| 2a | Simulation and hierarchy: time hierarchy against uniform circuits | LOGTIME-uniform circuits, size | a problem solvable in time $t$ without LOGTIME-uniform circuits of size $O(t/\log^3t)$ (MW17 p. 8:3, M-07 Section 2.2, as the paper reports). $\mathsf P\not\subseteq$ P-uniform $\mathrm{SIZE}[O(n)]$ (Santhanam, Williams, as MW17 pp. 8:2, 8:4 report; M-07) | the simulation: every time-$t$ problem has LOGTIME-uniform circuits of size $O(t\log t)$ (MW17 p. 8:3, M-07). For non-uniform circuits the files reach a bound only with a collapse (row 2b) (my reading, derived) | not recorded. **To be sourced**: whether MW17's simulation and hierarchy (pp. 8:3, 8:4) or Santhanam, Williams' argument is stated for circuits with oracle gates of fan-in $n^{\beta}$; read MW17 Sections 1 to 3 and Santhanam, Williams (r2: m15) | not applicable: the codes are uniform machines and the bound is not a property of one truth table (the reading of B-032, natural-proofs test; applied here by me, derived) | **relativizes**: Santhanam, Williams' result is "non-constructive and relativizing" (MW17 pp. 8:2, 8:20, M-07). Oracle: MW17 Thm 19 (p. 8:19, M-07): for every $k$ an oracle $B$ with every language of $\mathsf{TIME}[n^k]^B$ in $O(n)$-size $B$-oracle circuits constructible in $\mathsf{LOGSPACE}^B$ |
+| 2b | Simulation and hierarchy: collapse (Karp, Lipton) with counting (Kannan) | circuits, size | $\Sigma^p_2\not\subseteq\mathrm{SIZE}[n^k]$, each fixed $k$ (Z-06 row 2; Kannan read only in lecture notes, **not sourced**). Lemma: Karp, Lipton 1982, Thm 6.1 (sourced, Z-06) | fixed polynomials (Z-06-A2 table row 2; B-037 reach) | not recorded. **To be sourced**: Kannan 1982 (for the owner), or an exposition that states the bound for circuits with oracle gates of fan-in $n^{\beta}$ (r2: m15) | lemma: not applicable (a property of classes, B-037); obstruction: not determined (B-037) | relativizes: **derived** (Z-06-A2; B-037). Oracle: **to be sourced** (Section 5 item 9) |
+| 2c | Simulation and hierarchy: alternation trading | RAMs, time $n^c$ with space $n^{o(1)}$ | SAT not in time $n^c$ and space $n^{o(1)}$ for every $c<2\cos(\pi/7)\approx1.8019$ (Williams, Thms 1.2, 7.3, in the numbering of ECCC TR07-036; the journal numbering is unverified, B-032; Z-06 row 4, sourced) (r2: m13) | $c=2\cos(\pi/7)$: the rules R0 to R2 refute exactly for $c<2\cos(\pi/7)$ (Buss, Williams 2015, Thm 1.1, Thm 5.5; Z-06 row 4, sourced) | not recorded. **To be sourced**: the charter states the test for circuits; for RAMs it needs a definition first (a RAM with oracle instructions of $n^{\beta}$ bits), then Williams 2008 and Buss, Williams 2015 read for it (r2: m15) | not applicable (B-032) | **not determined** (Z-06 row 4; B-032: whether the query tape fits the space bound is the open point) |
+| 3 | Gate elimination | $B_2$ circuits, gates | an affine disperser for sublinear dimension needs $3.1n-o(n)$ gates (Li, Yang Thm 1.1; Z-06 row 1, sourced at the depth "sections"). The form for every $d$: fewer than $3.1n-26.1d-25.6$ gates force a constant affine subspace of dimension $d$ (Z-06-A2, **derived**) | linear. GHKK Thms 3, 5, Cor 7 bound the gain per step on gadget compositions; they bound Li, Yang's argument only in its last $O(d)$ substitutions (Z-06-A2 (2), **derived**, not independently audited) | B-030 (oracle test): one oracle gate of fan-in $n$ computing the disperser kills the lemma (**derived**). For $0<\beta<1$: not recorded. **To be sourced**: HR Thm 1 on circuits with medium fan-in (K-05-PA 2.4), GHKK's framework (Section 5 item 4) (r2: m15) | From R-02, seed check N20, row "gate elimination"; its search is query 13 of the record of item 7 (**search record, open at the end**; r2: M3). None calls it natural, after a search under "gate elimination" with "natural proofs", "natural property", "naturalize". FLY p. 8: "not being black-box natural (at least in our eyes)". GHKK (ECCC TR16-119 rev. 1, p. 11): if subexponentially strong one-way functions exist, then **for any class of predicates containing at least a $\frac1n$ fraction of $B_n$**, any measure computable in time $2^{O(n)}$ and any family of substitutions enumerable in time $2^{O(n)}$, gate elimination "cannot prove lower bounds better than $O(n)$"; "the measures considered in this work are not known to be effective" (r2: M6, the hypothesis on the class of predicates restored). PRFs needed: subexponentially strong one-way functions (GHKK, as recorded) | not recorded. **To be sourced** (Section 5 item 1) (r2: m15). CDJ arXiv 2602.17942 p. 23:6: the relativization, natural proofs and algebrization barriers "are not known to apply to gate elimination" (R-02 N20 row; **search record, open at the end**) |
+| 4a | Nechiporuk, formulas | formulas of fan-in $c$, any gates; leaves | Bogdanov Thm 1 item 1: small-bias generators need fan-in-$c$ formulas of size $\Omega(n^2/2^c\log n)$, which "matches" Nečiporuk's bound (R-02 item 6; **search record, open at the end**; r2: M3). HR Thm 3 (p. 383): some $f\in\mathsf P$ has $L_k(f)=\Omega(n^2/(k\log n))$ for formulas whose gates are arbitrary of fan-in at most $k$ (K-05-PA 2.4, sourced). Nečiporuk 1966 itself: **to be sourced** | the best recorded bound is $\Omega(n^2/\log n)$; the files record no limit theorem for the method itself (r2: hunt, M4). Above it: Bogdanov pp. 22:3, 22:11: in the regime of item 1 a small-biased $F$ has fan-in-two formula size $O((n\log n)^2)$ (leaves); "We view this as a barrier to proving super-quadratic lower bounds for general formulas"; the barrier is $\oplus$-natural, "not quasipolynomial-size-natural"; unconditional (R-02 item 7; **search record, open at the end**). OPS19, "(Informal)" in A.1: if there is $\varepsilon>0$ such that for every small enough $\beta>0$, $\mathsf{MKtP}[2^{\beta n}]\notin B_2$-$\mathsf{Formula}[N^{2+\varepsilon}]$, then $\mathsf{EXP}$ is not in the corresponding polynomial-size class (M-06 Table 2B, row [43]; r2: m21) | **survives**: HR Thm 3, arbitrary gates of fan-in $k$, 1 per gate, leaves (K-05-PA 2.4; K-05 4.2; Pich p. 8 calls it a localization, K-05-PA 2.1). With $k=n^{\beta}$: $\Omega(n^{2-\beta}/\log n)$ (arithmetic, derived) | All from R-02 item 6 and its N20 row "Nechiporuk" (**search record, open at the end**; r2: M3). "Natural in the sense of [RR97]" (FLY p. 20); not seemingly black-box natural (FLY p. 20). Bogdanov p. 22:3: Theorem 1 item 1 "matches" Nečiporuk's bound and rests on "a single natural property, namely small bias". Ball and others p. 86:4 fn. 3: "the natural property used in Nečiporuk's method"; R-02's reading: the footnote, attached to a DRE bound, does not say for which model (formulas, branching programs or DRE) the property is meant (r2: m7). CKKSZ: a natural property for complete-basis formulas of size $n^d$, $d<2$, by compression; for this class the source names no lower-bound proof, Nečiporuk's or other (R-02 item 6 and N20 row; r2: m7). PRFs: no black-box natural property against $B_2$-formulas of size $n^{1+\varepsilon}$ if $\mathsf{NC}^1$ PRFs exist (FLY p. 20, R-02 item 7) | not recorded. **To be sourced** (Section 5 item 1) |
+| 4b | Nechiporuk, branching programs | branching programs, nodes (CKKSZ p. 12, as R-02 item 6 records it; **search record, open at the end**) or length (AK10) | for width-5 branching programs "it appears that nothing better than $\Omega(n^2/\log n)$ is known" (r2: m11), credited Nečiporuk 1966, Razborov 1991 (AK10 p. 32; M-01 Section 5 table, basis and uniformity not stated) | quadratic, as AK10 report the state of knowledge. Breaking "the Nečiporuk $\Omega(n^2)$ barrier for branching programs" is named as the next step for $h=4$ (r2: m11) (Cook, McKenzie, Wehr, Braverman, Santhanam on tree evaluation, conclusion p. A:41, as M-07 records). OPS19, "(Informal)": $\mathsf{MKtP}[2^{\beta n}]\notin\mathsf{BP}[N^{2+\varepsilon}]$ for every small enough $\beta>0$ gives $\mathsf{EXP}$ outside the corresponding polynomial-size class (M-06 Table 2B, row [43]; r2: m21) | not recorded. **To be sourced**: a statement of Nečiporuk's branching-program bound with oracle nodes of fan-in $n^{\beta}$; none is located in the files (r2: m15) | From R-02 item 6 (N20 row "Branching programs") and item 7 (**search record, open at the end**; r2: M3). CKKSZ p. 4, Thm 3.6, p. 46: compression of branching programs of size $n^d$, $d<2$, gives a $\mathcal C$-useful natural property; the source names Nečiporuk 1966 among the proofs it compresses. LSTU p. 6: the barrier "does not seem to address" the missing super-quadratic bound; "It is conceivable that there are PRFs precisely at these thresholds" | not recorded. **To be sourced** (Section 5 item 1) |
+| 5 | Khrapchenko | De Morgan formulas, leaves | $m^2\le L(\oplus_m)\le\frac98m^2$, recalled in Tal's proof of Lemma 7.1 "by Fact 4.1 and Khrapchenko" (K-03a 1.1, row Ta-1, p. 12); used in K-05 Lemma P (proved). $L(\oplus_m)=m^2$ credited to Khrapchenko 1972 (K-03a 1.3, GM rev. 11 p. 8, "as the paper reports; not sourced here"). $L(f)\ge\mathrm{Khr}(f)$ for non-constant $f$ (FMT Thm 7.10, p. 32, in K-03b Section 1.3: "as the paper reports; not sourced here"; r2: m2). Khrapchenko 1972 itself: **to be sourced** | quadratic, by limits of the measure: "Khrapchenko's method cannot give larger than quadratic lower bounds" (GTT p. 35:2); at most $C_0(f)C_1(f)$ (Schürfeld, as LLS p. 11 report); at most $s_0(f)s_1(f)$ (LLS Sect. 6.1) (K-05-PA 5.1 item 6). Convex measures, "including the measure used by Khrapchenko", give no superquadratic bound (GHKK TR16-119 p. 12, R-02 item 6; **search record, open at the end**; r2: M3) | **does not survive**: Lemma L2 below (derived): $\oplus_n$ has a formula with $\oplus$-gates of fan-in between 2 and $m$ and $n$ leaves, for every $m\ge2$, under (u) and (a). So for every $\beta>0$, once $n\ge2^{1/\beta}$ (then $\lfloor n^{\beta}\rfloor\ge2$) (r2: m1) | All from R-02 item 6 (**search record, open at the end**; r2: M3). No source names it, after the search of R-02 item 6 (Khrapchenko row). Covered only by blanket statements: RR pp. 2, 6, 7; Bogdanov p. 22:2 (scout's reading of their scope, R-02). Bearing on its measure (r2: m20): RR Thm 5.1, p. 20: any property based on a formal complexity measure satisfies largeness, nothing on constructivity; Blum (arXiv 1708.03486 v3, pp. 4 to 5) disputes that inference; GHKK p. 12: the drag-along principle. Whether Khrapchenko's measure is a formal complexity measure in RR's sense: not recorded; **to be sourced** (Section 5 item 11). PRFs: no black-box natural property against $U_2$-formulas of size $n^{2+\varepsilon}$, every $\varepsilon>0$, if $\mathsf{NC}^1$ PRFs exist (FLY p. 20, R-02 item 7). This sits at Khrapchenko's quadratic reach. Whether Khrapchenko's method is black-box natural in FLY's sense: not recorded; **to be sourced** (Section 5 item 11) (r2: m20) | not recorded. **To be sourced** (Section 5 item 1) |
+| 6 | Shrinkage (random restrictions; Andreev's function) | De Morgan formulas ($U_2$), leaves | $L(A)=\Omega(n^3/((\log n)^{7/2}(\log\log n)^3))$ (Håstad Thm 8.1, row Hå-1 of K-03a); $\Omega(n^3/(\log^2n\log\log n))$ (Tal Thm 7.2, row Ta-2 of K-03a) | cubic. FMT Remark 8.6: "our methods cannot prove formula lower bounds that are better than cubic" (K-05-PA 5.1 item 7). Tal Lemma 7.1 is two-sided, $\Theta(L(h)m^2)$ (K-03a Ta-1). OPS19, "(Informal)": $\mathsf{MKtP}[2^{\beta n}]\notin U_2$-$\mathsf{Formula}[N^{3+\varepsilon}]$ for every small enough $\beta>0$ gives $\mathsf{EXP}$ outside the corresponding polynomial-size class (M-06 Table 2B, row [43]; r2: m21) | **survives**: CHOPRS Thm 48 (2): $\mathsf{Andreev}_N\notin\mathsf{GapAND}_{O(N)}\text{-}\mathcal O_{N^{\beta}}\text{-}\mathsf{Formula}[N^{3-\varepsilon}]$ for $0<\beta<\varepsilon<1$, proof given (M-06 Section 3). Size charge of an oracle gate: not stated in the source (M-06 Section 6). A variant that does not survive: Thm 50 (M-06 Section 4) | All from R-02 items 6 and 7 and the N20 row "shrinkage" (**search record, open at the end**; r2: M3). Natural: RR Section 3.4 ("$AC^0$-natural", pp. 12 to 13); AK10 p. 14:32; FLY p. 20 (sense of RR; not, it seems, black-box); CIKK p. 10:6; CKKSZ (compression, $d<2.5$); BR p. 39, in their own notion (smallness at density one half, constructivity by oracle circuits of size $2^{O(k)}$): AND/OR formulas of size $k^{3-\varepsilon}$, for any $\varepsilon>0$ and sufficiently large $k$, are not $(2^{O(k)},\frac12)$-pseudorandom, unconditional (r2: hunt, M6: the quantifiers and the notion restored). PRFs: no black-box natural property against $U_2$-formulas of size $n^{2+\varepsilon}$ if $\mathsf{NC}^1$ PRFs exist (FLY p. 20); GK, ECCC original p. 17, a natural-proofs limit for PRFs computable by De Morgan formulas of size $O(n^{3-o(1)})$, not found in revision 1 or in the APPROX-RANDOM text (R-02 item 7; r2: hunt, M6: the version mark restored); above cubic size **no source found** (R-02 item 7: "For Razborov-Rudich naturalness ... no source found that states a threshold exponent under a cryptographic assumption") | not recorded. **To be sourced** (Section 5 item 1) |
+| 7 | Karchmer, Wigderson | fan-in-2 circuits, depth; communication | $d(f)=C(R_f)$ and $d_m(f)=C(R^m_f)$ (KRW Thms 2.2, 2.3, cited from Karchmer, Wigderson; K-02 1.3, 1.4). Karchmer, Wigderson 1990 itself: **to be sourced** (issue K-01 open). Non-monotone depth bounds in the files: $D\ge\log L$ (K-05 Lemma D, proved) with row 6 gives $D\ge(3-o(1))\log n$ for Andreev's function (arithmetic, derived) | about $3\log n$ for explicit functions: the best depth bound the files record (row 6 with K-05 Lemma D; derived). It is a recorded bound, not a recorded stop: the files name no reason why bounds through $C(R_f)$ stop there (r2: hunt, M4). Super-logarithmic depth for a function of $\mathsf P$ is what the KRW conjecture would give (K-02; open) | **not determined** (r2: M5). K-05 Corollary M (proved) limits a depth bound $\mu$ that is robust with parameters $(\ell,w,q,a)$ (K-05 4.1, Definition R): with $\ell(n)=\lfloor\log n\rfloor$, $w(n)=c\log\log n$, $q=a=\infty$, such a $\mu$ certifies $H(t)$ for no $t$ with $t(m)/\log m\to\infty$. No file records that a bound proved through the Karchmer-Wigderson relation is robust in that sense. K-05 4.2: "No source found that states a depth lower bound for the model of 1.1 as valid in the sense of Definition R". **To be shown**: that every bound $C(R_f)\ge t$ proved by the method gives $D^{q,a}_{h,w}(f)\ge t$ for every $h$ on at most $\ell(n)$ bits; or a statement of the Karchmer-Wigderson relation for circuits with oracle gates (to be sourced). Monotone: the bound for ST-CONN extends to monotone oracles of bounded fan-in (Yao, as CHOPRS p. 25:9 report; M-06 Section 3; Yao not opened) | From R-02 item 6, row "Karchmer, Wigderson" (**search record, open at the end**; r2: M3). No statement for a proved bound, after the search recorded there. On the KRW route: "does not seem to fall into the framework" (largeness) (GMWW p. 115; IMS p. 2; MS p. 38:2); EIRS p. 4: "such a property might be implicit in our proofs" | not recorded. **To be sourced** (Section 5 items 1, 6) |
+| 8a | Valiant's depth reduction | fan-in-2 circuits of size $cn$, depth $c\log n$; reduced to depth 3, unbounded fan-in | a reduction, not a bound: for every $c\ge1$ and $\varepsilon>0$ there is $\delta>0$ such that every circuit of size $cn$ and depth $c\log n$ is an $\mathrm{OR}_{2^{\delta n/\log\log n}}\circ\mathrm{AND}\circ\mathrm{OR}_{n^{\varepsilon}}$ circuit (GKW Thm 2.1, credited [Val77, Cal08, Vio09]; basis and fan-in of the input circuit: GKW Section 2, not read; M-08-PA 2.6) (r2: hunt, M6: the quantifiers restored). Vi09 Thm 25 (p. 33, text only), credited [Val77, Val83]: depth 3, size $2^{c'n/\log\log n}$, $c'$ depending only on $c$; size is the number of edges (p. 32); Vi09 is "unaware of a source where the proof of the result appears in full" (M-08-PA 3.1a; r2: m12). Valiant 1977 not opened | the depth-3 bound needed, $2^{\Omega(n)}$ (Vi09 p. 32 reading, M-08-PA 3.1a), against depth-3 bounds of order $2^{\sqrt n}$ (PPSZ 2005 as CLMZ26 report, not opened; CLMZ26 $2^{\Omega(\sqrt{n\log n})}$, unrefereed; M-08-PA 4.1) | not recorded for the reduction. **To be sourced**: Valiant 1977 (no open copy; for the owner), Calabro 2008, GKW Section 2 (r2: m15). Nearest: HR Prop. 7 (p. 388): if $f$ has a fan-in-2 circuit of linear size and logarithmic depth, then for every $\varepsilon>0$, $C_{n^{\varepsilon}}(f)<O(n\log(1/\varepsilon)/\log\log n)$ (K-05-PA 2.4, sourced) | not recorded. **To be sourced**: the same sources (r2: m15) | not recorded. **To be sourced**: the same sources (r2: m15) |
+| 8b | Depth reduction, log depth to constant depth (folklore) | fan-in-2 circuits of depth $O(\log n)$ to depth-$d$ $\mathsf{AC}^0$, gates | depth-$d$ circuits of size $2^{n^{O(1/(d-1))}}$ (OS18 Lemma 14, credited "Folklore"; M-08-PA 2.1: "No proof is given" (r2: m12); IMP11 p. 15; M-08-PA 2.1, 2.3, sourced) | used with row 11. That a depth-$d$ bound $\exp(n^{\varepsilon_d})$ with $d\varepsilon_d\to\infty$ for a function of $\mathsf P$ would separate it from $\mathsf{NC}^1/\mathrm{poly}$ is seed S-D (b) of `e2/STATE.md` N15, not used here. The nearest statement in print is GW13 Cor. A.2 in its `R3` version (Nov 2015; unrefereed): a function of $\mathcal C$ without constant-depth circuits of subexponential size gives $\mathcal C\not\subseteq\mathsf{NL}$; earlier versions print the converse inclusion (M-08-PA 3.0b). M-08-PA Section 5 is the scouts' comparison (r2: m12) | not recorded. **To be sourced**: whether OS18 or IMP11 state the folklore simulation with oracle gates (r2: m15) | the depth-$d$ bounds this reduction would need face LSTU p. 3 (**unrefereed**): conditional on $\mathsf{NC}^1$-computable PRFs, "there is a constant $c$ such that no natural proof can prove depth-$d$ lower bounds above $2^{n^{c/(d-1)}}$" (M-08-PA 3.3) | not recorded. **To be sourced**: OS18, IMP11, Section 5 item 1 (r2: m15) |
 | 9 | Hopcroft, Paul, Valiant | multitape machines, time against space | only the block-respecting construction is recorded, as Lipton, Williams use it; their footnote 1 says it is not needed (M-03, Lemma proof pp. 7 to 8). The theorem itself: **to be sourced** | **to be sourced** | **to be sourced** | **to be sourced** | **to be sourced** |
-| 10 | Impagliazzo, Paturi, Saks | threshold circuits, real weights, depth $d$, edges (wires) | parity needs $(n/11)^{1+1/(\nu_d-1)}$ edges, $\nu_d\in\Theta((1+\sqrt2)^d)$ (IPS Cor. 4, p. 703; M-02 Section 4, sourced; the scout's doubt on the constant 11 for unlayered circuits stands). Gates: $(n/2)^{1/(2(d-1))}$ (Cor. 3) | for parity, the target's own upper bound: the Paturi, Saks construction gives $\theta=(1+\sqrt5)/2$ (IPS p. 694; M-02 Section 4); parity has depth-$d$ $\mathsf{TC}^0$ circuits with $n^{1+O(\phi^{-d})}$ wires (Chen, Tell p. 4, citing Paturi, Saks, not read; M-02 Section 1B). The magnification threshold: $n^{1+c^{-d}}$ for every $c>1$ (AK10, Chen, Tell; M-02 Section 5, M-06 Table 2B) | **does not survive**: "it cannot be extended to circuits containing a certain number of oracles of fan-in $n^{\varepsilon}$, for a large enough depth $d$ that depends on $\varepsilon$", since parity has $\mathsf{TC}^0$ circuits of $O(n)$ wires with $\le n^{1-\varepsilon}$ oracle gates of fan-in $\le n^{\varepsilon}$ at depth $O(1/\varepsilon)$ (CHOPRS p. 25:10; M-06 Section 4). Convention: wires; depth charge not stated on the page | natural: AK10 p. 14:32, "These are natural proofs" (R-02 item 6; M-01 Section 4). FLY p. 20: their restriction lemma is black-box natural against $\mathsf{TC}^0$ with $n^{1+\Omega(c^{-d})}$ wires (they do not name IPS there). PRFs: no black-box natural property against depth-$d$ $\mathsf{TC}^0$ with $n^{1+O(\phi^{-d})}$ wires, $\phi=(1+\sqrt5)/2$, if $\mathsf{TC}^0$ PRFs exist (FLY p. 20 and Thm 1.1; R-02 items 5, 7) | not recorded: **to be sourced** |
-| 11 | Switching lemma | $\mathsf{AC}^0$: unbounded fan-in $\wedge,\vee$, negations at the inputs, depth $k$, gates | no depth-$k$ parity circuit of size $2^{(1/10)^{k/(k-1)}n^{1/(k-1)}}$ for $n>n_0^k$ (Håstad 1986 Thm 1, KTH copy; thesis Thm 5.1; M-08-PA 4.1, sourced). Later, for other explicit functions: $2^{\Omega((n\log n)^{1/(d-1)})}$ (CLMZ26, LZ26, **unrefereed**; M-08-PA 4.1) | exponent $1/(k-1)$: tight for parity, upper bound $n2^{n^{1/(k-1)}}$ (Hå86 Remark 6; M-08-PA 4.1) | a random-restriction bound for parity in $\mathsf{AC}^0$ **survives with a bound on total oracle fan-in**: $\mathsf{Parity}\notin(\mathsf{AC}^0)^{\mathcal O}[\mathrm{poly}(n)]$ "if the total number of input wires in the circuit feeding the $\mathcal O$-gates is $n/(\log n)^{\omega(1)}$" (CHOPRS Prop. 51, proved through interactive compression games [10], [44], not through the switching lemma as such; M-06 Section 3). Whether Håstad's switching-lemma proof itself localizes: not recorded. Without a bound on total oracle fan-in the parity bound fails: Lemma L2 (ii), derived | $\mathsf{AC}^0$-natural: RR pp. 7 to 8; LSTU pp. 10 to 11; FLY p. 18 (R-02 N20 row). RR Thm 4.3: no $\mathsf{AC}^0$-natural proof against $\mathsf{AC}^0[2]$, unconditional (R-02 Section 2). PRFs: LSTU (**unrefereed**): no $\mathsf{AC}^0$-natural proof above $2^{n^{7/(d-5)}}$ against depth $d$, unconditional; conditional on $\mathsf{NC}^1$ PRFs, none above $2^{n^{c/(d-1)}}$ (M-08-PA 3.3) | not recorded: **to be sourced** |
+| 10 | Impagliazzo, Paturi, Saks | threshold circuits, real weights, depth $d$, edges (wires) | parity needs $(n/11)^{1+1/(\nu_d-1)}$ edges, $\nu_d\in\Theta((1+\sqrt2)^d)$ (IPS Cor. 4, p. 703; M-02 Section 4, sourced; the scout's doubt on the constant 11 for unlayered circuits stands; that the exponent is $\Theta((1+\sqrt2)^{-d})$ is the scout's reading, M-02 Section 4). Gates: $(n/2)^{1/(2(d-1))}$ (Cor. 3, generalized monotone gates). Chen, Tell fn. 3, p. 1, report better bounds at depth 2 and at depth 3 with a top majority gate [KW16, not read] (M-02 Section 5) | the method reaches $\theta=1+\sqrt2$ (IPS pp. 694, 703; M-02 Section 4). The files name no reason why it stops there (r2: M4). The upper bound for parity is not reached: the Paturi, Saks construction gives $\theta=(1+\sqrt5)/2$ (IPS p. 694); parity has depth-$d$ $\mathsf{TC}^0$ circuits with $n^{1+O(\phi^{-d})}$ wires (Chen, Tell p. 4, citing Paturi, Saks, not read; M-02 Section 1B). IPS Section 7, p. 706: a positive answer to their Problem 1 with $r=1$ "would give" $\Omega(n^2)$ edges at depth 2 and $\theta=(1+\sqrt5)/2$, "matching the upper bound" (M-02 Section 4). The exponents $1/(\nu_d-1)$ and $\phi^{-d}$ differ by a factor that grows with $d$: 2.3 at $d=4$, 27 at $d=10$ (computed: `checks/R-01_lemmas.py`, part D). The magnification threshold: $n^{1+c^{-d}}$ for every $c>1$ (AK10, Chen, Tell; M-02 Section 5, M-06 Table 2B) | **does not survive**: "it cannot be extended to circuits containing a certain number of oracles of fan-in $n^{\varepsilon}$, for a large enough depth $d$ that depends on $\varepsilon$", since parity has $\mathsf{TC}^0$ circuits of $O(n)$ wires with $\le n^{1-\varepsilon}$ oracle gates of fan-in $\le n^{\varepsilon}$ at depth $O(1/\varepsilon)$ (CHOPRS p. 25:10; M-06 Section 4). Convention: wires; depth charge not stated on the page | From R-02 items 5, 6, 7 and the N20 row "Threshold circuits" (**search record, open at the end**; r2: M3). AK10 p. 14:32: "These are natural proofs" (also M-01 Section 4). The notion AK10 define on that page is QuasiP-natural: density at least $|F_n|/2^{\epsilon n}$, decided in time $2^{n^c}$ (R-02 item 7). Whether the sentence means that notion or RR's: not recorded (my reading; r2: hunt, M5). FLY p. 20: the restriction lemma of their Lemma 8.3 is black-box natural against $\mathsf{TC}^0$ with $n^{1+\Omega(c^{-d})}$ wires; they do not name IPS there (scout's remark, R-02 N20 row; r2: m8). PRFs: no black-box natural property against depth-$d$ $\mathsf{TC}^0$ with $n^{1+O(\phi^{-d})}$ wires, $\phi=(1+\sqrt5)/2$, if $\mathsf{TC}^0$ PRFs exist (FLY p. 20 and Thm 1.1). Whether IPS's method is black-box natural: not recorded; **to be sourced** (Section 5 item 11) (r2: m8) | not recorded. **To be sourced** (Section 5 item 1) |
+| 11 | Switching lemma | $\mathsf{AC}^0$: unbounded fan-in $\wedge,\vee$, negations at the inputs, depth $k$, gates | no depth-$k$ parity circuit of size $2^{(1/10)^{k/(k-1)}n^{1/(k-1)}}$ for $n>n_0^k$ (Håstad 1986 Thm 1, KTH copy; thesis Thm 5.1; M-08-PA 4.1, sourced). Later, for other explicit functions: $2^{\Omega((n\log n)^{1/(d-1)})}$ (CLMZ26, LZ26, **unrefereed**; M-08-PA 4.1) | for parity: the exponent $1/(k-1)$ of $n$ is tight; parity has depth-$k$ circuits of size $n2^{n^{1/(k-1)}}$ (Hå86 Remark 6; M-08-PA 4.1). The constant in the exponent differs: $(1/10)^{k/(k-1)}$ below, 1 above (r2: hunt, M4) | the parity bound **does not survive** oracle gates of fan-in $\lfloor n^{\beta}\rfloor$ when the total oracle fan-in is not bounded: Lemma L2 (ii), derived, for every $\beta>0$ (r2: m9). With a bound on total oracle fan-in a random-restriction bound survives: $\mathsf{Parity}\notin(\mathsf{AC}^0)^{\mathcal O}[\mathrm{poly}(n)]$ "if the total number of input wires in the circuit feeding the $\mathcal O$-gates is $n/(\log n)^{\omega(1)}$" (CHOPRS Prop. 51, M-06 Section 3). No detailed proof: "The second item easily follows by simulating oracle circuits via interactive compression games"; the bound "follows immediately from the main result from Reference [10]" (pp. 25:34 to 25:35) (r2: m3). Whether Håstad's switching-lemma proof itself localizes: not recorded; **to be sourced**: a statement of a switching lemma for circuits with oracle gates (Section 5 item 1) | From R-02 item 6 and the N20 row "Unbounded fan-in" (**search record, open at the end**; r2: M3). $\mathsf{AC}^0$-natural: RR pp. 7 to 8; LSTU pp. 10 to 11. FLY p. 18: the switching lemma implies PRF distinguishers "much more efficient than the requirements of natural proofs" (r2: m10). RR Thm 4.3: no $\mathsf{AC}^0$-natural proof against $\mathsf{AC}^0[2]$, unconditional (R-02 Section 2). PRFs: LSTU (**unrefereed**): no $\mathsf{AC}^0$-natural proof can prove a lower bound greater than $2^{n^{7/(d-5)}}$ against depth-$d$ circuits, unconditional, stated for $d\ge7$ in their Corollary 31 (r2: m10); conditional on $\mathsf{NC}^1$-computable PRFs, there is a constant $c$ such that no natural proof can prove depth-$d$ bounds above $2^{n^{c/(d-1)}}$ (M-08-PA 3.3) | not recorded. **To be sourced** (Section 5 item 1) |
 
-### 1.2 Rule 4 for every bound of the table
+### 1.2 Rule 4 for the bounds of the table
 
-Problem; model; basis; size measure; depth; uniformity. "n.s." means "not stated in the
-source" as the file has it.
+Problem; model, basis; size measure; depth; uniformity. "n.s." means "not stated in the
+source" as the file has it. "n.g." means "not given in the quoted file at that place";
+the source was not checked for it (r2: m14). Run 1's heading claimed "every bound"; it
+omitted many (r2: m14). Run 2 adds rows, but claims no completeness: the rows cover the
+lower bounds of column 4, the bounds and thresholds of columns 5 to 7 that carry a size,
+and the oracle constructions of rows 6, 10, 11. The rows for Bogdanov, FLY, GK and BR take
+their fields from R-02 items 6 and 7 (**search record, open at the end**). Run 1's heading claimed "every bound"; it omitted many (r2:
+m14). The rows below now cover every bound and threshold the table states, except those
+listed after the table, whose fields the files give but I did not carry here.
 
-| Row | Problem | Model, basis | Size measure | Depth | Uniformity |
-| --- | --- | --- | --- | --- | --- |
-| 1 (Lemma F) | some $h$ on $r$ bits | De Morgan formulas, $\wedge,\vee$ fan-in 2, literals at leaves (K-05 1.1) | leaves | none | non-uniform |
-| 1 (Lemma R0) | most $f$ on $n$ bits | fan-in-2 $\wedge,\vee$ with $h$-gates of fan-in $\le\ell(n)$ (K-05 1.1, Definition R) | none | weighted depth, charge $w$ | non-uniform |
-| 2a | a diagonal language in time $t$ (MW17 p. 8:3) | circuits; basis n.s. at this place | n.s. at this place | n.s. | LOGTIME-uniform |
-| 2b | a language in $\Sigma^p_2$ (Kannan, as read in lecture notes) | circuits | gates (exposition) | none | non-uniform circuits |
-| 2c | SAT | RAMs, space $n^{o(1)}$ | time | n.a. | uniform |
-| 3 | affine dispersers for sublinear dimension, explicit (constructions cited by Li, Yang, not read) | circuits over $B_2$ | gates | unrestricted | non-uniform |
-| 4a (HR) | some $f\in\mathsf P$ | formulas whose gates are arbitrary functions of fan-in $\le k$ | leaves | none | non-uniform (n.s.) |
-| 4a (Bogdanov) | small-bias generators $SB_{n,2^{-15n}}$ | formulas with any gates of fan-in $c$ | leaves (p. 22:4) | none | formulas: n.s. |
-| 4b | "any problem in $\mathsf{NP}$" (AK10 p. 32) | width-5 branching programs | length | n.s. | n.s. |
-| 5 | $\oplus_m$ | De Morgan formulas | leaves | none | n.a. (one function per $m$) |
-| 6 | Andreev's function $A$ on $2n$ inputs | De Morgan formulas (K-03a: binary tree, literals at leaves, AND, OR) | leaves | none | as K-03a records it (for Ta-1: "not applicable") |
-| 7 | any $f$ (theorem); $T_N$ and $h^{\diamond k}$ (K-04, K-05) | fan-in-2 $\wedge,\vee$, negations at inputs (K-02: scout's reading of KRW's model) | none | depth | non-uniform |
-| 8a | every function with such circuits | input: fan-in-2 circuits, basis n.s. (GKW Section 2 not read); output: depth 3, unbounded fan-in | input: gates (n.s.); output: as in the OR/AND fan-ins | $c\log n$ to 3 | n.s. |
-| 8b | every function with such circuits | fan-in-2 circuits, basis n.s.; output $\mathsf{AC}^0$ | gates | $O(\log n)$ to $d$ | n.s. |
-| 10 | parity | threshold gates with real weights, unbounded fan-in | edges | $d\ge2$ | non-uniform |
-| 11 | parity | unbounded fan-in $\wedge,\vee$, negations at the inputs | $\wedge,\vee$ gates | $k$ | non-uniform (scout's reading, M-08-PA 4.1) |
+| Row | Bound | Problem | Model, basis | Size measure | Depth | Uniformity |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 | K-05 Lemma F | some $h$ on $r$ bits | De Morgan formulas, $\wedge,\vee$ fan-in 2, literals at leaves (K-05 1.1) | leaves | none | non-uniform |
+| 1 | K-05 Lemma R0 | most $f$ on $n$ bits | fan-in-2 $\wedge,\vee$ with $h$-gates of fan-in $\le\ell(n)$ (K-05 1.1, Definition R) | none | weighted depth, charge $w$ | non-uniform |
+| 1 | Lemma L1 (derived) | most $f$ on $n$ bits | the 16 binary functions and oracle gates of fan-in $\le\ell$ | gates (u); cost (a) | none | non-uniform |
+| 2a | MW17 p. 8:3 | a diagonal language in time $t$ | circuits; basis n.s. at this place | n.s. at this place | n.s. | LOGTIME-uniform |
+| 2a | Santhanam, Williams (as MW17 report) | a language of $\mathsf P$ | circuits; basis n.g. | size $O(n)$, unit n.g. | n.g. | P-uniform |
+| 2a | MW17 Thm 19 (oracle) | every language of $\mathsf{TIME}[n^k]^B$ | $B$-oracle circuits | size $O(n)$, unit n.g. | n.g. | constructible in $\mathsf{LOGSPACE}^B$ |
+| 2b | Kannan (lecture notes) | a language in $\Sigma^p_2$ | circuits | gates (exposition) | none | non-uniform circuits |
+| 2c | Williams, Thms 1.2, 7.3 (TR07-036 numbering) | SAT | RAMs, space $n^{o(1)}$ | time | n.a. | uniform |
+| 3 | Li, Yang Thm 1.1 | affine dispersers for sublinear dimension, explicit (constructions cited by Li, Yang, not read) | circuits over $B_2$ | gates | unrestricted | non-uniform |
+| 4a | HR Thm 3 | some $f\in\mathsf P$ | formulas whose gates are arbitrary functions of fan-in $\le k$ | leaves | none | non-uniform (n.s.) |
+| 4a | Bogdanov Thm 1 item 1 | small-bias generators $SB_{n,2^{-15n}}$ | formulas with any gates of fan-in $c$ | leaves (p. 22:4) | none | formulas: n.s.; generator "strongly explicit" (p. 22:4) |
+| 4a | Bogdanov's $F$ (p. 22:3, Thm 6) | a $(2^k,\varepsilon)$-biased $F$ | fan-in-two formulas; De Morgan formulas | leaves | none | n.s. |
+| 4a, 4b, 6 | OPS19 thresholds (A.1 of CHOPRS, "(Informal)") | $\mathsf{MKtP}[2^{\beta n}]$, every small enough $\beta>0$ | $B_2$-formulas; branching programs; $U_2$-formulas | $N^{2+\varepsilon}$, $N^{2+\varepsilon}$, $N^{3+\varepsilon}$; unit n.g. in M-06 Table 2B | none | n.g. |
+| 4a | FLY threshold | PRFs | $B_2$-formulas | leaves (FLY p. 25) | none | non-uniform unless said (FLY p. 5) |
+| 4b | AK10 p. 32 | "any problem in $\mathsf{NP}$" | width-5 branching programs | length | n.s. | n.s. |
+| 5 | Khrapchenko (as recalled) | $\oplus_m$ | De Morgan formulas | leaves | none | n.a. (one function per $m$) |
+| 5, 6 | FLY threshold | PRFs | $U_2$-formulas | leaves (FLY p. 25) | none | non-uniform unless said |
+| 6 | Håstad, Tal | Andreev's function $A$ on $2n$ inputs | De Morgan formulas (K-03a: binary tree, literals at leaves, AND, OR) | leaves | none | as K-03a records it (for Ta-1: "not applicable") |
+| 6 | CHOPRS Thm 48 (2) | $\mathsf{Andreev}_N$ | $\mathsf{GapAND}_{O(N)}$ over formulas with oracle gates of fan-in $N^{\beta}$ | formula size $N^{3-\varepsilon}$; oracle charge not stated in the source (M-06 Section 6) | top GapAND | n.g. |
+| 6 | CHOPRS Thm 48 (1) (Section 3) | $\mathsf{MCSP}[2^{\sqrt n}]$ | $\mathsf{GapAND}_{O(N)}$ over formulas with oracle gates of fan-in $N^{o(1)}$ (scout's reading of the subscript) | $N^2$ | top GapAND of fan-in $O(N)$ | n.g. |
+| 6 | GK (ECCC original p. 17) | PRFs | De Morgan formulas, fan-in two | leaves (original p. 8) | none | n.s. |
+| 6 | BR p. 39 | function families | AND/OR formulas | n.s. in the passage | none | n.s.; constructivity by circuits (scout's reading) |
+| 7 | KRW Thms 2.2, 2.3; K-05 Lemma D | any $f$ (theorem); $T_N$ and $h^{\diamond k}$ (K-04, K-05) | fan-in-2 $\wedge,\vee$, negations at inputs (K-02: scout's reading of KRW's model) | none | depth | non-uniform |
+| 8a | GKW Thm 2.1 | every function with such circuits | input: circuits of size $cn$, depth $c\log n$, basis and fan-in n.s. (GKW Section 2 not read); output: depth 3, unbounded fan-in | input: n.s.; output: as in the OR/AND fan-ins | $c\log n$ to 3 | n.s. |
+| 8a | Vi09 Thm 25 | every function with such circuits | input fan-in 2; output unbounded fan-in $\wedge,\vee$ with inputs $x_i,\bar x_i$ | edges (p. 32) (r2: m12) | $c\log n$ to 3 | n.s. |
+| 8b | OS18 Lemma 14 | every function with such circuits | fan-in-2 circuits, basis n.s.; output $\mathsf{AC}^0$ | gates | $O(\log n)$ to $d$ | n.s. |
+| 8b, 11 | LSTU p. 3, Cor. 31 | PRFs; natural proofs | depth-$d$ circuits | n.g. | $d$ ($d\ge7$ for Cor. 31) | n.g. |
+| 10 | IPS Cor. 4 | parity | threshold gates with real weights, unbounded fan-in | edges | $d\ge2$ | non-uniform |
+| 10 | IPS Cor. 3 | parity | generalized monotone (unate) gates | gates | $d$ | non-uniform |
+| 10 | CHOPRS p. 25:10 | parity | $\mathsf{TC}^0$ with oracle gates of fan-in $\le n^{\varepsilon}$ | wires; depth charge not stated on the page | $O(1/\varepsilon)$ | n.g. |
+| 10 | FLY threshold | PRFs | depth-$d$ $\mathsf{TC}^0$ | wires | $d$ | non-uniform unless said |
+| 11 | Håstad 1986 Thm 1 | parity | unbounded fan-in $\wedge,\vee$, negations at the inputs | $\wedge,\vee$ gates | $k$ | non-uniform (scout's reading, M-08-PA 4.1) |
+| 11 | CHOPRS Prop. 51 (E3$^{\mathcal O}$) | parity | $\mathsf{AC}^0$ with oracle gates | polynomial size; total oracle fan-in as a separate condition | constant | n.g. |
+| 11 | CHOPRS Prop. 51 (E1$^{\mathcal O}$) | $(n-k)$-$\mathsf{Clique}$, $k=(\log n)^C$ | $\mathsf{AC}^0_d$ with a single oracle gate of fan-in $O((\log n)^{4C})$ | $m^{1+\varepsilon_d}$, measure not stated in the source | $d$ | n.g. |
 
-## 2. Four lemmas of this run (derived)
+Bounds of the table with no row here; their fields are at the file and place cited in
+the cell, and were not carried: CHOPRS Thm 50 (M-06 Section 4); HR Prop. 7 (K-05-PA 2.4);
+CLMZ26, LZ26, PPSZ (M-08-PA 4.1); the upper bounds Hå86 Remark 6 (M-08-PA 4.1), Paturi,
+Saks and Chen, Tell p. 4 (M-02 Sections 1B, 4), MW17's simulation $O(t\log t)$ (M-07);
+the limits of methods GTT, LLS, Schürfeld (K-05-PA 5.1), GHKK Thms 3, 5, Cor. 7 and p. 12
+(Z-06-A2; R-02 item 6), FMT Remark 8.6 (K-05-PA 5.1), Tal Lemma 7.1 (K-03a), Buss,
+Williams Thms 1.1, 5.5 (Z-06 row 4); the Z-06-A2 $d$-form of row 3; CKKSZ Thm 3.6, RR Thm
+4.3, Yao, KW16 (R-02; M-06; M-02); the magnification threshold $n^{1+c^{-d}}$ (M-02
+Section 5; M-06 Table 2B).
 
-**Lemma L1 (counting survives oracle gates, in size).** Let $n\ge4$ and $2\le\ell\le n-2$.
-Consider circuits on $x_1,\dots,x_n$ whose gates are any of the 16 binary Boolean
-functions or oracle gates; an oracle gate of fan-in $m\le\ell$ computes $h_m$, where
-$(h_1,\dots,h_\ell)$ is one tuple of functions ($h_m$ on $m$ bits) chosen freely for
-each circuit. Size: the number of gates, each counted 1 (convention (u)). Let
-$s_0=\lfloor(2^{n-1}-1)/(2\ell(n+1))\rfloor-1$. Then at most half of the functions on
-$n$ bits have such a circuit with at most $s_0$ gates. Under convention (a) the same
-holds, since a circuit of cost at most $s_0$ has at most $s_0$ gates.
+## 2. Four lemmas of this note (derived)
 
-*Proof.* Tuples: $\prod_{m=1}^{\ell}2^{2^m}\le2^{2^{\ell+1}}$. A circuit with $s'$ gates
-in topological order, output at gate $s'$: each gate has one of $16+\ell\le17\ell$ types
-and an ordered list of $\ell$ inputs among the $n+s'$ earlier nodes (a binary gate uses
-the first two; overcounting is harmless). So at most $a^{s'}$ circuits, with
-$a=17\ell(n+s)^{\ell}$ for $s'\le s$. With $s'=0$ the output is a literal or constant:
-$n+2\le a$ functions. The number of functions computed with at most $s$ gates is at most
-$2^{2^{\ell+1}}\big(a+\sum_{s'=1}^{s}a^{s'}\big)\le2^{2^{\ell+1}}a^{s+1}$, as $a\ge3$
-(for $s\ge1$: $a+a\frac{a^s-1}{a-1}\le a^{s+1}$ is $2a^{s+1}+a^2-2a\le a^{s+2}$). Its logarithm
+**Lemma L1 (counting survives oracle gates, in size; restated in run 2).** Let $n\ge4$
+and $2\le\ell\le n-2$. Consider circuits on $x_1,\dots,x_n$ whose gates are any of the 16
+binary Boolean functions or oracle gates; an oracle gate of fan-in $m$, $1\le m\le\ell$,
+computes $h_m$, where $(h_1,\dots,h_\ell)$ is one tuple of functions ($h_m$ on $m$ bits)
+chosen freely for each circuit. Let
+$s_0=\lfloor(2^{n-1}-1)/(2\ell(n+1))\rfloor-1$ and $s_0^{(a)}=\lfloor(s_0-n)/2\rfloor$.
+
+(u) If size is the number of gates, each counted 1, then at most half of the functions
+on $n$ bits have such a circuit with at most $s_0$ gates.
+
+(a) If an oracle gate of fan-in $m$ costs $m-1$ and a binary gate costs 1, then at most
+half of the functions on $n$ bits have such a circuit of cost at most $s_0^{(a)}$
+(vacuous when $s_0^{(a)}<0$; at $\ell=2$ the smallest $n$ with $s_0^{(a)}\ge0$ is 10, part
+C4 of the script).
+
+*The step of run 1 that fails* (r2: M2). Run 1 derived (a) from (u) by "a circuit of
+cost at most $s_0$ has at most $s_0$ gates". Under (a) an oracle gate of fan-in 1 costs
+$1-1=0$, so a chain of $k$ such gates has cost 0 and $k$ gates. At $n=6$, $\ell=2$:
+$s_0=\lfloor31/28\rfloor-1=0$, and one fan-in-1 gate already has cost $0\le s_0$ and
+$1>s_0$ gates. The step is false. Whether run 1's bound $s_0$ itself holds under (a) is
+not decided here.
+
+*Proof of (u)* (run 1, unchanged; confirmed by the first audit). Tuples:
+$\prod_{m=1}^{\ell}2^{2^m}\le2^{2^{\ell+1}}$. A circuit with $s'$ gates in topological
+order, output at gate $s'$: each gate has one of $16+\ell\le17\ell$ types and an ordered
+list of $\ell$ inputs among the $n+s'$ earlier nodes (a binary gate uses the first two;
+overcounting is harmless). So at most $a^{s'}$ circuits, with $a=17\ell(n+s)^{\ell}$ for
+$s'\le s$. With $s'=0$ the output is a literal or constant: $n+2\le a$ functions. The
+number of functions computed with at most $s$ gates is at most
+$2^{2^{\ell+1}}\big(a+\sum_{s'=1}^{s}a^{s'}\big)\le2^{2^{\ell+1}}a^{s+1}$, as $a\ge3$ (for
+$s\ge1$: $a+a\frac{a^s-1}{a-1}\le a^{s+1}$ is $2a^{s+1}+a^2-2a\le a^{s+2}$). Its logarithm
 is at most $2^{\ell+1}+(s+1)(\log(17\ell)+\ell\log(n+s))$. For $s\le s_0<2^n$:
 $\log(n+s)\le n+1$ and $\log(17\ell)\le\ell(n+1)$, so the second term is at most
 $(s+1)\cdot2\ell(n+1)\le2^{n-1}-1$. As $\ell\le n-2$, $2^{\ell+1}\le2^{n-1}$. The total is
 at most $2^n-1$: at most $2^{2^n}/2$ functions. $\square$
 
-With $\ell=\lfloor n^{\beta}\rfloor$, $\beta<1$: most functions need about
-$2^n/(4n^{1+\beta})$ gates. The hypothesis $\ell\le n-2$ is needed: with $\ell=n$, one
-oracle gate computes any $f$. Computed check of the inequalities of the proof for
-$4\le n\le60$, $2\le\ell\le n-2$ (pairs with $s_0\ge0$), and of the geometric bound for
-$3\le a\le50$, $1\le s\le6$: `checks/R-01_lemmas.py`, part A, log
-`checks/R-01_lemmas.log`. The proof does not rest on the script.
+*Claim N (normalization; run 2).* Let $C$ be a circuit of the lemma with tuple $(h_m)$,
+and let $G_2$ be its number of gates of fan-in at least 2 (binary gates, and oracle gates
+with $m\ge2$). Then some circuit $C'$ with the same tuple computes the same function and
+has $G_2$ gates of fan-in at least 2 and at most $n+G_2$ gates of fan-in 1, so at most
+$n+2G_2$ gates.
+
+*Proof.* Call a node *basic* if it is an input or a gate of fan-in at least 2.
+(1) For every function $h$ on 1 bit and every $k\ge0$, $h^k$ (the $k$-fold composite,
+$h^0=\mathrm{id}$) is $\mathrm{id}$ or $h$. The four cases: $h=\mathrm{id}$ gives
+$\mathrm{id}$; $h=\neg$ gives $\mathrm{id}$ or $\neg$, as $\neg\circ\neg=\mathrm{id}$; $h$
+the constant $c$ gives $c$ for $k\ge1$. (2) By induction along the topological order,
+every node $v$ of $C$ computes $h_1^k(b)$ for some basic node $b$ and some $k\ge0$: a basic
+node with $k=0$; a fan-in-1 gate over a node computing $h_1^k(b)$ computes
+$h_1^{k+1}(b)$. By (1), $v$ computes $b$ or $h_1(b)$. (3) Build $C'$: keep the basic nodes
+in their order; right after each basic node $b$ add one fan-in-1 oracle gate computing
+$h_1(b)$; each input wire of a basic gate, and the output, that in $C$ came from a node
+computing $b$ (resp. $h_1(b)$) is taken from $b$ (resp. from the new gate over $b$). By
+induction along the order, every basic node of $C'$ computes what it computes in $C$.
+$C'$ has the $G_2$ basic gates and $n+G_2$ fan-in-1 gates. $\square$
+
+*Proof of (a).* Under (a) every gate of fan-in at least 2 costs at least 1 (a binary gate
+1, an oracle gate $m-1\ge1$) and a fan-in-1 gate costs 0. So a circuit of cost at most
+$s_0^{(a)}$ has $G_2\le s_0^{(a)}$, and by Claim N the same function has a circuit with
+at most $n+2s_0^{(a)}\le s_0$ gates. By (u), at most half of the functions have such a
+circuit. $\square$
+
+With $\ell=\lfloor n^{\beta}\rfloor$, $0<\beta<1$: most functions need about
+$2^n/(4n^{1+\beta})$ gates under (u), and cost about $2^n/(8n^{1+\beta})$ under (a). The
+hypothesis $\ell\le n-2$ is needed: with $\ell=n$, one oracle gate computes any $f$.
+Computed checks (`checks/R-01_lemmas.py`, log `checks/R-01_lemmas.log`): part A, the
+inequalities of the proof of (u) for $4\le n\le60$ (run 1); part C (run 2): (C1) point (1)
+of Claim N for $k\le20$; (C2) Claim N on 900 random circuits with $n\in\{4,5,6\}$,
+$\ell\in\{2,3\}$, many fan-in-1 gates, every node's truth table compared; (C3) the
+counterexample to run 1's step; (C4) $n+2s_0^{(a)}\le s_0$ for $4\le n\le200$. The proofs
+do not rest on the script.
 
 **Lemma L2 (parity with parity gates).** For all $n\ge2$ and $m\ge2$, $\oplus_n$ is
 computed by a formula whose gates are $\oplus$-gates of fan-in between 2 and $m$ (one
@@ -171,20 +275,23 @@ $[2,m]$, gate count, total fan-in, depth; exhaustive evaluation for $n\le12$):
 Consequences (derived). (i) Khrapchenko's bound $L(\oplus_n)\ge n^2$ (row 5) does not
 survive oracle gates of any fan-in $m\ge2$: the oracle formula has $n$ leaves under (u)
 and (a), and under a gate count with convention (a) it costs
-$\sum_v(\deg v-1)=n-1$. With $m=2$ this is the change of basis from $U_2$ to $B_2$.
-(ii) Håstad's parity bound (row 11) does not survive oracle gates of fan-in
-$m=\lfloor n^{\beta}\rfloor$ at depth $\lceil\log_mn\rceil$ (about $1/\beta$) when the
-total oracle fan-in is not bounded: fewer than $n$ gates suffice. In unbounded fan-in
-depth an AND of any fan-in is one level, so (u) and (a) agree here. The tree has total
-oracle fan-in at least $n$, above the $n/(\log n)^{\omega(1)}$ of CHOPRS Prop. 51. No
-conflict with Prop. 51.
+$\sum_v(\deg v-1)=n-1$. With $m=2$ this is the change of basis from $U_2$ to $B_2$. In
+the terms of the locality test: for every $\beta>0$ and $n\ge2^{1/\beta}$, so that
+$\lfloor n^{\beta}\rfloor\ge2$ (r2: m1). (ii) Håstad's parity bound (row 11) does not
+survive oracle gates of fan-in $m=\lfloor n^{\beta}\rfloor$ at depth
+$\lceil\log_mn\rceil$ (about $1/\beta$) when the total oracle fan-in is not bounded:
+fewer than $n$ gates suffice. In unbounded fan-in depth an AND of any fan-in is one
+level and one gate, so (u) and (a) agree here. The tree has total oracle fan-in at least
+$n$, above the $n/(\log n)^{\omega(1)}$ of CHOPRS Prop. 51. No conflict with Prop. 51.
 
 **Lemma R (the oracle-language reading is uninformative for one function).** Let $f$ be
 on $n$ bits and let a circuit model allow gates for a fixed oracle language $A$. If
 $A\cap\{0,1\}^n=f^{-1}(1)$, one gate over the inputs computes $f$. So no lower bound
-for $f$ above one gate survives every oracle language; under the reading of B-030 the
-relativization test for a non-uniform bound is the locality test at $\beta=1$. *Proof.*
-Immediate. $\square$
+for $f$ above one gate survives every oracle language. *Proof.* Immediate. $\square$
+For one function this is the conclusion the locality test reaches at $\beta=1$ (one
+arbitrary gate of fan-in $n$). It does not make the two tests the same: B-030's reading
+allows gates for one language of any fan-in, the locality test arbitrary functions of
+fan-in at most $n^{\beta}$ (r2: m17).
 
 **Lemma L4 (sketch: two local formulas from OPS19; unverified).** CHOPRS Prop. 64
 (M-06 Table 2B, row [43]): for every $\beta>0$ and constructive $s\le2^{\beta n}$,
@@ -193,71 +300,112 @@ $\mathsf{Gap\text{-}MKtP}\in[N,\mathrm{poly}(s),1]\text{–}\mathsf{Formula}\tex
 at most $N$ distinct inputs. Replacing it by a $B_2$-formula of at most $N$ leaves, or by
 a De Morgan formula of at most $\frac98N^2$ leaves (K-03a, Ta-1 proof), gives oracle
 formulas of size $N^{2+O(\beta)}$ over $B_2$ and $N^{3+O(\beta)}$ over $U_2$, with oracle
-fan-in $N^{O(\beta)}$ and adaptivity 1. These sit just above the OPS19 thresholds
+fan-in $N^{O(\beta)}$ and adaptivity 1. For $\beta$ small against $\varepsilon$ these
+sizes are below $N^{2+\varepsilon}$ and $N^{3+\varepsilon}$, the OPS19 thresholds
 $B_2$-$\mathsf{Formula}[N^{2+\varepsilon}]$ and $U_2$-$\mathsf{Formula}[N^{3+\varepsilon}]$
-for $\beta$ small against $\varepsilon$. **Unverified:** that the gap problem of
-Prop. 64 is the problem of the A.1 thresholds ($\mathsf{MKtP}[2^{\beta n}]$, "informal"
-in A.1); how A.1's "$\varepsilon$" and Prop. 64's "$\mathrm{poly}(s)$" compare; that a
-Formula-XOR leaf is an XOR of distinct inputs. If it stands, it places a locality wall
-at the quadratic ($B_2$) and cubic ($U_2$) thresholds for this problem.
+for $\mathsf{MKtP}[2^{\beta n}]$ (r2: m16, run 1 had "just above"). **Unverified:** that
+the gap problem of Prop. 64 is the problem of the A.1 thresholds
+($\mathsf{MKtP}[2^{\beta n}]$, "(Informal)" in A.1); how A.1's "$\varepsilon$" and Prop.
+64's "$\mathrm{poly}(s)$" compare; that a Formula-XOR leaf is an XOR of distinct inputs
+(this one holds without loss of generality: an XOR of a multiset of inputs is the XOR of
+those that occur an odd number of times; first audit). If it stands, it places a
+locality wall at the quadratic ($B_2$) and cubic ($U_2$) thresholds for this problem.
 
 ## 3. The wall that stops each row
 
 "Stops" means: the files name a reason why the method gives nothing above the cost of
-column 5. I name the wall only where a file supports it.
+column 5. I name the wall only where a file supports it for that row's method. Where a
+wall is located only above the reach, or only for another notion or another problem, I
+say so (r2: M4, M5, m5, m8, m9).
 
 | Row | Wall, if the files allow naming one | Evidence |
 | --- | --- | --- |
-| 1 Counting | **none of the three**: the stop is explicitness. Counting survives oracle gates (R0, L1) and relativizes along Kannan's route (derived); it is "presumably not" natural (RR p. 6) | rows 1, 2b |
+| 1 Counting | **none of the three**: the stop is explicitness. Counting survives oracle gates (R0; L1 under (u), and under (a) with $s_0^{(a)}$) and relativizes along Kannan's route (derived); it is "presumably not" natural (RR p. 6) | rows 1, 2b |
 | 2a Hierarchy | **relativization**, at the level of a fixed polynomial with linear-size uniform circuits. My reading of Thm 19, derived: a relativizing proof cannot show that $\mathsf{TIME}[n^k]$ has a language without $O(n)$-size logspace-constructible circuits | MW17 Thm 19 (M-07): an oracle under which $\mathsf{TIME}[n^k]$ has $O(n)$-size logspace-constructible oracle circuits; Santhanam, Williams relativizing (M-07) |
 | 2b Collapse and counting | relativization: **derived only**; the oracle is to be sourced | Z-06-A2; B-037 |
 | 2c Alternation trading | **not determined from the files**: the recorded stop is a limit theorem for the rules R0 to R2 (Buss, Williams), which is none of the three walls as recorded; relativization not determined | Z-06 row 4; B-032 |
-| 3 Gate elimination | **not determined from the files**. Candidates recorded: a conditional natural-proofs limit for effective measures, whose source says its measures "are not known to be effective"; GHKK's gadget limit, which does not reach Li, Yang's bridge (derived). CDJ: no barrier is known to apply | R-02 N20 row; Z-06-A2 (2) |
-| 4a Nechiporuk, formulas | **naturalness** (Bogdanov's $\oplus$-natural barrier at super-quadratic size, unconditional; not quasipolynomial-size natural). **Locality**: the method survives (HR); a matching local formula near $N^2$ is Lemma L4, a sketch | R-02 item 7; K-05-PA 2.4; Section 2 |
-| 4b Nechiporuk, BPs | **not determined from the files**: LSTU p. 6 say the natural-proofs barrier "does not seem to address" this threshold | R-02 item 7 |
-| 5 Khrapchenko | **none of the three as recorded**: the stop is a limit of the measure ($s_0s_1$, $C_0C_1$, convexity). The bound does not survive oracle gates (L2), so locality does not stop it | K-05-PA 5.1 item 6; R-02 item 6; Lemma L2 |
-| 6 Shrinkage | **locality**, at frontier D: the shrinkage bounds localize (Thm 48), and $\mathsf{MCSP}[2^{\sqrt n}]$ has $\mathsf{GapAND}_{O(N)}$-$\mathcal O_{N^{o(1)}}$-formulas of size $N^2$ below the threshold $N^{2.01}$ (Thm 48 (1); M-06 Table 2A); at cubic size for OPS19's problem only by Lemma L4 (sketch). **Naturalness**: located at $n^{2+\varepsilon}$ for the black-box notion (FLY), not above cubic for RR's notion (no source found; open search record) | M-06 Sections 2, 3; R-02 item 7 |
-| 7 Karchmer, Wigderson | **locality**, exact, for certifying $H(t)$ on iterated composition: K-05 Corollary M (proved), $\ell=\lfloor\log n\rfloor$, $w=c\log\log n$. It says nothing on $D(T_N)$ (K-05 4.1, "What Corollary M does not say") | K-05 4.1 |
-| 8a, 8b Depth reductions | not a lower-bound lemma; they move a target. 8b carries a naturalness wall at $2^{n^{c/(d-1)}}$ (LSTU, unrefereed) | M-08-PA 3.3 |
+| 3 Gate elimination | **not determined from the files**. Candidates recorded: a conditional natural-proofs limit (GHKK) for effective measures and for classes of predicates containing at least a $\frac1n$ fraction of $B_n$, whose source says its measures "are not known to be effective"; GHKK's gadget limit, which does not reach Li, Yang's bridge (derived). CDJ: no barrier is known to apply. Both from R-02's N20 row (**search record, open at the end**; r2: M3, M6) | R-02 N20 row; Z-06-A2 (2) |
+| 4a Nechiporuk, formulas | **naturalness, on my reading** (derived, unverified; r2: m6): Bogdanov's $\oplus$-natural barrier at super-quadratic size, unconditional, not quasipolynomial-size-natural. That it bounds Nečiporuk's method is my reading: no file says the method is $\oplus$-natural; Bogdanov says only that his item 1 "matches" Nečiporuk's bound, and FLY call the method natural in RR's sense (R-02 item 6, 7; **search record, open at the end**). **Locality**: the method survives (HR); a matching local formula near $N^2$ is Lemma L4, a sketch | R-02 items 6, 7; K-05-PA 2.4; Section 2 |
+| 4b Nechiporuk, BPs | **not determined from the files**: LSTU p. 6 say the natural-proofs barrier "does not seem to address" this threshold (R-02 item 7; **search record, open at the end**; r2: M3) | R-02 item 7 |
+| 5 Khrapchenko | **none of the three as recorded**: the stop is a limit of the measure ($s_0s_1$, $C_0C_1$, convexity). The bound does not survive oracle gates (L2), so locality does not stop it. Naturalness: no source names it natural after R-02's search (**search record, open at the end**; r2: M3). A black-box naturalness wall is located at its reach, $U_2$-formulas of size $n^{2+\varepsilon}$ if $\mathsf{NC}^1$ PRFs exist (FLY p. 20); whether Khrapchenko's method is black-box natural is not recorded, so that wall is not named here (r2: m20) | K-05-PA 5.1 item 6; R-02 items 6, 7; Lemma L2 |
+| 6 Shrinkage | **at the cubic reach: locality only through Lemma L4 (a sketch, three points unverified); otherwise not determined** (r2: m5). The shrinkage bounds localize (Thm 48 (2)). The frontier-D evidence, $\mathsf{MCSP}[2^{\sqrt n}]$ in $\mathsf{GapAND}_{O(N)}$-$\mathcal O_{N^{o(1)}}$-formulas of size $N^2$ (oracle fan-in: scout's reading of the subscript; r2: m4) below the threshold $N^{2.01}$ (Thm 48 (1); M-06 Table 2A), is for another problem at a quadratic threshold; it does not explain the cubic stop. **Naturalness**: located at $n^{2+\varepsilon}$ for the black-box notion (FLY), below the reach, for a notion FLY say the cubic bounds do not seem to meet; above cubic size for RR's notion no source found (R-02 item 7; **search record, open at the end**) | M-06 Sections 2, 3, Table 2A; R-02 items 6, 7; Section 2 |
+| 7 Karchmer, Wigderson | **not determined from the files** (r2: M5). K-05 Corollary M limits depth bounds robust in the sense of Definition R; no file records that a bound through the Karchmer-Wigderson relation is robust in that sense (K-05 4.2: no source found that states a depth lower bound for the model of 1.1 as valid in that sense). What would have to be shown: see row 7, locality. Naturalness: no statement for a proved bound after R-02's search (**search record, open at the end**) | K-05 4.1, 4.2; R-02 item 6 |
+| 8a, 8b Depth reductions | not a lower-bound lemma; they move a target. The depth-$d$ bounds that 8b would need face a naturalness wall at $2^{n^{c/(d-1)}}$ for natural proofs, conditional on $\mathsf{NC}^1$-computable PRFs (LSTU, unrefereed) | M-08-PA 3.3 |
 | 9 Hopcroft, Paul, Valiant | not determined: nothing recorded | — |
-| 10 Impagliazzo, Paturi, Saks | for parity: **the target's own upper bound** (Paturi, Saks, $\theta=\phi$). As a method: **naturalness**, located at $n^{1+O(\phi^{-d})}$ wires for the black-box notion if $\mathsf{TC}^0$ PRFs exist; for large $d$ this is above the IPS reach $n^{1+\Theta((1+\sqrt2)^{-d})}$ (arithmetic from $\nu_d\in\Theta((1+\sqrt2)^d)$; M-02 marks the exponent form a scout's reading), so the gap is not explained by the files. Locality does not stop it (it does not survive) | M-02 Section 4; R-02 items 5, 7; M-06 Section 4 |
-| 11 Switching lemma | for parity: **the target's own upper bound** (tight). As a method: **naturalness** (LSTU, unrefereed: $2^{n^{c/(d-1)}}$ from $\mathsf{NC}^1$ PRFs; $2^{n^{7/(d-5)}}$ unconditional for $\mathsf{AC}^0$-natural proofs); **locality** at frontier E, for the random-restriction technique of Prop. 51 (not stated for the switching lemma as such): $(n-k)$-$\mathsf{Clique}\in(\mathsf{AC}^0_d)^{\mathcal O}[m^{1+\varepsilon_d}]$ with one oracle gate of fan-in $O((\log n)^{4C})$ (CHOPRS Prop. 51; M-06 Table 2A) | M-08-PA 3.3, 4.1; M-06 |
+| 10 Impagliazzo, Paturi, Saks | **not determined from the files** (r2: M4, m8). The method reaches $\theta=1+\sqrt2$; the files name no reason why it stops there; IPS name their Problem 1, whose positive answer would give $\theta=(1+\sqrt5)/2$, "matching the upper bound" (M-02 Section 4). So the stop is not the target's upper bound. Locality does not stop it (it does not survive). Naturalness: called natural by AK10, whose notion on that page is QuasiP-natural (R-02 item 7; r2: hunt, M5); the one located wall is FLY's black-box wall at $n^{1+O(\phi^{-d})}$ wires if $\mathsf{TC}^0$ PRFs exist, above the IPS reach $n^{1+\Theta((1+\sqrt2)^{-d})}$ for large $d$ (part D of the script; the exponent form is M-02's scout's reading), and FLY do not name IPS there (R-02 items 6, 7, N20 row; **search record, open at the end**) | M-02 Section 4; R-02 items 5, 6, 7; M-06 Section 4 |
+| 11 Switching lemma | for parity: **the target's own upper bound** (tight in the exponent $1/(k-1)$). As a method: **naturalness** (LSTU, unrefereed: conditional on $\mathsf{NC}^1$-computable PRFs, a constant $c$ with no natural proof above $2^{n^{c/(d-1)}}$, the reach's form up to the constant $c$, which the file does not give; unconditional for $\mathsf{AC}^0$-natural proofs at $2^{n^{7/(d-5)}}$, $d\ge7$, above the reach). The switching-lemma proof is $\mathsf{AC}^0$-natural (RR; LSTU pp. 10 to 11; R-02 N20 row; **search record, open at the end**). **Not locality** (r2: m9): the parity bound does not survive oracle gates of fan-in $n^{\beta}$ (L2 (ii)); what survives is Prop. 51, by compression games and under a bound on total oracle fan-in, and its frontier-E construction, $(n-k)$-$\mathsf{Clique}\in(\mathsf{AC}^0_d)^{\mathcal O}[m^{1+\varepsilon_d}]$ with one oracle gate of fan-in $O((\log n)^{4C})$ (M-06 Table 2A), is for another problem | M-08-PA 3.3, 4.1; M-06; Lemma L2 |
 
 ## 4. Hypothesis X2, as far as the table goes
 
-X2 (charter): every proved cost-to-structure lemma stops at one of the walls locality,
-naturalness, relativization, and the wall can be named. Refuted by: a lemma whose reach
-none of the three limits; or a lemma that passes all three tests above linear size for
-circuits, or above cubic size for De Morgan formulas. My reading, derived; no overall
-verdict.
+X2 (`e2/CHARTER.md`, "Hypotheses"): "Every proved cost-to-structure lemma stops at one
+of three walls, and the wall can be named: locality, naturalness, relativization."
+Refuted by: "A lemma whose reach none of the three limits; or a lemma that passes all
+three tests above linear size for circuits, or above cubic size for De Morgan formulas".
+"Passes" is read by rule 2 of 0.1. My reading, derived; no overall verdict.
 
 | Row | Against X2 | Candidate refuter? |
 | --- | --- | --- |
-| 1 Counting | speaks against, mildly: what stops counting is explicitness, not one of the walls; but counting is not a cost-to-structure lemma for an explicit function | no: counting reaches no explicit function; its explicit form (2b) is fixed-polynomial |
+| 1 Counting | speaks against, mildly: what stops counting is explicitness, not one of the walls; but counting is not a cost-to-structure lemma for an explicit function | no, of the first kind: counting reaches no explicit function. Its explicit form is row 2b's bound, above linear size; for the second kind see below (r2: hunt, M1: run 1's reason "fixed-polynomial" does not exclude the second kind) |
 | 2a Hierarchy | fits (relativization, with an oracle in print) | no |
-| 2b Collapse | fits if the derived relativization stands | no |
+| 2b Collapse | fits if the derived relativization stands | no, if the derived relativization stands; see the second kind below (r2: M1) |
 | 2c Alternation trading | open; it speaks against X2 if relativization is shown not to stop it, since the recorded stop (Buss, Williams) is a limit of the rules | **candidate of the first kind**, pending the relativization question of B-032 |
-| 3 Gate elimination | open | **candidate of the first kind**: CDJ state that none of the barriers is known to apply. Not of the second kind: the reach is linear, not above |
-| 4a Nechiporuk, formulas | fits (naturalness in Bogdanov's sense; locality survives) | no |
-| 4b Nechiporuk, BPs | open (LSTU: the barrier "does not seem to address" it) | open |
-| 5 Khrapchenko | speaks against: the recorded stop is a limit of the measure; it does not localize (L2); no source calls it natural by name | **candidate of the first kind**. Not of the second: quadratic, below cubic |
-| 6 Shrinkage | fits (locality at frontier D; naturalness below cubic) | no. Not above cubic |
-| 7 Karchmer, Wigderson | fits for the composition route (K-05 Cor. M) | no |
+| 3 Gate elimination | open | **candidate of the first kind**: CDJ state that none of the barriers is known to apply (R-02 N20 row; **search record, open at the end**; r2: M3). Not of the second kind: the reach is linear, not above |
+| 4a Nechiporuk, formulas | fits on my reading (naturalness in Bogdanov's $\oplus$-natural sense, which no file states for the method; R-02 items 6, 7, **search record, open at the end**; locality survives) (r2: m6, M3) | no, on that reading; open otherwise |
+| 4b Nechiporuk, BPs | open (LSTU: the barrier "does not seem to address" it; R-02 item 7, **search record, open at the end**) | open |
+| 5 Khrapchenko | open (r2: M3, m20). The recorded stop is a limit of the measure; the bound does not localize (L2); no source names the method natural, but that is the result of R-02's search only (**search record, open at the end**). A black-box naturalness wall sits at its quadratic reach (FLY), for a notion no file applies to the method | **candidate of the first kind**, pending whether the method is natural (RR) or black-box natural (FLY). Not of the second: quadratic, below cubic |
+| 6 Shrinkage | fits if Lemma L4 stands (locality at the cubic reach for OPS19's problem); otherwise open at the cubic reach (r2: m5). Naturalness is located below the reach (black-box, a notion the cubic bounds do not seem to meet) and, for RR's notion, not above cubic (no source found; **search record, open at the end**) | not of the second kind: not above cubic. First kind: open until L4 is checked |
+| 7 Karchmer, Wigderson | **not determined** (r2: M5): Corollary M limits robust depth bounds, and no file says the method is robust | open |
 | 8a, 8b | not lemmas of the kind X2 speaks of (reductions) | no |
 | 9 HPV | open (nothing recorded) | open |
-| 10 IPS | fits weakly: a naturalness wall is located above the reach; for parity the stop is parity's own upper bound, which is none of the walls | open: whether "the target is easy" counts as a wall is for R-04 |
-| 11 Switching lemma | fits (naturalness, unrefereed source; locality at frontier E); for parity the stop is again the target's own upper bound | no |
+| 10 IPS | open (r2: M4, m8): the stop at $\theta=1+\sqrt2$ is named by no file and is below parity's upper bound; the one located wall (FLY's black-box wall, conditional, not stated for IPS; R-02 item 7, **search record, open at the end**) sits above the reach for large $d$; locality does not stop it | **candidate of the first kind** on the files, pending what stops IPS (their Problem 1) and whether the method is black-box natural |
+| 11 Switching lemma | fits by naturalness (LSTU, unrefereed; conditional wall of the reach's form, constant not given; that the proof is natural: R-02 N20 row, **search record, open at the end**); for parity the stop is the target's own upper bound. Locality does not stop the parity bound (L2 (ii)) (r2: m9, M3) | no, if LSTU's conditional wall is taken; it rests on an unrefereed source |
 
 **Second kind of refuter** ("passes all three tests above linear size for circuits, or
-above cubic size for De Morgan formulas"): no row has a recorded reach above linear size
-for general circuits or above cubic size for De Morgan formulas (column "best bound").
-So no row can be a refuter of the second kind (derived from the table).
+above cubic size for De Morgan formulas"). Re-derived from the cells in run 2 (r2: M1).
+Run 1 said that no row has a recorded reach above linear size for general circuits. That
+is false: row 2b records $\Sigma^p_2\not\subseteq\mathrm{SIZE}[n^k]$ for each fixed $k$,
+and row 1 carries the same bound as its explicit form.
 
-**A recurring stop that X2 does not name.** In rows 5, 10 and 11 the bound is proved for
-parity and is tight or nearly tight for parity (K-03a; M-02; M-08-PA 4.1). The stop
-there is the target's own complexity. LSTU p. 3 (unrefereed; M-08-PA 4.1): "The
-challenge is to prove a stronger lower bound for some other explicit function." Whether
-this is a fourth wall or a case of the others is for R-04.
+- *Rows whose recorded bound lies above linear size for circuits.* Row 2b (general
+  circuits, each fixed polynomial; row 1's explicit form is the same bound). Row 2a
+  (LOGTIME-uniform circuits of size $O(t/\log^3t)$). If "circuits" in X2 includes
+  restricted classes: row 10 (depth-$d$ threshold circuits, $n^{1+1/(\nu_d-1)}$ wires) and
+  row 11 (depth-$k$ $\mathsf{AC}^0$, exponential size). Which reading the charter means
+  is not settled here. Formula bounds (rows 4a, 5, 6) and the branching-program bound (row
+  4b) are not circuit-size bounds; formulas enter through the second clause. Row 2c is for
+  RAMs; rows 8a, 8b are reductions; row 3 is linear; row 7 bounds depth, not size; row 9
+is to be sourced.
+- *Rows above cubic size for De Morgan formulas.* None: row 6 is cubic up to
+  polylogarithmic factors, rows 4a and 5 are quadratic.
+- *For each such row, a test it fails, by its cells.* Row 2a relativizes (MW17, as M-07
+  records). Row 2b, and row 1's explicit form, relativize: **derived only** (Z-06-A2;
+  B-037), with the oracle to be sourced; its locality cell is not recorded and its
+  naturalness is not determined. Row 10 is called natural by AK10 (p. 14:32, R-02 item 6,
+  **search record, open at the end**); the notion AK10 define there is QuasiP-natural
+  (decision in time $2^{n^c}$), while root `CHARTER.md` test 2 asks for time polynomial in
+  the truth table. So row 10 fails the natural-proofs test only if AK10's sentence is read
+  in RR's or the charter's sense; otherwise its second-kind status is **not determined**:
+  it does not survive oracle gates (row 10, locality), and its relativization is to be
+  sourced (r2: hunt, M5). Row 11 is $\mathsf{AC}^0$-natural (RR pp. 7 to 8;
+  LSTU; R-02 N20 row, **search record, open at the end**).
+- *So*: no row is shown by its cells to be a refuter of the second kind. Rows 2a and 11
+  are excluded on quoted statements: row 2a on MW17 as M-07 records it; row 11 on R-02
+  (RR; LSTU pp. 10 to 11: a property testable by a depth-2 $\mathsf{AC}^0$ circuit of size
+  $O(N^2)$). Row 2b (and row 1's explicit form) is excluded only by the derived
+  relativization of Z-06-A2 and B-037; if that step failed, it would be undetermined.
+  Row 10 is excluded only if AK10's "natural" is read in RR's or the charter's sense; it is
+  undetermined otherwise. What would settle row 10: a source that states IPS's property in
+  RR's sense (polynomial time in $N$), or that the method relativizes in some stated
+  sense.
+
+**A recurring stop that X2 does not name.** In rows 5 and 11 the bound is proved for
+parity and is tight or nearly tight for parity: in row 5 up to the factor $\frac98$
+(K-03a Ta-1), in row 11 in the exponent $1/(k-1)$ of $n$, with constants $(1/10)^{k/(k-1)}$
+and 1 in the exponent (M-08-PA 4.1). The stop there is the target's own complexity. LSTU
+p. 3 (unrefereed; M-08-PA 4.1): "The challenge is to prove a stronger lower bound for
+some other explicit function." Row 10 is not such a case: IPS's bound does not match
+parity's upper bound, as IPS themselves say (M-02 Section 4; r2: M4). Whether "the
+target is easy" is a fourth wall or a case of the others is for R-04.
 
 ## 5. What is missing for a complete table: proposed scout issues
 
@@ -265,73 +413,92 @@ In order of how many cells each would fill (my estimate).
 
 1. **Relativization of circuit lower-bound techniques.** Read Wilson, "Relativized
    circuit complexity" (located, not opened: K-05-PA Section 7), the journal version of
-   Aehlig, Cook, Nguyen, and whatever states an oracle form of rows 3 to 6, 10, 11.
-   Fills the relativization column of six rows, or shows it has no standard sense there.
+   Aehlig, Cook, Nguyen, and whatever states an oracle form of rows 3 to 8b, 10, 11.
+   Fills the relativization column of up to eight rows, or shows it has no standard sense
+   there.
 2. **Wegener 1987, the formula and depth chapters** (copy in `sources/pdf/`, ECCC):
    Nečiporuk's bound (formulas over $B_2$; branching programs), Khrapchenko's bound,
    Subbotovskaya and Andreev, and any depth reduction. Fills the statement cells of rows
    4a, 4b, 5, 6, and possibly 8a, with the classical sources' own parameters.
-3. **Hopcroft, Paul, Valiant 1977** (J. ACM): the theorem with parameters, its pebbling
-   lemma, what limits it, whether it relativizes. Fills row 9, now empty.
+3. **Hopcroft, Paul, Valiant 1977**: the theorem with parameters, its pebbling lemma,
+   what limits it, whether it relativizes. Fills row 9, now empty. (The venue is not
+   recorded in any file; run 1's "(J. ACM)" was from memory and is withdrawn; r2: m19.)
 4. **Locality of gate elimination.** Does a gate-elimination bound survive gates of
    fan-in $n^{\beta}$ (start: HR Thm 1 on circuits with medium fan-in, K-05-PA 2.4;
    GHKK's framework)? Fills the locality cell of row 3 and decides its X2 entry.
 5. **Relativization of alternation trading**: does Williams 2008 or Buss, Williams 2015
    say; the query-tape point of B-032. Decides row 2c.
-6. **Karchmer, Wigderson 1990** (issue K-01, open): the theorem in the source, the
-   monotone ST-CONN bound, and what the source says about limits. Row 7.
+6. **Karchmer, Wigderson 1990** (issue K-01, open) and **the KW relation with oracle
+   gates**: the theorem in the source, the monotone ST-CONN bound, what the source says
+   about limits; and whether a bound through $C(R_f)$ is robust in the sense of K-05
+   Definition R. Decides row 7 (r2: M5).
 7. **Valiant 1977 and Calabro 2008** (Valiant: no open copy, for the owner), GKW
    Section 2: the model of row 8a and any statement on locality or naturalness.
 8. **The refereed version of LSTU**, if any: rows 8b and 11 rest on an unrefereed
    preprint for the naturalness wall.
-9. **Kannan 1982** (for the owner): row 2b, and the oracle that stops it.
+9. **Kannan 1982** (for the owner): row 2b, its locality, and the oracle that stops it.
 10. **Lemma L4 against the source**: read CHOPRS A.1 and Prop. 64 for the OPS19 rows
-    and check the three unverified points. Rows 4a and 6.
+    and check the three unverified points. Rows 4a and 6; decides row 6's X2 entry.
+11. **Black-box naturalness of Khrapchenko's and IPS's methods** (r2: m15, m20, m8): does
+    a source say whether either is natural in RR's sense or black-box natural in FLY's;
+    whether Khrapchenko's measure is a formal complexity measure in RR's sense; what IPS's
+    Problem 1 asks. Rows 5 and 10.
+12. **Locality of the hierarchy rows and of 8b** (r2: m15): MW17, Santhanam, Williams,
+    Kannan, OS18, IMP11, read for any statement with oracle gates. Rows 2a, 2b, 8b.
+13. **Prior art for Lemmas L1, L2, R and Claim N** (protocol rule 2; r2: m15): a scout run
+    before these lemmas are used beyond this table.
 
 ## 6. Status of each cell class, and what an audit must check first
 
 | Cell class | Status |
 | --- | --- |
-| Quotations of audited sheets (most cells) | as the sheet: sourced (with the sheet's read depth), or proved (K-04, K-05 listed statements). Marked where the sheet marks a reading, a doubt, "as the paper reports", "unrefereed" |
+| Quotations of audited sheets (most cells) | as the sheet: sourced (with the sheet's read depth), or proved (K-04, K-05 listed statements). Marked where the sheet marks a reading, a doubt, "as the paper reports", "unrefereed", "(Informal)", and, for R-02 items 6 and 7, "search record, open at the end" |
 | Cells resting on derived statements of other files (Z-06 row 1 $d$-form and gadget repair; B-030, B-037 oracle tests; K-05 Lemma C lower bound) | derived, as there |
-| Lemmas L1, L2, R and their consequences | derived (this run) |
-| Lemma L4 | derived sketch, three points unverified |
-| Arithmetic cells ($n^{2-\beta}/\log n$; $(3-o(1))\log n$) | derived |
+| Lemmas L1 (with Claim N), L2, R and their consequences | derived |
+| Lemma L4 | derived sketch, three points unverified (one of them settled by the first audit) |
+| Arithmetic cells ($n^{2-\beta}/\log n$; $(3-o(1))\log n$; the IPS exponents) | derived; the IPS exponents computed (part D) |
 | Section 3 (walls) and Section 4 (X2) | derived: my reading of the recorded statements |
-| Cells "to be sourced" | open |
+| Cells "to be sourced", "not determined" | open |
 
 **An audit should check first:**
-1. That every quoted cell matches its file and place: in particular rows 4a, 6, 10, 11
-   against R-02 items 6 and 7 (their words, marks and scope), and rows 6, 10, 11 against
-   M-06 Sections 3, 4 and Table 2A.
-2. Lemma L1: the count, and the condition $\ell\le n-2$.
-3. Lemma L2 and its consequence (i): that Khrapchenko's lemma, as a lemma, fails with
-   oracle gates; and consequence (ii) against CHOPRS Prop. 51.
-4. Lemma L4: the three unverified points; whether it may stand in Section 3 at all.
-5. The wall assignments of Section 3 for rows 4a, 6, 10: whether a wall located above
-   the reach may be called the wall that stops the row.
+1. Lemma L1 (a): Claim N, its point (1), and that a fan-in-1 gate is the only gate of
+   cost 0 under (a). The counterexample to run 1's step.
+2. Section 4, the second kind: that the list of rows above linear size is complete, and
+   that each failed test is the one the row's cell records.
+3. That every use of R-02 items 6 and 7 carries "search record, open at the end".
+4. Rows 7 and 10: the new "not determined" walls, against K-05 4.1, 4.2 and M-02 Section 4.
+5. Row 6 and row 11 in Sections 3 and 4: the walls restated (L4 for row 6; no locality
+   for row 11).
 6. That no cell states as known what no file records.
 
 ## Not verified
 
-- Every statement taken from the files is taken as the file records it; I opened no
-  source. Where a file marks a reading, a doubt or an unrefereed source, the mark is
-  carried at the cell.
+- Every statement taken from the files is taken as the file records it; no source was
+  opened in either run. Where a file marks a reading, a doubt, an unrefereed source or a
+  search record open at the end, the mark is carried at the cell.
 - Row 2a: MW17 p. 8:3 is "as the paper reports" (time hierarchy and simulation sizes);
   Santhanam, Williams not read by anyone here.
-- Row 2b: Kannan read only in an exposition (Z-06).
+- Row 2b: Kannan read only in an exposition (Z-06). The relativization of Kannan's route
+  is derived (Z-06-A2; B-037); Section 4's exclusion of row 2b from the second kind rests
+  on it.
 - Row 3: Li, Yang Section 4.1 not read by anyone here (Z-06-A2).
+- Row 4a: that Bogdanov's $\oplus$-natural barrier bounds Nečiporuk's method is my
+  reading (Section 3).
 - Row 4b: the AK10 sentence on width-5 branching programs is AK10's report; Nečiporuk
   1966 and Razborov 1991 not opened.
+- Row 5: FMT Thm 7.10 is "as the paper reports; not sourced here" (K-03b 1.3).
+- Row 6: the cubic-level locality wall rests on Lemma L4, a sketch.
 - Row 7: Karchmer, Wigderson's theorem is KRW's citation (K-02); the $(3-o(1))\log n$
   is my arithmetic from Lemma D and row 6.
 - Row 8a: GKW Section 2 (model) and Valiant 1977 not read; Vi09 Theorem 25 read in text
-  only (M-08-PA).
+  only (M-08-PA), and Vi09 knows no full proof.
 - Rows 8b, 11: the naturalness walls rest on LSTU, unrefereed.
-- Row 10: the constant 11 for unlayered circuits (M-02's doubt).
+- Row 10: the constant 11 for unlayered circuits (M-02's doubt); the form
+  $\Theta((1+\sqrt2)^{-d})$ of the exponent is M-02's scout's reading.
 - Lemma L4: three points listed in Section 2.
-- Lemmas L1 and L2: the script checks finite ranges only; the proofs are the evidence.
+- Lemmas L1 and L2, Claim N: the script checks finite ranges and random circuits only;
+  the proofs are the evidence.
 
-Search for prior statements of Lemmas L1, L2, R: not done in this run (no scout run
-preceded this builder run on these lemmas). They are routine; I claim nothing about
-whether they are in print.
+Search for prior statements of Lemmas L1, L2, R and Claim N: not done (no scout run
+preceded either builder run on these lemmas; proposed as Section 5 item 13). I claim
+nothing about whether they are in print.
