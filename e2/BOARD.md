@@ -33,7 +33,7 @@ the abstract says that the full text qualifies.
 | M-07 | Scout, then builder. Is an amplification theorem with a superlinear size threshold in print for $\mathsf{NC}^1$ against $\mathsf{P}$? | The search record under at least five names; the nearest sources, with Murray, Williams 2017 and tree evaluation among them; then the theorem with its sheet, or a written reason why the self-reduction of circuit evaluation gives none (N16) | M-03 | audited-pass on the second audit (run 251): the answer is a theorem in print with its sheet, Allender, Koucký 2010, Theorem 4.5 (sourced, read in the published text); its hypothesis bounds size at logarithmic depth; the steps from the printed theorem to $\mathsf P\not\subseteq\mathsf{NC}^1$ are the scout's, derived, and the audit finds them correct. No builder run is needed. Three minor defects open, listed in `2026-12-09-M-07-auditor-2.md` |
 | M-08 | Builder. Seeds S-D and S-pad (N15) | Proof or refutation with exact parameters; for S-D the source if it is in print | | builder's note `notes/m/M-08-constant-depth-and-padding.md` audited-pass on its first audit (run 260): no major defect, thirteen minor, listed in `2026-12-09-M-08-auditor-4.md`; every numbered statement read step by step and confirmed, the depth reduction and the padding lemma also by independent code. Statements derived, audited once; no ruling yet. The scout note `notes/m/M-08-prior-art.md`: audited-pass on its third audit (run 257) |
 | M-09 | Scout. The amplification phenomenon for provability in Chen, Li, Oliveira 2024 | Exact statements: which bounds, which theories; the relation to the rows of the ledger | | open |
-| M-10 | Builder. The threshold ledger | The table of 6.1; every cell with a source at full-text depth or a status | M-01 to M-08, K-02, K-03 | running |
+| M-10 | Builder. The threshold ledger | The table of 6.1; every cell with a source at full-text depth or a status | M-01 to M-08, K-02, K-03 | builder run handed in (run 271), merged into `team/m`: `notes/m/M-10-threshold-ledger.md`, status derived; its audit is running (run 274) |
 
 ## Team K: composition and depth
 
@@ -332,6 +332,7 @@ starts fresh and the usage watch is the limit that binds. Up to 4 agents at once
 | 268 | K-11 | scout | `2026-12-13-K-11-scout-1.md` | handed in as `2026-12-13-K-11-scout-1.md`: a row per claim of N24 to N30; the one-level bound found in print for De Morgan formulas; one claim of N24 corrected; for N27 and N29 no source found after the searches listed, with a nearest source named; five sources not opened. Not audited yet |
 | 269 | K-18 | scout | `2026-12-13-K-18-scout-1.md` | handed in as `2026-12-13-K-18-scout-1.md`: every row of N33 given a verdict against the sheets or a source; several rows corrected; six rows added; doubling factors computed by the scout (derived). Not audited yet |
 | 270 | K-15 | builder, computation (on a run branch) | `2026-12-13-K-15-builder-1.md` | running |
-| 271 | M-10 | builder (on a run branch) | `2026-12-13-M-10-builder-1.md` | running |
+| 271 | M-10 | builder (on a run branch) | `2026-12-13-M-10-builder-1.md` | handed in as `2026-12-13-M-10-builder-1.md`, merged from its run branch: the ledger with the target rows set apart, eighteen further rows, a list of corrections of the seed rows, one claim of the builder with a script. Not audited yet |
 | 272 | K-18 | auditor, first | `2026-12-13-K-18-auditor-1.md` | running |
 | 273 | K-11 | auditor, first | `2026-12-13-K-11-auditor-1.md` | running |
+| 274 | M-10 | auditor, first | `2026-12-13-M-10-auditor-1.md` | running |
