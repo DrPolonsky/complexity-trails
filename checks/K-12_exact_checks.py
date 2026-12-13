@@ -6,11 +6,12 @@ Deterministic.  Run: python3 checks/K-12_exact_checks.py > checks/K-12_exact_che
 
 C1  The constant of Lemma 26.1: 5(1-H(1/5)) > 1.39, as the exact inequality
     3125^100 < 2^1161  (5 H(1/5) = log2(3125/256)).
+    C1b (run 285): 2^(-1.39) < 0.382, as 382^100 * 2^139 > 1000^100.
 C2  Lemma 26.1 beside the proof: for k <= 300,
     S_k := sum_{j<=k-1} C(5k,j) satisfies S_k^100 < 2^(361 k),
     i.e. 2^(k-1) Pr[Bin(5k,1/2) <= k-1] < 2^(-0.39k-1).  Also the exact value of
     2^(k-1) Pr[Bin(5k,1/2)<=k-1] for k <= 10.
-C3  Negative binomial identity: for p in {1/2, 2/3, 4/7, 8/14, 5/8}, k <= 6, m <= 30:
+C3  Negative binomial identity: for p in {1/2, 2/3, 4/7, 8/15, 5/8} (five distinct values; run 285: 8/14 = 4/7 replaced by 8/15), k <= 6, m <= 30:
     Pr[r_1+...+r_k <= m] (exact convolution of geometric laws) = Pr[Bin(m,p) >= k].
 C4  Separation probabilities, exhaustive:
     (a) uniform colourings with classes of sizes ceil(n/2), floor(n/2), 2 <= n <= 12:
@@ -27,6 +28,7 @@ C6  Hockey stick sum_{m=k}^{5k} C(m-1,k-1) = C(5k,k), and C(5k,k)*256^k <= 3125^
 C7  ceil(log2 ceil(n/2)) = ceil(log2 n) - 1 for 2 <= n <= 10^6.
 C8  Remark 3 of N27: for c = 3..6, the k <= 300 with 2^(k-1) Pr[Bin(ck,1/2)<=k-1] >= 1/2
     (exact); the root c* of c(1-H(1/c)) = 1 (FLOAT, bisection).
+    C8b (run 285): the exact value at (c,k) = (4,18), a step of section 7.
 """
 import itertools, math
 from fractions import Fraction as F
@@ -41,6 +43,9 @@ print("C1  3125^100 < 2^1161:", 3125**100 < 2**1161)
 assert 3125**100 < 2**1161
 # also: 5(1-H(1/5)) = 5 - log2(3125/256) = 13 - log2(3125)
 print("    FLOAT 5(1-H(1/5)) =", 13 - math.log2(3125))
+# C1b (added in run 285): 2^(-1.39) < 0.382, as 382^100 * 2^139 > 1000^100
+print("C1b 2^(-1.39) < 0.382, i.e. 382^100 * 2^139 > 1000^100:", 382**100 * 2**139 > 1000**100)
+assert 382**100 * 2**139 > 1000**100
 
 # C2
 ok = True
@@ -67,7 +72,7 @@ def geom_sum_cdf(k, m, p):
     return sum(q for s, q in dist.items() if s <= m)
 
 ok = True
-for p in [F(1, 2), F(2, 3), F(4, 7), F(8, 14), F(5, 8)]:
+for p in [F(1, 2), F(2, 3), F(4, 7), F(8, 15), F(5, 8)]:
     for k in range(1, 7):
         for m in range(0, 31):
             lhs = geom_sum_cdf(k, m, p)
@@ -180,4 +185,8 @@ for _ in range(200):
     if g(mid) < 0: lo = mid
     else: hi = mid
 print(f"C8  FLOAT c* (root of c(1-H(1/c))=1) = {lo:.6f};  c*+1 = {lo+1:.6f}")
+# C8b (added in run 285): the exact value used as a step in section 7 of the note
+v418 = F(2**17) * binom_cdf_le(72, 17, F(1, 2))
+print(f"C8b exact 2^17 Pr[Bin(72,1/2)<=17] = {v418.numerator}/{v418.denominator} ~ {float(v418):.6f}; >= 1/2: {v418 >= F(1, 2)}")
+assert v418 >= F(1, 2)
 print("ALL ASSERTIONS PASSED")
