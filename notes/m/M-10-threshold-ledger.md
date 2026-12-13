@@ -779,7 +779,7 @@ a separation and have no row.
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | B9d | $\mathsf{EXP}\not\subset\mathsf{NC}^1$ | MKtP$[n^\alpha]$ (C20-2), MKtP$[(\log n)^d]$ (C20-5), "a subexponentially-sparse problem computable in $2^{n^{o(1)}}$ time" (C20-6, a sentence without number or proof); $n$ the input length | probabilistic De Morgan formulas: AND, OR, NOT; leaves; depth n.s.; uniformity n.s. (scout's reading: non-uniform) | C20-2 (Thm 1.3 (2), p. 1336): $\exists\varepsilon>0$ $\forall$ small $\alpha$: no $n^{2+\varepsilon}$-size probabilistic formulas. C20-5 (Thm 1.4 (2)): for any unbounded $f(n)$, $\exists d$: no $n^2(\log n)^{f(n)}$-size ones | same problem family and model, proved: P-1 (Thm 1.5 (1)): MKtP$[t(n)]$, $c\log n<t(n)\le n/20$, no probabilistic formulas of size $n^{2-K/\log\log n}/t(n)$; gap form P-3 (Thm 5.2) | CJW20 p. 1337: "an arbitrarily small gap between the magnification threshold and known lower bounds for probabilistic formulas". Derived here, from P-1 with $t=n^\alpha$: proved exponent $2-\alpha-o(1)$ against needed $2+\varepsilon$ | compression of a sparse problem: Thm 5.1, adapted from CJW19 (for $f$ of sparsity $S$, $H$ on $\Theta(\log S)$ bits; as the paper reports; M-05, 2) | none with parameters in the sheets: CHO22 says the probabilistic-formula result is subject to the barrier "based on ideas analogous" to frontier D, with no statement (M-06 Table 2C) | size at unbounded depth; compression of a sparse problem; cols. 9, 10: CJW20, and Fan, Li, Yang p. 22: the $n^{2-o(1)}$ bound for MCSP against probabilistic $U_2$-formulas rests on a derandomized shrinkage theorem; Tal's shrinkage "is black-box natural" (R-02, 6) |
 | B9e | $\mathsf{EXP}\not\subset\mathsf{NC}^1$ | MKtP$[p(N)]$ (M-12; MMW19 Thm 1.7 bullet 6); MCSP$^{\mathsf{EXP}}[n^{10}]$ (M-18, a sentence) | circuits; basis n.s.; size measure n.s.; depth $O(\log N)$; non-uniform (p. 5) | no $N\cdot\mathrm{poly}(p(N))$-size $O(\log N)$-depth circuits (Thm 1.7, p. 4; proof omitted, "each claim follows easily", p. 10); M-18: no quasi-linear size circuits of logarithmic depth | not stated in the source; "proving even lower bounds for $O(N)$-size $O(\log N)$-depth circuits remains an open challenge" (p. 3) | no gap stated | the unconditional constructions M-U4 (MKtP$^A$ with oracle gates for $B\in\mathsf{TIME}[2^{O(p(N))}]^A$ of input length $\ell(\log N)\cdot\mathrm{poly}(\log\log N)$; M-05, 6) | M-U4, as in column 7; for MCSP, CHO22 Prop. 64 row [40]: $\mathsf{MCSP}[s]\in[O(N/\mathrm{poly}(s)),\mathrm{poly}(s),O(n/\log s)]\text{–}\mathsf{Circuit}[N/\mathrm{poly}(s)]$ | size at fixed depth (logarithmic); compression; MMW19 |
-| B9f | $\mathsf{EXP}\not\subseteq\mathsf{NC}^1$ | $\mathsf{MKtP}[n^c,2n^c]$; Thm 14: $\mathsf{MKtP}[(\log N)^d,(\log N)^d+c\log N]$ | $\mathsf{AC}^0\text{-}\mathsf{XOR}$; size = gates; depth of the $\mathsf{AC}^0$ part n.s. in the statement; uniformity n.s. (scout's reading: non-uniform) | frontier A1 (p. 25:3): $\notin\mathsf{AC}^0\text{-}\mathsf{XOR}[N^{1.01}]$ for large $c$; Thm 14 (p. 25:14) (M-06, Table 2A) | for this problem: not recorded in the parts of M-06 read here; frontier item A3 is a bound for Majority against oracle $\mathsf{AC}^0[\oplus]$ (Prop. 40; M-06, 3): another problem | no gap stated for this problem | the proof of Thm 14 cites [43] for $\mathsf{AND}_{O(N)}\text{-}L_{O(\theta(N))}\text{-}\mathsf{XOR}$ with $L\in\mathsf{EXP}$ | A1$^{\mathcal O}$, Prop. 40: $\mathsf{AND}\text{-}\mathcal O\text{-}\mathsf{XOR}[N^{1.01}]$, oracle fan-in $\mathrm{poly}(n)$, number of oracle gates n.s. (M-06, Table 2A) | size at small fixed depth; compression of a gap problem; CHO22 |
+| B9f | $\mathsf{EXP}\not\subseteq\mathsf{NC}^1$ | $\mathsf{MKtP}[n^c,2n^c]$; Thm 14: $\mathsf{MKtP}[(\log N)^d,(\log N)^d+c\log N]$ | $\mathsf{AC}^0\text{-}\mathsf{XOR}$; size = gates; depth of the $\mathsf{AC}^0$ part n.s. in the statement; uniformity n.s. (scout's reading: non-uniform) | frontier A1 (p. 25:3): $\notin\mathsf{AC}^0\text{-}\mathsf{XOR}[N^{1.01}]$ for large $c$; Thm 14 (p. 25:14) (M-06, Table 2A) | for this problem: not recorded in the parts of M-06 read here; the localized form A3$^{\mathcal O}$ of frontier item A3 is a bound for Majority against oracle $\mathsf{AC}^0[\oplus]$ circuits (Prop. 40; M-06, 3): another problem and another model | no gap stated for this problem | the proof of Thm 14 cites [43] for $\mathsf{AND}_{O(N)}\text{-}L_{O(\theta(N))}\text{-}\mathsf{XOR}$ with $L\in\mathsf{EXP}$ | A1$^{\mathcal O}$, Prop. 40: $\mathsf{AND}\text{-}\mathcal O\text{-}\mathsf{XOR}[N^{1.01}]$, oracle fan-in $\mathrm{poly}(n)$, number of oracle gates n.s. (M-06, Table 2A) | size at small fixed depth; compression of a gap problem; CHO22 |
 | B9g | $\mathsf{EXP}\not\subset\mathsf{Formula}[\mathrm{poly}(n)]$, resp. $\mathsf{BP}$, $\mathsf{AC}_d[m_\star]$, $\mathsf{TC}_d$, $\mathsf{Circuit}$ | search-MKtP (CJW19 Thm I.6 "Moreover", J-18) | as rows J-11 to J-17 of M-05: $U_2$-Formula-$\oplus$, $B_2$, $U_2$ (leaves); BP (size as in [Juk12]); $\mathsf{AC}_{d+2}[m_\star]$ (gates); $\mathsf{TC}_{d+O(\log1/\varepsilon)}$ (wires); $\mathsf{Circuit}$ (unit n.s.); non-uniform (p. 1242) | thresholds $n\cdot\mathrm{poly}(s)$, $n^2\cdot\mathrm{poly}(s)$, $n^3\cdot\mathrm{poly}(s)$, $n^2\cdot\mathrm{poly}(s)$, $n\cdot\mathrm{poly}(s)$, $n^{1+\varepsilon}$, $n\cdot\mathrm{poly}(s)$ for items 2, 3, 4, 5, 6, 7, 1 (M-05, J-11 to J-18) | same problem: n.s.; for Gap-MKtP, as CJW19 reports: no De Morgan formulas of size $n^{2-\varepsilon}$ ([2] adapting [10]; M-05, J-14) | no gap stated for this problem | not recorded in M-05 for the search version | none in M-06 for search-MKtP | size; compression; CJW19 |
 
 ### 4.3 $\mathsf{EXP}$ against other classes (rows B10a to B10f)
@@ -804,8 +804,8 @@ advice; best bound n.s. (M-04, row OS-8). Kind: time; compression.
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | B12a | $\mathsf{NP}\not\subseteq\mathsf{Formula}[\mathrm{poly}]$ (OS-1, OS-3, OS-9); $L\notin\mathsf{Formula}[2^{m^\delta}]$ for some $L\in\mathsf{NP}$ (OS-2); $\{f_{m(n)}\}$ without formulas of size $\ell(n)$ (OS-4); $2^{\Omega(n)}$-size circuits for $L\in\mathsf{NP}$ (OS-10); $2^{\Omega((\log m)^{1/\gamma})}$ i.o. (OS-13) | $(1,1-\delta)$-MCSP$[s]$ with $s=n^k,\delta=n^{-k}$ (OS-1, OS-2), $s=2^{o(n)},\delta=2^{-o(n)}$ (OS-3), any (OS-4); MCSP$[2^{\sqrt n}]$ average case (OS-9); MCSP$[s]$ average case (OS-10, OS-13) | formulas; basis n.s. (negations at the leaves, constants allowed); leaves; depth n.s.; non-uniform (M-04, 1, 2) | OS-1: $\notin\mathsf{Formula}[N(\log N)^{O(1)}]$; OS-2, OS-3: $N^{1+\varepsilon}$; OS-4: $N\cdot\ell(n)$; OS-9: no $o(N)$-size formulas on average; OS-10: $\Omega(N^\delta)$; OS-13: $N^{o(1)}$ (OS18 Thms 1, 5, 17, 27, Lemma 16, Cor. 30) | OS18 reports: $(1,1-\delta)$-MCSP$[s]\notin\mathsf{Formula}[N^{2-o(1)}]$ for other parameters (intro; Thm 47 attributed to [HS17]; App. C.1), "not good enough" since $\delta$ is too small; MCSP$[2^{\sqrt n}]$ not in nearly quadratic formulas in the worst case [HS17]. **Recorded doubt** (M-04, 7): OPS21 footnote 14 doubts the proof sketch of [HS17, Lemma 27, Thm 28], says it "can be easily fixed"; carried to OS-1 to OS-4, OS-9, OS-10 | for $(1,1-\delta)$-MCSP: parameters differ between threshold and bound; no gap stated in the same regime | OS18 row of Prop. 64: $\mathsf{MCSP}[(s,0),(s,\delta)]\in[N,\mathrm{poly}(s/\delta),1]\text{–}\mathsf{Formula}[N\cdot\mathrm{poly}(s/\delta)]$ (M-06, 2B) | the same circuit | size at unbounded depth; compression of a gap problem; OS18 |
 | B12b | $\mathsf{NP}\not\subseteq\mathsf{NC}^1$ | $(1,1-\delta)$-MCSP$[n^k]$ (OS-5); MCSP$[n^c]$ average (OS-12); $k$-Vertex-Cover, $k=(\log n)^C$ (OS-16); $(n-k)$-Clique, $k=(\log n)^C$ (frontier E) | $\mathsf{AC}^0_d$; basis n.s. ("unbounded fan-in"); gates; depth $d$; non-uniform | OS-5: $\exists k\ \forall d\ \exists\varepsilon_d$: $\notin\mathsf{AC}^0_d[N^{1+\varepsilon_d}]$; OS-12: $\mathsf{AC}^0[N^\gamma]$ on average; OS-16: $\forall d\ \exists\varepsilon$: $\notin\mathsf{AC}^0_d[m^{1+\varepsilon}]$; E1/Prop. 31: $\exists\varepsilon\ \forall d$: $\notin\mathsf{AC}^0_d[m^{1+\varepsilon}]$ | OS-5: for $s=n^{\omega(1)}$ and fixed $\delta<1/2$, $\notin\mathsf{AC}^0_d[N^\ell]$ for all $d,\ell$ (Thm 55); for $s=2^{(1-o(1))n}$ some $\varepsilon$ (Thm 53): other parameters. OS-16: n.s. (only conditional bounds under ETH) | for MCSP: the proved bounds are in other parameter regimes, "not good enough because $s$ is too large" (OS18); no gap stated | Vertex Cover: kernelization; CHO22 row [46]: $[1,(\log n)^{4C},1]\text{–}\mathsf{AC}^0_d[m^{1+\varepsilon}]$; Clique: [46]'s kernelization circuit (M-06, 2A, E) | Vertex Cover as column 7; Clique: E1$^{\mathcal O}$, Prop. 51: $(\mathsf{AC}^0_d)^{\mathcal O}[m^{1+\varepsilon_d}]$, a single oracle gate of fan-in $O((\log n)^{4C})$; MCSP as B12a | size at fixed depth; compression (kernelization); OS18, CHO22 (E3$^{\mathcal O}$: Parity against $(\mathsf{AC}^0)^{\mathcal O}$ with total oracle fan-in $n/(\log n)^{\omega(1)}$, Prop. 51) |
-| B12c | $\mathsf{NP}\not\subset\mathsf{NC}^1$; "NP does not have polynomial-size formulas" | search-MCSP$^A[s(n)]$, $A\in\mathsf{PH}$ (M-3); MKTP$[p(N)]$ (M-9); compression to $(\log N)^c$-size $A$-oracle circuits (M-16, a sentence) | circuits; basis n.s.; size measure n.s.; depth $O(\log N)$; non-uniform (p. 5) | no circuits of size $N\cdot\mathrm{poly}(s(n))$ (resp. $N\cdot\mathrm{poly}(p(N))$, $N\cdot\mathrm{poly}(\log N)$) and depth $O(\log N)$ (MMW19 Thm 1.4 bullet 2, Thm 1.7 bullet 3) | n.s.; "proving even lower bounds for $O(N)$-size $O(\log N)$-depth circuits remains an open challenge" (p. 3); for MCSP$[2^{\sqrt n}]$ and formulas, abstract only: no $N^{1.99}$-size formulas [HS17] | no gap stated | M-U1, M-U2: uniform AC circuits with $\Sigma_3\mathrm{SAT}^A$ (resp. Circuit-Min-Merge) oracle gates of input $\tilde O(\ell(n))$, size $\tilde O(2^ns(n)^2)$, depth $O(n/\log\ell(n))$ | M-U1, M-U2; CHO22 row [40] | size at fixed depth (logarithmic); compression; MMW19 |
-| B12d | $\mathsf{NQP}\not\subseteq\mathsf{NC}^1$ (B1, D1); $\mathsf{NP}\not\subseteq\mathsf{NC}^1$ (C1); Thm 24: $\mathsf{QP}\not\subseteq\mathsf P/\mathrm{poly}$ or $\mathsf{NP}\not\subseteq\mathsf{NC}^1$ | $\mathsf{MCSP}[2^{n^{1/3}},2^{n^{2/3}}]$ (B); $\mathsf{MCSP}[2^{n^{1/2}}/10n,2^{n^{1/2}}]$ (C; $/2n$ in Thms 29, 47); $\mathsf{MCSP}[2^{\sqrt n}]$ (D) | B: Formula-XOR, leaves, each leaf an XOR; C: $N^{0.01}$-Almost-Formula (AND, OR, NOT of fan-in $\le2$, at most $N^{0.01}$ gates of fan-out $>1$), gates; D: $\mathsf{GapAND}_{O(N)}$-Formula; uniformity n.s. (scout's reading: non-uniform) (M-06, 2) | B1: $N^{1.01}$; Thm 24: $N^{1+\varepsilon}$; C1: $N^{1.01}$; D1: $N^{2.01}$ (frontiers, pp. 25:3 to 25:4; M-06 Table 2A) | for these problems: C4, D4 "MCSP $\notin\mathsf{Formula}[N^{1.99}]$" and D3.2 $\mathsf{MCSP}[2^n/n^4]\notin\mathsf{GapAND}_{O(N)}\text{-}\mathsf{Formula}[N^{2.99}]$ ("implicit in Reference [18]") (R-02, 6, row of footnote 7); other problems: B3 InnerProduct $\notin\mathsf{Formula\text{-}XOR}[N^{1.99}]$, C3 PARITY $\notin N^{0.01}\text{-}\mathsf{Almost\text{-}Formula}[N^{1.01}]$, D3.1 Andreev | from below the threshold in the model (B, C) to the threshold; the frontiers are built so that item 3 is above item 1 for another problem (M-06, 2) | Thm 25 with Remark 26 (B, D); Thm 29 (C) | B1$^{\mathcal O}$ (Thm 2): $\mathsf{Formula}\text{-}\mathcal O\text{-}\mathsf{XOR}[N^{1.01}]$, oracle fan-in $\le N^\varepsilon$ above the XOR leaves; C1$^{\mathcal O}$ (Thm 47): almost-formulas of size $2^{n+O(n^{1/2})}$ with bottom oracles of fan-in $2^{O(n^{1/2})}$; D1$^{\mathcal O}$ (Thm 48 (1)): $\mathsf{GapAND}_{O(N)}\text{-}\mathcal O_{N^{o(1)}}\text{-}\mathsf{Formula}[N^2]$ (M-06, 2A) | size at unbounded depth; compression of a gap problem; CHO22 |
+| B12c | $\mathsf{NP}\not\subset\mathsf{NC}^1$; "NP does not have polynomial-size formulas" | search-MCSP$^A[s(n)]$, $A\in\mathsf{PH}$ (M-3); MKTP$[p(N)]$ (M-9); compression to $(\log N)^c$-size $A$-oracle circuits (M-16, a sentence) | circuits; basis n.s.; size measure n.s.; depth $O(\log N)$; non-uniform (p. 5) | no circuits of size $N\cdot\mathrm{poly}(s(n))$ (resp. $N\cdot\mathrm{poly}(p(N))$, $N\cdot\mathrm{poly}(\log N)$) and depth $O(\log N)$ (MMW19 Thm 1.4 bullet 2, Thm 1.7 bullet 3) | n.s.; "proving even lower bounds for $O(N)$-size $O(\log N)$-depth circuits remains an open challenge" (p. 3); for MCSP$[2^{\sqrt n}]$ and formulas, abstract only: no $N^{1.99}$-size formulas [HS17] | no gap stated | M-U1, M-U2: uniform AC circuits with $\Sigma_3\mathrm{SAT}^A$ oracle gates of input $\tilde O(\ell(n))$, size $\tilde O(2^ns(n)^2)$ (M-U1), resp. Circuit-Min-Merge$^A$ oracle gates of input $\ell(n)$, size $\tilde O(2^ns(n)/\ell(n))$ (M-U2); depth $O(n/\log\ell(n))$ | M-U1, M-U2; CHO22 row [40] | size at fixed depth (logarithmic); compression; MMW19 |
+| B12d | $\mathsf{NQP}\not\subseteq\mathsf{NC}^1$ (B1, D1); $\mathsf{NP}\not\subseteq\mathsf{NC}^1$ (C1); Thm 24: $\mathsf{QP}\not\subseteq\mathsf P/\mathrm{poly}$ or $\mathsf{NP}\not\subseteq\mathsf{NC}^1$ | $\mathsf{MCSP}[2^{n^{1/3}},2^{n^{2/3}}]$ (B); $\mathsf{MCSP}[2^{n^{1/2}}/10n,2^{n^{1/2}}]$ (C; $/2n$ in Thms 29, 47); $\mathsf{MCSP}[2^{\sqrt n}]$ (D) | B: Formula-XOR, leaves, each leaf an XOR; C: $N^{0.01}$-Almost-Formula (AND, OR, NOT of fan-in $\le2$, at most $N^{0.01}$ gates of fan-out $>1$), gates; D: $\mathsf{GapAND}_{O(N)}$-Formula; uniformity n.s. (scout's reading: non-uniform) (M-06, 2) | B1: $N^{1.01}$; Thm 24: $N^{1+\varepsilon}$; C1: $N^{1.01}$; D1: $N^{2.01}$ (frontiers, pp. 25:3 to 25:4; M-06 Table 2A) | for these problems: B4, C4 "MCSP $\notin\mathsf{Formula}[N^{1.99}]$" (plain formulas, another model than B1, C1), D4 (statement not recorded in R-02), and D3.2 $\mathsf{MCSP}[2^n/n^4]\notin\mathsf{GapAND}_{O(N)}\text{-}\mathsf{Formula}[N^{2.99}]$ ("implicit in Reference [18]") (R-02, 6, row of footnote 7); other problems: B3 InnerProduct $\notin\mathsf{Formula\text{-}XOR}[N^{1.99}]$, C3 PARITY $\notin N^{0.01}\text{-}\mathsf{Almost\text{-}Formula}[N^{1.01}]$, D3.1 Andreev | for the frontier problems in the models of B1 and C1: no gap stated. For other functions the item-3 bounds reach or exceed the item-1 sizes: B3 $N^{1.99}$ against $N^{1.01}$; C3 $N^{1.01}$ against $N^{1.01}$; D3.1 $N^{2.99}$ against $N^{2.01}$ (derived here, arithmetic on the recorded values). D: D3.2 $N^{2.99}$ for $\mathsf{MCSP}[2^n/n^4]$, another parameter than D1 | Thm 25 with Remark 26 (B, D); Thm 29 (C) | B1$^{\mathcal O}$ (Thm 2): $\mathsf{Formula}\text{-}\mathcal O\text{-}\mathsf{XOR}[N^{1.01}]$, oracle fan-in $\le N^\varepsilon$ above the XOR leaves; C1$^{\mathcal O}$ (Thm 47): almost-formulas of size $2^{n+O(n^{1/2})}$ with bottom oracles of fan-in $2^{O(n^{1/2})}$; D1$^{\mathcal O}$ (Thm 48 (1)): $\mathsf{GapAND}_{O(N)}\text{-}\mathcal O_{N^{o(1)}}\text{-}\mathsf{Formula}[N^2]$ (M-06, 2A) | size at unbounded depth; compression of a gap problem; CHO22 |
 | B12e | $\mathcal C\not\subset\mathsf{NC}^1$, $\mathcal C\in\{\mathsf{NP},\mathsf{PP},\oplus\mathsf P,\mathsf{PSPACE}\}$ ($\mathsf{EXP}$ added in the restatement) | search-MCSP$^A[s(n)]$, $A\in\mathcal C$ (M-6) | circuits; basis and measure n.s.; depth $O(n)$; non-uniform | $\forall c$: no circuits of depth $O(n)$ and size $2^n\cdot s(n)^c$ (MMW19 Thm 1.6) | n.s. | no gap stated | M-U1 to M-U3 | M-U1, M-U2 | size at a stated depth; compression; MMW19 |
 | B13 | $\oplus\mathsf P\not\subset\mathsf{NC}^1$ | MCSP$[n^\alpha]$ (C20-1); MCSP$[(\log n)^d]$ (C20-4); $n$ the truth-table length | probabilistic De Morgan formulas; leaves; depth n.s.; uniformity n.s. (scout's reading: non-uniform) | C20-1: $\exists\varepsilon\ \forall$ small $\alpha$: no $n^{2+\varepsilon}$-size probabilistic formulas; C20-4: $n^2(\log n)^{f(n)}$ (Thms 1.3 (1), 1.4 (1)) | same problem and model, proved: P-4 (Thm 1.6): MCSP$[n^\alpha]$ has no probabilistic formulas of size $n^{2+\alpha-\varepsilon}$, every $\alpha\in(0,1)$, $\varepsilon>0$ (STOC defers the proof; ECCC prints one); P-2 (Thm 1.5 (2)) for $(\log n)^d<s\le n/(200\log n)$ | proved exponent $2+\alpha-\varepsilon'$ (every $\varepsilon'>0$) against needed $2+\varepsilon$ for all small $\alpha$: for $\alpha<\varepsilon$ the proved bound is below the threshold (derived here, from the two statements; the paper says Thm 1.6 "should be contrasted with" Thm 1.3 (1)) | compression of a sparse problem (Thm 5.1, as in B9d) | as B9d | size at unbounded depth; compression; CJW20 |
 | B14 | $\mathsf{NP}\not\subset\mathsf{TC}^0$; NP against uniform $\mathsf{TC}^0$ (M-19, a sentence) | search-MCSP$^A[2^{\varepsilon n/c}]$, $A\in\mathsf{PH}$ (M-2); MKTP$[N^{\varepsilon/c}]$ (M-8); MCSP$^{SAT}[2^{o(n)}]$ (M-19) | $\mathsf{TC}^0$; basis n.s.; size measure n.s.; depth $O(1/\varepsilon)$; non-uniform (p. 5); "could be substituted with any other constant-depth circuit family, such as $\mathsf{AC}^0[6]$" | $\exists\varepsilon\ \forall c\ge1$: no $N^{1+\varepsilon}$-size $O(1/\varepsilon)$-depth $\mathsf{TC}^0$ circuits (Thm 1.4 bullet 1; Thm 1.7 bullet 2) | n.s.; another problem, as reported of AK10: SAT lacks $n^{1+1/(3d)}$-size depth-$d$ uniform $\mathsf{TC}^0$ circuits | no gap stated | M-U1, M-U2 (constant depth for $s\le O(2^{(1-\varepsilon)n/2})$, example p. 7) | M-U2 | size at fixed depth; compression; MMW19 |
@@ -829,3 +829,197 @@ named; local witness for all: none in M-06 with parameters, except as stated.
 | B15c | $\mathsf E\not\subset\mathsf{NC}^1$; equivalences with $\mathsf E$ lacking $2^{\varepsilon n}$-size formulas | explicit obstructions (C20-10 to C20-12, C20-14); Prop. 1.13: an obstruction against $\mathcal C$ gives a function in $\mathsf P$ not in $\mathcal C$ (C20-13; M-07 A14) | De Morgan formulas, leaves (C20-10, C20-11); $B_2$-formulas, measure n.s., and branching programs (C20-12); the obstruction a uniform poly-time algorithm | obstruction against size $n^{2+\alpha}$ (De Morgan), $n^{1+\alpha}$ ($B_2$, BPs), $n^2(\log n)^{f(n)}$ (Thms 1.15, 1.16, 1.18) | P-7 (Thm 1.14): obstruction against De Morgan formulas of size $n^{2-K/\log\log n}$; P-8: $o(n)$ for $B_2$ and BPs | exponent $2-o(1)$ against $2+\alpha$ (De Morgan); $o(n)$ against $n^{1+\alpha}$ | another measure (an algorithmic object, not a lower bound) | another; none (an equivalence); CJW20. M-07 B16: composed with A14, a fixed-polynomial separation of $\mathsf P$ from De Morgan formulas of size $n^k$, not $\mathsf P\not\subseteq\mathsf{NC}^1$ (scout's) |
 | B16 | $\mathcal C\not\subset\mathsf{Circuit}[\mathrm{poly}(n)]$, resp. $\mathsf{Formula}$, $\mathsf{BP}$, $\mathsf{AC}_d[m_\star]$, $\mathsf{TC}_d$, for $\mathcal C\in\{\oplus\mathsf P,\mathsf{PP},\mathsf{PSPACE}\}$; $\mathsf{EXP}$ for search-MKtP (J-20) | search-MCSP$[s(m)]$, $n=2^m$, $m\le s(m)\le2^{(1-\Omega(1))m}$ (J-11 to J-17, J-19) | as B9g; J-19: deterministic RAM algorithms, time $n\cdot\mathrm{poly}(s)$, space and advice $\mathrm{poly}(s)$ | CJW19 Thm I.6 items 1 to 7; Thm I.8 | n.s. | no gap stated | not recorded in M-05 | size; compression; CJW19 |
 | B17 | $\mathsf P\ne\mathsf{NP}$ (OS-17, M-1, M-7), $\mathsf P\ne\mathcal C$ (M-5), $\mathsf{NP}\not\subseteq\mathsf{BPP}$ (OS-14), $\mathsf{NEXP}\not\subseteq\mathsf{BPP}$ (OS-18), $\mathcal C\not\subset\mathsf{Circuit}[n^k]$ (J-8, J-9), $\mathsf{NP}\not\subset\mathsf{SIZE}(n\log^cn)$ (J-10), average case (J-21 to J-23) | $k$-Vertex-Cover, $k=n^{o(1)}$ (OS-17); $(\alpha,\beta)$-MCSP (OS-14); 3-SAT with refuters (OS-18); search-MCSP$^A$, MKTP (M-1, M-5, M-7); sparse languages (J-8 to J-10, J-21); MCSP, MKtP (J-22, J-23) | machine models: DTISP with random access (OS-17); randomized random-access algorithms (OS-14); probabilistic machines (OS-18); streaming algorithms, space and update time (M-1, M-5, M-7); RAM with advice (J-8 to J-10); zero-error average case for circuit classes (J-21 to J-23) | OS-17: $\notin\mathsf{DTISP}[m^{1+\varepsilon},m^{o(1)}]$; OS-14: time $2^{(\log N)^{1-\varepsilon}}$; M-1: $\mathrm{poly}(s)$ space and update time; J-10: $\tilde O(n)$ time, $\tilde O(n^\varepsilon)$ advice; the others as M-04, M-05 record | OS-17: Vertex Cover $\notin\mathsf{DTISP}[m^{1.8},m^{o(1)}]$ for another encoding and $k$ closer to $n$ (as reported); OS-14: randomized BPs, time $\omega(N)$ [BSSV03] (as reported); M-1: no bound stated; equality needs $\Omega(N)$ space for deterministic streaming (p. 2); J-8: Thm I.3 for another language | as column 5 | M-U3, M-U4 (streaming); others n.s. | time, space, or another; compression; OS18, MMW19, CJW19 |
+
+## 5. The kind of each threshold and how it is amplified (item 2 of the issue)
+
+My classing, derived, from what the sheets record in column 7. "Size at fixed depth"
+includes logarithmic depth and depth $O(1/\varepsilon)$; "size at a stated depth" is a
+size bound paired with a depth that grows faster than $\log N$.
+
+| Row | Separation | Kind | Amplification |
+| --- | --- | --- | --- |
+| A1 | $\mathsf P\not\subseteq\mathsf{NC}^1/\mathrm{poly}$ | depth, per level of composition | composition |
+| A2 | $\mathsf P$, $\mathsf L$, $\mathsf{AC}^1$, $\mathsf{NC}^2$ against $\mathsf{NC}^1$ | depth (composition) | composition |
+| A3 | $\mathsf P\not\subseteq\mathsf{NC}^1/\mathrm{poly}$ | size at fixed depth, every depth | none (a simulation) |
+| A4 | $\mathsf P$ against polynomial-size De Morgan formulas | size at unbounded depth | none (padding) |
+| A5 | $\mathsf{NL}\not\subseteq\mathsf{NC}^1$ (printed form); $\mathsf P$ derived | size at fixed depth (logarithmic), $n^{1+\varepsilon}$ | self-reduction |
+| A6, A7 | $\#\mathsf L$, $\mathsf{GapNC}^1$ against $\mathsf{NC}^1$ | size at fixed depth, a fixed polynomial | self-reduction |
+| B1 | $\mathsf{TC}^0\ne\mathsf{NC}^1$ (majority gates) | size at fixed depth, one exponent for all depths | self-reduction |
+| B2 | $\mathsf{TC}^0\ne\mathsf{NC}^1$ (threshold gates) | size at fixed depth, exponent $c^{-d}$ | self-reduction |
+| B3 | $\mathsf{TC}^0\ne\mathsf{NC}^1$ | size at fixed depth, $3^{d(n)}$ | self-reduction |
+| B4, B5 | $\mathsf{CC}^0\ne\mathsf{TC}^0$; $\mathsf{CC}^0\ne\mathsf{ACC}^0$ | size at fixed depth | self-reduction |
+| B6, B7 | $\mathsf{NL}$, $\#\mathsf L$, $\mathsf{GapNC}^1$ against constant-depth classes | size at fixed depth | self-reduction |
+| B8 | $\mathsf{NC}\ne\mathsf P$ | size at a stated depth ($n^{1-\delta}$) | self-reduction (of a machine computation) |
+| B9a to B9c, B9g | $\mathsf{EXP}$ against formulas | size at unbounded depth | compression of a gap problem |
+| B9d | $\mathsf{EXP}\not\subset\mathsf{NC}^1$, probabilistic formulas | size at unbounded depth | compression of a sparse problem |
+| B9e | $\mathsf{EXP}\not\subset\mathsf{NC}^1$, log-depth circuits | size at fixed depth (logarithmic) | compression |
+| B9f | $\mathsf{EXP}\not\subseteq\mathsf{NC}^1$, $\mathsf{AC}^0$-XOR | size at small fixed depth | compression of a gap problem |
+| B10a to B10f | $\mathsf{EXP}$ against circuits, $\mathsf{TC}^0_2$, $\mathsf{MAJ}^0_d$, BP, $\mathsf{AC}^0[6]$, $\mathsf{TC}^0$ | size (unbounded or fixed depth as stated) | compression |
+| B11, B11b | $\mathsf{NP}\not\subseteq\mathsf P/\mathrm{poly}$ | size at unbounded depth | compression of a gap problem |
+| B11c | $\mathsf{NP}\not\subset\mathsf P/\mathrm{poly}$ | size at a stated depth | compression |
+| B12a | $\mathsf{NP}$ against formulas | size at unbounded depth | compression of a gap problem |
+| B12b | $\mathsf{NP}\not\subseteq\mathsf{NC}^1$ via $\mathsf{AC}^0_d$ | size at fixed depth | compression (kernelization for Vertex Cover and Clique) |
+| B12c | $\mathsf{NP}\not\subset\mathsf{NC}^1$ via log-depth circuits | size at fixed depth (logarithmic) | compression |
+| B12d | $\mathsf{NQP}$, $\mathsf{NP}$ against $\mathsf{NC}^1$ (frontiers B to D) | size at unbounded depth | compression of a gap problem |
+| B12e | classes above $\mathsf P$ against $\mathsf{NC}^1$ | size at a stated depth ($O(n)$) | compression |
+| B13 | $\oplus\mathsf P\not\subset\mathsf{NC}^1$ | size at unbounded depth | compression of a sparse problem |
+| B14 | $\mathsf{NP}\not\subset\mathsf{TC}^0$ | size at fixed depth | compression |
+| B15a to B15c | fixed-polynomial separations; explicit obstructions | size; another (obstructions) | compression of a sparse problem; none |
+| B16 | $\oplus\mathsf P$, $\mathsf{PP}$, $\mathsf{PSPACE}$ against $\mathsf{Circuit}[\mathrm{poly}]$ | size | compression |
+| B17 | $\mathsf P\ne\mathsf{NP}$ and others, machine models | time, space, or another | compression (streaming constructions); n.s. elsewhere |
+| B18 | $\mathsf L$ against $\mathsf{LogCFL}$, $\mathsf P$ (tree evaluation) | another (branching-program states) | none |
+
+A record, not a verdict: among the rows whose conclusion reaches $\mathsf P$ against
+$\mathsf{NC}^1$ (A1 to A7, B8), the sheets record no row whose amplification is
+compression of a sparse or gap problem; the compression rows conclude about
+$\mathsf{NP}$, $\oplus\mathsf P$, $\mathsf{NQP}$, $\mathsf{EXP}$ or classes above. Search
+behind this record: only the sheets named in Section 0; it is not a statement about the
+literature.
+
+## 6. Corrections of the seeds
+
+Seed, what it said, what the sheet records. The seeds of `e2/STATE.md` are quoted as
+there; the seed rows are those of `e2/BOARD.md`, 6.1.
+
+### 6.1 The seed rows of `e2/BOARD.md` 6.1
+
+| Seed row, cell | Seed | What the sheets record |
+| --- | --- | --- |
+| 1, problem | "formula evaluation" | BFE: balanced, over $\{\wedge,\vee,\oplus\}$, labels in a fixed order; also W5-STCONN, $W_{S_5}$; the paper knows no linear-size strong downward self-reduction for general formula evaluation (M-01, seed check 2) |
+| 1, model | "threshold circuits of depth $d$, wires" | two models: AK10's $\mathsf{TC}^0$ has MAJ and NOT gates (row B1); Chen, Tell's has linear threshold gates with real weights (row B2); both wires, non-uniform |
+| 1, threshold | "$n^{1+c^{-d}}$ for a small fixed $c>1$ (N11)" | Cor. 3 needs every $c>1$ ($\forall c\ \exists^\infty d$); a fixed $c$ gives one target $(d_0,n^k)$ only (Thm 2), with $c<e^{1/(kd_0)}$ sufficing (M-02, seed check N11.2) |
+| 1, threshold | "$n^{1+\varepsilon}$ for all $d$ (N10)" | confirmed: $\Omega(n^{1+\varepsilon})$ wires, one $\varepsilon$ for all depths, Cor. 4.3 (1) (M-01, seed check 4) |
+| 1, best proved | "$n^{1+c^{-d}}$ with $c\approx2.41$" | $n^{1+\Omega(c^{-d})}$, $c=1+\sqrt2$, as Chen, Tell report; IPS Cor. 4: $(n/11)^{1+1/(\nu_d-1)}$ edges for parity, with a recorded doubt on the constant 11; AK10 reports $\varepsilon_d=\Omega(1/2.5^d)$ (M-02 seed check N11.3; M-01, 5) |
+| 1, gap | "the constant $c$" | confirmed for row B2, as Chen, Tell's own reading; for row B1 the gap is one exponent for all depths |
+| 2, problem and model | "iterated composition $T_{m,k}$; De Morgan formulas, depth" | $T=T^{\mathrm{P2}}$ with explicit padding (K-04, 1.4); measure $D$, the depth of fan-in-2 circuits with negations at the leaves (K-04, 1.1) |
+| 2, threshold | "gain $\omega(\log m)$ per level (N7)" | confirmed in the exact form $H'(t)$, $t(m)/\log m\to\infty$ (K-04 Thm 4, proved); the exact per-level threshold and the ceiling of the route: K-04 Prop. 5 |
+| 2, best proved | "$(3-o(1))\log n$ in total; one random level charged (N9)" | the $(3-o(1))\log n$ is for other functions and is in print as formula size (Håstad Thm 8.1, Tal Thm 7.2; K-03a 5.1, corrected); its depth form is reported by dR, Me, Wu p. 3 (K-03b). For $T_N$: $>\log N-\log\log N-2$, and $(3-o(1))\log N$ on the Ta-1 reading (Claim D1, derived here). "One random level charged": corrected by K-05: the cubic bound charges $\log L(h)-O(1)$ for the outer level (Ta-1 reading); N9 sentence 5 refuted as written (Lemma T$'$) |
+| 2, gap | "from $O(\log m)$ to $\omega(\log m)$ per level" | confirmed, in the averaged sense of K-04 Section 9 |
+| 3, threshold | "$\exp(n^{\varepsilon_d})$ with $d\varepsilon_d\to\infty$ (N15)" | $\sup_d d\varepsilon_d=\infty$ suffices, with bounds for infinitely many $n$ at each $d$; $f\in\mathsf P$ is not used in the implication (M-08 Cor. B2; derived, audited once) |
+| 3, best proved | "$\varepsilon_d=1/(d-1)$" | Håstad's bound gives every $\varepsilon_d<1/(d-1)$ for parity, and $\varepsilon_d=1/(d-1)$ is false for parity; unrefereed preprints of 2026 give exactly $1/(d-1)$ for $d\ge3$ for functions in $\mathsf P$ (M-08, Section 4) |
+| 3, gap | "the decay of the exponent" | stands: $(d-1)\varepsilon_d\le1$ against $\sup=\infty$; a bounded $\sup$ gives only $\Theta(\log n)$ (Prop. B3), and below 1 nothing (Remark B4) |
+| 4, model | "fan-in 2, size and depth" | basis, fan-in and size measure not stated in the source (M-03, 3) |
+| 4, threshold | "size $n^{1+\varepsilon}$ at depth $n^{1-o(1)}$ (N12)" | Thm 1.1 is an equivalence with depth $n^{1-\delta'}$; printed thresholds: Cor. 3.2 ($n^{1.1}$, every $\delta$) and p. 2 ($n^{1.001}$ at depth $n^{1-o(1)}$ for $n^{.001}$-bit descriptions); the form with $\varepsilon$ free (S-L) is not printed (M-03, seed check N12.2) |
+| 4, best proved | "$3.1n-o(n)$ at any depth (N20)" | not found: the paper reports no lower bound for CircEval (M-03, 6), and no permitted sheet records $3.1n-o(n)$; reported for other problems: $(3+1/86-o(1))n$ (CJW19), $cN$ (OPS21 Table 1), $5n$ (OS18, CJW20) |
+| 4, separation | "$\mathsf{NC}$ against $\mathsf P$" | printed "$\mathsf{NC}\ne\mathsf P$", uniformity n.s.; $\mathsf P\not\subseteq\mathsf{NC}/\mathrm{poly}$ is the scout's derivation (M-03, seed check N12.3) |
+| 5, problem | "Gap-MKtP" | Gap-MKtP$[2^{\beta n},2^{\beta n}+cn]$, $\exists\varepsilon\ \forall$ small $\beta$, universal $c$ (M-04, 9.2) |
+| 5, threshold | "$N^{2+\varepsilon}$ full basis; $N^{3+\varepsilon}$ De Morgan" | confirmed (items 5, 6); missing: $U_2$-Formula-$\oplus[N^{1+\varepsilon}]$ (item 2) (M-04, 9.2) |
+| 5, best proved | "as the paper reports" | explicit functions in $\mathsf P$: $N^{2-o(1)}$ ($B_2$), $N^{3-o(1)}$ ($U_2$) (Table 1); Gap-MKtP only in other regimes (Thms 1.2, 1.3) (M-04, 9.2); CJW20 proves $n^{2-K/\log\log n}/t(n)$ for MKtP against probabilistic formulas (M-05, 13.3) |
+| 5, gap | "$\varepsilon$" | corrected: before CJW20, "$n^{3+\varepsilon}$ versus $n^{2-\varepsilon}$"; CJW20 claims an arbitrarily small gap for probabilistic formulas (M-05, 13.3) |
+| 6, problem | "Gap-MCSP" | Gap-MCSP$[2^{\beta n}/cn,2^{\beta n}]$ (M-04, 9.2) |
+| 6, separation | "$\mathsf P/\mathrm{poly}$ against $\mathsf{NP}$" | printed $\mathsf{NP}\not\subseteq\mathsf{Circuit}[\mathrm{poly}]$; the step to $\mathsf P/\mathrm{poly}$ is the scout's (M-04, 9.2) |
+| 6, best proved | "linear" | confirmed for explicit functions in $\mathsf P$ (Table 1); for Gap-MCSP against circuits n.s.; CJW20: $\Omega(n)$ for MCSP$[n^{o(1)}]$ "not hard to establish", no proof (M-05, 13.3) |
+| 7, all cells | "$\mathsf L$ against $\mathsf P$; tree evaluation; space; the conjectured bound $\Omega(\log^2n)$ failed; upper bound $O(\log n\log\log n)$" | the sheets record a branching-program threshold (Cook and others, Cor. 3.3) and, of Cook, Mertz, only the title with the space bound and Thm 6.4; the failed conjecture is not recorded (row B18) |
+
+### 6.2 Items N7 to N20 of `e2/STATE.md`, as far as the ledger uses them
+
+| Seed | What it said | What the sheets and notes record |
+| --- | --- | --- |
+| N7 | the composition form, claims 1 to 7 | K-04, Section 0: claims 3, 4, 6 corrected; claim 1 with constants; uniformity a sketch; proved statements per the ruling |
+| N8 | the oracle-gate reading | K-05, Section 0: "$h^{\diamond k}$ has depth $kw$" corrected to "at most $kw$"; the consequence for methods made exact (Definition R, Lemma M, Cor. M); the audit line on "the formal definition of the locality barrier" corrected: M-06 records that the paper has no formal definition of the barrier |
+| N9 | the cubic bound charges one random level; no bound with $g$ random or a composition; the atom is two random levels | K-05, Section 0: sentence 1 part 2 corrected; sentence 5 refuted as written; sentence 6 corrected ("first" not supported; the existential two-level case is trivial) |
+| N10 | AK10: "formula evaluation has the property"; the bounds | M-01, seed check: "formula evaluation" corrected to BFE; the rest confirmed |
+| N11 | Chen, Tell | M-02, seed check: sentences 2, 3 corrected (row 1 above) |
+| N12 | Lipton, Williams | M-03, seed check: N12.1 confirmed; S-L not found as printed; "$\mathsf P\not\subseteq\mathsf{NC}$" corrected to the printed "$\mathsf{NC}\ne\mathsf P$"; "more than the target" not found |
+| N13 | magnification thresholds | M-04, 9.1: the gap versions are fixed with parameters; the $\mathsf{TC}^0$ item is printed only in abstracts of earlier versions (ruling `2026-12-08-M-04-chair-1.md`; issue M-14); the others confirmed with the class named in the source |
+| N15 | S-D, S-pad | M-08, Section 0 (row 3 above; Lemma P, Prop. P2) |
+| N16 | "No amplification theorem with a threshold $n^{1+\varepsilon}$ in size is known ... for $\mathsf{NC}^1$ against $\mathsf P$"; the reason offered | M-07: a theorem in print has this form at logarithmic depth, AK10 Thm 4.5, with the printed conclusion $\mathsf{NL}$ against $\mathsf{NC}^1$ and the step to $\mathsf P$ the scout's (row A5). M-03: the self-reduction cuts the run of a machine, not the circuit (N16.2 corrected); N16.4 to N16.6 not found in Lipton, Williams |
+| N17 | tree evaluation | row B18: the branching-program threshold recorded; the space bound only as a title; the failed conjecture not recorded |
+| N20 | the reach rows used here | threshold-circuit row corrected (M-02, seed check N20); circuits over the full basis: $3.1n-o(n)$ not recorded in a permitted sheet (M-03, 6); De Morgan $n^{3-o(1)}$: formula size for Andreev's function (K-03a); unbounded fan-in: Håstad as in row A3 (M-08, 4) |
+
+## 7. What is missing: proposed scout issues, in order of weight for gate E2-1
+
+Each names the cells it would fill. Order by weight for gate E2-1 is mine and is a
+proposal for the chair; it ranks issues, not forms.
+
+1. **Proved depth lower bounds for iterated composition with two or more hard levels**
+   (row A1, columns 5 and 6; A2, column 5). Read in full the depth statement of the
+   state of the art that de Rezende and others p. 3, Meir p. 3 and Wu p. 3 report
+   ($(3-o(1))\log n$): which paper proves a depth bound, for which function, in which
+   convention. Then any proved bound $D(h_1\diamond\dots\diamond h_k)\ge k\,t(m)$ with
+   $t(m)>2\log m$ and $k\ge3$, or Atom$(t)$ for some $t\ge1$ (K-05, Section 7, which
+   records "no source found" after its searches S7, S9, T5, T10).
+2. **Lower bounds for BIMM and IMM against $\mathsf{NC}^1$ circuits in wires**, and
+   whether the oracle circuit of AK10 Prop. 3.10 is local in the sense of Definition 11
+   (rows A5 to A7, columns 5 and 8). Read AK10 Prop. 3.10 and its proof in the published
+   text; search under "Boolean matrix product NC1 circuit lower bound", "iterated matrix
+   multiplication formula size lower bound", "BIMM self-reduction oracle fan-in".
+3. **Relativization status of each amplification of the ledger** (column 10, every row).
+   No permitted sheet states whether a theorem of the ledger relativizes, or gives an
+   oracle relative to which a threshold is met. Search under "hardness magnification
+   relativize", "amplification lower bounds relativization", "oracle self-reduction
+   relativized circuits".
+4. **$\mathsf{NC}^1/\mathrm{poly}$ equals polynomial-size formulas, and
+   $\mathsf{TC}^0\subseteq\mathsf{NC}^1$, with source and constants** (row A4, column 1;
+   row A1, column 9; the reading of every De Morgan-formula row as $\mathsf{NC}^1$). A
+   textbook at full-text depth; also audits seed N1.
+5. **The natural-proofs status of depth bounds through composition** (rows A1, A2,
+   column 9): the follow-up of R-02 items 6 and 7, which are open at the end.
+6. **A proved lower bound for CircEval against size and depth** (row B8, column 5), and
+   the source of "$3.1n-o(n)$ (Li, Yang 2022)" of N20 with its model.
+7. **Tree evaluation** (row B18): the space theorem of Cook, Mertz and the conjecture it
+   refutes, read in full. This is issue K-07.
+8. **The frontier-A bounds for MKtP in $\mathsf{AC}^0$-XOR** (row B9f, column 5): the
+   frontier box of Chen and others p. 25:3, items A3, A4, in the journal text.
+9. **Constants of the threshold-circuit bounds** (rows B1, B2, column 5): the step from
+   layered to unlayered circuits in IPS Cor. 4 (M-02's doubt on the constant 11), and
+   whether Chen, Tell's form without $\Omega$ follows for each fixed $d$ (M-02, 4).
+10. **Issue M-14** (row B10c): whether item 4 of OPS21 Thm 1.1 gives the abstract's
+    $\mathsf{TC}^0[N^{1+\varepsilon}]$ item.
+11. **Issue M-09** (provability amplification, Chen, Li, Oliveira 2024): the relation to
+    the rows of the ledger, as the board already asks.
+
+Builder follow-ups (not scout issues):
+- **Corollary M of K-05 for $H'(t)$**: whether a depth bound robust against gates for
+  one function at a time can certify $H'(t)$ with distinct functions per level, or a
+  form of Definition R with gates for $k$ functions (row A1, column 8).
+- **Claim D1 into K-06**: whether the bound $(3-o(1))\log N$ for $T_N$ on the Ta-1
+  reading changes any statement of the note K-06 that compares the composition form with
+  the record.
+
+## 8. What an audit must check first
+
+1. **Claim D1** (Section 2.0): each cited lemma is used within its hypotheses: K-05
+   Lemma O1 (b) with $h=\oplus_m$ and $w=\lceil\log m\rceil\ge\log m$; K-04 Lemma 2 for
+   $T_N$ with the ignored bits; K-05 Lemma C, first display (Ta-1 reading) with
+   $m'=m^{k-1}$; K-05 Corollary C (c) and K-04 Lemma A for
+   $\oplus_m^{\diamond(k-1)}=\oplus_{m^{k-1}}$; K-05 Lemma F (a) and its non-constancy
+   for $m\ge3$; K-04 Lemma P2 (3), (4) and $\log m\le\lambda$. Rerun
+   `checks/M-10_tn_bounds.py` and compare with the log.
+2. **Same model in columns 4 and 5.** Rows B1 (IPS's threshold gates with real weights
+   against AK10's majority and NOT gates, wires), B9a to B9c (Gap-MKtP in other regimes),
+   B10b, B10c (other gate sets), B8 (other problems, unbounded depth): column 6 must not
+   state a gap where the sheets give different models.
+3. **The derived gaps**: B9d (from P-1 with $t=n^\alpha$), B13 (P-4 against C20-1), B12d
+   (arithmetic on the frontier values), A1 (from Claim D1).
+4. **Citations**: a sample of cells against the sheet places, at least A5, B2, B8, B9,
+   B12b, B12d, B13; and that every mark of the sheet (unrefereed, as the paper reports,
+   scout's reading, recorded doubt, version read) is carried.
+5. **Section 6**: each correction against the verdict of the sheet it cites.
+6. **Forbidden uses**: no cell rests on R-01, M-11 to M-13, the seeds N24 to N34 or
+   `WP-K1.md`; no seed of `e2/STATE.md` is used as a statement; no ranking or
+   recommendation of forms.
+7. **Coverage**: whether a numbered threshold statement of M-01 to M-08 lacks a row. The
+   rows of Section 4 group several items per separation and model; the audit should
+   check the grouping against M-04 Sections 2, 5 and M-05 Sections 2, 6, 9.
+
+## 9. Not verified
+
+- I opened no source. Every statement about a paper is taken from an audited sheet, with
+  its marks; where the sheet takes it "via" another sheet, so do I.
+- Parts of the sheets were read for this run and parts were not. Read in full: M-01;
+  M-02 Sections 0, 1A, 2 to 5; M-03 Sections 0 to 7; M-04 Sections 1 to 9; M-05
+  Sections 2 to 4, 6, 9, 11, 13.3; M-06 Sections 1, 2, 5, 6 and the table of Section 3;
+  M-07 Sections 0.3, 2.1a, 2.3, 2.4, 3 to 6; M-08 Sections 0 to 7 except the proofs of
+  Section 2; K-04 Sections 0, 1, 4.2, 5, 6, 9, 10; K-05 Sections 0, 1.1, 2, 4.1, 5, 7 to
+  9; R-02 Sections 5 to 7. K-02, K-03a and K-03b were consulted by search for the rows
+  cited (K-03a 5.1 and the table rows Hå-1, Ta-1, DM-1, DM-4, GM-3; K-03b the row "dR
+  p. 3; Me p. 3; Wu p. 3"). Cells that would need the unread parts may be incomplete:
+  this is a coverage risk for item 7 of Section 8.
+- Claim D1 (b) rests on the Ta-1 reading of K-05 (a reading of a sourced statement,
+  supported by the first audit of K-05, not stated in the source); its constant $c_1$ is
+  not known.
+- The classing of Section 5 and the order of Section 7 are mine.
+- The one-line steps marked "derived here" in cells (the majority-gate remark in B1,
+  column 5; the $\mathsf{TC}^0\subseteq\mathsf{NC}^1$ step in A1, column 9; the
+  arithmetic in B9d, B12d, B13) are not audited.
