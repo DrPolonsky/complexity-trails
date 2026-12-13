@@ -54,6 +54,16 @@ cards: one numbered field per column. The further rows (Section 4) are compact t
 there the rule-4 entries of column 3 are given in the cell, and "as in row X" refers to a
 row of this note.
 
+**Row names** (run 277, first audit, m18). Rows of this ledger are LT1 to LT7 (the
+target) and LO1 to LO23 (other separations). Labels of other files keep their own names
+and are always written with the file: "M-07 A8" or "M-07 Table A, row A8" (M-07's
+tables), "M-05 row M-12", "M-05 row P-4" (rows of M-05), "frontier A1" (Chen and others).
+No label of this ledger has the form of an issue number.
+
+**"Not recorded"** means: searched in the files of Section 0 for the row's problem and
+model, under the problem's name and the source's name, and not found; the cell names
+what would have to be read. "Not stated in the source" (n.s.) is the sheet's own entry.
+
 **Rule 4** (`ops/PROTOCOL.md`, added rule 4). Column 3 and every bound name the problem,
 the model, the basis, the size measure, the depth and the uniformity, or "not stated in
 the source" (n.s.) as the sheet has it.
@@ -370,7 +380,10 @@ add nothing to them.
    "parity not in $\mathsf{AC}^0$" among results that "belong to the natural proofs
    framework"; Chen, Kabanets, Kolokolova, Shaltiel, Zuckerman list the random-restriction
    bounds for $\mathsf{AC}^0$ (Håstad 1986 among them) among those from which they extract
-   compression (R-02, Section 6; as R-02 records). The 2026 preprints: not recorded.
+   compression (R-02, Section 6; as R-02 records). R-02, seed check N20, row "Unbounded
+   fan-in, depth $d$": $\mathsf{AC}^0$-natural, Razborov, Rudich pp. 7 to 8 (the bounds of
+   Furst, Saxe, Sipser, Yao and Håstad's thesis); Loff and others pp. 10 to 11. The 2026
+   preprints: not recorded.
 10. **Relativization.** Not recorded: to be sourced (searched as in row LT1, column 10).
 11. Waits for P-03.
 
@@ -1038,18 +1051,19 @@ there; the seed rows are those of `e2/BOARD.md`, 6.1.
 | 1, model | "threshold circuits of depth $d$, wires" | two models: AK10's $\mathsf{TC}^0$ has MAJ and NOT gates (row LO1); Chen, Tell's has linear threshold gates with real weights (row LO2); both wires, non-uniform |
 | 1, threshold | "$n^{1+c^{-d}}$ for a small fixed $c>1$ (N11)" | Cor. 3 needs every $c>1$ ($\forall c\ \exists^\infty d$); a fixed $c$ gives one target $(d_0,n^k)$ only (Thm 2), with $c<e^{1/(kd_0)}$ sufficing (M-02, seed check N11.2) |
 | 1, threshold | "$n^{1+\varepsilon}$ for all $d$ (N10)" | confirmed: $\Omega(n^{1+\varepsilon})$ wires, one $\varepsilon$ for all depths, Cor. 4.3 (1) (M-01, seed check 4) |
-| 1, best proved | "$n^{1+c^{-d}}$ with $c\approx2.41$" | $n^{1+\Omega(c^{-d})}$, $c=1+\sqrt2$, as Chen, Tell report; IPS Cor. 4: $(n/11)^{1+1/(\nu_d-1)}$ edges for parity, with a recorded doubt on the constant 11; AK10 reports $\varepsilon_d=\Omega(1/2.5^d)$ (M-02 seed check N11.3; M-01, 5) |
+| 1, best proved | "$n^{1+c^{-d}}$ with $c\approx2.41$" | $n^{1+\Omega(c^{-d})}$, $c=1+\sqrt2$, as Chen, Tell report; IPS Cor. 4: $(n/11)^{1+1/(\nu_d-1)}$ edges for parity, with a recorded doubt on the constant 11; AK10 reports $\varepsilon_d=\Omega(1/2.5^d)$ (M-02 seed check N11.3; M-01, 5). "Best" only for arbitrary constant depth: for depth 2, and depth 3 with a top majority gate, better bounds are reported [KW16] (M-02, 3 and seed check N20) |
 | 1, gap | "the constant $c$" | confirmed for row LO2, as Chen, Tell's own reading; for row LO1 the gap is one exponent for all depths |
 | 2, problem and model | "iterated composition $T_{m,k}$; De Morgan formulas, depth" | $T=T^{\mathrm{P2}}$ with explicit padding (K-04, 1.4); measure $D$, the depth of fan-in-2 circuits with negations at the leaves (K-04, 1.1) |
 | 2, threshold | "gain $\omega(\log m)$ per level (N7)" | confirmed in the exact form $H'(t)$, $t(m)/\log m\to\infty$ (K-04 Thm 4, proved); the exact per-level threshold and the ceiling of the route: K-04 Prop. 5 |
-| 2, best proved | "$(3-o(1))\log n$ in total; one random level charged (N9)" | the $(3-o(1))\log n$ is for other functions and is in print as formula size (Håstad Thm 8.1, Tal Thm 7.2; K-03a 5.1, corrected); its depth form is reported by dR, Me, Wu p. 3 (K-03b). For $T_N$: $>\log N-\log\log N-2$, and $(3-o(1))\log N$ on the Ta-1 reading (Claim D1, derived here). "One random level charged": corrected by K-05: the cubic bound charges $\log L(h)-O(1)$ for the outer level (Ta-1 reading); N9 sentence 5 refuted as written (Lemma T$'$) |
-| 2, gap | "from $O(\log m)$ to $\omega(\log m)$ per level" | confirmed, in the averaged sense of K-04 Section 9 |
+| 2, best proved | "$(3-o(1))\log n$ in total; one random level charged (N9)" | the $(3-o(1))\log n$ is for other functions and is in print as formula size (Håstad Thm 8.1, Tal Thm 7.2; K-03a 5.1, corrected); its depth form is reported by dR, Me, Wu p. 3 (K-03b). For $T_N$: $D(T_N)>2\log N-2\log\log N-4$ from proved statements only, and $(3-o(1))\log N$ on the Ta-1 reading (Claim D1, derived here; run 271 understated the first as $\log N-\log\log N-2$, first audit, M1). "One random level charged": corrected by K-05: the cubic bound charges $\log L(h)-O(1)$ for the outer level (Ta-1 reading); N9 sentence 5 refuted as written (Lemma T$'$) |
+| 2, gap | "from $O(\log m)$ to $\omega(\log m)$ per level" | confirmed, in the averaged sense of K-04 Section 9; the proved per-level value is $2\log m$ (parity at every level, Claim D1 (a)) |
 | 3, threshold | "$\exp(n^{\varepsilon_d})$ with $d\varepsilon_d\to\infty$ (N15)" | $\sup_d d\varepsilon_d=\infty$ suffices, with bounds for infinitely many $n$ at each $d$; $f\in\mathsf P$ is not used in the implication (M-08 Cor. B2; derived, audited once) |
 | 3, best proved | "$\varepsilon_d=1/(d-1)$" | Håstad's bound gives every $\varepsilon_d<1/(d-1)$ for parity, and $\varepsilon_d=1/(d-1)$ is false for parity; unrefereed preprints of 2026 give exactly $1/(d-1)$ for $d\ge3$ for functions in $\mathsf P$ (M-08, Section 4) |
 | 3, gap | "the decay of the exponent" | stands: $(d-1)\varepsilon_d\le1$ against $\sup=\infty$; a bounded $\sup$ gives only $\Theta(\log n)$ (Prop. B3), and below 1 nothing (Remark B4) |
 | 4, model | "fan-in 2, size and depth" | basis, fan-in and size measure not stated in the source (M-03, 3) |
 | 4, threshold | "size $n^{1+\varepsilon}$ at depth $n^{1-o(1)}$ (N12)" | Thm 1.1 is an equivalence with depth $n^{1-\delta'}$; printed thresholds: Cor. 3.2 ($n^{1.1}$, every $\delta$) and p. 2 ($n^{1.001}$ at depth $n^{1-o(1)}$ for $n^{.001}$-bit descriptions); the form with $\varepsilon$ free (S-L) is not printed (M-03, seed check N12.2) |
-| 4, best proved | "$3.1n-o(n)$ at any depth (N20)" | not found: the paper reports no lower bound for CircEval (M-03, 6), and no permitted sheet records $3.1n-o(n)$; reported for other problems: $(3+1/86-o(1))n$ (CJW19), $cN$ (OPS21 Table 1), $5n$ (OS18, CJW20) |
+| 4, best proved | "$3.1n-o(n)$ at any depth (N20)" | not found: the paper reports no lower bound for CircEval (M-03, 6), and no permitted sheet records $3.1n-o(n)$; reported for other problems: $(3+1/86-o(1))n$ (CJW19), $cN$ (OPS21 Table 1), $5n$ (OS18, CJW20); Murray, Williams p. 8:2: no function in $\mathsf{TIME}[2^{O(n)}]^{\mathrm{SAT}}$ is known to require even $4n$-size non-uniform circuits over all two-input gates (M-07, 2.2) |
+| 4, gap | "from linear to $n^{1+\varepsilon}$" | not supported: it rests on the bound of the cell before, which no permitted file records for CircEval; row LO8 has "no gap stated for this problem" (added in run 277, first audit, m13) |
 | 4, separation | "$\mathsf{NC}$ against $\mathsf P$" | printed "$\mathsf{NC}\ne\mathsf P$", uniformity n.s.; $\mathsf P\not\subseteq\mathsf{NC}/\mathrm{poly}$ is the scout's derivation (M-03, seed check N12.3) |
 | 5, problem | "Gap-MKtP" | Gap-MKtP$[2^{\beta n},2^{\beta n}+cn]$, $\exists\varepsilon\ \forall$ small $\beta$, universal $c$ (M-04, 9.2) |
 | 5, threshold | "$N^{2+\varepsilon}$ full basis; $N^{3+\varepsilon}$ De Morgan" | confirmed (items 5, 6); missing: $U_2$-Formula-$\oplus[N^{1+\varepsilon}]$ (item 2) (M-04, 9.2) |
@@ -1058,7 +1072,8 @@ there; the seed rows are those of `e2/BOARD.md`, 6.1.
 | 6, problem | "Gap-MCSP" | Gap-MCSP$[2^{\beta n}/cn,2^{\beta n}]$ (M-04, 9.2) |
 | 6, separation | "$\mathsf P/\mathrm{poly}$ against $\mathsf{NP}$" | printed $\mathsf{NP}\not\subseteq\mathsf{Circuit}[\mathrm{poly}]$; the step to $\mathsf P/\mathrm{poly}$ is the scout's (M-04, 9.2) |
 | 6, best proved | "linear" | confirmed for explicit functions in $\mathsf P$ (Table 1); for Gap-MCSP against circuits n.s.; CJW20: $\Omega(n)$ for MCSP$[n^{o(1)}]$ "not hard to establish", no proof (M-05, 13.3) |
-| 7, all cells | "$\mathsf L$ against $\mathsf P$; tree evaluation; space; the conjectured bound $\Omega(\log^2n)$ failed; upper bound $O(\log n\log\log n)$" | the sheets record a branching-program threshold (Cook and others, Cor. 3.3) and, of Cook, Mertz, only the title with the space bound and Thm 6.4; the failed conjecture is not recorded (row LO18) |
+| 6, gap | "$\varepsilon$" | M-05, 13.3: not found as a statement of the three papers (the scout's remark: arithmetic on the two cells); M-04, 9.2: "confirmed as the exponent gap between $cN$ and $N^{1+\varepsilon}$", also as the scout's arithmetic. It compares bounds for different problems; row LO11 has "no gap stated for Gap-MCSP against circuits" (added in run 277, m13) |
+| 7, all cells | "$\mathsf L$ against $\mathsf P$; tree evaluation; space; the conjectured bound $\Omega(\log^2n)$ failed; upper bound $O(\log n\log\log n)$" | the sheets record a branching-program threshold (Cook and others, Cor. 3.3) and, of Cook, Mertz, only the title with the space bound and Thm 6.4; the failed conjecture is not recorded (row LO18); M-07 Table A, row A7, records the step through $\mathsf{NC}^1\subseteq\mathsf L$ (chain (1), printed p. A:2) to a problem in $\mathsf P$ outside $\mathsf{NC}^1$ (the scout's step) |
 
 ### 6.2 Items N7 to N20 of `e2/STATE.md`, as far as the ledger uses them
 
@@ -1089,8 +1104,9 @@ proposal for the chair; it ranks issues, not forms.
    $t(m)>2\log m$ and $k\ge3$, or Atom$(t)$ for some $t\ge1$ (K-05, Section 7, which
    records "no source found" after its searches S7, S9, T5, T10).
 2. **Lower bounds for BIMM and IMM against $\mathsf{NC}^1$ circuits in wires**, and
-   whether the oracle circuit of AK10 Prop. 3.10 is local in the sense of Definition 11
-   (rows LT5 to LT7, columns 5 and 8). Read AK10 Prop. 3.10 and its proof in the published
+   whether the oracle circuit of AK10 Prop. 3.10 (recorded: depth $O(1/\varepsilon)$,
+   size $O(nd^2)$, $O(n)$ oracle gates) is local in the sense of Definition 11 of Chen
+   and others (rows LT5 to LT7, columns 5 and 8). Read AK10 Prop. 3.10 and its proof in the published
    text; search under "Boolean matrix product NC1 circuit lower bound", "iterated matrix
    multiplication formula size lower bound", "BIMM self-reduction oracle fan-in".
 3. **Relativization status of each amplification of the ledger** (column 10, every row).
@@ -1098,10 +1114,11 @@ proposal for the chair; it ranks issues, not forms.
    oracle relative to which a threshold is met. Search under "hardness magnification
    relativize", "amplification lower bounds relativization", "oracle self-reduction
    relativized circuits".
-4. **$\mathsf{NC}^1/\mathrm{poly}$ equals polynomial-size formulas, and
-   $\mathsf{TC}^0\subseteq\mathsf{NC}^1$, with source and constants** (row LT4, column 1;
-   row LT1, column 9; the reading of every De Morgan-formula row as $\mathsf{NC}^1$). A
-   textbook at full-text depth; also audits seed N1.
+4. Withdrawn in run 277 (first audit, M3, m1): the inclusion
+   $\mathsf{NC}^1/\mathrm{poly}\subseteq$ polynomial-size formulas is K-05 Lemma D
+   (proved); the equality is recorded (M-04, 9.2; R-02, 5; M-07, 2.5); $TC^0\subseteq
+   NC^1$ is printed by Razborov, Rudich p. 22 (R-02, 4), uniformity n.s. Only the
+   uniform forms, if a later row needs them, would be for a scout.
 5. **The natural-proofs status of depth bounds through composition** (rows LT1, LT2,
    column 9): the follow-up of R-02 items 6 and 7, which are open at the end.
 6. **A proved lower bound for CircEval against size and depth** (row LO8, column 5), and
@@ -1122,19 +1139,23 @@ Builder follow-ups (not scout issues):
 - **Corollary M of K-05 for $H'(t)$**: whether a depth bound robust against gates for
   one function at a time can certify $H'(t)$ with distinct functions per level, or a
   form of Definition R with gates for $k$ functions (row LT1, column 8).
-- **Claim D1 into K-06**: whether the bound $(3-o(1))\log N$ for $T_N$ on the Ta-1
-  reading changes any statement of the note K-06 that compares the composition form with
-  the record.
+- **Claim D1 into K-06**: start from the bound $(2-o(1))\log N$ for $T_N$ from proved
+  statements, and $(3-o(1))\log N$ on the Ta-1 reading (or on the analogous reading of
+  DM-1, Section 2.0, remark); whether either changes a statement of the note K-06 that
+  compares the composition form with the record.
 
 ## 8. What an audit must check first
 
-1. **Claim D1** (Section 2.0): each cited lemma is used within its hypotheses: K-05
-   Lemma O1 (b) with $h=\oplus_m$ and $w=\lceil\log m\rceil\ge\log m$; K-04 Lemma 2 for
-   $T_N$ with the ignored bits; K-05 Lemma C, first display (Ta-1 reading) with
+1. **Claim D1** (Section 2.0, revised in run 277): each cited lemma is used within its
+   hypotheses: for (a), K-04 Lemma 2 with all tables parity, K-05 Corollary C (c) with
+   K-04 Lemma A, K-05 Lemma P, K-04 Lemma P2 (3), and that each is in the ruling's table;
+   for (b), K-04 Lemma 2 for $T_N$ with the ignored bits; K-05 Lemma C, first display
+   (Ta-1 reading) with
    $m'=m^{k-1}$; K-05 Corollary C (c) and K-04 Lemma A for
    $\oplus_m^{\diamond(k-1)}=\oplus_{m^{k-1}}$; K-05 Lemma F (a) and its non-constancy
-   for $m\ge3$; K-04 Lemma P2 (3), (4) and $\log m\le\lambda$. Rerun
-   `checks/M-10_tn_bounds.py` and compare with the log.
+   for $m\ge3$; K-04 Lemma P2 (3), (4) and $\log m\le\lambda$. The remark on DM-1 (a
+   reading of the constant in $\tilde O$). Rerun `checks/M-10_tn_bounds.py` (version 2)
+   and compare with the log.
 2. **Same model in columns 4 and 5.** Rows LO1 (IPS's threshold gates with real weights
    against AK10's majority and NOT gates, wires), LO9a to LO9c (Gap-MKtP in other regimes),
    LO10b, LO10c (other gate sets), LO8 (other problems, unbounded depth): column 6 must not
@@ -1150,7 +1171,11 @@ Builder follow-ups (not scout issues):
    recommendation of forms.
 7. **Coverage**: whether a numbered threshold statement of M-01 to M-08 lacks a row. The
    rows of Section 4 group several items per separation and model; the audit should
-   check the grouping against M-04 Sections 2, 5 and M-05 Sections 2, 6, 9.
+   check the grouping against M-04 Sections 2, 5 and M-05 Sections 2, 6, 9; and the rows
+   added in run 277 (LO19 to LO23) against M-07, 2.2, 2.5 and Table B.
+8. **Run 277 changes** (hand-in `ledger/2026-12-13-M-10-builder-2.md`): row LT2,
+   columns 5 to 10 per entry (M2); row LT4, column 1 (M3); every cell that says "not
+   recorded" or "not stated", against the search it names.
 
 ## 9. Not verified
 
@@ -1165,10 +1190,17 @@ Builder follow-ups (not scout issues):
   cited (K-03a 5.1 and the table rows Hå-1, Ta-1, DM-1, DM-4, GM-3; K-03b the row "dR
   p. 3; Me p. 3; Wu p. 3"). Cells that would need the unread parts may be incomplete:
   this is a coverage risk for item 7 of Section 8.
-- Claim D1 (b) rests on the Ta-1 reading of K-05 (a reading of a sourced statement,
-  supported by the first audit of K-05, not stated in the source); its constant $c_1$ is
-  not known.
+- Claim D1 (a) rests only on statements that the rulings list as proved. Claim D1 (b)
+  rests on the Ta-1 reading of K-05 (a reading of a sourced statement, supported by the
+  first audit of K-05, not stated in the source); its constant $c_1$ is not known. The
+  remark on DM-1 in Section 2.0 rests on my reading of the constant in DM-1's $\tilde O$
+  and is not checked by a script.
+- Run 277 read further, for the fixes: M-07, 2.1, 2.2, 2.5; K-02, Section 4; K-03b, the
+  rows dR-1 to dR-12, Me-1 to Me-5, MS-1 to MS-13, Wu-1 to Wu-5 and the list of other
+  statements; K-05, 5.2; R-02, Sections 4 and the seed check N19, N20; M-08, Section 6.
 - The classing of Section 5 and the order of Section 7 are mine.
 - The one-line steps marked "derived here" in cells (the majority-gate remark in LO1,
-  column 5; the $\mathsf{TC}^0\subseteq\mathsf{NC}^1$ step in LT1, column 9; the
-  arithmetic in LO9d, LO12d, LO13) are not audited.
+  column 5; the step from formulas to $\mathsf{NC}^1/\mathrm{poly}$ in LT4, column 1; the
+  depth form of the Andreev bound in LT1, column 5; the fan-in and size arithmetic in
+  LT5, column 8; the arithmetic in LO9d, LO12d, LO13) are not audited, or not yet
+  audited in their run-277 form.
