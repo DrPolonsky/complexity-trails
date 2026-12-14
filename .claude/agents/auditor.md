@@ -16,6 +16,10 @@ not ask.
 - For Lean: build from a clean state, check that no file marked done contains
   `sorry`, and run the axiom audit.
 - Check the claimed status against the evidence table of ops/PROTOCOL.md.
+- Memory. The machine has 16 GB of RAM. Run every job (a script, a compiled program,
+  a solver, a build) through the watch at the repository root, one heavy job at a
+  time: `python3 tools/mem_watch.py run --gb 8 --minutes 15 -- <command>`. Follow
+  ops/LOAD.md, section "Memory". End your background jobs before you hand in.
 - Verdict: pass, fail or unclear. Give the list of defects, each with its location.
   Do not repair defects yourself, and do not soften a fail.
 - Write your verdict as a hand-in in ledger/, in the format of ledger/README.md.

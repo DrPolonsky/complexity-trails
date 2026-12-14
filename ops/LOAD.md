@@ -19,6 +19,38 @@ owner changes it, in this file or by saying so to a chair.
 - An unused block costs nothing. A block that is cut short loses nothing, because
   every run ends with a hand-in.
 
+## Memory
+
+The machine has 16 GB of RAM. The team keeps within 40 GB of memory, swap included
+(the owner's word of 13 Dec 2026, 22:25 EST, below). The watch is `tools/mem_watch.py`
+at the repository root. It measures the memory footprint of the session's Claude Code
+process and of everything it started: the figure of Activity Monitor, which counts
+swap.
+
+- **Every job goes through the watch.** A job is anything that may run longer than a
+  few seconds or hold more than 1 GB: a script, a compiled program, a solver, a build.
+
+  `python3 <repository root>/tools/mem_watch.py run --gb 8 --minutes 15 -- <command>`
+
+  It stops the job at its cap or its time limit, keeps the machine awake, and prints
+  the peak. It replaces `caffeinate -i` and `timeout`.
+- **Caps.** 8 GB per job, unless the brief names another figure. Only the chair raises
+  a cap. An agent runs one heavy job at a time, never several side by side.
+- **Bound the memory in the program.** A search that grows a table says how large the
+  table can get before it runs, and stops by itself before it passes that size. What
+  does not fit goes to disk: chunks, files, `numpy.memmap`. A time limit does not bound
+  memory.
+- **A stopped job** is not started again as it was. The agent changes the method, or
+  hands in partial work with the stopping point.
+- **The hand-in** gives the peak of every job above 1 GB, under "Evidence".
+- **No job is left behind.** An agent ends its background jobs before it hands in.
+- **The chair** reads the line "Memory at this prompt" before each wave, keeps the
+  guard running (`python3 tools/mem_watch.py guard`, in the background; the line says
+  "guard on"), and dispatches at most one run of the kind "computation" at a time.
+- **Marks.** A notice at 30 GB: nothing heavy is started. At 40 GB the guard stops the
+  largest job. It never stops Claude Code itself. The marks are set at the top of the
+  script or by environment variables.
+
 ## Calibration
 
 The figures above are a starting point, not a measurement of this project. They come
@@ -244,6 +276,33 @@ number here.
   the chair's note of 13 Dec on the board says. The count of the week is fresh. The
   watch reports again: 14 percent of the five-hour window (resets 19:30), 2 percent of
   the week. The marks are those of 8 Dec, 20:09, and the week's marks 80 and 95.
+
+### Owner's word of 13 Dec 2026, 22:25 EST (said to the chair): memory
+
+- In full: "by the way, what crashed it was memory usage. the team was using >50GB of RAM
+  and it didn't have enough for other applications. let's add a cheap metering system to
+  keep the memory usage within 40GB when possible (disk writes to swap for more space are
+  ok)."
+- What the chair found. The machine has 16 GB of RAM, so most of 50 GB sat in swap. The
+  system log shows memory pressure at 20:41. In both crashes of 13 Dec a second run of
+  K-15 was in flight (runs 292 and 295). Its closure program grows its tables without a
+  bound of its own. One case at depth 3 peaked at 8.6 GB of footprint, with 5.1 GB
+  resident. Several cases ran side by side, and deeper cases were stopped only by a time
+  limit. Which process held how much at 20:48 is not recorded: this is the chair's
+  reading of the transcripts, not a measurement.
+- Done by the chair on 13 Dec: `tools/mem_watch.py`, beside the usage watch, wired in
+  `.claude/settings.json`. Its self-test passes. The rule is the section "Memory" above.
+- The chair's reading, applied until the owner says otherwise:
+  - The cap of 40 GB is on the footprint of the team, swap included. A job that needs
+    more room uses the disk in its own program.
+  - The cap of one job is 8 GB by default, so that four agents stay below the cap of
+    the team. The chair names a larger cap in a brief when one job needs it and nothing
+    else heavy runs.
+  - At 40 GB the guard stops the largest job. The owner said "when possible"; the chair
+    reads this as: a stopped job is better than a third crash. The owner may set
+    another mark.
+  - One computation run at a time. Runs that read and write notes are not limited by
+    this rule.
 
 ## Teams with their own chair
 

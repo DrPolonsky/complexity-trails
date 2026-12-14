@@ -8,3 +8,7 @@ __pycache__/
 .claude/usage.json
 .claude/usage_watch_state.json
 .claude/.tmp_usage_*
+.claude/mem.json
+.claude/mem_watch_state.json
+.claude/mem_kills.log
+.claude/.tmp_mem_*
