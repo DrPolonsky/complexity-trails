@@ -76,9 +76,9 @@ $t+\lceil\log(t+1)\rceil$; my lemmas charge the interface, not $D(f)$.
 **Exchange table, row GO-7** (excluder: which restrictions of both sides that a
 protocol can reach cheaply keep the game hard?). Done: the counting of N58, claim 1,
 extends to Bob's side minus $s$ points, at the price $sm+3\log(s+1)$ in the threshold
-(annex, Remark A.9; derived). So counting keeps the game hard when Bob loses at most
-about $2^c/m$ points of $h^{-1}(0)$, a fraction about $2^{c-m}/m$. A prefix of $c_0$
-bits leaves Bob a fraction about $2^{-c_0}$ on average. Counting does not reach the
+(annex, Remark A.9; derived). So the bound of claim 2 survives when Bob loses up to
+about $\#G/(2m)$ points of $h^{-1}(0)$: for $\#G\approx2^{m-1}$ a fraction about
+$1/(2m)$. One bit of Bob's can remove half his side. Counting does not reach the
 restrictions that a protocol reaches; the question stays open (as GP-1 and GP-6 say).
 
 ## 3. New item: N58, claims 1, 2 and 4 (GO-7), corrected

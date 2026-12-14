@@ -52,8 +52,10 @@ same bound holds for $\neg h$. Add the two. $\square$
 *Against the seed.* Confirmed as stated. The seed counts $(8m)^{2^d}$ formulas and sums
 over $d\le2m$; that gives the bound $2(2m+1)2^{-2m}$, also vanishing, and $d\le2m$
 loses nothing, since for $d\ge m$ the threshold exceeds $2^m$. The count in (i) is of
-functions, with the padding argument written out; the seed gives no argument for its
-count.
+functions, with the padding argument written out. The seed gives no argument for its
+count of formulas; it is true: the number $F_d$ of formulas of depth at most $d$ obeys
+$F_0=2m$, $F_d=2m+2F_{d-1}^2$, and $F_d\le(8m)^{2^d}/4$ by induction (for $d\ge1$,
+$2m+2\big((8m)^{2^{d-1}}/4\big)^2=2m+(8m)^{2^d}/8\le(8m)^{2^d}/4$).
 
 **Lemma A.2.** For $m\ge2$: the fraction of $h$ that fail (G2) is at most $2(3/4)^m$; the
 fraction that fail (G3) is at most $m^22^{-m}$. So
@@ -202,7 +204,8 @@ $\square$
 - "If the sets of a list $S$ cover $U$, then $\log\#S+\max_jc(P_j)>\log\#U-\log\log m-3$":
   confirmed (Lemma A.6), for $h$ with (G1), (G2).
 - "a formula below a generic $h$ that accepts an input has depth at least $\log m-1$":
-  true for $m\ge6$ only; not needed (Lemma A.5 and the remark after A.6).
+  follows from Lemma A.5 for every $m\ge2$ except $m=3,5$ (there not decided here); not
+  needed (Lemma A.5 and the remark after A.6).
 - "The inputs of these nodes are free, and for a generic kernel at least a quarter of the
   trees have value 1": not proved here and not used. Proposition A.7 works inside one
   product $\mathcal X_\beta$ instead.
@@ -246,5 +249,6 @@ less than $\frac12\cdot0.8165\cdot\frac{\pi^2}6\cdot2^{-2m}<0.68\cdot2^{-2m}$; d
 $\neg h$. Then Lemma A.3 gives $\varphi$ of depth at most $c$, 1 on $G$, 0 on $B$; it
 accepts at most $s$ points of $h^{-1}(0)$, so $\#G<2^c(3+\log m)+\#G/2$. $\square$
 
-So, with $\#G\approx2^{m-1}$, Bob may lose a fraction about $1/(4m)$ of his side and the
-bound of claim 2 survives. One bit sent by Bob can remove half of it.
+So Bob may lose up to about $s=\#G/(2m)$ points; with $\#G\approx2^{m-1}$ this is a
+fraction about $1/(2m)$ of his side, and the bound of claim 2 survives. One bit sent by
+Bob can remove half of his side.
