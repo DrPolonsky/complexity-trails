@@ -342,7 +342,7 @@ name.)
   the system $\sigma$ in place of $\sigma_s$. The rules of K-12 define the moves only when
   $\sigma$ is good for $W(x)$ (step 1 needs $r_j$ finite, step 3 needs $\chi$ to separate
   Alice's pair). At every node where they define no owner or no move, Alice owns the node
-  and sends 0. The tree so defined is then cut at depth $c_0=kb+5k$, with the new leaves
+  and sends 0. The tree so defined is then cut at depth $c_0=kb+5k$, with the leaves made by the cut
   labelled arbitrarily (first remark after Definition 1.1). Runs on which $\sigma$ is good
   for $W(x)$ are those of K-12 and end above the cut, by (b) below.
 - Witness form: $w(x)=W(x)$, the witness tree of $x$ (a function of $x$ alone, K-12
