@@ -1728,3 +1728,101 @@ latter. So a monotone function is recorded by 54 bits, and AND and OR act bit by
    of $F$, between 16 and 25.
 
 **Audit.** K-30.
+
+## Origin of N58 and N59
+
+Taken in by the chair on 14 Dec 2026 from `WP-K2.md`, work package K2 ("the game on
+trail C1"), on the owner's word of that day (`notes/gates/e2-owner-word-2026-12-14.md`).
+N58 and N59 are the seeds of its section 2, word for word. In these seeds "the package"
+is `WP-K1.md`, and "K-32" to "K-34" are issues of `WP-K2.md`. The seeds are claims of
+the analysis session. None is audited. The file says of itself: "Statements marked
+"memory" were not read in a source by the analysis session. No source of section 11 was
+read in full by the analysis session."
+
+## N58. One-sided restrictions of a generic kernel stay hard
+
+**Status.** Derived by the analysis session on 13 Dec 2026. Not audited. In print: not
+searched. Claim 4 uses a bound from memory.
+
+**Claims.**
+
+1. *Counting.* For all but a vanishing fraction of the functions $h$ on $m$ bits: every
+   formula $\varphi$ of depth $d$ with $\varphi\le h$ accepts fewer than
+   $2^d(3+\log m)+2m$ inputs, and the same holds with $\neg h$ in place of $h$. Proof:
+   there are at most $(8m)^{2^d}$ formulas of depth at most $d$. A fixed $\varphi$ that
+   accepts $w$ inputs lies below a uniform $h$ with probability $2^{-w}$. Sum over the
+   formulas with $w\ge2^d(3+\log m)+2m$ and over $d\le2m$.
+2. *One side fixed.* For such $h$, let $G\subseteq h^{-1}(1)$ have at least $4m$
+   elements. Every protocol that solves the game of $h$ on the pairs of
+   $G\times h^{-1}(0)$ costs more than $\log\#G-\log\log m-3$. The same holds for
+   $G\subseteq h^{-1}(0)$ against $h^{-1}(1)$. Proof: a protocol of cost $c$ gives a
+   formula of depth $c$ that is 1 on $G$ and 0 on $h^{-1}(0)$. It lies below $h$.
+   Apply claim 1.
+3. *Both sides.* Nothing of the kind holds when both sides are restricted. The pairs
+   with $x_1=1$ and $y_1=0$ are about a quarter of all pairs, and on them the game
+   costs 0.
+4. *The architecture of K1 on a generic kernel.* A *one-sided scheme* is a list of
+   protocols $P_j$ with sets $G_j\subseteq h^{-1}(1)$ such that $P_j$ solves the game on
+   $G_j\times h^{-1}(0)$; one player names $j$, then $P_j$ runs. At a node of value 0
+   the mirrored scheme is used. If the sets of a list $S$ cover $U$, then
+   $\log\#S+\max_j c(P_j)>\log\#U-\log\log m-3$: some set of the list holds at least
+   $\#U/\#S$ elements of $U$; apply claim 2 to it. If that set has fewer than $4m$
+   elements, use instead that a formula below a generic $h$ that accepts an input has
+   depth at least $\log m-1$, because a generic $h$ is 1 on no subcube of dimension
+   above $\log m+1$. Let the scheme be used at the $N=m^{k-1}$ nodes of the lowest inner
+   level of $h^{\diamond k}$, after advice of $\alpha$ bits from the same player. The
+   inputs of these nodes are free, and for a generic kernel at least a quarter of the
+   trees have value 1. So for some advice the lists cover at least
+   $2^{m-1-(\alpha+2)/N}$ inputs of one value, and the cost at a node is more than
+   $m-\log\log m-4-(\alpha+2)/N$. For $\alpha\le N$ this is $D(h)-O(1)$, by the bound
+   $D(h)\le m-\log\log m+O(1)$ for arbitrary functions (memory).
+5. *Reading.* The saving of K1 belongs to the threshold kernel: its game has a term of
+   about $\log\log n$ that pays for coins of one side (N29). A generic kernel has no
+   such term. With public coins the coordination of the two sides is free (N53,
+   claim 1). The open question is its cost without coins, over many levels.
+
+**Audit.** K-34, round 1; then an auditor.
+
+## N59. Rates: the scale of the game
+
+**Status.** Derived, 13 Dec 2026. Not audited. Claims 3, 5 and 6 use results from
+memory; K-32 must source them.
+
+**Definitions.** $h$ on $m$ bits, depending on all of them. $a_h(k)=D(h^{\diamond k})$
+and $\ell_h(k)=\log L(h^{\diamond k})$. The *rate* is $\delta(h)=\lim_k a_h(k)/k$. The
+*size rate* is $\lambda(h)=\lim_k\ell_h(k)/k$. $t^*(m)$ is the largest rate of a kernel
+on $m$ bits.
+
+**Claims.**
+
+1. $a_h(j+k)\le a_h(j)+a_h(k)$, and the same for $\ell_h$. So both limits exist and
+   equal the infima.
+2. $\log m\le\lambda(h)\le\delta(h)\le D(h)\le m+\lceil\log m\rceil$. The first
+   inequality is the floor (N32, claim 2). The last is the formula in disjunctive normal
+   form.
+3. $\delta(h)\le c\,\lambda(h)$ for a constant $c<2$, by balancing (memory).
+4. For every $b\ge2$, $\delta(\oplus_b)=\lambda(\oplus_b)=2\log b$: Khrapchenko's bound
+   $L(\oplus_N)\ge N^2$ (sheet K-15, 4.3) and the balanced formula. So
+   $2\log m\le t^*(m)\le m+\lceil\log m\rceil$. This is the opening interval.
+5. *The ceiling of the measures (memory).* A convex formal complexity measure is at
+   most of order $N^2$ on $N$ variables (Hrubeš and others 2010). So no such measure
+   gives a rate above $2\log m$.
+6. *The rungs.* For the excluder line: (L1) a kernel of rate at least
+   $(2+\varepsilon)\log m$; (L2) rate at least $C\log m$ for every constant $C$; (L3)
+   rate $\omega(\log m)$, which is the bridge when it holds for $T_{m,k}$. For the
+   refuter line: (U1) every kernel has rate at most $(1-\varepsilon)m$; (U2) every
+   kernel has rate $o(m)$; (U3) every kernel has rate $O(\log m)$, and the bridge of N7
+   falls. To the knowledge of the analysis session L1 and U1 are both open (memory).
+7. *The owner's bound in these words.* With $n=2^m$, size $n\,(\log n)^k$ is size rate
+   $\log m$: the floor. Parity has size rate $2\log m$. Every proved lower bound on a
+   rate that the analysis session knows is at most $2\log m$. So to exclude size
+   $n^{O(1)}(\log n)^{ck}$ for some $c>2$ and one kernel is rung L1, and it is already
+   beyond the measures of claim 5.
+8. *A candidate for L1.* $h=g\diamond\oplus_b$ with $g$ a hardest function on
+   $\log b$ bits. One level has size about $b^3$ up to lower-order factors (memory:
+   Andreev's function; Håstad 1998; Tal 2014). The argument by random restrictions
+   gives the factor $b^2$ at every level of $h^{\diamond k}$, and loses the factor of
+   $g$ at every level but one (a sketch of the analysis session, not written out). To keep it is the rule for an inner function on
+   $\log b$ bits.
+
+**Audit.** K-32 (claims 3, 5 to 8). An auditor for claims 1, 2 and 4.
