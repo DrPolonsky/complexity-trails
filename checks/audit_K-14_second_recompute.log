@@ -1,0 +1,15 @@
+A: OK (Lemma 2.1': 2414 random weighted cases with zero weights allowed; p=1/2 formula for |U| < 5000)
+B: OK (74954 matrices r,s <= 4 exhaustive; constants of 5.3)
+C: OK (Prop. 2.4; phi(16) = 2.2808248; D*+1 > 2 log N + 2 for 16 <= N <= 4096)
+    m=64: p=23, S={0,23} in M: True, good a: 0 of 22
+    m=256: p=31, S={0,31} in M: True, good a: 0 of 30
+    m=1024: p=41, S={0,41} in M: True, good a: 0 of 40
+    m=4096: p=47, S={0,47} in M: True, good a: 0 of 46
+    m=65536: p=61, S={0,61} in M: True, good a: 0 of 60
+    m=64, p=23: least fraction of good a over all 2-sets = 0
+D: OK (Prop. 5.1 arithmetic; FKNN Lemma 1 as printed tested, see lines above)
+E: OK (section 8 inequalities, t <= 5000)
+F: OK (Lemma 1.4 walk on 1407 random non-constant formulas)
+G: OK (log2 ln 2 = -0.528766)
+ALL: OK
+mem_watch: peak 0.01 GB of a cap of 4.0 GB (read about once a second); 1 s; exit 0
