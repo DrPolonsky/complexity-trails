@@ -153,10 +153,10 @@ T^{\diamond j}(y^{(i)})$, where $y^{(i)}$ is the $i$-th consecutive block of $n^
 of $y(x)$ (now $y(x)$ has $n^{j+1}$ entries). Hence $T^{\diamond(j+1+k)}(x)=
 T\bigl(T^{\diamond j}(y^{(1)}),\dots,T^{\diamond j}(y^{(n)})\bigr)=T^{\diamond(j+1)}(y(x))$,
 by the definition of $T^{\diamond(j+1)}$. Now take a formula $F$ for $T^{\diamond j}$ of depth
-$a(j)$ and a formula $G$ for $T^{\diamond k}$ of depth $a(k)$. Replace each leaf $x_v$ of
-$F$ by a copy of $G$ on the block $x^{[v]}$, and each leaf $\neg x_v$ by a copy of $\bar G$
-on that block. The result computes $T^{\diamond j}(y(x))=T^{\diamond(j+k)}(x)$ and has
-depth at most $a(j)+a(k)$. In the monotone case there are no leaves $\neg x_v$. $\square$
+$a(j)$, on the variables $y_1,\dots,y_{n^j}$, and a formula $G$ for $T^{\diamond k}$ of
+depth $a(k)$. Replace each leaf $y_v$ of $F$ by a copy of $G$ on the block $x^{[v]}$, and
+each leaf $\neg y_v$ by a copy of $\bar G$ on that block. The result computes $T^{\diamond j}(y(x))=T^{\diamond(j+k)}(x)$ and has
+depth at most $a(j)+a(k)$. In the monotone case there are no leaves $\neg y_v$. $\square$
 
 **Lemma 1.4 (Fekete).** If $s(0)=0$, $s(k)\ge0$ and $s(j+k)\le s(j)+s(k)$ for all
 $j,k\ge0$, then $\lim_k s(k)/k$ exists and equals $\inf_{k\ge1}s(k)/k$.
