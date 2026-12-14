@@ -955,10 +955,10 @@ witnesses give $\mathrm H^\pm$ is not examined. Not shown.
 with one-sided coins for the game of $h^{\diamond k}$ ($h$ not constant; the monotone game
 for monotone $h$), so it applies here with no further hypothesis.
 
-*Verdict on claim 4.* Corrected: one level confirmed with $c_0$ (Proposition 9.2);
-"paid once" under iteration derived with $c_0^m$, for monotone $h$ and $g_\pi$
-(Proposition 9.3); with $c_0$ under iteration, and for kernels that are not monotone, not
-shown. *Sparse witnesses*: naming $\pi$ at every level costs
+*Verdict on claim 4.* Confirmed in N30's setting, the monotone game with its own cost:
+one level with $c_0$ (Proposition 9.2); "paid once" under iteration with $c_0^m$, for
+monotone $h$ and $g_\pi$ (Proposition 9.3). Open: "paid once" with the general-game cost
+$c_0$, and kernels that are not monotone. *Sparse witnesses*: naming $\pi$ at every level costs
 $\lceil\log|\Pi|\rceil=s$ per level ($D(h^{\diamond k})\le k\,D(h)$ by substituting
 formulas, and claim 2; an upper bound of one protocol, not a lower bound). *Confirmed as a
 statement about that protocol.*
@@ -994,7 +994,7 @@ $D(h^{\diamond k})$ is. **Open.**
 | N30 threshold $t$: lower bound $\log(t(n-t+1))$; $O(\log t)$ in print | not treated | §8 |
 | N34 claim 2 | confirmed; the example corrected (digit colourings) | §9 |
 | N34 claim 3 | made precise: the seed gives no law; a range $s\le m+O(\log m)$ is needed; some laws fail, also with distinct members; for random antichains of $m/2$-sets a version is derived: $s-\log\log(6m)-1<D(h_\Pi)\le s+\lceil\log(m/2)\rceil$ with probability at least $1-2^{-2^{s-1}}$ | §9, Prop. 9.1 |
-| N34 claim 4 | corrected: one level confirmed with $c_0=\max\mathrm{CC}(\mathrm{KW}_{g_\pi})$ (Prop. 9.2); "paid once" derived only with $c_0^m=\max\mathrm{CC}(\mathrm{KW}^m_{g_\pi})\ge c_0$, for monotone $h$ and $g_\pi$ (Prop. 9.3); **gap**: with $c_0$ under iteration, and for kernels not monotone, not shown; "at most about $\log m$ per level saved": Cor. 3.2 | §9 |
+| N34 claim 4 | confirmed in N30's setting (the monotone game, with its own cost): one level with $c_0=\max\mathrm{CC}(\mathrm{KW}_{g_\pi})$ (Prop. 9.2); "paid once" with $c_0^m=\max\mathrm{CC}(\mathrm{KW}^m_{g_\pi})\ge c_0$, for monotone $h$ and $g_\pi$ (Prop. 9.3); **open (a gap)**: "paid once" with the general-game cost $c_0$, and kernels not monotone; "at most about $\log m$ per level saved": Cor. 3.2 | §9 |
 | N34 claim 5 | open (a question) | §9 |
 
 ## 11. Not verified
