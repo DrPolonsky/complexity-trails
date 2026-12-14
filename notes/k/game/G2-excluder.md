@@ -86,8 +86,9 @@ to one string of one value (it "kills" the row), at a price of at most 1 in
 $\log(L+2)$ of the outer game (annex, Lemma B.1). Messages on the vector of inner values
 are not hurt by a redraw. Protocols not hurt at all: those whose row messages come after
 the outer game is settled; the composed protocol is one. Open: GA-2, where one bit sees
-the vector and a row at once; there the redraw changes the part of the bit that depends
-on the vector, and the step of rule 3 (annex, section 2) fails.
+the vector and a row at once. There a killed row leaves a bit on the vector, so one node
+can cost 2 in $\log(L+2)$ (a kill and a split), once per row. A sketch, not written
+out: this gives about half the outer part, or the outer part minus $m$. Not an item.
 
 ## 3. New items
 
@@ -107,20 +108,23 @@ that is legal on $\mathcal H$ has cost at least
 $$\log_2\frac{L(f)+2}{3}+D(g).$$
 So the saving in GA-1 is at most $D(f)-\log_2\frac{L(f)+2}3$, for all $f$ and $g$. Proof:
 annex, section 2 (outer mode with the measure $\log(L+2)$ and killed rows; inner mode on
-the live rows of one fixed pair $a,b$). Consequence for GT-1: it holds, with the
-constant $\log3+\max(0,D(f)-\log L(f))$, for every $f$ whose depth is within $O(1)$ of
-the logarithm of its size; for the other $f$ the gap $D(f)-\log L(f)$ is what is left.
+the live rows of one fixed pair $a,b$). Consequence for GT-1: the saving is less than
+$\log3+(D(f)-\log L(f))$; so GT-1 holds for every $f$ whose depth is within $O(1)$ of
+the logarithm of its size. For the other $f$ the gap $D(f)-\log L(f)\ge0$ is what is
+left. The bound never exceeds $D(f)+D(g)$, since $L(f)\le2^{D(f)}$.
 
 Both are lemmas with proofs. Neither is a claim of the wall: both bound one composition
 of two functions in a restricted arena.
 
 ## 4. Test set
 
-- T2 (and, or). The protocol of the rounding is not one of GA-1: for $\wedge_{15}=
-  \wedge_3\diamond\wedge_5$ it has depth 4, and GA1-A gives 5 in GA-1 (the script
-  confirms 5). So GA1-A forbids rounding inside GA-1 only, where no rounding protocol
-  exists; outside GA-1 it says nothing. Small: $m=1$ gives $D(g)$, $m=2$ gives
-  $1+D(g)$; both are attained by the composed protocol.
+- T2 (and, or). The protocol of the rounding is not one of GA-1: for
+  $\wedge_{15}=\wedge_3\diamond\wedge_5$ Bob names one of 15 cells in 4 bits, and his
+  bits depend on all rows. GA1-A says that no protocol of GA-1 rounds: it gives 5 there
+  (the script finds 5). Outside GA-1 the lemmas say nothing, so the rounding of T2
+  stands. Small: $m=1$ gives $D(g)$; $m=2$ gives $1+D(g)$; $n=1$ ($g$ a literal) gives
+  $\lceil\log m\rceil=D(\wedge_m)$; all attained by the composed protocol. GA1-B at
+  $f=\wedge_m$: $\log\frac{m+2}3+D(g)$, below the true value.
 - T3 (kernel K1). Its protocol (notes K-12, K-14) begins with advice: a message on the
   whole input. That is no message of GA-1 (arena GA-3). The lemmas speak of GA-1 only,
   and of two levels. No contradiction.
@@ -130,9 +134,10 @@ of two functions in a restricted arena.
 - T1, T4 (not asked; checked). Parity: with $L(\oplus_m)\ge m^2$ for $m$ a power of 2
   (Khrapchenko's bound as argued in `notes/k/K-15-kernel-K1-computations.md`, 4.3,
   audited sheet), GA1-B gives saving at most $2\log m-\log\frac{m^2+2}3<\log3$, so at
-  most 1; no contradiction with T1 (saving 0). $\mathrm{maj}_3$: GA1-B gives cost at
-  least $\log\frac73+3$, so at least 5; the composed protocol gives 6; no contradiction
-  with $D(\mathrm{maj}_3\diamond\mathrm{maj}_3)\ge5$.
+  most 1; no contradiction with T1 (saving 0). $\mathrm{maj}_3$: with
+  $L(\mathrm{maj}_3)=5$ (`notes/k/K-18-self-composition-table.md`, audited) GA1-B gives
+  cost at least $\log\frac73+3$, so at least 5; the composed protocol gives 6; no
+  contradiction with $D(\mathrm{maj}_3\diamond\mathrm{maj}_3)\ge5$ (T4).
 - GO-7a, GO-7b, GO-7d: one function, one level, one-sided sets; the lemmas speak of
   compositions in GA-1. No contradiction. K-35: the lemmas say nothing on monotone
   formulas.
