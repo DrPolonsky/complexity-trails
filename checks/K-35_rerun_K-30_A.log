@@ -1,0 +1,20 @@
+Rerun in K-35 (run 366) of the given program checks/K-30_maj3sq_mono_depth.c, unchanged (sha256 fc9e8a91e144bebaf6f8448e2c4de50698b6e2ca1e46b17c736112e0d55ec986).
+$ cc -O3 -I<scratch>/stub -o maj3sq_mono_depth checks/K-30_maj3sq_mono_depth.c
+  (Apple clang version 21.0.0 (clang-2100.4.1.1); without OpenMP; <scratch>/stub/omp.h is a copy of checks/K-30b_omp_stub.h; one thread)
+$ ./maj3sq_mono_depth 200   (under tools/mem_watch.py run --gb 8 --minutes 5)
+
+points: 27 minimal ones, 27 maximal zeros, checked against the definition
+signatures: depth<=1: 81   depth<=2: 3165   depth<=3: 2283029   (0.4 s)
+  MAJ3(block 0): in S_3: yes  in S_2: no  accepts 18 ones, 9 zeros
+  MAJ3(block 1): in S_3: yes  in S_2: no  accepts 18 ones, 9 zeros
+  MAJ3(block 2): in S_3: yes  in S_2: no  accepts 18 ones, 9 zeros
+  composed depth-6 formula: signature is the target: yes
+  target in S_3: no
+depth<=3 functions below F (no accepted zero): 613, best accepts 4 of 27 ones
+depth<=4 with top OR below F: best accepts 8 of 27 ones
+threshold T = 14 accepted ones; candidates: 4197 with at most 13 errors, 805372 in all; pair checks: 3.38e+09
+pair search complete after 0.8 s: among candidates accepting at least T = 14 ones, the best top-AND depth-4 function below F accepts 12 of 27; pairs reaching T: 0
+RESULT: no monotone formula of depth 5 for MAJ3<>MAJ3.
+  reason: a depth-5 formula is g1 OR g2 (or dually AND); a top-OR g accepts at most 8 ones,
+  no top-AND g accepts 14 or more (so at most 13); two parts accept at most 26 < 27.
+mem_watch: peak 0.08 GB of a cap of 8.0 GB (read about once a second); 2 s; exit 0
