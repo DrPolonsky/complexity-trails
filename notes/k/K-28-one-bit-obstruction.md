@@ -314,6 +314,19 @@ take values in $R^m$ (outputs of $\nu$ and of $M$ lie in $R$, since $M$ has valu
 $\nu(\{0,1\}^m)$), where $F$ is correct. Finally $P$ over $G^{[k-1]}$. Depth
 $D(\rho)+(k-1)D(M)+D(\nu)$. $\square$
 
+*The last sentence of N51, claim 1* ("This is the scheme of N49: there the interface map
+is the sum mod 2"; added after the first audit, m6). N49's kernel
+$H(u,v)=\pi(\pi^{-1}(u)\oplus\pi^{-1}(v))$ has two inputs and a value of $c$ bits, so it
+lies outside the setting of this section (one output bit). Extend the definitions to a
+kernel $H\colon(\{0,1\}^c)^m\to\{0,1\}^c$: $H^{\diamond0}=\mathrm{id}$ on $\{0,1\}^c$, a
+factorization $H=\rho\circ\nu$ with $\nu\colon(\{0,1\}^c)^m\to R$, $\rho\colon
+R\to\{0,1\}^c$, and $M=\nu\circ\rho^{\times m}$. The proof of Proposition 3.1 (1) uses
+only $\rho\circ\nu=H$ and goes through word for word. For N49 ($m=2$) take
+$R=\{0,1\}^c$, $\nu(u,v)=\pi^{-1}(u)\oplus\pi^{-1}(v)$, $\rho=\pi$: then
+$M(r_1,r_2)=\pi^{-1}(\pi(r_1))\oplus\pi^{-1}(\pi(r_2))=r_1\oplus r_2$, the sum mod 2. So
+the sentence holds under this extension. Nothing else in the note uses it, and the
+claims of N49 are not treated here.
+
 **Proposition 3.2 (N51, claim 2).** For every factorization (one output bit of $h$ is
 all that is used) and every $j\le c$: $M_j=\nu_j\diamond\rho$ as partial functions on
 $R^m$, that is $M_j(r_1,\dots,r_m)=\nu_j(\rho(r_1),\dots,\rho(r_m))$. *Proof:*
@@ -666,10 +679,16 @@ $\mathrm{syn}(x)\ne\mathrm{syn}(x')$.
 
 *Proof.* Let $E=\{i:x_i\ne x'_i\}$, $1\le|E|\le2d$, and $p_t=\sum_{i\in E}\alpha_i^t$.
 Equal syndromes give $p_t=0$ for odd $t\le2d-1$. In characteristic 2,
-$p_{2t}=p_t^2$, so $p_t=0$ for all $t\le2d$ by induction on $t$. The $|E|\times|E|$
-matrix $(\alpha_i^t)_{1\le t\le|E|,\,i\in E}$ is a Vandermonde matrix times the diagonal
-of the $\alpha_i$, non-singular since the $\alpha_i$ are distinct and non-zero; it maps
-the all-ones vector to $(p_1,\dots,p_{|E|})=0$, a contradiction. $\square$
+$(a+b)^2=a^2+2ab+b^2=a^2+b^2$, so by induction on the number of terms
+$p_{2t}=\big(\sum_{i\in E}\alpha_i^t\big)^2=p_t^2$; hence $p_t=0$ for all $t\le2d$ by
+induction on $t$. The $|E|\times|E|$ matrix $(\alpha_i^t)_{1\le t\le|E|,\,i\in E}$ is a
+Vandermonde matrix $V=(\alpha_i^{t-1})$ times the diagonal of the $\alpha_i$. $V$ is
+non-singular: if a combination of its rows vanishes, $\sum_ta_t\alpha_i^{t-1}=0$ for
+every $i\in E$, the polynomial $\sum_ta_tz^{t-1}$ of degree less than $|E|$ has the
+$|E|$ distinct roots $\alpha_i$, so it is zero (a non-zero polynomial over a field has at
+most as many roots as its degree: standard algebra, not sourced here; marked after the
+first audit, m8). The diagonal is non-singular as the $\alpha_i$ are non-zero. The
+matrix maps the all-ones vector to $(p_1,\dots,p_{|E|})=0$, a contradiction. $\square$
 
 *Protocol and proof of 5.3.* Alice sends $\mathrm{syn}(x)$ ($ds$ bits). Bob finds the
 unique $x'$ at distance at most $d$ from $y$ with $\mathrm{syn}(x')=\mathrm{syn}(x)$:
@@ -678,8 +697,9 @@ Lemma 5.4. So Bob knows $x$, and sends an $i$ with $x_i\ne y_i$ ($\lceil\log N\r
 bits; $x\ne y$ since $f(x)\ne f(y)$). $\square$
 
 The existence of the field $\mathbb F_{2^s}$ is used without proof (standard algebra;
-to be sourced if an audit asks). The script checks Lemma 5.4 for small $s,d$
-(section 8).
+to be sourced if an audit asks). So is the bound on the roots of a polynomial used for
+the Vandermonde matrix (see the proof of Lemma 5.4). The script checks Lemma 5.4 for
+small $s,d$ (section 7; the reference read "section 8" before the first audit, m7).
 
 ## 6. N54, claims 1 to 3: leaves by rows and by columns
 
@@ -743,7 +763,9 @@ $\square$ (The seed says "at least half", which holds.) Confirmed.
 **Proposition 6.4 (N54, claim 3).**
 
 1. Every row context as in Lemma 6.1 (1) keeps at least $L(g)$ leaves of row $i$.
-2. In the composed formula $F\circ G$, a row context $Z$ keeps the leaves of exactly
+2. In the composed formula $F\circ G$, with $G$ without constant leaves (for instance
+   simplified; hypothesis written out after the first audit, m4), a row context $Z$
+   keeps the leaves of exactly
    $q$ copies of $G$ or $G^*$ on row $i$, where $q$ is the number of leaves of the
    simplification of $F|_{y_{-i}=c_{-i}}$ that read $y_i$; $1\le q\le o^f_i$ under the
    hypothesis of Lemma 6.1 (1). The value $q=1$ occurs: for $f=\oplus_2$ with
@@ -758,7 +780,7 @@ $\square$ (The seed says "at least half", which holds.) Confirmed.
 *Proof.* (1) is Lemma 6.1 (1). (2) Under $Z$ every copy on a row $i'\ne i$ has only
 constant leaves and simplifies to the constant $c_{i'}$ (or its negation for $G^*$,
 which matches the literal $\neg y_{i'}$ of $F$). The copies on row $i$ have no constant
-leaf and are not touched by simplification. So the simplified $\Phi|_Z$ is the
+leaf ($G$ has none, by hypothesis) and are not touched by simplification. So the simplified $\Phi|_Z$ is the
 simplified $F|_{y_{-i}=c_{-i}}$ with each surviving leaf $y_i$ or $\neg y_i$ replaced
 by its copy. Under the hypothesis this function of $y_i$ is not constant, so $q\ge1$.
 The example is a direct check. (3) (1), and Lemma 6.1 (2), divided by the bound on the
@@ -767,9 +789,15 @@ row or column. $\square$
 *Correction of wording.* The seed's "The same holds for columns and $f$" holds for
 column contexts in which **every** row is live in column $j$ (Lemma 6.1 (2)). For a
 column context where some row has $g(a_i,\cdot)$ constant, $\Phi|_Z$ computes a
-restriction of $f$, which can have fewer than $L(f)$ leaves (example: $f=\wedge_2$,
-a context that makes row 1 constant 1 leaves $y_2$, one leaf, while $L(\wedge_2)=2$).
-With that hypothesis claim 3 is confirmed.
+restriction of $f$, which can have fewer than $L(f)$ leaves. Example (named in full after
+the first audit, m12): $f=\wedge_2$, $g=\vee_2$, $\Phi=(X_{11}\vee X_{12})\wedge(X_{21}\vee
+X_{22})$; the column context $X_{12}=1$, $X_{22}=0$ makes row 1 dead and keeps the one
+leaf $X_{21}$, while $L(\wedge_2)=2$. Against the fraction sentence: column 1 has 2
+leaves, so $\sum_io_{i1}\le2C\,L(f)$ holds for $C\ge1/2$, and the kept fraction $1/2$ is
+below $1/(2C)$ for $C<1$. At $C=1$: $f=\wedge_m$ with $m\ge3$, $g=\vee_2$, the composed
+formula; column 1 has $m=L(\wedge_m)$ leaves, a context with every row but one dead keeps
+1 leaf, and $1/m<1/2$ (`checks/K-28_small_cases.py`, part F′, at $m=3$). With the
+hypothesis "every row live" claim 3 is confirmed.
 
 ## 7. Small cases (computed; script and log in `checks/`)
 
@@ -781,16 +809,18 @@ each search.
 
 | Part | What | Cases | Result |
 | --- | --- | --- | --- |
-| A | $D$ and $D_\oplus$ of all functions of 4 variables, by full closure | 65536, two leaf sets | depth at most 1 to 5: 58, 742, 17806, 65440, 65536 functions for $D$, as in `notes/k/K-15b-tiny-bases.md`, 2.1 (audited); controls $\wedge_2$ 1, $\oplus_2$ 2, $\oplus_3$ 4, $\oplus_4$ 4, $\mathrm{maj}_3$ 3, $\wedge_4$ 2 agree with its section 3 |
+| A | $D$ and $D_\oplus$ of all functions of 4 variables, by full closure | 65536, two leaf sets | depth at most 1 to 5: 58, 742, 17806, 65440, 65536 functions for $D$, as in `checks/K-15b_closure4.log` (the method is in `notes/k/K-15b-tiny-bases.md`, 2.1, audited; reference corrected after the first audit, m11); controls $\wedge_2$ 1, $\oplus_2$ 2, $\oplus_3$ 4, $\oplus_4$ 4, $\mathrm{maj}_3$ 3, $\wedge_4$ 2 agree with its section 3 |
 | B | N51, Props 3.1 to 3.3, Cor 3.4 (1), $m=2$, $c=2$, all $R\subseteq\{0,1\}^2$ with $\lvert R\rvert\ge2$, all $\nu,\rho$ | 14 kernels, 7072 pairs each, 276 to 348 factorizations each | identity of 3.1 (1) at $k=2$ on all inputs; $D(M_j)\ge D(\nu_j)$; $D(M_j)\ge D(\rho)$ for non-constant $\nu_j$; $B\ge D(h\diamond h)$ (exact values from A); $2B\ge3D(h)$: no violation. The least $B$ at $k=2$ equals $D(h\diamond h)$ for every kernel ($2$ for $\wedge_2$-like, $4$ for $\oplus_2$). The hypothesis "$h$ not constant" is needed: $h\equiv0$, $\nu\equiv00$, $\rho=\oplus_2$ gives $D(M)=0<D(\rho)=2$ |
 | C | N52, Lemma 2.1 | every kernel for $(m,k)=(2,2),(2,3),(3,2)$ | bijection; number of consistent labellings $=2^{m^k}$ (full count for $(2,2),(3,2)$); product count $\prod_in_j(a_i)$ and support in 414336 cells: no violation; constant kernel: support fails |
-| D | N55, Lemmas 4.2, 4.3 | $m=4,5,6$, six maps $\sigma$ (three pseudo-random, first column, sum of rows, diagonal), $2^{m-3}$ disjoint pairs each | Lemma 4.2 and $2\,\mathrm{rank}\ge\lvert U\rvert$ (Gaussian elimination, independent of the forest argument); least rank 8 to 37 against $T=2,4,8$ |
+| D | N55, Lemmas 4.2, 4.3 | $m=4,5,6$, six maps $\sigma$ (three pseudo-random, first column, sum of rows, diagonal), $2^{m-3}$ disjoint pairs each | Lemma 4.2 and $2\,\mathrm{rank}\ge\lvert U\rvert$ (Gaussian elimination, independent of the forest argument); least ranks 8 to 46 against $T=2,4,8$ (the first version said 8 to 37; first audit, m9) |
 | D | N55, Prop 4.7 | $m=4,5,6$, $s=m-2$, three pseudo-random $\Sigma$, both orientations per pair | rank of the class equations at least $2^{m-1}$ (equal to it in every case) |
-| D | N55, exact probability at $m=4$ | six maps, all 65536 kernels | 2 to 6 kernels satisfy the identity (the two constants always do), below the bound $0.8125$ (the bound is not below 1 at $m=4$) |
+| D | N55, Prop 4.7′ (run 364) | $m=4,5,6$, $s=m-1$, three pseudo-random $\Sigma$, both orientations per pair | rank at least $2^{m-2}$; least ranks 4, 8 to 10, 16 to 22 against 4, 8, 16 |
+| D | N55, exact probability at $m=4$ | six maps, all 65536 kernels | 2 to 6 kernels satisfy the identity (the two constants always do), below the bound $13/16=0.8125$ of Prop 4.4 (that bound is below 1 at $m=4$; the seed's form $2(3/4)^2=9/8$ is not; corrected after the first audit, m2) |
 | E | N53, claim 1 | every difference pattern, $N\le7$ | exact expected cost at most $2\lceil\log N\rceil+4$; every answer correct |
 | E | N53, claim 2 | all functions on $N=2,3,4$ variables | $D_\oplus\le D\le D_\oplus+2\lceil\log N\rceil$, no violation; equality on the right for 2, 2, 10 functions |
-| E | N53, Lemma 5.4 | $s\le5$, $d\le3$ | no non-zero vector of weight at most $2d$ has syndrome 0 |
-| F | N54, Props 6.2 to 6.4 | $f,g\in\{\wedge_2,\vee_2,\oplus_2,\mathrm{maj}_3\}$, 16 pairs, optimal formulas ($L$ by a leaf-size closure) | $o_{ij}=o^f_io^g_j$; row and column sums; 236 live row contexts keep at least $L(g)$ leaves, all in the row; a column context with a dead row keeps 1 leaf $<L(\wedge_2)=2$ |
+| E | N53, Lemma 5.4 | $(s,d)\in\{(2,1),(3,1),(3,2),(3,3),(4,1),(4,2),(4,3),(5,1),(5,2)\}$ (the first version said $s\le5$, $d\le3$; first audit, m10) | no non-zero vector of weight at most $2d$ has syndrome 0 |
+| F | N54, Prop 6.2, Prop 6.3 (1), Lemma 6.1 (1) | $f,g\in\{\wedge_2,\vee_2,\oplus_2,\mathrm{maj}_3\}$, 16 pairs, optimal formulas ($L$ by a leaf-size closure) | $o_{ij}=o^f_io^g_j$; row and column sums; 236 live row contexts keep at least $L(g)$ leaves, all in the row; a column context with a dead row keeps 1 leaf $<L(\wedge_2)=2$ |
+| F′ (run 364) | N54, Lemma 6.1 (2), Prop 6.4 (2) and its example, the example of the correction | the same 16 pairs; $\wedge_3\diamond\vee_2$ | 116 column contexts with every row live keep at least $L(f)$ leaves, all in the column; in 236 live row contexts the kept leaves are exactly $q$ copies of $G$, $1\le q\le o^f_i$; the $\oplus_2$ example gives $q=1$; the $C=1$ example keeps 1 of 3 column leaves. Prop 6.3 (2) (averaging) is not tested (first audit, m11) |
 
 These are tests beside the proofs, not steps of them. No value of the audited sheets
 K-15 and K-15b contradicts a bound of this note: the only exact values used (part A
@@ -828,7 +858,10 @@ search record stays open.
 - **N53, claim 3.** By the scout's note: the case $d=1$ (inputs differing in exactly
   one coordinate, universal relation, Hamming code, cost $O(\log n)$ with the constant
   not stated) in Meir, ECCC TR17-129 revision 8, Sect. 3, pp. 4 to 5 (read in full on
-  the text layer; the scout found no DOI or arXiv identifier); for general $d$ the step
+  the text layer; the scout found no DOI or arXiv identifier, and no `github` tag
+  applies, so this citation by its ECCC report number does not meet rule 5 of
+  `CLAUDE.md`; marked after the first audit, m14; the same holds for the ECCC report of
+  Ignatiev, Mihajlin, Smal below); for general $d$ the step
   "Bob learns $x$" only in another setting (document exchange; Cheng, Li, arXiv
   2007.00870 v3, Sect. 1, cited there, not proved). The exact count and the BCH form:
   no source found after a search under: "Karchmer-Wigderson relation inputs at Hamming
@@ -839,7 +872,15 @@ search record stays open.
   alphabet, "factorization", "functional decomposition" (Ashenhurst, Curtis) with
   "formula depth" and "iterated composition"; "intermediate values" or "intermediate
   encoding" with "depth of composition"; "$D(f\circ g)\ge\max$" with "restriction",
-  "inner", "outer" (five web queries in all).
+  "inner", "outer" (five web queries in all). Set beside claim 3 by the scout's note
+  (added after the first audit, m14): the restriction step (fix all blocks but one) is
+  printed for the outer function $\vee_m$ only, GMWW revision 11, Theorem 3.10, p. 22, as
+  recorded in the audited sheet K-03a, row GM-4, and quoted in the unaudited note K-27,
+  item 6a (a special case, for size and $\vee$, not of the bound on $D(M)$). Nearest
+  lead for claims 1 to 3: Ignatiev, Mihajlin, Smal, ECCC TR22-016 revision 1, Definitions
+  5 and 7 and Conjecture 6 (text layer; an XOR-composition through inner maps with $k$
+  output bits, and a game for maps with several output bits); by the scout's reading
+  the relation is at most "the same in another model", and it is not claimed.
 - **N55, claims 1 to 3.** No source found after a search under: "self-similar",
   "self-reducible", "downward self-reducible", "functional equation", "random Boolean
   function", "composition with itself", "for almost all" (three web queries). The count
@@ -866,7 +907,7 @@ Every "no source found" above is a search record with few queries; the record is
 
 | Seed, claim | Verdict | Where |
 | --- | --- | --- |
-| N51.1 | confirmed as stated (depths of $\rho$, $M$ are of partial functions on $R$, $R^m$) | Prop 3.1 |
+| N51.1 | confirmed as stated (depths of $\rho$, $M$ are of partial functions on $R$, $R^m$); the sentence on N49 holds under the extension of the definitions to kernels with $c$-bit values (remark after Prop 3.1, first audit, m6) | Prop 3.1 |
 | N51.2 | confirmed as stated ($\rho$ partial; holds for every factorization) | Prop 3.2 |
 | N51.3 | corrected: needs $h$ not constant (counterexample otherwise); "projection" is a substitution of literals; $D(M_j)\ge D(\rho)$ only for non-constant $\nu_j$ | Prop 3.3 |
 | N51.4 | confirmed as a statement on the bound $B$ of the scheme: $B\ge D(h)+(k-1)D(M)\ge\frac{k+1}2D(h)$, for $k\ge2$ the saving $kD(h)-B$ is at most $(k-1)$ times the additivity defect of one $\nu_{j^*}\diamond\rho$, at $k=1$ there is no saving (Cor 3.4 (3), after the first audit, D1); "circular" is a reading, not a theorem | Cor 3.4 |
@@ -898,6 +939,10 @@ Not verified:
   sourced here.
 - Whether the package's protocol K1 is a protocol with one-sided coins in the sense of
   K-14, Definition 1.1 (section 2.2): not read; the comparison is with K-14 only.
+- The package's own statement of its ceiling ("about $\log m$ per level", `WP-K1.md`):
+  not read (section 2.2; added after the first audit, m13).
+- The root bound for polynomials over a field (Lemma 5.4): standard algebra, not
+  sourced (added after the first audit, m8).
 - Section 8 is quoted from an unaudited scout's note; no source was opened in this run.
 - The script tests $m=2$ factorizations with $c=2$ only, and N55 at $m\le6$; larger
   cases rest on the proofs alone.
