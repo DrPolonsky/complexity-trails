@@ -313,19 +313,29 @@ every factorization:
 2. Let $j^*$ be an index with $D(\nu_{j^*})=D(\nu)$. Then the saving of the scheme
    against the rule satisfies
    $$k\,D(h)-B(\rho,\nu,k)\ \le\ (k-1)\big(D(h)-D(M)\big)\ \le\ (k-1)\big(D(\nu_{j^*})+D(\rho)-D(\nu_{j^*}\diamond\rho)\big).$$
-   So a saving of $\delta$ per level, in the sense $B\le kD(h)-(k-1)\delta$, forces the
-   one-level composition $\nu_{j^*}\diamond\rho$ across one bit (with $\rho$ partial on
-   $R$) to have depth at most $D(\nu_{j^*})+D(\rho)-\delta$.
+   Let $k\ge2$ and $\delta$ real. Then a saving of $\delta$ per level, in the sense
+   $B\le kD(h)-(k-1)\delta$, forces the one-level composition $\nu_{j^*}\diamond\rho$
+   across one bit (with $\rho$ partial on $R$) to have depth at most
+   $D(\nu_{j^*})+D(\rho)-\delta$.
+3. *(The case $k=1$.)* At $k=1$ the scheme saves nothing: $B(\rho,\nu,1)=D(\rho)+D(\nu)
+   \ge D(h)$. The condition $B\le D(h)-0\cdot\delta$ then says only $B=D(h)$ and
+   bounds no composition: for $h=\wedge_2$, $R=\{0,1\}$, $\nu=h$, $\rho=\mathrm{id}$,
+   $\delta=1$ it holds ($B=1=D(h)$), while $D(\nu_1\diamond\rho)=D(h)=1>
+   D(\nu_1)+D(\rho)-\delta=0$ (first audit, D1; `checks/K-28_constants.py`, part 5).
 
 *Proof.* (1): $D(\rho)+D(\nu)\ge D(h)$ (Proposition 3.3 (iii)) and Proposition 3.3.
 (2): the first inequality is (1) rearranged. For the second,
 $D(h)\le D(\rho)+D(\nu_{j^*})$ and $D(M)\ge D(M_{j^*})=D(\nu_{j^*}\diamond\rho)$
-(Proposition 3.2). $\square$
+(Proposition 3.2). Both inequalities hold for every $k\ge1$. For the last sentence let
+$k\ge2$: the hypothesis gives $(k-1)\delta\le kD(h)-B$, so by the display
+$(k-1)\delta\le(k-1)\big(D(\nu_{j^*})+D(\rho)-D(\nu_{j^*}\diamond\rho)\big)$; divide by
+$k-1>0$. (3): $D(h)\le D(\rho)+D(\nu)$ (Proposition 3.3 (iii)); the example is a direct
+check ($D(\mathrm{id})=0$, $D(\wedge_2)=1$). $\square$
 
 What the corollary does **not** say: it is a statement about the upper bound $B$ of the
 scheme, not a lower bound on $D(h^{\diamond k})$. "The scheme is circular for one bit"
-is a reading: the saving of the scheme is bounded by the additivity defect of one
-composition $\nu_{j^*}\diamond\rho$, which is again a composition across a one-bit
+is a reading: for $k\ge2$ the saving of the scheme is at most $k-1$ times the additivity
+defect of one composition $\nu_{j^*}\diamond\rho$ (at $k=1$ there is no saving), which is again a composition across a one-bit
 interface, but of a different pair (a total $\nu_{j^*}$ on $m$ bits after a partial
 $\rho$ on $R$), not of $h$ with itself. Nothing here shows that such a defect is small.
 The seed's sentence "no factorization ... gives less than $(k+1)D(h)/2$ by claim 1" is
@@ -775,7 +785,7 @@ Every "no source found" above is a search record with few queries; the record is
 | N51.1 | confirmed as stated (depths of $\rho$, $M$ are of partial functions on $R$, $R^m$) | Prop 3.1 |
 | N51.2 | confirmed as stated ($\rho$ partial; holds for every factorization) | Prop 3.2 |
 | N51.3 | corrected: needs $h$ not constant (counterexample otherwise); "projection" is a substitution of literals; $D(M_j)\ge D(\rho)$ only for non-constant $\nu_j$ | Prop 3.3 |
-| N51.4 | confirmed as a statement on the bound $B$ of the scheme: $B\ge D(h)+(k-1)D(M)\ge\frac{k+1}2D(h)$, saving per level at most the additivity defect of one $\nu_{j^*}\diamond\rho$; "circular" is a reading, not a theorem | Cor 3.4 |
+| N51.4 | confirmed as a statement on the bound $B$ of the scheme: $B\ge D(h)+(k-1)D(M)\ge\frac{k+1}2D(h)$, for $k\ge2$ the saving $kD(h)-B$ is at most $(k-1)$ times the additivity defect of one $\nu_{j^*}\diamond\rho$, at $k=1$ there is no saving (Cor 3.4 (3), after the first audit, D1); "circular" is a reading, not a theorem | Cor 3.4 |
 | N52.1 | corrected: bijection and product structure confirmed; "ranges over all of $h^{-1}(b)$" needs $h$ not constant | Lemma 2.1 |
 | N52.4 | partly confirmed: (b) in the form "gap $<k\log m+0.472$, from a union bound over the inputs of the whole game, an upper bound on any one-sided-coin saving"; (d) as a hypothesis of that bound; (c) not obtained | 2.2 |
 | N53.1 | confirmed as stated (both sentences) | Prop 5.1 |
