@@ -446,7 +446,7 @@ edge). Delete one edge of the cycle in each such component: the rest is a forest
 deleted edge belongs to a component with at least 2 edges, so at most $|U|/2$ edges are
 deleted. $\square$
 
-**Proposition 4.4 (N55, claims 1 and 2, corrected range).** For every $m\ge3$ and every
+**Proposition 4.4 (N55, claims 1 and 2, extended range).** For every $m\ge3$ and every
 fixed $\sigma$:
 $$\Pr_h[\,h\diamond h=h\circ\sigma\,]\ \le\ (3/4)^{2^{m-3}}+2^{-2^{m-3}}\ \le\ 2\,(3/4)^{2^{m-3}} .$$
 
@@ -481,8 +481,10 @@ the revealed values as constants, and the equations with $u\in W$ are dropped.
 *Sum.* $\Pr[\text{identity}]\le\Pr[\text{no }E_t]+\Pr[\text{identity}\mid\text{some
 }E_t]\le(3/4)^T+2^{-T}$, and $2^{-T}\le(3/4)^T$. $\square$
 
-*Difference from the seed.* The seed states $m\ge6$; the proof works for $m\ge3$ (the
-bound is below 1 from $m=5$ on). The seed's sentence "Each $u$ has one equation, and a
+*Difference from the seed.* The seed states $m\ge6$; the claim is true as stated, and
+the proof works for every $m\ge3$. The bound $(3/4)^T+2^{-T}$ is below 1 from $m=4$ on
+($13/16$ at $m=4$); the seed's form $2(3/4)^T$ is below 1 from $m=5$ on ($9/8$ at $m=4$,
+$27/32$ at $m=5$); both exact, `checks/K-28_constants.py`, part 2 (first audit, m1, m2). The seed's sentence "Each $u$ has one equation, and a
 cycle loses one" is Lemma 4.3, (b); that a component with a cycle has at least two
 equations, which the seed does not say, is what gives the factor $1/2$. Otherwise
 confirmed.
@@ -506,17 +508,23 @@ $$\Pr_h\big[\exists\sigma:\ D(\sigma)\le d,\ h\diamond h=h\circ\sigma\big]\ \le\
 
 *Proof.* Union bound over the $\sigma$ of Lemma 4.5 with Proposition 4.4:
 $\log\Pr\le1+m2^d(3+2\log m)-2^{m-3}\log\frac43$. With $2^d\le2^m/(128\,m\log m)$:
-$m2^d(3+2\log m)\le2^m\big(\frac3{128\log m}+\frac1{64}\big)\le2^m\cdot0.02735$ for
-$\log m\ge2$. And $\frac18\log\frac43\ge0.05188$. $\square$
+$m2^d(3+2\log m)\le2^m\big(\frac3{128\log m}+\frac1{64}\big)\le2^m\cdot\frac7{256}$ for
+$\log m\ge2$, and $\frac7{256}=0.02734375\le0.02735$ (rounded up). And
+$\frac18\log\frac43=0.0518796\ldots\ge0.05187$ (rounded down; exactly:
+$2^{158504}\ge3^{100000}$). So $\log\Pr\le1-(0.05187-0.02735)\,2^m=1-0.02452\cdot2^m\le
+1-0.0245\cdot2^m$. (Repaired after the first audit, D3: the first version wrote
+$\frac18\log\frac43\ge0.05188$, which is false. Each constant is checked in exact
+arithmetic in `checks/K-28_constants.py`, part 1.) $\square$
 
 So claim 3 is confirmed, with the rate. (If the bound on $d$ is negative, the set of
 $\sigma$ is empty and the statement is empty.)
 
-**N55, claim 5: not obtained.** I did not obtain the wider form
+**N55, claim 5: not obtained for $s\ge m$.** I did not obtain the wider form
 $h\diamond h=\Phi\circ\Sigma$ in the range the seed names ($\Sigma$ with $s=O(m)$
 output bits, $s\ge m$). The identity has a solution $\Phi$ if and only if
 $h\diamond h$ is constant on every fibre of $\Sigma$ (definition of a function). What I
-can write out is the range $s\le m-2$, by the method of Proposition 4.4:
+can write out is the range $s\le m-1$, by the method of Proposition 4.4 (Propositions
+4.7 and 4.7′):
 
 **Proposition 4.7 (partial; the range $s\le m-2$).** Let $m\ge3$, $s\le m-2$, and
 $\Sigma\colon\{0,1\}^{m\times m}\to\{0,1\}^s$ fixed. Then
@@ -540,11 +548,32 @@ least $|\{0,1\}^m\setminus W|-2^s\ge2^m-2^{m-2}-2^{m-2}=2^{m-1}$ of them. So the
 conditional probability is at most $2^{-2^{m-1}}$. For the second sentence: by Lemma 4.5
 with $s'\le m-2$ bits in place of $m$, at most $\sum_{s'\le m-2}2^{s'2^d(3+2\log m)}\le
 (m-1)2^{m2^d(3+2\log m)}$ maps $\Sigma$; with $2^d\le2^m/(64\,m\log m)$ and $\log
-m\ge2$, $m2^d(3+2\log m)\le2^m(\frac3{128}+\frac1{32})<0.0547\cdot2^m$, and
-$2^{-2^{m-3}}+2^{-2^{m-1}}\le2\cdot2^{-0.125\cdot2^m}$. $\square$
+m\ge2$, $m2^d(3+2\log m)\le2^m(\frac3{128}+\frac1{32})=\frac7{128}2^m=0.0546875\cdot2^m
+<0.0547\cdot2^m$ (rounded up), and $2^{-2^{m-3}}+2^{-2^{m-1}}\le2\cdot2^{-0.125\cdot2^m}$.
+So the fraction is at most $(m-1)\,2^{1-(0.125-0.0547)2^m}=(m-1)\,2^{1-0.0703\cdot2^m}\le
+(m-1)\,2^{1-0.07\cdot2^m}$ (exact, `checks/K-28_constants.py`, part 1). $\square$
 
-What is missing for claim 5 proper ($s\ge m-1$, where $\kappa$ can be injective and the
-sets $X(r,r';\cdot)$ give no equation): (i) a lemma that for every $\Sigma$ with
+**Proposition 4.7′ (the range $s=m-1$; added after the first audit, m3).** Let
+$m\ge3$ and $\Sigma\colon\{0,1\}^{m\times m}\to\{0,1\}^{m-1}$ fixed. Then
+$\Pr_h[\exists\Phi:\ h\diamond h=\Phi\circ\Sigma]\le2^{-2^{m-3}}+2^{-2^{m-2}}$. For $m\ge4$
+and $d\le m-\log m-\log\log m-6$, the fraction of $h$ for which some $\Sigma$ with at
+most $m-1$ output bits, each of depth at most $d$, and some $\Phi$ satisfy the identity
+is at most $m\,2^{1-0.07\cdot2^m}$.
+
+*Proof.* The proof of Proposition 4.7 word for word, with $s=m-1$: at $s=m-1$ the map
+$\kappa$ sends $2^m$ strings to at most $2^{m-1}$ values, and the number of independent
+class equations is at least $|\{0,1\}^m\setminus W|-2^{m-1}\ge2^m-2^{m-2}-2^{m-1}=
+2^{m-2}$, so the conditional probability is at most $2^{-2^{m-2}}$. Both terms are at most
+$2^{-2^{m-3}}=2^{-0.125\cdot2^m}$. For the second sentence: at most
+$\sum_{s'\le m-1}2^{s'2^d(3+2\log m)}\le m\,2^{m2^d(3+2\log m)}$ maps $\Sigma$, the
+bound of Proposition 4.7 for $s'\le m-2$ and the first sentence for $s'=m-1$; the rest
+as there. $\square$ The first audit checked the count of equations at $s=m-1$ by its own
+code (its part 3: least rank 4, 9, 18 at $m=4,5,6$, against $2^{m-2}=4,8,16$);
+`checks/K-28_small_cases.py`, part D, now checks it too.
+
+What is missing for claim 5 proper ($s\ge m$, where $\kappa$ can be injective and the
+sets $X(r,r';\cdot)$ may give no equation; the first version said $s\ge m-1$, which is
+wrong, since at $s=m-1$ the map $\kappa$ is never injective, first audit, m3): (i) a lemma that for every $\Sigma$ with
 $s=O(m)$ output bits some fibre contains "a box with two values in each of about $m/2$
 rows", the other rows fixed, with its parameters. A density-increment argument over
 the rows (Cauchy-Schwarz on pairs of values of one row) halves the exponent at each
@@ -849,10 +878,10 @@ Every "no source found" above is a search record with few queries; the record is
 | N54.1 | confirmed, hypotheses named ($f$ depends on input $i$, $g$ not constant; $g$ depends on input $j$, $f$ not constant) | Prop 6.2 |
 | N54.2 | confirmed as stated | Prop 6.3 |
 | N54.3 | corrected: the column half holds for column contexts in which every row is live; "one copy" is an existence statement | Prop 6.4 |
-| N55.1 | corrected (weakened hypothesis): holds for every $m\ge3$, bound $(3/4)^{2^{m-3}}+2^{-2^{m-3}}$ | Prop 4.4 |
+| N55.1 | confirmed as stated ($m\ge6$), extended to every $m\ge3$, bound $(3/4)^{2^{m-3}}+2^{-2^{m-3}}$ (word changed after the first audit, m1) | Prop 4.4 |
 | N55.2 | confirmed, with the missing step (a component with a cycle has at least two equations) | Lemmas 4.1 to 4.3 |
 | N55.3 | confirmed, with the rate $2^{1-0.0245\cdot2^m}$ for $m\ge4$ | Lemma 4.5, Prop 4.6 |
-| N55.5 | not obtained for $s\ge m-1$; the range $s\le m-2$ written out (Prop 4.7, derived) | section 4, end |
+| N55.5 | not obtained for $s\ge m$; the range $s\le m-1$ written out (Props 4.7 and 4.7′, derived; $s=m-1$ added after the first audit, m3) | section 4, end |
 
 ## 10. What this note builds on, and what is not verified
 
