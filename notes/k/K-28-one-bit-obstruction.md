@@ -216,3 +216,122 @@ or here. Sentence (a) is a name.
 inputs of the whole game, at most $\log m+0.472/k$ per level, an upper bound on any
 one-sided-coin protocol's saving); (d) confirmed as a hypothesis of the ceiling; (c) not
 obtained: it is a reading, wider than the proof, as the seed's own caution says.
+
+## 3. N51, claims 1 to 4: the interface map
+
+**Setting.** $h\colon\{0,1\}^m\to\{0,1\}$. A *factorization* is $h=\rho\circ\nu$ with
+$R\subseteq\{0,1\}^c$, $\nu\colon\{0,1\}^m\to R$, $\rho\colon R\to\{0,1\}$; so
+$\nu(\{0,1\}^m)\subseteq R$, and $\rho$ is a partial function on $\{0,1\}^c$ with domain
+$R$. The *interface map* is $M=\nu\circ\rho^{\times m}\colon R^m\to R$,
+$M(r_1,\dots,r_m)=\nu(\rho(r_1),\dots,\rho(r_m))$. Its bits $M_1,\dots,M_c$ are partial
+functions on $\{0,1\}^{cm}$ with domain $R^m$. $D(\rho)$, $D(\nu)=\max_jD(\nu_j)$ and
+$D(M)=\max_jD(M_j)$ are as in section 1 (partial functions: least depth of a formula
+that agrees on the domain). Note that $D(\rho)$ and $D(M)$ depend on $R$. Define
+$M^{[0]}=\mathrm{id}_R$ and, for $j\ge1$, $M^{[j]}\colon R^{m^j}\to R$,
+$M^{[j]}(s_1,\dots,s_m)=M\big(M^{[j-1]}(s_1),\dots,M^{[j-1]}(s_m)\big)$ with
+$s_i\in R^{m^{j-1}}$ the consecutive blocks.
+
+**Proposition 3.1 (N51, claim 1).** For every factorization and every $k\ge1$:
+
+1. $h^{\diamond k}=\rho\circ M^{[k-1]}\circ\nu^{\times m^{k-1}}$ on $\{0,1\}^{m^k}$.
+2. $D(h^{\diamond k})\le D(\rho)+(k-1)\,D(M)+D(\nu)$.
+
+*Proof.* (1) Claim: for $j\ge0$ and $x\in\{0,1\}^{m^{j+1}}$ with blocks
+$x^{(1)},\dots,x^{(m)}\in\{0,1\}^{m^j}$,
+$M^{[j]}(\nu^{\times m^j}(x))=\nu\big(h^{\diamond j}(x^{(1)}),\dots,h^{\diamond j}(x^{(m)})\big)$.
+For $j=0$ both sides are $\nu(x)$. For $j\ge1$, split $x$ into $m$ blocks $x^{(i)}$ of
+$m^j$ bits, each into $m$ blocks $x^{(i,l)}$ of $m^{j-1}$ bits. By definition and the
+induction hypothesis,
+$M^{[j]}(\nu^{\times m^j}(x))=M\big(\dots,\nu(h^{\diamond(j-1)}(x^{(i,1)}),\dots,h^{\diamond(j-1)}(x^{(i,m)})),\dots\big)$.
+The $i$-th argument lies in $R$, and $\rho$ of it is
+$h(h^{\diamond(j-1)}(x^{(i,1)}),\dots)=h^{\diamond j}(x^{(i)})$. So $M$ of these
+arguments is $\nu(h^{\diamond j}(x^{(1)}),\dots,h^{\diamond j}(x^{(m)}))$. With
+$j=k-1$, apply $\rho$: $\rho\circ\nu=h$ gives $h(h^{\diamond(k-1)}(x^{(1)}),\dots)=
+h^{\diamond k}(x)$.
+
+(2) Take formulas of the least depths: $P$ for $\rho$ (agrees on $R$), $Q_1,\dots,Q_c$
+for $\nu$, $F_1,\dots,F_c$ for $M$ (agree on $R^m$). Build $G^{[0]}_l=Q_l$ on each block
+of $m$ bits and $G^{[j]}_l=F_l$ with its $cm$ variables replaced by the formulas
+$G^{[j-1]}$ of the $m$ sub-blocks (substitution lemma, section 1). By induction the
+tuple $G^{[j]}$ computes $M^{[j]}\circ\nu^{\times m^j}$ on its block: the inner tuples
+take values in $R^m$ (outputs of $\nu$ and of $M$ lie in $R$, since $M$ has values in
+$\nu(\{0,1\}^m)$), where $F$ is correct. Finally $P$ over $G^{[k-1]}$. Depth
+$D(\rho)+(k-1)D(M)+D(\nu)$. $\square$
+
+**Proposition 3.2 (N51, claim 2).** For every factorization (one output bit of $h$ is
+all that is used) and every $j\le c$: $M_j=\nu_j\diamond\rho$ as partial functions on
+$R^m$, that is $M_j(r_1,\dots,r_m)=\nu_j(\rho(r_1),\dots,\rho(r_m))$. *Proof:*
+definition. $\square$ The composition is "across one bit" because $\rho$ has one output
+bit. The inner function $\rho$ is partial (domain $R$); this is not a composition of two
+total functions unless $R=\{0,1\}^c$.
+
+**Proposition 3.3 (N51, claim 3).** Let $h$ be **not constant**. For every
+factorization:
+$$D(M)\ \ge\ \max\big(D(\rho),\,\max_jD(\nu_j)\big)\ \ge\ D(h)/2 .$$
+More precisely $D(M_j)\ge D(\nu_j)$ for every $j$, and $D(M_j)\ge D(\rho)$ for every $j$
+such that $\nu_j$ is not constant (at least one such $j$ exists).
+
+*Proof.* Since $h$ is not constant, $\rho$ takes both values on
+$\nu(\{0,1\}^m)\subseteq R$: choose $r^0,r^1\in R$ with $\rho(r^b)=b$.
+
+(i) $D(\nu_j)\le D(M_j)$. Let $F$ be a formula for $M_j$ on $R^m$. For $y\in\{0,1\}^m$
+put block $i$ equal to $r^{y_i}$: each variable $(i,l)$ becomes the constant $r^0_l$ if
+$r^0_l=r^1_l$, the literal $y_i$ if $(r^0_l,r^1_l)=(0,1)$, and $\neg y_i$ if it is
+$(1,0)$. By restriction by literals (section 1) $F$ becomes a formula of no larger depth
+on $y$ that computes $M_j(r^{y_1},\dots,r^{y_m})=\nu_j(\rho(r^{y_1}),\dots)=\nu_j(y)$
+for every $y$ (all these points lie in $R^m$).
+
+(ii) $D(\rho)\le D(M_j)$ when $\nu_j$ is not constant. Then $\nu_j$ depends on some
+input $i$: there is $y$ with $\nu_j(y)\ne\nu_j(y\oplus e_i)$. Fix block $i'\ne i$ to the
+constants $r^{y_{i'}}$ and leave block $i$ free in $R$. For $r\in R$,
+$M_j(\dots,r,\dots)=\nu_j(y_1,\dots,\rho(r),\dots,y_m)$, which is $\rho(r)$ if
+$\nu_j(y)=y_i$... precisely: it equals $\nu_j(y)$ when $\rho(r)=y_i$ and
+$1-\nu_j(y)$ otherwise, so it is $\rho(r)\oplus y_i\oplus\nu_j(y)$, that is $\rho$ or
+$\neg\rho$ on $R$. $F$ with constants substituted has no larger depth and agrees with
+$\rho$ or $\neg\rho$ on $R$; by duality $D(\rho)\le D(M_j)$. Some $\nu_j$ is not
+constant, for otherwise $h=\rho\circ\nu$ is constant.
+
+(iii) $D(h)\le D(\rho)+D(\nu)$ by the substitution lemma ($\nu$ has values in $R$, where
+$P$ is correct). So $\max(D(\rho),D(\nu))\ge D(h)/2$. $\square$
+
+*Hypotheses, and where the seed is loose.* (1) "$h$ not constant" is needed for the
+first inequality: if $h\equiv0$, take $R=\{0,1\}^c$, $\nu$ constant $r_0$, $\rho$ any
+function with $\rho(r_0)=0$; then $M$ is constant, $D(M)=0$, while $D(\rho)$ can be
+as large as for any function of $c$ bits. (The second inequality is then trivial.) (2) The
+seed's "this gives $\nu_j$ by a projection" is a substitution of literals and constants,
+not a projection; depth does not rise either way. (3) The seed's "fix all blocks but one
+so that a bit of $\nu$ depends on the free block" needs a non-constant $\nu_j$, which
+exists when $h$ is not constant. (4) "Depth of a map" is the maximum over output bits,
+and every depth involving $\rho$ or $M$ is that of a partial function on $R$ or $R^m$.
+
+**Corollary 3.4 (N51, claim 4, as a statement).** Let $h$ be not constant, $k\ge1$, and
+let $B(\rho,\nu,k)=D(\rho)+(k-1)D(M)+D(\nu)$ be the bound of Proposition 3.1. Then for
+every factorization:
+
+1. $B(\rho,\nu,k)\ge D(h)+(k-1)\,D(M)\ge D(h)+(k-1)\max(D(\rho),D(\nu))\ge
+   \frac{k+1}2D(h)$.
+2. Let $j^*$ be an index with $D(\nu_{j^*})=D(\nu)$. Then the saving of the scheme
+   against the rule satisfies
+   $$k\,D(h)-B(\rho,\nu,k)\ \le\ (k-1)\big(D(h)-D(M)\big)\ \le\ (k-1)\big(D(\nu_{j^*})+D(\rho)-D(\nu_{j^*}\diamond\rho)\big).$$
+   So a saving of $\delta$ per level, in the sense $B\le kD(h)-(k-1)\delta$, forces the
+   one-level composition $\nu_{j^*}\diamond\rho$ across one bit (with $\rho$ partial on
+   $R$) to have depth at most $D(\nu_{j^*})+D(\rho)-\delta$.
+
+*Proof.* (1): $D(\rho)+D(\nu)\ge D(h)$ (Proposition 3.3 (iii)) and Proposition 3.3.
+(2): the first inequality is (1) rearranged. For the second,
+$D(h)\le D(\rho)+D(\nu_{j^*})$ and $D(M)\ge D(M_{j^*})=D(\nu_{j^*}\diamond\rho)$
+(Proposition 3.2). $\square$
+
+What the corollary does **not** say: it is a statement about the upper bound $B$ of the
+scheme, not a lower bound on $D(h^{\diamond k})$. "The scheme is circular for one bit"
+is a reading: the saving of the scheme is bounded by the additivity defect of one
+composition $\nu_{j^*}\diamond\rho$, which is again a composition across a one-bit
+interface, but of a different pair (a total $\nu_{j^*}$ on $m$ bits after a partial
+$\rho$ on $R$), not of $h$ with itself. Nothing here shows that such a defect is small.
+The seed's sentence "no factorization ... gives less than $(k+1)D(h)/2$ by claim 1" is
+item 1, confirmed.
+
+Two trivial factorizations show that item 1 is not tight in general but the scheme
+contains the composed formula: $R=\{0,1\}$, $\nu=h$, $\rho=\mathrm{id}$ gives $M=h$ and
+$B=kD(h)$; $R=\{0,1\}^m$, $\nu=\mathrm{id}$, $\rho=h$ gives $M=h^{\times m}$ and
+$B=kD(h)$.
