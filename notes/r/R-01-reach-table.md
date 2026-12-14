@@ -340,8 +340,8 @@ fan-in $N^{O(\beta)}$ and adaptivity 1. For $\beta$ small against $\varepsilon$ 
 sizes are below $N^{2+\varepsilon}$ and $N^{3+\varepsilon}$, the OPS19 thresholds
 $B_2$-$\mathsf{Formula}[N^{2+\varepsilon}]$ and $U_2$-$\mathsf{Formula}[N^{3+\varepsilon}]$
 for $\mathsf{MKtP}[2^{\beta n}]$ (r2: m16, run 1 had "just above"). **Two points
-unverified** (r3: B2; the same count, P1 and P2, at: Section 3 rows 4a and 6, Section 4
-row 6, Section 5 item 10, Section 6 table, "Not verified"; r4: item 6): **(P1)** that the
+unverified** (r3: B2; the same count, P1 and P2, at: Section 5 item 10, Section 6 table,
+"Not verified"; r4: item 6; r5: the places in Sections 3 and 4 moved to the draft): **(P1)** that the
 gap problem of Prop. 64 is the problem of the A.1 thresholds ($\mathsf{MKtP}[2^{\beta n}]$,
 "(Informal)" in A.1); **(P2)** how A.1's "$\varepsilon$" and Prop. 64's
 "$\mathrm{poly}(s)$" compare. A third point of run 1, that a Formula-XOR leaf is an XOR of
@@ -371,7 +371,8 @@ In order of how many cells each would fill (my estimate).
    recorded in any file; run 1's "(J. ACM)" was from memory and is withdrawn; r2: m19.)
 4. **Locality of gate elimination.** Does a gate-elimination bound survive gates of
    fan-in $n^{\beta}$ (start: HR Thm 1 on circuits with medium fan-in, K-05-PA 2.4;
-   GHKK's framework)? Fills the locality cell of row 3; bears on its X2 entry.
+   GHKK's framework)? Fills the locality cell of row 3 (r5: "bears on its X2 entry"
+   dropped).
 5. **Relativization of alternation trading**: does Williams 2008 or Buss, Williams 2015
    say; the query-tape point of B-032. Decides row 2c.
 6. **Karchmer, Wigderson 1990** (issue K-01, open) and **the KW relation with oracle
@@ -381,8 +382,8 @@ In order of how many cells each would fill (my estimate).
 7. **Valiant 1977 and Calabro 2008** (Valiant: no open copy, for the owner), GKW
    Section 2: the model of row 8a and any statement on locality or naturalness.
 8. **LSTU**: the refereed version, if any, and the constant $c$ of p. 3 (Corollary or
-   Theorem number, value), to place the conditional wall against the reach of rows 8b
-   and 11 (r3: A2).
+   Theorem number, value), for rows 8b and 11 (r3: A2; r5: "to place the conditional
+   wall against the reach" dropped).
 9. **Kannan 1982** (for the owner): row 2b, its locality, and the oracle that stops it.
 10. **Lemma L4 against the source**: read CHOPRS A.1 and Prop. 64 for the OPS19 rows
     and check the two unverified points P1, P2 of Section 2 (r3: B2). Rows 4a and 6.
@@ -404,22 +405,17 @@ In order of how many cells each would fill (my estimate).
 | Quotations of audited sheets (most cells) | as the sheet: sourced (with the sheet's read depth), or proved (K-04, K-05 listed statements). Marked where the sheet marks a reading, a doubt, "as the paper reports", "unrefereed", "(Informal)", and, for R-02 items 6 and 7, "search record, open at the end" |
 | Cells resting on derived statements of other files (Z-06 row 1 $d$-form and gadget repair; B-030, B-037 oracle tests; K-05 Lemma C lower bound) | derived, as there |
 | Lemmas L1 (with Claim N), L2, R and their consequences | derived |
-| Lemma L4 | derived sketch, two points unverified (P1, P2 of Section 2; r3: B2); a third point of run 1 settled by the first audit; no entry of Sections 3 and 4 rests on it |
+| Lemma L4 | derived sketch, two points unverified (P1, P2 of Section 2; r3: B2); a third point of run 1 settled by the first audit |
 | Arithmetic cells ($n^{2-\beta}/\log n$; $(3-o(1))\log n$; the IPS exponents) | derived; the IPS exponents computed (part D) |
-| Section 3 (walls) and Section 4 (X2) | derived: my reading of the recorded statements, under the rule of ruling item 2; the readings G and R of "circuits" and (E) and (A) of "cost-to-structure lemma" are mine and marked (r3) |
-| Cells "to be sourced", "not determined" | open |
+| Cells "to be sourced", "not recorded" (0.1), and a file's own "not determined" (B-032, B-037) (r5: item 3) | open |
 
 **An audit should check first:**
 1. Lemma L1 (a): Claim N, its point (1), and that a fan-in-1 gate is the only gate of
    cost 0 under (a). The counterexample to run 1's step.
-2. Sections 3 and 4, every entry, against ruling item 2: each "excluded", "fits" or
-   named wall names a statement of the row's own cells, in the row's model and at its
-   cost; each row is placed under readings G and R by its cells (r3).
-3. That every use of R-02 items 6 and 7 carries "search record, open at the end".
-4. Rows 7 and 10: the new "not determined" walls, against K-05 4.1, 4.2 and M-02 Section 4.
-5. Rows 2a and 11 in Sections 3 and 4 (A1, A2), and the r3 cells of 1.1 listed in the
-   hand-in `ledger/2026-12-13-R-01-builder-3.md`.
-6. That no cell states as known what no file records.
+2. That every use of R-02 items 6 and 7 carries "search record, open at the end".
+3. The r3 cells of 1.1 listed in the hand-in `ledger/2026-12-13-R-01-builder-3.md`.
+4. That no cell states as known what its file does not record (r5: the items on Sections
+   3 and 4 dropped; D10).
 
 ## Not verified
 
@@ -429,37 +425,29 @@ In order of how many cells each would fill (my estimate).
 - Row 2a: MW17 p. 8:3 is "as the paper reports" (time hierarchy and simulation sizes);
   Santhanam, Williams not read by anyone here.
 - Row 2b: Kannan read only in an exposition (Z-06). The relativization of Kannan's route
-  is derived (Z-06-A2; B-037); Section 4's exclusion of row 2b from the second kind rests
-  on it.
-- Row 2a: no file records whether the time hierarchy against LOGTIME-uniform circuits
-  relativizes; Section 4 leaves the hierarchy bound not determined (r3: A1).
+  is derived (Z-06-A2; B-037).
+- Row 2a: whether the time hierarchy against LOGTIME-uniform circuits relativizes is not
+  recorded, in the sense of 0.1 (r3: A1; r5: D10).
 - Row 3: Li, Yang Section 4.1 not read by anyone here (Z-06-A2).
-- Row 4a: no entry rests on the reading that Bogdanov's $\oplus$-natural barrier bounds
-  Nečiporuk's method; Section 3 lists it as recorded, not the stop (r3).
 - Row 4b: the AK10 sentence on width-5 branching programs is AK10's report; Nečiporuk
   1966 and Razborov 1991 not opened.
 - Row 5: FMT Thm 7.10 is "as the paper reports; not sourced here" (K-03b 1.3).
-- Row 6: no entry rests on Lemma L4, a sketch; Section 3 says what it would give (r3).
 - Row 7: Karchmer, Wigderson's theorem is KRW's citation (K-02); the $(3-o(1))\log n$
   is my arithmetic from Lemma D and row 6.
 - Row 8a: GKW Section 2 (model) and Valiant 1977 not read; Vi09 Theorem 25 read in text
   only (M-08-PA), and Vi09 knows no full proof.
 - Rows 8b, 11: LSTU is unrefereed, and the constant $c$ of its p. 3 is not given in the
-  file; no wall is named from it (r3: A2).
+  file (r3: A2).
 - Row 10: the constant 11 for unlayered circuits (M-02's doubt); the form
   $\Theta((1+\sqrt2)^{-d})$ of the exponent is M-02's scout's reading.
 - Lemma L4: two points, P1 and P2, listed in Section 2 (r3: B2).
-- The readings G and R of "circuits", the mark "if branching programs count", the
-  "cubic clause" question, and the readings (E) and (A) of row 1 are mine (r3: ruling
-  item 3, B6, B7).
-- Row 1, reading G and R: survival of Lemma L1 with a different function at each gate is
-  not shown (r3: B4).
-- The treatments T1 and T2 of 0.1 (which oracle gates) and reading S (survival with a
-  loss) are mine; the note chooses none, and every entry that rests on one is marked
-  there (r4: C3, C7; ruling 2, item 7). The class of CHOPRS Thm 48 (2) is read with the
-  scout's reading of M-06 1.3 (r4: C4).
-- Rows 6 and 10: Thm 50's size charge for oracle gates and the functions of the oracle
-  gates at p. 25:10 are not stated at the places quoted (r4: C5, item 7).
+- Row 1: Lemma L1 is stated for one function per fan-in; with a different function at
+  each gate it is not shown (r3: B4).
+- Row 6: the class of CHOPRS Thm 48 (2) is read with the scout's reading of M-06 1.3
+  (r4: C4).
+- Rows 6 and 10: Thm 50's size charge for oracle gates, its construction ("No construction
+  is printed", K-05-PA 2.2) and the functions of the oracle gates at p. 25:10 are not
+  stated at the places quoted (r4: C5, item 7; r5: D5).
 - Lemmas L1 and L2, Claim N: the script checks finite ranges and random circuits only;
   the proofs are the evidence.
 

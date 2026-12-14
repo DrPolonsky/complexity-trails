@@ -254,3 +254,109 @@ some other explicit function." Row 10 is not such a case: IPS's bound does not m
 parity's upper bound, as IPS themselves say (M-02 Section 4; r2: M4). Whether "the
 target is easy" is a fourth wall or a case of the others is for R-04.
 
+## Lines removed from R-01a that served this text (word for word, from `882d789`)
+
+Each block below is a line or passage of the note before the move that referred to
+Sections 3 and 4 or served only them. R-01a drops or rewords it; the hand-in
+`ledger/2026-12-14-R-01a-builder-1.md` lists each with its reason.
+
+**Section 6, table row.**
+
+```
+| Section 3 (walls) and Section 4 (X2) | derived: my reading of the recorded statements, under the rule of ruling item 2; the readings G and R of "circuits" and (E) and (A) of "cost-to-structure lemma" are mine and marked (r3) |
+```
+
+**Section 6, "An audit should check first", items 2, 4, 5.**
+
+```
+2. Sections 3 and 4, every entry, against ruling item 2: each "excluded", "fits" or
+   named wall names a statement of the row's own cells, in the row's model and at its
+   cost; each row is placed under readings G and R by its cells (r3).
+3. That every use of R-02 items 6 and 7 carries "search record, open at the end".
+4. Rows 7 and 10: the new "not determined" walls, against K-05 4.1, 4.2 and M-02 Section 4.
+5. Rows 2a and 11 in Sections 3 and 4 (A1, A2), and the r3 cells of 1.1 listed in the
+   hand-in `ledger/2026-12-13-R-01-builder-3.md`.
+```
+
+**"Not verified", row 2b.**
+
+```
+- Row 2b: Kannan read only in an exposition (Z-06). The relativization of Kannan's route
+  is derived (Z-06-A2; B-037); Section 4's exclusion of row 2b from the second kind rests
+  on it.
+```
+
+**"Not verified", row 2a.**
+
+```
+- Row 2a: no file records whether the time hierarchy against LOGTIME-uniform circuits
+  relativizes; Section 4 leaves the hierarchy bound not determined (r3: A1).
+```
+
+**"Not verified", row 4a.**
+
+```
+- Row 4a: no entry rests on the reading that Bogdanov's $\oplus$-natural barrier bounds
+  Nečiporuk's method; Section 3 lists it as recorded, not the stop (r3).
+```
+
+**"Not verified", row 6.**
+
+```
+- Row 6: no entry rests on Lemma L4, a sketch; Section 3 says what it would give (r3).
+```
+
+**"Not verified", rows 8b, 11.**
+
+```
+- Rows 8b, 11: LSTU is unrefereed, and the constant $c$ of its p. 3 is not given in the
+  file; no wall is named from it (r3: A2).
+```
+
+**"Not verified", readings.**
+
+```
+- The readings G and R of "circuits", the mark "if branching programs count", the
+  "cubic clause" question, and the readings (E) and (A) of row 1 are mine (r3: ruling
+  item 3, B6, B7).
+```
+
+**"Not verified", row 1.**
+
+```
+- Row 1, reading G and R: survival of Lemma L1 with a different function at each gate is
+  not shown (r3: B4).
+```
+
+**"Not verified", treatments.**
+
+```
+- The treatments T1 and T2 of 0.1 (which oracle gates) and reading S (survival with a
+  loss) are mine; the note chooses none, and every entry that rests on one is marked
+  there (r4: C3, C7; ruling 2, item 7). The class of CHOPRS Thm 48 (2) is read with the
+  scout's reading of M-06 1.3 (r4: C4).
+```
+
+**Section 5, item 4 (its last clause was dropped in R-01a).**
+
+```
+4. **Locality of gate elimination.** Does a gate-elimination bound survive gates of
+   fan-in $n^{\beta}$ (start: HR Thm 1 on circuits with medium fan-in, K-05-PA 2.4;
+   GHKK's framework)? Fills the locality cell of row 3; bears on its X2 entry.
+```
+
+**Section 5, item 8 (its last clause was dropped in R-01a).**
+
+```
+8. **LSTU**: the refereed version, if any, and the constant $c$ of p. 3 (Corollary or
+   Theorem number, value), to place the conditional wall against the reach of rows 8b
+   and 11 (r3: A2).
+```
+
+**Section 2, Lemma L4, the list of places of the count (changed in R-01a).**
+
+```
+**Two points
+unverified** (r3: B2; the same count, P1 and P2, at: Section 3 rows 4a and 6, Section 4
+row 6, Section 5 item 10, Section 6 table, "Not verified"; r4: item 6):
+```
