@@ -9,6 +9,21 @@ of the source was verified. No proof of its price theorem was read. Three Lean f
 read as text; nothing was built. `WP-K1.md` and `WP-K1-ADD1.md` are cited nowhere as
 sources.
 
+> **Taken in by the chair, 13 Dec 2026.** This paragraph is the chair's; everything
+> else in the file is the analysis session's text, unchanged. The owner put the file
+> and its script into the repository root on 13 Dec at 20:08 EST. The chair moved them
+> here and to `checks/K-25_idempotence_check.py` (commit `3025791`, both unchanged).
+> The proposed numbers were free and are taken as proposed. Seeds N41 to N46 are
+> sections 1 to 6 below; they are copied word for word into `e2/STATE.md`, with the
+> notation paragraph. Issues K-22 to K-26 and Z-27 are section 7 below; they are in
+> "Follow-up issues" of `e2/BOARD.md`. This file stays a draft and a seed. It is not the
+> sheet of issue K-22: that sheet is `notes/k/K-22-state-sum-separations.md`, written
+> by a scout and then audited. The script was changed in one point (its two output
+> files are written beside it). The chair ran it once on 13 Dec (Python 3.13.18, numpy
+> 2.5.5, 3.1 s): all assertions passed, and the log
+> `checks/K-25_idempotence_check.log` agrees with the table of section 9 in every
+> cell. That is a rerun by the chair, not an audit.
+
 **Notation.** $G=(V,E)$ is a finite loopless multigraph, $d=|V|$, $e=|E|$, $E(v)$ the
 edges at $v$. $q\ge2$ is the number of states per edge and $w=\log q$ (base two). The
 table at $v$ has one variable $X_{v,\alpha}$ for each $\alpha\in[q]^{E(v)}$. These

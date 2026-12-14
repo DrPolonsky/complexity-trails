@@ -179,6 +179,12 @@ Proposed by hand-ins, or split off by the chair, and added by the chair.
 | K-19 | Builder. Seeds N35 to N37: the budget of free doublings, self-similar families, the small table | The claims with proofs; in N37 the parameters and the depth of the selector; a light novelty protocol for claim 2 of N36 | | open |
 | K-20 | Builder. Mute rows: N38 | Claim 1 with its proof and the two cases written out; claims 2 and 3; the reduction of claim 4 on the page of the paper, and the place where it fails without monotonicity; claim 5 against the sheets; the novelty protocol (first places: Karchmer, Raz, Wigderson 1995, Section 5; the introductions of Gavinsky and others 2017 and of Meir 2025) | K-18 | open |
 | K-21 | Scout, then builder. The square of a random kernel: N40 | Scout: claim 5 row by row from the sheets and from Chukhin and others 2026; whether any bound on $F\diamond F$ for a random $F$ beyond claim 2 is in print. Builder: claims 2, 3, 4 with proofs; the constants of claim 1 from a source | K-11, K-18 | open |
+| K-22 | Scout. Statement sheet for the state-sum separations | N41 at full depth from `paper.pdf` and the TeX, one row per numbered statement with its place; the exact hypotheses of the price theorem from the companion paper, with the place; the definitions of the four classes in `lean/ComparatorChallenges/ArithmeticHierarchy.lean` set beside the standard ones, term by term; for each row of N41 whether a Lean counterpart exists; any public review of the two papers since 24 Nov 2026; a registry search for identifiers | | open; a draft by the analysis session covers items 1 to 15 of N41 at the depth its section 0 states (`notes/k/K-22-DRAFT-state-sums-and-idempotence.md`, not audited); the scout run is next |
+| K-23 | Scout. Prior art for N43 to N45 | Functional lower bounds (Grigoriev, Razborov 1998; Forbes, Kumar, Saptharishi 2016): the models and the statements; set-multilinearisation at low degree (Raz 2013): the statement and its range; set-multilinear and multilinear bounds for iterated matrix multiplication (Tavenas, Limaye, Srinivasan 2022; Raz 2009); multilinear and read-$k$ Boolean circuits (Jukna 2025; Ponnuswami, Venkateswaran 2004; Sengupta, Venkateswaran); the monotone results named in N41, item 15. The novelty protocol for N44, claims 1, 2 and 9, and for N45, claims 2 to 4 | K-22 | open |
+| K-24 | Builder. N43 to N45 with proofs | N43, claims 2 to 6; N44, claims 1 to 4 and 9, with the gate counts; N45, claims 1 to 5; for N45, claim 3, the number of summands that the proof of the cut lemma allows, on the page; a verdict table | K-23 | open |
+| K-25 | Computation. Idempotence checks | `checks/K-25_idempotence_check.py` re-run, log filed; extended to the $3\times3$ grid on $W$ and to $q=3$ on the cycle; the formal part by a second method | | open; the given script ran clean once for the chair at intake, log filed; that is not a builder run and is not audited |
+| K-26 | Computation, on the owner's word only (cost unknown, likely large). Reproduce the Lean check of `strict_inclusions` | The steps of `lean/ComparatorChallenges/README.md` for `ArithmeticHierarchy.json` at the commit of section 0; the toolchain; time and memory used; the verdict of the comparator and the axioms it reports. Before any build: an estimate of the cost from the size of the import closure of `OAI.Hierarchy.Strict` | K-22 | open; not scheduled: only on the owner's word |
+| Z-27 | Scout. Duality for preorders that charge local maps | What is in print on spectral theorems for preordered semirings beyond restriction of tensors; whether any covers Boolean functions under $\diamond$ with projections as the preorder; the hypotheses that fail if none does | | open |
 
 ## Chair's notes
 
@@ -257,6 +263,37 @@ Proposed by hand-ins, or split off by the chair, and added by the chair.
   there. The ruling on R-01 names "the auditor of the second audit" for the third
   audit: that agent is lost too, and a fresh auditor will make the diff read with the
   second audit in hand.
+- **The draft note K-22 (the owner's word of 13 Dec, 20:10 EST).** The owner put
+  `K-22-DRAFT-state-sums-and-idempotence.md` and `K-25_idempotence_check.py` into the
+  root and said: "dropped two new files from an analysis session ran in parallel. feel
+  free to edit+move. Do process the K-22 note." Done by the chair on 13 Dec:
+  - Both files are committed unchanged at their new places (commit `3025791`): the note
+    in `notes/k/`, the script in `checks/`. Then one paragraph of the chair was added at
+    the head of the note, and in the script only the place of its two output files was
+    changed.
+  - The script ran once. No Python of the machine has numpy, so it ran as
+    `uv run --python 3.13 --with numpy python checks/K-25_idempotence_check.py`
+    (Python 3.13.18, numpy 2.5.5): all assertions passed; log and JSON are beside it;
+    every cell of the table of section 9 of the note is reproduced. A rerun by the
+    chair is not an audit.
+  - Seeds N41 to N46 are appended to `e2/STATE.md` word for word, with the notation
+    paragraph. A script compared the copy with the committed draft.
+  - Issues K-22 to K-26 and Z-27 are in "Follow-up issues", their cells word for word.
+    No number was taken. In those rows a path under `lean/` is a path of the source
+    repository, not of ours.
+  - The seeds are claims of the analysis session, like N1 to N40. N41 reports a source
+    that nobody in a team has opened. Until K-22 is audited nothing of it is "sourced",
+    and no hand-in cites the draft as a source.
+  - The source has no DOI and no arXiv number known to the draft (rule 5 of
+    `CLAUDE.md`). K-22 searches the registries; failing that it cites repository, full
+    commit hash, path and date, and the chair reports this to the owner.
+  - Not covered by a proposed row: N42, and N46, items 1 to 4. The chair names N42 and
+    N46, item 1, in the dispatch of K-22 for a check against the source. Their
+    mathematics waits for K-24 or for a later row; the owner's word decides.
+  - The catalogue entry that the draft proposes is not entered. It waits for the audit
+    of K-22. K-26 runs only on the owner's word.
+  - Order: K-22 (scout, then audit) at once. K-25 and Z-27 need nothing and run when a
+    place is free. K-23 after K-22; K-24 after K-23.
 
 ## Run log, block 5 (standard; from 8 Dec, 18:05; expedition 2, wave 1)
 

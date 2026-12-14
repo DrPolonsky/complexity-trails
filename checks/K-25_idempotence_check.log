@@ -1,0 +1,28 @@
+== A to D: the product of edge checks g against the state sum Z
+path(2)      q=3  n=6   |W|=16      g=Z on W: yes   slot tensor of g = graph tensor: yes   set-multilinear part of g zero: no (single edge)   cube: g!=Z on 0 of 64 inputs (parity differs on 0)   
+path(3)      q=2  n=8   |W|=45      g=Z on W: yes   slot tensor of g = graph tensor: yes   set-multilinear part of g zero: yes   cube: g!=Z on 83 of 256 inputs (parity differs on 48)   g2=Z on W: yes, 2 additions
+path(3)      q=4  n=24  |W|=425     g=Z on W: yes   slot tensor of g = graph tensor: yes   set-multilinear part of g zero: yes   g2=Z on W: yes, 4 additions
+path(4)      q=2  n=12  |W|=225     g=Z on W: yes   slot tensor of g = graph tensor: yes   set-multilinear part of g zero: yes   cube: g!=Z on 1359 of 4096 inputs (parity differs on 832)   g2=Z on W: yes, 3 additions
+path(4)      q=3  n=24  |W|=1600    g=Z on W: yes   slot tensor of g = graph tensor: yes   set-multilinear part of g zero: yes   
+path(4)      q=4  n=40  |W|=7225    g=Z on W: yes   slot tensor of g = graph tensor: yes   g2=Z on W: yes, 6 additions
+path(5)      q=2  n=16  |W|=1125    g=Z on W: yes   slot tensor of g = graph tensor: yes   set-multilinear part of g zero: yes   cube: g!=Z on 19527 of 65536 inputs (parity differs on 10368)   g2=Z on W: yes, 4 additions
+cycle(3)     q=2  n=12  |W|=125     g=Z on W: yes   slot tensor of g = graph tensor: yes   set-multilinear part of g zero: yes   cube: g!=Z on 2633 of 4096 inputs (parity differs on 1584)   g2=Z on W: yes, 3 additions
+cycle(4)     q=2  n=16  |W|=625     g=Z on W: yes   slot tensor of g = graph tensor: yes   set-multilinear part of g zero: yes   cube: g!=Z on 36849 of 65536 inputs (parity differs on 19808)   g2=Z on W: yes, 4 additions
+star(3)      q=2  n=14  |W|=243     g=Z on W: yes   slot tensor of g = graph tensor: yes   set-multilinear part of g zero: yes   cube: g!=Z on 6103 of 16384 inputs (parity differs on 2944)   g2=Z on W: yes, 3 additions
+grid(2,3)    q=2  n=32  |W|=50625   g=Z on W: yes   slot tensor of g = graph tensor: yes   g2=Z on W: yes, 7 additions
+== E: a path of 5 vertices, q=2, glued at the middle slot (one slot read twice)
+   set-multilinear part of the glued product: zero; exponent 2 at the junction only; agrees with Z on W; differs from Z on 14531 of 65536 cube inputs
+== F: the product rule of the Boolean ring on W, random integer functions
+   (PQ)_alpha = sum over covers of alpha: 720 identities checked, all hold
+== G: rank of a term with overlap, across the cut
+   sizes (6, 2, 6): rank 2 across (1,2 | 3), 2 across (1 | 2,3); overlap slot has 2 entries; generic 6
+   sizes (6, 3, 6): rank 3 across (1,2 | 3), 3 across (1 | 2,3); overlap slot has 3 entries; generic 6
+   sizes (8, 4, 8): rank 4 across (1,2 | 3), 4 across (1 | 2,3); overlap slot has 4 entries; generic 8
+   sizes (9, 5, 9): rank 5 across (1,2 | 3), 5 across (1 | 2,3); overlap slot has 5 entries; generic 9
+== H: flattening rank of the graph tensor of a path across the odd/even cut
+   path(3), q=2: rank 4 = q^e
+   path(4), q=2: rank 8 = q^e
+   path(5), q=2: rank 16 = q^e
+   path(4), q=3: rank 27 = q^e
+   path(3), q=4: rank 16 = q^e
+all assertions passed in 3.1 s

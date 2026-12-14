@@ -4,6 +4,12 @@ Checks for the note on idempotence and the graph state sums (Round 35, 13 Dec 20
 
 Standard library and numpy only. Runs in a few seconds.
 
+The note is notes/k/K-22-DRAFT-state-sums-and-idempotence.md, section 9; the issue is
+K-25 of e2/BOARD.md.  Written by the analysis session.  Changed by the chair at intake
+(13 Dec 2026) in one point only: the two output files are written beside the script,
+under its name, and no longer into the working directory.  If numpy is not installed:
+  uv run --python 3.13 --with numpy python checks/K-25_idempotence_check.py
+
 Objects.  G a finite graph with d vertices, q states per edge.  The table at vertex v
 has one variable x[v,a] for each tuple a of labels on the edges at v.  The variables at v
 form a "slot".
@@ -40,6 +46,7 @@ Claims checked (each is an assertion; the script stops on the first failure).
 """
 import itertools
 import json
+import os
 import random
 import sys
 import time
@@ -465,7 +472,8 @@ RESULTS["odd_even_rank"] = rows
 
 RESULTS["seconds"] = round(time.time() - T0, 2)
 say("all assertions passed in %.1f s" % (time.time() - T0))
-with open("idempotence_check.json", "w") as fh:
+OUT = os.path.splitext(os.path.abspath(__file__))[0]      # checks/K-25_idempotence_check
+with open(OUT + ".json", "w") as fh:
     json.dump(RESULTS, fh, indent=1)
-with open("idempotence_check.log", "w") as fh:
+with open(OUT + ".log", "w") as fh:
     fh.write("\n".join(LOG) + "\n")
