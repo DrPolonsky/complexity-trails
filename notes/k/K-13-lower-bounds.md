@@ -12,9 +12,20 @@ N24 to N28 of `e2/STATE.md` are claims under test. No step uses them.
 
 | Statement | Where | Status |
 | --- | --- | --- |
-| $L(T_2^n)\ge n\log_2 n$ for De Morgan formulas, every $n\ge2$ | Newman, Ragde, Wigderson 1990, doi:10.1109/SCT.1990.113958, Corollary 3.1, p. 96 | sourced: K-11 §1.2 (audited); I read the statement again on the page image of p. 96 of the copy in `sources/pdf/` (this run). The model is K-11's reading of p. 94. Used only in Corollary 2.4 and what follows from it |
+| Fact 2.3: $L(T_2^n)\ge n\log n$ for De Morgan formulas, every $n\ge2$ (printed with "$\log$" and no base; read here with base 2: caution C2) | Newman, Ragde, Wigderson 1990, doi:10.1109/SCT.1990.113958, Corollary 3.1, p. 96 | sourced: K-11 §1.2 (audited); I read the statement again on the page image of p. 96 of the copy in `sources/pdf/`. With cautions C1, C2, C3 (below). Used in Corollary 2.4 and in the statements listed in section 10, first bullet; each of them carries C1, C2 and C3 |
 | exact values of $L$, $L_m$, $D$, $D_m$ for small cases | `notes/k/K-15-kernel-K1-computations.md`, tables 3.2 and 4.4 | computed, audited. Used beside the proofs (section 6), never as a step |
 | Theorems 27 and 6.1 (upper bounds) | `notes/k/K-12-k-level-protocol.md` | proved (`ledger/2026-12-13-K-12-chair-1.md`). Used only in remarks |
+
+**Cautions on Fact 2.3.** Every statement of this note that rests on Fact 2.3 carries all
+three.
+- **C1 (the lemma not proved in print).** The proof in print rests on Lemma 3.1 of that
+  paper, stated there and attributed to Krichevskii, not proved there; and on properties
+  E1 to E4 of graph entropy, cited there, not proved there (K-11 §1.2, §10).
+- **C2 (the base, a reading).** The printed statement has "$\log$" with no base. Base 2 is
+  my reading (section 2, Fact 2.3). I read p. 96 only. The first audit of this note
+  (`ledger/2026-12-14-K-13-auditor-1.md`) reports no statement of the base on pp. 92 to 96.
+- **C3 (the model, a reading).** The model (leaves labelled by literals, gates AND and OR,
+  size in leaves) is K-11's reading of p. 94 (K-11 §1.2, audited). I did not read p. 94.
 
 Everything else is proved here: the simplification of restrictions, $D\ge\lceil\log L\rceil$,
 subadditivity, the recursion of N25 (a), Khrapchenko's bound and its degree form, the
@@ -326,7 +337,10 @@ $$a(k)\ \ge\ \max\Bigl(\bigl\lceil\log\bigl(n^{k-1}\lceil n\log n\rceil\bigr)\bi
 an integer. $\square$
 
 Verdict: **confirmed** for $n=2^b$, $b\ge1$, $k\ge1$, with the dependence on Fact 2.3
-named. With the upper bound of K-12 (Theorem 27, proved) the two-sided statement of item 1
+named (cautions C1, C2, C3 under the header table). The seed names no range for $k$. At
+the degenerate end $k=0$ its lower end reads $\max(\lceil\log b\rceil,0)\le a(0)=0$,
+which is false for every $b\ge2$ (true for $b=1$); so the range $k\ge1$ is needed. With
+the upper bound of K-12 (Theorem 27, proved) the two-sided statement of item 1
 holds as written, under Fact 2.3.
 
 **Item 2, lower end.** The seed: $1-\log\frac n{n-1}\le\varepsilon(n)$.
@@ -382,10 +396,14 @@ combine as they stand:
    $(2(n-1))^k$. So Theorem 3.4 is the most that Lemma 3.1 gives, at every $k$; at $k=1$
    this is $2(n-1)<n\log n$ for $n\ge3$.
 
-So a combined bound needs a composition statement that neither section proves, of one of
-the forms $L(T\diamond g)\ge L(T)\cdot\phi(g)$ or $L(f\diamond T)\ge\phi(f)\cdot L(T)$,
-with $\phi$ Khrapchenko's measure. Neither is proved or sourced here. This is the second
-half of K-13 (the constant per level), which this run does not start.
+One possible route to a combined bound is a composition statement of one of the forms
+$L(T\diamond g)\ge L(T)\cdot\phi(g)$ or $L(f\diamond T)\ge\phi(f)\cdot L(T)$, with
+$\phi$ Khrapchenko's measure. The note does not show that a combined bound needs such a
+statement: Proposition 5.2 shows only that Lemma 3.1, applied to $T^{\diamond k}$ itself,
+gives no more than $(2(n-1))^k$. The row of K-13 in `e2/BOARD.md` names other routes
+(Krichevskii's argument for iterates; graph entropy; the linear-programming bound). None
+of these routes is proved or sourced here. They belong to the second half of K-13 (the
+constant per level), which this run does not start.
 
 **Proposition 5.2 (the ceiling of Lemma 3.1 for $T^{\diamond k}$).** For a function $f$,
 let $s_0(f)$ be the largest number of neighbours in $f^{-1}(1)$ of a point of
@@ -421,9 +439,14 @@ the statements above on small cases; it is not a step of any proof.
 **Part 1: the sets of Proposition 3.3**, built and checked by evaluating $T^{\diamond k}$
 on every point, for $(n,k)=(2,1..4),(3,1..3),(4,1..2),(5,1..2),(6,1)$; $(6,2)$ was skipped
 by the size cap of $2\cdot10^6$. In every case $A_k$ lies in the zeros, $B_k$ in the ones,
-and every point of $A_k$ (of $B_k$) has exactly $(n-1)^k$ (exactly $2^k$) neighbours on the
-other side; $\phi(A_k,B_k)=(2(n-1))^k$. The largest case is $(3,3)$: $|A_3|=|B_3|=1594323$,
-$\phi=64$. The cases $(3,2)$, $(4,2)$ repeat K-15 §4.2 and agree with it.
+and the least number of neighbours on the other side is $(n-1)^k$ for the points of $A_k$
+and $2^k$ for the points of $B_k$ (log, part 1; part 1 prints $\phi$ only as a float to four
+decimals). Part 1b of the log checks, in integers, $|E|=(n-1)^k|A_k|=2^k|B_k|$ and
+$|E|^2=(2(n-1))^k|A_k||B_k|$. With the least degrees this shows, in these cases, that every
+point of $A_k$ (of $B_k$) has exactly $(n-1)^k$ (exactly $2^k$) neighbours on the other side,
+and that $\phi(A_k,B_k)=(2(n-1))^k$ exactly. For all $n,k$ this is Proposition 3.3 (2). The
+largest case is $(3,3)$: $|A_3|=|B_3|=1594323$, $|E|=12754584$, $\phi=64$. The cases
+$(3,2)$, $(4,2)$ repeat K-15 §4.2 and agree with it.
 
 **Part 2: against the exact values of K-15** (tables 3.2, 4.4; computed, audited).
 
@@ -530,12 +553,19 @@ named. "Rests on Fact 2.3" means: the one step taken from print.
 
 ## 10. Not verified
 
-- **Fact 2.3** is taken from print. Its proof in print rests on a lemma of that paper
-  stated without proof, and on graph-entropy properties cited without proof (K-11 §1.2,
-  §10). Every statement marked "rests on Fact 2.3" inherits this: Corollary 2.4,
-  Proposition 2.5's equality, Proposition 4.1's term $\lceil\log b\rceil$, the (a)
-  argument of Proposition 5.1. Not affected: Propositions 2.1, 3.3, 4.2, 5.2, Lemma 3.1,
-  Theorem 3.4.
+- **Fact 2.3** is taken from print, with the cautions C1 (its proof in print rests on a
+  lemma of that paper stated without proof, and on graph-entropy properties cited without
+  proof; K-11 §1.2, §10), C2 (base 2 is my reading) and C3 (the model is K-11's reading of
+  p. 94), as defined under the header table. Every statement that rests on Fact 2.3
+  carries all three: Corollary 2.4; the equality $a(1)=a_m(1)$ in Proposition 2.5;
+  Proposition 4.1, its term $\lceil\log b\rceil$ and the first argument of its maximum
+  for general $n$; Proposition 5.1, the second argument of its maximum; section 4, the
+  first remark after Proposition 4.2; section 5, the paragraph "Which term wins";
+  section 6, part 2, the (a) column at $k=1$ and the remark after the table; section 8,
+  point 4, the conclusion for $L$ and $a$; and every row of section 9 that says "rests on
+  Fact 2.3". Not affected: Lemmas 1.1 to 1.4, Proposition 2.1, Corollary 2.2, the upper
+  bound of Proposition 2.5, Lemma 3.1, Corollary 3.2, Proposition 3.3, Theorem 3.4,
+  Propositions 4.2 and 5.2.
 - The base of the logarithm in Fact 2.3 is my reading (base 2), not checked against the
   definitions of the paper (p. 95 not reread by me).
 - The model of Fact 2.3 (leaves labelled by literals, size in leaves) is K-11's reading of
