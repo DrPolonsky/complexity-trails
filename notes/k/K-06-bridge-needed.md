@@ -72,8 +72,8 @@ ruled statements, all tables parity: $D(T_N)\ge2k\log m>2\log N-2\log\log N-4$ f
 $N\ge128$: $2\log m$ per level. (b) $(3-o(1))\log N$ on the **Ta-1 reading** (Tal's
 $L(h\diamond\oplus_m)=\Theta(L(h)m^2)$ with one constant for all $h,m$); other functions:
 Annex A. **Floor:** $D(h^{\diamond k})\ge k\log m$ if $h$ depends on all variables
-[derived, audited]. **Status:
-open** for every $t$ with $t(m)/\log m\to\infty$; open too: a per-level gain
+[derived, audited].
+**Status: open** for every $t$ with $t(m)/\log m\to\infty$; open too: a per-level gain
 $\omega(\log m)$ with $k\ge3$ hard non-parity levels (M-10 §2.8). **Gap:** per level
 $2\log m$ against $\omega(\log m)$; in total $(2-o(1))\log N$ against $\omega(\log N)$. **Locality**, for $H$ only (K-05 Lemmas O1, O3, M, Cor. M) [proved]. Under P2 a tree of
 $h$-gates gives $D_{h,\lceil\log m\rceil}(h^{\diamond k})<(1+\frac1{\log m})\log N$: oracle
@@ -88,16 +88,16 @@ extends: **not recorded**. **Robust bounds** (K-05 §4.2): "None of the bounds r
 the sheets is a depth lower bound in the fan-in-2 model ... stated to survive" gates
 charged $O(\log\log n)$; robust are $\log r(f)$ ($r$: relevant variables; $c\ge1$) and
 the least oracle depth over all allowed gates (Lemma R0), neither a method from a source. **In print** (row LT2) [sourced]: nine sources state composition hypotheses with a
-printed step to a separation (KRW; Meir 2020; others: Annex A); M-10 §2.8 lists every
-one as open. **Pudlák's example**, printed without proof (KRW p. 196) [sourced]: for
+printed step to a separation (KRW; Meir 2020; others: Annex A); M-10 §2.8 lists "every
+hypothesis" as open. **Pudlák's example**, printed without proof (KRW p. 196) [sourced]: for
 $f=g=T_2^n$ (1 iff at least two of $n$ bits are 1),
 $C(KW_{f\diamond g})\le C(KW_f)+C(KW_g)-\log\log n$. Seeds N7, N8: corrected and made exact by K-04, K-05.
 
 **3.2 Circuit evaluation (ledger row LO8).** Lipton, Williams 2013, Thm 1.1 [sourced]:
 CircEval (a gate list and an input, size $n$) has circuits of size $n^k$, depth
 $n^{1-\delta}$ for some $k,\delta>0$ iff for every $\varepsilon>0$ it has size
-$n^{1+\varepsilon}$, depth $n^{1-\delta'}$ for some $\delta'>0$; **basis, fan-in, size
-measure not stated**; non-uniform. Cor. 3.2 (no proof printed): no circuits of size
+$n^{1+\varepsilon}$, depth $n^{1-\delta'}$ for some $\delta'>0$;
+**basis, fan-in, size measure not stated**; non-uniform. Cor. 3.2 (no proof printed): no circuits of size
 $n^{1.1}$, depth $n^{1-\delta}$, for every $\delta$, gives $\mathsf{NC}\ne\mathsf P$
 (uniformity not stated); the step to $\mathsf P\not\subseteq\mathsf{NC}/\mathrm{poly}$ is
 not audited in the sheet. **Best proved:** "The paper reports no lower bound" (LO8
@@ -110,8 +110,8 @@ $\varepsilon$ free (S-L) "is not printed" (LO8 col. 4).
 **3.3 Constant depth (row LT3).** M-08 Cor. B2 [derived, audited once]: if for every
 $d\ge2$, $s_d(f_n)\ge\exp(n^{\varepsilon_d})$ for infinitely many $n$, and
 $\sup_dd\varepsilon_d=\infty$, then $f\notin\mathsf{NC}^1/\mathrm{poly}$; $s_d$: gates of
-unbounded fan-in $\wedge,\vee$ circuits of depth $\le d$, negations at the leaves. **Best
-proved:** parity (Håstad 1986 Thm 1) [sourced]: here every $\varepsilon_d<1/(d-1)$, and
+unbounded fan-in $\wedge,\vee$ circuits of depth $\le d$, negations at the leaves.
+**Best proved:** parity (Håstad 1986 Thm 1) [sourced]: here every $\varepsilon_d<1/(d-1)$, and
 $1/(d-1)$ fails for parity [derived, audited once]. In $\mathsf P$, **unrefereed** 2026
 preprints (one merged into the other): $2^{\Omega((n\log n)^{1/(d-1)})}$ for every fixed
 $d\ge3$, the constant possibly depending on $d$: $\varepsilon_d=1/(d-1)$ [derived
@@ -120,8 +120,8 @@ is $M<\infty$ and the bound holds for all $n\ge n_1$ at the depth used: only
 $(M'-o(1))\log n$, $M'<M$, in depth over all binary gates (Prop. B3); below 1, nothing
 (parity). A simulation, not an amplification. **Natural proofs** (M-10 LT3 col. 9, as
 R-02 records) [sourced]: parity $\notin\mathsf{AC}^0$ and the random-restriction bounds are
-placed in the framework; the preprints and the threshold: not recorded. **Local
-witness:** not recorded (a related bound: Annex C). Seed N15: corrected in its exponent.
+placed in the framework; the preprints and the threshold: not recorded.
+**Local witness:** not recorded (a related bound: Annex C). Seed N15: corrected in its exponent.
 
 **3.4 Further forms in the ledger. Size at log depth** (rows LT5 to LT7; Allender,
 Koucký 2010) [sourced]: fan-in-2 AND, OR, NOT, size = wires, depth $O(\log n)$,
@@ -203,8 +203,8 @@ for $H$, proved locality.
 
 (1) *The 1995 program restated.* The step from per-level gain to separation is in print
 (Meir 2020; KRW); M-10 §2.8 lists "every hypothesis" as open. Of the composition
-theorems recorded (§4), Filmus, Meir, Tal cover two random levels and give "nothing"
-there (K-05's reading); K-05 derives "no depth gain" from the formula-size bounds and
+theorems recorded (§4), Filmus, Meir, Tal cover two random levels, and their Thm 8.1
+gives "nothing" there (K-05's reading); K-05 derives "no depth gain" from the formula-size bounds and
 MS-1; of four communication bounds, "None has two random functions".
 
 (2) *Constant factors are worthless.* By the ceiling they give $\Theta(\log N)$. The

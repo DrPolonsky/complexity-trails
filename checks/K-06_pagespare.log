@@ -1,5 +1,5 @@
-Mon Dec 14 02:47:26 EST 2026
+Mon Dec 14 02:48:10 EST 2026
 command: python3 /Users/andrewpolonsky/ai/CT/complexity-trails/tools/mem_watch.py run --gb 2 --minutes 5 -- python3 checks/K-06_pagespare.py <scratch>/tex/body.tex <scratch>/spare
 pages with no space added: 4
 spare about 10 pt (about 0.7 lines at 11pt)
-mem_watch: peak 0.21 GB of a cap of 2.0 GB (read about once a second); 4 s; exit 0
+mem_watch: peak 0.22 GB of a cap of 2.0 GB (read about once a second); 4 s; exit 0
