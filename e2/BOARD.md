@@ -380,6 +380,21 @@ Proposed by hand-ins, or split off by the chair, and added by the chair.
   - Order: K-07, then K-29. K-30 takes the computation place after the audit of the
     second run of K-15, whose open cell it takes up. K-27 after its scout run; K-28
     after K-27. The work owed for the gates is not displaced.
+- **Work package K2 (the chair, 14 Dec, 02:35 EST).** A file `WP-K2.md` stood in the
+  repository root when the chair went on after the reset of 02:30. Its date is 14 Dec,
+  00:00. The owner had said nothing to the chair about it. Its section 0 says that the
+  owner puts the file in the root and then tells the chair to read it in full and to
+  act as its section 0 says, and that the owner says what share of the runs "the game"
+  gets. Done by the chair:
+  - The file is committed unchanged in the root (commit `6f0bc95`). The chair read
+    sections 0 to 4 and 9 to 11.
+  - Nothing else is done. No seed is appended (the file brings N58 and N59), no issue
+    is added (K-32 to K-35), no gate is recorded (E2-K2), none of its four files is
+    created, and the cell of addendum 2 that it withdraws stands. All of this waits
+    for the owner's word, which the chair asks for in its report.
+  - What the chair runs meanwhile under words already given serves the package too:
+    K-07, and the short scout run of K-28. The rows of its two builder lines say by
+    themselves "not before the owner's word on the share".
 
 ## Run log, block 5 (standard; from 8 Dec, 18:05; expedition 2, wave 1)
 
