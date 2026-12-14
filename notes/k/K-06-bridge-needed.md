@@ -33,8 +33,8 @@ sources; its proof is **to be sourced**.
 **(R3) Padding.** For each $\varepsilon>0$: "for every $C$,
 $L(\mathrm{pad}_CA,N)\ge N^{1+\varepsilon}$ infinitely often" iff "$A$ has no
 polynomial-size formulas", $\mathrm{pad}_CA=\{x0^{|x|^C-|x|}:x\in A\}$ (M-08 Prop. P2)
-[derived, audited once]. An equivalence, not an amplification. Seed N2's form through circuit evaluation needs a completeness that no audited file
-records: **to be sourced**.
+[derived, audited once]. An equivalence, not an amplification. Seed N2's form through
+circuit evaluation needs a completeness that no audited file records: **to be sourced**.
 
 ## 2. The step from code to extension
 
@@ -47,20 +47,28 @@ the ledger (§7).
 
 ## 3. The forms of the missing lemma
 
-**3.1 Composition (row LT1).** *Problem.* For $N\ge128$, $L=\lfloor\log N\rfloor$, $m=m_2(N)=L-\lceil\log L\rceil$,
-$k=k_2(N)=\max\{j:m^j\le2^{L-1}\}$ (K-04 Lemma P2), $T_N$ reads tables of $h_1,\dots,h_k$
-on $m$ bits and $x\in\{0,1\}^{m^k}$, and outputs $(h_1\diamond\dots\diamond h_k)(x)$;
-$T_{m,k}$: the same on $n(m,k)=k2^m+m^k$ bits. $T\in\mathsf P$ [proved]; in
-logspace-uniform $\mathsf{NC}^2$ [derived, sketch]. **Model:** $D$, non-uniform, any size.
+**3.1 Composition (row LT1).** *Problem.* For $N\ge128$, $L=\lfloor\log N\rfloor$,
+$m=m_2(N)=L-\lceil\log L\rceil$, $k=k_2(N)=\max\{j:m^j\le2^{L-1}\}$ (K-04 Lemma P2), $T_N$
+reads tables of $h_1,\dots,h_k$ on $m$ bits and $x\in\{0,1\}^{m^k}$, ignores its other
+bits, and outputs $(h_1\diamond\dots\diamond h_k)(x)$; $T_{m,k}$: the same on
+$n(m,k)=k2^m+m^k$ bits. $T\in\mathsf P$ [proved]; in logspace-uniform $\mathsf{NC}^2$
+[derived, sketch]. **Model:** $D$, non-uniform, any size.
 
-*Hypothesis* $H'(t)$: there is $m_0$ such that for all $m\ge m_0$ and $k\ge1$ some $h_1,\dots,h_k$
-on $m$ bits have $D(h_1\diamond\dots\diamond h_k)\ge k\,t(m)$. *Hypothesis* $H(t)$: the same with one
-$h$ per $m$ at all levels. $H(t)$ implies $H'(t)$ (K-04 §1.5).
+*Hypothesis* $H'(t)$: there is $m_0$ such that for all $m\ge m_0$ and $k\ge1$ some
+$h_1,\dots,h_k$ on $m$ bits have $D(h_1\diamond\dots\diamond h_k)\ge k\,t(m)$. *Hypothesis*
+$H(t)$: the same with one $h$ per $m$ at all levels. $H(t)$ implies $H'(t)$ (K-04 §1.5).
 
 **Implication** (K-04 Thm 4, Prop. 5) [proved]. $H'(t)$ with $t(m)/\log m\to\infty$ gives
 $D(T_N)/\log N\to\infty$, so $T\notin\mathsf{NC}^1/\mathrm{poly}$. Exactly: $t\ge C\log m$
 gives $D(T_N)\ge C(\log N-\log\log N-2)$ for large $N$. **Ceiling:** if $t(m)\le C\log m$
 for all $m$, no $T_{m,k}$ fitting in $N$ bits gets more than $C\log N$ this way.
+
+**Per-level sufficient condition** (K-04 Lemma 7 and its variant; M-10 LT1 col. 4)
+[proved]. If for every $m\ge m_0$ some $h$ on $m$ bits has $D(h)\ge t(m)$ and
+$D(h\diamond h^{\diamond j})\ge D(h^{\diamond j})+t(m)$ for all $j\ge1$, then $H(t)$. With
+distinct functions: $D(h_k)\ge t(m)$ and $D(h_i\diamond g_{i+1})\ge D(g_{i+1})+t(m)$,
+$g_i=h_i\diamond\dots\diamond h_k$, give $H'(t)$. The same induction, with the gain asked
+for every inner $g$, is in print (KRW Thm 5.2; K-04 §11).
 
 **Oracle form.** $D_{h,w}$ allows gates for $h$ and $\neg h$ at depth charge $w$. For $H$
 (K-05 Prop. E) [proved]: $\exists t\,[t/\log m\to\infty\wedge H(t)]$ iff for some
@@ -74,31 +82,34 @@ $N\ge128$: $2\log m$ per level. (b) $(3-o(1))\log N$ on the **Ta-1 reading** (Ta
 $L(h\diamond\oplus_m)=\Theta(L(h)m^2)$ with one constant for all $h,m$). Other functions:
 $(3-o(1))\log n$, printed as formula size for Andreev's function (Håstad 1998; Tal)
 [sourced]. **Floor:** $D(h^{\diamond k})\ge k\log m$ if $h$ depends on all variables
-[derived, audited]; $D(h\diamond g)\ge D(h)$ for non-constant $g$ [proved]. **Status: open** for every $t$ with $t(m)/\log m\to\infty$; open too: a per-level gain
+[derived, audited]; $D(h\diamond g)\ge D(h)$ for non-constant $g$ [proved]. **Status:
+open** for every $t$ with $t(m)/\log m\to\infty$; open too: a per-level gain
 $\omega(\log m)$ with $k\ge3$ hard non-parity levels (M-10 §2.8). **Gap:** per level
 $2\log m$ against $\omega(\log m)$; in total $(2-o(1))\log N$ against $\omega(\log N)$.
 
 **Locality**, for $H$ only (K-05 Lemmas O1, O3, M, Cor. M) [proved]. Under P2 a tree of
 $h$-gates gives $D_{h,\lceil\log m\rceil}(h^{\diamond k})<(1+\frac1{\log m})\log N$: oracle
-gates of fan-in $\le\log N$ meet the threshold. Let $\mu\le D$ be *robust*:
-from some $n_1$ on, for $f$ on $n$ bits and each $h$ on $m\le\lfloor\log n\rfloor$ bits,
-$\mu(f)$ is at most the depth of $f$ with gates for $h$ (one function per circuit) charged
+gates of fan-in $\le\log N$ meet the threshold. Let $\mu\le D$ be *robust*: from some
+$n_1$ on, for $f$ on $n$ bits and each $h$ on $m\le\lfloor\log n\rfloor$ bits, $\mu(f)$ is
+at most the depth of $f$ with gates for $h$ (one function per circuit) charged
 $c\log\log n$ (Def. R). If $\mu$ certifies $H(t)$ (some $h$ per $m\ge m_0$ has
 $\mu(h^{\diamond k})\ge k\,t(m)$ for all $k$), then $t(m)\le c(1+\log m)$ for all
 $m\ge\max(m_0,2,\log n_1)$. Silent on $D(T_N)$. For $H'$ the tree needs gates for $k$
 functions, Def. R allows one; the witness is derived, audited (Remark 1); whether Cor. M
-extends: **not recorded**. **Robust bounds** (K-05 §4.2): none in the sheets is a depth
-bound in this model stated to survive such gates; $\log r(f)$ ($r$: relevant
-variables; $c\ge1$) and $\mu^*$ of Lemma R0 are robust, neither a method from a source.
+extends: **not recorded**. **Robust bounds** (K-05 §4.2): "None of the bounds recorded in
+the sheets is a depth lower bound in the fan-in-2 model ... that is stated to survive
+oracle gates charged $\lceil\log m\rceil$, $\log m$ or $O(\log\log n)$"; robust are $\log r(f)$ ($r$: relevant variables; $c\ge1$) and the least
+oracle depth of $f$ over all allowed gates (Lemma R0), neither a method from a source.
 
 **In print** (row LT2) [sourced]: nine sources state composition hypotheses with a
-printed step to a separation (KRW; Meir 2020; others: Annex A); all open. **Pudlák's
-example**, printed without proof (KRW p. 196) [sourced]: for $f=g=T_2^n$ (1 iff at least
-two of $n$ bits are 1), $C(KW_{f\diamond g})\le C(KW_f)+C(KW_g)-\log\log n$. Seeds N7, N8:
-corrected and made exact by K-04, K-05.
+printed step to a separation (KRW; Meir 2020; others: Annex A); M-10 §2.8 lists every
+one as open. **Pudlák's example**, printed without proof (KRW p. 196) [sourced]: for
+$f=g=T_2^n$ (1 iff at least two of $n$ bits are 1),
+$C(KW_{f\diamond g})\le C(KW_f)+C(KW_g)-\log\log n$. Seeds N7, N8: corrected and made exact by K-04, K-05.
 
-**3.2 Circuit evaluation (ledger row LO8).** Lipton, Williams 2013, Thm 1.1 [sourced]: CircEval (size $n$) has circuits of size $n^k$,
-depth $n^{1-\delta}$ for some $k,\delta>0$ iff for every $\varepsilon>0$ it has size
+**3.2 Circuit evaluation (ledger row LO8).** Lipton, Williams 2013, Thm 1.1 [sourced]:
+CircEval (a gate list and an input, size $n$) has circuits of size $n^k$, depth
+$n^{1-\delta}$ for some $k,\delta>0$ iff for every $\varepsilon>0$ it has size
 $n^{1+\varepsilon}$, depth $n^{1-\delta'}$ for some $\delta'>0$; **basis, fan-in, size
 measure not stated**; non-uniform. Cor. 3.2 (no proof printed): no circuits of size
 $n^{1.1}$, depth $n^{1-\delta}$, for every $\delta$, gives $\mathsf{NC}\ne\mathsf P$
@@ -106,37 +117,46 @@ $n^{1.1}$, depth $n^{1-\delta}$, for every $\delta$, gives $\mathsf{NC}\ne\maths
 not audited in the sheet. **Best proved:** none reported; no gap. **Local witness** (Chen
 and others, Prop. 64, "by inspection") [sourced]: for every $\delta>0$, fan-in 2, size
 $n\,\mathrm{poly}(\log n)$, at most as many oracle gates, of fan-in $n^\delta$, adaptivity
-$n^{1-\delta}$; depth not stated; no charge. Seed N12: Thm 1.1 confirmed, S-L not printed.
+$n^{1-\delta}$; depth not stated; no charge. Seed N12: Thm 1.1 confirmed; its form with
+$\varepsilon$ free (S-L) not printed.
 
-**3.3 Constant depth (row LT3).** M-08 Cor. B2 [derived, audited once]: if for every $d\ge2$,
-$s_d(f_n)\ge\exp(n^{\varepsilon_d})$ for infinitely many $n$, and $\sup_dd\varepsilon_d=\infty$,
-then $f\notin\mathsf{NC}^1/\mathrm{poly}$; $s_d$: gates of unbounded fan-in $\wedge,\vee$
-circuits of depth $\le d$, negations at the leaves. **Best proved:** parity (Håstad 1986
-Thm 1) [sourced]: here every $\varepsilon_d<1/(d-1)$, and $1/(d-1)$ fails for parity
-[derived, audited once]. In $\mathsf P$, **unrefereed** 2026 preprints (one merged into
-the other): $2^{\Omega((n\log n)^{1/(d-1)})}$ for every fixed $d\ge3$, the constant
-possibly depending on $d$: $\varepsilon_d=1/(d-1)$. **Gap:** $\sup(d-1)\varepsilon_d=\infty$
-against $\le1$. If it is $M<\infty$ and the bound holds for all $n\ge n_1$ at the depth
-used: only $(M'-o(1))\log n$, $M'<M$, in depth over all binary gates (Prop. B3); below 1,
-nothing (parity). A simulation, not an amplification. **Natural proofs** (M-10 LT3 col.
-9, as R-02 records) [sourced]: parity $\notin\mathsf{AC}^0$ and the random-restriction
-bounds are placed in the framework; the preprints and the threshold: not recorded. Seed
-N15: corrected in its exponent.
+**3.3 Constant depth (row LT3).** M-08 Cor. B2 [derived, audited once]: if for every
+$d\ge2$, $s_d(f_n)\ge\exp(n^{\varepsilon_d})$ for infinitely many $n$, and
+$\sup_dd\varepsilon_d=\infty$, then $f\notin\mathsf{NC}^1/\mathrm{poly}$; $s_d$: gates of
+unbounded fan-in $\wedge,\vee$ circuits of depth $\le d$, negations at the leaves. **Best
+proved:** parity (Håstad 1986 Thm 1) [sourced]: here every $\varepsilon_d<1/(d-1)$, and
+$1/(d-1)$ fails for parity [derived, audited once]. In $\mathsf P$, **unrefereed** 2026
+preprints (one merged into the other): $2^{\Omega((n\log n)^{1/(d-1)})}$ for every fixed
+$d\ge3$, the constant possibly depending on $d$: $\varepsilon_d=1/(d-1)$ [derived
+arithmetic, audited once]. **Gap:** $\sup(d-1)\varepsilon_d=\infty$ against $\le1$. If it
+is $M<\infty$ and the bound holds for all $n\ge n_1$ at the depth used: only
+$(M'-o(1))\log n$, $M'<M$, in depth over all binary gates (Prop. B3); below 1, nothing
+(parity). A simulation, not an amplification. **Natural proofs** (M-10 LT3 col. 9, as
+R-02 records) [sourced]: parity $\notin\mathsf{AC}^0$ and the random-restriction bounds are
+placed in the framework; the preprints and the threshold: not recorded. **Local
+witness:** not recorded; related (M-10 LT3 col. 8) [sourced]: parity is not in
+$(\mathsf{AC}^0)^{\mathcal O}[\mathrm{poly}(n)]$ if the oracle gates have
+$n/(\log n)^{\omega(1)}$ input wires in all (Chen and others, Prop. 51). Seed N15:
+corrected in its exponent.
 
-**3.4 Further forms in the ledger. Size at log depth** (rows LT5 to LT7; Allender, Koucký 2010) [sourced]: fan-in-2 AND,
-OR, NOT, size = wires, depth $O(\log n)$, non-uniform. **LT5** (Thm 4.5): size
-$\Omega(n^{1+\varepsilon})$ for the product of $n$ Boolean $2^{\sqrt{\log n}}$-dimensional
-matrices gives $\mathsf{NL}\not\subseteq\mathsf{NC}^1$, so the target [derived, audited].
-Its self-reduction (Prop. 3.10) is an oracle circuit of depth $O(1/\varepsilon)$, size
-$O(N)$ ($N=n^{1+o(1)}$ the input length), oracle fan-in $n^{\varepsilon+o(1)}$, an oracle
-gate counting depth 1 and its wires: below the threshold [derived, audited]. Caveat: it
-"does not seem to translate into a useful statement about *formula* size". **LT6, LT7** (Thms 4.6, 4.7; $n$ matrices, $n$-bit entries; $c$ a universal
-constant, estimated $<10$): size $\omega(n^{2c+4})$ at dimension $2^{\sqrt{\log n}}$
-gives $\#\mathsf L\not\subseteq\mathsf{NC}^1$; size not $O(n^{2c+3})$ at dimension 3 gives
-$\mathsf{GapNC}^1\not\subseteq\mathsf{NC}^1$ (an equivalence); each, the target [derived,
-audited]. For LT7 the source reports the conjecture $\mathsf{GapNC}^1=\mathsf{NC}^1$,
-which makes the threshold false (a step of the sheet M-07). No bound stated for LT5 to
-LT7. **Padding** (row LT4): (R3).
+**3.4 Further forms in the ledger. Size at log depth** (rows LT5 to LT7; Allender,
+Koucký 2010) [sourced]: fan-in-2 AND, OR, NOT, size = wires, depth $O(\log n)$,
+non-uniform. **LT5** (Thm 4.5): size $\Omega(n^{1+\varepsilon})$ for the product of $n$
+Boolean $2^{\sqrt{\log n}}$-dimensional matrices: the printed conclusion is
+$\mathsf{NC}^1\ne\mathsf{NL}$, which, the sheet notes, holds outright for non-uniform $\mathsf{NC}^1$; the
+contraposition gives $\mathsf{NL}\not\subseteq\mathsf{NC}^1$, and the target [derived,
+audited]. Its self-reduction (Prop. 3.10) is an oracle circuit of depth
+$O(1/\varepsilon)$, size $O(N)$ ($N=n^{1+o(1)}$ the input length), oracle fan-in
+$n^{\varepsilon+o(1)}$, an oracle gate counting depth 1 and its wires: below the
+threshold [derived, audited]. Caveat: it "does not seem to translate into a useful
+statement about *formula* size". **LT6, LT7** (Thms 4.6, 4.7; $n$ matrices, $n$-bit
+entries; $c$ a universal constant, estimated $<10$): size $\omega(n^{2c+4})$ at
+dimension $2^{\sqrt{\log n}}$ gives $\#\mathsf L\not\subseteq\mathsf{NC}^1$ (the sheet's
+reading of "separate"); size not $O(n^{2c+3})$ at dimension 3 (an equivalence) gives
+$\mathsf{GapNC}^1\not\subseteq\mathsf{NC}^1$ (the sheet's contraposition); each, the
+target [derived, audited]. For LT7 the source reports the conjecture
+$\mathsf{GapNC}^1=\mathsf{NC}^1$, which makes the threshold false (a step of the sheet
+M-07). No bound stated for LT5 to LT7. **Padding** (row LT4): (R3).
 
 ## 4. The atom
 
@@ -146,20 +166,29 @@ $$\mathrm{Atom}(t):\ \exists m_0\,\forall m\ge m_0:\ \Pr_{h,g}\big[D(h\diamond g
 bits; a uniform $h$ has $D(h)>m-1-\log(1+\log(2m+2))$ with probability $>1-2^{-2^{m-1}}$.
 Atom(0) holds [derived, audited]. **Open:** Atom$(t)$, $t\ge1$. Both levels are random
 since the existential form is trivial: $h$ hard, $g$ a hard function of $m/2$ of its
-variables give $D(h\diamond g)-D(g)\ge\frac m2-O(\log m)$ [derived, audited]. The printed
+variables give $D(h\diamond g)-D(g)\ge\frac m2-O(\log m)$; it is "the case $k=2$ of the
+step of K-04 Lemma 7" and "shows nothing for large $k$" [derived, audited]. The printed
 one-random-level hypotheses (Koroth, Meir; Gavinsky and others) each imply the
 two-random-level case for their measure (a reading in K-05). Whether Atom$(t)$ implies or
-is implied by $H(t)$ or $H'(t)$: **not argued**.
+is implied by $H(t)$ or $H'(t)$: **not argued**. My comparison: the step of Lemma 7 needs
+the gain over the inner iterate $h^{\diamond j}$ (or $g_{i+1}$), for every $j$; Atom asks
+it over an independent uniform $g$, at two levels.
 
 **What methods give.** The cubic bound takes its inner cost from parity, whose iterates
-are parity: no gain for a second hard level [derived, on the Ta-1 reading]. Two adversary measures (sumPI, ADV): at most $2\log m$ per level [derived,
-audited; one definition no sheet records]. In the sheets [sourced]: formula-size bounds
-for $f\diamond g$ with a general inner $g$ (Filmus, Meir, Tal; also outer or inner AND, OR)
-or inner majority (Gál, Tal, Trejo Nuñez); communication bounds for an outer universal
-relation or XOR over a random inner function (Wu; Chukhin and others). None has two
-random functions; K-05 derives no depth gain from any (§§6, 7). The method limit (Cor. M)
-needs $k\ge m/\log m$; at $k=2$ a gate of fan-in $m$ exceeds $\lfloor\log m^2\rfloor$ once
-$m>4$: it misses the atom (derived here). Seed N9: corrected; one sentence refuted.
+are parity: no gain for a second hard level [derived, on the Ta-1 reading]. Two adversary
+measures (sumPI, ADV): at most $2\log m$ per level [derived, audited; one definition no
+sheet records]. Composition theorems in the sheets [sourced], with K-05's readings
+(§§6, 7): Filmus, Meir, Tal (Thm 8.1, Cor. 8.3) bound $L(f\diamond g)$ for every
+non-constant $f$ and $g$, so two random levels too, and there Thm 8.1 gives "nothing"
+(K-05's reading); they also prove KRW for formula size when $f$ or $g$ is AND or OR. Tal's Lemma 7.1 and
+Gál, Tal, Trejo Nuñez need inner parity or majority; of the communication bounds Wu-4,
+Chukhin and others, Me-1 and KM-2, "None has two random functions". From the
+formula-size bounds and the multiplexer bound MS-1 K-05 "derive[s] no depth gain"; for
+the multiplexer and for the other inner $g$, not parity, with $D(g)\ge D(h)-C\log m$, it
+makes "no claim either way". The
+method limit (Cor. M) needs $k\ge m/\log m$; at $k=2$ a gate of fan-in $m$ exceeds
+$\lfloor\log m^2\rfloor$ once $m>4$: it misses the atom (derived here). Seed N9:
+corrected; one sentence refuted.
 
 ## 5. What is in print; what is ours
 
@@ -167,10 +196,12 @@ $m>4$: it misses the atom (derived here). Seed N9: corrected; one sentence refut
 Rudich (author copies of the journal texts), Meir 2020 (ECCC rev. 2), Lipton, Williams
 (V2). Statements in full: Allender, Koucký (J-a; journal page images). Sections: the rest.
 
-**Ours.** For $T_{m,k}$ with $k$ tables, $H(t)$ as a hypothesis, Prop. 5, Def. R and
-Atom$(t)$, $t\ge1$: no source found after a search under the terms of the audited
-prior-art notes (K-04-prior-art: R1, Q1 to Q15; K-05-prior-art: S1 to S10, T1 to T11;
-terms per statement and the passages set beside it: Annex A). Thm 4: the same order is
+**Ours.** No source found after a search under the terms of the audited prior-art notes
+K-04-prior-art (R1, Q) and K-05-prior-art (S, T), for: $T_{m,k}$ with $k$ tables (R1
+names 2, 3; Q1–3, Q8, Q9); $H(t)$ as a hypothesis (R1 names 1, 3, 4; Q4–6, Q10); Lemma 7's
+hypothesis, one level at the top (R1 names 1, 3; Q4–6); Prop. 5 (R1 name 4; Q10–12); a
+depth lower bound valid in the sense of Def. R, K-05's formalization (S1–5; T2–4, T8, T9;
+Q13–15); Atom$(t)$, $t\ge1$ (S7, S9; T5, T10; the K-03 sources). Thm 4: the same order is
 printed (Meir 2020 Prop. 2.9). M-08 searched only the seeds' wording, not B2, P2.
 
 **Natural proofs** (R-02 [sourced]; open at the end): a natural proof of
@@ -188,58 +219,61 @@ recorded; both are proved for the stronger $H(t)$. A version for the pairs of P2
 $h_1,\dots,h_{k_2(N)}$ on $m_2(N)$ bits with $\limsup_N D(h_1\diamond\dots\diamond h_k)/\log N=\infty$
 gives the target by K-04 Lemma 2 and the last step of the proof of Thm 4 (derived here).
 
-Tests 2, 4, 6: my reading; 1 (oracle), 3 (unique witness): recorded for no form. n.r.:
-not recorded.
+| Form | Step to the target | Natural proofs, as recorded | Locality (test 5) |
+| --- | --- | --- | --- |
+| composition | proved | "does not seem" (3 sources); search open | $H$: witness, limit proved; $H'$: witness derived, audited; limit n.r. |
+| circuit evaluation | printed $\mathsf{NC}\ne\mathsf P$; to target derived, not audited | n.r. | witness, fan-in $n^\delta$, no charge |
+| constant depth | derived, audited once | parity bounds: in the framework; threshold n.r. | n.r. (Prop. 51 related) |
+| log depth | printed $\mathsf{NC}^1\ne\mathsf{NL}$ (LT5); to target derived, audited | n.r. | LT5: oracle circuit below threshold, derived, audited; LT6, LT7 n.r. |
+| padding | derived, audited once | n.r. | n.r. |
 
-| Test | Composition | Circ. eval. | Const. depth | Log depth | Padding |
-| --- | --- | --- | --- | --- | --- |
-| implication | proved | printed | aud. once | printed | aud. once |
-| 2 natural | open | n.r. | parity: yes | n.r. | n.r. |
-| 4 cost | ceiling exact | graded | graded | graded | none |
-| 5 locality | $H$: proved | witness | n.r. | LT5 witness | n.r. |
-| 6 compose | yes | no | no | no | no |
-
-**For it:** a proved implication with all parameters and an exact ceiling; a best bound
-($2\log m$ per level) and gap in the same problem and model; an exact test case; for $H$,
-proved locality.
+n.r.: not recorded. Tests 1 (oracle), 3 (unique witness): recorded for no form. Tests 4,
+6: my reading, Annex C. **Why not the others** (§§3.2 to 3.4): circuit evaluation has no
+stated model and no bound; constant depth needs $\sup(d-1)\varepsilon_d=\infty$ against
+$\le1$; no bound is stated for LT5 to LT7; padding is an equivalence. **For it:** a proved
+implication with all parameters and an exact ceiling; a best bound and gap in the same
+problem and model; a proved per-level condition (Lemma 7); for $H$, proved locality.
 
 **Against it, as a critic would say.**
 
 (1) *The 1995 program restated.* The step from per-level gain to separation is in print
-(Meir 2020; KRW); all printed hypotheses are open; the sheets' composition theorems (§4)
-have general, majority or random inner functions, never two random ones, and give no
-depth gain here.
+(Meir 2020; KRW), and M-10 lists every printed hypothesis as open. Of the recorded
+composition theorems, Filmus, Meir, Tal cover two random levels, and their Thm 8.1 gives
+nothing there (K-05's reading); the others need inner parity, majority or the
+multiplexer, or are communication bounds of which "None has two random functions"; K-05 derives no depth gain from them and leaves some
+cases without a claim (§4).
 
-(2) *Constant factors are worthless.* By the ceiling they give $\Theta(\log N)$; the proved
-$2\log m$ is the floor's order; $\omega(\log m)$ with $k\ge3$ hard non-parity levels is
-open.
+(2) *Constant factors are worthless.* By the ceiling they give $\Theta(\log N)$. The
+$2\log m$ per level of Claim D1 [derived, audited] is the floor's order, and the recorded
+methods stop near it: two adversary measures at $2\log m$ [derived, audited]; the cubic
+bound, no gain at a second hard level [Ta-1 reading]; two random levels, a gain of 0
+[derived, audited]. A gain $\omega(\log m)$ with $k\ge3$ hard non-parity levels is open.
 
 (3) *Composition is not additive.* Two levels of $T_2^n$ cost at least $\log\log n$ less
 than the sum (Pudlák, §3.1); an upper bound pays $\lceil\log\log n\rceil+1$ once for $k$
 levels; whether one level pays it is not determined (§7).
 
 (4) *Locality.* For $H$, proved (Cor. M): robust at fan-in $\lfloor\log n\rfloor$, charge
-$c\log\log n$, a method certifies $H(t)$ only for $t(m)\le c(1+\log m)$; a proof needs
-a method that fails with such gates, and no depth bound in the sheets is stated to
-survive them. Natural proofs: open; relativization: not recorded.
+$c\log\log n$, a method certifies $H(t)$ only for $t(m)\le c(1+\log m)$; a proof needs a
+method that fails with such gates, and of the bounds the sheets record none is stated to
+survive them. A natural proof of $\mathsf P\ne\mathsf{NC}^1$ would break a generator
+Razborov, Rudich call plausible; for this route R-02's search is open. Relativization:
+not recorded.
 
 (5) *The less analysed form.* For $H'$ the oracle form is not proved and the locality limit
 is not recorded; a critic would take $H(t)$, or first extend Cor. M to $H'$.
 
-(6) *The test case may not count:* no argument here relates Atom to $H$ or $H'$; and $H'$
-asks for all $k$, the route for one $k$ per $N$.
+(6) *The test case may not count:* no argument here relates Atom to $H$, $H'$ or the step
+of Lemma 7; and $H'$ asks for all $k$, the route for one $k$ per $N$.
 
 ## 7. Since the ledger (13 Dec)
 
 **K-12** [proved]: for $T_2^n$, $n=2^b$, even monotone,
 $D((T_2^n)^{\diamond k})\le kb+6k+\lceil\log b\rceil+1$: the last term comes once for all
-levels; whether one level pays it is not determined (no sheet records $D(T_2^m)$, K-18
-row 5; lower bounds owed by K-13). Per level $b+6$ in the limit: no $H(t)$ with
-$t>\log n+6$ from this kernel (derived here). Also proved: a $KW_f$ protocol of cost $c$
-gives a formula of depth $\le c$. **K-18** [audited]: small kernels under self-composition; for a hardest kernel the
-per-level cost is not determined (row 9; the sheet's reading). **K-11** [audited; open at the end]: for the $k$-level protocol and the term paid once,
-no source found after a search under its record (Q1–9, R1–7, L1, A1–12); beside it: KRW
-p. 196; Feder and others §3 (a direct sum).
+levels; whether one level pays it is not determined (K-18 row 5: "No sheet records a
+value of $D(T_2^m)$"; lower bounds owed by K-13). Per level $b+6$ in the limit: no $H(t)$
+with $t>\log n+6$ from this kernel (derived here). Also proved: a $KW_f$ protocol of cost
+$c$ gives a formula of depth $\le c$. **K-18, K-11** [audited]: Annex A.
 
 ## Annex A. Statements, files, status (outside the four pages)
 
@@ -255,6 +289,10 @@ p. 196; Feder and others §3 (a direct sum).
 | 2 | $d(f)=C(R_f)$, KRW Thm 2.2, cited | K-02 §1.3, §6 | sourced as a citation; author copy of the journal |
 | 3.1 | $T$, $n(m,k)$, P2, $T\in\mathsf P$, Lemma 2, Thm 4, Prop. 5; $H\Rightarrow H'$ | K-04 §§1.3 to 6, §1.5 | proved; $H\Rightarrow H'$ a line of §1.5 |
 | 3.1 | $T$ in logspace-uniform $\mathsf{NC}^2$ (Lemma 1U) | K-04 §2 | derived, sketch |
+| 3.1, 4, 6 | Lemma 7 and its variant with distinct functions (the per-level sufficient condition) | K-04 §8, l. 529 to 549; M-10 LT1 col. 4, l. 212 to 214 | proved (`ledger/2026-12-09-K-04-chair-2.md`, row "Lemma 7 and its variant") |
+| 3.1 | Printed shape of Lemma 7's induction: KRW Thm 5.2 proof; BKRVV p. 64; GMWW fn. 3; Mihajlin, Smal p. 38:2 | K-04 §11 row 7, l. 687 | sourced as K-04-prior-art records it |
+| 4 | Existential two-level form "the case $k=2$ of the step of K-04 Lemma 7 ... shows nothing for large $k$" | K-05 §7, l. 884 to 892 | derived, audited |
+| 4 | Comparison of Atom with the step of Lemma 7 | here | derived here (my comparison) |
 | 3.1, 4 | Prop. E; Lemmas O1, O3, M, Cor. M, D, P, Cor. C (c), T, T$'$, T2 | K-05 §§1 to 7 | proved |
 | 3.1 | Def. R; what Cor. M does not say (2); robust bounds $\log r(f)$, $\mu^*$ | K-05 §4.1 l. 339 to 342, l. 462 to 463; §4.2 l. 504 to 512 | Def. R, Lemmas O2, R0 proved; "does not say" and the comparison of §4.2 derived, audited |
 | 3.1 | Remark 1 ($H'$ version of Prop. E, with O1$'$) | K-05 §3, l. 263 to 294 | derived, audited |
@@ -272,6 +310,9 @@ p. 196; Feder and others §3 (a direct sum).
 | 3.3 | Cor. B1, B2, Prop. B3, Remarks B4, B5; §4 items 1 to 3 | M-08 §§3, 4; M-10 LT3 cols. 5, 6 | derived, audited once, no ruling |
 | 3.3 | Håstad 1986 Thm 1; CLMZ26 Rev. 1, LZ26 v1 | M-08-prior-art §4.1; M-08 §4; M-10 LT3 col. 5 | sourced ("sections"); preprints unrefereed, merged |
 | 3.3 | Natural proofs for the constant-depth bounds | M-10 LT3 col. 9; R-02 §6 | sourced, as R-02 records; preprints not recorded |
+| 3.3 | Related to locality: Chen and others Prop. 51 (parity and oracle gates with $n/(\log n)^{\omega(1)}$ input wires in all) | M-10 LT3 col. 8, l. 376 to 382; M-06 §3 row E3$^{\mathcal O}$ | sourced |
+| 3.3 | $\varepsilon_d=1/(d-1)$ for the preprints | M-10 LT3 col. 5, l. 360 to 362; M-08 §4 item 3 | derived arithmetic, audited once |
+| 3.4 | LT5: printed conclusion $\mathsf{NC}^1\ne\mathsf{NL}$ "holds outright"; contraposition; step to $\mathsf P$. LT6: the reading of "separate"; LT7: the contraposition | M-10 LT5 col. 1, l. 443 to 449; LT6, LT7 row 1, l. 511 | the remark and the steps are the sheet M-07's; steps derived, audited |
 | 3.4 | Allender, Koucký Thms 4.5 to 4.7, Prop. 3.10, caveat J p. 14:23 | M-10 LT5 to LT7; M-07 §§2.1, 2.1a, 5; M-01 §3 | sourced; steps to $\mathsf P$ derived, audited; the oracle circuit below the threshold derived in M-10 LT5 col. 8 |
 | (annex only) | Seed N16 corrected: a superlinear-size threshold at log depth is printed (Thm 4.5) | M-10 §6.2, LT5 | derived, audited |
 | 4 | Atom$(t)$; Atom(0); "why both levels random"; the N9 verdicts | K-05 §§6, 7, l. 819 to 892 | derived, audited; the two-level display kept at derived by the K-05 ruling |
@@ -282,21 +323,40 @@ p. 196; Feder and others §3 (a direct sum).
 | 5 | Natural proofs; relativization; local witnesses not recorded | R-02 §§4 to 7; M-10 cols. 8 to 10 of LT1 to LT7, LO8 | sourced; R-02 items 6, 7 open at the end; "not recorded" = searched, not found |
 | 6 | All | here | builder's proposal |
 | 7 | Thm 27, Lemma 2.1; "only the upper half proved" | K-12 §§2, 5; `ledger/2026-12-13-K-12-chair-1.md` | proved; KW source owed by K-01 |
-| 7 | Small kernels; rows 5, 9 | K-18 rows 1, 5, 6, 8, 9 | audited; row 9's per-level cost a reading of the sheet |
-| 7 | Search record for the kernel | K-11 §§3, 4.1, 4.2 | audited; open at the end |
+| 7 | K-18 (moved from the body): small kernels under self-composition; for a hardest kernel the per-level cost is not determined; K-18 row 5: "No sheet records a value of $D(T_2^m)$", and records $D(T_2^m)=O(\log m)$, $D(T_2^m)\ge\lceil\log m\rceil$ | K-18 rows 1, 5, 6, 8, 9; row 5 l. 152 to 156 | audited; row 9's per-level cost a reading of the sheet |
+| 7 | K-11 (moved from the body): for the $k$-level protocol and the term paid once, no source found after a search under its record (Q1–9, R1–7, L1, A1–12); beside it: KRW p. 196; Feder and others §3 (a direct sum) | K-11 §§3, 4.1, 4.2 | audited; open at the end |
 
 **Search terms per statement of §5, and the passages that the prior-art notes set beside
 each** (a selection; all of them: K-04 §11, K-05 §§4.2, 6, 7, M-08 §6):
 
 | Statement | Search terms | Set beside it |
 | --- | --- | --- |
-| $T_{m,k}$ with $k$ tables (K-04) | R1 2, 3; Q1–3, Q8, Q9 | KRW Thm 5.2; Cook, Mertz L. 6.3; Edmonds and others p. 2; Mihajlin, Smal p. 38:5; Meir 2020 Def. A.1 |
-| $H(t)$ as hypothesis | R1 1, 3, 4; Q4–6, Q10 | KRW Thm 5.1; Meir 2020 App. A |
+| $T_{m,k}$ with $k$ tables (K-04) | R1 names 2, 3; Q1–3, Q8, Q9 | KRW Thm 5.2; Cook, Mertz L. 6.3; Edmonds and others p. 2; Mihajlin, Smal p. 38:5; Meir 2020 Def. A.1 |
+| $H(t)$ as hypothesis | R1 names 1, 3, 4; Q4–6, Q10 | KRW Thm 5.1; Meir 2020 App. A |
+| Lemma 7's hypothesis ($g=h^{\diamond j}$, one level at the top, additive gain $t(m)$) | R1 names 1, 3; Q4–6 | KRW Thm 5.2 proof; BKRVV p. 64; GMWW fn. 3; Mihajlin, Smal p. 38:2; Cook, Mertz L. 6.3 (at the bottom) |
 | Thm 4 | no such sentence: same order printed | Meir 2020 Prop. 2.9 |
-| Prop. 5, the ceiling | R1 4; Q10–12 | Edmonds and others p. 2 |
-| Def. R: robust depth bounds | S1–5; T2–4, T8, T9; Q13–15 | Chen and others Def. 11 |
+| Prop. 5, the ceiling | R1 name 4; Q10–12 | Edmonds and others p. 2 |
+| A depth lower bound valid in the sense of Def. R (Def. R itself is K-05's formalization, l. 529) | S1–5; T2–4, T8, T9; Q13–15 | Chen and others Def. 11 |
 | Atom$(t)$, $t\ge1$ | S7, S9; T5, T10; K-03 sources | Koroth, Meir p. 48:5 |
 | M-08 B2, P2 | not searched as stated; the seeds' wording only, under the queries quoted in M-08 §6 (rows S-D (b), S-pad) | Goldreich, Wigderson (unrefereed, versions disagree); Chen, Jin, Williams |
+
+## Annex C. Tests 4 and 6 for each form (my reading; outside the four pages)
+
+Test 4 (cost sensitivity, root charter): a result that excludes the target at every cost
+"bounds nothing". My reading per form: **ceiling exact** (composition): Prop. 5 ties a
+per-level gain $C\log m$ to at most $C\log N$, so the bound grades with the gain;
+**graded** (circuit evaluation, constant depth, log depth): the threshold is a bound at one
+cost (size $n^{1+\varepsilon}$, exponents $\varepsilon_d$, size $n^{1+\varepsilon}$ or a fixed
+polynomial), below which the step says nothing; **none** (padding): P2 quantifies over all
+$C$ and is equivalent to the separation (M-10 LT4 col. 6). Test 6 (composition, e2
+charter): **yes** for composition (the form is a statement about $\diamond$); **no** for the
+others: what sets their thresholds is a self-reduction (circuit evaluation, LT5 to LT7), a
+simulation (constant depth) or padding (M-10 col. 7 of LO8, LT3 to LT7).
+
+| Test | Composition | Circ. eval. | Const. depth | Log depth | Padding |
+| --- | --- | --- | --- | --- | --- |
+| 4 cost | ceiling exact | graded | graded | graded | none |
+| 6 compose | yes | no | no | no | no |
 
 ## Annex B. Not verified
 
