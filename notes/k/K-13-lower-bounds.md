@@ -19,7 +19,7 @@ N24 to N28 of `e2/STATE.md` are claims under test. No step uses them.
 **Cautions on Fact 2.3.** Every statement of this note that rests on Fact 2.3 carries all
 three.
 - **C1 (the lemma not proved in print).** The proof in print rests on Lemma 3.1 of that
-  paper, stated there and attributed to Krichevskii, not proved there; and on properties
+  paper (not Lemma 3.1 of this note), stated there and attributed to Krichevskii, not proved there; and on properties
   E1 to E4 of graph entropy, cited there, not proved there (K-11 §1.2, §10).
 - **C2 (the base, a reading).** The printed statement has "$\log$" with no base. Base 2 is
   my reading (section 2, Fact 2.3). I read p. 96 only. The first audit of this note
@@ -341,7 +341,7 @@ named (cautions C1, C2, C3 under the header table). The seed names no range for 
 the degenerate end $k=0$ its lower end reads $\max(\lceil\log b\rceil,0)\le a(0)=0$,
 which is false for every $b\ge2$ (true for $b=1$); so the range $k\ge1$ is needed. With
 the upper bound of K-12 (Theorem 27, proved) the two-sided statement of item 1
-holds as written, under Fact 2.3.
+holds as written for $k\ge1$, under Fact 2.3.
 
 **Item 2, lower end.** The seed: $1-\log\frac n{n-1}\le\varepsilon(n)$.
 
@@ -568,7 +568,7 @@ row names.
 
 | Seed, sub-claim | Verdict | Where |
 | --- | --- | --- |
-| N24 definitions: $a(j+k)\le a(j)+a(k)$; $\delta(T)=\lim_ka(k)/k=\inf_ka(k)/k$ exists | confirmed (used in N28.2) | Lemmas 1.3, 1.4 |
+| N24 definitions: $a(j+k)\le a(j)+a(k)$; $\delta(T)=\lim_ka(k)/k=\inf_ka(k)/k$ exists | confirmed, all $n\ge2$, $j,k\ge0$; no source (used in N28.2) | Lemmas 1.3, 1.4 |
 | N24.2 $L(T)\ge n\log n$ | sourced, not proved here: for $L$, all $n\ge2$, and so for $L_m$ ($L_m\ge L$); cautions C1 (the lemma not proved in print), C2 (base 2 a reading), C3 (the model a reading) | Fact 2.3 |
 | N24.2 $a(1)\ge\lceil\log L(T)\rceil$ | confirmed, every $n\ge2$ | Lemma 1.2 |
 | N24.2 $a(1)\ge b+\lceil\log b\rceil$ | confirmed, rests on Fact 2.3 (C1, C2, C3); $n=2^b$, $b\ge1$ | Corollary 2.4, $k=1$ |
