@@ -42,5 +42,17 @@ Part E: tiny cells, D(beta o beta) - 2 D(beta) (values typed from K-15b table 8,
  maj3 = T_2^3 (monotone)    D(beta)=3  D(sq) in [6,6]  excess in [0,0]
  T_2^4                      D(beta)=3  D(sq) in [6,6]  excess in [0,0]
  Khrapchenko beside: T_2^4 o T_2^4: L >= 36, D >= ceil(log2 36) = 6 ; T_2^3 o T_2^3: L >= 16, D >= ceil(log2 16) = 4
+Part F: lambda_1 < log2 b + 1 + log2 ln 2 < log2 b + 0.4713, 2 <= b <= 2000
+ largest lambda_1 - log2 b: 0.4708729; 1 + log2 ln 2 = 0.4712336
+Part C2: lambda_k < k+1+log2 b and lambda_k + 1 < k+2+log2 b, lambda_k - lambda_1 < k; 2<=b<=2000, 1<=k<=200
+ pairs where lambda_k + 1 >= k+1+log2 b (so the old sentence of the page was false): 397590 of 399800
+Part G: (k-1)ceil(log2 b) - 6k - 1 > 0 for some k iff b >= 65; 1 <= b <= 2000
+ checked; for ceil(log2 b) <= 6 the value k(l-6)-l-1 is negative for every k >= 1
+Part H: one level, excess over unrounded Khrapchenko, ceil(log2 b)-1+log2(n/(n-1)) < lambda_1 + 1, 2<=b<=2000
+ checked
+Part I: Delta_k = (kb+5k+1) - k log2(2(n-1)) = 4k+1+k log2(n/(n-1)) <= 5k+1; 2<=b<=2000, 1<=k<=200
+ checked (an identity; the floats confirm the bookkeeping only)
+ one level, K-14 section 8 coins: Delta = c0 + log2(1/p) - log2(2(n-1)) = 0 exactly (part B)
+Part J: for b <= 4 (at most 16 bits) the excess ceil(log2 b) - 1 <= 1: [0, 1, 1]
 ALL OK
-mem_watch: peak 0.00 GB of a cap of 8.0 GB (read about once a second); 1 s; exit 0
+mem_watch: peak 0.01 GB of a cap of 8.0 GB (read about once a second); 1 s; exit 0
