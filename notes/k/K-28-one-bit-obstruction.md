@@ -645,3 +645,133 @@ column context where some row has $g(a_i,\cdot)$ constant, $\Phi|_Z$ computes a
 restriction of $f$, which can have fewer than $L(f)$ leaves (example: $f=\wedge_2$,
 a context that makes row 1 constant 1 leaves $y_2$, one leaf, while $L(\wedge_2)=2$).
 With that hypothesis claim 3 is confirmed.
+
+## 7. Small cases (computed; script and log in `checks/`)
+
+Script `checks/K-28_small_cases.py` (pure Python; it compiles and runs
+`checks/K-28_closure4.c` with `cc` for the depth tables), log
+`checks/K-28_small_cases.log`. Run through the memory watch: peak 0.05 GB, 7 s. The
+sizes of the searches were fixed before the run and are printed in the log before
+each search.
+
+| Part | What | Cases | Result |
+| --- | --- | --- | --- |
+| A | $D$ and $D_\oplus$ of all functions of 4 variables, by full closure | 65536, two leaf sets | layers 8, 58, 742, 17806, 65440, 65536 for $D$, as in `notes/k/K-15b-tiny-bases.md`, 2.1 (audited); controls $\wedge_2$ 1, $\oplus_2$ 2, $\oplus_3$ 4, $\oplus_4$ 4, $\mathrm{maj}_3$ 3, $\wedge_4$ 2 agree with its section 3 |
+| B | N51, Props 3.1 to 3.3, Cor 3.4 (1), $m=2$, $c=2$, all $R\subseteq\{0,1\}^2$ with $\lvert R\rvert\ge2$, all $\nu,\rho$ | 14 kernels, 7072 pairs each, 276 to 348 factorizations each | identity of 3.1 (1) at $k=2$ on all inputs; $D(M_j)\ge D(\nu_j)$; $D(M_j)\ge D(\rho)$ for non-constant $\nu_j$; $B\ge D(h\diamond h)$ (exact values from A); $2B\ge3D(h)$: no violation. The least $B$ at $k=2$ equals $D(h\diamond h)$ for every kernel ($2$ for $\wedge_2$-like, $4$ for $\oplus_2$). The hypothesis "$h$ not constant" is needed: $h\equiv0$, $\nu\equiv00$, $\rho=\oplus_2$ gives $D(M)=0<D(\rho)=2$ |
+| C | N52, Lemma 2.1 | every kernel for $(m,k)=(2,2),(2,3),(3,2)$ | bijection; number of consistent labellings $=2^{m^k}$ (full count for $(2,2),(3,2)$); product count $\prod_in_j(a_i)$ and support in 414336 cells: no violation; constant kernel: support fails |
+| D | N55, Lemmas 4.2, 4.3 | $m=4,5,6$, six maps $\sigma$ (three pseudo-random, first column, sum of rows, diagonal), $2^{m-3}$ disjoint pairs each | Lemma 4.2 and $2\,\mathrm{rank}\ge\lvert U\rvert$ (Gaussian elimination, independent of the forest argument); least rank 8 to 37 against $T=2,4,8$ |
+| D | N55, exact probability at $m=4$ | six maps, all 65536 kernels | 2 to 6 kernels satisfy the identity (the two constants always do), below the bound $0.8125$ (the bound is not below 1 at $m=4$) |
+| E | N53, claim 1 | every difference pattern, $N\le7$ | exact expected cost at most $2\lceil\log N\rceil+4$; every answer correct |
+| E | N53, claim 2 | all functions on $N=2,3,4$ variables | $D_\oplus\le D\le D_\oplus+2\lceil\log N\rceil$, no violation; equality on the right for 2, 2, 10 functions |
+| E | N53, Lemma 5.4 | $s\le5$, $d\le3$ | no non-zero vector of weight at most $2d$ has syndrome 0 |
+| F | N54, Props 6.2 to 6.4 | $f,g\in\{\wedge_2,\vee_2,\oplus_2,\mathrm{maj}_3\}$, 16 pairs, optimal formulas ($L$ by a leaf-size closure) | $o_{ij}=o^f_io^g_j$; row and column sums; 236 live row contexts keep at least $L(g)$ leaves, all in the row; a column context with a dead row keeps 1 leaf $<L(\wedge_2)=2$ |
+
+These are tests beside the proofs, not steps of them. No value of the audited sheets
+K-15 and K-15b contradicts a bound of this note: the only exact values used (part A
+controls, $D(\oplus_4)=4$, $D(\wedge_4)=2$) agree with K-15b, section 3, and the bound
+$B$ of Proposition 3.1 is at least the exact $D(h\diamond h)$ in every case of part B.
+
+## 8. What is in print
+
+Taken from the scout's note `notes/k/K-28-prior-art.md` (runs 339 and 343). **That note
+is handed in and not audited**; its second half (N51, N55, N54, N52) rests on few
+queries (two or three web queries per item). Every row below is quoted from it, at the
+read depth it records; I did not open the sources. Where it records no source, the
+search record stays open.
+
+- **N53, claim 1.** The scout's note records, read on a page image (p. 21) and the
+  text layer (p. 20): Gavinsky, Meir, Weinstein, Wigderson, ECCC TR13-190 revision 11
+  (journal doi:10.1137/15M1018319), Definition 3.7 and the proof of Proposition 3.5:
+  $RC(R_f)\le2\log n+4$ for zero-error public-coin protocols, expected cost, every $f$;
+  the protocol uses rows of a random invertible matrix in place of random sets; the
+  source credits a non-tight version to Håstad and a proof to Karchmer in Raz,
+  Wigderson 1989 (doi:10.1109/SFCS.1989.63535, not opened). The ceilings are not in the
+  source. By the scout's note the passage is in the ECCC report, not found in the
+  journal text. The sentence on a guess ($\lceil\log N\rceil+1$): no source found after
+  a search under: "nondeterministic communication complexity" with
+  "Karchmer-Wigderson" and "cover"; "Karchmer-Wigderson relation covered by 2n
+  rectangles" with "log n + 1" and "guess coordinate"; "rectangle covers useless
+  formula lower bounds"; term searches "nondetermin", "cover", "guess".
+- **N53, claim 2.** No source found after a search under: "Karchmer-Wigderson game"
+  with "parity", "XOR at the leaves", "linear functions at leaves"; "formulas with
+  parity", "XOR leaves", "parities at the leaves" with "De Morgan formula lower bound";
+  "leaf gates", "leaves labelled by"; "affine" or "linear" leaves, "depth 2 log n",
+  "simulate XOR leaf". Nearest by the scout's note: Kabanets, Koroth, Lu, Myrisiotis,
+  Oliveira, arXiv 2002.08533 v1, Sect. 1 (text layer), a size analogue of the right
+  inequality.
+- **N53, claim 3.** By the scout's note: the case $d=1$ (inputs differing in exactly
+  one coordinate, universal relation, Hamming code, cost $O(\log n)$ with the constant
+  not stated) in Meir, ECCC TR17-129 revision 8, Sect. 3, pp. 4 to 5 (read in full on
+  the text layer; the scout found no DOI or arXiv identifier); for general $d$ the step
+  "Bob learns $x$" only in another setting (document exchange; Cheng, Li, arXiv
+  2007.00870 v3, Sect. 1, cited there, not proved). The exact count and the BCH form:
+  no source found after a search under: "Karchmer-Wigderson relation inputs at Hamming
+  distance at most d" with "syndrome" and "error-correcting code"; "Alice holds x Bob
+  holds y Hamming distance at most d one message syndrome BCH code d log n".
+- **N51, claims 1 to 4.** No source found after a search under: "multi-output" or
+  "several output bits" with "KRW" and "composition"; "factor through" a wider
+  alphabet, "factorization", "functional decomposition" (Ashenhurst, Curtis) with
+  "formula depth" and "iterated composition"; "intermediate values" or "intermediate
+  encoding" with "depth of composition"; "$D(f\circ g)\ge\max$" with "restriction",
+  "inner", "outer" (five web queries in all).
+- **N55, claims 1 to 3.** No source found after a search under: "self-similar",
+  "self-reducible", "downward self-reducible", "functional equation", "random Boolean
+  function", "composition with itself", "for almost all" (three web queries). The count
+  of formulas by size is a lead only (Wegener 1987; Jukna 2012), quoted by the scout
+  from the unaudited note K-27 and not reread; Lemma 4.5 above is proved here and does
+  not use it.
+- **N54.** Claim 1, rows, for the outer function $\vee_m$ only: GMWW revision 11,
+  Theorem 3.10, p. 22, as recorded in the audited sheet
+  `notes/k/K-03a-composition-table-part-1.md`, row GM-4 (a special case). Rows for a
+  general outer function, columns, claims 2 and 3: no source found after a search
+  under: "leaves per variable" or "per block" with "composition"; "formula size" with
+  "restriction" and "composition"; "subfunctions" (Nečiporuk) with "block"; "context"
+  with "subformula" and "copies of the formula".
+- **N52, claim 1.** No source found for a general kernel after a search under: "hard
+  distribution" with "composition" and "recursive majority"; "product structure" with
+  "KRW"; "conditional independence" with "composition of functions" and "subtrees";
+  "labelling" with "tree". By the scout's note a special case in another model:
+  Magniez, Nayak, Santha, Sherman, Tardos, Xiao, arXiv 1309.7565 v1, Sect. 2, pp. 4 to
+  5 (text layer): the recursive hard inputs of 3-majority.
+
+Every "no source found" above is a search record with few queries; the record is open.
+
+## 9. Verdict table
+
+| Seed, claim | Verdict | Where |
+| --- | --- | --- |
+| N51.1 | confirmed as stated (depths of $\rho$, $M$ are of partial functions on $R$, $R^m$) | Prop 3.1 |
+| N51.2 | confirmed as stated ($\rho$ partial; holds for every factorization) | Prop 3.2 |
+| N51.3 | corrected: needs $h$ not constant (counterexample otherwise); "projection" is a substitution of literals; $D(M_j)\ge D(\rho)$ only for non-constant $\nu_j$ | Prop 3.3 |
+| N51.4 | confirmed as a statement on the bound $B$ of the scheme: $B\ge D(h)+(k-1)D(M)\ge\frac{k+1}2D(h)$, saving per level at most the additivity defect of one $\nu_{j^*}\diamond\rho$; "circular" is a reading, not a theorem | Cor 3.4 |
+| N52.1 | corrected: bijection and product structure confirmed; "ranges over all of $h^{-1}(b)$" needs $h$ not constant | Lemma 2.1 |
+| N52.4 | partly confirmed: (b) in the form "gap $<k\log m+0.472$, from a union bound over the inputs of the whole game, an upper bound on any one-sided-coin saving"; (d) as a hypothesis of that bound; (c) not obtained | 2.2 |
+| N53.1 | confirmed as stated (both sentences) | Prop 5.1 |
+| N53.2 | confirmed as stated | Prop 5.2 |
+| N53.3 | confirmed, with one bit to spare: $d\lceil\log(N+1)\rceil+\lceil\log N\rceil$; shortened binary BCH code, syndrome $d\lceil\log(N+1)\rceil$ bits | Prop 5.3 |
+| N54.1 | confirmed, hypotheses named ($f$ depends on input $i$, $g$ not constant; $g$ depends on input $j$, $f$ not constant) | Prop 6.2 |
+| N54.2 | confirmed as stated | Prop 6.3 |
+| N54.3 | corrected: the column half holds for column contexts in which every row is live; "one copy" is an existence statement | Prop 6.4 |
+| N55.1 | corrected (weakened hypothesis): holds for every $m\ge3$, bound $(3/4)^{2^{m-3}}+2^{-2^{m-3}}$ | Prop 4.4 |
+| N55.2 | confirmed, with the missing step (a component with a cycle has at least two equations) | Lemmas 4.1 to 4.3 |
+| N55.3 | confirmed, with the rate $2^{1-0.0245\cdot2^m}$ for $m\ge4$ | Lemma 4.5, Prop 4.6 |
+| N55.5 | not obtained | section 4, end |
+
+## 10. What this note builds on, and what is not verified
+
+Built on: `notes/k/K-14-one-sided-coins.md`, Definition 1.1, Lemma 1.4, Lemma 2.2,
+Lemma 2.3, Proposition 2.4, Lemma 3.1, Corollary 3.2 (proved; ruling
+`ledger/2026-12-14-K-14-chair-3.md`), read in the note in full for these statements;
+K-12, Lemma 2.1 ($D(f)\le\mathrm{CC}(\mathrm{KW}_f)$), as cited by K-14, not reread
+(used only in the comment on Corollary 3.2, not in a proof of this note). The audited
+sheet K-15b, section 3, for controls only.
+
+Not verified:
+
+- The existence of $\mathbb F_{2^s}$ (Proposition 5.3): standard algebra, not
+  sourced here.
+- Whether the package's protocol K1 is a protocol with one-sided coins in the sense of
+  K-14, Definition 1.1 (section 2.2): not read; the comparison is with K-14 only.
+- Section 8 is quoted from an unaudited scout's note; no source was opened in this run.
+- The script tests $m=2$ factorizations with $c=2$ only, and N55 at $m\le6$; larger
+  cases rest on the proofs alone.
