@@ -107,3 +107,4 @@ A construction must not beat T1, T2, T4 or T7. A lemma must allow T2, T3, T5 and
 Chair's lines (the chair keeps this file; `RULES.md`, sections 8 and 9):
 
 - 14 Dec 2026: arena GA-3 is awake. Its condition is met: K-14 passed its audit (run 316) and is ruled (`ledger/2026-12-14-K-14-chair-3.md`: the ceiling of N29 is proved). GA-4 stays asleep until K-29 passes, GA-5 until K-07 passes; the sheet of K-07 is handed in and not audited.
+- 14 Dec 2026: arena GA-5 is awake. Its condition is met: the sheet of K-07 passed its audit (run 347; `notes/k/K-07-tree-evaluation.md`, sourced at the depths and in the versions it states). The definition of GA-5 is taken from the sources of that sheet. One observation of an audit on a printed proof is held (issue K-36) and is no item of the game. GA-4 stays asleep until K-29 passes.
