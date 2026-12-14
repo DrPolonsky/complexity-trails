@@ -1,0 +1,30 @@
+Part A, m=3: kernel y1 xor AND(y2..y3)
+  F has 6 leaves (2m = 6); F computes h on all 8 inputs
+  composed formula: 36 leaves (4m^2 = 36); C = L/(m*m) <= 4.0 using L(h) >= m
+  Phi = h<>h checked on all 512 inputs
+  leaves of row 1: 12 (4m = 12)
+  row-1 contexts to enumerate: 64
+  distinct kept sets: 2; sizes [6, 6]; value of A(c) per set: [[0], [1]]
+  the two kept sets are disjoint; each is half of the leaves of row 1
+Part A, m=4: kernel y1 xor AND(y2..y4)
+  F has 8 leaves (2m = 8); F computes h on all 16 inputs
+  composed formula: 64 leaves (4m^2 = 64); C = L/(m*m) <= 4.0 using L(h) >= m
+  Phi = h<>h checked on all 65536 inputs
+  leaves of row 1: 16 (4m = 16)
+  row-1 contexts to enumerate: 4096
+  distinct kept sets: 2; sizes [8, 8]; value of A(c) per set: [[0], [1]]
+  the two kept sets are disjoint; each is half of the leaves of row 1
+Part B: maj3 with F = (y1 & (y2 | y3)) | (y2 & y3), composed formula
+  composed formula: 25 leaves; Phi = maj3<>maj3 on all 512 inputs
+  row 1: 5 leaves; 32 live contexts; distinct kept sets: 1; sizes [5]; context values per set [[(0, 1), (1, 0)]]; pairwise disjoint: True
+  row 2: 10 leaves; 32 live contexts; distinct kept sets: 2; sizes [5, 5]; context values per set [[(0, 1)], [(1, 0)]]; pairwise disjoint: True
+  row 3: 10 leaves; 32 live contexts; distinct kept sets: 2; sizes [5, 5]; context values per set [[(0, 1)], [(1, 0)]]; pairwise disjoint: True
+Part C: N36, claim 5 (fixed points) and claim 4 (positions)
+  b=2: 16 functions, 16 matrices each
+    fixed points: 4; constants and projections: 4; equal sets: True
+  b=3: 256 functions, 512 matrices each
+    fixed points: 5; constants and projections: 5; equal sets: True
+  b=2: positions c(n-1)/(b-1) confirmed for n = [4, 16, 256]
+  b=3: positions c(n-1)/(b-1) confirmed for n = [9, 81, 6561]
+done
+mem_watch: peak 0.01 GB of a cap of 2.0 GB (read about once a second); 1 s; exit 0
