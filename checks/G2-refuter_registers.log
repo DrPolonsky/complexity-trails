@@ -1,0 +1,22 @@
+Part A: item R2-1, the program N_k(h), m+3 registers over F_{2^r}, r = ceil(log2(m+2))
+  cases (m, kernel, k): 296; runs at most 5152
+  m=2, k=1: registers 5, field F_(2^2), largest length 174, bound 4096, 2^7 <= length < 2^8
+  m=2, k=2: registers 5, field F_(2^2), largest length 2250, bound 81920, 2^11 <= length < 2^12
+  m=2, k=3: registers 5, field F_(2^2), largest length 19626, bound 1638400, 2^14 <= length < 2^15
+  m=3, k=1: registers 6, field F_(2^3), largest length 1778, bound 27648, 2^10 <= length < 2^11
+  m=3, k=2: registers 6, field F_(2^3), largest length 58352, bound 1161216, 2^15 <= length < 2^16
+  clean computation confirmed in all 5152 runs
+Part B: item R2-2 (a), three registers over F_2 from a De Morgan formula
+  x0: depth 0, length 4, bound 8*4^D = 8; clean on all 16 (input, tau) pairs
+  and2: depth 1, length 10, bound 8*4^D = 32; clean on all 32 (input, tau) pairs
+  or2: depth 1, length 20, bound 8*4^D = 32; clean on all 32 (input, tau) pairs
+  xor2: depth 2, length 60, bound 8*4^D = 128; clean on all 32 (input, tau) pairs
+  xor4: depth 4, length 1180, bound 8*4^D = 2048; clean on all 128 (input, tau) pairs
+  maj3: depth 3, length 108, bound 8*4^D = 512; clean on all 64 (input, tau) pairs
+  maj3<>maj3: depth 6, length 3020, bound 8*4^D = 32768; clean on all 4096 (input, tau) pairs
+Part C: item R2-2 (b), program -> formula by composing state maps
+  xor2: length 60, ceil(log t) = 6, B = sr = 3, depth bound ceil(log t)*(B+ceil(log(B+1))) = 30 >= D(f) (formula depth used: 2); composition from state 0 returns f on all inputs: True
+  maj3: length 108, ceil(log t) = 7, B = sr = 3, depth bound ceil(log t)*(B+ceil(log(B+1))) = 35 >= D(f) (formula depth used: 3); composition from state 0 returns f on all inputs: True
+  xor4: length 1180, ceil(log t) = 11, B = sr = 3, depth bound ceil(log t)*(B+ceil(log(B+1))) = 55 >= D(f) (formula depth used: 4); composition from state 0 returns f on all inputs: True
+done
+mem_watch: peak 0.01 GB of a cap of 2.0 GB (read about once a second); 1 s; exit 0

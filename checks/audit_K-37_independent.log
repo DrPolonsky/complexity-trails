@@ -1,0 +1,56 @@
+Audit of K-37: independent checks
+python 3.15.2
+
+Part A: Lemma T0 and Lemma U
+  named: m=2, k=2: sigma on 3 bits, all 16 inputs; gates on a path from a constant leaf at a node of length |v|: {0: 1, 1: 2}
+  named: m=2, k=2: sigma on 3 bits, all 16 inputs; gates on a path from a constant leaf at a node of length |v|: {0: 1, 1: 2}
+  named: m=2, k=3: sigma on 4 bits, all 256 inputs; gates on a path from a constant leaf at a node of length |v|: {0: 1, 1: 2, 2: 3}
+  named: m=2, k=4: sigma on 4 bits, all 65536 inputs; gates on a path from a constant leaf at a node of length |v|: {0: 1, 1: 2, 2: 3, 3: 4}
+  named: m=3, k=2: sigma on 4 bits, all 512 inputs; gates on a path from a constant leaf at a node of length |v|: {0: 1, 1: 2}
+  named: m=3, k=2: sigma on 4 bits, all 512 inputs; gates on a path from a constant leaf at a node of length |v|: {0: 1, 1: 2}
+  m=1, k=1: all 4 tuples, all 2 inputs (Lemma U is stated for m>=1)
+  m=1, k=2: all 16 tuples, all 2 inputs (Lemma U is stated for m>=1)
+  m=1, k=3: all 64 tuples, all 2 inputs (Lemma U is stated for m>=1)
+  m=1, k=4: all 256 tuples, all 2 inputs (Lemma U is stated for m>=1)
+  m=2, k=1: all 16 tuples, all 4 inputs
+  m=2, k=2: all 256 tuples, all 16 inputs
+  m=2, k=3: all 4096 tuples, all 256 inputs
+  m=3, k=2: all 65536 pairs, all 512 inputs
+  m=2, k=4 (b=2): 40 random 4-tuples, all 65536 inputs
+  m=2, k=5 (b=3, unused codes): 30 random tuples, 200 random inputs
+  m=2, k=6 (b=3, unused codes): 30 random tuples, 200 random inputs
+  m=3, k=3: 100 random triples, 1000 random inputs
+  m=3, k=3: (MAJ3, XOR3, AND3), 1000 random inputs
+  Note, l. 230 to 231, says a path from a constant leaf at node v meets k-|v| gates;
+  counted above: |v|+1 (both are <= k).
+
+Part B: K-05's tree shape, gates for one function g on 2 bits, m=2, k=2
+  functions computed: 136; pairs whose h1<>h2 is computed: 136 of 256; not computed: 120
+  AND<>XOR computed: False
+  distinct functions h1<>h2 over the 256 pairs: 100
+
+Part C: Corollary M' (b) against K-05's Corollary M (b), 2 <= m <= 3000
+  m=2: k*=4, least k in K'(m)=4, least k in K(m)=2; W'(m)/c=2.0000, W(m)/c=1.0000, note's bound log(2m+log m)=2.3219, K-05's 1+log m=2.0000
+  m=3: k*=4, least k in K'(m)=4, least k in K(m)=2; W'(m)/c=2.6644, W(m)/c=1.6644, note's bound log(2m+log m)=2.9231, K-05's 1+log m=2.5850
+  m=4: k*=4, least k in K'(m)=3, least k in K(m)=2; W'(m)/c=2.5850, W(m)/c=2.0000, note's bound log(2m+log m)=3.3219, K-05's 1+log m=3.0000
+  m=8: k*=6, least k in K'(m)=4, least k in K(m)=3; W'(m)/c=3.5850, W(m)/c=3.1699, note's bound log(2m+log m)=4.2479, K-05's 1+log m=4.0000
+  m=16: k*=8, least k in K'(m)=5, least k in K(m)=4; W'(m)/c=4.3219, W(m)/c=4.0000, note's bound log(2m+log m)=5.1699, K-05's 1+log m=5.0000
+  m=100: k*=31, least k in K'(m)=16, least k in K(m)=16; W'(m)/c=6.7320, W(m)/c=6.7320, note's bound log(2m+log m)=7.6910, K-05's 1+log m=7.6439
+  m=1000: k*=201, least k in K'(m)=102, least k in K(m)=101; W'(m)/c=9.9894, W(m)/c=9.9752, note's bound log(2m+log m)=10.9730, K-05's 1+log m=10.9658
+  m=3000: k*=520, least k in K'(m)=261, least k in K(m)=260; W'(m)/c=11.5578, W(m)/c=11.5523, note's bound log(2m+log m)=12.5535, K-05's 1+log m=12.5507
+  largest log(2m+log m)-(1+log m): 0.3382 at m=3
+  largest W'(m)/c - W(m)/c (exact infima, N8's case, n_1 <= 4): 1.0000 at m=2
+
+Part D: P2, K-05's set of N
+  values of N: 1049590
+  gate of fan-in m fits (2^m <= m^k): 1033146
+  sigma fits (2^(m+ceil log k) <= m^k): 229813
+  first N where sigma does not fit: N=256 (L=8, m=5, k=3; gate of fan-in m fits: True)
+  L where sigma does not fit: 287 values of L in 7..400; first ones [8, 9, 10, 11, 12, 13, 14, 18, 19, 20]
+  slack floor(k log m)-m <= ceil(log L)-1 for every L in 7..400: True
+  share of N (sigma fits): 0.2190; of L in 21..400 where sigma fits: 103 of 380
+
+failures: 0
+done in 13.4 s
+mem_watch: peak 0.01 GB of a cap of 4.0 GB (read about once a second); 14 s; exit 0
+(run: python3 tools/mem_watch.py run --gb 4 --minutes 10 -- python3 checks/audit_K-37_independent.py, 14 Dec 2026, run 378)

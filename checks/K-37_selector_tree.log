@@ -1,0 +1,34 @@
+K-37 sanity checks
+python 3.15.2
+
+Part A: Lemma T0 and Lemma U
+  m=2, k=1: all 16 tuples, all 4 inputs each; sigma fan-in m+b=2; gates=1, k oracle gates on every variable path, at most k on any path: OK
+  m=2, k=2: all 256 tuples, all 16 inputs each; sigma fan-in m+b=3; gates=3, k oracle gates on every variable path, at most k on any path: OK
+  m=2, k=3: all 4096 tuples, all 256 inputs each; sigma fan-in m+b=4; gates=7, k oracle gates on every variable path, at most k on any path: OK
+  m=3, k=2: 3000 random pairs, all 512 inputs each: OK
+  m=3, k=3: 200 random triples, 2000 random inputs each: OK
+  m=2, k=5 (b=3): 50 random 5-tuples, 300 random inputs each: OK
+
+Part B: the tree of K-05's shape with gates for one function g (m=2, k=2)
+  functions computed by such trees: 136
+  pairs (h1,h2) on 2 bits whose h1<>h2 is computed by such a tree: 136 of 256
+  AND<>XOR computed by such a tree: False
+
+Part C: Corollary M' (b), 2 <= m <= 3000
+  all integer assertions hold
+  largest log(2m+log m) - (1+log m) over the range: 0.3382 at m=3 (floating point, reported only)
+
+Part D: P2, the gate of K-05 (fan-in m) against sigma (fan-in m+ceil log k)
+  values of N: 1049590
+  2^m <= m^k (K-05's condition; K-05's log: 1033146): 1033146
+  2^(m+ceil log k) <= m^k (Lemma M' fits): 229813
+  values of L = floor(log N) where sigma does not fit: [8, 9, 10, 11, 12, 13, 14, 18, 19, 20, 23, 24, 25, 26, 27, 28, 30, 31, 32, 33, 34, 35, 39, 40, 41, 42, 46, 47, 48, 49, 50, 52, 53, 54, 55, 56, 57, 58, 60, 61, 62, 63, 64, 65, 69, 70, 71, 72, 73, 77, 78, 79, 80, 81, 85, 86, 87, 88, 89, 90, 93, 94, 95, 96, 97, 98, 102, 103, 104, 105, 106, 107, 110, 111, 112, 113, 114, 115, 116, 118, 119, 120, 121, 122, 123, 124, 127, 128, 129, 130, 131, 132, 133, 137, 138, 139, 140, 141, 142, 145, 146, 147, 148, 149, 150, 151, 154, 155, 156, 157, 158, 159, 160, 164, 165, 166, 167, 168, 169, 173, 174, 175, 176, 177, 178, 179, 182, 183, 184, 185, 186, 187, 188, 191, 192, 193, 194, 195, 196, 197, 201, 202, 203, 204, 205, 206, 207, 210, 211, 212, 213, 214, 215, 216, 220, 221, 222, 223, 224, 225, 226, 229, 230, 231, 232, 233, 234, 235, 239, 240, 241, 242, 243, 244, 245, 249, 250, 251, 252, 253, 254, 255, 259, 260, 261, 262, 263, 264, 268, 269, 270, 271, 272, 273, 274, 278, 279, 280, 281, 282, 283, 284, 288, 289, 290, 291, 292, 293, 294, 298, 299, 300, 301, 302, 303, 304, 308, 309, 310, 311, 312, 313, 314, 318, 319, 320, 321, 322, 323, 324, 328, 329, 330, 331, 332, 333, 334, 338, 339, 340, 341, 342, 343, 344, 345, 348, 349, 350, 351, 352, 353, 354, 355, 358, 359, 360, 361, 362, 363, 364, 365, 368, 369, 370, 371, 372, 373, 374, 375, 379, 380, 381, 382, 383, 384, 385, 386, 389, 390, 391, 392, 393, 394, 395, 396, 399, 400]
+    e.g. N=256: L=8, m=5, k=3, K-05's gate fits: True
+    e.g. N=257: L=8, m=5, k=3, K-05's gate fits: True
+    e.g. N=258: L=8, m=5, k=3, K-05's gate fits: True
+    e.g. N=259: L=8, m=5, k=3, K-05's gate fits: True
+    e.g. N=260: L=8, m=5, k=3, K-05's gate fits: True
+    e.g. N=261: L=8, m=5, k=3, K-05's gate fits: True
+
+all checks done in 10.3 s
+mem_watch: peak 0.01 GB of a cap of 8.0 GB (read about once a second); 11 s; exit 0
