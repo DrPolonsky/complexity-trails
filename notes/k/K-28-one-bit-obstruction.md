@@ -216,7 +216,7 @@ constant, $k\ge1$, $f=h^{\diamond k}$, $R=\mathrm{KW}_f$; note $|X|,|Y|\le2^{m^k
    occurs for $h=\vee_m$.
 4. *The minimum $D^1$:* $\mathrm{CC}(R)-D^1(R)\le\log\ln\max(|X|,|Y|)+1$. This is row
    Q10, which the ruling lists as **derived**; so this case is derived at most. The same
-   bound follows from rows Q5, Q7 and Q8, each proved: for each side, Q7 (or Q5 when that
+   bound follows from row Q5 (proved), row Q7 (proved) and row Q8 (proved): for each side, Q7 (or Q5 when that
    side has one input, as $\log\ln2+1>0$) bounds $\mathrm{CC}(R)$ by that side's $D^1$
    plus at most $\log\ln\max(|X|,|Y|)+1$, and $\ln$ is increasing. Here
    $\max(|X|,|Y|)\ge2$ as soon as $m^k\ge2$, and for $m^k=1$ the game is that of a
@@ -235,8 +235,9 @@ $k\log m+0.472$, that is below $\log m+0.472/k$ per level; when the vouching sid
 least two inputs, its gap is below $\log\ln(\text{its number of inputs})+1$, and this
 comes from covering that side's inputs in the whole game (a greedy cover; a union bound
 gives the same count), not "the inputs of a node"; when it has one input, the gap is at
-most $0$.** This form rests on rows Q3, Q5, Q6, Q7, Q8 and Q13, each proved in the
-ruling. The remark that a union bound gives the same count is row Q4, not listed in the
+most $0$.** This form rests on row Q3 (proved), row Q5 (proved), row Q6 (proved), row
+Q7 (proved), row Q8 (proved) and row Q13 (proved), each status as the table gives it.
+The remark that a union bound gives the same count is row Q4, not listed in the
 ruling, and nothing here rests on it. Case 4 (row Q10, derived) is not part of this
 form. The phrase "per level" is arithmetic: $\log\ln|X|<\log(m^k\ln2)$ because the
 input has $m^k$ bits. It is an upper bound on what any one-sided-coin protocol saves. It
@@ -256,8 +257,9 @@ one-sided coins is K-14's section 4 (its reading of N27; the ruling lists that r
 as derived, "What keeps a weaker status", item 2), which I did not reread; I do not use
 it.
 
-Sentence (c) is **not given**. Rows Q7, Q8 and Q13 (each proved) bound
-$\mathrm{CC}-D^1_A$, $\mathrm{CC}-D^1_B$ and the gap of each protocol from above. They give no lower bound on $D^1(\mathrm{KW}_{h^{\diamond k}})$, so nothing about
+Sentence (c) is **not given**. Row Q7 (proved), row Q8 (proved) and row Q13 (proved)
+bound $\mathrm{CC}-D^1_A$, $\mathrm{CC}-D^1_B$ and the gap of each protocol from above.
+They give no lower bound on $D^1(\mathrm{KW}_{h^{\diamond k}})$, so nothing about
 "information which coin is good" being paid at every node (K-14 says so itself: row Q15,
 not listed in the ruling). The inference "by
 claim 1 that is new at every node" passes from Lemma 2.1 of this note (a statement about
