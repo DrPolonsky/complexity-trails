@@ -1,0 +1,592 @@
+m=2 n=2: 13 orbits, 196 pairs; running 196 pairs x 2 modes
+table: 4194304 entries of 24 bytes = 100.7 MB
+RES 2 2 1 1 0 2 entries 139 lb 2
+RES 2 2 1 1 1 2 entries 107 lb 2
+RES 2 2 1 2 0 2 entries 144 lb 2
+RES 2 2 1 2 1 2 entries 106 lb 2
+RES 2 2 1 4 0 2 entries 144 lb 2
+RES 2 2 1 4 1 2 entries 106 lb 2
+RES 2 2 1 8 0 2 entries 151 lb 2
+RES 2 2 1 8 1 2 entries 113 lb 2
+RES 2 2 7 7 0 2 entries 34 lb 2
+RES 2 2 7 7 1 2 entries 31 lb 2
+RES 2 2 7 11 0 2 entries 36 lb 2
+RES 2 2 7 11 1 2 entries 33 lb 2
+RES 2 2 7 13 0 2 entries 36 lb 2
+RES 2 2 7 13 1 2 entries 33 lb 2
+RES 2 2 7 14 0 2 entries 39 lb 2
+RES 2 2 7 14 1 2 entries 36 lb 2
+RES 2 2 8 7 0 2 entries 161 lb 2
+RES 2 2 8 7 1 2 entries 123 lb 2
+RES 2 2 8 11 0 2 entries 153 lb 2
+RES 2 2 8 11 1 2 entries 115 lb 2
+RES 2 2 8 13 0 2 entries 153 lb 2
+RES 2 2 8 13 1 2 entries 115 lb 2
+RES 2 2 8 14 0 2 entries 138 lb 2
+RES 2 2 8 14 1 2 entries 106 lb 2
+RES 2 2 14 1 0 2 entries 41 lb 2
+RES 2 2 14 1 1 2 entries 38 lb 2
+RES 2 2 14 2 0 2 entries 35 lb 2
+RES 2 2 14 2 1 2 entries 32 lb 2
+RES 2 2 14 4 0 2 entries 35 lb 2
+RES 2 2 14 4 1 2 entries 32 lb 2
+RES 2 2 14 8 0 2 entries 33 lb 2
+RES 2 2 14 8 1 2 entries 30 lb 2
+RES 2 2 1 3 0 1 entries 5 lb 1
+RES 2 2 1 3 1 1 entries 5 lb 1
+RES 2 2 1 5 0 1 entries 5 lb 1
+RES 2 2 1 5 1 1 entries 5 lb 1
+RES 2 2 1 10 0 1 entries 5 lb 1
+RES 2 2 1 10 1 1 entries 5 lb 1
+RES 2 2 1 12 0 1 entries 5 lb 1
+RES 2 2 1 12 1 1 entries 5 lb 1
+RES 2 2 7 3 0 1 entries 3 lb 1
+RES 2 2 7 3 1 1 entries 3 lb 1
+RES 2 2 7 5 0 1 entries 3 lb 1
+RES 2 2 7 5 1 1 entries 3 lb 1
+RES 2 2 7 10 0 1 entries 3 lb 1
+RES 2 2 7 10 1 1 entries 3 lb 1
+RES 2 2 7 12 0 1 entries 3 lb 1
+RES 2 2 7 12 1 1 entries 3 lb 1
+RES 2 2 8 3 0 1 entries 5 lb 1
+RES 2 2 8 3 1 1 entries 5 lb 1
+RES 2 2 8 5 0 1 entries 5 lb 1
+RES 2 2 8 5 1 1 entries 5 lb 1
+RES 2 2 8 10 0 1 entries 5 lb 1
+RES 2 2 8 10 1 1 entries 5 lb 1
+RES 2 2 8 12 0 1 entries 5 lb 1
+RES 2 2 8 12 1 1 entries 5 lb 1
+RES 2 2 14 3 0 1 entries 3 lb 1
+RES 2 2 14 3 1 1 entries 3 lb 1
+RES 2 2 14 5 0 1 entries 3 lb 1
+RES 2 2 14 5 1 1 entries 3 lb 1
+RES 2 2 14 10 0 1 entries 3 lb 1
+RES 2 2 14 10 1 1 entries 3 lb 1
+RES 2 2 14 12 0 1 entries 3 lb 1
+RES 2 2 14 12 1 1 entries 3 lb 1
+RES 2 2 1 6 0 3 entries 256 lb 3
+RES 2 2 1 6 1 3 entries 177 lb 3
+RES 2 2 1 9 0 3 entries 370 lb 3
+RES 2 2 1 9 1 3 entries 251 lb 3
+RES 2 2 7 6 0 3 entries 153 lb 3
+RES 2 2 7 6 1 3 entries 140 lb 3
+RES 2 2 7 9 0 3 entries 126 lb 3
+RES 2 2 7 9 1 3 entries 114 lb 3
+RES 2 2 8 6 0 3 entries 357 lb 3
+RES 2 2 8 6 1 3 entries 239 lb 3
+RES 2 2 8 9 0 3 entries 276 lb 3
+RES 2 2 8 9 1 3 entries 197 lb 3
+RES 2 2 14 6 0 3 entries 122 lb 3
+RES 2 2 14 6 1 3 entries 110 lb 3
+RES 2 2 14 9 0 3 entries 169 lb 3
+RES 2 2 14 9 1 3 entries 155 lb 3
+RES 2 2 1 7 0 2 entries 27 lb 2
+RES 2 2 1 7 1 2 entries 27 lb 2
+RES 2 2 1 11 0 2 entries 26 lb 2
+RES 2 2 1 11 1 2 entries 26 lb 2
+RES 2 2 1 13 0 2 entries 26 lb 2
+RES 2 2 1 13 1 2 entries 26 lb 2
+RES 2 2 1 14 0 2 entries 21 lb 2
+RES 2 2 1 14 1 2 entries 21 lb 2
+RES 2 2 7 1 0 2 entries 22 lb 2
+RES 2 2 7 1 1 2 entries 22 lb 2
+RES 2 2 7 2 0 2 entries 25 lb 2
+RES 2 2 7 2 1 2 entries 25 lb 2
+RES 2 2 7 4 0 2 entries 25 lb 2
+RES 2 2 7 4 1 2 entries 25 lb 2
+RES 2 2 7 8 0 2 entries 26 lb 2
+RES 2 2 7 8 1 2 entries 26 lb 2
+RES 2 2 8 1 0 2 entries 22 lb 2
+RES 2 2 8 1 1 2 entries 22 lb 2
+RES 2 2 8 2 0 2 entries 25 lb 2
+RES 2 2 8 2 1 2 entries 25 lb 2
+RES 2 2 8 4 0 2 entries 25 lb 2
+RES 2 2 8 4 1 2 entries 25 lb 2
+RES 2 2 8 8 0 2 entries 26 lb 2
+RES 2 2 8 8 1 2 entries 26 lb 2
+RES 2 2 14 7 0 2 entries 27 lb 2
+RES 2 2 14 7 1 2 entries 27 lb 2
+RES 2 2 14 11 0 2 entries 26 lb 2
+RES 2 2 14 11 1 2 entries 26 lb 2
+RES 2 2 14 13 0 2 entries 26 lb 2
+RES 2 2 14 13 1 2 entries 26 lb 2
+RES 2 2 14 14 0 2 entries 21 lb 2
+RES 2 2 14 14 1 2 entries 21 lb 2
+RES 2 2 2 1 0 2 entries 89 lb 2
+RES 2 2 2 1 1 2 entries 73 lb 2
+RES 2 2 2 2 0 2 entries 88 lb 2
+RES 2 2 2 2 1 2 entries 69 lb 2
+RES 2 2 2 4 0 2 entries 88 lb 2
+RES 2 2 2 4 1 2 entries 69 lb 2
+RES 2 2 2 7 0 2 entries 98 lb 2
+RES 2 2 2 7 1 2 entries 79 lb 2
+RES 2 2 2 8 0 2 entries 92 lb 2
+RES 2 2 2 8 1 2 entries 73 lb 2
+RES 2 2 2 11 0 2 entries 93 lb 2
+RES 2 2 2 11 1 2 entries 74 lb 2
+RES 2 2 2 13 0 2 entries 93 lb 2
+RES 2 2 2 13 1 2 entries 74 lb 2
+RES 2 2 2 14 0 2 entries 90 lb 2
+RES 2 2 2 14 1 2 entries 71 lb 2
+RES 2 2 4 1 0 2 entries 96 lb 2
+RES 2 2 4 1 1 2 entries 80 lb 2
+RES 2 2 4 2 0 2 entries 91 lb 2
+RES 2 2 4 2 1 2 entries 72 lb 2
+RES 2 2 4 4 0 2 entries 91 lb 2
+RES 2 2 4 4 1 2 entries 72 lb 2
+RES 2 2 4 7 0 2 entries 98 lb 2
+RES 2 2 4 7 1 2 entries 79 lb 2
+RES 2 2 4 8 0 2 entries 95 lb 2
+RES 2 2 4 8 1 2 entries 76 lb 2
+RES 2 2 4 11 0 2 entries 93 lb 2
+RES 2 2 4 11 1 2 entries 74 lb 2
+RES 2 2 4 13 0 2 entries 93 lb 2
+RES 2 2 4 13 1 2 entries 74 lb 2
+RES 2 2 4 14 0 2 entries 87 lb 2
+RES 2 2 4 14 1 2 entries 71 lb 2
+RES 2 2 11 1 0 2 entries 47 lb 2
+RES 2 2 11 1 1 2 entries 47 lb 2
+RES 2 2 11 2 0 2 entries 43 lb 2
+RES 2 2 11 2 1 2 entries 43 lb 2
+RES 2 2 11 4 0 2 entries 43 lb 2
+RES 2 2 11 4 1 2 entries 43 lb 2
+RES 2 2 11 7 0 2 entries 52 lb 2
+RES 2 2 11 7 1 2 entries 52 lb 2
+RES 2 2 11 8 0 2 entries 44 lb 2
+RES 2 2 11 8 1 2 entries 44 lb 2
+RES 2 2 11 11 0 2 entries 50 lb 2
+RES 2 2 11 11 1 2 entries 50 lb 2
+RES 2 2 11 13 0 2 entries 50 lb 2
+RES 2 2 11 13 1 2 entries 50 lb 2
+RES 2 2 11 14 0 2 entries 45 lb 2
+RES 2 2 11 14 1 2 entries 45 lb 2
+RES 2 2 13 1 0 2 entries 40 lb 2
+RES 2 2 13 1 1 2 entries 40 lb 2
+RES 2 2 13 2 0 2 entries 40 lb 2
+RES 2 2 13 2 1 2 entries 40 lb 2
+RES 2 2 13 4 0 2 entries 40 lb 2
+RES 2 2 13 4 1 2 entries 40 lb 2
+RES 2 2 13 7 0 2 entries 52 lb 2
+RES 2 2 13 7 1 2 entries 52 lb 2
+RES 2 2 13 8 0 2 entries 41 lb 2
+RES 2 2 13 8 1 2 entries 41 lb 2
+RES 2 2 13 11 0 2 entries 50 lb 2
+RES 2 2 13 11 1 2 entries 50 lb 2
+RES 2 2 13 13 0 2 entries 50 lb 2
+RES 2 2 13 13 1 2 entries 50 lb 2
+RES 2 2 13 14 0 2 entries 48 lb 2
+RES 2 2 13 14 1 2 entries 48 lb 2
+RES 2 2 2 3 0 1 entries 6 lb 1
+RES 2 2 2 3 1 1 entries 6 lb 1
+RES 2 2 2 5 0 1 entries 6 lb 1
+RES 2 2 2 5 1 1 entries 6 lb 1
+RES 2 2 2 10 0 1 entries 6 lb 1
+RES 2 2 2 10 1 1 entries 6 lb 1
+RES 2 2 2 12 0 1 entries 6 lb 1
+RES 2 2 2 12 1 1 entries 6 lb 1
+RES 2 2 4 3 0 1 entries 6 lb 1
+RES 2 2 4 3 1 1 entries 6 lb 1
+RES 2 2 4 5 0 1 entries 6 lb 1
+RES 2 2 4 5 1 1 entries 6 lb 1
+RES 2 2 4 10 0 1 entries 6 lb 1
+RES 2 2 4 10 1 1 entries 6 lb 1
+RES 2 2 4 12 0 1 entries 6 lb 1
+RES 2 2 4 12 1 1 entries 6 lb 1
+RES 2 2 11 3 0 1 entries 4 lb 1
+RES 2 2 11 3 1 1 entries 4 lb 1
+RES 2 2 11 5 0 1 entries 4 lb 1
+RES 2 2 11 5 1 1 entries 4 lb 1
+RES 2 2 11 10 0 1 entries 4 lb 1
+RES 2 2 11 10 1 1 entries 4 lb 1
+RES 2 2 11 12 0 1 entries 4 lb 1
+RES 2 2 11 12 1 1 entries 4 lb 1
+RES 2 2 13 3 0 1 entries 4 lb 1
+RES 2 2 13 3 1 1 entries 4 lb 1
+RES 2 2 13 5 0 1 entries 4 lb 1
+RES 2 2 13 5 1 1 entries 4 lb 1
+RES 2 2 13 10 0 1 entries 4 lb 1
+RES 2 2 13 10 1 1 entries 4 lb 1
+RES 2 2 13 12 0 1 entries 4 lb 1
+RES 2 2 13 12 1 1 entries 4 lb 1
+RES 2 2 2 6 0 3 entries 330 lb 3
+RES 2 2 2 6 1 3 entries 232 lb 3
+RES 2 2 2 9 0 3 entries 355 lb 3
+RES 2 2 2 9 1 3 entries 256 lb 3
+RES 2 2 4 6 0 3 entries 335 lb 3
+RES 2 2 4 6 1 3 entries 238 lb 3
+RES 2 2 4 9 0 3 entries 362 lb 3
+RES 2 2 4 9 1 3 entries 264 lb 3
+RES 2 2 11 6 0 3 entries 199 lb 3
+RES 2 2 11 6 1 3 entries 177 lb 3
+RES 2 2 11 9 0 3 entries 231 lb 3
+RES 2 2 11 9 1 3 entries 207 lb 3
+RES 2 2 13 6 0 3 entries 192 lb 3
+RES 2 2 13 6 1 3 entries 170 lb 3
+RES 2 2 13 9 0 3 entries 211 lb 3
+RES 2 2 13 9 1 3 entries 190 lb 3
+RES 2 2 3 1 0 1 entries 11 lb 1
+RES 2 2 3 1 1 1 entries 11 lb 1
+RES 2 2 3 2 0 1 entries 11 lb 1
+RES 2 2 3 2 1 1 entries 11 lb 1
+RES 2 2 3 4 0 1 entries 11 lb 1
+RES 2 2 3 4 1 1 entries 11 lb 1
+RES 2 2 3 7 0 1 entries 19 lb 1
+RES 2 2 3 7 1 1 entries 19 lb 1
+RES 2 2 3 8 0 1 entries 10 lb 1
+RES 2 2 3 8 1 1 entries 10 lb 1
+RES 2 2 3 11 0 1 entries 20 lb 1
+RES 2 2 3 11 1 1 entries 20 lb 1
+RES 2 2 3 13 0 1 entries 20 lb 1
+RES 2 2 3 13 1 1 entries 20 lb 1
+RES 2 2 3 14 0 1 entries 17 lb 1
+RES 2 2 3 14 1 1 entries 17 lb 1
+RES 2 2 5 1 0 1 entries 4 lb 1
+RES 2 2 5 1 1 1 entries 4 lb 1
+RES 2 2 5 2 0 1 entries 5 lb 1
+RES 2 2 5 2 1 1 entries 5 lb 1
+RES 2 2 5 4 0 1 entries 5 lb 1
+RES 2 2 5 4 1 1 entries 5 lb 1
+RES 2 2 5 7 0 1 entries 12 lb 1
+RES 2 2 5 7 1 1 entries 12 lb 1
+RES 2 2 5 8 0 1 entries 4 lb 1
+RES 2 2 5 8 1 1 entries 4 lb 1
+RES 2 2 5 11 0 1 entries 13 lb 1
+RES 2 2 5 11 1 1 entries 13 lb 1
+RES 2 2 5 13 0 1 entries 13 lb 1
+RES 2 2 5 13 1 1 entries 13 lb 1
+RES 2 2 5 14 0 1 entries 11 lb 1
+RES 2 2 5 14 1 1 entries 11 lb 1
+RES 2 2 10 1 0 1 entries 12 lb 1
+RES 2 2 10 1 1 1 entries 12 lb 1
+RES 2 2 10 2 0 1 entries 12 lb 1
+RES 2 2 10 2 1 1 entries 12 lb 1
+RES 2 2 10 4 0 1 entries 12 lb 1
+RES 2 2 10 4 1 1 entries 12 lb 1
+RES 2 2 10 7 0 1 entries 4 lb 1
+RES 2 2 10 7 1 1 entries 4 lb 1
+RES 2 2 10 8 0 1 entries 11 lb 1
+RES 2 2 10 8 1 1 entries 11 lb 1
+RES 2 2 10 11 0 1 entries 5 lb 1
+RES 2 2 10 11 1 1 entries 5 lb 1
+RES 2 2 10 13 0 1 entries 5 lb 1
+RES 2 2 10 13 1 1 entries 5 lb 1
+RES 2 2 10 14 0 1 entries 4 lb 1
+RES 2 2 10 14 1 1 entries 4 lb 1
+RES 2 2 12 1 0 1 entries 19 lb 1
+RES 2 2 12 1 1 1 entries 19 lb 1
+RES 2 2 12 2 0 1 entries 18 lb 1
+RES 2 2 12 2 1 1 entries 18 lb 1
+RES 2 2 12 4 0 1 entries 18 lb 1
+RES 2 2 12 4 1 1 entries 18 lb 1
+RES 2 2 12 7 0 1 entries 11 lb 1
+RES 2 2 12 7 1 1 entries 11 lb 1
+RES 2 2 12 8 0 1 entries 17 lb 1
+RES 2 2 12 8 1 1 entries 17 lb 1
+RES 2 2 12 11 0 1 entries 12 lb 1
+RES 2 2 12 11 1 1 entries 12 lb 1
+RES 2 2 12 13 0 1 entries 12 lb 1
+RES 2 2 12 13 1 1 entries 12 lb 1
+RES 2 2 12 14 0 1 entries 10 lb 1
+RES 2 2 12 14 1 1 entries 10 lb 1
+RES 2 2 3 3 0 0 entries 1 lb 0
+RES 2 2 3 3 1 0 entries 1 lb 0
+RES 2 2 3 5 0 0 entries 1 lb 0
+RES 2 2 3 5 1 0 entries 1 lb 0
+RES 2 2 3 10 0 0 entries 1 lb 0
+RES 2 2 3 10 1 0 entries 1 lb 0
+RES 2 2 3 12 0 0 entries 1 lb 0
+RES 2 2 3 12 1 0 entries 1 lb 0
+RES 2 2 5 3 0 0 entries 1 lb 0
+RES 2 2 5 3 1 0 entries 1 lb 0
+RES 2 2 5 5 0 0 entries 1 lb 0
+RES 2 2 5 5 1 0 entries 1 lb 0
+RES 2 2 5 10 0 0 entries 1 lb 0
+RES 2 2 5 10 1 0 entries 1 lb 0
+RES 2 2 5 12 0 0 entries 1 lb 0
+RES 2 2 5 12 1 0 entries 1 lb 0
+RES 2 2 10 3 0 0 entries 1 lb 0
+RES 2 2 10 3 1 0 entries 1 lb 0
+RES 2 2 10 5 0 0 entries 1 lb 0
+RES 2 2 10 5 1 0 entries 1 lb 0
+RES 2 2 10 10 0 0 entries 1 lb 0
+RES 2 2 10 10 1 0 entries 1 lb 0
+RES 2 2 10 12 0 0 entries 1 lb 0
+RES 2 2 10 12 1 0 entries 1 lb 0
+RES 2 2 12 3 0 0 entries 1 lb 0
+RES 2 2 12 3 1 0 entries 1 lb 0
+RES 2 2 12 5 0 0 entries 1 lb 0
+RES 2 2 12 5 1 0 entries 1 lb 0
+RES 2 2 12 10 0 0 entries 1 lb 0
+RES 2 2 12 10 1 0 entries 1 lb 0
+RES 2 2 12 12 0 0 entries 1 lb 0
+RES 2 2 12 12 1 0 entries 1 lb 0
+RES 2 2 3 6 0 2 entries 106 lb 2
+RES 2 2 3 6 1 2 entries 98 lb 2
+RES 2 2 3 9 0 2 entries 130 lb 2
+RES 2 2 3 9 1 2 entries 122 lb 2
+RES 2 2 5 6 0 2 entries 46 lb 2
+RES 2 2 5 6 1 2 entries 46 lb 2
+RES 2 2 5 9 0 2 entries 52 lb 2
+RES 2 2 5 9 1 2 entries 52 lb 2
+RES 2 2 10 6 0 2 entries 46 lb 2
+RES 2 2 10 6 1 2 entries 46 lb 2
+RES 2 2 10 9 0 2 entries 52 lb 2
+RES 2 2 10 9 1 2 entries 52 lb 2
+RES 2 2 12 6 0 2 entries 106 lb 2
+RES 2 2 12 6 1 2 entries 98 lb 2
+RES 2 2 12 9 0 2 entries 130 lb 2
+RES 2 2 12 9 1 2 entries 122 lb 2
+RES 2 2 6 1 0 3 entries 418 lb 3
+RES 2 2 6 1 1 3 entries 383 lb 3
+RES 2 2 6 2 0 3 entries 275 lb 3
+RES 2 2 6 2 1 3 entries 223 lb 3
+RES 2 2 6 4 0 3 entries 275 lb 3
+RES 2 2 6 4 1 3 entries 223 lb 3
+RES 2 2 6 7 0 3 entries 304 lb 3
+RES 2 2 6 7 1 3 entries 252 lb 3
+RES 2 2 6 8 0 3 entries 287 lb 3
+RES 2 2 6 8 1 3 entries 235 lb 3
+RES 2 2 6 11 0 3 entries 288 lb 3
+RES 2 2 6 11 1 3 entries 236 lb 3
+RES 2 2 6 13 0 3 entries 288 lb 3
+RES 2 2 6 13 1 3 entries 236 lb 3
+RES 2 2 6 14 0 3 entries 393 lb 3
+RES 2 2 6 14 1 3 entries 358 lb 3
+RES 2 2 9 1 0 3 entries 424 lb 3
+RES 2 2 9 1 1 3 entries 392 lb 3
+RES 2 2 9 2 0 3 entries 276 lb 3
+RES 2 2 9 2 1 3 entries 224 lb 3
+RES 2 2 9 4 0 3 entries 276 lb 3
+RES 2 2 9 4 1 3 entries 224 lb 3
+RES 2 2 9 7 0 3 entries 304 lb 3
+RES 2 2 9 7 1 3 entries 252 lb 3
+RES 2 2 9 8 0 3 entries 288 lb 3
+RES 2 2 9 8 1 3 entries 236 lb 3
+RES 2 2 9 11 0 3 entries 288 lb 3
+RES 2 2 9 11 1 3 entries 236 lb 3
+RES 2 2 9 13 0 3 entries 288 lb 3
+RES 2 2 9 13 1 3 entries 236 lb 3
+RES 2 2 9 14 0 3 entries 406 lb 3
+RES 2 2 9 14 1 3 entries 374 lb 3
+RES 2 2 6 3 0 2 entries 35 lb 2
+RES 2 2 6 3 1 2 entries 35 lb 2
+RES 2 2 6 5 0 2 entries 35 lb 2
+RES 2 2 6 5 1 2 entries 35 lb 2
+RES 2 2 6 10 0 2 entries 34 lb 2
+RES 2 2 6 10 1 2 entries 34 lb 2
+RES 2 2 6 12 0 2 entries 34 lb 2
+RES 2 2 6 12 1 2 entries 34 lb 2
+RES 2 2 9 3 0 2 entries 35 lb 2
+RES 2 2 9 3 1 2 entries 35 lb 2
+RES 2 2 9 5 0 2 entries 35 lb 2
+RES 2 2 9 5 1 2 entries 35 lb 2
+RES 2 2 9 10 0 2 entries 35 lb 2
+RES 2 2 9 10 1 2 entries 35 lb 2
+RES 2 2 9 12 0 2 entries 35 lb 2
+RES 2 2 9 12 1 2 entries 35 lb 2
+RES 2 2 6 6 0 4 entries 1274 lb 4
+RES 2 2 6 6 1 4 entries 1035 lb 4
+RES 2 2 6 9 0 4 entries 1398 lb 4
+RES 2 2 6 9 1 4 entries 1133 lb 4
+RES 2 2 9 6 0 4 entries 1322 lb 4
+RES 2 2 9 6 1 4 entries 1064 lb 4
+RES 2 2 9 9 0 4 entries 1412 lb 4
+RES 2 2 9 9 1 4 entries 1137 lb 4
+orbits with non-constant costs: 0
+orbit   0 (size  16) f=  1 g=  1 D(f)=1 D(g)=1 L(f)=2 sum=2 all=2 H=2 GA1A=None GA1B=1.415->2 entries=139,107 
+orbit   0 (size  16) f=  1 g=  2 D(f)=1 D(g)=1 L(f)=2 sum=2 all=2 H=2 GA1A=None GA1B=1.415->2 entries=144,106 
+orbit   0 (size  16) f=  1 g=  4 D(f)=1 D(g)=1 L(f)=2 sum=2 all=2 H=2 GA1A=None GA1B=1.415->2 entries=144,106 
+orbit   0 (size  16) f=  1 g=  8 D(f)=1 D(g)=1 L(f)=2 sum=2 all=2 H=2 GA1A=None GA1B=1.415->2 entries=151,113 
+orbit   0 (size  16) f=  7 g=  7 D(f)=1 D(g)=1 L(f)=2 sum=2 all=2 H=2 GA1A=None GA1B=1.415->2 entries=34,31 
+orbit   0 (size  16) f=  7 g= 11 D(f)=1 D(g)=1 L(f)=2 sum=2 all=2 H=2 GA1A=None GA1B=1.415->2 entries=36,33 
+orbit   0 (size  16) f=  7 g= 13 D(f)=1 D(g)=1 L(f)=2 sum=2 all=2 H=2 GA1A=None GA1B=1.415->2 entries=36,33 
+orbit   0 (size  16) f=  7 g= 14 D(f)=1 D(g)=1 L(f)=2 sum=2 all=2 H=2 GA1A=None GA1B=1.415->2 entries=39,36 
+orbit   0 (size  16) f=  8 g=  7 D(f)=1 D(g)=1 L(f)=2 sum=2 all=2 H=2 GA1A=2 GA1B=1.415->2 entries=161,123 
+orbit   0 (size  16) f=  8 g= 11 D(f)=1 D(g)=1 L(f)=2 sum=2 all=2 H=2 GA1A=2 GA1B=1.415->2 entries=153,115 
+orbit   0 (size  16) f=  8 g= 13 D(f)=1 D(g)=1 L(f)=2 sum=2 all=2 H=2 GA1A=2 GA1B=1.415->2 entries=153,115 
+orbit   0 (size  16) f=  8 g= 14 D(f)=1 D(g)=1 L(f)=2 sum=2 all=2 H=2 GA1A=2 GA1B=1.415->2 entries=138,106 
+orbit   0 (size  16) f= 14 g=  1 D(f)=1 D(g)=1 L(f)=2 sum=2 all=2 H=2 GA1A=2 GA1B=1.415->2 entries=41,38 
+orbit   0 (size  16) f= 14 g=  2 D(f)=1 D(g)=1 L(f)=2 sum=2 all=2 H=2 GA1A=2 GA1B=1.415->2 entries=35,32 
+orbit   0 (size  16) f= 14 g=  4 D(f)=1 D(g)=1 L(f)=2 sum=2 all=2 H=2 GA1A=2 GA1B=1.415->2 entries=35,32 
+orbit   0 (size  16) f= 14 g=  8 D(f)=1 D(g)=1 L(f)=2 sum=2 all=2 H=2 GA1A=2 GA1B=1.415->2 entries=33,30 
+orbit   1 (size  16) f=  1 g=  3 D(f)=1 D(g)=0 L(f)=2 sum=1 all=1 H=1 GA1A=None GA1B=0.415->1 entries=5,5 
+orbit   1 (size  16) f=  1 g=  5 D(f)=1 D(g)=0 L(f)=2 sum=1 all=1 H=1 GA1A=None GA1B=0.415->1 entries=5,5 
+orbit   1 (size  16) f=  1 g= 10 D(f)=1 D(g)=0 L(f)=2 sum=1 all=1 H=1 GA1A=None GA1B=0.415->1 entries=5,5 
+orbit   1 (size  16) f=  1 g= 12 D(f)=1 D(g)=0 L(f)=2 sum=1 all=1 H=1 GA1A=None GA1B=0.415->1 entries=5,5 
+orbit   1 (size  16) f=  7 g=  3 D(f)=1 D(g)=0 L(f)=2 sum=1 all=1 H=1 GA1A=None GA1B=0.415->1 entries=3,3 
+orbit   1 (size  16) f=  7 g=  5 D(f)=1 D(g)=0 L(f)=2 sum=1 all=1 H=1 GA1A=None GA1B=0.415->1 entries=3,3 
+orbit   1 (size  16) f=  7 g= 10 D(f)=1 D(g)=0 L(f)=2 sum=1 all=1 H=1 GA1A=None GA1B=0.415->1 entries=3,3 
+orbit   1 (size  16) f=  7 g= 12 D(f)=1 D(g)=0 L(f)=2 sum=1 all=1 H=1 GA1A=None GA1B=0.415->1 entries=3,3 
+orbit   1 (size  16) f=  8 g=  3 D(f)=1 D(g)=0 L(f)=2 sum=1 all=1 H=1 GA1A=1 GA1B=0.415->1 entries=5,5 
+orbit   1 (size  16) f=  8 g=  5 D(f)=1 D(g)=0 L(f)=2 sum=1 all=1 H=1 GA1A=1 GA1B=0.415->1 entries=5,5 
+orbit   1 (size  16) f=  8 g= 10 D(f)=1 D(g)=0 L(f)=2 sum=1 all=1 H=1 GA1A=1 GA1B=0.415->1 entries=5,5 
+orbit   1 (size  16) f=  8 g= 12 D(f)=1 D(g)=0 L(f)=2 sum=1 all=1 H=1 GA1A=1 GA1B=0.415->1 entries=5,5 
+orbit   1 (size  16) f= 14 g=  3 D(f)=1 D(g)=0 L(f)=2 sum=1 all=1 H=1 GA1A=1 GA1B=0.415->1 entries=3,3 
+orbit   1 (size  16) f= 14 g=  5 D(f)=1 D(g)=0 L(f)=2 sum=1 all=1 H=1 GA1A=1 GA1B=0.415->1 entries=3,3 
+orbit   1 (size  16) f= 14 g= 10 D(f)=1 D(g)=0 L(f)=2 sum=1 all=1 H=1 GA1A=1 GA1B=0.415->1 entries=3,3 
+orbit   1 (size  16) f= 14 g= 12 D(f)=1 D(g)=0 L(f)=2 sum=1 all=1 H=1 GA1A=1 GA1B=0.415->1 entries=3,3 
+orbit   2 (size   8) f=  1 g=  6 D(f)=1 D(g)=2 L(f)=2 sum=3 all=3 H=3 GA1A=None GA1B=2.415->3 entries=256,177 
+orbit   2 (size   8) f=  1 g=  9 D(f)=1 D(g)=2 L(f)=2 sum=3 all=3 H=3 GA1A=None GA1B=2.415->3 entries=370,251 
+orbit   2 (size   8) f=  7 g=  6 D(f)=1 D(g)=2 L(f)=2 sum=3 all=3 H=3 GA1A=None GA1B=2.415->3 entries=153,140 
+orbit   2 (size   8) f=  7 g=  9 D(f)=1 D(g)=2 L(f)=2 sum=3 all=3 H=3 GA1A=None GA1B=2.415->3 entries=126,114 
+orbit   2 (size   8) f=  8 g=  6 D(f)=1 D(g)=2 L(f)=2 sum=3 all=3 H=3 GA1A=3 GA1B=2.415->3 entries=357,239 
+orbit   2 (size   8) f=  8 g=  9 D(f)=1 D(g)=2 L(f)=2 sum=3 all=3 H=3 GA1A=3 GA1B=2.415->3 entries=276,197 
+orbit   2 (size   8) f= 14 g=  6 D(f)=1 D(g)=2 L(f)=2 sum=3 all=3 H=3 GA1A=3 GA1B=2.415->3 entries=122,110 
+orbit   2 (size   8) f= 14 g=  9 D(f)=1 D(g)=2 L(f)=2 sum=3 all=3 H=3 GA1A=3 GA1B=2.415->3 entries=169,155 
+orbit   3 (size  16) f=  1 g=  7 D(f)=1 D(g)=1 L(f)=2 sum=2 all=2 H=2 GA1A=None GA1B=1.415->2 entries=27,27 
+orbit   3 (size  16) f=  1 g= 11 D(f)=1 D(g)=1 L(f)=2 sum=2 all=2 H=2 GA1A=None GA1B=1.415->2 entries=26,26 
+orbit   3 (size  16) f=  1 g= 13 D(f)=1 D(g)=1 L(f)=2 sum=2 all=2 H=2 GA1A=None GA1B=1.415->2 entries=26,26 
+orbit   3 (size  16) f=  1 g= 14 D(f)=1 D(g)=1 L(f)=2 sum=2 all=2 H=2 GA1A=None GA1B=1.415->2 entries=21,21 
+orbit   3 (size  16) f=  7 g=  1 D(f)=1 D(g)=1 L(f)=2 sum=2 all=2 H=2 GA1A=None GA1B=1.415->2 entries=22,22 
+orbit   3 (size  16) f=  7 g=  2 D(f)=1 D(g)=1 L(f)=2 sum=2 all=2 H=2 GA1A=None GA1B=1.415->2 entries=25,25 
+orbit   3 (size  16) f=  7 g=  4 D(f)=1 D(g)=1 L(f)=2 sum=2 all=2 H=2 GA1A=None GA1B=1.415->2 entries=25,25 
+orbit   3 (size  16) f=  7 g=  8 D(f)=1 D(g)=1 L(f)=2 sum=2 all=2 H=2 GA1A=None GA1B=1.415->2 entries=26,26 
+orbit   3 (size  16) f=  8 g=  1 D(f)=1 D(g)=1 L(f)=2 sum=2 all=2 H=2 GA1A=2 GA1B=1.415->2 entries=22,22 
+orbit   3 (size  16) f=  8 g=  2 D(f)=1 D(g)=1 L(f)=2 sum=2 all=2 H=2 GA1A=2 GA1B=1.415->2 entries=25,25 
+orbit   3 (size  16) f=  8 g=  4 D(f)=1 D(g)=1 L(f)=2 sum=2 all=2 H=2 GA1A=2 GA1B=1.415->2 entries=25,25 
+orbit   3 (size  16) f=  8 g=  8 D(f)=1 D(g)=1 L(f)=2 sum=2 all=2 H=2 GA1A=2 GA1B=1.415->2 entries=26,26 
+orbit   3 (size  16) f= 14 g=  7 D(f)=1 D(g)=1 L(f)=2 sum=2 all=2 H=2 GA1A=2 GA1B=1.415->2 entries=27,27 
+orbit   3 (size  16) f= 14 g= 11 D(f)=1 D(g)=1 L(f)=2 sum=2 all=2 H=2 GA1A=2 GA1B=1.415->2 entries=26,26 
+orbit   3 (size  16) f= 14 g= 13 D(f)=1 D(g)=1 L(f)=2 sum=2 all=2 H=2 GA1A=2 GA1B=1.415->2 entries=26,26 
+orbit   3 (size  16) f= 14 g= 14 D(f)=1 D(g)=1 L(f)=2 sum=2 all=2 H=2 GA1A=2 GA1B=1.415->2 entries=21,21 
+orbit   4 (size  32) f=  2 g=  1 D(f)=1 D(g)=1 L(f)=2 sum=2 all=2 H=2 GA1A=None GA1B=1.415->2 entries=89,73 
+orbit   4 (size  32) f=  2 g=  2 D(f)=1 D(g)=1 L(f)=2 sum=2 all=2 H=2 GA1A=None GA1B=1.415->2 entries=88,69 
+orbit   4 (size  32) f=  2 g=  4 D(f)=1 D(g)=1 L(f)=2 sum=2 all=2 H=2 GA1A=None GA1B=1.415->2 entries=88,69 
+orbit   4 (size  32) f=  2 g=  7 D(f)=1 D(g)=1 L(f)=2 sum=2 all=2 H=2 GA1A=None GA1B=1.415->2 entries=98,79 
+orbit   4 (size  32) f=  2 g=  8 D(f)=1 D(g)=1 L(f)=2 sum=2 all=2 H=2 GA1A=None GA1B=1.415->2 entries=92,73 
+orbit   4 (size  32) f=  2 g= 11 D(f)=1 D(g)=1 L(f)=2 sum=2 all=2 H=2 GA1A=None GA1B=1.415->2 entries=93,74 
+orbit   4 (size  32) f=  2 g= 13 D(f)=1 D(g)=1 L(f)=2 sum=2 all=2 H=2 GA1A=None GA1B=1.415->2 entries=93,74 
+orbit   4 (size  32) f=  2 g= 14 D(f)=1 D(g)=1 L(f)=2 sum=2 all=2 H=2 GA1A=None GA1B=1.415->2 entries=90,71 
+orbit   4 (size  32) f=  4 g=  1 D(f)=1 D(g)=1 L(f)=2 sum=2 all=2 H=2 GA1A=None GA1B=1.415->2 entries=96,80 
+orbit   4 (size  32) f=  4 g=  2 D(f)=1 D(g)=1 L(f)=2 sum=2 all=2 H=2 GA1A=None GA1B=1.415->2 entries=91,72 
+orbit   4 (size  32) f=  4 g=  4 D(f)=1 D(g)=1 L(f)=2 sum=2 all=2 H=2 GA1A=None GA1B=1.415->2 entries=91,72 
+orbit   4 (size  32) f=  4 g=  7 D(f)=1 D(g)=1 L(f)=2 sum=2 all=2 H=2 GA1A=None GA1B=1.415->2 entries=98,79 
+orbit   4 (size  32) f=  4 g=  8 D(f)=1 D(g)=1 L(f)=2 sum=2 all=2 H=2 GA1A=None GA1B=1.415->2 entries=95,76 
+orbit   4 (size  32) f=  4 g= 11 D(f)=1 D(g)=1 L(f)=2 sum=2 all=2 H=2 GA1A=None GA1B=1.415->2 entries=93,74 
+orbit   4 (size  32) f=  4 g= 13 D(f)=1 D(g)=1 L(f)=2 sum=2 all=2 H=2 GA1A=None GA1B=1.415->2 entries=93,74 
+orbit   4 (size  32) f=  4 g= 14 D(f)=1 D(g)=1 L(f)=2 sum=2 all=2 H=2 GA1A=None GA1B=1.415->2 entries=87,71 
+orbit   4 (size  32) f= 11 g=  1 D(f)=1 D(g)=1 L(f)=2 sum=2 all=2 H=2 GA1A=None GA1B=1.415->2 entries=47,47 
+orbit   4 (size  32) f= 11 g=  2 D(f)=1 D(g)=1 L(f)=2 sum=2 all=2 H=2 GA1A=None GA1B=1.415->2 entries=43,43 
+orbit   4 (size  32) f= 11 g=  4 D(f)=1 D(g)=1 L(f)=2 sum=2 all=2 H=2 GA1A=None GA1B=1.415->2 entries=43,43 
+orbit   4 (size  32) f= 11 g=  7 D(f)=1 D(g)=1 L(f)=2 sum=2 all=2 H=2 GA1A=None GA1B=1.415->2 entries=52,52 
+orbit   4 (size  32) f= 11 g=  8 D(f)=1 D(g)=1 L(f)=2 sum=2 all=2 H=2 GA1A=None GA1B=1.415->2 entries=44,44 
+orbit   4 (size  32) f= 11 g= 11 D(f)=1 D(g)=1 L(f)=2 sum=2 all=2 H=2 GA1A=None GA1B=1.415->2 entries=50,50 
+orbit   4 (size  32) f= 11 g= 13 D(f)=1 D(g)=1 L(f)=2 sum=2 all=2 H=2 GA1A=None GA1B=1.415->2 entries=50,50 
+orbit   4 (size  32) f= 11 g= 14 D(f)=1 D(g)=1 L(f)=2 sum=2 all=2 H=2 GA1A=None GA1B=1.415->2 entries=45,45 
+orbit   4 (size  32) f= 13 g=  1 D(f)=1 D(g)=1 L(f)=2 sum=2 all=2 H=2 GA1A=None GA1B=1.415->2 entries=40,40 
+orbit   4 (size  32) f= 13 g=  2 D(f)=1 D(g)=1 L(f)=2 sum=2 all=2 H=2 GA1A=None GA1B=1.415->2 entries=40,40 
+orbit   4 (size  32) f= 13 g=  4 D(f)=1 D(g)=1 L(f)=2 sum=2 all=2 H=2 GA1A=None GA1B=1.415->2 entries=40,40 
+orbit   4 (size  32) f= 13 g=  7 D(f)=1 D(g)=1 L(f)=2 sum=2 all=2 H=2 GA1A=None GA1B=1.415->2 entries=52,52 
+orbit   4 (size  32) f= 13 g=  8 D(f)=1 D(g)=1 L(f)=2 sum=2 all=2 H=2 GA1A=None GA1B=1.415->2 entries=41,41 
+orbit   4 (size  32) f= 13 g= 11 D(f)=1 D(g)=1 L(f)=2 sum=2 all=2 H=2 GA1A=None GA1B=1.415->2 entries=50,50 
+orbit   4 (size  32) f= 13 g= 13 D(f)=1 D(g)=1 L(f)=2 sum=2 all=2 H=2 GA1A=None GA1B=1.415->2 entries=50,50 
+orbit   4 (size  32) f= 13 g= 14 D(f)=1 D(g)=1 L(f)=2 sum=2 all=2 H=2 GA1A=None GA1B=1.415->2 entries=48,48 
+orbit   5 (size  16) f=  2 g=  3 D(f)=1 D(g)=0 L(f)=2 sum=1 all=1 H=1 GA1A=None GA1B=0.415->1 entries=6,6 
+orbit   5 (size  16) f=  2 g=  5 D(f)=1 D(g)=0 L(f)=2 sum=1 all=1 H=1 GA1A=None GA1B=0.415->1 entries=6,6 
+orbit   5 (size  16) f=  2 g= 10 D(f)=1 D(g)=0 L(f)=2 sum=1 all=1 H=1 GA1A=None GA1B=0.415->1 entries=6,6 
+orbit   5 (size  16) f=  2 g= 12 D(f)=1 D(g)=0 L(f)=2 sum=1 all=1 H=1 GA1A=None GA1B=0.415->1 entries=6,6 
+orbit   5 (size  16) f=  4 g=  3 D(f)=1 D(g)=0 L(f)=2 sum=1 all=1 H=1 GA1A=None GA1B=0.415->1 entries=6,6 
+orbit   5 (size  16) f=  4 g=  5 D(f)=1 D(g)=0 L(f)=2 sum=1 all=1 H=1 GA1A=None GA1B=0.415->1 entries=6,6 
+orbit   5 (size  16) f=  4 g= 10 D(f)=1 D(g)=0 L(f)=2 sum=1 all=1 H=1 GA1A=None GA1B=0.415->1 entries=6,6 
+orbit   5 (size  16) f=  4 g= 12 D(f)=1 D(g)=0 L(f)=2 sum=1 all=1 H=1 GA1A=None GA1B=0.415->1 entries=6,6 
+orbit   5 (size  16) f= 11 g=  3 D(f)=1 D(g)=0 L(f)=2 sum=1 all=1 H=1 GA1A=None GA1B=0.415->1 entries=4,4 
+orbit   5 (size  16) f= 11 g=  5 D(f)=1 D(g)=0 L(f)=2 sum=1 all=1 H=1 GA1A=None GA1B=0.415->1 entries=4,4 
+orbit   5 (size  16) f= 11 g= 10 D(f)=1 D(g)=0 L(f)=2 sum=1 all=1 H=1 GA1A=None GA1B=0.415->1 entries=4,4 
+orbit   5 (size  16) f= 11 g= 12 D(f)=1 D(g)=0 L(f)=2 sum=1 all=1 H=1 GA1A=None GA1B=0.415->1 entries=4,4 
+orbit   5 (size  16) f= 13 g=  3 D(f)=1 D(g)=0 L(f)=2 sum=1 all=1 H=1 GA1A=None GA1B=0.415->1 entries=4,4 
+orbit   5 (size  16) f= 13 g=  5 D(f)=1 D(g)=0 L(f)=2 sum=1 all=1 H=1 GA1A=None GA1B=0.415->1 entries=4,4 
+orbit   5 (size  16) f= 13 g= 10 D(f)=1 D(g)=0 L(f)=2 sum=1 all=1 H=1 GA1A=None GA1B=0.415->1 entries=4,4 
+orbit   5 (size  16) f= 13 g= 12 D(f)=1 D(g)=0 L(f)=2 sum=1 all=1 H=1 GA1A=None GA1B=0.415->1 entries=4,4 
+orbit   6 (size   8) f=  2 g=  6 D(f)=1 D(g)=2 L(f)=2 sum=3 all=3 H=3 GA1A=None GA1B=2.415->3 entries=330,232 
+orbit   6 (size   8) f=  2 g=  9 D(f)=1 D(g)=2 L(f)=2 sum=3 all=3 H=3 GA1A=None GA1B=2.415->3 entries=355,256 
+orbit   6 (size   8) f=  4 g=  6 D(f)=1 D(g)=2 L(f)=2 sum=3 all=3 H=3 GA1A=None GA1B=2.415->3 entries=335,238 
+orbit   6 (size   8) f=  4 g=  9 D(f)=1 D(g)=2 L(f)=2 sum=3 all=3 H=3 GA1A=None GA1B=2.415->3 entries=362,264 
+orbit   6 (size   8) f= 11 g=  6 D(f)=1 D(g)=2 L(f)=2 sum=3 all=3 H=3 GA1A=None GA1B=2.415->3 entries=199,177 
+orbit   6 (size   8) f= 11 g=  9 D(f)=1 D(g)=2 L(f)=2 sum=3 all=3 H=3 GA1A=None GA1B=2.415->3 entries=231,207 
+orbit   6 (size   8) f= 13 g=  6 D(f)=1 D(g)=2 L(f)=2 sum=3 all=3 H=3 GA1A=None GA1B=2.415->3 entries=192,170 
+orbit   6 (size   8) f= 13 g=  9 D(f)=1 D(g)=2 L(f)=2 sum=3 all=3 H=3 GA1A=None GA1B=2.415->3 entries=211,190 
+orbit   7 (size  32) f=  3 g=  1 D(f)=0 D(g)=1 L(f)=1 sum=1 all=1 H=1 GA1A=None GA1B=1.000->1 entries=11,11 
+orbit   7 (size  32) f=  3 g=  2 D(f)=0 D(g)=1 L(f)=1 sum=1 all=1 H=1 GA1A=None GA1B=1.000->1 entries=11,11 
+orbit   7 (size  32) f=  3 g=  4 D(f)=0 D(g)=1 L(f)=1 sum=1 all=1 H=1 GA1A=None GA1B=1.000->1 entries=11,11 
+orbit   7 (size  32) f=  3 g=  7 D(f)=0 D(g)=1 L(f)=1 sum=1 all=1 H=1 GA1A=None GA1B=1.000->1 entries=19,19 
+orbit   7 (size  32) f=  3 g=  8 D(f)=0 D(g)=1 L(f)=1 sum=1 all=1 H=1 GA1A=None GA1B=1.000->1 entries=10,10 
+orbit   7 (size  32) f=  3 g= 11 D(f)=0 D(g)=1 L(f)=1 sum=1 all=1 H=1 GA1A=None GA1B=1.000->1 entries=20,20 
+orbit   7 (size  32) f=  3 g= 13 D(f)=0 D(g)=1 L(f)=1 sum=1 all=1 H=1 GA1A=None GA1B=1.000->1 entries=20,20 
+orbit   7 (size  32) f=  3 g= 14 D(f)=0 D(g)=1 L(f)=1 sum=1 all=1 H=1 GA1A=None GA1B=1.000->1 entries=17,17 
+orbit   7 (size  32) f=  5 g=  1 D(f)=0 D(g)=1 L(f)=1 sum=1 all=1 H=1 GA1A=None GA1B=1.000->1 entries=4,4 
+orbit   7 (size  32) f=  5 g=  2 D(f)=0 D(g)=1 L(f)=1 sum=1 all=1 H=1 GA1A=None GA1B=1.000->1 entries=5,5 
+orbit   7 (size  32) f=  5 g=  4 D(f)=0 D(g)=1 L(f)=1 sum=1 all=1 H=1 GA1A=None GA1B=1.000->1 entries=5,5 
+orbit   7 (size  32) f=  5 g=  7 D(f)=0 D(g)=1 L(f)=1 sum=1 all=1 H=1 GA1A=None GA1B=1.000->1 entries=12,12 
+orbit   7 (size  32) f=  5 g=  8 D(f)=0 D(g)=1 L(f)=1 sum=1 all=1 H=1 GA1A=None GA1B=1.000->1 entries=4,4 
+orbit   7 (size  32) f=  5 g= 11 D(f)=0 D(g)=1 L(f)=1 sum=1 all=1 H=1 GA1A=None GA1B=1.000->1 entries=13,13 
+orbit   7 (size  32) f=  5 g= 13 D(f)=0 D(g)=1 L(f)=1 sum=1 all=1 H=1 GA1A=None GA1B=1.000->1 entries=13,13 
+orbit   7 (size  32) f=  5 g= 14 D(f)=0 D(g)=1 L(f)=1 sum=1 all=1 H=1 GA1A=None GA1B=1.000->1 entries=11,11 
+orbit   7 (size  32) f= 10 g=  1 D(f)=0 D(g)=1 L(f)=1 sum=1 all=1 H=1 GA1A=None GA1B=1.000->1 entries=12,12 
+orbit   7 (size  32) f= 10 g=  2 D(f)=0 D(g)=1 L(f)=1 sum=1 all=1 H=1 GA1A=None GA1B=1.000->1 entries=12,12 
+orbit   7 (size  32) f= 10 g=  4 D(f)=0 D(g)=1 L(f)=1 sum=1 all=1 H=1 GA1A=None GA1B=1.000->1 entries=12,12 
+orbit   7 (size  32) f= 10 g=  7 D(f)=0 D(g)=1 L(f)=1 sum=1 all=1 H=1 GA1A=None GA1B=1.000->1 entries=4,4 
+orbit   7 (size  32) f= 10 g=  8 D(f)=0 D(g)=1 L(f)=1 sum=1 all=1 H=1 GA1A=None GA1B=1.000->1 entries=11,11 
+orbit   7 (size  32) f= 10 g= 11 D(f)=0 D(g)=1 L(f)=1 sum=1 all=1 H=1 GA1A=None GA1B=1.000->1 entries=5,5 
+orbit   7 (size  32) f= 10 g= 13 D(f)=0 D(g)=1 L(f)=1 sum=1 all=1 H=1 GA1A=None GA1B=1.000->1 entries=5,5 
+orbit   7 (size  32) f= 10 g= 14 D(f)=0 D(g)=1 L(f)=1 sum=1 all=1 H=1 GA1A=None GA1B=1.000->1 entries=4,4 
+orbit   7 (size  32) f= 12 g=  1 D(f)=0 D(g)=1 L(f)=1 sum=1 all=1 H=1 GA1A=None GA1B=1.000->1 entries=19,19 
+orbit   7 (size  32) f= 12 g=  2 D(f)=0 D(g)=1 L(f)=1 sum=1 all=1 H=1 GA1A=None GA1B=1.000->1 entries=18,18 
+orbit   7 (size  32) f= 12 g=  4 D(f)=0 D(g)=1 L(f)=1 sum=1 all=1 H=1 GA1A=None GA1B=1.000->1 entries=18,18 
+orbit   7 (size  32) f= 12 g=  7 D(f)=0 D(g)=1 L(f)=1 sum=1 all=1 H=1 GA1A=None GA1B=1.000->1 entries=11,11 
+orbit   7 (size  32) f= 12 g=  8 D(f)=0 D(g)=1 L(f)=1 sum=1 all=1 H=1 GA1A=None GA1B=1.000->1 entries=17,17 
+orbit   7 (size  32) f= 12 g= 11 D(f)=0 D(g)=1 L(f)=1 sum=1 all=1 H=1 GA1A=None GA1B=1.000->1 entries=12,12 
+orbit   7 (size  32) f= 12 g= 13 D(f)=0 D(g)=1 L(f)=1 sum=1 all=1 H=1 GA1A=None GA1B=1.000->1 entries=12,12 
+orbit   7 (size  32) f= 12 g= 14 D(f)=0 D(g)=1 L(f)=1 sum=1 all=1 H=1 GA1A=None GA1B=1.000->1 entries=10,10 
+orbit   8 (size  16) f=  3 g=  3 D(f)=0 D(g)=0 L(f)=1 sum=0 all=0 H=0 GA1A=None GA1B=0.000->0 entries=1,1 
+orbit   8 (size  16) f=  3 g=  5 D(f)=0 D(g)=0 L(f)=1 sum=0 all=0 H=0 GA1A=None GA1B=0.000->0 entries=1,1 
+orbit   8 (size  16) f=  3 g= 10 D(f)=0 D(g)=0 L(f)=1 sum=0 all=0 H=0 GA1A=None GA1B=0.000->0 entries=1,1 
+orbit   8 (size  16) f=  3 g= 12 D(f)=0 D(g)=0 L(f)=1 sum=0 all=0 H=0 GA1A=None GA1B=0.000->0 entries=1,1 
+orbit   8 (size  16) f=  5 g=  3 D(f)=0 D(g)=0 L(f)=1 sum=0 all=0 H=0 GA1A=None GA1B=0.000->0 entries=1,1 
+orbit   8 (size  16) f=  5 g=  5 D(f)=0 D(g)=0 L(f)=1 sum=0 all=0 H=0 GA1A=None GA1B=0.000->0 entries=1,1 
+orbit   8 (size  16) f=  5 g= 10 D(f)=0 D(g)=0 L(f)=1 sum=0 all=0 H=0 GA1A=None GA1B=0.000->0 entries=1,1 
+orbit   8 (size  16) f=  5 g= 12 D(f)=0 D(g)=0 L(f)=1 sum=0 all=0 H=0 GA1A=None GA1B=0.000->0 entries=1,1 
+orbit   8 (size  16) f= 10 g=  3 D(f)=0 D(g)=0 L(f)=1 sum=0 all=0 H=0 GA1A=None GA1B=0.000->0 entries=1,1 
+orbit   8 (size  16) f= 10 g=  5 D(f)=0 D(g)=0 L(f)=1 sum=0 all=0 H=0 GA1A=None GA1B=0.000->0 entries=1,1 
+orbit   8 (size  16) f= 10 g= 10 D(f)=0 D(g)=0 L(f)=1 sum=0 all=0 H=0 GA1A=None GA1B=0.000->0 entries=1,1 
+orbit   8 (size  16) f= 10 g= 12 D(f)=0 D(g)=0 L(f)=1 sum=0 all=0 H=0 GA1A=None GA1B=0.000->0 entries=1,1 
+orbit   8 (size  16) f= 12 g=  3 D(f)=0 D(g)=0 L(f)=1 sum=0 all=0 H=0 GA1A=None GA1B=0.000->0 entries=1,1 
+orbit   8 (size  16) f= 12 g=  5 D(f)=0 D(g)=0 L(f)=1 sum=0 all=0 H=0 GA1A=None GA1B=0.000->0 entries=1,1 
+orbit   8 (size  16) f= 12 g= 10 D(f)=0 D(g)=0 L(f)=1 sum=0 all=0 H=0 GA1A=None GA1B=0.000->0 entries=1,1 
+orbit   8 (size  16) f= 12 g= 12 D(f)=0 D(g)=0 L(f)=1 sum=0 all=0 H=0 GA1A=None GA1B=0.000->0 entries=1,1 
+orbit   9 (size   8) f=  3 g=  6 D(f)=0 D(g)=2 L(f)=1 sum=2 all=2 H=2 GA1A=None GA1B=2.000->2 entries=106,98 
+orbit   9 (size   8) f=  3 g=  9 D(f)=0 D(g)=2 L(f)=1 sum=2 all=2 H=2 GA1A=None GA1B=2.000->2 entries=130,122 
+orbit   9 (size   8) f=  5 g=  6 D(f)=0 D(g)=2 L(f)=1 sum=2 all=2 H=2 GA1A=None GA1B=2.000->2 entries=46,46 
+orbit   9 (size   8) f=  5 g=  9 D(f)=0 D(g)=2 L(f)=1 sum=2 all=2 H=2 GA1A=None GA1B=2.000->2 entries=52,52 
+orbit   9 (size   8) f= 10 g=  6 D(f)=0 D(g)=2 L(f)=1 sum=2 all=2 H=2 GA1A=None GA1B=2.000->2 entries=46,46 
+orbit   9 (size   8) f= 10 g=  9 D(f)=0 D(g)=2 L(f)=1 sum=2 all=2 H=2 GA1A=None GA1B=2.000->2 entries=52,52 
+orbit   9 (size   8) f= 12 g=  6 D(f)=0 D(g)=2 L(f)=1 sum=2 all=2 H=2 GA1A=None GA1B=2.000->2 entries=106,98 
+orbit   9 (size   8) f= 12 g=  9 D(f)=0 D(g)=2 L(f)=1 sum=2 all=2 H=2 GA1A=None GA1B=2.000->2 entries=130,122 
+orbit  10 (size  16) f=  6 g=  1 D(f)=2 D(g)=1 L(f)=4 sum=3 all=3 H=3 GA1A=None GA1B=2.000->2 entries=418,383 GAP1.000
+orbit  10 (size  16) f=  6 g=  2 D(f)=2 D(g)=1 L(f)=4 sum=3 all=3 H=3 GA1A=None GA1B=2.000->2 entries=275,223 GAP1.000
+orbit  10 (size  16) f=  6 g=  4 D(f)=2 D(g)=1 L(f)=4 sum=3 all=3 H=3 GA1A=None GA1B=2.000->2 entries=275,223 GAP1.000
+orbit  10 (size  16) f=  6 g=  7 D(f)=2 D(g)=1 L(f)=4 sum=3 all=3 H=3 GA1A=None GA1B=2.000->2 entries=304,252 GAP1.000
+orbit  10 (size  16) f=  6 g=  8 D(f)=2 D(g)=1 L(f)=4 sum=3 all=3 H=3 GA1A=None GA1B=2.000->2 entries=287,235 GAP1.000
+orbit  10 (size  16) f=  6 g= 11 D(f)=2 D(g)=1 L(f)=4 sum=3 all=3 H=3 GA1A=None GA1B=2.000->2 entries=288,236 GAP1.000
+orbit  10 (size  16) f=  6 g= 13 D(f)=2 D(g)=1 L(f)=4 sum=3 all=3 H=3 GA1A=None GA1B=2.000->2 entries=288,236 GAP1.000
+orbit  10 (size  16) f=  6 g= 14 D(f)=2 D(g)=1 L(f)=4 sum=3 all=3 H=3 GA1A=None GA1B=2.000->2 entries=393,358 GAP1.000
+orbit  10 (size  16) f=  9 g=  1 D(f)=2 D(g)=1 L(f)=4 sum=3 all=3 H=3 GA1A=None GA1B=2.000->2 entries=424,392 GAP1.000
+orbit  10 (size  16) f=  9 g=  2 D(f)=2 D(g)=1 L(f)=4 sum=3 all=3 H=3 GA1A=None GA1B=2.000->2 entries=276,224 GAP1.000
+orbit  10 (size  16) f=  9 g=  4 D(f)=2 D(g)=1 L(f)=4 sum=3 all=3 H=3 GA1A=None GA1B=2.000->2 entries=276,224 GAP1.000
+orbit  10 (size  16) f=  9 g=  7 D(f)=2 D(g)=1 L(f)=4 sum=3 all=3 H=3 GA1A=None GA1B=2.000->2 entries=304,252 GAP1.000
+orbit  10 (size  16) f=  9 g=  8 D(f)=2 D(g)=1 L(f)=4 sum=3 all=3 H=3 GA1A=None GA1B=2.000->2 entries=288,236 GAP1.000
+orbit  10 (size  16) f=  9 g= 11 D(f)=2 D(g)=1 L(f)=4 sum=3 all=3 H=3 GA1A=None GA1B=2.000->2 entries=288,236 GAP1.000
+orbit  10 (size  16) f=  9 g= 13 D(f)=2 D(g)=1 L(f)=4 sum=3 all=3 H=3 GA1A=None GA1B=2.000->2 entries=288,236 GAP1.000
+orbit  10 (size  16) f=  9 g= 14 D(f)=2 D(g)=1 L(f)=4 sum=3 all=3 H=3 GA1A=None GA1B=2.000->2 entries=406,374 GAP1.000
+orbit  11 (size   8) f=  6 g=  3 D(f)=2 D(g)=0 L(f)=4 sum=2 all=2 H=2 GA1A=None GA1B=1.000->1 entries=35,35 GAP1.000
+orbit  11 (size   8) f=  6 g=  5 D(f)=2 D(g)=0 L(f)=4 sum=2 all=2 H=2 GA1A=None GA1B=1.000->1 entries=35,35 GAP1.000
+orbit  11 (size   8) f=  6 g= 10 D(f)=2 D(g)=0 L(f)=4 sum=2 all=2 H=2 GA1A=None GA1B=1.000->1 entries=34,34 GAP1.000
+orbit  11 (size   8) f=  6 g= 12 D(f)=2 D(g)=0 L(f)=4 sum=2 all=2 H=2 GA1A=None GA1B=1.000->1 entries=34,34 GAP1.000
+orbit  11 (size   8) f=  9 g=  3 D(f)=2 D(g)=0 L(f)=4 sum=2 all=2 H=2 GA1A=None GA1B=1.000->1 entries=35,35 GAP1.000
+orbit  11 (size   8) f=  9 g=  5 D(f)=2 D(g)=0 L(f)=4 sum=2 all=2 H=2 GA1A=None GA1B=1.000->1 entries=35,35 GAP1.000
+orbit  11 (size   8) f=  9 g= 10 D(f)=2 D(g)=0 L(f)=4 sum=2 all=2 H=2 GA1A=None GA1B=1.000->1 entries=35,35 GAP1.000
+orbit  11 (size   8) f=  9 g= 12 D(f)=2 D(g)=0 L(f)=4 sum=2 all=2 H=2 GA1A=None GA1B=1.000->1 entries=35,35 GAP1.000
+orbit  12 (size   4) f=  6 g=  6 D(f)=2 D(g)=2 L(f)=4 sum=4 all=4 H=4 GA1A=None GA1B=3.000->3 entries=1274,1035 GAP1.000
+orbit  12 (size   4) f=  6 g=  9 D(f)=2 D(g)=2 L(f)=4 sum=4 all=4 H=4 GA1A=None GA1B=3.000->3 entries=1398,1133 GAP1.000
+orbit  12 (size   4) f=  9 g=  6 D(f)=2 D(g)=2 L(f)=4 sum=4 all=4 H=4 GA1A=None GA1B=3.000->3 entries=1322,1064 GAP1.000
+orbit  12 (size   4) f=  9 g=  9 D(f)=2 D(g)=2 L(f)=4 sum=4 all=4 H=4 GA1A=None GA1B=3.000->3 entries=1412,1137 GAP1.000
+mem_watch: peak 0.01 GB of a cap of 8.0 GB (read about once a second); 1 s; exit 0
