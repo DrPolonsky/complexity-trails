@@ -284,9 +284,8 @@ for every $y$ (all these points lie in $R^m$).
 (ii) $D(\rho)\le D(M_j)$ when $\nu_j$ is not constant. Then $\nu_j$ depends on some
 input $i$: there is $y$ with $\nu_j(y)\ne\nu_j(y\oplus e_i)$. Fix block $i'\ne i$ to the
 constants $r^{y_{i'}}$ and leave block $i$ free in $R$. For $r\in R$,
-$M_j(\dots,r,\dots)=\nu_j(y_1,\dots,\rho(r),\dots,y_m)$, which is $\rho(r)$ if
-$\nu_j(y)=y_i$... precisely: it equals $\nu_j(y)$ when $\rho(r)=y_i$ and
-$1-\nu_j(y)$ otherwise, so it is $\rho(r)\oplus y_i\oplus\nu_j(y)$, that is $\rho$ or
+$M_j(\dots,r,\dots)=\nu_j(y_1,\dots,\rho(r),\dots,y_m)$. It equals $\nu_j(y)$ when
+$\rho(r)=y_i$ and $1-\nu_j(y)$ otherwise, so it is $\rho(r)\oplus y_i\oplus\nu_j(y)$, that is $\rho$ or
 $\neg\rho$ on $R$. $F$ with constants substituted has no larger depth and agrees with
 $\rho$ or $\neg\rho$ on $R$; by duality $D(\rho)\le D(M_j)$. Some $\nu_j$ is not
 constant, for otherwise $h=\rho\circ\nu$ is constant.
@@ -335,3 +334,125 @@ Two trivial factorizations show that item 1 is not tight in general but the sche
 contains the composed formula: $R=\{0,1\}$, $\nu=h$, $\rho=\mathrm{id}$ gives $M=h$ and
 $B=kD(h)$; $R=\{0,1\}^m$, $\nu=\mathrm{id}$, $\rho=h$ gives $M=h^{\times m}$ and
 $B=kD(h)$.
+
+## 4. N55, claims 1 to 3 (and claim 5): no self-similar square for a random kernel
+
+**Setting.** $m\ge3$. $h$ is uniform among all functions $\{0,1\}^m\to\{0,1\}$, that is
+its $2^m$ values are independent uniform bits. $\sigma\colon\{0,1\}^{m\times m}\to
+\{0,1\}^m$ is fixed (it does not depend on $h$). "The identity" is
+$(h\diamond h)(X)=h(\sigma(X))$ for every $X\in\{0,1\}^{m\times m}$.
+
+**Notation.** For distinct $r,r'\in\{0,1\}^m$ and $c\in\{0,1\}^m$, $X(r,r';c)$ is the
+matrix whose row $i$ is $r$ if $c_i=0$ and $r'$ if $c_i=1$;
+$\tau_{r,r'}(c)=\sigma(X(r,r';c))$. $\bar c$ is the complement of $c$.
+
+**Lemma 4.1 (forced equations).** If the identity holds and $(h(r),h(r'))=(0,1)$, then
+$h(\tau_{r,r'}(c))=h(c)$ for every $c$. If it holds and $(h(r),h(r'))=(1,0)$, then
+$h(\tau_{r,r'}(c))=h(\bar c)$ for every $c$.
+
+*Proof.* The inner values of $X(r,r';c)$ are $c$ in the first case and $\bar c$ in the
+second; the identity at $X(r,r';c)$ is the equation. $\square$
+
+**Lemma 4.2 (one case is rich).** For every pair, $|\{c:\tau(c)\ne c\}|+|\{c:\tau(c)\ne
+\bar c\}|\ge2^m$. So one of the two sets has at least $2^{m-1}$ elements.
+
+*Proof.* $c\ne\bar c$, so for each $c$ at least one of $\tau(c)\ne c$, $\tau(c)\ne\bar
+c$ holds. $\square$
+
+**Lemma 4.3 (rank).** Let $W\subseteq\{0,1\}^m$, $U\subseteq\{0,1\}^m\setminus W$, and
+$\varphi\colon U\to\{0,1\}^m$ with $\varphi(u)\ne u$. Consider, over $\mathbb F_2$, the
+linear forms $\ell_u=e_u+e_{\varphi(u)}$ in the unknowns $(e_w)_{w\notin W}$, where
+$e_w:=0$ for $w\in W$. Their rank is at least $|U|/2$.
+
+*Proof.* Let $G$ be the multigraph on $(\{0,1\}^m\setminus W)\cup\{g\}$ with one edge
+$\{u,\hat\varphi(u)\}$ for each $u\in U$, where $\hat\varphi(u)=\varphi(u)$ if
+$\varphi(u)\notin W$ and $\hat\varphi(u)=g$ otherwise. Orient each edge $u\to
+\hat\varphi(u)$: out-degree 1 on $U$, 0 elsewhere (in particular at $g$); no loops.
+(a) *A forest is independent.* If a non-empty set $F$ of edges forms a forest and
+$\sum_{u\in F}\ell_u=0$, every vertex other than $g$ has even degree in $F$. A non-empty
+finite forest has at least two vertices of degree 1, and at most one of them is $g$: a
+contradiction. (b) *A large forest exists.* In a connected component $K$ the number of
+edges is the number of its vertices of out-degree 1, at most $|V(K)|$; so $K$ has at most
+one cycle (edges $-$ vertices $+1\le1$). If $K$ has a cycle, its edges equal its vertices,
+so every vertex of $K$ has out-degree 1, so $g\notin K$ and all vertices of $K$ lie in
+$U$; the cycle has length at least 2 (no loops; a 2-cycle $u\to v\to u$ is a double
+edge). Delete one edge of the cycle in each such component: the rest is a forest. Each
+deleted edge belongs to a component with at least 2 edges, so at most $|U|/2$ edges are
+deleted. $\square$
+
+**Proposition 4.4 (N55, claims 1 and 2, corrected range).** For every $m\ge3$ and every
+fixed $\sigma$:
+$$\Pr_h[\,h\diamond h=h\circ\sigma\,]\ \le\ (3/4)^{2^{m-3}}+2^{-2^{m-3}}\ \le\ 2\,(3/4)^{2^{m-3}} .$$
+
+*Proof.* Let $T=2^{m-3}$ and choose $T$ pairs $(r_t,r'_t)$ with all $2T$ points distinct
+(possible, $2T\le2^m$); let $W$ be the set of these points. For each $t$ choose a case
+$\epsilon_t$ by Lemma 4.2 (applied to $\tau_t=\tau_{r_t,r'_t}$, which depends on $\sigma$
+only): $\epsilon_t=A$ if $|\{c:\tau_t(c)\ne c\}|\ge2^{m-1}$, else $\epsilon_t=B$ (then
+$|\{c:\tau_t(c)\ne\bar c\}|\ge2^{m-1}$). Let $E_t$ be the event
+$(h(r_t),h(r'_t))=(0,1)$ if $\epsilon_t=A$, $=(1,0)$ if $\epsilon_t=B$.
+
+*The events.* $E_t$ depends only on $h$ at the two points of pair $t$. The pairs are
+disjoint, so $E_1,\dots,E_T$ are independent, each of probability $1/4$:
+$\Pr[\text{no }E_t]=(3/4)^T$. This is the first point of the seed's caution: the
+independence holds because the cases $\epsilon_t$ are chosen before $h$ is drawn (from
+$\sigma$ alone) and the pairs are disjoint.
+
+*The equations after revealing.* Condition on the values $h|_W=w$ such that some $E_t$
+holds; let $t^*$ be the least such $t$ (a function of $w$). The values $h|_{\{0,1\}^m
+\setminus W}$ are still independent and uniform, and independent of $w$. Let
+$\psi=\mathrm{id}$ if $\epsilon_{t^*}=A$ and $\psi(c)=\bar c$ if $B$; $\psi$ is a
+bijection. Put $\varphi=\tau_{t^*}\circ\psi^{-1}$. By Lemma 4.1 the identity implies
+$h(u)=h(\varphi(u))$ for every $u$. By the choice of the case, at least $2^{m-1}$ values
+$u$ have $\varphi(u)\ne u$. Let $U$ be those with $u\notin W$: $|U|\ge2^{m-1}-2T=2^{m-2}$.
+The equations $h(u)+h(\varphi(u))=0$, $u\in U$, read as $\ell_u(h)=\beta_u$ with
+$\beta_u=h(\varphi(u))$ if $\varphi(u)\in W$ (a known constant) and $\beta_u=0$
+otherwise. By Lemma 4.3 some $T'\ge|U|/2\ge2^{m-3}=T$ of the forms are independent. An
+independent family of $T'$ forms maps the uniform unknowns to a uniform vector of
+$\mathbb F_2^{T'}$, so the probability that all hold is $2^{-T'}\le2^{-T}$. This is
+the second point of the caution: the rank is taken in the unrevealed values only, with
+the revealed values as constants, and the equations with $u\in W$ are dropped.
+
+*Sum.* $\Pr[\text{identity}]\le\Pr[\text{no }E_t]+\Pr[\text{identity}\mid\text{some
+}E_t]\le(3/4)^T+2^{-T}$, and $2^{-T}\le(3/4)^T$. $\square$
+
+*Difference from the seed.* The seed states $m\ge6$; the proof works for $m\ge3$ (the
+bound is below 1 from $m=5$ on). The seed's sentence "Each $u$ has one equation, and a
+cycle loses one" is Lemma 4.3, (b); that a component with a cycle has at least two
+equations, which the seed does not say, is what gives the factor $1/2$. Otherwise
+confirmed.
+
+**Lemma 4.5 (count; N55, claim 3, first sentence).** For $n\ge1$ variables and $d\ge0$,
+at most $2^{2^d-1}(2n+2)^{2^d}$ functions on $n$ bits have $D\le d$. For $n=m^2$ this is
+at most $2^{2^d(3+2\log m)}$, and at most $2^{m2^d(3+2\log m)}$ maps
+$\sigma\colon\{0,1\}^{m\times m}\to\{0,1\}^m$ have all $m$ output bits of depth at most
+$d$.
+
+*Proof.* Pad a formula of depth $e<d$ to depth exactly $d$ by replacing a leaf $\lambda$
+of depth less than $d$ with $\lambda\wedge\lambda$, repeatedly; the function is
+unchanged. A formula on the complete binary tree of depth $d$ is fixed by $2^d-1$ gate
+types and $2^d$ leaf labels among $2n$ literals and 2 constants. With $n=m^2$:
+$2\cdot(2m^2+2)=4(m^2+1)\le8m^2$, so the count is at most $(8m^2)^{2^d}=2^{2^d(3+2\log
+m)}$. The bits of $\sigma$ are chosen independently: $m$-th power. $\square$
+
+**Proposition 4.6 (N55, claim 3).** For $m\ge4$ and $d\le m-\log m-\log\log m-7$:
+$$\Pr_h\big[\exists\sigma:\ D(\sigma)\le d,\ h\diamond h=h\circ\sigma\big]\ \le\
+2^{\,1-0.0245\cdot2^m} .$$
+
+*Proof.* Union bound over the $\sigma$ of Lemma 4.5 with Proposition 4.4:
+$\log\Pr\le1+m2^d(3+2\log m)-2^{m-3}\log\frac43$. With $2^d\le2^m/(128\,m\log m)$:
+$m2^d(3+2\log m)\le2^m\big(\frac3{128\log m}+\frac1{64}\big)\le2^m\cdot0.02735$ for
+$\log m\ge2$. And $\frac18\log\frac43\ge0.05188$. $\square$
+
+So claim 3 is confirmed, with the rate. (If the bound on $d$ is negative, the set of
+$\sigma$ is empty and the statement is empty.)
+
+**N55, claim 5: not obtained.** I did not write out the wider form
+$h\diamond h=\Phi\circ\Sigma$. What is written: the identity has a solution $\Phi$ if and
+only if $h\diamond h$ is constant on every fibre of $\Sigma$ (definition of a function).
+What is missing: (i) a lemma that for every $\Sigma$ with $s=O(m)$ output bits some fibre
+contains a set of the form "a box with two values in each of about $m/2$ rows", with
+the other rows fixed, stated with its parameters; (ii) the probability, over $h$, that
+$h\diamond h$ is constant on such a box, which needs a forced-equation argument as in
+Proposition 4.4 for a box in place of the sets $X(r,r';\cdot)$; (iii) the union bound
+over $\Sigma$ of small depth, by Lemma 4.5 with $s$ in place of $m$. The seed's remark
+that counting allows the wider form when $s\ge m$ was not checked.
