@@ -17,16 +17,15 @@ table and the test set, and in the log of rounds. The sheets are `G1-refuter.md`
 | GA-0 | exact depths | $D(\mathrm{maj}_3\diamond\mathrm{maj}_3)\le6$; $D(\oplus_9)\le8$ (sheet K-15b) | $D(\mathrm{maj}_3\diamond\mathrm{maj}_3)\ge5$, and $=6$ for monotone formulas; $D(\oplus_9)\ge7$ (sheet K-15b; N57) |
 | GA-1 | largest saving | 0 | nothing better than the general bounds |
 | GA-2 | largest saving | 0 | nothing better than the general bounds |
-| GA-3, one side | saving per level | about $\log\log n$ for kernel K1 (N28) | $O(1)$ for a generic kernel (N58, claim 4); the ceiling of N29 in general |
+| GA-3, one side | saving per level | about $\log\log n$ for kernel K1 (N28) | the ceiling of N29 in general (proved: note K-14). For a generic kernel no bound on the saving is held since the judge audit of 14 Dec (run 362): the entry "$O(1)$ (N58, claim 4)" is struck; GO-7a and GO-7b are held (passed) |
 | GA-3, two sides | saving per level | as one side | open |
 | GA-6 | saving per level, interface of $c$ bits | $D(H)-2$ with $D(H)\ge c-\log\log c-O(1)$ (N49) | open; target: $O(c+\log(rc))$ |
 | GA-4, GA-5 | asleep | | |
 
-Round 1: no end moved; no audit of an item has passed. The excluder line's own sheet
-says that its entry for GA-3, one side, is proved only in the form GO-7c below, and
-that "$O(1)$" rests on a depth bound taken from memory. The cell stays as it is until
-the judge audit of GO-7a to GO-7c; read it with that caution. GA-5 is awake (the
-chair's lines at the end).
+Round 1: no end moved. One entry is struck: in GA-3, one side, the excluder line's
+"$O(1)$ for a generic kernel". Its own sheet gave it up in round 1, and the form it
+put in its place (GO-7c) failed the judge audit (run 362). GA-5 is awake (the chair's
+lines at the end).
 
 ## Standing items of the refuter line
 
@@ -48,7 +47,7 @@ chair's lines at the end).
 | GO-4 | At the floor one set of leaves serves all contexts | N54; note K-28, section 6 | derived. Round 1: **disputed**. The refuter's sheet writes "Broken" for the text of this row read literally, with a counterexample, and "stand" for Propositions 6.2 to 6.4 of the note K-28. The excluder line answers in round 2 (`RULES.md`, section 6) |
 | GO-5 | No self-similar square for a generic kernel | N55; note K-28, section 4 | derived. Round 1: stands, as the note K-28 corrects it |
 | GO-6 | Exact self-similarity makes a kernel easy | N36 | as there. Round 1: stands |
-| GO-7 | One-sided schemes save $O(1)$ on a generic kernel | N58 | derived. Round 1: stands on the seed's text, in the scope that the refuter's sheet names (lists fixed by the advice alone). In the same round its own line restated it as GO-7a to GO-7c below and asks that it read as GO-7c, not "save $O(1)$" |
+| GO-7 | One-sided schemes save $O(1)$ on a generic kernel | N58 | derived. Round 1: stands on the seed's text, in the scope that the refuter's sheet names (lists fixed by the advice alone). In the same round its own line restated it as GO-7a to GO-7c below and asks that it read as GO-7c, not "save $O(1)$". After the judge audit (run 362): **struck** in the form "save $O(1)$" (given up by its own line; not proved, by the audit). What is held of N58: GO-7a and GO-7b |
 
 ## Items entered in round 1
 
@@ -57,9 +56,9 @@ its annex, not here.
 
 | ID | Line | Item | Where | Life |
 |---|---|---|---|---|
-| GO-7a | excluder | N58, claim 1, "confirmed as stated": all but a fraction $0.82\cdot2^{-2m}$ of the kernels on $m$ bits meet condition (G1) of the sheet | `G1-excluder.md`, part 3; annex, Lemmas A.1 and A.2 | claimed; derived, not audited; not yet attacked |
-| GO-7b | excluder | N58, claim 2, "corrected: add '$h$ non-constant'" | `G1-excluder.md`, part 3; annex, Proposition A.4 | claimed; derived, not audited; not yet attacked |
-| GO-7c | excluder | N58, claim 4, "corrected": a covering lemma, and a statement on one-sided schemes whose lists depend on the advice and the node alone; the sheet lists three things that the claim does not give | `G1-excluder.md`, part 3; annex, Lemma A.6, Proposition A.7, Corollary A.8 | claimed; derived, not audited; not yet attacked |
+| GO-7a | excluder | N58, claim 1, "confirmed as stated": all but a fraction $0.82\cdot2^{-2m}$ of the kernels on $m$ bits meet condition (G1) of the sheet | `G1-excluder.md`, part 3; annex, Lemmas A.1 and A.2 | **passed** the judge audit (run 362), "given nothing": derived, audited once. No ruling yet |
+| GO-7b | excluder | N58, claim 2, "corrected: add '$h$ non-constant'" | `G1-excluder.md`, part 3; annex, Proposition A.4 | **passed** the judge audit (run 362), "given nothing": derived, audited once; the counterexample to the seed's wording confirmed. No ruling yet |
+| GO-7c | excluder | N58, claim 4, "corrected": a covering lemma, and a statement on one-sided schemes whose lists depend on the advice and the node alone; the sheet lists three things that the claim does not give | `G1-excluder.md`, part 3; annex, Lemma A.6, Proposition A.7, Corollary A.8 | **struck**: failed in the judge audit (run 362). The reasons, from the audit: (1) the reading that the sheet proposes for GO-7 and T7 ("the lists of a one-sided scheme cost $m-\log\log m-O(1)$ at all but few nodes") claims more than Proposition A.7 proves, which bounds the lists of one advice value only, outside a set of nodes; the audit's counterexample: one advice value given to a single input, whose lists cost $\lceil\log m\rceil$ at every node; (2) point (3) of the refuter's reply on GO-7 is right and is not met: names of unequal length are not covered. The audit holds Lemma A.6, Proposition A.7 and Corollary A.8 correct as stated; they may be entered again as stated |
 
 The refuter line entered no new item in round 1. Its reply holds a counterexample to
 the text of GO-4 and a form of its own for N48, claim 5 (`G1-refuter.md`, part 1).
@@ -118,6 +117,9 @@ Taken up in round 1:
   contexts per leaf "does not separate a refuter from the composed formula". The sheet
   proposes another form of the question and asks a computation for it.
 
+Row GP-5 ends with "By GO-7 a generic kernel has none". Since the judge audit of 14
+Dec (run 362) that sentence has no ground: read the row without it.
+
 ## Test set
 
 Every new item is run against each case by its author (`RULES.md`, section 4, part 4).
@@ -134,16 +136,20 @@ Every new item is run against each case by its author (`RULES.md`, section 4, pa
 
 A construction must not beat T1, T2, T4 or T7. A lemma must allow T2, T3, T5 and T6.
 
-Round 1: the line that holds T7 asks that it be read as GO-7c (`G1-excluder.md`, parts
-3 and 4). Until the judge audit of GO-7a to GO-7c an author who runs a construction
-against T7 says against which reading. T6: the sheet K-07 has passed its audit.
+T7 is suspended since the judge audit of 14 Dec (run 362): "save $O(1)$" is given up
+by its own line and not proved, and the form put in its place (GO-7c) is struck.
+`WP-K2.md`, section 10, item 6, foresaw the case: "If it fails, GO-7, T7 and one line
+of the player brief go." Until the excluder line enters a statement on one-sided
+schemes that passes an audit, a construction is run against T1, T2 and T4, and it must
+not contradict GO-7a and GO-7b, which passed. The dispatch of a round says so in place
+of the brief. T6: the sheet K-07 has passed its audit.
 
 ## Log of rounds
 
 | Round | Date | Runs | Entered | Stands | Struck | Promoted | Scoreboard |
 |---|---|---|---|---|---|---|---|
 | 0 | 13 Dec 2026 | 0 | the opening position | | | | as above |
-| 1 | 14 Dec 2026 | 2 (runs 352, 353) | GO-7a, GO-7b, GO-7c (excluder); none (refuter) | GD-1 (in part), GD-2, GD-3, GD-4, GD-5; GO-1, GO-2, GO-3, GO-5, GO-6, GO-7 (the seed's text) | none; GO-4 is disputed | none | no end moved |
+| 1 | 14 Dec 2026 | 2 (runs 352, 353); then the audits of the notes K-27 and K-28 (runs 361, 360), one judge audit (run 362), one scout run (run 363) | GO-7a, GO-7b, GO-7c (excluder); none (refuter) | GD-1 (in part), GD-2, GD-3, GD-4, GD-5; GO-1, GO-2, GO-3, GO-5, GO-6, GO-7 (the seed's text) | GO-7c, and GO-7 in the form "save $O(1)$" (judge audit); GO-4 is disputed | GO-7a to GO-7c sent to a judge audit: GO-7a and GO-7b passed | no end moved; one entry of the excluder line struck (GA-3, one side) |
 
 Chair's lines (the chair keeps this file; `RULES.md`, sections 8 and 9):
 
@@ -155,3 +161,4 @@ Chair's lines (the chair keeps this file; `RULES.md`, sections 8 and 9):
   - Note K-28 (GO-1, GO-2, GO-4, GO-5): **fail** on its first audit (run 360; `ledger/2026-12-14-K-28-auditor-1.md`): three major defects, each local, fourteen minor. For the items, in the audit's words or close to them. GO-1: the last sentence of Corollary 3.4 (2) is false at $k=1$, inside its stated range; the audit holds the displayed inequalities for $k\ge1$ and the verdict on N51, claim 4; the refuter's sheet had read the corollary "for $k\ge2$" and did not report the difference. GO-5: one constant in the proof of Proposition 4.6 is false, and the stated rate holds by the audit's recomputation; the case $s=m-1$ follows from the proof of Proposition 4.7, so N55, claim 5, is open only for $s\ge m$. GO-2: Lemma 2.1 confirmed. GO-4: Propositions 6.2 to 6.4 confirmed, with one hypothesis not stated; the refuter's counterexample is confirmed by a rerun, and it refutes the text of row GO-4, which is taken from N54, claim 4, and is no statement of the note. The third major defect is in section 2.2 of the note (a lemma of the ruled note K-14 quoted without one hypothesis) and touches no item of the game.
   - The chair's reading of `RULES.md`, section 6, for these two notes: their audits run under `ops/PROTOCOL.md`: a fail returns the note for a repair and a diff read. No item is struck on the fail of a note while the repair is in work. An item is struck when the statement behind it falls in the diff read or in a judge audit. The owner may read it otherwise.
   - The note K-28 is in repair (run 364).
+- 14 Dec 2026: the judge audit of GO-7a to GO-7c (run 362; `ledger/2026-12-14-K-34-auditor-1.md`, with its script and log). GO-7a: pass, given nothing. GO-7b: pass, given nothing. GO-7c: fail, on two major defects that are entered in its row; the audit holds Lemma A.6, Proposition A.7 and Corollary A.8 correct as stated, and finds the bound from memory used as a step nowhere. Six minor defects are listed there, among them two lines on the test set (T1, T2) that are false for small $m$. Of the five points of the refuter's reply on GO-7: (1), (2), (4), (5) are met by the annex; (3) is open. The refuter's own paragraph on GO-7 in its part 2 ("Closed: ...") is wrong as stated, by the audit: the level of protocols is not proved, and "$O(1)$" rests on memory. Entered above: GO-7c and the form "save $O(1)$" of GO-7 struck; the scoreboard cell of GA-3, one side; T7 suspended; row GP-5. Two items of the excluder line are struck in this round; one restates the other. GO-7a and GO-7b are derived and audited once; a ruling "proved" would follow a second, blind reading.
