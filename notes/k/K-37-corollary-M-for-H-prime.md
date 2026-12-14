@@ -49,17 +49,18 @@ Nothing is taken from the seeds of `e2/STATE.md`, from the files `WP-K*.md`, or 
    difference is an additive term $c\log(1+\frac{\log m}{2m})$; over the integers
    $m\ge2$ it is largest at $m=3$, where it is $c\log(1+\frac{\log3}6)\approx0.338\,c$,
    and it tends to 0 as $m\to\infty$. The range starts at $\frac12\log n_1$ in place of
-   $\log n_1$. Cruder forms, given below only for use: $c\log(2m+\log m)\le c\log(3m)$,
-   and $t(m)\le2c\log m$ for $m\ge3$; the same cruder form $2c\log m$ holds for $H$ from
-   $m\ge2$. They are cruder than the displayed bound, not a larger constant.
-   **K-04's route.** Corollary M$'$ (c) bounds what K-04's route draws from a
-   certificate of $H'(t)$: at most $2c\log N$ for $T_N$, at every $N$ with
+   $\log n_1$. Cruder forms, used in parts (b) and (c) of the corollary:
+   $c\log(2m+\log m)\le c\log(3m)$, and $t(m)\le2c\log m$ for $m\ge3$; the same cruder
+   form $2c\log m$ holds for $H$ from $m\ge2$. They are cruder than the displayed bound,
+   not a larger constant.
+   **K-04's route.** Corollary M$'$ (c): from a certificate of $H'(t)$, the bound on
+   $D(T_N)$ that K-04 Lemma 2 gives is at most $2c\log N$, at every $N$ with
    $m_2(N)\ge\max(m_0,3,\frac12\log n_1)$. It holds at all those $N$, whether or not the
    gate $\sigma$ is allowed at the pair $(m_2(N),k_2(N))$ itself, since it bounds $t(m)$
-   through $k^*$ and multiplies by $k$. The count of Section 4 (part D: $\sigma$
-   allowed at the pair for 229813 of 1049590 values of $N$, K-05's gate $h$ for
-   1033146) measures only at how many $N$ Lemma M$'$ applies directly at the pair
-   $(m_2(N),k_2(N))$. (reading) It bears only on a version of the target that asks for
+   through $k^*$ and multiplies by $k$. The count of Section 4 (part D: the fan-in
+   condition of Lemma M$'$ holds at the pair for 229813 of 1049590 values of $N$, that
+   of K-05's Lemma M for 1033146) measures only at how many $N$ Lemma M$'$ applies
+   directly at the pair $(m_2(N),k_2(N))$, the condition $n\ge n_1$ aside. (reading) It bears only on a version of the target that asks for
    the pairs of P2 alone, as K-06, part 6 states one: some
    $h_1,\dots,h_{k_2(N)}$ on $m_2(N)$ bits with
    $\limsup_ND(h_1\diamond\dots\diamond h_{k_2(N)})/\log N=\infty$. It does not bear on
