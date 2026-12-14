@@ -301,6 +301,32 @@ for m in [4, 5, 6]:
         assert minrank >= T
         worst_ratio = min(worst_ratio, minrank / T)
         log(f"    sigma={nm}: least rank over the pairs {minrank} >= T={T}")
+# Proposition 4.7: Sigma with s = m-2 output bits; rank of the class equations >= 2^(m-1)
+for m in [4, 5, 6]:
+    T = 2 ** (m - 3); sb = m - 2
+    log(f"  Prop 4.7: m={m}, s={sb}, 3 pseudo-random maps Sigma, {T} pairs, both orientations")
+    for salt in range(3):
+        Sg = sigma_random(m, 1000 + salt)
+        perm = list(range(1 << m)); random.Random(salt).shuffle(perm)
+        pairs = [(perm[2 * t], perm[2 * t + 1]) for t in range(T)]
+        W = set(p_ for pr in pairs for p_ in pr)
+        least = 10 ** 9
+        for (r, rp) in pairs:
+            kap = [Sg(tuple(rp if (c >> i) & 1 else r for i in range(m))) % (1 << sb) for c in range(1 << m)]
+            for flip in (0, 1):
+                classes = {}
+                for c in range(1 << m):
+                    u = c ^ (((1 << m) - 1) if flip else 0)
+                    classes.setdefault(kap[c], []).append(u)
+                formsP = []
+                for C in classes.values():
+                    Cv = [u for u in C if u not in W]
+                    for u in Cv[1:]:
+                        formsP.append((1 << u) ^ (1 << Cv[0]))
+                rk = rank_gf2(formsP)
+                least = min(least, rk)
+        assert least >= 2 ** (m - 1)
+        log(f"    Sigma=random{salt} (s={sb} bits: value mod 2^s): least rank {least} >= {2 ** (m - 1)}")
 # exact probability at m=4 for the six maps (all 65536 kernels, early exit)
 m = 4
 log("  exact count at m=4: 6 maps sigma x 65536 kernels, each tested until the first failing X")

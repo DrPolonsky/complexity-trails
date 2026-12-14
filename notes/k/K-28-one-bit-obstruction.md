@@ -12,8 +12,9 @@ $x_j$, $\neg x_j$, or the constants $0,1$. A leaf has depth 0; the depth of a fo
 the largest number of gates on a path from the root to a leaf. Non-uniform: one fixed
 function at a time.
 
-*Simplification.* Replace $0\wedge A\to0$, $1\wedge A\to A$, $0\vee A\to A$,
-$1\vee A\to1$ (and symmetrically) until no constant is left below a gate. The result
+*Simplification.* Bottom-up, from the leaves to the root: at a gate with a constant
+child apply $0\wedge A\to0$, $1\wedge A\to A$, $0\vee A\to A$, $1\vee A\to1$ (and
+symmetrically). Afterwards no constant is left below a gate. The result
 computes the same function, is a constant or has no constant leaf, and neither its
 depth nor its number of non-constant leaves rose. So for a non-constant function the
 constants do not change the least depth or the least number of leaves, and this model
@@ -446,16 +447,46 @@ $\log m\ge2$. And $\frac18\log\frac43\ge0.05188$. $\square$
 So claim 3 is confirmed, with the rate. (If the bound on $d$ is negative, the set of
 $\sigma$ is empty and the statement is empty.)
 
-**N55, claim 5: not obtained.** I did not write out the wider form
-$h\diamond h=\Phi\circ\Sigma$. What is written: the identity has a solution $\Phi$ if and
-only if $h\diamond h$ is constant on every fibre of $\Sigma$ (definition of a function).
-What is missing: (i) a lemma that for every $\Sigma$ with $s=O(m)$ output bits some fibre
-contains a set of the form "a box with two values in each of about $m/2$ rows", with
-the other rows fixed, stated with its parameters; (ii) the probability, over $h$, that
-$h\diamond h$ is constant on such a box, which needs a forced-equation argument as in
-Proposition 4.4 for a box in place of the sets $X(r,r';\cdot)$; (iii) the union bound
-over $\Sigma$ of small depth, by Lemma 4.5 with $s$ in place of $m$. The seed's remark
-that counting allows the wider form when $s\ge m$ was not checked.
+**N55, claim 5: not obtained.** I did not obtain the wider form
+$h\diamond h=\Phi\circ\Sigma$ in the range the seed names ($\Sigma$ with $s=O(m)$
+output bits, $s\ge m$). The identity has a solution $\Phi$ if and only if
+$h\diamond h$ is constant on every fibre of $\Sigma$ (definition of a function). What I
+can write out is the range $s\le m-2$, by the method of Proposition 4.4:
+
+**Proposition 4.7 (partial; the range $s\le m-2$).** Let $m\ge3$, $s\le m-2$, and
+$\Sigma\colon\{0,1\}^{m\times m}\to\{0,1\}^s$ fixed. Then
+$\Pr_h[\exists\Phi:\ h\diamond h=\Phi\circ\Sigma]\le2^{-2^{m-3}}+2^{-2^{m-1}}$. For
+$m\ge4$ and $d\le m-\log m-\log\log m-6$, the fraction of $h$ for which some $\Sigma$
+with at most $m-2$ output bits, each of depth at most $d$, and some $\Phi$ satisfy the
+identity is at most $(m-1)\,2^{1-0.07\cdot2^m}$.
+
+*Proof.* Pairs, $W$ and $T=2^{m-3}$ as in Proposition 4.4. Let $E_t$ be the event
+$h(r_t)\ne h(r'_t)$: independent, probability $1/2$ each, so
+$\Pr[\text{no }E_t]=2^{-T}$. Given $h|_W$ with some $E_t$, take the least $t^*$ and let
+$\psi$ be the identity if $(h(r),h(r'))=(0,1)$ and the complement if $(1,0)$; then
+$(h\diamond h)(X(r,r';c))=h(\psi(c))$ (Lemma 4.1). Let
+$\kappa(c)=\Sigma(X(r,r';c))\in\{0,1\}^s$. Constancy on the fibres forces
+$h(\psi(c))=h(\psi(c'))$ whenever $\kappa(c)=\kappa(c')$: $h$ is constant on each
+class of the partition of $\{0,1\}^m$ into the sets $\psi(\kappa^{-1}(z))$, at most
+$2^s$ classes. In each class $C$ with $C\setminus W\ne\emptyset$ fix $u_C\in
+C\setminus W$ and keep the equations $h(u)=h(u_C)$, $u\in C\setminus W$, $u\ne u_C$.
+Their forms $e_u+e_{u_C}$ are independent (each has its own $e_u$), and there are at
+least $|\{0,1\}^m\setminus W|-2^s\ge2^m-2^{m-2}-2^{m-2}=2^{m-1}$ of them. So the
+conditional probability is at most $2^{-2^{m-1}}$. For the second sentence: by Lemma 4.5
+with $s'\le m-2$ bits in place of $m$, at most $\sum_{s'\le m-2}2^{s'2^d(3+2\log m)}\le
+(m-1)2^{m2^d(3+2\log m)}$ maps $\Sigma$; with $2^d\le2^m/(64\,m\log m)$ and $\log
+m\ge2$, $m2^d(3+2\log m)\le2^m(\frac3{128}+\frac1{32})<0.0547\cdot2^m$, and
+$2^{-2^{m-3}}+2^{-2^{m-1}}\le2\cdot2^{-0.125\cdot2^m}$. $\square$
+
+What is missing for claim 5 proper ($s\ge m-1$, where $\kappa$ can be injective and the
+sets $X(r,r';\cdot)$ give no equation): (i) a lemma that for every $\Sigma$ with
+$s=O(m)$ output bits some fibre contains "a box with two values in each of about $m/2$
+rows", the other rows fixed, with its parameters. A density-increment argument over
+the rows (Cauchy-Schwarz on pairs of values of one row) halves the exponent at each
+row and gives only $O(\log(m/s))$ rows when the density is $2^{-s}$; I found no
+argument for $m/2$ rows. (ii) The probability, over $h$, that $h\diamond h$ is constant
+on such a box. (iii) The union bound over $\Sigma$ (Lemma 4.5 with $s$ in place of $m$).
+The seed's remark that counting allows the wider form when $s\ge m$ was not checked.
 
 ## 5. N53, claims 1 to 3: the game with coins, with parity leaves, at small distance
 
@@ -660,6 +691,7 @@ each search.
 | B | N51, Props 3.1 to 3.3, Cor 3.4 (1), $m=2$, $c=2$, all $R\subseteq\{0,1\}^2$ with $\lvert R\rvert\ge2$, all $\nu,\rho$ | 14 kernels, 7072 pairs each, 276 to 348 factorizations each | identity of 3.1 (1) at $k=2$ on all inputs; $D(M_j)\ge D(\nu_j)$; $D(M_j)\ge D(\rho)$ for non-constant $\nu_j$; $B\ge D(h\diamond h)$ (exact values from A); $2B\ge3D(h)$: no violation. The least $B$ at $k=2$ equals $D(h\diamond h)$ for every kernel ($2$ for $\wedge_2$-like, $4$ for $\oplus_2$). The hypothesis "$h$ not constant" is needed: $h\equiv0$, $\nu\equiv00$, $\rho=\oplus_2$ gives $D(M)=0<D(\rho)=2$ |
 | C | N52, Lemma 2.1 | every kernel for $(m,k)=(2,2),(2,3),(3,2)$ | bijection; number of consistent labellings $=2^{m^k}$ (full count for $(2,2),(3,2)$); product count $\prod_in_j(a_i)$ and support in 414336 cells: no violation; constant kernel: support fails |
 | D | N55, Lemmas 4.2, 4.3 | $m=4,5,6$, six maps $\sigma$ (three pseudo-random, first column, sum of rows, diagonal), $2^{m-3}$ disjoint pairs each | Lemma 4.2 and $2\,\mathrm{rank}\ge\lvert U\rvert$ (Gaussian elimination, independent of the forest argument); least rank 8 to 37 against $T=2,4,8$ |
+| D | N55, Prop 4.7 | $m=4,5,6$, $s=m-2$, three pseudo-random $\Sigma$, both orientations per pair | rank of the class equations at least $2^{m-1}$ (equal to it in every case) |
 | D | N55, exact probability at $m=4$ | six maps, all 65536 kernels | 2 to 6 kernels satisfy the identity (the two constants always do), below the bound $0.8125$ (the bound is not below 1 at $m=4$) |
 | E | N53, claim 1 | every difference pattern, $N\le7$ | exact expected cost at most $2\lceil\log N\rceil+4$; every answer correct |
 | E | N53, claim 2 | all functions on $N=2,3,4$ variables | $D_\oplus\le D\le D_\oplus+2\lceil\log N\rceil$, no violation; equality on the right for 2, 2, 10 functions |
@@ -755,7 +787,7 @@ Every "no source found" above is a search record with few queries; the record is
 | N55.1 | corrected (weakened hypothesis): holds for every $m\ge3$, bound $(3/4)^{2^{m-3}}+2^{-2^{m-3}}$ | Prop 4.4 |
 | N55.2 | confirmed, with the missing step (a component with a cycle has at least two equations) | Lemmas 4.1 to 4.3 |
 | N55.3 | confirmed, with the rate $2^{1-0.0245\cdot2^m}$ for $m\ge4$ | Lemma 4.5, Prop 4.6 |
-| N55.5 | not obtained | section 4, end |
+| N55.5 | not obtained for $s\ge m-1$; the range $s\le m-2$ written out (Prop 4.7, derived) | section 4, end |
 
 ## 10. What this note builds on, and what is not verified
 

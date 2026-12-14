@@ -65,6 +65,18 @@ D. N55: Lemmas 4.2, 4.3 and the bound of Proposition 4.4
     sigma=first column: least rank over the pairs 30 >= T=8
     sigma=xor of rows: least rank over the pairs 46 >= T=8
     sigma=diagonal: least rank over the pairs 37 >= T=8
+  Prop 4.7: m=4, s=2, 3 pseudo-random maps Sigma, 2 pairs, both orientations
+    Sigma=random0 (s=2 bits: value mod 2^s): least rank 8 >= 8
+    Sigma=random1 (s=2 bits: value mod 2^s): least rank 8 >= 8
+    Sigma=random2 (s=2 bits: value mod 2^s): least rank 8 >= 8
+  Prop 4.7: m=5, s=3, 3 pseudo-random maps Sigma, 4 pairs, both orientations
+    Sigma=random0 (s=3 bits: value mod 2^s): least rank 16 >= 16
+    Sigma=random1 (s=3 bits: value mod 2^s): least rank 16 >= 16
+    Sigma=random2 (s=3 bits: value mod 2^s): least rank 16 >= 16
+  Prop 4.7: m=6, s=4, 3 pseudo-random maps Sigma, 8 pairs, both orientations
+    Sigma=random0 (s=4 bits: value mod 2^s): least rank 32 >= 32
+    Sigma=random1 (s=4 bits: value mod 2^s): least rank 32 >= 32
+    Sigma=random2 (s=4 bits: value mod 2^s): least rank 32 >= 32
   exact count at m=4: 6 maps sigma x 65536 kernels, each tested until the first failing X
     sigma=random0: 2 kernels satisfy the identity, fraction 0.000031; bound 0.8125
     sigma=random1: 2 kernels satisfy the identity, fraction 0.000031; bound 0.8125
@@ -102,5 +114,5 @@ F. N54: composed formulas, leaf counts, contexts
   composed formulas: 16 pairs (f,g); o_ij = o^f_i o^g_j, row and column sums, and 236 live row contexts checked
   column context with a dead row (f=and2, g=or2): kept leaves 1 < L(and2)=2
 
-all checks passed; time 7.1 s
-mem_watch: peak 0.05 GB of a cap of 8.0 GB (read about once a second); 7 s; exit 0
+all checks passed; time 7.8 s
+mem_watch: peak 0.05 GB of a cap of 8.0 GB (read about once a second); 8 s; exit 0
