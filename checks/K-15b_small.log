@@ -1,0 +1,177 @@
+# build: cc -O2 -o rect checks/K-15b_rect.c (Apple clang version 21.0.0 (clang-2100.4.1.1))
+### and2: rect and2 all dm 4 
+function and2 on n=2 variables; points all: |P1|=1 |P0|=3; mode De Morgan; full levels up to 4
+level 0: 2 maximal rectangles; top reached: no  (0.0 s)
+level 1: 1 maximal rectangles; top reached: yes  (0.0 s)
+RESULT exact depth over P = 1
+FORMULA ( x1 & x0 )
+### and3: rect and3 all dm 4 
+function and3 on n=3 variables; points all: |P1|=1 |P0|=7; mode De Morgan; full levels up to 4
+level 0: 6 maximal rectangles; top reached: no  (0.0 s)
+level 1: 4 maximal rectangles; top reached: no  (0.0 s)
+level 2: 1 maximal rectangles; top reached: yes  (0.0 s)
+RESULT exact depth over P = 2
+FORMULA ( ( x2 & x1 ) & ( x2 & x0 ) )
+### and4: rect and4 all dm 4 
+function and4 on n=4 variables; points all: |P1|=1 |P0|=15; mode De Morgan; full levels up to 4
+level 0: 8 maximal rectangles; top reached: no  (0.0 s)
+level 1: 7 maximal rectangles; top reached: no  (0.0 s)
+level 2: 1 maximal rectangles; top reached: yes  (0.0 s)
+RESULT exact depth over P = 2
+FORMULA ( ( x2 & x1 ) & ( x0 & x3 ) )
+### or2: rect or2 all dm 4 
+function or2 on n=2 variables; points all: |P1|=3 |P0|=1; mode De Morgan; full levels up to 4
+level 0: 2 maximal rectangles; top reached: no  (0.0 s)
+level 1: 1 maximal rectangles; top reached: yes  (0.0 s)
+RESULT exact depth over P = 1
+FORMULA ( x0 | x1 )
+### or3: rect or3 all dm 4 
+function or3 on n=3 variables; points all: |P1|=7 |P0|=1; mode De Morgan; full levels up to 4
+level 0: 6 maximal rectangles; top reached: no  (0.0 s)
+level 1: 4 maximal rectangles; top reached: no  (0.0 s)
+level 2: 1 maximal rectangles; top reached: yes  (0.0 s)
+RESULT exact depth over P = 2
+FORMULA ( ( x0 | x1 ) | ( x0 | x2 ) )
+### or4: rect or4 all dm 4 
+function or4 on n=4 variables; points all: |P1|=15 |P0|=1; mode De Morgan; full levels up to 4
+level 0: 8 maximal rectangles; top reached: no  (0.0 s)
+level 1: 7 maximal rectangles; top reached: no  (0.0 s)
+level 2: 1 maximal rectangles; top reached: yes  (0.0 s)
+RESULT exact depth over P = 2
+FORMULA ( ( x1 | x2 ) | ( x0 | x3 ) )
+### xor2: rect xor2 all dm 4 
+function xor2 on n=2 variables; points all: |P1|=2 |P0|=2; mode De Morgan; full levels up to 4
+level 0: 4 maximal rectangles; top reached: no  (0.0 s)
+level 1: 4 maximal rectangles; top reached: no  (0.0 s)
+level 2: 1 maximal rectangles; top reached: yes  (0.0 s)
+RESULT exact depth over P = 2
+FORMULA ( ( x0 & ~x1 ) | ( x1 & ~x0 ) )
+### xor3: rect xor3 all dm 4 
+function xor3 on n=3 variables; points all: |P1|=4 |P0|=4; mode De Morgan; full levels up to 4
+level 0: 6 maximal rectangles; top reached: no  (0.0 s)
+level 1: 32 maximal rectangles; top reached: no  (0.0 s)
+level 2: 38 maximal rectangles; top reached: no  (0.0 s)
+level 3: 28 maximal rectangles; top reached: no  (0.0 s)
+level 4: 1 maximal rectangles; top reached: yes  (0.0 s)
+RESULT exact depth over P = 4
+FORMULA ( ( ( ( ~x1 & x0 ) | ( ~x1 & x2 ) ) & ( ~x2 | ( ~x1 & ~x0 ) ) ) | ( ( x1 & ( ~x2 | x0 ) ) & ( ~x0 | ( x1 & x2 ) ) ) )
+### xor4: rect xor4 all dm 4 
+function xor4 on n=4 variables; points all: |P1|=8 |P0|=8; mode De Morgan; full levels up to 4
+level 0: 8 maximal rectangles; top reached: no  (0.0 s)
+level 1: 58 maximal rectangles; top reached: no  (0.0 s)
+level 2: 468 maximal rectangles; top reached: no  (0.0 s)
+level 3: 1420 maximal rectangles; top reached: no  (0.0 s)
+level 4: 1 maximal rectangles; top reached: yes  (0.4 s)
+RESULT exact depth over P = 4
+FORMULA ( ( ( ( ~x3 | x0 ) & ( x1 | x2 ) ) & ( ( ~x2 | ~x1 ) & ( ~x0 | x3 ) ) ) | ( ( ( ~x3 | ~x0 ) & ( ~x2 | x1 ) ) & ( ( ~x1 | x2 ) & ( x0 | x3 ) ) ) )
+### ite: rect ite all dm 4 
+function ite on n=3 variables; points all: |P1|=4 |P0|=4; mode De Morgan; full levels up to 4
+level 0: 4 maximal rectangles; top reached: no  (0.0 s)
+level 1: 8 maximal rectangles; top reached: no  (0.0 s)
+level 2: 1 maximal rectangles; top reached: yes  (0.0 s)
+RESULT exact depth over P = 2
+FORMULA ( ( x2 & ~x0 ) | ( x1 & x0 ) )
+### maj3: rect maj3 all dm 4 
+function maj3 on n=3 variables; points all: |P1|=4 |P0|=4; mode De Morgan; full levels up to 4
+level 0: 3 maximal rectangles; top reached: no  (0.0 s)
+level 1: 9 maximal rectangles; top reached: no  (0.0 s)
+level 2: 6 maximal rectangles; top reached: no  (0.0 s)
+level 3: 1 maximal rectangles; top reached: yes  (0.0 s)
+RESULT exact depth over P = 3
+FORMULA ( ( ( x1 | x2 ) & ( x0 | x1 ) ) & ( ( x0 | x2 ) & ( x0 | x1 ) ) )
+### t24: rect t24 all dm 4 
+function t24 on n=4 variables; points all: |P1|=11 |P0|=5; mode De Morgan; full levels up to 4
+level 0: 8 maximal rectangles; top reached: no  (0.0 s)
+level 1: 17 maximal rectangles; top reached: no  (0.0 s)
+level 2: 21 maximal rectangles; top reached: no  (0.0 s)
+level 3: 1 maximal rectangles; top reached: yes  (0.0 s)
+RESULT exact depth over P = 3
+FORMULA ( ( ( x0 | x1 ) & ( x2 | x3 ) ) | ( ( x0 | x2 ) & ( x1 | x3 ) ) )
+### sq_and2: rect sq_and2 all dm 4 
+function sq_and2 on n=4 variables; points all: |P1|=1 |P0|=15; mode De Morgan; full levels up to 4
+level 0: 8 maximal rectangles; top reached: no  (0.0 s)
+level 1: 7 maximal rectangles; top reached: no  (0.0 s)
+level 2: 1 maximal rectangles; top reached: yes  (0.0 s)
+RESULT exact depth over P = 2
+FORMULA ( ( x2 & x1 ) & ( x0 & x3 ) )
+### sq_or2: rect sq_or2 all dm 4 
+function sq_or2 on n=4 variables; points all: |P1|=15 |P0|=1; mode De Morgan; full levels up to 4
+level 0: 8 maximal rectangles; top reached: no  (0.0 s)
+level 1: 7 maximal rectangles; top reached: no  (0.0 s)
+level 2: 1 maximal rectangles; top reached: yes  (0.0 s)
+RESULT exact depth over P = 2
+FORMULA ( ( x1 | x2 ) | ( x0 | x3 ) )
+### sq_xor2: rect sq_xor2 all dm 4 
+function sq_xor2 on n=4 variables; points all: |P1|=8 |P0|=8; mode De Morgan; full levels up to 4
+level 0: 8 maximal rectangles; top reached: no  (0.0 s)
+level 1: 58 maximal rectangles; top reached: no  (0.0 s)
+level 2: 468 maximal rectangles; top reached: no  (0.0 s)
+level 3: 1420 maximal rectangles; top reached: no  (0.0 s)
+level 4: 1 maximal rectangles; top reached: yes  (0.4 s)
+RESULT exact depth over P = 4
+FORMULA ( ( ( ( ~x3 | x0 ) & ( x1 | x2 ) ) & ( ( ~x2 | ~x1 ) & ( ~x0 | x3 ) ) ) | ( ( ( ~x3 | ~x0 ) & ( ~x2 | x1 ) ) & ( ( ~x1 | x2 ) & ( x0 | x3 ) ) ) )
+### sq_and3: rect sq_and3 all dm 2 
+function sq_and3 on n=9 variables; points all: |P1|=1 |P0|=511; mode De Morgan; full levels up to 2
+level 0: 18 maximal rectangles; top reached: no  (0.0 s)
+level 1: 37 maximal rectangles; top reached: no  (0.0 s)
+level 2: 127 maximal rectangles; top reached: no  (0.0 s)
+level 3: top not reached (all pairs of level 2 tried)  (0.0 s)
+level 3, B full: 1 maximal rectangles  (0.0 s)
+level 3, A full: 9 maximal rectangles  (0.0 s)
+RESULT exact depth over P = 4
+FORMULA ( ( ( ( x1 & x3 ) & ( x5 & x6 ) ) & ( ( x2 & x4 ) & ( x0 & x7 ) ) ) & ( ( ( x0 & x3 ) & ( x2 & x6 ) ) & ( ( x1 & x4 ) & ( x5 & x8 ) ) ) )
+### sq_or3: rect sq_or3 all dm 2 
+function sq_or3 on n=9 variables; points all: |P1|=511 |P0|=1; mode De Morgan; full levels up to 2
+level 0: 18 maximal rectangles; top reached: no  (0.0 s)
+level 1: 37 maximal rectangles; top reached: no  (0.0 s)
+level 2: 127 maximal rectangles; top reached: no  (0.0 s)
+level 3: top not reached (all pairs of level 2 tried)  (0.0 s)
+level 3, B full: 9 maximal rectangles  (0.0 s)
+RESULT exact depth over P = 4
+FORMULA ( ( ( ( x8 | x7 ) | ( x4 | x0 ) ) | ( ( x6 | x5 ) | ( x1 | x2 ) ) ) | ( ( ( x4 | x0 ) | ( x8 | x1 ) ) | ( ( x7 | x5 ) | ( x6 | x3 ) ) ) )
+### sq_ite: rect sq_ite all dm 2 
+function sq_ite on n=9 variables; points all: |P1|=256 |P0|=256; mode De Morgan; full levels up to 2
+level 0: 18 maximal rectangles; top reached: no  (0.0 s)
+level 1: 308 maximal rectangles; top reached: no  (0.0 s)
+level 2: 43694 maximal rectangles; top reached: no  (1.9 s)
+level 3: top not reached (all pairs of level 2 tried)  (13.9 s)
+level 3, B full: 414 maximal rectangles  (36.2 s)
+RESULT exact depth over P = 4
+FORMULA ( ( ( ( x8 | x6 ) & ( ~x1 | ~x0 ) ) & ( ( x7 | ~x6 ) & ( ~x2 | x0 ) ) ) | ( ( ( x4 | ~x3 ) & ( ~x0 | x1 ) ) & ( ( x5 | x3 ) & ( x0 | x2 ) ) ) )
+### sq_maj3_depth4: rect sq_maj3 all dm 2 
+function sq_maj3 on n=9 variables; points all: |P1|=256 |P0|=256; mode De Morgan; full levels up to 2
+level 0: 18 maximal rectangles; top reached: no  (0.0 s)
+level 1: 308 maximal rectangles; top reached: no  (0.0 s)
+level 2: 45750 maximal rectangles; top reached: no  (1.8 s)
+level 3: top not reached (all pairs of level 2 tried)  (13.2 s)
+level 3, B full: 2259 maximal rectangles  (32.5 s)
+level 3, A full: 2259 maximal rectangles  (55.4 s)
+RESULT depth over P > 4  (55.4 s)
+### sq_maj3_mono_depth4: rect sq_maj3 minmax mono 2 
+function sq_maj3 on n=9 variables; points minmax: |P1|=27 |P0|=27; mode monotone; full levels up to 2
+level 0: 9 maximal rectangles; top reached: no  (0.0 s)
+level 1: 81 maximal rectangles; top reached: no  (0.0 s)
+level 2: 1476 maximal rectangles; top reached: no  (0.0 s)
+level 3: top not reached (all pairs of level 2 tried)  (0.0 s)
+level 3, B full: 126 maximal rectangles  (0.0 s)
+level 3, A full: 126 maximal rectangles  (0.0 s)
+RESULT depth over P > 4  (0.0 s)
+and2	and2	N=2	depth=1	leaves=2	monotone=True	CORRECT on all 4 inputs
+and3	and3	N=3	depth=2	leaves=4	monotone=True	CORRECT on all 8 inputs
+and4	and4	N=4	depth=2	leaves=4	monotone=True	CORRECT on all 16 inputs
+or2	or2	N=2	depth=1	leaves=2	monotone=True	CORRECT on all 4 inputs
+or3	or3	N=3	depth=2	leaves=4	monotone=True	CORRECT on all 8 inputs
+or4	or4	N=4	depth=2	leaves=4	monotone=True	CORRECT on all 16 inputs
+xor2	xor2	N=2	depth=2	leaves=4	monotone=False	CORRECT on all 4 inputs
+xor3	xor3	N=3	depth=4	leaves=13	monotone=False	CORRECT on all 8 inputs
+xor4	xor4	N=4	depth=4	leaves=16	monotone=False	CORRECT on all 16 inputs
+ite	ite	N=3	depth=2	leaves=4	monotone=False	CORRECT on all 8 inputs
+maj3	maj3	N=3	depth=3	leaves=8	monotone=True	CORRECT on all 8 inputs
+t24	t24	N=4	depth=3	leaves=8	monotone=True	CORRECT on all 16 inputs
+sq_and2	sq_and2	N=4	depth=2	leaves=4	monotone=True	CORRECT on all 16 inputs
+sq_or2	sq_or2	N=4	depth=2	leaves=4	monotone=True	CORRECT on all 16 inputs
+sq_xor2	sq_xor2	N=4	depth=4	leaves=16	monotone=False	CORRECT on all 16 inputs
+sq_and3	sq_and3	N=9	depth=4	leaves=16	monotone=True	CORRECT on all 512 inputs
+sq_or3	sq_or3	N=9	depth=4	leaves=16	monotone=True	CORRECT on all 512 inputs
+sq_ite	sq_ite	N=9	depth=4	leaves=16	monotone=False	CORRECT on all 512 inputs
+18 formulas, 0 wrong
