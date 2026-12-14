@@ -61,7 +61,7 @@ for all $m$, no $T_{m,k}$ fitting in $N$ bits gets more than $C\log N$ this way.
 [proved]. If for every $m\ge m_0$ some $h$ on $m$ bits has $D(h)\ge t(m)$ and
 $D(h\diamond h^{\diamond j})\ge D(h^{\diamond j})+t(m)$ for all $j\ge1$, then $H(t)$. With
 distinct functions: $D(h_k)\ge t(m)$ and $D(h_i\diamond g_{i+1})\ge D(g_{i+1})+t(m)$,
-$g_i=h_i\diamond\dots\diamond h_k$, give $H'(t)$ (in print: Annex A). **Oracle form.** $D_{h,w}$ allows gates for $h$ and $\neg h$ at depth charge $w$. For $H$
+$g_i=h_i\diamond\dots\diamond h_k$, give $H'(t)$ (its shape in print: Annex A). **Oracle form.** $D_{h,w}$ allows gates for $h$ and $\neg h$ at depth charge $w$. For $H$
 (K-05 Prop. E) [proved]: $\exists t\,[t/\log m\to\infty\wedge H(t)]$ iff for some
 $\rho\to\infty$, for all large $m$, some $h$ on $m$ bits depending on all variables has
 $D(h^{\diamond k})\ge\rho(m)\,D_{h,\lceil\log m\rceil}(h^{\diamond k})$ for all $k$. For
@@ -150,22 +150,18 @@ bits; a uniform $h$ has $D(h)>m-1-\log(1+\log(2m+2))$ with probability $>1-2^{-2
 Atom(0) holds [derived, audited]. **Open:** Atom$(t)$, $t\ge1$. Both levels are random
 since the existential form is trivial: $h$ hard, $g$ a hard function of $m/2$ of its
 variables give $D(h\diamond g)-D(g)\ge\frac m2-O(\log m)$; it is "the case $k=2$ of the
-step of K-04 Lemma 7" and "shows nothing for large $k$" [derived, audited]. The printed
+step of K-04 Lemma 7 (variant with distinct functions)" and "shows nothing for large $k$" [derived, audited]. The printed
 one-random-level hypotheses (Koroth, Meir; Gavinsky and others) each imply the
 two-random-level case for their measure (a reading in K-05). Whether Atom$(t)$ implies or
 is implied by $H(t)$ or $H'(t)$: **not argued**. My comparison: the step of Lemma 7 needs
 the gain over the inner iterate $h^{\diamond j}$ (or $g_{i+1}$), for every $j$; Atom asks
-it over an independent uniform $g$, at two levels. **What methods give.** The cubic bound takes its inner cost from parity, whose iterates
-are parity: "no gain for a second hard level" (K-05 §5.3) [derived, on the Ta-1 reading]. Two adversary
-measures (sumPI, ADV): at most $2\log m$ per level [derived, audited; one definition no
-sheet records]. In the sheets [sourced], with K-05's readings (§§6, 7): Filmus, Meir,
-Tal (Thm 8.1, Cor. 8.3) bound $L(f\diamond g)$ for every non-constant $f$, $g$, so two
-random levels too, where Thm 8.1 gives "nothing" (K-05's reading); they prove KRW for
-formula size when $f$ or $g$ is AND or OR. Tal's Lemma 7.1 and Gál, Tal, Trejo Nuñez
-need inner parity or majority, MS-1 the multiplexer; of the communication bounds Wu-4,
-Chukhin and others, Me-1, KM-2: "None has two random functions". From the formula-size
-bounds and MS-1 K-05 derives "no depth gain"; for $g=M_n$ and "the other functions of
-class (iii)" (inner $g$ not parity, $D(g)\ge D(h)-C\log m$) it makes "no claim either way". The method limit (Cor. M) needs $k\ge m/\log m$; at $k=2$ a gate of fan-in $m$ exceeds
+it over an independent uniform $g$, at two levels. **What methods give.** Two adversary measures (sumPI, ADV): at most $2\log m$ per level
+[derived, audited; one definition no sheet records].
+**The composition theorems of the sheets** [sourced]: K-05's sentences on them, in its words, each with the list it names
+and its line (K-05 l. 675 to 677, 749 to 794, 860 to 871), are in Annex E, with the
+sheets' row names. They include a gain that K-05 derives from Tal's Lemma 7.1 for inner
+parity, on the Ta-1 reading (Lemma C) [derived, on that reading], of whose bound it says
+"it gives no gain for a second hard level" (l. 677). The method limit (Cor. M) needs $k\ge m/\log m$; at $k=2$ a gate of fan-in $m$ exceeds
 $\lfloor\log m^2\rfloor$ once $m>4$: it misses the atom (derived here). Seed N9:
 corrected; one sentence refuted.
 
@@ -202,15 +198,19 @@ for $H$, proved locality.
 **Against it, as a critic would say.**
 
 (1) *The 1995 program restated.* The step from per-level gain to separation is in print
-(Meir 2020; KRW); M-10 §2.8 lists "every hypothesis" as open. Of the composition
-theorems recorded (§4), Filmus, Meir, Tal cover two random levels, and their Thm 8.1
-gives "nothing" there (K-05's reading); K-05 derives "no depth gain" from the formula-size bounds and
-MS-1; of four communication bounds, "None has two random functions".
+(Meir 2020; KRW); M-10 §2.8 lists "every hypothesis" as open. On the composition
+theorems of the sheets (row names: Annex E), K-05 writes, of Filmus, Meir, Tal's Thm 8.1
+for two random levels: "My reading: it gives nothing for two random levels" (l. 864); of
+FMT-1, FMT-3, FMT-2, Gál, Tal, Trejo Nuñez Thms 3.1, 4.2 and MS-1: "I derive no depth
+gain from any of them" (l. 777); of Wu-4, Chukhin and others, Me-1, KM-2: "None has two
+random functions" (l. 871). From Tal's Lemma 7.1 it derives a gain over inner parity,
+on the Ta-1 reading (Lemma C, l. 749 to 757) [derived, on that reading], with "no gain
+for a second hard level" (l. 677).
 
 (2) *Constant factors are worthless.* By the ceiling they give $\Theta(\log N)$. The
 $2\log m$ per level of Claim D1 [derived, audited] is the floor's order. Of the methods of
-§4: two adversary measures give at most $2\log m$ [derived, audited]; the cubic bound, "no
-gain for a second hard level" [Ta-1 reading]; two random levels, gain 0 [derived, audited]. A gain $\omega(\log m)$ with $k\ge3$ hard non-parity levels is open.
+§4: two adversary measures give at most $2\log m$ [derived, audited]; Lemma C's bound, "no
+gain for a second hard level" (K-05 l. 677) [Ta-1 reading]; two random levels, gain 0 [derived, audited]. A gain $\omega(\log m)$ with $k\ge3$ hard non-parity levels is open.
 
 (3) *Composition is not additive.* Two levels of $T_2^n$ cost at least $\log\log n$ less
 than the sum (Pudlák, §3.1). For $n=2^b$, $D((T_2^n)^{\diamond k})\le kb+6k+\lceil\log b\rceil+1$,
@@ -271,7 +271,7 @@ for one $k$ per $N$.
 | 3.4 | Allender, Koucký Thms 4.5 to 4.7, Prop. 3.10, caveat J p. 14:23 | M-10 LT5 to LT7; M-07 §§2.1, 2.1a, 5; M-01 §3 | sourced; steps to $\mathsf P$ derived, audited; the oracle circuit below the threshold derived in M-10 LT5 col. 8 |
 | (annex only) | Seed N16 corrected: a superlinear-size threshold at log depth is printed (Thm 4.5) | M-10 §6.2, LT5 | derived, audited |
 | 4 | Atom$(t)$; Atom(0); "why both levels random"; the N9 verdicts | K-05 §§6, 7, l. 819 to 892 | derived, audited; the two-level display kept at derived by the K-05 ruling |
-| 4 | Sheets' composition theorems: FMT-1 to FMT-3 "every non-constant $f$", "every non-constant $g$" (K-03b row FMT-1, l. 411); FMT Thm 8.1 on two random levels: "My reading: it gives nothing for two random levels" (K-05 l. 864); Tal Lemma 7.1 and GTT "need inner parity or majority" (l. 864 to 865); Wu-4, Chukhin and others, Me-1, KM-2: "None has two random functions" (l. 866 to 871); from FMT-1, FMT-3, FMT-2, GTT, MS-1: "I derive no depth gain from any of them" (l. 777); $g=M_n$: "no claim either way" (l. 780); "For the other functions of class (iii) I make no claim either way" (l. 794); FMT p. 3, AND, OR (`ledger/2026-12-09-K-05-auditor-6.md` m6) | K-05 §§6, 7; K-03b | sourced as the sheets record them; the readings are K-05's (derived, audited) |
+| 4, 6 | Sheets' composition theorems: K-05's sentences, quoted with their lines | Annex E | sourced as the sheets record them; K-05's readings and Lemma C derived (Lemma C on the Ta-1 reading) |
 | 4 | Cor. M does not reach $k=2$ | K-05 §4.1 case (ii), here | derived here |
 | 5 | Search terms and nearest sources: the table below | K-04 §11 (from K-04-prior-art §4); K-05 §§4.2, 6, 7 (K-05-prior-art §0); M-08 §6 | audited notes; the searches are records, not surveys |
 | 5 | Read depths, versions: KRW, author copy of the journal (K-02); Razborov, Rudich, author copy of the journal, read in full (R-02 §0); Meir 2020, ECCC rev. 2; Gavinsky and others, ECCC rev. 11; Meir 2025, arXiv v5; de Rezende and others, arXiv v3; Cook, Mertz, cm25 (M-10 LT2; K-04 §11); Lipton, Williams, V2 (M-03); Allender, Koucký, J-a and the journal J on page images (M-01, M-07 §5); Håstad 1986, the 1989 text, sections (M-08-prior-art §4.1); Håstad 1998, Tal, sections (K-03a list); Chen and others, J. ACM 69(4) 2022, version of record (M-06) | K-02; R-02 §0; M-10 LT2, LT5; K-04 §11; M-03; M-01; M-07 §5; M-08-prior-art; K-03a; M-06 | as the sheets give them |
@@ -340,6 +340,66 @@ levels; whether one level pays it is not determined (K-18 row 5: "No sheet recor
 value of $D(T_2^m)$"; lower bounds owed by K-13). Per level $b+6$ in the limit: no $H(t)$
 with $t>\log n+6$ from this kernel (derived here). Also proved: a $KW_f$ protocol of cost
 $c$ gives a formula of depth $\le c$. K-18 and K-11: Annex A, last rows.
+
+## Annex E. The composition theorems of the sheets, in K-05's words (outside the four pages)
+
+Each item quotes `notes/k/K-05-oracle-gates-and-the-atom.md` at the lines named, word for
+word, and says of which list K-05 says it. Row names: FMT-1, FMT-2, FMT-3 are Filmus,
+Meir, Tal, Thm 8.1, Cor. 8.2, Cor. 8.3 (K-03b, from l. 411); Gál, Tal, Trejo Nuñez Thms 3.1,
+4.2 (K-05-prior-art 2.8, row B5 b); MS-1 is Mihajlin, Smal, Thm 9, with the multiplexer
+function $M_n$ as inner function (K-03b l. 402); KM-3 and KM-2 are Koroth, Meir, Thm 6 and
+Cor. 9 (K-03a l. 166, 160); Wu-4 is Wu, Thm 4.2 (K-03b l. 419); Me-1 is Meir, Thm 3.1
+(K-03b l. 397); Ta-1 is Tal, Lemma 7.1 (K-03a l. 146).
+
+1. **Class (iii)** (inner $g$ not a parity, with $D(g)\ge D(h)-C\log m$; K-05 l. 758),
+   l. 770 to 777: "What the sheets record for class (iii). Formula-size bounds with a
+   general inner function: FMT-1, FMT-3 (every non-constant $g$, measured by
+   $\mathrm{Adv}_s(g)$ or $\mathrm{Khr}(g)$; K-03b), FMT-2 ($g$ with
+   $\mathrm{Adv}_s^2(g)\ge L(g)^{1-O(1/\sqrt{\log L(g)})}$); with inner majority or
+   majority-like functions: Gál, Tal, Trejo Nuñez Thms 3.1, 4.2 (K-05-PA 2.8, row B5 b);
+   a communication bound with the multiplexer function as inner function: MS-1 (K-03b),
+   whose proof rests on the bound KM-3, with its proof deferred to a version not found
+   (K-03b, scout's remarks). I derive no depth gain from any of them." Said of: FMT-1,
+   FMT-3, FMT-2, Gál, Tal, Trejo Nuñez Thms 3.1, 4.2, MS-1.
+2. l. 777 to 781: "MS-1, with the equality of depth and the communication complexity of
+   the Karchmer–Wigderson relation and an upper bound $D(M_n)\le n+O(\log n)$, might give
+   one for $g=M_n$; neither step is taken from a sheet or written out here, so I make no
+   claim either way for $g=M_n$." Said of: MS-1 and $g=M_n$.
+3. l. 781: "For $g$ uniformly random on $m'\ge m$ bits, FMT-1 cannot give one (my
+   comparison)". Said of: FMT-1, inner $g$ random on $m'\ge m$ bits; K-05's comparison.
+4. l. 791 to 794: "**No source found** that states a gain $D(h\diamond g)\ge
+   D(g)+\omega(\log m)$ for $g$ uniformly random on $m'\ge m$ bits, or for
+   $g=h_2^{\diamond j}$ with $h_2$ as above, after a search under: S6 to S9; T5, T10
+   (K-05-PA Section 0); and the sources of K-03a and K-03b. For the other functions of
+   class (iii) I make no claim either way."
+5. **Inner parity, from Ta-1 (Tal's Lemma 7.1)**, l. 749 to 753: "(ii) *Inner parity of
+   every size* (**Ta-1 reading**, Section 5.3). For every non-constant $h$ on $m$ bits and
+   every $m'\ge1$: $D(h\diamond\oplus_{m'})-D(\oplus_{m'})>\log L(h)+\log c_1-2$ (Lemma C).
+   For the $h$ of Lemma F (a), $m\ge3$: $>m-3-\log(4+\log(m+1))+\log c_1$ (Corollary C a),
+   which is $\omega(\log m)$, for every $m'$, also when $D(\oplus_{m'})\ge D(h)$". The
+   reading is K-05's ("Ta-1 reading": that Tal's $\Theta$ holds with one constant for all
+   outer functions); Lemma C's lower bound and Corollary C (a) are derived on it, not ruled
+   (`ledger/2026-12-09-K-05-chair-2.md`). K-05's verdict on N9 (l. 45): "inner parity of
+   every size gets $\log L(h)-O(1)$ (Lemma C, Ta-1 reading)".
+6. **The bound of Lemma C read as a depth bound**, l. 675 to 677: "It charges for one
+   level, the outer one; it gets the inner level's cost from the easy parity, whose
+   iterates are themselves parity (c), so it gives no gain for a second hard level."
+7. **Two random levels, formula size**, l. 860 to 865: "Formula size. Filmus, Meir, Tal,
+   Thm 8.1, p. 33, with Remark 7.8, p. 31 (K-05-PA 2.15): ... so it gives at most
+   $L(h)/O(m^2)$ on the right, less than $L(h)\le L(h\diamond g)$, which restriction
+   already gives (Lemma T's argument for formulas). My reading: it gives nothing for two
+   random levels. Tal's Lemma 7.1 and GTT need inner parity or majority." Said of: FMT
+   Thm 8.1 (the reading); Tal's Lemma 7.1 and Gál, Tal, Trejo Nuñez (the last sentence).
+8. **Communication, with relations**, l. 866 to 871: "Wu-4 ...: outer the universal
+   relation $U_m$, inner a random $f$ on $n$ bits ... Chukhin and others, Cor. 2, p. 26:3:
+   outer $\mathrm{XOR}_m$, inner random, strong composition. Me-1 (K-03b): outer every
+   $f$, inner some $g$, strong composition. KM-2 (K-03a): $U_m\diamond U_n$. None has two
+   random functions." Said of: Wu-4, Chukhin and others Cor. 2, Me-1, KM-2.
+9. **FMT p. 3, AND and OR.** Not in K-05's lists. K-03b l. 463 records that the
+   conjecture "holds when either $f$ or $g$ is the AND or the OR function" (no citation
+   given); K-05-prior-art l. 617: "stated on p. 3 without a theorem number or a citation in
+   that sentence". The referee of K-05 (`ledger/2026-12-09-K-05-auditor-6.md`, m6): "The
+   note makes no claim about it".
 
 ## Annex B. Not verified
 
