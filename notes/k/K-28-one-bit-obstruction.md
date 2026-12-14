@@ -555,3 +555,99 @@ bits; $x\ne y$ since $f(x)\ne f(y)$). $\square$
 The existence of the field $\mathbb F_{2^s}$ is used without proof (standard algebra;
 to be sourced if an audit asks). The script checks Lemma 5.4 for small $s,d$
 (section 8).
+
+## 6. N54, claims 1 to 3: leaves by rows and by columns
+
+**Setting.** $f$ on $m$ bits, $g$ on $n$ bits. $\Phi$ is a formula for $f\diamond g$ on
+the variables $X_{ij}$ ($i\le m$, $j\le n$). $o_{ij}$ is the number of leaves of $\Phi$
+that read $X_{ij}$ (as $X_{ij}$ or $\neg X_{ij}$). A *row context* for row $i$ is an
+assignment $Z$ of all rows other than $i$; a *column context* for column $j$ is an
+assignment of all entries outside column $j$. For a restriction, the *kept* leaves are
+the non-constant leaves of the simplified restricted formula (section 1).
+
+**Lemma 6.1 (contexts keep a full formula).**
+
+1. Let $Z$ be a row context for row $i$ such that $y\mapsto f(c_1,\dots,y,\dots,c_m)$,
+   with $c_{i'}=g(Z_{i'})$, is not constant. Then $\Phi|_Z$ computes $g(X_i)$ or
+   $\neg g(X_i)$, and keeps at least $L(g)$ leaves, all in row $i$.
+2. Let $Z$ be a column context for column $j$ (rows $X_{i,-j}=a_i$) such that for
+   every row $i$ the function $t\mapsto g(a_i,t)$ (entry $j$ free) is not constant.
+   Then $\Phi|_Z$ computes $y\mapsto f(y\oplus b)$ on the column ($b_i=g(a_i,0)$), and
+   keeps at least $L(f)$ leaves, all in column $j$.
+
+*Proof.* (1) $\Phi|_Z$ computes $f(c_1,\dots,g(X_i),\dots,c_m)$, which is $g(X_i)$ or
+$\neg g(X_i)$ because a non-constant function of one bit is $y$ or $\neg y$. Its
+remaining variables are those of row $i$. After simplification it is a formula without
+constants (the function is not constant, since $g$ is not: a non-constant
+$y\mapsto f(\dots)$ composed with a constant $g$ would be constant, so the hypothesis
+forces $g$ non-constant... see the remark below) for $g$ or $\neg g$, so it has at least
+$L(g)=L(\neg g)$ leaves. (2) Under $Z$, $g(X_i)=g(a_i,X_{ij})=b_i\oplus X_{ij}$, so
+$\Phi|_Z$ computes $f(y\oplus b)$ with $y$ the column. $L(f(\cdot\oplus b))=L(f)$ (swap
+the literals of the variables with $b_i=1$). The rest as in (1), for non-constant $f$.
+$\square$
+
+*Remark on (1).* If $g$ is constant the hypothesis of (1) cannot hold (then $c$ does not
+depend on $X_i$, but the hypothesis is about $y$, a free bit); the formula then
+computes a constant and $L(g)=0$ under our conventions, so (1) still holds with
+"at least $0$ leaves". The statement is used below only for non-constant $g$.
+
+**Proposition 6.2 (N54, claim 1).** Let $f$ depend on its $i$-th input and $g$ be not
+constant. Then $\sum_jo_{ij}\ge L(g)$. Let $g$ depend on its $j$-th input and $f$ be not
+constant. Then $\sum_io_{ij}\ge L(f)$. In the setting of N47 (both depend on all inputs)
+both hold for every $i$ and every $j$.
+
+*Proof.* Rows: $f$ depends on input $i$, so there is $c\in\{0,1\}^m$ with
+$f(c)\ne f(c\oplus e_i)$. Since $g$ is not constant, pick rows $Z_{i'}$ with
+$g(Z_{i'})=c_{i'}$. Lemma 6.1 (1): the kept leaves, at least $L(g)$, are leaves of
+$\Phi$ in row $i$; there are $\sum_jo_{ij}$ of those. Columns: there is $a$ with
+$g(a)\ne g(a\oplus e_j)$; give every row the entries of $a$ outside column $j$. Lemma
+6.1 (2): at least $L(f)$ kept leaves, all in column $j$. $\square$
+
+Confirmed, with the hypotheses named (the seed takes them from N47).
+
+**Proposition 6.3 (N54, claim 2).**
+
+1. Let $F$ be a formula for $f$ and $G$ one for $g$, and $\Phi=F\circ G$ the composed
+   formula: every leaf $y_i$ of $F$ replaced by a copy of $G$ on row $i$, every leaf
+   $\neg y_i$ by a copy of $G^*$ on row $i$. Then $o_{ij}=o^f_i\,o^g_j$, where $o^f_i$
+   is the number of leaves of $F$ reading $y_i$ and $o^g_j$ that of $G$ reading $x_j$.
+2. Let $h$ be non-constant on $m$ bits and $\Phi$ a formula for $h\diamond h$ with at
+   most $C\,m\,L(h)$ leaves, $C>0$. Then more than $m/2$ rows have
+   $\sum_jo_{ij}\le2C\,L(h)$; the same for columns.
+
+*Proof.* (1) Each of the $o^f_i$ leaves of $F$ that read $y_i$ becomes a copy of $G$ or
+$G^*$, and both read $x_j$ at exactly $o^g_j$ leaves (duality). (2) Rows: the sets of
+leaves of the rows are disjoint, so $\sum_i\sum_jo_{ij}\le CmL(h)$. If at least $m/2$
+rows had $\sum_jo_{ij}>2CL(h)$, the total would exceed $CmL(h)$. Columns: the same.
+$\square$ (The seed says "at least half", which holds.) Confirmed.
+
+**Proposition 6.4 (N54, claim 3).**
+
+1. Every row context as in Lemma 6.1 (1) keeps at least $L(g)$ leaves of row $i$.
+2. In the composed formula $F\circ G$, a row context $Z$ keeps the leaves of exactly
+   $q$ copies of $G$ or $G^*$ on row $i$, where $q$ is the number of leaves of the
+   simplification of $F|_{y_{-i}=c_{-i}}$ that read $y_i$; $1\le q\le o^f_i$ under the
+   hypothesis of Lemma 6.1 (1). The value $q=1$ occurs: for $f=\oplus_2$ with
+   $F=(y_1\wedge\neg y_2)\vee(\neg y_1\wedge y_2)$, $o^f_1=2$, and the context $c_2=0$
+   simplifies $F$ to $y_1$. So "a context can keep as little as one copy, a fraction
+   $1/o^f_i$" is true as an existence statement, for suitable $F$ and context.
+3. If $\sum_jo_{ij}\le2C\,L(g)$, every row context as in Lemma 6.1 (1) keeps at least
+   the fraction $1/(2C)$ of the leaves of row $i$. If $\sum_io_{ij}\le2C\,L(f)$, every
+   column context as in Lemma 6.1 (2) keeps at least the fraction $1/(2C)$ of the
+   leaves of column $j$.
+
+*Proof.* (1) is Lemma 6.1 (1). (2) Under $Z$ every copy on a row $i'\ne i$ has only
+constant leaves and simplifies to the constant $c_{i'}$ (or its negation for $G^*$,
+which matches the literal $\neg y_{i'}$ of $F$). The copies on row $i$ have no constant
+leaf and are not touched by simplification. So the simplified $\Phi|_Z$ is the
+simplified $F|_{y_{-i}=c_{-i}}$ with each surviving leaf $y_i$ or $\neg y_i$ replaced
+by its copy. Under the hypothesis this function of $y_i$ is not constant, so $q\ge1$.
+The example is a direct check. (3) (1), and Lemma 6.1 (2), divided by the bound on the
+row or column. $\square$
+
+*Correction of wording.* The seed's "The same holds for columns and $f$" holds for
+column contexts in which **every** row is live in column $j$ (Lemma 6.1 (2)). For a
+column context where some row has $g(a_i,\cdot)$ constant, $\Phi|_Z$ computes a
+restriction of $f$, which can have fewer than $L(f)$ leaves (example: $f=\wedge_2$,
+a context that makes row 1 constant 1 leaves $y_2$, one leaf, while $L(\wedge_2)=2$).
+With that hypothesis claim 3 is confirmed.
