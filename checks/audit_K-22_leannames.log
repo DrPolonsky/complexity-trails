@@ -1,0 +1,77 @@
+files: 9819
+
+# declarations
+OK   HasFormula expected: Models.lean found in: ['FormulaHomogeneous.lean', 'FormulaProjection.lean', 'ModelBorder.lean', 'Models.lean'] (4)
+OK   HasABP expected: Models.lean found in: ['ABPHomogeneousComponent.lean', 'ModelBorder.lean', 'Models.lean', 'ProjectionModel.lean'] (4)
+OK   ABP.size expected: Models.lean found in: ['Catalyst.lean', 'CatalystSubstitutionNetwork.lean', 'DescentColonyMaterialized.lean', 'DescentContactDonorFrontPrice.lean', 'DescentContactPreROMPrice.lean', 'DescentContactWidthPage.lean'] (77)
+OK   circuitModel expected: GridCircuitTransfer.lean found in: ['GridCircuitTransfer.lean'] (1)
+OK   formulaModel expected: PathFormulaTransfer.lean found in: ['PathFormulaTransfer.lean'] (1)
+OK   abpModel expected: FixedGraphABP.lean found in: ['FixedGraphABP.lean'] (1)
+OK   degreeModelClosure expected: DegreeBorder.lean found in: ['DegreeBorder.lean'] (1)
+OK   DegreeBorderAtMost expected: DegreeBorder.lean found in: ['DegreeBorder.lean', 'DegreeBorderProjection.lean'] (2)
+OK   GraphBorderAtMost expected: FixedWitnessTransfer.lean found in: ['FixedWitnessTransfer.lean'] (1)
+OK   degreeModelClosure_projection expected: DegreeBorderProjection.lean found in: ['DegreeBorderProjection.lean'] (1)
+OK   DegreeBorderAtMost.projection expected: DegreeBorderProjection.lean found in: ['DegreeBorderProjection.lean', 'DescentOrdinaryMarkProject.lean', 'DescentOrdinaryRankIssued.lean', 'DescentPlacedInvoiceVolume.lean', 'DescentResetRetainedPlacement.lean', 'DescentScalarActorPublisher.lean'] (8)
+OK   HasFormula.homogeneousComponent expected: FormulaHomogeneous.lean found in: ['ABPHomogeneousComponent.lean', 'FormulaHomogeneous.lean'] (2)
+OK   HasFormula.project expected: FormulaProjection.lean found in: ['DescentDatedOriginCodes.lean', 'DescentFallbackGLWindow.lean', 'DescentNamedOrdinaryCode.lean', 'DescentOrdinaryPeerChart.lean', 'DescentPackedFlowPadding.lean', 'DescentPackedNodeDigit.lean'] (18)
+OK   HomogeneousFlat expected: FlatPrices.lean found in: ['FlatPrices.lean'] (1)
+OK   AllHomogeneousFlats expected: FlatPrices.lean found in: ['FlatPrices.lean'] (1)
+OK   prime_flats expected: PrimeFlats.lean found in: ['PrimeFlats.lean'] (1)
+OK   diagonal_eq_meanWidth expected: BallWidth.lean found in: ['BallWidth.lean'] (1)
+OK   meanWidth_image_le_sqrt_card expected: BallWidth.lean found in: ['BallWidth.lean'] (1)
+OK   equalityWireRaw_price expected: GraphWirePrice.lean found in: ['GraphWirePrice.lean'] (1)
+OK   equalityWireRaw_price_antipodal expected: GraphWirePrice.lean found in: ['GraphWirePrice.lean'] (1)
+OK   cut_price_le expected: ForceCutRank.lean found in: ['ForceCutRank.lean'] (1)
+OK   force_cut_rank expected: ForceCutRank.lean found in: ['ForceCutRank.lean'] (1)
+OK   hard_load_le_of_rankSumsOn expected: ForcedRankSums.lean found in: ['ForcedRankSums.lean'] (1)
+OK   fixed_cut_family_hard expected: FixedCutFamilyForcing.lean found in: ['FixedCutFamilyForcing.lean'] (1)
+OK   circuit_balanced_factors expected: CircuitBalancedFactors.lean found in: ['CircuitBalancedFactors.lean'] (1)
+OK   balancedFamily expected: CircuitSlotFactors.lean found in: ['CircuitSlotFactors.lean'] (1)
+OK   cutFactorization_of_products expected: CircuitSlotFactors.lean found in: ['CircuitSlotFactors.lean'] (1)
+OK   border_circuit_slot_sums expected: CircuitSlotBorder.lean found in: ['CircuitSlotBorder.lean'] (1)
+OK   border_circuit_wire_cut_sums expected: CircuitSlotBorder.lean found in: ['CircuitSlotBorder.lean'] (1)
+OK   balanced_cut expected: GridBalancedCuts.lean found in: ['GridBalancedCuts.lean'] (1)
+OK   fixed_grid_hard expected: FixedGridCircuit.lean found in: ['FixedGridCircuit.lean'] (1)
+OK   grid_witness_of_flats expected: FixedGridCircuit.lean found in: ['FixedGridCircuit.lean'] (1)
+OK   FixedGridCircuitHardness expected: GridCircuitTransfer.lean found in: ['GridCircuitTransfer.lean'] (1)
+OK   grid_witness_separation expected: GridSeparation.lean found in: ['GridSeparation.lean'] (1)
+OK   abp_first_cut expected: ABPFirstCut.lean found in: ['ABPFirstCut.lean'] (1)
+OK   hasABP_first_cut expected: ABPFirstCut.lean found in: ['ABPFirstCut.lean'] (1)
+OK   border_abp_wire_cut_sums expected: GraphWireFirstCut.lean found in: ['GraphWireFirstCut.lean'] (1)
+OK   trees_eventually_not_borderABP_of_flats expected: TreeABPSeparation.lean found in: ['TreeABPSeparation.lean'] (1)
+OK   trees_not_borderABP_of_flats expected: TreeABPSeparation.lean found in: ['TreeABPSeparation.lean'] (1)
+OK   trees_not_isVBP_of_flats expected: TreeABPSeparation.lean found in: ['TreeABPSeparation.lean'] (1)
+OK   log_cutwidth_unbounded expected: BinaryTreeCutwidth.lean found in: ['BinaryTreeCutwidth.lean'] (1)
+OK   hasFormula_factorization expected: FormulaPartitions.lean found in: ['FormulaPartitions.lean'] (1)
+OK   hasFormula_sparse_factorization expected: FormulaPartitions.lean found in: ['FormulaPartitions.lean'] (1)
+OK   partition_factors expected: FormulaPartitionRank.lean found in: ['FormulaPartitionRank.lean'] (1)
+OK   blockCount expected: ConnectedFormulaForcing.lean found in: ['ConnectedFormulaForcing.lean', 'PathBlockGrowth.lean', 'TaggedSortLiftStage.lean'] (3)
+OK   connected_force_of_partition_closure expected: ConnectedFormulaForcing.lean found in: ['ConnectedFormulaForcing.lean'] (1)
+OK   connected_formula_force expected: FixedPathFormula.lean found in: ['FixedPathFormula.lean'] (1)
+OK   fixed_path_hard expected: FixedPathFormula.lean found in: ['FixedPathFormula.lean'] (1)
+OK   paths_eventually_not_borderFormula_of_flats expected: FixedPathFormula.lean found in: ['FixedPathFormula.lean'] (1)
+OK   paths_not_borderFormula_of_flats expected: FixedPathFormula.lean found in: ['FixedPathFormula.lean'] (1)
+OK   exists_balanced expected: FormulaBalance.lean found in: ['FormulaBalance.lean'] (1)
+OK   exists_balanced_cost expected: FormulaBalance.lean found in: ['FormulaBalance.lean'] (1)
+OK   GraphUpperBounds expected: GraphClassification.lean found in: ['GraphClassification.lean'] (1)
+OK   GraphBorderNecessity expected: GraphClassification.lean found in: ['GraphClassification.lean'] (1)
+OK   LowDegreeGraphTheorem expected: GraphClassification.lean found in: ['GraphClassification.lean'] (1)
+DIFF separations_of_prime_flats expected: ValiantSeparation.lean found in: ['SeparationFromFlats.lean'] (1)
+OK   vp_ssubset_vnp expected: ValiantSeparation.lean found in: ['ValiantSeparation.lean'] (1)
+DIFF vp_eq expected: ValiantSeparation.lean found in: ['Valiant.lean'] (1)
+OK   SpectralPlacementPrices expected: - found in: [] (0)
+
+# sorry in code (comments stripped): 0 []
+# admit in code: 22 ['DescentDatedMatchedRoutedArguments.lean', 'DescentDatedOriginalRegisteredHeads.lean', 'DescentDatedOriginalTaggedHeads.lean', 'DescentDatedRegisteredTicketBoard.lean', 'DescentDatedTaggedTicketBoard.lean', 'DescentDatedTicketPreparationTotal.lean', 'DescentNamedCutVectorPages.lean', 'DescentNamedProfiledCalendarRate.lean', 'DescentReachedAtomFieldRAM.lean', 'DescentScalarActorTickets.lean']
+# axiom declarations: 0 []
+# files with the word axiom anywhere: 1 ['FlatPrices.lean']
+
+# GraphUpperBounds / GraphBorderNecessity in code: 7
+  GraphClassification.lean:58: structure GraphUpperBounds (F : Type*) [Field F] : Prop where
+  GraphClassification.lean:67: structure GraphBorderNecessity (F : Type*) [Field F] : Prop where
+  GraphClassification.lean:76: AllHomogeneousFlats (AlgebraicClosure (⊥ : Subfield F)) → GraphUpperBounds F ∧ GraphBorderNecessity F
+  GraphClassification.lean:76: AllHomogeneousFlats (AlgebraicClosure (⊥ : Subfield F)) → GraphUpperBounds F ∧ GraphBorderNecessity F
+  GraphWitnessSeparation.lean:22: theorem paths_not_borderFormula (F : Type*) [Field F] (lower : GraphBorderNecessity F) :
+  GraphWitnessSeparation.lean:26: theorem trees_not_borderABP (F : Type*) [Field F] (lower : GraphBorderNecessity F) :
+  GridSeparation.lean:13: theorem grid_witness_separation (F : Type*) [Field F] (lower : GraphBorderNecessity F) :
+mem_watch: peak 0.01 GB of a cap of 8.0 GB (read about once a second); 21 s; exit 0
