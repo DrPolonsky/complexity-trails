@@ -1,0 +1,4 @@
+n=3 k=3: |A|=1594323 |B|=1594323 degree counts A->B {8: 1594323} B->A {8: 1594323}; exactly (n-1)^k=8, 2^k=8: True
+n=5 k=2: |A|=31250 |B|=125000 degree counts A->B {16: 31250} B->A {4: 125000}; exactly (n-1)^k=16, 2^k=4: True
+ALL OK
+mem_watch: peak 0.31 GB of a cap of 4.0 GB (read about once a second); 7 s; exit 0
