@@ -172,8 +172,9 @@ $\lceil r\rceil^+=\max(0,\lceil r\rceil)$.
 3. If $|X|\ge2$: $\mathrm{CC}(R)<c_0+\log\frac1p+\log\ln|X|+1$. Hence
    $D^1_A(R)\le\mathrm{CC}(R)\le D^1_A(R)+\log\ln|X|+1$.
 4. The same with the players exchanged and $|Y|$ in place of $|X|$.
-5. Witness form: the same with $|w(X)|$ in place of $|X|$; and $|\mathcal W|$ may be
-   used in place of $|w(X)|$ when $|\mathcal W|\ge2$.
+5. Witness form: the bounds of items 1 to 3 for the given protocol (not the second
+   sentence of item 3, on $D^1_A$) hold with $|w(X)|$ in place of $|X|$; and
+   $|\mathcal W|$ may be used in place of $|w(X)|$ when $|\mathcal W|\ge2$.
 6. If (a) holds only on $X'\subseteq X$, $X'\ne\emptyset$: items 1 to 3 hold for the
    relation $R$ restricted to $X'\times Y$, with $|X'|$. Nothing follows for $X\setminus
    X'$. If $X'\ne X$, then $\mathrm{CC}(R)\le1+\max(\mathrm{CC}(R|_{X'\times
@@ -205,11 +206,34 @@ $|w(X)|=1$ the bound of item 1 is below the bound with $|\mathcal W|\ge2$. Item 
 the proof of item 2 used (a) only for the $x$ it covers; the last bound: Alice first
 says whether $x\in X'$. $\square$
 
-**What differs from the seed.** The seed states, for $|X|\ge3$,
-$D(R)\le D^1(R)+\log\ln|X|+2$. That is true and follows from item 3. The constant 2
-improves to 1, and $|X|\ge3$ to $|X|\ge2$. For $|X|=1$ the seed's formula has
+**What differs from the seed.** The seed defines its $D^1(R)$ with Alice vouching (a
+predicate $G(x,\rho)$ of her input; "the same definition with the players exchanged"
+gives a second measure), and the proof of its Lemma 29.1 has Alice name the index over
+$X$. So the seed's $D^1$ there is $D^1_A$ of Definition 1.1, and its inequality reads, for
+$|X|\ge3$, $D(R)\le D^1_A(R)+\log\ln|X|+2$. That is true and follows from item 3. The
+constant 2 improves to 1, and $|X|\ge3$ to $|X|\ge2$. For $|X|=1$ the seed's formula has
 $\log\ln1=-\infty$ and is false as written; item 1 replaces it. The seed's own proof is
 right for $|X|\ge3$: there $a\ge\ln3>1$ and $\lceil\log t\rceil<\log(a+1)+1\le\log a+2$.
+
+**With the minimum over both players the inequality is false.** Read with
+$D^1=\min(D^1_A,D^1_B)$ of Definition 1.1, the inequality
+$D(R)\le D^1(R)+\log\ln|X|+2$ fails. Example (given by the referee of this note): $q=9$,
+$X=\{0,1,2\}$, $Y=Z=\mathbb F_2^q\setminus\{0\}$, and $(x,y,a)\in R$ iff
+$\langle a,y\rangle=1$ (inner product over $\mathbb F_2$); Alice's input plays no part.
+Bob vouching: coins $a\in Z$, uniform; $\Pi_a$ the tree with one leaf labelled $a$
+($c_0=0$); $G(y,a)$ iff $\langle a,y\rangle=1$. For $y\ne0$ the map
+$a\mapsto\langle a,y\rangle$ is a non-zero linear form, so exactly $2^{q-1}$ vectors give
+1, none of them $0$; hence $p=2^{q-1}/(2^q-1)=\frac{256}{511}$ (check C10) and
+$D^1(R)\le D^1_B(R)\le\log\frac{511}{256}<0.998$. On the other side, take a protocol tree
+that solves $R$ and fix $x$. The labels of the leaves that the inputs $y$ reach span
+$\mathbb F_2^q$: a non-zero $y$ orthogonal to all of them would reach a wrong label. So at
+least $q=9$ leaves are reached, and $\mathrm{CC}(R)\ge\lceil\log9\rceil=4$. But
+$D^1(R)+\log\ln3+2<0.998+0.136+2<3.14$. **What holds for the minimum:** if
+$\max(|X|,|Y|)\ge2$, then $\mathrm{CC}(R)\le D^1(R)+\log\ln\max(|X|,|Y|)+1$. Proof: by
+items 3 and 4, $\mathrm{CC}(R)\le D^1_A(R)+\log\ln|X|+1$ if $|X|\ge2$ and
+$\mathrm{CC}(R)\le D^1_B(R)+\log\ln|Y|+1$ if $|Y|\ge2$; by item 1 and its exchanged form,
+$\mathrm{CC}(R)\le D^1_A(R)$ if $|X|=1$ and $\mathrm{CC}(R)\le D^1_B(R)$ if $|Y|=1$, which is
+below the bound as $\log\ln2+1>0$; and $\ln$ is increasing.
 
 **Lemma 2.3 (two-sided product coins).** In the setting of Definition 1.3, with
 $|X|,|Y|\ge2$:
@@ -295,8 +319,10 @@ $|Y|$. Then $D(f)\le\mathrm{CC}(R)$ (K-12, Lemma 2.1). $\square$
   $|X|=1$ or $|Y|=1$, where that side's term is $0$, below $\log\frac1{p_A}+k\log m+0.472$,
 resp. the same with $p_B$) gives the ceiling
   $D(f)-(c_0+\log\frac1{p_A}+\log\frac1{p_B})<2k\log m+0.95$: at most $2\log m+1/k$ per
-  level. For coins whose goodness is a joint predicate, Proposition 2.4 shows that no
-  ceiling of this kind holds.
+  level. For coins whose goodness is a joint predicate, Proposition 2.4 and its proof
+  show at $k=1$ ($h=f$ on $N$ bits, so $m=N$): $D(f)-(c_0+\log\frac1p)>N-\log\log(6N)-1-\log N$,
+  which exceeds $a\log N+b$ for any fixed $a,b$ once $N$ is large. So no ceiling of the
+  form $a\,k\log m+b$ holds at $k=1$. For $k\ge2$ nothing is proved here.
 - It says nothing about how small $D^1(\mathrm{KW}_f)$ itself is. The seed's reading
   ("a kernel that refutes $H(t)$ of N7 for $t=\omega(\log m)$ must lose, per level, more
   than $O(\log m)$; one-sided coins cannot do this") is confirmed in this form: the
@@ -312,8 +338,13 @@ $T^{\diamond k}$. (For $b=1$, $T_2^2=\wedge_2$, there is one witness tree and no
 name.)
 
 - Coin strings: the systems of length $5k$ (K-12 §1.4), uniform: a finite set.
-- $\Pi_\sigma$: rounds 1 to 3 of K-12 §5.1 with system $\sigma$, cut at depth
-  $c_0=kb+5k$ (first remark after Definition 1.1).
+- $\Pi_\sigma$: steps 1 to 3 of rounds $0,\dots,k-1$ of K-12 §5.1, without phase 0, with
+  the system $\sigma$ in place of $\sigma_s$. The rules of K-12 define the moves only when
+  $\sigma$ is good for $W(x)$ (step 1 needs $r_j$ finite, step 3 needs $\chi$ to separate
+  Alice's pair). At every node where they define no owner or no move, Alice owns the node
+  and sends 0. The tree so defined is then cut at depth $c_0=kb+5k$, with the leaves made by the cut
+  labelled arbitrarily (first remark after Definition 1.1). Runs on which $\sigma$ is good
+  for $W(x)$ are those of K-12 and end above the cut, by (b) below.
 - Witness form: $w(x)=W(x)$, the witness tree of $x$ (a function of $x$ alone, K-12
   §1.4), $\mathcal W$ the witness trees, $G'(W,\sigma)$: "$\sigma$ is good for $W$".
 - (a): by Lemma 26.1 (proved), $\Pr[G'(W,\sigma)]>1-2^{-0.39k-1}\ge\frac12$; so
@@ -420,7 +451,7 @@ $O(\ell)$ bits are enough. In the second step $P_2$ sends the results of applyin
 $h_{j(i)}$ on $x_i$, for every $i$, which requires $O(\ell\cdot\log t)$ bits."
 **Theorem 1**: "There exists a (partial) function $f$ with communication complexity
 $C(f)=\Theta(\log n)$, and amortized communication complexity
-$\overline C(f)=\limsup_{\ell\to\infty}\frac1\ell C(f^{(\ell)})=O(1)$.
+$\overline C(f)=\limsup_{\ell\to\infty}\frac1\ell C(f^{(\ell)})=O(1)$."
 
 *A check of Lemma 1, as printed.* Lemma 1 states that for every $t$-subset $S$ of
 $M=\{0,\dots,m-1\}$ at least half of $H$ is one-to-one on $S$; a check by the auditor of
@@ -570,7 +601,7 @@ for $r\ge1$; check C8).
 | E1 coin, goodness, density | $G(x,\rho)$ a predicate of Alice's $x$, density $\ge p$ | in print: no distribution. In the first case "$H(x,v)=0$" is a predicate of $x\in F_0$ for each column $v$; a density $\frac12$ for one side exists by Proposition 5.2's use of Lemma 3.6 (as printed; proof not read) | the predicate of one side's input, yes; the density, not in print |
 | E2 covering family | $\rho_1,\dots,\rho_t$ | $v^{(1)},\dots,v^{(t)}\in F_1$ (or $u^{(j)}\in F_0$), $t\le\min\{n,\ell\}$ | yes |
 | E3 fixed in advance, or computed and sent | fixed; covers every input of one player | fixed once $H$ is fixed, before the input $x$; covers every $x\in F_0$ (or every $x\in F_1$); which side, decided by the halving | yes |
-| E4 how found | Lemma 2.1, used in the proof of Lemma 2.2, item 2: a greedy step that picks a coin good for at least a $p$-fraction of the uncovered inputs; at $p=\frac12$ each pick halves the uncovered set. Count of Lemma 2.1: $\lceil\ln|U|/p\rceil$, at $p=\frac12$ and $|U|=r$: $\lceil2\ln r\rceil$. The same greedy stops within $t'=\lfloor\log r\rfloor+1$ picks at $p=\frac12$ (Lemma 2.1′) | a two-sided halving with no distribution: "Each picked column halves $R$ and each picked row halves $C$"; count "at most $\lceil\log_2(r+1)\rceil$ columns" | the step that halves the uncovered set, yes; the counts: $\lceil\log_2(r+1)\rceil=\lfloor\log r\rfloor+1$ for $r\ge1$ (check C8), the count of Lemma 2.1′, not that of Lemma 2.1; the per-input density of Lemma 2.1, no (the printed step uses the density of the whole submatrix $R\times C$) |
+| E4 how found | Lemma 2.1, used in the proof of Lemma 2.2, item 2: a greedy step that picks a coin good for at least a $p$-fraction of the uncovered inputs; at $p=\frac12$ each pick halves the uncovered set. Count of Lemma 2.1: $\lceil\ln|U|/p\rceil$ for $|U|\ge2$, at $p=\frac12$ and $|U|=r\ge2$: $\lceil2\ln r\rceil$ (for $r=1$: one). The same greedy stops within $t'=\lfloor\log r\rfloor+1$ picks at $p=\frac12$ (Lemma 2.1′) | a two-sided halving with no distribution: "Each picked column halves $R$ and each picked row halves $C$"; count "at most $\lceil\log_2(r+1)\rceil$ columns" | the step that halves the uncovered set, yes; the counts: $\lceil\log_2(r+1)\rceil=\lfloor\log r\rfloor+1$ for $r\ge1$ (check C8), the count of Lemma 2.1′, not that of Lemma 2.1; the per-input density of Lemma 2.1, no (the printed step uses the density of the whole submatrix $R\times C$) |
 | E5 who names the index | the vouching player, $\lceil\log t\rceil$ bits | in print nobody: a balanced $\wedge$ over $t$ terms, adding depth $\lceil\log_2t\rceil$ | not in print |
 | E6 terms | $c_0$; $\log\frac1p$; $\log\ln|X|$ | $c_0$: the depth $\max\{d,\lceil\log_2n\rceil\}+1$ of one term; $\log\frac1p+\log\ln|X|$: the added depth $\lceil\log_2t\rceil$ with $t\le\lceil\log_2(r+1)\rceil$, $r$ the number of distinct rows | yes, in the paper's convention |
 
@@ -638,7 +669,8 @@ All entries below are the builder's reading (5.1 to 5.3).
   names "advice", "private coins of one player", "one-sided randomness",
   "derandomization by a union bound over one player's inputs" (in Q6, Q7 and in the
   reading, as §4.3 records); for the three items that §4.3 names: the definition of a
-  protocol with one-sided coins as in N29; the bound $D(R)\le D^1(R)+\log\ln|X|+2$ with
+  protocol with one-sided coins as in N29; the bound $D(R)\le D^1(R)+\log\ln|X|+2$ (the
+  seed's $D^1$, that is $D^1_A$ of Definition 1.1) with
   its constants; the ceiling of Corollary 29.2 for $h^{\diamond k}$. This is a search
   record, open at the end (the K-11 ruling, item 5). The witness form, the per-level
   sentence and the reading of N27 were not searched as separate items; for N27 the
@@ -745,7 +777,8 @@ $\sum q\le s_k-1$. Total at most $\lceil\log t\rceil+k(e+1+c_0)+s_k-1$. Lemma 2.
 K-12 turns the protocol into a monotone formula of that depth. $\square$
 
 **Reading, and the seed's claim.** $s_k\le1.3863(k-1)\log C+0.9482k+2.39$, and for
-$C\ge2$, $e_k\le2C^{k-1}$, so the last term is at most $(k-1)\log C+\log\log M+3$ (for
+$C\ge2$, $e_k\le2C^{k-1}$, so for $M\ge2$ the last term is at most
+$(k-1)\log C+\log\log M+3$ (for
 $C=1$: $\log k+\log\log M+2$). Hence
 $$D_m(h^{\diamond k})< k\bigl(c_0+\log\tfrac1p+2.39\log C+2.95\bigr)+\log\log M+O(1)
 \quad(C\ge2,\ M\ge2),$$
@@ -1023,10 +1056,10 @@ $D(h^{\diamond k})$ is. **Open.**
 | --- | --- | --- |
 | N29 definition | corrected: made exact (depth $c_0$ per tree; $G$ a predicate of one input; $D^1$ an infimum; exchanged version; witness form); $G$ depending on $y$ shown to break the lemma | §1, Prop. 2.4 |
 | N29 Lemma 29.1, left inequality | confirmed | Lemma 2.2 (3) |
-| N29 Lemma 29.1, right inequality ($|X|\ge3$, constant 2) | confirmed as stated; sharpened: constant 1, $|X|\ge2$, exact form $c_0+\lceil\log(\ln|X|/p)\rceil^+$; $|X|=1$ treated separately | Lemma 2.2 |
+| N29 Lemma 29.1, right inequality ($|X|\ge3$, constant 2) | confirmed with the seed's $D^1$, which is $D^1_A$ (Alice vouching, the size of her side); false with the minimum $D^1=\min(D^1_A,D^1_B)$ of Definition 1.1 (example in §2); for the minimum, $\mathrm{CC}(R)\le D^1(R)+\log\ln\max(|X|,|Y|)+1$; sharpened: constant 1, $|X|\ge2$, exact form $c_0+\lceil\log(\ln|X|/p)\rceil^+$; $|X|=1$ treated separately | Lemma 2.2 |
 | N29 "$|X|$ may be replaced by $|\mathcal W|$" | confirmed, with $|\mathcal W|\ge2$ or $|w(X)|$ | Lemma 2.2 (5) |
 | N29 Corollary 29.2 | confirmed; constant $-2$ improves to $-0.472$; stated for $\mathrm{CC}$ and $D$; $X=f^{-1}(1)\subseteq\{0,1\}^{m^k}$; $h$ non-constant needed | Cor. 3.2, Lemma 3.1 |
-| N29 "at most $\log m+2/k$ per level" | confirmed, with "however organised" limited to goodness by one input; product coins: $2\log m+1/k$; joint goodness: no ceiling | §3 |
+| N29 "at most $\log m+2/k$ per level" | confirmed, with "however organised" limited to goodness by one input; product coins: $2\log m+1/k$; joint goodness: no ceiling of the form $a\,k\log m+b$ at $k=1$ (Prop. 2.4 and its proof), $k\ge2$ not treated | §3 |
 | N29 reading (N27 is the case $h=T$) | confirmed; numbers checked against K-12 | §4, C3 |
 | N29 reading ($H(t)$; "one-sided coins cannot do this") | confirmed, read as a bound on the saving $D-D^1$ (Cor. 3.2); clarified: it says nothing on how small $D^1$ itself is | §3 |
 | N29 remark (shared coins) | not treated (figures from memory); Prop. 2.4 gives the qualitative point | §2 |

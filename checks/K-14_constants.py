@@ -27,6 +27,9 @@ C8  Section 5.3: floor(log2 r) + 1 == ceil(log2(r + 1)) for 1 <= r <= 10^5 (exac
     integers); and Lemma 2.1' (weighted greedy) on random small weighted matrices: the
     greedy family covers within t' = least j >= 1 with |U|(1-p)^j < 1 (exact rationals).
 C9  Section 8: log2(t^t/t!) >= t log2 e - log2 e - log2 t for 1 <= t <= 199 (floats).
+C10 Section 2, the example with the minimum D^1: for q = 9, every non-zero y in F_2^q has
+    exactly 2^(q-1) = 256 non-zero a with <a,y> = 1 (exhaustive, exact), so p = 256/511;
+    and log2(511/256) + log2 ln 3 + 2 < 4 (floats).
 Revised in the second run of K-14: C3b now tests both sides of the difference
 (-1 <= diff <= 1); C7 to C9 added. Third run: the label "Lemma 29.1'" of C3 renamed
 "Lemma 2.2 item 2" (the note's Lemma 2.1' is the weighted covering lemma); C8 allows
@@ -290,6 +293,15 @@ def c9():
     report("C9", ok, "(log2(t^t/t!) >= t log2 e - log2 e - log2 t for t <= 199)")
 
 
+def c10():
+    q = 9
+    vecs = range(1, 2 ** q)
+    ok = all(sum(1 for a in vecs if bin(a & y).count("1") % 2 == 1) == 2 ** (q - 1) for y in vecs)
+    val = math.log2(511 / 256) + math.log2(math.log(3)) + 2
+    ok = ok and val < 4
+    report("C10", ok, f"(q = 9: 256 good coins for every y; D^1 bound + log ln 3 + 2 = {val:.4f} < 4)")
+
+
 if __name__ == "__main__":
     c1()
     c2()
@@ -300,4 +312,5 @@ if __name__ == "__main__":
     c7()
     c8()
     c9()
+    c10()
     print("ALL:", "PASS" if ALL_OK else "FAIL")

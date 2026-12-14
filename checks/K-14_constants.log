@@ -26,4 +26,5 @@ C6: PASS (F(D) <= (6m)^(2^D)/3 for m <= 6, D <= 4)
 C7: PASS (N - log log 6N - 1 > 2 log N + 2 for 16 <= N <= 10^4)
 C8: PASS (identity for r <= 10^5; weighted greedy within t' on 300 random cases, 139 with zero weights)
 C9: PASS (log2(t^t/t!) >= t log2 e - log2 e - log2 t for t <= 199)
+C10: PASS (q = 9: 256 good coins for every y; D^1 bound + log ln 3 + 2 = 3.1329 < 4)
 ALL: PASS
