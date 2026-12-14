@@ -202,23 +202,29 @@ one player only."
 **What follows for sentence (b), case by case.** Let $h$ on $m\ge1$ bits be not
 constant, $k\ge1$, $f=h^{\diamond k}$, $R=\mathrm{KW}_f$; note $|X|,|Y|\le2^{m^k}-1$.
 
-1. *Alice vouching, $|X|\ge2$* (Lemma 2.2, item 3): every such protocol has
+1. *Alice vouching, $|X|\ge2$* (row Q7): every such protocol has
    $\mathrm{CC}(R)-(c_0+\log\frac1p)<\log\ln|X|+1<k\log m+0.472$, and
    $\mathrm{CC}(R)-D^1_A(R)\le\log\ln|X|+1$. The price comes from the covering step
-   (Lemma 2.1 with $U=X$, in the proof of item 2): Alice names one of
+   (row Q3 with $U=X$, in K-14's proof of row Q6): Alice names one of
    $\lceil\ln|X|/p\rceil$ strings.
-2. *Alice vouching, $|X|=1$* (Lemma 2.2, item 1): $\mathrm{CC}(R)\le c_0\le
+2. *Alice vouching, $|X|=1$* (row Q5): $\mathrm{CC}(R)\le c_0\le
    c_0+\log\frac1p$, so the gap is at most $0$ and $\mathrm{CC}(R)\le D^1_A(R)$. The
    expression $\log\ln|X|+1$ is not defined there ($\log\ln1=-\infty$), and the bound of
    case 1 must not be read at $|X|=1$. The case occurs: $h=\wedge_m$ gives
    $X=\{1^{m^k}\}$.
-3. *Bob vouching:* cases 1 and 2 with $|Y|$ and $D^1_B$ (Lemma 2.2, item 4); $|Y|=1$
+3. *Bob vouching:* cases 1 and 2 with $|Y|$ and $D^1_B$ (row Q8); $|Y|=1$
    occurs for $h=\vee_m$.
-4. *The minimum $D^1$:* $\mathrm{CC}(R)-D^1(R)\le\log\ln\max(|X|,|Y|)+1$ (the paragraph
-   on the minimum; here $\max(|X|,|Y|)\ge2$ as soon as $m^k\ge2$, and for $m^k=1$ the
-   game is that of a literal, $\mathrm{CC}=0$). With $|X|$ alone in place of the maximum
-   the bound for $D^1$ is false in general (the example there).
-5. *In every case* (Corollary 3.2): $c_0+\log\frac1p>\mathrm{CC}(R)-k\log m-0.472$ for
+4. *The minimum $D^1$:* $\mathrm{CC}(R)-D^1(R)\le\log\ln\max(|X|,|Y|)+1$. This is row
+   Q10, which the ruling lists as **derived**; so this case is derived at most. The same
+   bound follows from rows Q5, Q7 and Q8, each proved: for each side, Q7 (or Q5 when that
+   side has one input, as $\log\ln2+1>0$) bounds $\mathrm{CC}(R)$ by that side's $D^1$
+   plus at most $\log\ln\max(|X|,|Y|)+1$, and $\ln$ is increasing. Here
+   $\max(|X|,|Y|)\ge2$ as soon as $m^k\ge2$, and for $m^k=1$ the game is that of a
+   literal, $\mathrm{CC}=0$. With $|X|$ alone in place of the maximum the bound for $D^1$
+   is false for general relations: row Q9, which the ruling lists as **derived**. Its
+   relation is not a Karchmer-Wigderson game (Alice's input plays no part), so it shows
+   nothing for $R=\mathrm{KW}_{h^{\diamond k}}$ (second audit, N3).
+5. *In every case* (row Q13): $c_0+\log\frac1p>\mathrm{CC}(R)-k\log m-0.472$ for
    every protocol with either player vouching, hence $\mathrm{CC}(R)-D^1(R)\le k\log
    m+0.472$ (an infimum of costs each above $\mathrm{CC}(R)-k\log m-0.472$), and per
    level $(D(f)-(c_0+\log\frac1p))/k<\log m+0.472/k$.
@@ -229,25 +235,31 @@ $k\log m+0.472$, that is below $\log m+0.472/k$ per level; when the vouching sid
 least two inputs, its gap is below $\log\ln(\text{its number of inputs})+1$, and this
 comes from covering that side's inputs in the whole game (a greedy cover; a union bound
 gives the same count), not "the inputs of a node"; when it has one input, the gap is at
-most $0$.** The phrase "per level" is arithmetic: $\log\ln|X|<\log(m^k\ln2)$ because the
+most $0$.** This form rests on rows Q3, Q5, Q6, Q7, Q8 and Q13, each proved in the
+ruling. The remark that a union bound gives the same count is row Q4, not listed in the
+ruling, and nothing here rests on it. Case 4 (row Q10, derived) is not part of this
+form. The phrase "per level" is arithmetic: $\log\ln|X|<\log(m^k\ln2)$ because the
 input has $m^k$ bits. It is an upper bound on what any one-sided-coin protocol saves. It
 does not say that K1, or any protocol, saves that much. ("The ceiling of the package":
 the package's own statement was not read in this run or the first; I compare only with
 K-14.)
 
 **Sentence (d)** is given as a hypothesis of the statement, not as a property of K1:
-Corollary 3.2 holds for coins whose goodness is a predicate of one player's input
-(Definition 1.1, item 3). Proposition 2.4 shows that without this hypothesis the
-conclusion of Lemma 2.2, item 3, fails. For two-sided product coins, Lemma 2.3 and the
-paragraph after Corollary 3.2 give the weaker ceiling $2k\log m+0.95$ (with the term of a
-side dropped when that side has one input). Whether the package's protocol K1 is a
-protocol with one-sided coins is K-14's section 4 (its reading of N27), which I did not
-reread; I do not use it.
+row Q13 (proved) holds for coins whose goodness is a predicate of one player's input
+(the definition in row Q1, item 3; a definition, not listed in the ruling). Row Q12
+(proved) shows that without this hypothesis the conclusion of row Q7 fails. For
+two-sided product coins (row Q2, a definition, not listed in the ruling), K-14's
+paragraph after Corollary 3.2 (row Q14, not listed in the ruling) derives from Lemma 2.3
+(row Q11, proved) the weaker ceiling $2k\log m+0.95$ (with the term of a side dropped
+when that side has one input). Whether the package's protocol K1 is a protocol with
+one-sided coins is K-14's section 4 (its reading of N27; the ruling lists that reading
+as derived, "What keeps a weaker status", item 2), which I did not reread; I do not use
+it.
 
-Sentence (c) is **not given**. Lemma 2.2 and Corollary 3.2 bound $\mathrm{CC}-D^1$ from
-above. They give no lower bound on $D^1(\mathrm{KW}_{h^{\diamond k}})$, so nothing about
-"information which coin is good" being paid at every node (K-14 says so itself, section
-3, "What the corollary says, and what it does not", third item). The inference "by
+Sentence (c) is **not given**. Rows Q7, Q8 and Q13 (each proved) bound
+$\mathrm{CC}-D^1_A$, $\mathrm{CC}-D^1_B$ and the gap of each protocol from above. They give no lower bound on $D^1(\mathrm{KW}_{h^{\diamond k}})$, so nothing about
+"information which coin is good" being paid at every node (K-14 says so itself: row Q15,
+not listed in the ruling). The inference "by
 claim 1 that is new at every node" passes from Lemma 2.1 of this note (a statement about
 inputs) to a statement about protocols. No step of that passage is written in the seed
 or here. Sentence (a) is a name.
