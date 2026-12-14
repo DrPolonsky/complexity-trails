@@ -43,7 +43,7 @@ $x_i\ne y_i$. The audited files hold $D(f)=C(KW_f)$ only as Thm 2.2 of Karchmer,
 Wigderson 1995 (KRW), cited there from Karchmer, Wigderson [sourced as a citation], with
 no fan-in or negation convention. Seed N3's "a formula is a protocol with the same tree"
 is not found there. **The source is owed by issue K-01.** One direction is proved since
-the ledger (§7).
+the ledger (K-12 Lemma 2.1, Annex D).
 
 ## 3. The forms of the missing lemma
 
@@ -219,18 +219,14 @@ recorded; both are proved for the stronger $H(t)$. A version for the pairs of P2
 $h_1,\dots,h_{k_2(N)}$ on $m_2(N)$ bits with $\limsup_N D(h_1\diamond\dots\diamond h_k)/\log N=\infty$
 gives the target by K-04 Lemma 2 and the last step of the proof of Thm 4 (derived here).
 
-| Form | Step to the target | Natural proofs, as recorded | Locality (test 5) |
-| --- | --- | --- | --- |
-| composition | proved | "does not seem" (3 sources); search open | $H$: witness, limit proved; $H'$: witness derived, audited; limit n.r. |
-| circuit evaluation | printed $\mathsf{NC}\ne\mathsf P$; to target derived, not audited | n.r. | witness, fan-in $n^\delta$, no charge |
-| constant depth | derived, audited once | parity bounds: in the framework; threshold n.r. | n.r. (Prop. 51 related) |
-| log depth | printed $\mathsf{NC}^1\ne\mathsf{NL}$ (LT5); to target derived, audited | n.r. | LT5: oracle circuit below threshold, derived, audited; LT6, LT7 n.r. |
-| padding | derived, audited once | n.r. | n.r. |
-
-n.r.: not recorded. Tests 1 (oracle), 3 (unique witness): recorded for no form. Tests 4,
-6: my reading, Annex C. **Why not the others** (§§3.2 to 3.4): circuit evaluation has no
-stated model and no bound; constant depth needs $\sup(d-1)\varepsilon_d=\infty$ against
-$\le1$; no bound is stated for LT5 to LT7; padding is an equivalence. **For it:** a proved
+**Why not the others** (§§3.2 to 3.4; tests per form in Annex C). Circuit evaluation:
+printed $\mathsf{NC}\ne\mathsf P$, to the target derived, not audited; no stated model, no
+bound; a local witness at fan-in $n^\delta$. Constant depth: derived, audited once; it
+needs $\sup(d-1)\varepsilon_d=\infty$ against $\le1$; its parity bounds are placed among
+natural proofs. Log depth: printed $\mathsf{NC}^1\ne\mathsf{NL}$ (LT5), to the target
+derived, audited; no bound stated; LT5's self-reduction is below its threshold. Padding:
+derived, audited once; an equivalence. Tests 1 (oracle), 3 (unique witness): recorded
+for no form. **For it:** a proved
 implication with all parameters and an exact ceiling; a best bound and gap in the same
 problem and model; a proved per-level condition (Lemma 7); for $H$, proved locality.
 
@@ -250,8 +246,9 @@ bound, no gain at a second hard level [Ta-1 reading]; two random levels, a gain 
 [derived, audited]. A gain $\omega(\log m)$ with $k\ge3$ hard non-parity levels is open.
 
 (3) *Composition is not additive.* Two levels of $T_2^n$ cost at least $\log\log n$ less
-than the sum (Pudlák, §3.1); an upper bound pays $\lceil\log\log n\rceil+1$ once for $k$
-levels; whether one level pays it is not determined (§7).
+than the sum (Pudlák, §3.1). For $n=2^b$,
+$D((T_2^n)^{\diamond k})\le kb+6k+\lceil\log b\rceil+1$, the last term once for all levels (K-12 Thm 27) [proved]; whether one level
+pays it is not determined (K-18 row 5: "No sheet records a value of $D(T_2^m)$").
 
 (4) *Locality.* For $H$, proved (Cor. M): robust at fan-in $\lfloor\log n\rfloor$, charge
 $c\log\log n$, a method certifies $H(t)$ only for $t(m)\le c(1+\log m)$; a proof needs a
@@ -265,15 +262,6 @@ is not recorded; a critic would take $H(t)$, or first extend Cor. M to $H'$.
 
 (6) *The test case may not count:* no argument here relates Atom to $H$, $H'$ or the step
 of Lemma 7; and $H'$ asks for all $k$, the route for one $k$ per $N$.
-
-## 7. Since the ledger (13 Dec)
-
-**K-12** [proved]: for $T_2^n$, $n=2^b$, even monotone,
-$D((T_2^n)^{\diamond k})\le kb+6k+\lceil\log b\rceil+1$: the last term comes once for all
-levels; whether one level pays it is not determined (K-18 row 5: "No sheet records a
-value of $D(T_2^m)$"; lower bounds owed by K-13). Per level $b+6$ in the limit: no $H(t)$
-with $t>\log n+6$ from this kernel (derived here). Also proved: a $KW_f$ protocol of cost
-$c$ gives a formula of depth $\le c$. **K-18, K-11** [audited]: Annex A.
 
 ## Annex A. Statements, files, status (outside the four pages)
 
@@ -340,7 +328,7 @@ each** (a selection; all of them: K-04 §11, K-05 §§4.2, 6, 7, M-08 §6):
 | Atom$(t)$, $t\ge1$ | S7, S9; T5, T10; K-03 sources | Koroth, Meir p. 48:5 |
 | M-08 B2, P2 | not searched as stated; the seeds' wording only, under the queries quoted in M-08 §6 (rows S-D (b), S-pad) | Goldreich, Wigderson (unrefereed, versions disagree); Chen, Jin, Williams |
 
-## Annex C. Tests 4 and 6 for each form (my reading; outside the four pages)
+## Annex C. The tests for each form (moved from part 6; outside the four pages)
 
 Test 4 (cost sensitivity, root charter): a result that excludes the target at every cost
 "bounds nothing". My reading per form: **ceiling exact** (composition): Prop. 5 ties a
@@ -353,10 +341,30 @@ charter): **yes** for composition (the form is a statement about $\diamond$); **
 others: what sets their thresholds is a self-reduction (circuit evaluation, LT5 to LT7), a
 simulation (constant depth) or padding (M-10 col. 7 of LO8, LT3 to LT7).
 
-| Test | Composition | Circ. eval. | Const. depth | Log depth | Padding |
-| --- | --- | --- | --- | --- | --- |
-| 4 cost | ceiling exact | graded | graded | graded | none |
-| 6 compose | yes | no | no | no | no |
+| Form | Step to the target | Natural proofs, as recorded | Locality (test 5) |
+| --- | --- | --- | --- |
+| composition | proved | "does not seem" (3 sources); search open | $H$: witness, limit proved; $H'$: witness derived, audited; limit n.r. |
+| circuit evaluation | printed $\mathsf{NC}\ne\mathsf P$; to target derived, not audited | n.r. | witness, fan-in $n^\delta$, no charge |
+| constant depth | derived, audited once | parity bounds: in the framework; threshold n.r. | n.r. (Prop. 51 related) |
+| log depth | printed $\mathsf{NC}^1\ne\mathsf{NL}$ (LT5); to target derived, audited | n.r. | LT5: oracle circuit below threshold, derived, audited; LT6, LT7 n.r. |
+| padding | derived, audited once | n.r. | n.r. |
+| 4 cost (my reading) | ceiling exact | graded | graded | graded | none |
+| 6 composition (my reading) | yes | no | no | no | no |
+
+The rows "4 cost" and "6 composition" are columns-by-form like the rest: composition,
+circuit evaluation, constant depth, log depth, padding, in that order. n.r.: not
+recorded (M-10 cols. 8 to 10). Locality, constant depth, related (M-10 LT3 col. 8):
+Chen and others Prop. 51, parity is not in $(\mathsf{AC}^0)^{\mathcal O}[\mathrm{poly}(n)]$
+when the oracle gates have $n/(\log n)^{\omega(1)}$ input wires in all [sourced].
+
+## Annex D. Since the ledger (13 Dec; moved from the body)
+
+**K-12** [proved]: for $T_2^n$, $n=2^b$, even monotone,
+$D((T_2^n)^{\diamond k})\le kb+6k+\lceil\log b\rceil+1$: the last term comes once for all
+levels; whether one level pays it is not determined (K-18 row 5: "No sheet records a
+value of $D(T_2^m)$"; lower bounds owed by K-13). Per level $b+6$ in the limit: no $H(t)$
+with $t>\log n+6$ from this kernel (derived here). Also proved: a $KW_f$ protocol of cost
+$c$ gives a formula of depth $\le c$. K-18 and K-11: Annex A, last rows.
 
 ## Annex B. Not verified
 
