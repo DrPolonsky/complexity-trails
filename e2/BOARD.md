@@ -57,7 +57,7 @@ the abstract says that the full text qualifies.
 | R-02 | Scout. Natural proofs for formulas | Razborov, Rudich in full; the assumptions that give pseudo-random functions in $\mathsf{NC}^1$ and $\mathsf{TC}^0$, with sources; which formula bounds the literature calls natural | | audited-pass on the fourth audit (run 261), after the chair's rulings `2026-12-09-R-02-chair-1.md` and `-chair-2.md`: sourced for every statement the sheet records, with the version read (Razborov, Rudich in full in an author copy of the journal text); its items 6 and 7 are a search record, open at the end: three audits each found a source the sheet lacked, and a source found later goes into a follow-up issue. Three minor defects open, listed in `2026-12-09-R-02-auditor-4.md` |
 | R-03 | Scout. Impagliazzo, Kabanets, Kolokolova 2009 in full, and the draft of Arora, Impagliazzo, Vazirani | Statement sheet: local checkability; what is shown independent of which axioms; versions | | open |
 | R-04 | Builder. Hypotheses X1 and X2 against the ledger and the reach table | A verdict per row; the refuters that were looked for | M-10, R-01 | open; by the chair's ruling `2026-12-13-R-01-chair-3.md` it takes the reading columns of R-01 as a draft: `notes/r/R-04-reading-columns-draft.md` (made by run 313; not audited; it failed four audits as part of R-01), with the open defects named in its head and three questions for the owner: the two readings of 'circuits' in X2, the function of each oracle gate under test 5, and survival with a loss. Needs R-01a in place of R-01 |
-| R-05 | Builder. The first-principles memo | As 6.3. After gate E2-1 | gate E2-1 | open |
+| R-05 | Builder. The first-principles memo | As 6.3. After gate E2-1 | gate E2-1 | open; waits for the owner's decision at gate E2-1 (`notes/gates/e2-gate-1.md`, 14 Dec): the chair proposes to start it for questions 1, 3 and 5 only, with a scout run first |
 
 ## Team P: presentations
 
@@ -403,6 +403,13 @@ Proposed by hand-ins, or split off by the chair, and added by the chair.
   ruled proved; the chair proposes the atom of K-05 and small cases by computation as
   the small case of the bridge, and one half run of K-13. The owner decides whether
   K-13 and K-17 run; both stay stopped. K-16 has its inputs. The other lines go on.
+- **Gate E2-1 (the chair, 14 Dec, 03:22 EST).** The three pieces of evidence are
+  audited: M-10 (run 282), K-06 (run 325) and the reach table as a record, R-01a (run
+  330). The chair's gate file is `notes/gates/e2-gate-1.md`. The owner decides: the
+  working target among the forms of the note K-06 (the builder proposes $H'(t)$ with
+  Atom(1) as its test case, with six reasons against); whether R-05 starts; which
+  trail wakes; and three questions on the charter from the reach table. R-05 and Z-22
+  to Z-25 stay stopped. The other lines go on.
 
 ## Run log, block 5 (standard; from 8 Dec, 18:05; expedition 2, wave 1)
 
