@@ -821,3 +821,53 @@ corrected (run 169); the second audit of A-11 passed with three minor defects (r
      stand.
   6. Held in the repository: the check on Lemma 1 of Feder, Kushilevitz, Naor and
      Nisan 1995 (issue K-31).
+
+## Checkpoint 19, 14 Dec 2026, 09:24 EST: the owner's word applied; work package K2 taken in; the window near its mark (block 5)
+
+- **Profile.** `standard`. Usage watch now: 88 percent of the five-hour window (resets
+  12:30), 54 percent of the week. One run in flight (349). Memory watch: no job near
+  the cap; the watch stopped one rerun of an audit at its cap of 8 GB, as meant.
+- **The owner's word of 14 Dec** (`notes/gates/e2-owner-word-2026-12-14.md`), applied
+  after the reset of 07:30: the chair goes on across resets, by night too
+  (`ops/LOAD.md`); gate E2-K1 decided (the first half of K-13 runs; the rest of K-13
+  and K-17 stay); the three questions on the charter answered, with the owner's
+  wording now in `e2/CHARTER.md` (test 5; the "Refuted by" cell of X2); work package
+  K2 taken in as its section 0 says. **Not decided at gate E2-1:** the working target,
+  whether R-05 starts, which trail wakes; R-05 and Z-22 to Z-25 stay stopped.
+- **Work package K2.** Seeds N58 and N59; `notes/k/game/RULES.md` and `GAME.md`;
+  `prompts/brief_game_player.md` and `brief_game_judge.md`; issues K-32 to K-35; gate
+  E2-K2 in `ops/PROTOCOL.md`. The share of the runs is the file's default: one round
+  per block, after the gate work. In `GAME.md` the chair woke arenas GA-3 (K-14 is
+  ruled) and GA-5 (K-07 passed).
+- **Runs.** 333 to 349, as the run log of `e2/BOARD.md` lists them.
+- **Audited-pass in this stretch.** The first half of K-13, the lower bounds of N25
+  (run 337): derived, audited once; no ruling yet. The second run of K-15 (run 336):
+  computed; two cells open. K-07, the sheet on tree evaluation, on its third audit
+  (run 347), after the ruling `2026-12-14-K-07-chair-1.md`. All merged to `main`.
+- **Audited-fail, in rework.** K-16, the page on what kernel K1 says (run 348): two
+  major defects in the paragraph for the catalogue, fifteen minor; the second builder
+  run is running (run 349); then a diff read by the same auditor.
+- **Handed in, not audited.** K-27 and K-28: the builder notes and the scout notes.
+  K-32, the scout note for the opening of the game. K-30, the tiny squares, partial.
+  M-11, M-12, M-13 and K-10, as before.
+- **Held in the repository.** Two findings on printed texts, each by one auditor: the
+  lemma of the 1995 paper (issue K-31) and the parameters in a printed proof of the
+  tree-evaluation result (issue K-36).
+- **Next, after the reset of 12:30, in this order.** Round 1 of the game: K-33 and
+  K-34 together, each under `prompts/brief_builder.md` and
+  `prompts/brief_game_player.md`; the sheets are `notes/k/game/G1-refuter.md` and
+  `G1-excluder.md`; after the round the chair updates `GAME.md` as section 9 of
+  `RULES.md` says. The diff read of K-16. The audit of K-30 (the one computation
+  place). The audits of K-27 and K-28 with the attack sheets of round 1; the audit of
+  K-32. A repair of the minor defects of K-13 and a blind referee, then a ruling. The
+  audits of M-11, M-12, M-13 and K-10. A diff read of the lines of K-14 changed after
+  its last audit. Then K-29, K-19, K-20, K-21, K-25, Z-27, K-22a, K-31, K-36, R-04,
+  R-06, R-07.
+- **For the owner.**
+  1. Gate E2-1: the working target, R-05, the trails.
+  2. The week: 54 percent on its second day; a full window costs about 12 percent. At
+     this pace the mark of 80 percent comes tonight. The owner may set a figure.
+  3. The journal text of the paper of Williams (open by licence, refuses scripts): by
+     browser into `sources/pdf/`. Open copies asked for by scouts: Khrapchenko 1978,
+     Gaskov 1978, Raz and Wigderson 1989.
+  4. The push is the owner's.

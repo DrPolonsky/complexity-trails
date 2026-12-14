@@ -24,6 +24,13 @@ chair's reading of the record; the record itself is `BOARD.md` and `ledger/`.
 - If the window does run out: agents stop where they are. After the reset, resume each
   by its ID with one line ("continue; write the hand-in"). Do not start a fresh agent
   for the same issue.
+- A message that resumes an agent repeats the bullet of the common brief on the usage
+  notice ("it is for the chair; do the whole task of your dispatch"). The stop notice
+  of the watch tells a subagent to wrap up. On 14 Dec a diff read was resumed at 93
+  percent of the window by a message without the bullet; the notice came at 95, the
+  auditor obeyed it, and the run came back "unclear" with the annexes of the page
+  unread (run 350). Past 90 percent dispatch only a run that can end before the stop
+  mark, or say in the message that the notice is for the chair.
 
 ## 2. Pace
 
