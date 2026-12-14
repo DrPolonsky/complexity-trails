@@ -249,10 +249,38 @@ the given `run_batch` runs two instances side by side by default).
   For a column (more generally any choice of one variable $x_{ij_i}$ per block), set the
   other two variables of each block to 0 and 1: $F$ becomes $\mathrm{MAJ}_3$ of the three
   chosen variables. These are properties of every formula for $F$, so they cut no solution.
-- *Refinement.* Solve on a subset of inputs; if the formula is wrong somewhere, add up to
-  24 inputs where it is wrong and solve again. "unsat" on a subset implies "unsat" on all
-  inputs (fewer constraints), also with the options, since each option keeps a solution
-  on all inputs and the restriction of that solution is a solution on the subset.
+- *Refinement.* Solve on a list `XS` of inputs (a subset, in the order of the list); if
+  the formula is wrong somewhere, add up to 24 inputs where it is wrong and solve again.
+  *Soundness of "unsat" on a list (derived; corrected in the second run).* The first
+  version of this note restricted a solution on all 512 inputs to the subset. That step is
+  false for lex: lex order on all coordinates does not give lex order on a subset of them
+  (on $(0,1)<(1,0)$ the second coordinate alone reverses the order). The argument that
+  holds goes from a formula to the instance on the list directly:
+  1. Suppose some formula of depth at most $d$ computes $F$. Pad it to the complete tree
+     of depth $d$ (a literal above the bottom becomes $\ell\wedge\ell$).
+  2. root_or: if the root is AND, take the dual formula (swap every gate, keep the
+     literals). It computes $F^d=F$, has the same depth, the same padding and the same
+     leaf counts.
+  3. blocks: apply the permutation of $S_3\wr S_3$ that sorts the leaf counts inside each
+     block and the block totals. The new formula computes $F$ (the group fixes $F$).
+  4. minima and each_var hold for every formula of $F$ (the restrictions above).
+  5. lex on the list: for every gate, bottom-up, swap its two children if the value
+     vector of the left child on `XS`, in the order of `XS`, is lexicographically greater
+     than that of the right. A swap keeps the function of every node, the gate types
+     (the root stays OR), the padding and the leaf counts. The vector of a node depends
+     only on the function it computes, so a swap at a gate does not change the vectors of
+     its children; one bottom-up pass leaves every gate ordered. The clauses of lines 132
+     to 145 require exactly this: at the first coordinate where the two vectors differ,
+     the left is 0 and the right is 1.
+  6. Take the gate types, the leaf literals and the true values of every node on `XS`.
+     This satisfies every clause on `XS`: gate clauses and root constraints because the
+     values are true values of a formula for $F$; the option clauses by steps 2 to 5.
+
+  So "unsat" on any list `XS`, with these options, implies that no formula of depth at
+  most $d$ computes $F$. *What rests on this:* nothing in this note. No refinement run
+  returned "unsat": the depth-6 control and the depth-5 attempt timed out (3.2). The
+  half-cover runs (3.3) use no refinement; their "unsat" (C2) rests on steps 3 and 5 for
+  the list $Z\cup Q$, the same argument for a constraint set fixed by $S_3\wr S_3$.
 - *Solver.* CaDiCaL 1.9.5 through python-sat 1.9.dev27. An "unsat" answer is not
   certified by a proof checker.
 
@@ -261,20 +289,42 @@ the given `run_batch` runs two instances side by side by default).
 All under the memory watch, one at a time, one worker. Logs: `checks/K-30b_run_sat_sanity.log`,
 `checks/K-30b_run_sat_d5.log`, `checks/K-30b_half_cover.log`.
 
-- *Tests of the encoder* (limit 150 s each). The eight small tests of the program (AND3,
-  MAJ3, XOR3, $T_2^4$ at their depth and one below): all as expected (0.5 s each; each
-  formula found is re-verified on all inputs). A weakness of these tests: three of the four
-  "expect unsat" cases are decided by the leaf minima alone, not by the gate clauses
-  ($\mathrm{MAJ}_3$ at depth 2: 4 leaves against a minimum of 5; $\oplus_3$ at depth 3: 8
-  against 9; $T_2^4$ at depth 2: 4 against 8). Only "AND3 depth 1" tests an unsat answer
-  of the gate clauses. Control C2 of 3.3 is a second such test, of the same encoder at
-  size 9 variables (unsat, as part (i) predicts). The control "$F$ at depth 6, refinement from
-  the 54 min/max points, all options", where a formula exists: **timeout at 150 s**. So
-  the solver did not find a known solution of depth 6 within 150 s. Peak 0.41 GB.
+- *Tests of the encoder* (limit 150 s each). The eight small tests of the given stage
+  "sanity" (AND3, MAJ3, XOR3, $T_2^4$ at their depth and one below): all as expected
+  (0.5 s each; each formula found is re-verified on all inputs). The wrapper did not run
+  the other two tests of that stage, $F$ at depth 6 on all 512 inputs, De Morgan and
+  monotone (lines 370 and 371 of the given program); in their place it ran one job of the
+  stage "m5", "d6 general, refinement from 54 points" (below).
+- *What the four "expect unsat" tests test (corrected in the second run).* All four are
+  decided by counting leaves; none tests an "unsat" answer of the gate clauses. The first
+  version of this note said "three of four" and exempted "AND3 depth 1"; that was wrong.
+  The reason in the program's text: `encode` has the default `each_var=True` (line 103),
+  and no option dict of the stage sets it, so every test gets "every variable occurs at
+  least once" (lines 146, 161 to 163). "AND3 depth 1" has 2 leaves, each with exactly one
+  literal, and 3 variables: unsat by that alone. The other three: $\mathrm{MAJ}_3$ at
+  depth 2 has 4 leaves against a minimum of 5; $\oplus_3$ at depth 3, 8 against 9;
+  $T_2^4$ at depth 2, 4 against 8. Checked in `checks/K-30b_sat_tests2.py`, log
+  `checks/K-30b_sat_tests2.log` (32 small CNFs, 1 s, peak 0.01 GB): for each of the four,
+  the clauses that mention no node value are already unsat. With `each_var=False` and
+  `minima=None` (root_or, lex, blocks as given) the same four instances are still unsat,
+  and their clauses without node values are sat: there the gate clauses decide. The four
+  "expect sat" tests stay sat in every variant. The audit found the same
+  (`checks/audit_K-30_sat_tests.log`).
+- *What follows for the validation of the program.* The given tests check the sat side
+  (each formula found is re-verified on all inputs by a separate evaluator) and the
+  counting clauses. They do not check that an "unsat" answer comes from correct gate
+  clauses. Evidence for that side is only: the four variants without counting of
+  `K-30b_sat_tests2.log` (3 or 4 variables), and control C2 of 3.3 (9 variables, monotone,
+  unsat as part (i) predicts; not certified by a proof checker). No result of the note
+  rests on an "unsat" answer of the given program: every run of it on $F$ timed out.
+- *Control.* "d6 general, all options, refinement from the 54 min/max points", where a
+  formula exists: **timeout at 150 s**. So the solver did not find a known solution of
+  depth 6 within 150 s. Peak 0.41 GB.
 - *Depth 5* ("d5 general, all options, refinement from 54 points", limit 600 s):
-  **timeout at 600 s** (peak 0.38 GB). The given program reports no round count on a
-  timeout, so the stopping point is: the refinement loop was inside a solver call at
-  600 s; the number of rounds done and inputs added is not known. Nothing is decided.
+  **timeout at 600 s** (peak 0.38 GB). The log holds only "timeout 600.3s": the given
+  program reports nothing of the worker on a timeout. So the stopping point is not known
+  beyond the time: whether the worker was encoding, solving or checking a candidate on
+  512 inputs, and how many rounds and added inputs it had done. Nothing is decided.
 
 ### 3.3 A method of my own: the half cover (tried; not decisive)
 
