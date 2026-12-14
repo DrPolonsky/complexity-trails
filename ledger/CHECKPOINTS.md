@@ -871,3 +871,11 @@ corrected (run 169); the second audit of A-11 passed with three minor defects (r
      browser into `sources/pdf/`. Open copies asked for by scouts: Khrapchenko 1978,
      Gaskov 1978, Raz and Wigderson 1989.
   4. The push is the owner's.
+- **Added at 10:54, at the stop mark (97 percent of the window).** Since the lines
+  above: the second builder run of K-16 is handed in and merged into `team/k` (run
+  349). Its diff read (run 350) came back unclear: the stop notice of the usage watch
+  cut it short after the body of the page; no major defect found in the body; the
+  annexes not read. The rest of that read goes first after the reset of 12:30, by the
+  same auditor; then round 1 of the game and the audit of K-30. No run is in flight.
+  The memory guard ended after its twelve hours and was started again. The timer to
+  the reset ends at 12:31.
