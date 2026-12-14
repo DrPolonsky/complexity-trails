@@ -238,7 +238,7 @@ for one $k$ per $N$.
 | 1 | Formulas give the target, one line | M-10 LT4 col. 1 | derived, audited (minor n5 of `ledger/2026-12-13-M-10-auditor-2.md`: carried as derived) |
 | 1 | Balancing (equality) as stated by three sources | M-10 LT4; M-04 9.1, 9.2; R-02 §5; M-07 2.5 | recorded as the papers state it; Atserias, Müller unrefereed; proof to be sourced |
 | 1 | Padding equivalence P2 | M-08 §5 | derived, audited once, no ruling |
-| 1 | Completeness of circuit evaluation for $\mathsf P$ | none | to be sourced |
+| 1 | Completeness of circuit evaluation for $\mathsf P$ | not found in the files of this annex (my search) | to be sourced |
 | 2 | $d(f)=C(R_f)$, KRW Thm 2.2, cited | K-02 §1.3, §6 | sourced as a citation; author copy of the journal |
 | 3.1 | $T$, $n(m,k)$, P2, $T\in\mathsf P$, Lemma 2, Thm 4, Prop. 5; $H\Rightarrow H'$ | K-04 §§1.3 to 6, §1.5 | proved; $H\Rightarrow H'$ a line of §1.5 |
 | (annex only) | $T$ in logspace-uniform $\mathsf{NC}^2$ (Lemma 1U; moved from the body) | K-04 §2 | derived, sketch |
@@ -255,13 +255,13 @@ for one $k$ per $N$.
 | 3.1 | Claim D1 (a); (b) on the Ta-1 reading; the floor $k\log m$ | M-10 §2.0, LT1 col. 5 | derived, audited; arithmetic computed (`checks/M-10_tn_bounds.py`); the comparison of (a) and (b) not carried (minor n2) |
 | 3.1 | Open: gain $\omega(\log m)$ with $k\ge3$ hard non-parity levels | M-10 §2.8, LT1 "Open" | open |
 | 3.1, 4 | Lemma C lower bound, Cor. C (a), (b) | K-05 §5.3 | derived, on the Ta-1 reading |
-| 4 | Lemma A (sumPI, ADV) | K-05 §8 | derived; one definition no sheet records |
+| 4 | Lemma A (sumPI, ADV) | K-05 §8 | derived; "one definition that no sheet records" (`ledger/2026-12-09-K-05-chair-2.md`) |
 | 3.1 | Record for other functions (moved from the body): $(3-o(1))\log n$, printed as formula size for Andreev's function; Håstad Thm 8.1, Tal Thm 7.2, Lemma 7.1 | K-03a 5.1, rows Hå-1, Ta-1, Ta-2; K-03b row "dR p. 3; Me p. 3; Wu p. 3" | sourced (sections; K-03a read-depth list); the depth form "as the papers report" |
 | 3.1 | Printed composition hypotheses: Cook, Mertz (A8); KRW (A9); Meir 2020 (A10); Gavinsky, Meir, Weinstein, Wigderson (A11); Mihajlin, Smal (A12, A20); Edmonds, Impagliazzo, Rudich, Sgall (A16); Koroth, Meir (A17); Meir 2025 (A18); de Rezende, Meir, Nordström, Pitassi, Robere (A19) | M-10 LT2 (entries of M-07 Table A); K-04-prior-art | sourced; steps marked in M-07 derived, audited; A11's gap (minor n6) not used; all open (M-10 §2.8) |
 | 3.1 | Pudlák's example, $T_2^n$ | K-02 §2, form B context, l. 182 to 185; K-11 §3; K-18 row 5 | sourced (KRW p. 196; no proof in KRW) |
 | 3.2 | Lipton, Williams Thm 1.1, Cor. 3.2 (no proof printed) | M-03 §§1 to 7 (V2); M-10 LO8 cols. 1 to 5 | sourced; S-L and the step to $\mathsf{NC}/\mathrm{poly}$ derived in the sheet, not audited there |
 | 3.2 | Local witness, Chen and others Prop. 64 | M-06 Table 2B; M-10 LO8 col. 8 | sourced ("by inspection" in the source) |
-| (annex only) | Seed N20's $3.1n-o(n)$ | M-10 §6.1 row 4, §6.2 | not in a permitted sheet |
+| (annex only) | Seed N20's $3.1n-o(n)$ | M-10 §6.1 row 4, §6.2 | M-10: "no permitted sheet records $3.1n-o(n)$" |
 | 3.3 | Cor. B1, B2, Prop. B3, Remarks B4, B5; §4 items 1 to 3 | M-08 §§3, 4; M-10 LT3 cols. 5, 6 | derived, audited once, no ruling |
 | 3.3 | Håstad 1986 Thm 1; CLMZ26 Rev. 1, LZ26 v1 | M-08-prior-art §4.1; M-08 §4; M-10 LT3 col. 5 | sourced ("sections"); preprints unrefereed, merged |
 | 3.3 | Natural proofs for the constant-depth bounds | M-10 LT3 col. 9; R-02 §6 | sourced, as R-02 records; preprints not recorded |
@@ -271,15 +271,15 @@ for one $k$ per $N$.
 | 3.4 | Allender, Koucký Thms 4.5 to 4.7, Prop. 3.10, caveat J p. 14:23 | M-10 LT5 to LT7; M-07 §§2.1, 2.1a, 5; M-01 §3 | sourced; steps to $\mathsf P$ derived, audited; the oracle circuit below the threshold derived in M-10 LT5 col. 8 |
 | (annex only) | Seed N16 corrected: a superlinear-size threshold at log depth is printed (Thm 4.5) | M-10 §6.2, LT5 | derived, audited |
 | 4 | Atom$(t)$; Atom(0); "why both levels random"; the N9 verdicts | K-05 §§6, 7, l. 819 to 892 | derived, audited; the two-level display kept at derived by the K-05 ruling |
-| 4 | Sheets' composition theorems (FMT, GTT, Wu, Chukhin and others) | K-05 §6 l. 770 to 776, §7 l. 866 to 871; `ledger/2026-12-09-K-05-auditor-6.md` m6 (FMT p. 3) | sourced as the sheets record them; no depth gain derived |
+| 4 | Sheets' composition theorems: FMT-1 to FMT-3 "every non-constant $f$", "every non-constant $g$" (K-03b row FMT-1, l. 411); FMT Thm 8.1 on two random levels: "My reading: it gives nothing for two random levels" (K-05 l. 864); Tal Lemma 7.1 and GTT "need inner parity or majority" (l. 864 to 865); Wu-4, Chukhin and others, Me-1, KM-2: "None has two random functions" (l. 866 to 871); from FMT-1, FMT-3, FMT-2, GTT, MS-1: "I derive no depth gain from any of them" (l. 777); $g=M_n$: "no claim either way" (l. 780); "For the other functions of class (iii) I make no claim either way" (l. 794); FMT p. 3, AND, OR (`ledger/2026-12-09-K-05-auditor-6.md` m6) | K-05 §§6, 7; K-03b | sourced as the sheets record them; the readings are K-05's (derived, audited) |
 | 4 | Cor. M does not reach $k=2$ | K-05 §4.1 case (ii), here | derived here |
 | 5 | Search terms and nearest sources: the table below | K-04 §11 (from K-04-prior-art §4); K-05 §§4.2, 6, 7 (K-05-prior-art §0); M-08 §6 | audited notes; the searches are records, not surveys |
 | 5 | Read depths, versions: KRW, author copy of the journal (K-02); Razborov, Rudich, author copy of the journal, read in full (R-02 §0); Meir 2020, ECCC rev. 2; Gavinsky and others, ECCC rev. 11; Meir 2025, arXiv v5; de Rezende and others, arXiv v3; Cook, Mertz, cm25 (M-10 LT2; K-04 §11); Lipton, Williams, V2 (M-03); Allender, Koucký, J-a and the journal J on page images (M-01, M-07 §5); Håstad 1986, the 1989 text, sections (M-08-prior-art §4.1); Håstad 1998, Tal, sections (K-03a list); Chen and others, J. ACM 69(4) 2022, version of record (M-06) | K-02; R-02 §0; M-10 LT2, LT5; K-04 §11; M-03; M-01; M-07 §5; M-08-prior-art; K-03a; M-06 | as the sheets give them |
 | 5 | Natural proofs; relativization; local witnesses not recorded | R-02 §§4 to 7; M-10 cols. 8 to 10 of LT1 to LT7, LO8 | sourced; R-02 items 6, 7 open at the end; "not recorded" = searched, not found |
 | 6 | All | here | builder's proposal |
-| 7 | Thm 27, Lemma 2.1; "only the upper half proved" | K-12 §§2, 5; `ledger/2026-12-13-K-12-chair-1.md` | proved; KW source owed by K-01 |
-| 7 | K-18 (moved from the body): small kernels under self-composition; for a hardest kernel the per-level cost is not determined; K-18 row 5: "No sheet records a value of $D(T_2^m)$", and records $D(T_2^m)=O(\log m)$, $D(T_2^m)\ge\lceil\log m\rceil$ | K-18 rows 1, 5, 6, 8, 9; row 5 l. 152 to 156 | audited; row 9's per-level cost a reading of the sheet |
-| 7 | K-11 (moved from the body): for the $k$-level protocol and the term paid once, no source found after a search under its record (Q1–9, R1–7, L1, A1–12); beside it: KRW p. 196; Feder and others §3 (a direct sum) | K-11 §§3, 4.1, 4.2 | audited; open at the end |
+| D (was 7) | Thm 27, Lemma 2.1; "only the upper half proved" | K-12 §§2, 5; `ledger/2026-12-13-K-12-chair-1.md` | proved; KW source owed by K-01 |
+| D (was 7) | K-18 (moved from the body): small kernels under self-composition; for a hardest kernel the per-level cost is not determined; K-18 row 5: "No sheet records a value of $D(T_2^m)$", and records $D(T_2^m)=O(\log m)$, $D(T_2^m)\ge\lceil\log m\rceil$ | K-18 rows 1, 5, 6, 8, 9; row 5 l. 152 to 156 | audited; row 9's per-level cost a reading of the sheet |
+| D (was 7) | K-11 (moved from the body): for the $k$-level protocol and the term paid once, no source found after a search under its record (Q1–9, R1–7, L1, A1–12); beside it: KRW p. 196; Feder and others §3 (a direct sum) | K-11 §§3, 4.1, 4.2 | audited; open at the end |
 
 **Search terms per statement of §5, and the passages that the prior-art notes set beside
 each** (a selection; all of them: K-04 §11, K-05 §§4.2, 6, 7, M-08 §6):
@@ -289,7 +289,7 @@ each** (a selection; all of them: K-04 §11, K-05 §§4.2, 6, 7, M-08 §6):
 | $T_{m,k}$ with $k$ tables (K-04) | R1 names 2, 3; Q1–3, Q8, Q9 | KRW Thm 5.2; Cook, Mertz L. 6.3; Edmonds and others p. 2; Mihajlin, Smal p. 38:5; Meir 2020 Def. A.1 |
 | $H(t)$ as hypothesis | R1 names 1, 3, 4; Q4–6, Q10 | KRW Thm 5.1; Meir 2020 App. A |
 | Lemma 7's hypothesis ($g=h^{\diamond j}$, one level at the top, additive gain $t(m)$) | R1 names 1, 3; Q4–6 | KRW Thm 5.2 proof; BKRVV p. 64; GMWW fn. 3; Mihajlin, Smal p. 38:2; Cook, Mertz L. 6.3 (at the bottom) |
-| Thm 4 | no such sentence: same order printed | Meir 2020 Prop. 2.9 |
+| Thm 4 | K-04 §11 row 4: "The note gives no 'no source found' sentence for this row"; "Threshold of the same order ... in Meir 2020" | Meir 2020 Prop. 2.9 |
 | Prop. 5, the ceiling | R1 name 4; Q10–12 | Edmonds and others p. 2 |
 | A depth lower bound valid in the sense of Def. R (Def. R itself is K-05's formalization, l. 529) | S1–5; T2–4, T8, T9; Q13–15 | Chen and others Def. 11 |
 | Atom$(t)$, $t\ge1$ | S7, S9; T5, T10; K-03 sources | Koroth, Meir p. 48:5 |
@@ -315,12 +315,20 @@ simulation (constant depth) or padding (M-10 col. 7 of LO8, LT3 to LT7).
 | constant depth | derived, audited once | parity bounds: in the framework; threshold n.r. | n.r. (Prop. 51 related) |
 | log depth | printed $\mathsf{NC}^1\ne\mathsf{NL}$ (LT5); to target derived, audited | n.r. | LT5: oracle circuit below threshold, derived, audited; LT6, LT7 n.r. |
 | padding | derived, audited once | n.r. | n.r. |
-| 4 cost (my reading) | ceiling exact | graded | graded | graded | none |
-| 6 composition (my reading) | yes | no | no | no | no |
 
-The rows "4 cost" and "6 composition" are columns-by-form like the rest: composition,
-circuit evaluation, constant depth, log depth, padding, in that order. n.r.: not
-recorded (M-10 cols. 8 to 10). Locality, constant depth, related (M-10 LT3 col. 8):
+| Test (my reading) | Composition | Circ. eval. | Const. depth | Log depth | Padding |
+| --- | --- | --- | --- | --- | --- |
+| 4 cost | ceiling exact | graded | graded | graded | none |
+| 6 composition | yes | no | no | no | no |
+
+Files of the first table: step to the target, K-04 Thm 4 item 3 (proved); M-10 LO8 col. 1
+(printed $\mathsf{NC}\ne\mathsf P$; $\mathsf P\not\subseteq\mathsf{NC}/\mathrm{poly}$ the
+sheet's derivation, "Not audited"); M-10 LT3, LT4 col. 1 (derived, audited once); M-10
+LT5 col. 1 (printed $\mathsf{NC}^1\ne\mathsf{NL}$, "which holds outright for non-uniform
+$\mathsf{NC}^1$"; the step to $\mathsf P$ derived, "the second audit found the steps
+correct"), LT6, LT7 row 1 (steps to $\mathsf P$ derived, M-07 2.1a). Natural proofs:
+M-10 col. 9 of LT1, LT3 to LT7, LO8 ("Not stated in M-03"). Locality: M-10 col. 8; K-05
+§4.1 for $H'$. n.r.: not recorded (M-10 cols. 8 to 10). Locality, constant depth, related (M-10 LT3 col. 8):
 Chen and others Prop. 51, parity is not in $(\mathsf{AC}^0)^{\mathcal O}[\mathrm{poly}(n)]$
 when the oracle gates have $n/(\log n)^{\omega(1)}$ input wires in all [sourced].
 
@@ -340,19 +348,21 @@ $c$ gives a formula of depth $\le c$. K-18 and K-11: Annex A, last rows.
 - The one-line steps marked "derived here": Cor. M does not reach $k=2$ ($m>\lfloor
   2\log m\rfloor$ for $m\ge5$); the version of §6 for the pairs of P2 (K-04 Lemma 2, then
   the contradiction step of the proof of Theorem 4, with $\limsup$ in place of $\lim$);
-  "no $t$ above $\log n+6$" for threshold 2 in §7 (divide Theorem 27 by $k$ and let
+  "no $t$ above $\log n+6$" for threshold 2 in Annex D (divide Theorem 27 by $k$ and let
   $k\to\infty$). Not audited.
-- The criteria table of §6 is my reading of the six tests; tests 1 to 4 are taken from
-  the root charter, read for their definitions only. Rows 2, 4, 6 are readings; the
-  cells "n.r." restate M-10 columns 8 to 10 as §5 gives them; "parity: yes" restates
-  M-10 LT3 col. 9 (as R-02 records), not a check of the bounds. Test 3 (unique witness)
-  seems not to apply to these decision problems; that is my reading, and the note says
-  only that no file records it.
+- My comparison in §4 of Atom with the step of Lemma 7 is a description of the two
+  statements, not an argument about whether one implies the other.
+- Annex C: the rows for tests 4 and 6 are my reading of the tests (tests 1 to 4 are taken
+  from the root charter, read for their definitions only). The other cells restate the
+  files named under the first table. "In no file of Annex A" for test 3 (unique witness)
+  and for the completeness of circuit evaluation rests on my search of the permitted
+  sheets for those words; it is not a survey.
 - "Nine sources" in §3.1 is my count of the distinct sources of the ten entries of M-10
   row LT2.
 - What "For it" and the proposal say about $H'$ rests on K-05 Remark 1 (derived,
   audited, not ruled) and on M-10 LT1 col. 8 ("not recorded"); nothing here extends
   Cor. M to $H'$.
-- Page count: the body (parts 1 to 7) in the layout of `checks/K-06_pagecount.py`
-  (article, 11pt, A4, 2.5 cm margins, tables small); log `checks/K-06_pagecount.log`.
-  The body fills page 4 to within about one line. Another layout may differ.
+- Page count: the body (parts 1 to 6) in the layout of `checks/K-06_pagecount.py`
+  (article, 11pt, A4, 2.5 cm margins, tables small); log `checks/K-06_pagecount.log`;
+  spare room on page 4 by `checks/K-06_pagespare.py`, about 10 pt. Another layout may
+  differ.
