@@ -96,7 +96,9 @@ def main():
         "\\usepackage{amsmath,amssymb,tabularx}\n"
         "\\usepackage{fontspec}\n"
         "\\setlength{\\parindent}{0pt}\\setlength{\\parskip}{4pt}\n"
-        "\\begin{document}\n" + body + "\n\\end{document}\n"
+        "\\begin{document}\n" + body +
+        "\n\\par\\typeout{K06END page \\thepage: used \\the\\pagetotal\\space of \\the\\pagegoal}"
+        "\n\\end{document}\n"
     )
     (out / "body.tex").write_text(doc, encoding="utf-8")
     r = subprocess.run(
@@ -113,6 +115,8 @@ def main():
     print("lines of the note typeset (body):", end)
     for sec in re.findall(r"K06SEC page (\d+): ([^\n]*)", log):
         print("section on page", sec[0] + ":", sec[1])
+    for e in re.findall(r"K06END page (\d+): ([^\n]*)", log):
+        print("end of body on page", e[0] + ":", e[1])
     print("pages:", m.group(1) if m else "not found")
 
 

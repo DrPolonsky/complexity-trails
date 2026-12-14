@@ -1,17 +1,16 @@
-Sun Dec 13 19:54:18 EST 2026
-command: python3 checks/K-06_pagecount.py <scratch>/tex
+Sun Dec 13 23:03:23 EST 2026
+command: python3 /Users/andrewpolonsky/ai/CT/complexity-trails/tools/mem_watch.py run --gb 2 --minutes 5 -- python3 checks/K-06_pagecount.py <scratch>/tex
 xelatex exit code: 0
 LaTeX errors: 0
-lines of the note typeset (body): 219
+lines of the note typeset (body): 243
 section on page 1: 1. The ta
 section on page 1: 2. The st
 section on page 1: 3. The fo
-section on page 1: 3.1 Comp
-section on page 2: 3.2 Circ
-section on page 2: 3.3 Cons
-section on page 2: 3.4 Furt
 section on page 3: 4. The at
 section on page 3: 5. What i
-section on page 3: 6. Recomm
+section on page 4: 6. Recomm
 section on page 4: 7. Since 
+end of body on page 4: used 693.89581pt of 702.78308pt
 pages: 4
+mem_watch: peak 0.01 GB of a cap of 2.0 GB (read about once a second); 1 s; exit 0
+spare room on page 4: about 3 pt, less than one line (checks/K-06_pagespare.py, log checks/K-06_pagespare.log)
