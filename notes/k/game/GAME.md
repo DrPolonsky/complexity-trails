@@ -9,6 +9,10 @@ items, in the section "Items entered in round 1", under the scoreboard, the exch
 table and the test set, and in the log of rounds. The sheets are `G1-refuter.md` and
 `G1-excluder.md`, with the annex `G1-excluder-annex-N58.md`; all derived, not audited.
 
+Round 2 (14 Dec 2026) is entered likewise, with the section "Items entered in round
+2". The sheets are `G2-refuter.md` and `G2-excluder.md`, each with one annex of proofs
+(`G2-refuter-annex.md`, `G2-excluder-annex.md`); all derived, not audited.
+
 ## Scoreboard
 
 | Arena | Measured | Refuter line holds | Excluder line holds |
@@ -27,6 +31,12 @@ Round 1: no end moved. One entry is struck: in GA-3, one side, the excluder line
 put in its place (GO-7c) failed the judge audit (run 362). GA-5 is awake (the chair's
 lines at the end).
 
+Round 2: no end moved; no item of round 2 is audited, and none has been attacked yet.
+Claimed: in GA-1, the lemmas GA1-A and GA1-B (excluder line); in GA-5, the
+constructions R2-1 and R2-2 (refuter line), in an arena that the refuter's sheet
+states from the sources of the sheet K-07 with a set of instructions of its own
+reading. They stand in the table "Items entered in round 2".
+
 ## Standing items of the refuter line
 
 | ID | Item | Where | Status |
@@ -44,7 +54,7 @@ lines at the end).
 | GO-1 | One bit is circular: no factorization of a one-bit kernel telescopes | N51; note K-28, section 3 | derived. Round 1: stands, in the form of Corollary 3.4 of the note K-28 |
 | GO-2 | Node inputs are independent given their values | N52, claim 1; note K-28, section 2 | derived. Round 1: stands, as the note K-28 corrects it |
 | GO-3 | Guessing and checking costs at least the rule; sums of rows cancel | N48, claims 2 and 5; note K-27, section 3.3 | derived. Round 1: stands; for claim 5 the refuter's sheet gives a form of its own |
-| GO-4 | At the floor one set of leaves serves all contexts | N54; note K-28, section 6 | derived. Round 1: **disputed**. The refuter's sheet writes "Broken" for the text of this row read literally, with a counterexample, and "stand" for Propositions 6.2 to 6.4 of the note K-28. The excluder line answers in round 2 (`RULES.md`, section 6) |
+| GO-4 | At the floor one set of leaves serves all contexts | N54; note K-28, section 6 | derived. Round 1: **disputed**. The refuter's sheet writes "Broken" for the text of this row read literally, with a counterexample, and "stand" for Propositions 6.2 to 6.4 of the note K-28. The excluder line answers in round 2 (`RULES.md`, section 6). Round 2: **struck** in this wording: conceded by its own line (`G2-excluder.md`, part 1). Entered again as GO-4a, in the words of the propositions that stand |
 | GO-5 | No self-similar square for a generic kernel | N55; note K-28, section 4 | derived. Round 1: stands, as the note K-28 corrects it |
 | GO-6 | Exact self-similarity makes a kernel easy | N36 | as there. Round 1: stands |
 | GO-7 | One-sided schemes save $O(1)$ on a generic kernel | N58 | derived. Round 1: stands on the seed's text, in the scope that the refuter's sheet names (lists fixed by the advice alone). In the same round its own line restated it as GO-7a to GO-7c below and asks that it read as GO-7c, not "save $O(1)$". After the judge audit (run 362): **struck** in the form "save $O(1)$" (given up by its own line; not proved, by the audit). What is held of N58: GO-7a and GO-7b |
@@ -63,6 +73,25 @@ its annex, not here.
 
 The refuter line entered no new item in round 1. Its reply holds a counterexample to
 the text of GO-4 and a form of its own for N48, claim 5 (`G1-refuter.md`, part 1).
+
+## Items entered in round 2
+
+In the words of their sheet. The statements with every parameter are in the sheets and
+their annexes, not here.
+
+| ID | Line | Arena | Item | Where | Life |
+|---|---|---|---|---|---|
+| GO-4a | excluder | | The row GO-4 as its line now words it: "Every row carries at least $L(g)$ leaves, every column at least $L(f)$. A formula for $h\diamond h$ with at most $C\,m\,L(h)$ leaves has more than $m/2$ rows with at most $2C\,L(h)$ leaves; on such a row every live row context keeps at least the fraction $1/(2C)$ of the row's leaves; the same for columns, for contexts in which every row is live." | `G2-excluder.md`, part 1; note K-28, Propositions 6.2 to 6.4 | the propositions are derived and audited (note K-28, run 374); as a row of the game: claimed in this wording, not yet attacked |
+| GA1-A | excluder | GA-1 | Lemma: for $f\in\{\wedge_m,\vee_m\}$ and every non-constant $g$, every protocol of the arena that is legal on the hard family costs at least $\lceil\log m\rceil+D(g)=D(f)+D(g)$: the saving is 0 | `G2-excluder.md`, parts 0 and 3; annex, section 1 | claimed; derived, not audited; not yet attacked |
+| GA1-B | excluder | GA-1 | Lemma: for all non-constant $f$ and $g$, every protocol of the arena that is legal on the hard family costs at least $\log_2\frac{L(f)+2}3+D(g)$. The sheet: target GT-1 then holds for every $f$ whose depth is within $O(1)$ of $\log L(f)$; "for the other $f$ the gap $D(f)-\log L(f)\ge0$ is what is left" | `G2-excluder.md`, part 3; annex, section 2 | claimed; derived, not audited; not yet attacked |
+| R2-1 | refuter | GA-5 | Construction: for every kernel $h$ on $m\ge2$ bits and every $k\ge1$, a register program over $\mathbb F_{2^r}$, $r=\lceil\log(m+2)\rceil$, with $m+3$ registers computes $h^{\diamond k}$ cleanly in length at most $(4m^2+2m)^{k-1}2^{m+7}m^3$; so the rate of the length is at most $\log(4m^2+2m)$. The sheet: "the recursion of Cook and Mertz", with one pool of registers for all levels | `G2-refuter.md`, the arena and part 3; annex, sections 2 and 3 | claimed; derived, not audited; small cases computed by its author; not yet attacked |
+| R2-2 | refuter | GA-5 | Construction, "the formula end": (a) a De Morgan formula of depth $D$ gives a program with 3 registers over $\mathbb F_2$ of length below $8\cdot4^D$; (b) a program with $s$ registers over $\mathbb F_{2^r}$ of length $t$ gives $D(f)\le\lceil\log t\rceil(sr+\lceil\log(sr+1)\rceil)$. So $\delta(h)/5\le\rho_{3,1}(h)\le2\delta(h)$ | `G2-refuter.md`, part 3; annex, section 4 | claimed; derived, not audited; (a) "to be sourced" by its own sheet; not yet attacked |
+
+In its reply the refuter line conceded four points of its sheet of round 1 that the
+audits did not confirm, and withdrew its paragraph of round 1 on GO-7. Its point on
+names of unequal length stays open against any wider reading of GO-7d. The excluder
+line let stand, each with one step that it supplied, the refuter's form of N48, claim
+5, and its argument at $D(h)=2$; neither is an item.
 
 ## What stops a proof (items that the excluder line must respect)
 
@@ -118,6 +147,17 @@ Taken up in round 1:
   contexts per leaf "does not separate a refuter from the composed formula". The sheet
   proposes another form of the question and asks a computation for it.
 
+Taken up in round 2:
+
+- Row GO-2, by the excluder line (`G2-excluder.md`, part 2), in arena GA-1: the
+  adversary of GA1-B redraws a row when a row message first touches it, "at a price of
+  at most 1 in $\log(L+2)$ of the outer game". Open by the sheet: arena GA-2, for which
+  it has "a sketch, not written out", entered as no item.
+- Row GP-3, by the refuter line (`G2-refuter.md`, part 2): its items R2-1 and R2-2
+  "give its two ends". Between about $m/\log m$ and $m\log m$ register bits the sheet
+  says: open. It names, with the status open and as no target, that fewer register
+  bits being enough for every kernel would be rung U1 of N59, a claim of the wall.
+
 Row GP-5 ends with "By GO-7 a generic kernel has none". Since the judge audit of 14
 Dec (run 362) that sentence has no ground: read the row without it.
 
@@ -157,6 +197,7 @@ depth of the composition is the sum of the two depths.
 |---|---|---|---|---|---|---|---|
 | 0 | 13 Dec 2026 | 0 | the opening position | | | | as above |
 | 1 | 14 Dec 2026 | 2 (runs 352, 353); then the audits of the notes K-27 and K-28 (runs 361, 360), one judge audit (run 362), one scout run (run 363) | GO-7a, GO-7b, GO-7c (excluder); none (refuter) | GD-1 (in part), GD-2, GD-3, GD-4, GD-5; GO-1, GO-2, GO-3, GO-5, GO-6, GO-7 (the seed's text) | GO-7c, and GO-7 in the form "save $O(1)$" (judge audit); GO-4 is disputed | GO-7a to GO-7c sent to a judge audit: GO-7a and GO-7b passed | no end moved; one entry of the excluder line struck (GA-3, one side) |
+| 2 | 14 Dec 2026 | 2 (runs 375, 376); then one computation with its audit | GO-4a, GA1-A, GA1-B (excluder); R2-1, R2-2 (refuter) | GO-7a, GO-7b, GO-7d (no defect seen by the refuter line) | GO-4 in its opening wording (conceded by its line) | none: no item of this round has been attacked yet | no end moved |
 
 Chair's lines (the chair keeps this file; `RULES.md`, sections 8 and 9):
 
@@ -174,3 +215,4 @@ Chair's lines (the chair keeps this file; `RULES.md`, sections 8 and 9):
 - 14 Dec 2026: the note K-28 **passed** its third audit (run 374; `ledger/2026-12-14-K-28-auditor-3.md`), three minor defects. The statements behind GO-1, GO-2, GO-4 and GO-5 are now derived and audited: GO-1 in the form of Corollary 3.4 as restated (its last sentence for $k\ge2$; a statement for $k=1$); GO-2 as Lemma 2.1; GO-5 with the constants checked in exact arithmetic, and N55, claim 5, open only for $s\ge m$; behind GO-4, Propositions 6.2 to 6.4. No item is struck. GO-4 stays disputed as to the wording of its row, which is taken from N54, claim 4: the excluder line answers in round 2.
 - 14 Dec 2026: the first run of K-35 passed its audit (runs 366 and 371; `notes/k/K-35-small-cases-for-the-game.md`, computed). Arena GA-0, for monotone formulas only: for the 25 pairs of monotone functions $f,g$ on 3 bits that depend on all three (5 classes under permutations of the variables), $D_m(f\diamond g)=D_m(f)+D_m(g)$ in every pair: 16 pairs at depth 4, 8 at depth 5, and the majority with itself at 6. No pair saves. The auditor recomputed all 25 values by a method of its own. Nothing is computed there for formulas with negations or for three levels.
 - 14 Dec 2026, 18:18: the owner's word of 16:57 (`notes/gates/e2-owner-word-2026-12-14-b.md`) applied to the game. Rules: `RULES.md`, section 10 (one annex per sheet, for proofs only; no striking while a note is in repair; the clock; what is entered again after an audit). T7 stays suspended; GO-7d is entered above. **Round 2, by the owner:** the excluder line aims at separated messages (arena GA-1, target GT-1); the refuter line aims at memory (arena GA-5, row GP-3 of the exchange table); no run is spent on N58, claim 4. The audits of round 1 are in, so round 2 starts.
+- 14 Dec 2026, 18:36, after round 2 (`RULES.md`, sections 3, 9 and 10). Both sheets have all seven parts, each with one annex of proofs; the refuter's sheet has 189 lines against about 180. Each line followed the owner's aim: the excluder line entered two lemmas in arena GA-1, the refuter line two constructions in arena GA-5. No judge audit follows this round: by the rules an item is attacked by the other line before it goes to an auditor, and no item of round 2 has been attacked. Of the four requests of the two sheets one is ordered (one scout or computation run a round): the computation that the excluder's sheet asks, the least cost in arena GA-1 for the pairs of functions on 2 and 3 bits, as the second run of K-35; it tests GA1-A and GA1-B on small cases, and both lines can use it in round 3. Not ordered, kept on record: the refuter's scout question (the paper of Ben-Or and Cleve of 1992 in the full text, for R2-2 (a)), its computation (the least program lengths with 2, 3 and 4 registers for the squares of the kernels on 2 bits), and the excluder's scout question (whether the bound of GA1-A is in print for unrestricted protocols). For the gate: no "lean" paragraph of round 1 led to an item of the same line in round 2; the aims of round 2 were set by the owner. Round 3 starts when that computation and its audit are in.
