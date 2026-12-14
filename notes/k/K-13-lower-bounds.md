@@ -55,7 +55,7 @@ $\delta(T)=\lim_k a(k)/k$ (it exists and equals $\inf_{k\ge1}a(k)/k$: Lemma 1.4)
 $\varepsilon(n)=\delta(T_2^n)-\log n$.
 
 **$n$ not a power of two.** Every definition above is for every $n\ge2$. Statements
-with $b$ are for $n=2^b$ only. Section 2 and 3 state each result for general $n$ first.
+with $b$ are for $n=2^b$ only. Sections 2 and 3 state each result for general $n$ first.
 
 **Lemma 1.1 (restriction).** Let $F$ be a formula, possibly with constant leaves, and
 let $\rho$ fix some of the variables to constants. Then there is a formula $F'$ that is
@@ -365,8 +365,9 @@ $\lceil k\log(2(n-1))\rceil$, from this note alone.
 *Proof.* Proposition 4.1. $\square$
 
 Which term wins (table in `checks/K-13_bounds.log`, part 3): for $n=2^b$, (a) is larger
-exactly when $\lceil\log b\rceil>\lceil k\log\frac{2(n-1)}n\rceil$, which for large $n$ is
-when $k<\lceil\log b\rceil$ roughly. Examples: $b=8$: (a) wins at $k=1,2$, ties at $k=3$,
+exactly when $\lceil\log b\rceil>\lceil k\log\frac{2(n-1)}n\rceil$. For
+$k<1/\log\frac n{n-1}$ the right side is $k$ (Theorem 3.4), so in that range (a) is
+larger exactly when $k<\lceil\log b\rceil$. Examples: $b=8$: (a) wins at $k=1,2$, ties at $k=3$,
 (b) wins from $k=4$; $b=16$: (a) wins for $k\le3$, ties at $k=4$, (b) wins from $k=5$.
 
 **The question of N25 ("Open"): is $a(k)\ge kb+k+\log b-O(1)$?** Not settled here. The
