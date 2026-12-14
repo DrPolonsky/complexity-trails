@@ -13,8 +13,12 @@ N24 to N28 of `e2/STATE.md` are claims under test. No step uses them.
 | Statement | Where | Status |
 | --- | --- | --- |
 | Fact 2.3: $L(T_2^n)\ge n\log n$ for De Morgan formulas, every $n\ge2$ (printed with "$\log$" and no base; read here with base 2: caution C2) | Newman, Ragde, Wigderson 1990, doi:10.1109/SCT.1990.113958, Corollary 3.1, p. 96 | sourced: K-11 §1.2 (audited); I read the statement again on the page image of p. 96 of the copy in `sources/pdf/`. With cautions C1, C2, C3 (below). Used in Corollary 2.4 and in the statements listed in section 10, first bullet; each of them carries C1, C2 and C3 |
-| exact values of $L$, $L_m$, $D$, $D_m$ for small cases | `notes/k/K-15-kernel-K1-computations.md`, tables 3.2 and 4.4 | computed, audited. Used beside the proofs (section 6), never as a step |
-| Theorems 27 and 6.1 (upper bounds) | `notes/k/K-12-k-level-protocol.md` | proved (`ledger/2026-12-13-K-12-chair-1.md`). Used only in remarks |
+| exact values of $L$, $L_m$, $D$, $D_m$ for small cases | `notes/k/K-15-kernel-K1-computations.md`, tables 3.2 and 4.4 | computed (scripts and logs in `checks/`); audited, verdict pass: `ledger/2026-12-13-K-15-auditor-1.md` (the board's row K-15 records "audited-pass"; no chair's ruling on K-15 found in `ledger/`). Used beside the proofs (section 6), never as a step |
+| Theorems 27 and 6.1 (upper bounds); section 5.5 | `notes/k/K-12-k-level-protocol.md` | Theorems 27 and 6.1: proved, by the chair's ruling `ledger/2026-12-13-K-12-chair-1.md`, after the audit `ledger/2026-12-13-K-12-auditor-1.md` and the referee `ledger/2026-12-13-K-12-referee-1.md`; Theorem 27 rests on Lemma 2.1 of K-12, which the ruling lists as proved, with "the source of the theorem of Karchmer and Wigderson is still owed by K-01". Section 5.5: derived, audited once (same ruling, "What keeps a weaker status", item 2). Used only in remarks |
+
+The heads of `notes/k/K-12-k-level-protocol.md` and `notes/k/K-15-kernel-K1-computations.md`
+still carry their earlier status words ("derived (argued here; audited once; no ruling
+yet)"; "not audited"). The statuses in this table are those of the ledger files named.
 
 **Cautions on Fact 2.3.** Every statement of this note that rests on Fact 2.3 carries all
 three.
@@ -22,10 +26,47 @@ three.
   paper (not Lemma 3.1 of this note), stated there and attributed to Krichevskii, not proved there; and on properties
   E1 to E4 of graph entropy, cited there, not proved there (K-11 §1.2, §10).
 - **C2 (the base, a reading).** The printed statement has "$\log$" with no base. Base 2 is
-  my reading (section 2, Fact 2.3). I read p. 96 only. The first audit of this note
-  (`ledger/2026-12-14-K-13-auditor-1.md`) reports no statement of the base on pp. 92 to 96.
+  my reading (section 2, Fact 2.3). I read p. 96 only, and did not look on the other pages
+  for a convention on the base.
 - **C3 (the model, a reading).** The model (leaves labelled by literals, gates AND and OR,
   size in leaves) is K-11's reading of p. 94 (K-11 §1.2, audited). I did not read p. 94.
+
+**Statements of sections 1 to 5: proved here outright, or proved here under Fact 2.3.**
+"Proved here" means argued in this note; the status is derived until the chair rules.
+"Under Fact 2.3" means: the proof uses Fact 2.3, with its cautions C1, C2, C3; every
+such statement names them in its own text. A display of the form $a\ge\max(X,Y)$ has two
+parts, $a\ge X$ and $a\ge Y$; the maximum as a whole is under Fact 2.3 as soon as one part
+is.
+
+| Statement | Part | Proved here |
+| --- | --- | --- |
+| Lemma 1.1 | every clause | outright |
+| Lemma 1.2 | both bounds | outright |
+| Lemma 1.3 | (i); (ii), for $a$ and for $a_m$, with the identity $T^{\diamond(j+k)}(x)=T^{\diamond j}(y(x))$ | outright |
+| Lemma 1.4 | | outright |
+| Proposition 2.1 | for $L$; for $L_m$ | outright |
+| Corollary 2.2 | for $L$; for $L_m$ | outright |
+| Fact 2.3 | | not proved here: taken from print (sourced), with C1, C2, C3 |
+| Corollary 2.4 | every part: the chain for $L_m$, $L$; the chain for $a_m$, $a$; the forms for $n=2^b$ | under Fact 2.3 |
+| Proposition 2.5 | $a_m(1)\le b+\lceil\log b\rceil$ | outright |
+| Proposition 2.5 | $a(1)=a_m(1)=b+\lceil\log b\rceil$ | under Fact 2.3 |
+| Lemma 3.1 | | outright |
+| Corollary 3.2 | | outright |
+| Proposition 3.3 | (1); (2) | outright |
+| Theorem 3.4 | every part: the bounds on $L_m$, $L$, $a_m$, $a$; the form for $n=2^b$; the criterion for $kb+k$; the range $k\le(n-1)/2$ | outright |
+| Proposition 4.1, display for $n=2^b$ | $a(k)\ge kb+\lceil k\log\frac{2(n-1)}n\rceil$ (second argument), and $a_m(k)\ge a(k)$ | outright |
+| Proposition 4.1, display for $n=2^b$ | $a(k)\ge kb+\lceil\log b\rceil$ (first argument), hence the maximum | under Fact 2.3 |
+| Proposition 4.1, display for general $n$ | $a(k)\ge\lceil k\log(2(n-1))\rceil$ (second argument) | outright |
+| Proposition 4.1, display for general $n$ | $a(k)\ge\lceil\log(n^{k-1}\lceil n\log n\rceil)\rceil$ (first argument), hence the maximum | under Fact 2.3 |
+| Proposition 4.2 | $\delta(T_2^n)\ge\log(2(n-1))$; $\varepsilon(n)\ge1-\log\frac n{n-1}\ge0$; the same for $\delta_m$; $\varepsilon(2)=0$ | outright |
+| Proposition 5.1, first display | $a_m(k)\ge a(k)\ge\lceil k\log(2(n-1))\rceil$ (first argument) | outright |
+| Proposition 5.1, first display | $a(k)\ge\lceil(k-1)\log n+\log\lceil n\log n\rceil\rceil$ (second argument), hence the maximum | under Fact 2.3 |
+| Proposition 5.1, display for $n=2^b$ | $a(k)\ge kb+\lceil k\log\frac{2(n-1)}n\rceil$ (second argument) | outright |
+| Proposition 5.1, display for $n=2^b$ | $a(k)\ge kb+\lceil\log b\rceil$ (first argument), hence the maximum | under Fact 2.3 |
+| Proposition 5.1, last sentence | without Fact 2.3 the bound is $\lceil k\log(2(n-1))\rceil$ | outright |
+| Proposition 5.2 | (i); (ii); the maximum of $\phi$ and its attainment by $A_k,B_k$ | outright |
+
+Unnumbered: "Tightness at $n=2$" (end of section 3) is proved outright.
 
 Everything else is proved here: the simplification of restrictions, $D\ge\lceil\log L\rceil$,
 subadditivity, the recursion of N25 (a), Khrapchenko's bound and its degree form, the
@@ -470,12 +511,12 @@ equality holds in both sensitivity bounds. $\square$
 ## 6. Small cases
 
 Script `checks/K-13_bounds.py`, log `checks/K-13_bounds.log` (run through the memory
-watch: peak 0.29 GB, 12 s). Pure Python; exact integer arithmetic for every ceiling of a
+watch: peak 0.29 GB, 13 s). Pure Python; exact integer arithmetic for every ceiling of a
 logarithm ($\lceil\log m\rceil$ is the bit length of $m-1$). Status: computed. It checks
 the statements above on small cases; it is not a step of any proof.
 
 **Part 1: the sets of Proposition 3.3**, built and checked by evaluating $T^{\diamond k}$
-on every point, for $(n,k)=(2,1..4),(3,1..3),(4,1..2),(5,1..2),(6,1)$; $(6,2)$ was skipped
+on every point of $A_k$ and of $B_k$ (not on the whole cube), for $(n,k)=(2,1..4),(3,1..3),(4,1..2),(5,1..2),(6,1)$; $(6,2)$ was skipped
 by the size cap of $2\cdot10^6$. In every case $A_k$ lies in the zeros, $B_k$ in the ones,
 and the least number of neighbours on the other side is $(n-1)^k$ for the points of $A_k$
 and $2^k$ for the points of $B_k$ (log, part 1; part 1 prints $\phi$ only as a float to four
@@ -486,7 +527,8 @@ and that $\phi(A_k,B_k)=(2(n-1))^k$ exactly. For all $n,k$ this is Proposition 3
 largest case is $(3,3)$: $|A_3|=|B_3|=1594323$, $|E|=12754584$, $\phi=64$. The cases
 $(3,2)$, $(4,2)$ repeat K-15 §4.2 and agree with it.
 
-**Part 2: against the exact values of K-15** (tables 3.2, 4.4; computed, audited).
+**Part 2: against the exact values of K-15** (tables 3.2, 4.4; computed; audited, verdict
+pass: `ledger/2026-12-13-K-15-auditor-1.md`).
 
 | $n$ | $k$ | (a): $L\ge$ | (b): $L\ge$ | K-15: $L$ | (a): $D\ge$ | (b): $D\ge$ | K-15: $D$ |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -500,17 +542,23 @@ $(3,2)$, $(4,2)$ repeat K-15 §4.2 and agree with it.
 | 3 | 2 | 15 | 16 | $\le25$ | 4 | 4 | $4\le D\le6$; $D_m\ge5$ |
 | 4 | 2 | 32 | 36 | $\le64$ | 5 | 6 | 6 |
 
-The (a) column at $k=1$ is $\lceil n\log n\rceil$ (Fact 2.3); at $k=2$ it is
+The (a) column at $k=1$ is $\lceil n\log n\rceil$ (Fact 2.3, with C1, C2, C3); at $k=2$ it is
 $n\,L(T)$ with the exact $L(T)$ of K-15. No exact value contradicts a bound. At $k=1$ the
 depth bound of (a) equals the exact $D$ for every $n\le8$. Remark (sourced plus computed,
 not a proof step here): for $n=6,7,8$, $\lceil n\log n\rceil$ equals the K-15 upper bound,
-so Fact 2.3 with the formulas of K-15 would give $L(T_2^6)=16$, $L(T_2^7)=20$,
+so Fact 2.3 (with C1, C2, C3) with the formulas of K-15 would give $L(T_2^6)=16$, $L(T_2^7)=20$,
 $L(T_2^8)=24$, and the same for $L_m$; K-15 has these cells as "upper only" for $L$.
 
 **Part 3: identities**, for $n=2^b$, $1\le b\le20$, $k<3n+3$ ($b\le6$) or $k<200$
 ($b\ge7$): $\lceil k\log(2(n-1))\rceil=kb+\lceil k\log\frac{2(n-1)}n\rceil$; it equals
-$kb+k$ iff $2(n-1)^k>n^k$; the seed's range $k\le(n-1)/2$ lies inside; the lower bound
-of Proposition 5.1 is at most the upper bound of K-12 Theorem 27. All hold. The table of
+$kb+k$ iff $2(n-1)^k>n^k$, checked at every point of this grid, $b=1$ included; the seed's
+range $k\le(n-1)/2$ lies inside; the lower bound of Proposition 5.1 is at most the upper
+bound of K-12 Theorem 27. All hold. For $b\ge9$ the grid $k<200$ lies below the
+threshold, so there part 3 tests only the side "equality below the threshold". **Part 3b**
+tests the "iff" on both sides: for $1\le b\le14$ and every $k\le\min(3n+5,12000)$, in
+integers; every such grid passes the threshold (for $b=1$ the side of equality is empty);
+the thresholds are 3, 6, 11, 22, 45, 89, 178, 355, 710, 1420, 2839, 5678, 11357 for
+$b=2,\dots,14$. All hold. For $15\le b\le20$ the "iff" is tested on one side only. The table of
 Proposition 5.1 for $b\in\{1,\dots,6,8,16\}$, $k\in\{1,\dots,5,8\}$ is in the log.
 
 ## 7. What is in print
@@ -561,6 +609,8 @@ sheet.
 
 | Seed sentence, as in the sheet | Verdict, in the sheet's words | Where, as in the sheet |
 | --- | --- | --- |
+| N24 status: claim 2 "rests on a bound stated from memory (Krichevskii 1964; not read)" | corrected: the bound is in print for De Morgan formulas, NRW Corollary 3.1 (p. 96), attributed to Krichevskii, proof via Krichevskii's Lemma 3.1 stated without proof; monotone: Wegener Theorem 1.2 (p. 237). Jukna's Table 1.3 credits only $\frac14n\log_2n$ to Krichevskii (1964) (§1.7). The original is still not read | §1 |
+| N24.2 "The bound on $L$ is Krichevskii's" | confirmed as an attribution in NRW (p. 92, p. 96) and Wegener (p. 236); the sources conflict: Jukna credits only $\frac14n\log_2n$ to Krichevskii (Table 1.3) and $n\lfloor\log_2n\rfloor$ to Lozhkin 2005; Radhakrishnan (p. 2) credits the bound with negations to "Hansel and Krichevskii". Recorded, not resolved | §1.7 |
 | N24.2 "$L(T)\ge n\log n$" | confirmed, for $L$ (DM) and for $L_m$ | NRW Cor. 3.1, p. 96; Wegener Thm 1.2, p. 237 |
 | N24.2 "If monotone only, claim 2 and N25 (a) hold for $L_m$ and $a_m$ only" | the condition fails in print: the bound is printed for DM formulas (NRW). The restriction is not needed for want of a source | §1.8 |
 | N25 status: "(a) uses Krichevskii's bound, (b) uses Khrapchenko's bound; both from memory" | corrected: both bounds are in print in sources read here (NRW, Wegener, Jukna for (a); Wegener Thm 8.1, LLS journal Thm 5.1 [arXiv 27] and Jukna p. 6 for (b)); the originals are not read | §1, §2 |
@@ -571,9 +621,10 @@ sheet.
 - **Point 4 (the model in Krichevskii's theorem).** The bound $L(T_2^n)\ge n\log n$ is
   printed for De Morgan formulas (Newman, Ragde, Wigderson, Corollary 3.1, p. 96; I read the
   statement on the page image), with a proof in print that rests on a lemma stated there
-  without proof (Fact 2.3). The recursion of N25 (a) (Proposition 2.1) needs no source and
+  without proof (Fact 2.3, with its cautions C1, C2, C3). The recursion of N25 (a)
+  (Proposition 2.1) needs no source and
   holds in both models. So claim 2 of N24 and N25 (a) hold for $L$ and $a$, not only for
-  $L_m$ and $a_m$, with Fact 2.3 as the one sourced step. The original of Krichevskii was
+  $L_m$ and $a_m$, with Fact 2.3 (C1, C2, C3) as the one sourced step. The original of Krichevskii was
   not read by anyone in this project (K-11 §0).
 - **Point 5 (the degree form; the values of $A_k$, $B_k$).** The degree form is Corollary
   3.2, proved from Lemma 3.1, proved here; De Morgan formulas, partial functions allowed.
@@ -598,6 +649,8 @@ Each verdict word is used in one sense only.
   C1, C2, C3.
 - **accurate (status line)**: a status line of a seed that truly records how the seed was
   made; the row says what this note changes in the dependence.
+- **moot (a conditional)**: a sentence of a seed of the form "if ..., then ..." whose
+  condition does not hold; the row says why, and what the note proves instead.
 - **not settled**: an open question of a seed that this note does not answer.
 - **not treated**: outside what this note proves; the row says why.
 
@@ -612,12 +665,12 @@ row names.
 | N24.2 $a(1)\ge b+\lceil\log b\rceil$ | confirmed, rests on Fact 2.3 (C1, C2, C3); $n=2^b$, $b\ge1$ | Corollary 2.4, $k=1$ |
 | N24.2 $a(1)=a_m(1)=b+\lceil\log b\rceil$ | confirmed, rests on Fact 2.3 (C1, C2, C3) through the lower bound; the upper bound uses no source; $n=2^b$, $b\ge1$ | Corollary 2.4 and Proposition 2.5 |
 | N24.2 "the bound on $L$ is Krichevskii's" | not treated (an attribution; K-11 §1.7 records a conflict) | |
-| N24.2 "if monotone only, ... for $L_m$ and $a_m$ only" | not treated: a conditional addressed to the scout. Its condition does not hold: the bound is printed for De Morgan formulas (Fact 2.3; C3: the model is K-11's reading) | section 8, point 4 |
-| N25 status "(a) uses Krichevskii's bound" | accurate (status line): the numerical claims of (a) do use the one-level bound. In this note the recursion of (a) uses no bound; only its numerical consequences use it, as Fact 2.3 (C1, C2, C3) | section 2 |
-| N25 status "(b) uses Khrapchenko's bound ... from memory" | accurate (status line): (b) did use Khrapchenko's bound from memory. This note proves the bound (Lemma 3.1), so (b) here rests on no source and on no memory | section 3.1 |
+| N24.2 "if monotone only, ... for $L_m$ and $a_m$ only" | moot (a conditional): its condition does not hold, since the bound is printed for De Morgan formulas (Fact 2.3; C3: the model is K-11's reading). Instead the note proves claim 2 of N24 and N25 (a) for $L$ and $a$, under Fact 2.3 (C1, C2, C3) | section 8, point 4 |
+| N25 status "(a) uses Krichevskii's bound" | accurate (status line): the numerical claims of (a) do use the one-level bound. In this note the recursion of (a) uses no bound; only its numerical consequences use it, as Fact 2.3 (C1, C2, C3). K-11 §8 gives "corrected" on the same line (section 7, second table): it reads "from memory" as "not in print". This note reads the line as a record of how the seed was made, which is true. Each verdict stands in its own sense | section 2 |
+| N25 status "(b) uses Khrapchenko's bound ... from memory" | accurate (status line): (b) did use Khrapchenko's bound from memory. This note proves the bound (Lemma 3.1), so (b) here rests on no source and on no memory. K-11 §8 gives "corrected" on the same line, in the sense stated in the row above | section 3.1 |
 | N25 (a) $L(T^{\diamond k})\ge nL(T^{\diamond(k-1)})$ | confirmed, all $n\ge2$, $k\ge1$; no source | Proposition 2.1 |
-| N25 (a) $L(T^{\diamond k})\ge n^{k-1}L(T)$ | confirmed, all $n\ge2$, $k\ge1$; no source | Corollary 2.2 |
-| N25 (a) $\ge n^kb$ | confirmed, rests on Fact 2.3 (C1, C2, C3); $n=2^b$, $b\ge1$, $k\ge1$. For general $n$ the note proves $n^{k-1}\lceil n\log n\rceil$, resting on Fact 2.3 in the same way | Corollary 2.4 |
+| N25 (a) $L(T^{\diamond k})\ge n^{k-1}L(T)$ | confirmed, all $n\ge2$, $k\ge1$; no source. Degenerate end $k=0$: the formula reads $L(T)/n\le L(T^{\diamond0})=1$, false for every $n\ge3$, since $L(T)\ge2(n-1)>n$ (Theorem 3.4, $k=1$); true for $n=2$. In the seed, $k\ge1$ is implicit (its recursion has $k-1$) | Corollary 2.2 |
+| N25 (a) $\ge n^kb$ | confirmed, rests on Fact 2.3 (C1, C2, C3); $n=2^b$, $b\ge1$, $k\ge1$. Degenerate end $k=0$: the formula reads $b\le L(T^{\diamond0})=1$, false for every $b\ge2$; $k\ge1$ is implicit in the seed, as above. For general $n$ the note proves $n^{k-1}\lceil n\log n\rceil$, resting on Fact 2.3 in the same way | Corollary 2.4 |
 | N25 (a) $a(k)\ge kb+\lceil\log b\rceil$ | confirmed, rests on Fact 2.3 (C1, C2, C3); $n=2^b$, $b\ge1$, $k\ge1$. Degenerate end $k=0$: the formula reads $\lceil\log b\rceil\le a(0)=0$, false for every $b\ge2$ (in the seed, $k\ge1$ is implicit, since its recursion has $k-1$). For general $n$ the note proves $\lceil\log(n^{k-1}\lceil n\log n\rceil)\rceil$, resting on Fact 2.3 in the same way | Corollary 2.4 |
 | N25 (a) "the same holds for $L_m$" | confirmed for the recursion, all $n\ge2$, $k\ge1$, no source (Proposition 2.1); confirmed, rests on Fact 2.3 (C1, C2, C3), for the bounds $n^kb$ and $kb+\lceil\log b\rceil$ on $L_m$ and $a_m$, which come from Corollary 2.4 through $L_m\ge L$; $n=2^b$, $k\ge1$ | Proposition 2.1, Corollary 2.4 |
 | N25 (a) the proof sketch | confirmed, all $n\ge2$, $k\ge1$; the step "so at least $L(T^{\diamond(k-1)})$ leaves carry variables of block $i$" needs Lemma 1.1, supplied | Lemma 1.1 |
@@ -627,7 +680,7 @@ row names.
 | N25 (b) $L(T^{\diamond k})\ge(2(n-1))^k$ | confirmed, all $n\ge2$, $k\ge0$; also for $L_m$ | Theorem 3.4 |
 | N25 (b) $a(k)\ge\lceil k\log(2(n-1))\rceil$ | confirmed, all $n\ge2$, $k\ge0$ | Theorem 3.4 |
 | N25 (b) "which is $kb+k$ when $k\le(n-1)/2$" | confirmed for $n=2^b$ (the seed's $b$ presupposes it), $1\le k\le(n-1)/2$; for $b=1$ the range is empty. The exact range is $k<1/\log\frac n{n-1}$ | Theorem 3.4 |
-| N25 open: $a(k)\ge kb+k+\log b-O(1)$? | not settled; best proved bound is the maximum (Proposition 5.1); Lemma 3.1 alone cannot give more than (b) (Proposition 5.2) | section 5 |
+| N25 open: $a(k)\ge kb+k+\log b-O(1)$? | not settled; best proved bound is the maximum (Proposition 5.1); Lemma 3.1, applied once to a formula for $T^{\diamond k}$, cannot give more than (b) (Proposition 5.2); other ways of applying it are not covered | section 5 |
 | N28.1 lower end | confirmed, rests on Fact 2.3 (C1, C2, C3) through the term $\lceil\log b\rceil$; the other term uses no source; $n=2^b$, $b\ge1$, $k\ge1$. Degenerate end $k=0$ (the seed names no range): the lower end reads $\max(\lceil\log b\rceil,0)\le a(0)=0$, false for every $b\ge2$ | Proposition 4.1 |
 | N28.2 lower end $1-\log\frac n{n-1}\le\varepsilon(n)$ | confirmed for every $n\ge2$; no source; attained at $n=2$ | Proposition 4.2 |
 
@@ -639,7 +692,8 @@ row names.
   p. 94), as defined under the header table. Every statement that rests on Fact 2.3
   carries all three: Corollary 2.4; the equality $a(1)=a_m(1)$ in Proposition 2.5;
   Proposition 4.1, its term $\lceil\log b\rceil$ and the first argument of its maximum
-  for general $n$; Proposition 5.1, the second argument of its maximum; section 4, the
+  for general $n$; Proposition 5.1, the second argument of its first display and the first
+  argument of its display for $n=2^b$; section 4, the
   first remark after Proposition 4.2; section 5, the paragraph "Which term wins";
   section 6, part 2, the (a) column at $k=1$ and the remark after the table; section 8,
   point 4, the conclusion for $L$ and $a$; and every row of section 9 that says "rests on
