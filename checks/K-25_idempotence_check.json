@@ -1,0 +1,631 @@
+{
+ "cases": [
+  {
+   "graph": "path(2)",
+   "q": 3,
+   "d": 2,
+   "edges": 1,
+   "variables": 6,
+   "degrees": [
+    1,
+    1
+   ],
+   "points_of_W": 16,
+   "g_equals_Z_on_W": true,
+   "index_tuples": 9,
+   "mixed_difference_of_g_is_graph_tensor": true,
+   "consistent_tuples": 3,
+   "formal_monomials_of_g": 3,
+   "formal_degree_of_g": 2,
+   "set_multilinear_part_of_g_is_zero": false,
+   "transversal_monomials_have_exponents_deg": true,
+   "monomials_of_g_minus_Z_after_reduction": 0,
+   "all_of_them_in_J": true,
+   "cube_inputs": 64,
+   "cube_inputs_where_g_differs_from_Z": 0,
+   "cube_inputs_where_parities_differ": 0,
+   "g_at_least_Z_everywhere": true,
+   "g_additions": 2,
+   "g_multiplications": 3,
+   "g_marginal_leaves": 6,
+   "marginals_per_slot_vs_table_entries": [
+    [
+     3,
+     3
+    ],
+    [
+     3,
+     3
+    ]
+   ]
+  },
+  {
+   "graph": "path(3)",
+   "q": 2,
+   "d": 3,
+   "edges": 2,
+   "variables": 8,
+   "degrees": [
+    1,
+    2,
+    1
+   ],
+   "points_of_W": 45,
+   "g_equals_Z_on_W": true,
+   "index_tuples": 16,
+   "mixed_difference_of_g_is_graph_tensor": true,
+   "consistent_tuples": 4,
+   "formal_monomials_of_g": 16,
+   "formal_degree_of_g": 4,
+   "set_multilinear_part_of_g_is_zero": true,
+   "transversal_monomials_have_exponents_deg": true,
+   "monomials_of_g_minus_Z_after_reduction": 12,
+   "all_of_them_in_J": true,
+   "cube_inputs": 256,
+   "cube_inputs_where_g_differs_from_Z": 83,
+   "cube_inputs_where_parities_differ": 48,
+   "g_at_least_Z_everywhere": true,
+   "g2_equals_Z_on_W": true,
+   "additions_in_g2": 2,
+   "multiplications_in_g2": 5,
+   "g_additions": 2,
+   "g_multiplications": 5,
+   "g_marginal_leaves": 8,
+   "marginals_per_slot_vs_table_entries": [
+    [
+     2,
+     2
+    ],
+    [
+     4,
+     4
+    ],
+    [
+     2,
+     2
+    ]
+   ]
+  },
+  {
+   "graph": "path(3)",
+   "q": 4,
+   "d": 3,
+   "edges": 2,
+   "variables": 24,
+   "degrees": [
+    1,
+    2,
+    1
+   ],
+   "points_of_W": 425,
+   "g_equals_Z_on_W": true,
+   "index_tuples": 256,
+   "mixed_difference_of_g_is_graph_tensor": true,
+   "consistent_tuples": 16,
+   "formal_monomials_of_g": 256,
+   "formal_degree_of_g": 4,
+   "set_multilinear_part_of_g_is_zero": true,
+   "transversal_monomials_have_exponents_deg": true,
+   "monomials_of_g_minus_Z_after_reduction": 240,
+   "all_of_them_in_J": true,
+   "g2_equals_Z_on_W": true,
+   "additions_in_g2": 4,
+   "multiplications_in_g2": 11,
+   "g_additions": 6,
+   "g_multiplications": 9,
+   "g_marginal_leaves": 16,
+   "marginals_per_slot_vs_table_entries": [
+    [
+     4,
+     4
+    ],
+    [
+     8,
+     16
+    ],
+    [
+     4,
+     4
+    ]
+   ]
+  },
+  {
+   "graph": "path(4)",
+   "q": 2,
+   "d": 4,
+   "edges": 3,
+   "variables": 12,
+   "degrees": [
+    1,
+    2,
+    2,
+    1
+   ],
+   "points_of_W": 225,
+   "g_equals_Z_on_W": true,
+   "index_tuples": 64,
+   "mixed_difference_of_g_is_graph_tensor": true,
+   "consistent_tuples": 8,
+   "formal_monomials_of_g": 124,
+   "formal_degree_of_g": 6,
+   "set_multilinear_part_of_g_is_zero": true,
+   "transversal_monomials_have_exponents_deg": true,
+   "monomials_of_g_minus_Z_after_reduction": 116,
+   "all_of_them_in_J": true,
+   "cube_inputs": 4096,
+   "cube_inputs_where_g_differs_from_Z": 1359,
+   "cube_inputs_where_parities_differ": 832,
+   "g_at_least_Z_everywhere": true,
+   "g2_equals_Z_on_W": true,
+   "additions_in_g2": 3,
+   "multiplications_in_g2": 8,
+   "g_additions": 3,
+   "g_multiplications": 8,
+   "g_marginal_leaves": 12,
+   "marginals_per_slot_vs_table_entries": [
+    [
+     2,
+     2
+    ],
+    [
+     4,
+     4
+    ],
+    [
+     4,
+     4
+    ],
+    [
+     2,
+     2
+    ]
+   ]
+  },
+  {
+   "graph": "path(4)",
+   "q": 3,
+   "d": 4,
+   "edges": 3,
+   "variables": 24,
+   "degrees": [
+    1,
+    2,
+    2,
+    1
+   ],
+   "points_of_W": 1600,
+   "g_equals_Z_on_W": true,
+   "index_tuples": 729,
+   "mixed_difference_of_g_is_graph_tensor": true,
+   "consistent_tuples": 27,
+   "formal_monomials_of_g": 2160,
+   "formal_degree_of_g": 6,
+   "set_multilinear_part_of_g_is_zero": true,
+   "transversal_monomials_have_exponents_deg": true,
+   "monomials_of_g_minus_Z_after_reduction": 2133,
+   "all_of_them_in_J": true,
+   "g_additions": 6,
+   "g_multiplications": 11,
+   "g_marginal_leaves": 18,
+   "marginals_per_slot_vs_table_entries": [
+    [
+     3,
+     3
+    ],
+    [
+     6,
+     9
+    ],
+    [
+     6,
+     9
+    ],
+    [
+     3,
+     3
+    ]
+   ]
+  },
+  {
+   "graph": "path(4)",
+   "q": 4,
+   "d": 4,
+   "edges": 3,
+   "variables": 40,
+   "degrees": [
+    1,
+    2,
+    2,
+    1
+   ],
+   "points_of_W": 7225,
+   "g_equals_Z_on_W": true,
+   "index_tuples": 4096,
+   "mixed_difference_of_g_is_graph_tensor": true,
+   "consistent_tuples": 64,
+   "g2_equals_Z_on_W": true,
+   "additions_in_g2": 6,
+   "multiplications_in_g2": 17,
+   "g_additions": 9,
+   "g_multiplications": 14,
+   "g_marginal_leaves": 24,
+   "marginals_per_slot_vs_table_entries": [
+    [
+     4,
+     4
+    ],
+    [
+     8,
+     16
+    ],
+    [
+     8,
+     16
+    ],
+    [
+     4,
+     4
+    ]
+   ]
+  },
+  {
+   "graph": "path(5)",
+   "q": 2,
+   "d": 5,
+   "edges": 4,
+   "variables": 16,
+   "degrees": [
+    1,
+    2,
+    2,
+    2,
+    1
+   ],
+   "points_of_W": 1125,
+   "g_equals_Z_on_W": true,
+   "index_tuples": 256,
+   "mixed_difference_of_g_is_graph_tensor": true,
+   "consistent_tuples": 16,
+   "formal_monomials_of_g": 952,
+   "formal_degree_of_g": 8,
+   "set_multilinear_part_of_g_is_zero": true,
+   "transversal_monomials_have_exponents_deg": true,
+   "monomials_of_g_minus_Z_after_reduction": 936,
+   "all_of_them_in_J": true,
+   "cube_inputs": 65536,
+   "cube_inputs_where_g_differs_from_Z": 19527,
+   "cube_inputs_where_parities_differ": 10368,
+   "g_at_least_Z_everywhere": true,
+   "g2_equals_Z_on_W": true,
+   "additions_in_g2": 4,
+   "multiplications_in_g2": 11,
+   "g_additions": 4,
+   "g_multiplications": 11,
+   "g_marginal_leaves": 16,
+   "marginals_per_slot_vs_table_entries": [
+    [
+     2,
+     2
+    ],
+    [
+     4,
+     4
+    ],
+    [
+     4,
+     4
+    ],
+    [
+     4,
+     4
+    ],
+    [
+     2,
+     2
+    ]
+   ]
+  },
+  {
+   "graph": "cycle(3)",
+   "q": 2,
+   "d": 3,
+   "edges": 3,
+   "variables": 12,
+   "degrees": [
+    2,
+    2,
+    2
+   ],
+   "points_of_W": 125,
+   "g_equals_Z_on_W": true,
+   "index_tuples": 64,
+   "mixed_difference_of_g_is_graph_tensor": true,
+   "consistent_tuples": 8,
+   "formal_monomials_of_g": 448,
+   "formal_degree_of_g": 6,
+   "set_multilinear_part_of_g_is_zero": true,
+   "transversal_monomials_have_exponents_deg": true,
+   "monomials_of_g_minus_Z_after_reduction": 440,
+   "all_of_them_in_J": true,
+   "cube_inputs": 4096,
+   "cube_inputs_where_g_differs_from_Z": 2633,
+   "cube_inputs_where_parities_differ": 1584,
+   "g_at_least_Z_everywhere": true,
+   "g2_equals_Z_on_W": true,
+   "additions_in_g2": 3,
+   "multiplications_in_g2": 8,
+   "g_additions": 3,
+   "g_multiplications": 8,
+   "g_marginal_leaves": 12,
+   "marginals_per_slot_vs_table_entries": [
+    [
+     4,
+     4
+    ],
+    [
+     4,
+     4
+    ],
+    [
+     4,
+     4
+    ]
+   ]
+  },
+  {
+   "graph": "cycle(4)",
+   "q": 2,
+   "d": 4,
+   "edges": 4,
+   "variables": 16,
+   "degrees": [
+    2,
+    2,
+    2,
+    2
+   ],
+   "points_of_W": 625,
+   "g_equals_Z_on_W": true,
+   "index_tuples": 256,
+   "mixed_difference_of_g_is_graph_tensor": true,
+   "consistent_tuples": 16,
+   "formal_monomials_of_g": 3424,
+   "formal_degree_of_g": 8,
+   "set_multilinear_part_of_g_is_zero": true,
+   "transversal_monomials_have_exponents_deg": true,
+   "monomials_of_g_minus_Z_after_reduction": 3408,
+   "all_of_them_in_J": true,
+   "cube_inputs": 65536,
+   "cube_inputs_where_g_differs_from_Z": 36849,
+   "cube_inputs_where_parities_differ": 19808,
+   "g_at_least_Z_everywhere": true,
+   "g2_equals_Z_on_W": true,
+   "additions_in_g2": 4,
+   "multiplications_in_g2": 11,
+   "g_additions": 4,
+   "g_multiplications": 11,
+   "g_marginal_leaves": 16,
+   "marginals_per_slot_vs_table_entries": [
+    [
+     4,
+     4
+    ],
+    [
+     4,
+     4
+    ],
+    [
+     4,
+     4
+    ],
+    [
+     4,
+     4
+    ]
+   ]
+  },
+  {
+   "graph": "star(3)",
+   "q": 2,
+   "d": 4,
+   "edges": 3,
+   "variables": 14,
+   "degrees": [
+    3,
+    1,
+    1,
+    1
+   ],
+   "points_of_W": 243,
+   "g_equals_Z_on_W": true,
+   "index_tuples": 64,
+   "mixed_difference_of_g_is_graph_tensor": true,
+   "consistent_tuples": 8,
+   "formal_monomials_of_g": 408,
+   "formal_degree_of_g": 6,
+   "set_multilinear_part_of_g_is_zero": true,
+   "transversal_monomials_have_exponents_deg": true,
+   "monomials_of_g_minus_Z_after_reduction": 352,
+   "all_of_them_in_J": true,
+   "cube_inputs": 16384,
+   "cube_inputs_where_g_differs_from_Z": 6103,
+   "cube_inputs_where_parities_differ": 2944,
+   "g_at_least_Z_everywhere": true,
+   "g2_equals_Z_on_W": true,
+   "additions_in_g2": 3,
+   "multiplications_in_g2": 8,
+   "g_additions": 3,
+   "g_multiplications": 8,
+   "g_marginal_leaves": 12,
+   "marginals_per_slot_vs_table_entries": [
+    [
+     6,
+     8
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     2,
+     2
+    ]
+   ]
+  },
+  {
+   "graph": "grid(2,3)",
+   "q": 2,
+   "d": 6,
+   "edges": 7,
+   "variables": 32,
+   "degrees": [
+    2,
+    3,
+    2,
+    2,
+    3,
+    2
+   ],
+   "points_of_W": 50625,
+   "g_equals_Z_on_W": true,
+   "index_tuples": 16384,
+   "mixed_difference_of_g_is_graph_tensor": true,
+   "consistent_tuples": 128,
+   "g2_equals_Z_on_W": true,
+   "additions_in_g2": 7,
+   "multiplications_in_g2": 20,
+   "g_additions": 7,
+   "g_multiplications": 20,
+   "g_marginal_leaves": 28,
+   "marginals_per_slot_vs_table_entries": [
+    [
+     4,
+     4
+    ],
+    [
+     6,
+     8
+    ],
+    [
+     4,
+     4
+    ],
+    [
+     4,
+     4
+    ],
+    [
+     6,
+     8
+    ],
+    [
+     4,
+     4
+    ]
+   ]
+  }
+ ],
+ "one_reread": {
+  "graph": "path(5)",
+  "q": 2,
+  "junction_slot": 2,
+  "exponents_of_transversal_monomials": [
+   1,
+   1,
+   2,
+   1,
+   1
+  ],
+  "set_multilinear_part_zero": true,
+  "h_equals_Z_on_W": true,
+  "cube_inputs_where_h_differs_from_Z": 14531,
+  "formal_monomials": 64
+ },
+ "union_product_rule": {
+  "slot_sizes": [
+   2,
+   3,
+   2
+  ],
+  "identities_checked": 720
+ },
+ "overlap_rank": [
+  {
+   "slot_sizes": [
+    6,
+    2,
+    6
+   ],
+   "rank_across_12_3": 2,
+   "rank_across_1_23": 2,
+   "rank_of_a_generic_tensor_across_12_3": 6
+  },
+  {
+   "slot_sizes": [
+    6,
+    3,
+    6
+   ],
+   "rank_across_12_3": 3,
+   "rank_across_1_23": 3,
+   "rank_of_a_generic_tensor_across_12_3": 6
+  },
+  {
+   "slot_sizes": [
+    8,
+    4,
+    8
+   ],
+   "rank_across_12_3": 4,
+   "rank_across_1_23": 4,
+   "rank_of_a_generic_tensor_across_12_3": 8
+  },
+  {
+   "slot_sizes": [
+    9,
+    5,
+    9
+   ],
+   "rank_across_12_3": 5,
+   "rank_across_1_23": 5,
+   "rank_of_a_generic_tensor_across_12_3": 9
+  }
+ ],
+ "odd_even_rank": [
+  {
+   "d": 3,
+   "q": 2,
+   "rank": 4,
+   "q_to_the_edges": 4
+  },
+  {
+   "d": 4,
+   "q": 2,
+   "rank": 8,
+   "q_to_the_edges": 8
+  },
+  {
+   "d": 5,
+   "q": 2,
+   "rank": 16,
+   "q_to_the_edges": 16
+  },
+  {
+   "d": 4,
+   "q": 3,
+   "rank": 27,
+   "q_to_the_edges": 27
+  },
+  {
+   "d": 3,
+   "q": 4,
+   "rank": 16,
+   "q_to_the_edges": 16
+  }
+ ],
+ "seconds": 3.13
+}
