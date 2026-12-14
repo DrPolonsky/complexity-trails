@@ -1,0 +1,60 @@
+Q1 HEAD == 4339b9d: True | Section 2: True | Recorded, no row: True | draft == 3e1274e: True
+Q2 changed cells:
+   l.128 row 1, column 4 (Cost where it stops)
+   l.129 row 2a, column 4 (Cost where it stops)
+   l.129 row 2a, column 6 (Naturalness)
+   l.130 row 2b, column 4 (Cost where it stops)
+   l.131 row 2c, column 4 (Cost where it stops)
+   l.132 row 3, column 4 (Cost where it stops)
+   l.133 row 4a, column 4 (Cost where it stops)
+   l.134 row 4b, column 4 (Cost where it stops)
+   l.135 row 5, column 4 (Cost where it stops)
+   l.136 row 6, column 4 (Cost where it stops)
+   l.136 row 6, column 6 (Naturalness)
+   l.137 row 7, column 4 (Cost where it stops)
+   l.138 row 8a, column 4 (Cost where it stops)
+   l.139 row 8b, column 4 (Cost where it stops)
+   l.139 row 8b, column 6 (Naturalness)
+   l.140 row 9, column 4 (Cost where it stops)
+   l.141 row 10, column 4 (Cost where it stops)
+   l.141 row 10, column 6 (Naturalness)
+   l.142 row 11, column 4 (Cost where it stops)
+   l.162 row 1, column 2 (Code class)
+Q3 column 5 entries per row (labels found / my count of column-4 bounds):
+   row 1  : 5 / 5  ['i', 'ii', 'iii', 'iv', 'v']
+   row 2a : 2 / 2  ['i', 'ii']
+   row 2b : 1 / 1  ['i']
+   row 2c : 1 / 1  ['i']
+   row 3  : 2 / 2  ['i', 'ii']
+   row 4a : 3 / 3  ['i', 'ii', 'iii']
+   row 4b : 1 / 1  ['i']
+   row 5  : 4 / 4  ['i', 'ii', 'iii', 'iv']
+   row 6  : 2 / 2  ['i', 'ii']
+   row 7  : 2 / 2  ['i', 'ii']
+   row 8a : 2 / 2  ['i', 'ii']
+   row 8b : 1 / 1  ['i']
+   row 9  : 1 / 1  ['i']
+   row 10 : 3 / 3  ['i', 'ii', 'iii']
+   row 11 : 2 / 2  ['i', 'ii']
+Q4 quoted phrases:
+   Z-06-A2  found=True  fixed polynomials only
+   B-037    found=True  Fixed-polynomial bounds at level 2 and above. Nothing superpolynomial
+   Z-06     found=True  the rules R0–R2 stop exactly there
+   Z-06     found=True  linear so far
+   M-07     found=True  every time-$t$ problem has LOGTIME-uniform $O(t\log t)$- size circuits [22]
+   K-03a    found=True  there are formulas for $A$ of size $O(n^3(\log n)^{-1})$, "and hence our bounds 
+   K-03a    found=True  None is sourced as a theorem here
+   K-03a    found=True  is tight (for the function $A$) up to the $\log\log n$ factor
+   K-03a    found=True  no upper bound on $L(A)$ in Sects. 1, 7, 8; a text search of Sects. 2 to 6 for "
+   K-05-PA  found=True  Khrapchenko's method cannot give larger than quadratic
+   M-08-PA  found=True  tight for Parity
+   M-08-PA  found=True  $\mathrm{size}_{4h+1}(I_N)\le2^{O_h(\min\{N,N^{1/h}\log N\})}$
+   M-08-PA  found=True  in any fixed binary basis
+   M-08-PA  found=True  The same estimates hold when wires are counted
+   M-08-PA  found=True  This result is tight
+   M-08-PA  found=True  No proof, number or citation is given for the simulation
+   M-08-PA  found=True  Fan-in of the $\mathsf{NC}_1$ circuits and the size measure: not stated on p. 3
+   R-02     found=True  QuasiP-natural
+   M-02     found=True  Gates: Theorem 2 and Corollary 3 (p. 698)
+   M-07     found=True  Bounds the paper reports
+   in the note: {'in any fixed binary basis': False, 'wires are counted': False, 'as the paper reports': True}

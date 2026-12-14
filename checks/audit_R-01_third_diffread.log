@@ -1,0 +1,164 @@
+T1 note at HEAD == note at 824e11e: True
+T2 Section 2 (L1, Claim N, L2, R) identical f738f08 -> 824e11e: True (113 lines)
+
+T3 mentions of the unverified points of Lemma L4
+  l.340: ...^{\beta n}]$ (r2: m16, run 1 had "just above"). **Two points...
+  l.341: ...his count is used in every place of the note): **(P1)** that the...
+  l.343: ..."(Informal)" in A.1); **(P2)** how A.1's "$\varepsilon$" and Prop. ...
+  l.344: ..."$\mathrm{poly}(s)$" compare. A third point of run 1, that a Formula-XOR leaf is an...
+  l.372: ...nother problem, $\mathsf{MKtP}$, as a sketch with two points unverified. To be shown: that the metho...
+  l.375: ...\mathsf{MKtP}$, another problem, as a sketch with two points unverified (Section 2). Recorded limit ...
+  l.375: ...pen at the end**). To be shown: Lemma L4 checked (P1, P2) and applied to the shrinkage metho...
+  l.375: ...at the end**). To be shown: Lemma L4 checked (P1, P2) and applied to the shrinkage method (S...
+  l.429: ...t would fit by locality if Lemma L4 were checked (P1, P2) and stated for the method at the c...
+  l.429: ...uld fit by locality if Lemma L4 were checked (P1, P2) and stated for the method at the cubic...
+  l.502: ...    and check the two unverified points P1, P2 of Section 2 (r3: B2). Rows 4a a...
+  l.502: ...    and check the two unverified points P1, P2 of Section 2 (r3: B2). Rows 4a and ...
+  l.502: ...    and check the two unverified points P1, P2 of Section 2 (r3: B2). Rows 4a and 6....
+  l.521: ...| Lemma L4 | derived sketch, two points unverified (P1, P2 of Section 2; r3: B2...
+  l.521: ...Lemma L4 | derived sketch, two points unverified (P1, P2 of Section 2; r3: B2); a third poin...
+  l.521: ...a L4 | derived sketch, two points unverified (P1, P2 of Section 2; r3: B2); a third point of...
+  l.521: ...oints unverified (P1, P2 of Section 2; r3: B2); a third point of run 1 settled by the first audit; no...
+  l.565: ...- Lemma L4: two points, P1 and P2, listed in Section 2 (r3: B2...
+  l.565: ...- Lemma L4: two points, P1 and P2, listed in Section 2 (r3: B2)....
+  l.565: ...- Lemma L4: two points, P1 and P2, listed in Section 2 (r3: B2)....
+
+T4 marks: 39
+T4 places naming an R-02 item 6/7 source without the mark in the same place:
+  l.48 block: names ['Bogdanov']; text starts: "- **Naturalness test.** Razborov, Rudich's notion (R-02 Section 1). Where a source uses another notion (black-"
+  l.107 block: names ['Bogdanov', 'CDJ', 'CIKK', 'CKKSZ', 'FLY', 'GK']; text starts: 'Abbreviations of sources, as the files use them: RR (Razborov, Rudich), FLY (Fan, Li, Yang), CKKSZ (Chen, Kaba'
+  l.167 cell 1: names ['Bogdanov']; text starts: 'Bogdanov Thm 1 item 1'
+  l.168 cell 1: names ['Bogdanov']; text starts: "Bogdanov's $F$ (p. 22:3, Thm 6)"
+  l.170 cell 1: names ['FLY']; text starts: 'FLY threshold'
+  l.170 cell 4: names ['FLY']; text starts: 'leaves (FLY p. 25)'
+  l.170 cell 6: names ['FLY']; text starts: 'non-uniform unless said (FLY p. 5)'
+  l.173 cell 1: names ['FLY']; text starts: 'FLY threshold'
+  l.173 cell 4: names ['FLY']; text starts: 'leaves (FLY p. 25)'
+  l.177 cell 1: names ['GK']; text starts: 'GK (ECCC original p. 17)'
+  l.178 cell 1: names ['BR p. 39']; text starts: 'BR p. 39'
+  l.187 cell 1: names ['FLY']; text starts: 'FLY threshold'
+  l.503 block: names ['FLY']; text starts: "11. **Black-box naturalness of Khrapchenko's and IPS's methods** (r2: m15, m20, m8): does a source say whether"
+  l.551 block: names ['Bogdanov']; text starts: "- Row 4a: no entry rests on the reading that Bogdanov's $\\oplus$-natural barrier bounds Nečiporuk's method; Se"
+T4 count of such places: 14
+
+T5 words
+  l.26 [completeness]: ...completeness (r3: ruling item 4). I write "the files" for the...
+  l.36 [Every bound]: ...$N=2^n$ is the input length of a truth table. Every bound keeps the model of its source;...
+  l.126 [only through]: ...nt, the hypotheses of R0 restored). Explicit, in the files, only through a hierarchy: $\Sigma^p_2\not\subseteq\mathrm{SIZE...
+  l.126 [no other]: ...S Thm 50 proof, "a simple counting argument", K-05-PA 2.2); no other route was found in the cells, which is not a sear...
+  l.126 [complete]: ...ow 2; B-037 oracle test), step not checked: the relativized complete sets. An oracle that would stop it above fixed po...
+  l.127 [no other]: ...uits the table reaches a bound through a collapse (row 2b); no other route is in its cells (my reading, derived; not a...
+  l.131 [the best]: ...A 2.4, sourced). Nečiporuk 1966 itself: **to be sourced** | the best recorded bound is $\Omega(n^2/\log n)$; the files...
+  l.131 [complete]: ...e property is meant (r2: m7). CKKSZ: a natural property for complete-basis formulas of size $n^d$, $d<2$, by compressi...
+  l.135 [the best]: ...thmetic, derived) | about $3\log n$ for explicit functions: the best depth bound the files record (row 6 with K-05 Lem...
+  l.135 [every bound]: ... valid in the sense of Definition R". **To be shown**: that every bound $C(R_f)\ge t$ proved by the method gives $D^{q,a}...
+  l.146 [every bound]: ... was not checked for it (r2: m14). Run 1's heading claimed "every bound"; it...
+  l.147 [completeness]: ...omitted many (r2: m14). This section claims no completeness (r3: B1; ruling item 4). The...
+  l.271 [new]: ...ting $b$ (resp. $h_1(b)$) is taken from $b$ (resp. from the new gate over $b$). By...
+  l.306 [exhaustive]: ...$[2,m]$, gate count, total fan-in, depth; exhaustive evaluation for $n\le12$):...
+  l.369 [complete]: ...st, "survives (derived)", step not checked: the relativized complete sets). Not recorded: an oracle under which the ne...
+  l.375 [only through]: ...mined from the files** (r3: ruling item 2; run 2: "locality only through Lemma L4") | Locality: the bounds survive (CHOPRS...
+  l.398 [complete]: ...ng G** (general circuits only): non-uniform circuits over a complete basis of...
+  l.423 [complete]: ...037 Oracle test, derived, step not checked: the relativized complete sets), so it fails the oracle test (rule 2). If t...
+  l.470 [completeness]: ...The list claims no completeness (r3: ruling item 4)....
+  l.533 [new]: ...4. Rows 7 and 10: the new "not determined" walls, against K-05 4.1, 4.2 and...
+
+T6 entries of Sections 3 and 4 (first 140 characters of each column after the first)
+  l.367 1 Counting
+     col 1: bold verdicts ['not determined from the files']
+     col 2: bold verdicts []
+  l.368 2a Hierarchy
+     col 1: bold verdicts ['not determined from the files']
+     col 2: bold verdicts []
+  l.369 2b Collapse and counting
+     col 1: bold verdicts ['not determined from the files']
+     col 2: bold verdicts []
+  l.370 2c Alternation trading
+     col 1: bold verdicts ['not determined from the files']
+     col 2: bold verdicts []
+  l.371 3 Gate elimination
+     col 1: bold verdicts ['not determined from the files']
+     col 2: bold verdicts []
+  l.372 4a Nechiporuk, formulas
+     col 1: bold verdicts ['not determined from the files']
+     col 2: bold verdicts []
+  l.373 4b Nechiporuk, BPs
+     col 1: bold verdicts ['not determined from the files']
+     col 2: bold verdicts []
+  l.374 5 Khrapchenko
+     col 1: bold verdicts ['not determined from the files']
+     col 2: bold verdicts []
+  l.375 6 Shrinkage
+     col 1: bold verdicts ['not determined from the files']
+     col 2: bold verdicts []
+  l.376 7 Karchmer, Wigderson
+     col 1: bold verdicts ['not determined from the files']
+     col 2: bold verdicts []
+  l.377 8a, 8b Depth reductions
+     col 1: bold verdicts ['not determined from the files']
+     col 2: bold verdicts []
+  l.378 9 Hopcroft, Paul, Valiant
+     col 1: bold verdicts ['not determined from the files']
+     col 2: bold verdicts []
+  l.379 10 Impagliazzo, Paturi, Saks
+     col 1: bold verdicts ['not determined from the files']
+     col 2: bold verdicts []
+  l.380 11 Switching lemma
+     col 1: bold verdicts ['not determined from the files']
+     col 2: bold verdicts []
+  l.421 1 Counting
+     col 1: bold verdicts ['not determined from the files']
+     col 2: bold verdicts ['excluded', 'not determined from the files']
+     col 3: bold verdicts []
+  l.422 2a Hierarchy
+     col 1: bold verdicts ['not determined from the files']
+     col 2: bold verdicts ['excluded']
+     col 3: bold verdicts ['excluded', 'not determined from the files']
+  l.423 2b Collapse
+     col 1: bold verdicts ['not determined from the files']
+     col 2: bold verdicts ['excluded, if the derived relativization stands']
+     col 3: bold verdicts []
+  l.424 2c Alternation trading
+     col 1: bold verdicts ['not determined from the files']
+     col 2: bold verdicts ['excluded']
+     col 3: bold verdicts ['excluded']
+  l.425 3 Gate elimination
+     col 1: bold verdicts ['not determined from the files']
+     col 2: bold verdicts ['excluded']
+     col 3: bold verdicts []
+  l.426 4a Nechiporuk, formulas
+     col 1: bold verdicts ['not determined from the files']
+     col 2: bold verdicts ['excluded', 'excluded']
+     col 3: bold verdicts ['excluded']
+  l.427 4b Nechiporuk, BPs
+     col 1: bold verdicts ['not determined from the files']
+     col 2: bold verdicts ['excluded']
+     col 3: bold verdicts ['not determined from the files']
+  l.428 5 Khrapchenko
+     col 1: bold verdicts ['not determined from the files']
+     col 2: bold verdicts ['excluded', 'excluded']
+     col 3: bold verdicts ['not determined from the files', 'excluded']
+  l.429 6 Shrinkage
+     col 1: bold verdicts ['not determined from the files']
+     col 2: bold verdicts ['excluded', 'excluded']
+     col 3: bold verdicts ['excluded']
+  l.430 7 Karchmer, Wigderson
+     col 1: bold verdicts ['not determined from the files']
+     col 2: bold verdicts ['excluded']
+     col 3: bold verdicts []
+  l.431 8a, 8b
+     col 1: bold verdicts ['not determined from the files']
+     col 2: bold verdicts ['excluded']
+     col 3: bold verdicts []
+  l.432 9 HPV
+     col 1: bold verdicts ['not determined from the files']
+     col 2: bold verdicts ['excluded']
+     col 3: bold verdicts []
+  l.433 10 IPS
+     col 1: bold verdicts ['not determined from the files']
+     col 2: bold verdicts ['excluded']
+     col 3: bold verdicts ['not determined from the files']
+  l.434 11 Switching lemma
+     col 1: bold verdicts ['not determined from the files']
+     col 2: bold verdicts ['excluded']
+     col 3: bold verdicts ['excluded']
