@@ -39,9 +39,21 @@ dispatch wins. Written by the chair on 8 Dec 2026.
 - A notice of the usage watch may reach you: a line that asks for a checkpoint or a
   stop, also one that tells a subagent to wrap up. It is for the chair, who keeps the
   count. Do not cut your run short because of it.
-- Wrap any command that may run longer than a few minutes in `caffeinate -i`, for
-  example `caffeinate -i python3 checks/X-00_search.py`. Never start `caffeinate`
-  without a command or a time limit.
+- **Memory.** The machine has 16 GB of RAM. It went down twice on 13 Dec under the
+  team's jobs. Run every job that may take longer than a few seconds or hold more than
+  1 GB (a script, a compiled program, a solver, a build, the rendering of many pages)
+  through the watch:
+  `python3 /Users/andrewpolonsky/ai/CT/complexity-trails/tools/mem_watch.py run --gb 8 --minutes 15 -- <command>`.
+  It stops the job at its cap or its time limit, keeps the machine awake and prints the
+  peak. It replaces `caffeinate -i` and `timeout`. The cap is 8 GB unless the dispatch
+  names another; only the chair raises it. Run one heavy job at a time, never several
+  side by side. Before a search that grows a table, work out how large the table can
+  get, and make the program stop by itself before it passes that size. A stopped job is
+  not started again as it was: change the method (chunks, files on disk, a smaller
+  case), or hand in partial work with the stopping point. Give the peak of every job
+  above 1 GB in the hand-in. End your background jobs before you hand in. A notice that
+  begins "MEMORY WATCH" is for you as well as for the chair: follow it. The rule is
+  `ops/LOAD.md`, section "Memory".
 
 ## Read first, in your worktree
 
