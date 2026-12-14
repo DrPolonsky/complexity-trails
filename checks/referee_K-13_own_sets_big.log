@@ -1,0 +1,5 @@
+n k N |A| |B| closed|A| closed|B| vals_ok degrees_A degrees_B |E| |E|(B side) phi (2(n-1))^k s0 (n-1)^k s1 2^k ok
+5 2 25 31250 125000 31250 125000 True [16] [4] 500000 500000 64 64 16 16 4 4 True
+3 3 27 1594323 1594323 1594323 1594323 True [8] [8] 12754584 12754584 64 64 8 8 8 8 True
+ALL OK
+mem_watch: peak 1.17 GB of a cap of 4.0 GB (read about once a second); 3 s; exit 0
