@@ -14,7 +14,11 @@ for a change found by searching the note for a defect of the same kind. The hand
 `ledger/2026-12-13-R-01-auditor-2.md` (fail: A1, A2, B1 to B9) and the chair's ruling
 `ledger/2026-12-13-R-01-chair-1.md`. Run 3 marks its changes "(r3: ...)". Sections 3 and
 4 are rewritten under item 2 of the ruling; the hand-in
-`ledger/2026-12-13-R-01-builder-3.md` lists every entry changed.
+`ledger/2026-12-13-R-01-builder-3.md` lists every entry changed. Builder run 4 of 13 Dec
+2026 (run 306), on the branch `run/306-R-01`, after the third audit
+`ledger/2026-12-13-R-01-auditor-3.md` (fail: C1 to C10) and the ruling
+`ledger/2026-12-13-R-01-chair-2.md`, marks its changes "(r4: ...)"; the hand-in
+`ledger/2026-12-13-R-01-builder-4.md` lists every changed line.
 
 **Status claimed.** Every cell either quotes a statement recorded in an audited file of
 the repository, with the file, its place and its status, or is marked **derived** (an
