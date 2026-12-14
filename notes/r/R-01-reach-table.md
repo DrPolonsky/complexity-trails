@@ -21,7 +21,8 @@ argument of this note, not audited), or is marked **to be sourced** with what wo
 to be read, or reads **not determined** with what would have to be shown. Nothing is
 written from memory as known. The four lemmas of Section 2 are mine: **derived**. The
 reading of each row against X2 (Section 4) is mine: **derived**; it gives no overall
-verdict (that is R-04). No source was opened in either run. I write "the files" for the
+verdict (that is R-04). No source was opened in any run. No list of the note claims
+completeness (r3: ruling item 4). I write "the files" for the
 audited files listed in Section 0.2.
 
 ## 0. Conventions and what is built on
@@ -463,7 +464,9 @@ some other explicit function." Row 10 is not such a case: IPS's bound does not m
 parity's upper bound, as IPS themselves say (M-02 Section 4; r2: M4). Whether "the
 target is easy" is a fourth wall or a case of the others is for R-04.
 
-## 5. What is missing for a complete table: proposed scout issues
+## 5. What would fill open cells: proposed scout issues
+
+The list claims no completeness (r3: ruling item 4).
 
 In order of how many cells each would fill (my estimate).
 
@@ -481,7 +484,7 @@ In order of how many cells each would fill (my estimate).
    recorded in any file; run 1's "(J. ACM)" was from memory and is withdrawn; r2: m19.)
 4. **Locality of gate elimination.** Does a gate-elimination bound survive gates of
    fan-in $n^{\beta}$ (start: HR Thm 1 on circuits with medium fan-in, K-05-PA 2.4;
-   GHKK's framework)? Fills the locality cell of row 3 and decides its X2 entry.
+   GHKK's framework)? Fills the locality cell of row 3; bears on its X2 entry.
 5. **Relativization of alternation trading**: does Williams 2008 or Buss, Williams 2015
    say; the query-tape point of B-032. Decides row 2c.
 6. **Karchmer, Wigderson 1990** (issue K-01, open) and **the KW relation with oracle
@@ -490,17 +493,20 @@ In order of how many cells each would fill (my estimate).
    Definition R. Decides row 7 (r2: M5).
 7. **Valiant 1977 and Calabro 2008** (Valiant: no open copy, for the owner), GKW
    Section 2: the model of row 8a and any statement on locality or naturalness.
-8. **The refereed version of LSTU**, if any: rows 8b and 11 rest on an unrefereed
-   preprint for the naturalness wall.
+8. **LSTU**: the refereed version, if any, and the constant $c$ of p. 3 (Corollary or
+   Theorem number, value), to place the conditional wall against the reach of rows 8b
+   and 11 (r3: A2).
 9. **Kannan 1982** (for the owner): row 2b, its locality, and the oracle that stops it.
 10. **Lemma L4 against the source**: read CHOPRS A.1 and Prop. 64 for the OPS19 rows
-    and check the three unverified points. Rows 4a and 6; decides row 6's X2 entry.
+    and check the two unverified points P1, P2 of Section 2 (r3: B2). Rows 4a and 6.
 11. **Black-box naturalness of Khrapchenko's and IPS's methods** (r2: m15, m20, m8): does
     a source say whether either is natural in RR's sense or black-box natural in FLY's;
     whether Khrapchenko's measure is a formal complexity measure in RR's sense; what IPS's
     Problem 1 asks. Rows 5 and 10.
 12. **Locality of the hierarchy rows and of 8b** (r2: m15): MW17, Santhanam, Williams,
-    Kannan, OS18, IMP11, read for any statement with oracle gates. Rows 2a, 2b, 8b.
+    Kannan, OS18, IMP11, read for any statement with oracle gates; and whether the time
+    hierarchy against LOGTIME-uniform circuits (MW17 p. 8:3) relativizes (r3: A1). Rows
+    2a, 2b, 8b.
 13. **Prior art for Lemmas L1, L2, R and Claim N** (protocol rule 2; r2: m15): a scout run
     before these lemmas are used beyond this table.
 
@@ -511,50 +517,59 @@ In order of how many cells each would fill (my estimate).
 | Quotations of audited sheets (most cells) | as the sheet: sourced (with the sheet's read depth), or proved (K-04, K-05 listed statements). Marked where the sheet marks a reading, a doubt, "as the paper reports", "unrefereed", "(Informal)", and, for R-02 items 6 and 7, "search record, open at the end" |
 | Cells resting on derived statements of other files (Z-06 row 1 $d$-form and gadget repair; B-030, B-037 oracle tests; K-05 Lemma C lower bound) | derived, as there |
 | Lemmas L1 (with Claim N), L2, R and their consequences | derived |
-| Lemma L4 | derived sketch, three points unverified (one of them settled by the first audit) |
+| Lemma L4 | derived sketch, two points unverified (P1, P2 of Section 2; r3: B2); a third point of run 1 settled by the first audit; no entry of Sections 3 and 4 rests on it |
 | Arithmetic cells ($n^{2-\beta}/\log n$; $(3-o(1))\log n$; the IPS exponents) | derived; the IPS exponents computed (part D) |
-| Section 3 (walls) and Section 4 (X2) | derived: my reading of the recorded statements |
+| Section 3 (walls) and Section 4 (X2) | derived: my reading of the recorded statements, under the rule of ruling item 2; the readings G and R of "circuits" and (E) and (A) of "cost-to-structure lemma" are mine and marked (r3) |
 | Cells "to be sourced", "not determined" | open |
 
 **An audit should check first:**
 1. Lemma L1 (a): Claim N, its point (1), and that a fan-in-1 gate is the only gate of
    cost 0 under (a). The counterexample to run 1's step.
-2. Section 4, the second kind: that the list of rows above linear size is complete, and
-   that each failed test is the one the row's cell records.
+2. Sections 3 and 4, every entry, against ruling item 2: each "excluded", "fits" or
+   named wall names a statement of the row's own cells, in the row's model and at its
+   cost; each row is placed under readings G and R by its cells (r3).
 3. That every use of R-02 items 6 and 7 carries "search record, open at the end".
 4. Rows 7 and 10: the new "not determined" walls, against K-05 4.1, 4.2 and M-02 Section 4.
-5. Row 6 and row 11 in Sections 3 and 4: the walls restated (L4 for row 6; no locality
-   for row 11).
+5. Rows 2a and 11 in Sections 3 and 4 (A1, A2), and the r3 cells of 1.1 listed in the
+   hand-in `ledger/2026-12-13-R-01-builder-3.md`.
 6. That no cell states as known what no file records.
 
 ## Not verified
 
 - Every statement taken from the files is taken as the file records it; no source was
-  opened in either run. Where a file marks a reading, a doubt, an unrefereed source or a
+  opened in any run. Where a file marks a reading, a doubt, an unrefereed source or a
   search record open at the end, the mark is carried at the cell.
 - Row 2a: MW17 p. 8:3 is "as the paper reports" (time hierarchy and simulation sizes);
   Santhanam, Williams not read by anyone here.
 - Row 2b: Kannan read only in an exposition (Z-06). The relativization of Kannan's route
   is derived (Z-06-A2; B-037); Section 4's exclusion of row 2b from the second kind rests
   on it.
+- Row 2a: no file records whether the time hierarchy against LOGTIME-uniform circuits
+  relativizes; Section 4 leaves the hierarchy bound not determined (r3: A1).
 - Row 3: Li, Yang Section 4.1 not read by anyone here (Z-06-A2).
-- Row 4a: that Bogdanov's $\oplus$-natural barrier bounds Nečiporuk's method is my
-  reading (Section 3).
+- Row 4a: no entry rests on the reading that Bogdanov's $\oplus$-natural barrier bounds
+  Nečiporuk's method; Section 3 lists it as recorded, not the stop (r3).
 - Row 4b: the AK10 sentence on width-5 branching programs is AK10's report; Nečiporuk
   1966 and Razborov 1991 not opened.
 - Row 5: FMT Thm 7.10 is "as the paper reports; not sourced here" (K-03b 1.3).
-- Row 6: the cubic-level locality wall rests on Lemma L4, a sketch.
+- Row 6: no entry rests on Lemma L4, a sketch; Section 3 says what it would give (r3).
 - Row 7: Karchmer, Wigderson's theorem is KRW's citation (K-02); the $(3-o(1))\log n$
   is my arithmetic from Lemma D and row 6.
 - Row 8a: GKW Section 2 (model) and Valiant 1977 not read; Vi09 Theorem 25 read in text
   only (M-08-PA), and Vi09 knows no full proof.
-- Rows 8b, 11: the naturalness walls rest on LSTU, unrefereed.
+- Rows 8b, 11: LSTU is unrefereed, and the constant $c$ of its p. 3 is not given in the
+  file; no wall is named from it (r3: A2).
 - Row 10: the constant 11 for unlayered circuits (M-02's doubt); the form
   $\Theta((1+\sqrt2)^{-d})$ of the exponent is M-02's scout's reading.
-- Lemma L4: three points listed in Section 2.
+- Lemma L4: two points, P1 and P2, listed in Section 2 (r3: B2).
+- The readings G and R of "circuits", the mark "if branching programs count", the
+  "cubic clause" question, and the readings (E) and (A) of row 1 are mine (r3: ruling
+  item 3, B6, B7).
+- Row 1, reading G and R: survival of Lemma L1 with a different function at each gate is
+  not shown (r3: B4).
 - Lemmas L1 and L2, Claim N: the script checks finite ranges and random circuits only;
   the proofs are the evidence.
 
 Search for prior statements of Lemmas L1, L2, R and Claim N: not done (no scout run
-preceded either builder run on these lemmas; proposed as Section 5 item 13). I claim
+preceded any builder run on these lemmas; proposed as Section 5 item 13). I claim
 nothing about whether they are in print.
