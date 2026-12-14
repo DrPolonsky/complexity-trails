@@ -3,9 +3,12 @@
 Scout run 1 of 14 Dec 2026 (run 327); revised in scout run 2 (run 338) after the audit
 `ledger/2026-12-14-K-07-auditor-1.md` (verdict fail). Status claimed: **sourced** for the
 statements transcribed below, at the read depth given per source in Sections 0 and 10.
-For the paper of Williams, sourced for the published STOC text and arXiv v1 only: the
-J. ACM text, the latest version, was not obtained (Section 0.4) and is listed for the
-owner. Every
+For the paper of Williams the version read is the published STOC text, by the chair's
+ruling (`ledger/2026-12-14-K-07-chair-1.md`, item 3); "sourced" is claimed for that
+version. Passages that stand only in the two preprints (arXiv v1, ECCC TR25-017) are
+marked as such where used. The J. ACM text, the latest version, was not obtained (Section
+0.4) and is listed for the owner. Revised in scout run 3 (run 344) after the second audit
+`ledger/2026-12-14-K-07-auditor-2.md`, for its defects N1 to N4 only. Every
 remark, reading or step marked "scout's" is my own and is unaudited. No proofs, no
 rankings. The judgement on hypothesis X3 of `e2/CHARTER.md` and on the kill criterion of
 trail C1 is not the sheet's; Section 5.6 only lists what the sources state that bears on
@@ -121,9 +124,11 @@ generic client name):
   (HTTP 302, 17 and 18 May 2026); no capture of the PDF, the full-text HTML or the e-reader
   view. Only the landing page was captured (above).
 
-Versions read: the published STOC text and arXiv v1. Statements of this paper in the sheet
-(Sections 1, 3, 5.4, 6, 8) are **sourced for these two versions only**. The J. ACM text,
-the latest version, was not read; it is listed for the owner.
+Versions read: the published STOC text, the version read by the chair's ruling, and
+arXiv v1 beside it. Statements of this paper in the sheet (Sections 1, 3, 4.1, 5.4, 6, 7
+and 8) are **sourced for these versions only**: for the published text, and for arXiv
+v1 where a passage stands only in the preprints. The J. ACM text, the latest version, was
+not read; it is listed for the owner.
 
 Differences seen in two files:
 - Published STOC text against arXiv v1: Theorem 1.1 and the definitions of
@@ -137,7 +142,11 @@ Differences seen in two files:
 - The published text has no appendix. It sends the overview of the Cook-Mertz algorithm
   to "the Appendix of the full version [56]" (p. 15), and the generalization to
   $d$-dimensional machines (Theorem 1.5) to the full version (p. 14). So the quotations
-  of Section 3 from Williams' Appendix A exist in arXiv v1 only.
+  of Section 3 from Williams' Appendix A stand in the two preprints only: arXiv v1
+  (Appendix A; the passages on PDF p. 27) and ECCC TR25-017, the full version [56] ("A Appendix: An
+  Overview of The Cook-Mertz Procedure", PDF p. 24; "worst-case to arbitrary-case", PDF
+  p. 26; "bits for each level of recursion", PDF p. 27; text layer); they are absent from
+  the published text.
 - J. ACM against the others: the abstract on the archived landing page reads like the
   arXiv and STOC abstracts (scout's comparison of the texts). Everything else: not
   determined.
@@ -147,8 +156,8 @@ Differences seen in two files:
 "The Complexity of Composition: New Approaches to Depth and Space", University of
 Toronto, 2022. Identification as in K-27 (scout note, not audited): author page
 `iuuk.mff.cuni.cz/~iwmertz/notes/m22.complexity_of_composition.pdf`. No DOI and no
-arXiv identifier found (OpenAlex title search, this run). Read: thesis pp. 9 to 11 and
-100 to 101, 104 to 105, text layer.
+arXiv identifier found (OpenAlex title search, this run). Read: thesis pp. 9 to 11, 60,
+100 to 101, 104 to 105, text layer (pp. 9 and 10 also on images, run 338).
 
 ## 1. The problem in each source
 
@@ -255,8 +264,9 @@ What the sources say the method pays per level:
   which is used only for recording $j\in[m]$". Lemma 5 (p. 7, recursive composition in the
   global-tape model, from Goldreich's 2008 book, Lem. 5.10): space
   $L+\sum_{i=1}^{t-1}(l_i+\log_2l_i)$, with global tape $L$ and local tapes $l_i$.
-- Williams, arXiv v1 only (Appendix A, PDF p. 27; the published STOC text has no
-  appendix, Section 0.4): the local storage holds $i\in[m]$, $r\in[d]$ and $O(1)$ bits;
+- Williams, in the two preprints only (arXiv v1, Appendix A, PDF p. 27; ECCC TR25-017,
+  Appendix A, PDF p. 27, text layer; the published STOC text has no appendix, Section
+  0.4): the local storage holds $i\in[m]$, $r\in[d]$ and $O(1)$ bits;
   "This takes $O(\log(d\cdot b))$ bits for each level of recursion, and
   $O(h\cdot\log(d\cdot b))$ space overall."
 - Williams, published p. 20 (image; also arXiv PDF p. 14), for his instances: the
@@ -284,7 +294,8 @@ Where the saving comes from, in the sources' words:
 - Goldreich p. 1: the roots of unity are "merely a special case of univariate polynomial
   interpolation". p. 6: "we can use univariate polynomial interpolation based on any
   $2\ell'+1$ points".
-- Williams, arXiv v1 only (Appendix A, PDF p. 27): a "type of 'worst-case to arbitrary-case' reduction".
+- Williams, in the two preprints only (arXiv v1, Appendix A, PDF p. 27; ECCC TR25-017,
+  Appendix A, PDF p. 26, text layer): a "type of 'worst-case to arbitrary-case' reduction".
 
 The limit the sources name:
 
@@ -586,8 +597,8 @@ compared in both versions read; they agree unless a difference is named.
 
 ## 7. Seed check
 
-Each sentence, or part of a split sentence, has one verdict. "Not found" on a sentence
-that is the analysis session's own reading means only that no source read states it.
+Each sentence, or part of a split sentence, has one verdict. A verdict says what a named
+source states at a named place. "Not found in the sources read" refers to this list (list L: CMW12, journal-layout author copy, Sections 1 to 3, Theorem 5.1 to Corollary 5.2, Theorem 5.10, the opening of Section 5.3 with Theorem 5.11, Corollary 5.14, Theorem 5.15, Section 6; cm25, Sections 1 to 6, 8, Appendices A to C; ECCC report TR23-174, its numbered statements and Sections 1.1, 6, 8; STOC 2024, pp. 1275 to 1276; Goldreich, TR24-109 revision 2, in full; Williams, published STOC text pp. 13 to 17, 20, 21, and arXiv v1 Sections 1, 2, 3.3, 5 and the end of Appendix A; Mertz thesis pp. 9 to 11, 60, 100 to 101, 104 to 105).
 "Not for the sheet" marks a conclusion of a seed, as the dispatch of run 327 asked.
 
 ### N17 (`e2/STATE.md`)
@@ -603,8 +614,8 @@ that is the analysis session's own reading means only that no source read states
 | "Cook and Mertz 2024 solve it in space $O(h\log\log k+\log k)$," | Confirmed: cm25 Theorem 5.2, p. 14 (report Theorem 15) |
 | "that is $O(\log n\log\log n)$." | Confirmed: cm25 Theorem 1.1, p. 3 |
 | "Williams 2025 uses it to simulate time $t$ in space $O(\sqrt{t\log t})$." | Confirmed: Williams Theorem 1.1 (published STOC text p. 13, image; arXiv v1 PDF p. 2). He uses the $d$-ary form with $b$-bit values (Theorem 2.2, published p. 15, image), not the binary form of the previous sentence |
-| "A bridge that holds for restricted code and fails for unrestricted code." | Not found: no source read states it |
-| "And a warning for N7:" | Not found: no source read refers to N7 |
+| "A bridge that holds for restricted code and fails for unrestricted code." | Not found in the sources read (list L), as a statement about a bridge. What cm25 states at the nearest places: the hypothesis that $\Omega(h\log k)$ space is optimal "holds in restricted, but also non-uniform, settings such as thrifty algorithms" and "read-once programs" (p. 2); "our techniques avoid the restrictions for which strong lower bounds are known" (p. 3) |
+| "And a warning for N7:" | Not found in the sources read (list L): N7 is a seed of `e2/STATE.md`, and none of these sources refers to it |
 | "for space, the cost per level of composition drops from $\log k$ to $O(\log\log k)$." | Confirmed: cm25 footnote 6, p. 13 (image): $h$ stack frames, each a number $j\in[\lvert\mathcal K\rvert-1]$, with $\lvert\mathcal K\rvert=O(\log k)$ (p. 12); Theorem 5.2, p. 14; Goldreich p. 2 ("only $O(\log\ell)$ bits per level"). The additive $O(\log k)$ of Theorem 5.2 is paid once, not per level. cm25 p. 24 reads the result as "a failure of composition theorems in the space-bounded case" |
 
 ### N50, claim 3 (`e2/STATE.md`), with item 2 of Section 4 of `WP-K1-ADD2.md`
@@ -612,13 +623,13 @@ that is the analysis session's own reading means only that no source read states
 | Sentence | Verdict |
 | --- | --- |
 | "Sheet M-07 records that tree evaluation is in logarithmic space (Cook and Mertz, journal version, Theorem 6.4)." | Corrected: the words "tree evaluation is in logarithmic space" are not carried without a condition. M-07 Section 2.4 records Theorem 6.4 with its hypothesis, and cm25 p. 19 (image) prints it so: $\mathrm{TreeEval}_{k,d,h}\in\mathsf L$ when $d=d(k)\ge(\log k)^{\Omega(1)}$. For all parameters the bounds are $O(\log n\cdot\log\log n)$ (Theorem 1.1) and $O(\log n\cdot\log\log n/\log\log\log n)$ (Theorem B.1); membership in $\mathsf L$ is open (p. 24) |
-| "For values of one bit and fan-in $m$ the input of $T_{m,k}$ has length $2^m+m^k$," | Not found: no source read defines $T_{m,k}$ with one table for all nodes. The source's problem has a table at each node, of length $d^h\cdot k^d\log k$ (cm25 p. 17), that is $d^h\cdot2^d$ for $k=2$ (p. 20) |
+| "For values of one bit and fan-in $m$ the input of $T_{m,k}$ has length $2^m+m^k$," | Not found in the sources read (list L): the length $2^m+m^k$ is printed in none of them. The quantities, by their definitions: (a) the seeds. $T_{m,k}$ of N7 (`e2/STATE.md`) takes the $k$ tables of $h_1,\dots,h_k$, one per level, and $x\in\{0,1\}^{m^k}$; its input length is $N=k2^m+m^k$. One table for all nodes with length $2^m+m^k$ is $T'_{m,k}$ of N37. So the length in this sentence is that of $T'_{m,k}$. (b) The sources. CMW12 Section 2.2 (p. A:9, image) defines the problem with one table for all nodes, $\widehat{FT}^h_d(k)$ and $\widehat{BT}^h_d(k)$, for all $d,h,k\ge2$ (Definition 2.1, p. A:7), so values in $[2]$ and fan-in $m$ are included; an instance is "one copy of the table for the common node function $\hat f$, together with the values for the leaves"; no input length is printed for it, and its height counts levels (p. A:7), so $T'_{m,k}$ corresponds to height $k+1$ (scout's matching). A problem with one table per level, as $T_{m,k}$: not defined in CMW12 or cm25 in the sections read; cm25 Lemma 6.3's proof fixes one function per level inside $\mathrm{TreeEval}_{2,d,h}$ (p. 17). cm25's problem has a table at each node, of length $d^h\cdot k^d\log k$ (p. 17), that is $d^h\cdot2^d$ for $k=2$ (p. 20); a problem with one table for all nodes and length $2^m+m^k$ is not found in cm25, as the first version of this row said |
 | "so logarithmic space is $O(m+k\log m)$." | Confirmed in order for the source's problem: $\log n=O(h\log d+d)$ for $k=2$ (cm25 p. 17); with $d=m$, $h=k$ this is $O(k\log m+m)$ (scout's substitution) |
 | "Then $h^{\diamond k}$ has a branching program of size $2^{O(m+k\log m)}$ for every kernel $h$." | Not for the sheet: a conclusion of N50 (places in print that bear on it: Section 2.1) |
 | "In that model every kernel is refuted." | Not for the sheet: a conclusion of N50 |
 | "K-07 must confirm the theorem for these parameters (values of one bit," | Confirmed: the source applies Theorem 6.4 to $\mathrm{TreeEval}_{2,d,h}$ in the proof of Theorem 6.5 (p. 20) and on p. 19 (image). See Section 2.1 for the version caveat |
 | "large fan-in," | Confirmed: Theorem 1.3 (p. 3, image) and Theorem 6.4 (p. 19, image), with $d=d(k)$ |
-| "one table for all nodes)." | Not found in cm25: every node has its own table (p. 1; the length, p. 17). See Section 2.1 for CMW12 Theorem 2.5 |
+| "one table for all nodes)." | Not found in cm25 (Sections 1 to 6, 8, Appendices A to C read): every node has its own table (p. 1; the length, p. 17). The theorem named is cm25 Theorem 6.4. CMW12 defines the problem with one table for all nodes in Section 2.2 (p. A:9) and relates it to the general one in Theorem 2.5 (Section 2.1 of this sheet) |
 | WP-K1-ADD2, Section 4, item 2: "The theorem on sheet M-07 has a condition on the fan-in and the size of the values." | Confirmed: cm25 Theorem 6.4, p. 19 (image) |
 | "It was not checked for values of one bit and one table for all nodes." | Not for the sheet: it states what was checked, not what a source says; the rows above answer it |
 
@@ -692,4 +703,4 @@ that is the analysis session's own reading means only that no source read states
 | Williams | arXiv v1 | sections: 1, 2, the ends of 3.1 and 3.2, 3.3, 5, end of Appendix A; term search of all |
 | Williams | J. ACM 2026 | abstract only (archived landing page); full text not obtained |
 | Williams | ECCC TR25-017 | four statements compared |
-| Mertz | thesis 2022 | pp. 9 to 11, 100 to 101, 104 to 105 |
+| Mertz | thesis 2022 | pp. 9 to 11, 60, 100 to 101, 104 to 105 |
