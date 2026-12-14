@@ -2,8 +2,9 @@
 
 **A draft for issue R-04. Not audited.** Moved from `notes/r/R-01-reach-table.md` on 14 Dec
 2026 (run 313, branch `run/313-R-01a`), by item 1 of the ruling
-`ledger/2026-12-13-R-01-chair-3.md`. The text below the section "Reading rules" is
-Sections 3 and 4 of that note, word for word, as they stood at commit `882d789`.
+`ledger/2026-12-13-R-01-chair-3.md`. After the section "Reading rules" come Sections 3
+and 4 of that note, word for word, as they stood at commit `882d789`; then a last section
+with the lines that R-01a removed because they served only this text.
 The section "Reading rules" holds, word for word, the rules of its Section 0.1 that only
 these two sections use. Nothing here is repaired. The record that stays is R-01a, the note
 `notes/r/R-01-reach-table.md`, which names no wall and gives no verdict on X2.
@@ -50,8 +51,9 @@ audit's line numbers are those of the note at `08ae651`, equal to `882d789`):
 **References inside the moved text.** "0.1", "rule 2 of 0.1", "T1", "T2" and "reading S"
 point to the section "Reading rules" below; the other conventions ((u), (a), "survives",
 reading rule 1, the files of 0.2) stay in Section 0.1 and 0.2 of R-01a. "Row $k$" and
-"column $k$" point to the table of R-01a, Section 1.1. Lines of R-01a's "Not verified"
-that served only this text are kept, word for word, in the last section below.
+"column $k$" point to the table of R-01a, Section 1.1. The check that Sections 3 and 4 and
+the reading rules are word for word: `python3 -I checks/R-01a_move_check.py` (log
+`checks/R-01a_move_check.log`).
 
 ## Reading rules (moved from Section 0.1 of R-01, word for word)
 
