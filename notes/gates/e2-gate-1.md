@@ -102,3 +102,25 @@ They came out of the reach table and decide how R-04 classes its rows.
 
 R-05 and Z-22 to Z-25 stay stopped until the owner decides. The other lines go on: the
 audits that are owed, K-27 to K-30, and R-04 once the three questions are answered.
+
+## Decided by the owner
+
+**14 Dec 2026, 05:38** (`notes/gates/e2-owner-word-2026-12-14.md`): the three questions
+of section 5 are answered; the wording is in `e2/CHARTER.md`.
+
+**14 Dec 2026, 16:57** (`notes/gates/e2-owner-word-2026-12-14-b.md`, items 7 to 9, with
+the owner's confirmation of the chair's reading of item 7):
+
+1. **The working target.** Aim at $H'(t)$. Prove the tools for $H(t)$. Extend Corollary
+   M of the note K-05 to $H'$: issue K-37.
+2. **The test case.** The target is a rate in the sense of seed N59. Its first rung,
+   L1 (a kernel of rate at least $(2+\varepsilon)\log m$), takes the place of Atom(1)
+   as the test case. Atom$(t)$ stays what the note K-05 says of it: open for every
+   $t\ge1$, its relation to $H$ and $H'$ not argued.
+3. **The first-principles memo (R-05)** starts after the weekly reset of Sunday 20 Dec,
+   09:00, not before.
+4. **The trails.** None wakes. C3, C4, C5 and C7 stay asleep; issues Z-22 to Z-25 stay
+   stopped.
+
+With this the gate is decided. Section "What stops and what goes on" above is
+superseded for R-05: it waits for the weekly reset, not for the owner.

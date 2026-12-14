@@ -55,3 +55,15 @@ this for now; resume work after the 5-hour window reset."
     leaves it: one independent check of each finding.
 11. **Missing sources.** They do not block work. The statuses stay as recorded: "as
     cited", or the version that was read.
+
+## The owner's confirmation, 14 Dec 2026, about 17:00 EST
+
+The chair put two of its readings to the owner: item 7 ("run" read as "rung": rung L1
+of N59 takes the place of Atom(1) as the test case) and item 4 (the statements that the
+judge audit of run 362 holds correct are entered again now, without a further run; T7
+itself stays suspended). The owner's answer, in full: "Correct."
+
+Applied by the chair after the reset, on 14 Dec at 18:18 EST: `ops/LOAD.md` and
+`tools/usage_watch.py` (item 1); `notes/k/game/RULES.md`, section 10, and
+`notes/k/game/GAME.md` (items 2 to 6); `notes/gates/e2-gate-1.md` and `e2/BOARD.md`
+(items 7 to 11).

@@ -36,7 +36,7 @@ import time
 FIVE_HOUR_CHECKPOINT = float(os.environ.get("PIH_5H_CHECKPOINT", 90))   # commit, continue
 FIVE_HOUR_STOP = float(os.environ.get("PIH_5H_STOP", 95))               # commit, report, stop
 SEVEN_DAY_CHECKPOINT = float(os.environ.get("PIH_7D_CHECKPOINT", 80))
-SEVEN_DAY_STOP = float(os.environ.get("PIH_7D_STOP", 95))
+SEVEN_DAY_STOP = float(os.environ.get("PIH_7D_STOP", 85))               # owner, 14 Dec 2026: 85 for the week to 20 Dec (was 95); ops/LOAD.md
 SESSION_USD_STOP = os.environ.get("PIH_SESSION_USD_STOP")               # e.g. "40"; unset = off
 STALE_SECONDS = 20 * 60        # usage.json older than this is treated as "no data"
 REPEAT_STOP_SECONDS = 5 * 60   # at the stop tier, repeat the line at most this often

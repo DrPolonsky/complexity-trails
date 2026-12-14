@@ -135,3 +135,25 @@ write the questions of the exchange table that were taken up; update the scorebo
 only on a passed audit; add one line to the log of rounds with the runs used. Two
 passes of both lines in a row, or three struck items in a row from one line, go to the
 owner with the next checkpoint.
+
+## 10. Rules added on the owner's word of 14 Dec 2026
+
+The word is `notes/gates/e2-owner-word-2026-12-14-b.md`, items 2 to 5. Sections 1 to 9
+stand as the package wrote them; where they differ from this section, this section
+holds.
+
+- **Annex (to section 4).** A move sheet may have one annex, for proofs only. The
+  statements, with every parameter, stay in the sheet. The annex is
+  `notes/k/game/G<round>-<line>-annex.md`.
+- **No striking during repair (to section 6).** An item is not struck while the note
+  behind it is in repair after a failed audit. The chair marks the item "in repair" in
+  `GAME.md`. What rests on a marked item is derived at most; it is not promoted and
+  moves no end of the scoreboard until the repair has passed its audit. An item is
+  struck when the statement behind it falls in the audit of the repair, or in a judge
+  audit.
+- **The clock (to section 3).** One round per block means: the next round starts when
+  the audits of the last round are in.
+- **After an audit that holds part of an item correct (to sections 6 and 9).** The
+  chair enters again the statements that the audit holds correct, as stated, without a
+  further run. A test case whose ground is struck is suspended; the statements entered
+  again take its place: a construction must not contradict them.

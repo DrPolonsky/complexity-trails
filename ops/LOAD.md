@@ -321,6 +321,29 @@ number here.
 - Measured on 13 and 14 Dec: a full five-hour window costs about 12 percent of the
   week. To resume an agent whose context is cold costs about as much as a fresh run.
 
+### Owner's word of 14 Dec 2026, about 16:57 EST (said to the chair): the budget of the week
+
+- In full, on the budget: "1. Budget for rest of week. Stop the team at 85%; fix the
+  order of work for what is left after that." The whole word, a decision table of
+  eleven items, is `notes/gates/e2-owner-word-2026-12-14-b.md`.
+- The chair's reading, applied until the weekly reset of Sunday 20 Dec, 09:00:
+  - The stop mark of the week is 85 percent (it was 95). The checkpoint mark of the
+    week stays at 80. At 85 the chair dispatches nothing, lets the runs in flight end,
+    checkpoints, and writes the work that is left as one ordered list for the time
+    after the reset. Done in `tools/usage_watch.py`: the weekly stop is 85.
+  - The marks of the five-hour window stay as they are.
+  - After the weekly reset the chair asks the owner once whether 85 or 95 holds for
+    the new week.
+  - What the budget up to 85 is spent on, in this order: round 2 of the game with its
+    audits; issue K-37 (Corollary M extended to $H'$), which the owner ordered at gate
+    E2-1; round 3 of the game and the gate file E2-K2, as far as the budget reaches.
+    The audits that are owed otherwise wait for the reset.
+- Measured on 14 Dec: the window of 12:50 to 17:50 took the week from 55 to 67 percent
+  with the team at work (24 runs). Between 14:11 and 17:00, with no run of the team in
+  flight, the window went from 89 to 100 percent and the week from 67 to 69. The
+  chair's reading: other sessions on the same account. So the figure of the week can
+  move without the team, and the chair reads it before every wave.
+
 ## Teams with their own chair
 
 Teams listed here are run from their own sessions. The expedition chair does not
