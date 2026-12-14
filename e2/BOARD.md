@@ -612,3 +612,4 @@ starts fresh and the usage watch is the limit that binds. Up to 4 agents at once
 | 335 | K-07 | auditor, first | `2026-12-14-K-07-auditor-1.md` | fail: two major defects (one verdict of the seed check wrong against the source; the latest version of one paper not read although the section on it is claimed sourced), six minor; all nine items worked; the statements on one paper compared with the published conference text, which the owner had added, and found to agree but for one value. One observation of the auditor's own on a printed proof, not audited, held |
 | 336 | K-15 | auditor of the second run, first (the one computation place; caps named in the brief) | `2026-12-14-K-15-auditor-2.md` | running |
 | 337 | K-13 | auditor, first | `2026-12-14-K-13-auditor-1.md` | running |
+| 338 | K-07 | scout, second run (the scout of run 327): the defects of run 335 | `2026-12-14-K-07-scout-2.md` | running |
