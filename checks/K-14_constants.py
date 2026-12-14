@@ -9,8 +9,8 @@ C2  Covering step of Lemma 29.1: for random 0/1 goodness matrices with row densi
     the greedy family has at most ceil(ln|X|/p) members (and a brute-force least cover
     is never larger than the greedy one).  Small sizes, exhaustive least cover.
 C3  The reading of N27 (section 4 of the note): for n = 2^b, 1 <= b <= 64, 1 <= k <= 40,
-    log2 ln |W| < k + 1 + log2 b, with |W| = C(n,2)^(2^k - 1); and the bound of Lemma 29.1'
-    (sharp form) against Theorem 27 of K-12.
+    log2 ln |W| < k + 1 + log2 b, with |W| = C(n,2)^(2^k - 1); and the bound of Lemma 2.2,
+    item 2 (exact ceiling form), against Theorem 27 of K-12.
 C4  Theorem 6.5: E[e^{q/2}] = 1 + e^{-1/2} for Pr[q >= j] = e^{-j}; and the exact
     negative-binomial tail times C^(k-1) is at most 1/2 at s = s_k, for 1 <= k <= 60 and
     C in {2, 3, 4, 8, 16, 64} (tail computed with plain double-precision floats; the
@@ -28,7 +28,9 @@ C8  Section 5.3: floor(log2 r) + 1 == ceil(log2(r + 1)) for 1 <= r <= 10^5 (exac
     greedy family covers within t' = least j >= 1 with |U|(1-p)^j < 1 (exact rationals).
 C9  Section 8: log2(t^t/t!) >= t log2 e - log2 e - log2 t for 1 <= t <= 199 (floats).
 Revised in the second run of K-14: C3b now tests both sides of the difference
-(-1 <= diff <= 1); C7 to C9 added.
+(-1 <= diff <= 1); C7 to C9 added. Third run: the label "Lemma 29.1'" of C3 renamed
+"Lemma 2.2 item 2" (the note's Lemma 2.1' is the weighted covering lemma); C8 allows
+zero weights and picks only strings of positive weight.
 """
 import itertools
 import math
@@ -129,7 +131,7 @@ def c3():
             rhs = k + 1 + math.log2(b)
             if not lhs < rhs:
                 ok = False
-            # sharp Lemma 29.1' with p = 1/2: index ceil(log2(ln|W| / p))
+            # Lemma 2.2, item 2, with p = 1/2: index ceil(log2(ln|W| / p))
             idx = math.ceil(math.log2(2 * ln_W))
             ours = k * b + 5 * k + idx
             k12 = k * b + 6 * k + math.ceil(math.log2(b)) + 1 if b > 1 else k * b + 6 * k + 1
@@ -139,11 +141,11 @@ def c3():
             if b in (2, 3, 8, 64) and k in (1, 2, 10, 40):
                 rows.append((b, k, round(lhs, 4), round(rhs, 4), ours, k12, gap))
     report("C3a", ok, "(log2 ln|W| < k+1+log2 b for 2<=b<=64, k<=40)")
-    print("  b  k  log2ln|W|  k+1+log2b  Lemma29.1'  Thm27(K-12)  diff")
+    print("  b  k  log2ln|W|  k+1+log2b  Lemma2.2(2)  Thm27(K-12)  diff")
     for r in rows:
         print("  ", *r)
     report("C3b", worst_gap is not None and worst_gap <= 1 and least_gap >= -1,
-           f"(Lemma 29.1' via ln|W|/p minus Theorem 27 lies in [{least_gap}, {worst_gap}], "
+           f"(Lemma 2.2 item 2 via ln|W|/p minus Theorem 27 lies in [{least_gap}, {worst_gap}], "
            f"tested: -1 <= diff <= 1)")
 
 
@@ -238,16 +240,25 @@ def c8():
             ok = False
     rng = random.Random(303)
     trials = 0
+    zero_weight_cases = 0
     for _ in range(300):
         nu = rng.randint(1, 9)
         nr = rng.randint(1, 8)
-        w = [Fraction(rng.randint(1, 5)) for _ in range(nr)]
+        # weights may be zero (n6 of the second audit); at least one is positive
+        w = [Fraction(rng.randint(0, 5)) for _ in range(nr)]
+        if sum(w) == 0:
+            w[rng.randrange(nr)] = Fraction(1)
         tot = sum(w)
         mu = [x / tot for x in w]
+        support = [c for c in range(nr) if mu[c] > 0]
+        zero_weight_cases += 1 if len(support) < nr else 0
         Q = []
         for _u in range(nu):
             k = rng.randint(1, nr)
-            Q.append(set(rng.sample(range(nr), k)))
+            q = set(rng.sample(range(nr), k))
+            if not any(c in support for c in q):
+                q.add(rng.choice(support))
+            Q.append(q)
         p = min(sum(mu[c] for c in q) for q in Q)
         tprime = 1
         while nu * (1 - p) ** tprime >= 1:
@@ -257,7 +268,7 @@ def c8():
         while left:
             def score(c):
                 return len([u for u in left if c in Q[u]])
-            best = max(range(nr), key=score)
+            best = max(support, key=score)  # Lemma 2.1': picks have positive weight
             if score(best) < p * len(left):
                 ok = False
             left = {u for u in left if best not in Q[u]}
@@ -266,7 +277,7 @@ def c8():
         if picks > tprime:
             ok = False
             print("  fail", nu, nr, p, picks, tprime)
-    report("C8", ok, f"(identity for r <= 10^5; weighted greedy within t' on {trials} random cases)")
+    report("C8", ok, f"(identity for r <= 10^5; weighted greedy within t' on {trials} random cases, {zero_weight_cases} with zero weights)")
 
 
 def c9():

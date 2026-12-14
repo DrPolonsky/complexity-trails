@@ -17,9 +17,14 @@ analysis session; nothing below uses them as premises.
   ruling `ledger/2026-12-13-K-11-chair-1.md`: its search record (§4.1) and its passages
   §4.3 to §4.5. The passages themselves I read again on page images (section 5). By the
   ruling the sheet does not rank the passages; the decisions of section 5 are mine.
-- Statements of printed sources, read on page images, used only in section 5 (to compare,
-  never as a step of a numbered statement of sections 1 to 4 or 6 to 9): Lemma 1 of Feder,
-  Kushilevitz, Naor, Nisan (p. 5); Lemma 3.6 of Chukhin, Kulikov, Mihajlin, Smal (p. 9).
+- Printed statements, read on page images, in section 5 only, never a step of a
+  numbered statement of sections 1 to 4 or 6 to 9. Used as a premise: Lemma 3.6 of
+  Chukhin, Kulikov, Mihajlin, Smal (p. 9), as printed, proof not read, in Proposition
+  5.2. Quoted for comparison and used as no premise: Lemma 1, Claims 1, 2 and Theorem 1
+  of Feder, Kushilevitz, Naor, Nisan (pp. 5, 6); the definition of p. 8, Theorem 3.2,
+  Lemma 3.7, Theorem 1.5 with the formula $G$ and its depth count, and the end of the
+  proof of Theorem 1.2 (p. 13) of Chukhin and others; Theorem 4 and Proposition 2 of
+  Beimel, Ben Daniel, Kushilevitz, Weinreb (p. 6).
 - Nothing else. Facts recalled and not pointed to are marked "to be sourced" and are not
   used in proofs.
 
@@ -329,310 +334,267 @@ above.
 
 The K-11 sheet (audited, pass on its third audit after the ruling
 `ledger/2026-12-13-K-11-chair-1.md`) sets three passages beside Lemma 29.1 without ranking
-them (§4.3, §4.4, §4.5). By the ruling, whether any of them is "the same device" as N29
-is decided here. I read the passages again on page images, rendered at 110 dpi with
-ghostscript from the copies the sheet names (`sources/pdf/`): Feder, Kushilevitz, Naor,
-Nisan, author copy, pp. 5 and 6 in full; Chukhin, Kulikov, Mihajlin, Smal, arXiv
-2611.36230v1, printed pp. 8, 9, 10 and 13 in full; Beimel, Ben Daniel, Kushilevitz,
-Weinreb, ICALP author copy, p. 6 in full. Not read by me: FKNN p. 4 (the definition of
-the function $f$ and of $C$) and CKMS printed pp. 11 and 12 (the start of the proof of
-Theorem 1.2, Lemmas 5.1, 5.2); for these I use the K-11 sheet §4.2 and §4.4, audited.
+them (§4.3, §4.4, §4.5). This section follows the rule of the chair's ruling
+`ledger/2026-12-13-K-14-chair-1.md`, item 2. For each passage it gives the printed words
+on which a reading depends, the answer to "does it state Lemma 29.1", and a table of the
+elements of Lemma 29.1 and of its proof that the passage shares and does not share.
+**Every entry of these tables, and every answer, is the builder's reading**, here and
+wherever it is repeated (5.4, section 10, the hand-in). The section draws no statement of
+the form "the passage gives Lemma 29.1" or the converse. The one numbered statement of
+the section, Proposition 5.2, is named by what its proof uses. Proposition 5.1 of the
+previous version is withdrawn: it rested on Lemma 1 of FKNN as printed (see 5.1); its
+number is not reused.
 
-**One meaning of "implies", used throughout this section.** "$A$ implies $B$" means: a
-short argument is written here that derives $B$ from the statement of $A$, used as a
-black box, together with statements proved in this note and statements of the same
-source that I read in full on a page image. The answer "yes" comes with that argument
-and with the constants it gives. The answer "not shown" means that I found no such
-argument; I say where the evident route breaks. "Not shown" is not a claim that no
-argument exists: between true statements, implication in the sense of logic holds
-trivially, so only the written argument carries information.
+**Read.** On page images, rendered at 110 dpi with ghostscript from the copies the sheet
+names (`sources/pdf/`): Feder, Kushilevitz, Naor, Nisan 1995
+(doi:10.1137/S0097539792235864), author copy, pp. 4, 5 and 6 in full; Chukhin,
+Kulikov, Mihajlin, Smal, arXiv 2611.36230v1, printed pp. 8, 9, 10 and 13 in full (PDF
+page = printed page + 1); Beimel, Ben Daniel, Kushilevitz, Weinreb, ICALP author copy,
+p. 6 in full. Not read by me: CKMS printed pp. 11, 12 (for them, the K-11 sheet §4.4).
 
-**"The same device".** I split the device of Lemma 29.1 into three parts.
-(D-a) A random object whose goodness is a predicate of one player's input. (D-b) A
-family fixed before the inputs are seen, that holds a good member for every input of that
-player, found by an averaging or union-bound count over that player's inputs. (D-c) That
-player names the index into the family, at $\lceil\log t\rceil$ bits; this gives the
-terms $\log\frac1p+\log\ln|X|$. I call a passage "the same device" if it has all three.
-**Every decision on a printed passage below is the builder's reading**, and is marked so
-wherever it is repeated (5.4, section 10, the hand-in).
+**The elements compared** (from Definition 1.1, Lemma 2.1 and the proof of Lemma 2.2):
+(E1) a coin whose goodness is a predicate of one player's input, with density at least
+$p$ for every input of that player; (E2) a covering family, holding a good member for
+every input covered; (E3) whether the family is fixed in advance and covers every input
+of one player, or is computed from the input and sent; (E4) how the family is found (in
+Lemma 2.1, an averaging count over that player's inputs); (E5) who names the index, and
+at what cost; (E6) the terms of the bound $c_0+\lceil\log(\ln|X|/p)\rceil$: $c_0$,
+$\log\frac1p$, $\log\ln|X|$.
 
-**Lemma 2.1′ is used in this section** (section 2): the covering step with a weighted
-distribution and the count $t'$, which is $\lfloor\log|U|\rfloor+1$ at $p=\frac12$.
+### 5.1 Feder, Kushilevitz, Naor, Nisan 1995, author copy, pp. 4 to 6
 
-### 5.1 Feder, Kushilevitz, Naor, Nisan 1995 (doi:10.1137/S0097539792235864), author copy, pp. 5 and 6
+*Printed words.* P. 4: "Let $M=\{0,1,2,\dots,m-1\}$. Let $t\ge2$, be a parameter. The
+input of $P_1$ is $S$, a subset of $M$ of size $t$ (the length of this input is
+$n=t\cdot\log m$ bits). The input of $P_2$ is $x\in S$ (the length of this input is
+$\log m<n$ bits). The parties wish to compute the rank of $x$ in the subset $S$ (a number
+in the range $0,\dots,t-1$). If $x\notin S$ then any output (in the range
+$0,\dots,t-1$) is allowed." $C(f^{(\ell)})$ is the deterministic communication
+complexity (p. 4, top). P. 5: "Let $p\simeq t^2\log m$ be a prime. Define
+$H=\{h\colon M\to\{0,1,\dots,2t^2-1\}\mid h(x)=(ax\bmod p)\bmod2t^2,\ 1\le a\le p-1\}$.
+We say that $h\in H$ is good for a set $S\subseteq M$ if $h$ is $1-1$ with respect to
+the elements of $S$." **Lemma 1**: "Let $H$ be as above and let $S$ be any subset of $M$
+of size $t$. Then, at least $\frac12$ of the functions in $H$ are good for $S$." The
+protocol from [16]: "$P_1$ finds a function $h\in H$ which is good with respect to $S$.
+It sends its name ($O(\log t+\log\log m)$ bits) to $P_2$." **Claim 1**: "Let $H$ be as
+above and let $S_1,\dots,S_\ell$ be any $\ell$ subsets of $M$ of size $t$. Then, there
+exists a set $L$ of $\log\ell+1$ hash-functions $h_1,h_2,\dots,h_{\log\ell+1}\in H$
+such that: For every $j$ ($1\le j\le\log\ell+1$), $h_j$ is good with respect to at least
+$\frac12$ of the $S_i$'s for which $h_1,\dots,h_{j-1}$ are all bad." Its proof: in the
+matrix of the remaining $S_i$ against $H$, "By Lemma 1, at least half of the entries in
+every row are 1's. Therefore, there exists a column in which at least half of the
+entries are 1's." P. 6: "$P_1$ finds a set $L$ of $\log\ell+1$ hash functions as above,
+and sends the names of functions in $L$ to $P_2$. In addition, for every
+$1\le i\le\ell$, it sends the index $j(i)$." **Claim 2**: "The above protocol can be
+implemented so that the number of bits exchanged is
+$O(\ell\cdot\log t+\log\ell\cdot(\log t+\log\log m))$"; in its proof the names of $L$
+cost $O(\log\ell\cdot(\log t+\log\log m))$ bits and the indices $O(\ell)$ bits by
+Huffman coding. **Theorem 1**: a partial function with $C(f)=\Theta(\log n)$ and
+amortized complexity $O(1)$.
 
-*What the pages say* (page images). P. 5: the family
-$H=\{h\colon M\to\{0,\dots,2t^2-1\}\mid h(x)=(ax\bmod p)\bmod2t^2,\ 1\le a\le p-1\}$,
-$p\simeq t^2\log m$ a prime; $h$ is good for $S$ if it is one-to-one on $S$. **Lemma 1**
-(credited to Fredman, Komlós, Szemerédi): for every $S\subseteq M$ of size $t$, at least
-$\frac12$ of the functions in $H$ are good for $S$. The single-instance protocol
-(credited to [16]): $P_1$ finds $h\in H$ good for $S$ and sends its name
-($O(\log t+\log\log m)$ bits); $P_2$ sends $h(x)$; $P_1$ sends $f(S,x)$. **Claim 1**: for
-any $\ell$ sets $S_1,\dots,S_\ell$ of size $t$ there is a set $L$ of $\log\ell+1$
-functions such that $h_j$ is good for at least $\frac12$ of the $S_i$ for which
-$h_1,\dots,h_{j-1}$ are all bad; proof: in the matrix of the remaining $S_i$ against $H$
-at least half of every row is 1 (Lemma 1), so some column has at least half 1s. P. 6:
-the $\ell$-instance protocol. $P_1$ finds $L$ as above **from its own $\ell$ sets, sends
-the names of the functions in $L$**, and for every $i$ the index $j(i)$; $P_2$ sends
-$h_{j(i)}(x_i)$ for every $i$; $P_1$ computes the answers. **Claim 2**:
-$O(\ell\log t+\log\ell\,(\log t+\log\log m))$ bits (names of $L$:
-$O(\log\ell\,(\log t+\log\log m))$; the indices: $O(\ell)$ by a Huffman code; the hash
-values: $O(\ell\log t)$). **Theorem 1**: a partial function with
-$C(f)=\Theta(\log n)$ and amortized complexity $O(1)$ ($t=2$, $n=2\log m$). The function
-(p. 4, from the K-11 sheet §4.2): $P_1$ holds $S\subseteq M$, $|S|=t$; $P_2$ holds
-$x\in M$; the output is the rank of $x$ in $S$, any output if $x\notin S$. $C$ is read as
-deterministic communication complexity (the sheet's record; p. 4 not read by me).
+*A check of Lemma 1, as printed.* Lemma 1 states that for every $t$-subset $S$ of
+$M=\{0,\dots,m-1\}$ at least half of $H$ is one-to-one on $S$; a check by the auditor of
+the second audit (`ledger/2026-12-13-K-14-auditor-2.md`, N2) and by me finds that when
+the prime $p$ of p. 5 is at most $m-1$ (as for $t=2$ and $m\ge32$ with $p\simeq t^2\log
+m$), the set $S=\{0,p\}$ has $h(0)=h(p)=0$ for every $h\in H$; this check is not audited
+further. This note uses Lemma 1 for nothing.
 
-- *Does it state Lemma 29.1?* No. Pp. 5 and 6 have no general relation, no density
-  parameter, no bound in $|X|$.
-- *Does it imply Lemma 29.1?* Not shown. Lemma 1 and Claim 1 are statements about one
-  matrix (the functions of $H$ against $t$-sets), Claim 2 and Theorem 1 about one function.
-  A black-box use gives facts about that matrix and that function; Lemma 29.1 is about
-  every relation and every coin family. (The **proof** of Claim 1, read with $Q_u$ and
-  $p$ in place of "good" and $\frac12$, is the greedy proof of Lemma 2.1′; at $p=\frac12$
-  it stops after at most $\lfloor\log\ell\rfloor+1$ picks. This is a remark on the proof,
-  not an implication.)
-- *Does Lemma 29.1 imply it?* (i) Claim 1 as stated: not shown. Lemma 2.1′ at
-  $p=\frac12$ gives a covering family of $\lfloor\log\ell\rfloor+1$ functions (the "in
-  particular" sentence after Claim 1), but not the property "good for half of the
-  remaining sets"; that property is in the proof of Lemma 2.1′, not in its statement.
-  Lemma 2.1 as stated gives $\lceil2\ln\ell\rceil$ functions, about $1.39\log\ell$.
-  (ii) The upper bounds of pp. 5 and 6: **yes**, with Lemma 1 of FKNN as printed, by
-  Proposition 5.1 below, with the constants given there.
+- *Does it state Lemma 29.1?* No: pp. 4 to 6 have no general relation, no density
+  parameter and no bound in $|X|$.
 
-**Proposition 5.1.** Let $t\ge2$, $m>t$, $\ell\ge1$, $f$ as above and $f^{(\ell)}$ its
-$\ell$-fold direct sum ($P_1$ holds $S_1,\dots,S_\ell$, $P_2$ holds $x_1,\dots,x_\ell$, all
-$\ell$ answers are required). Assume Lemma 1 of FKNN as printed. Then
-$$\mathrm{CC}(f^{(\ell)})\ \le\ \ell\bigl(\lceil\log2t^2\rceil+\lceil\log t\rceil+1\bigr)
-+\bigl\lceil\log(\ell\,t\ln m)\bigr\rceil .$$
+*Elements, shared and not shared* (builder's reading).
 
-*Proof.* A protocol with one-sided coins, $P_1$ vouching. Coins $\mathcal R=H^\ell$,
-uniform. $G\bigl((S_i)_i,(h_i)_i\bigr)$ iff $h_i$ is good for $S_i$ for every $i$: a
-predicate of $P_1$'s input; its density is at least $2^{-\ell}$ by Lemma 1 (the density of
-a product set is the product of the densities). The tree for $(h_i)_i$: $P_2$ sends
-$h_1(x_1),\dots,h_\ell(x_\ell)$, $\lceil\log2t^2\rceil$ bits each; then for every $i$,
-$P_1$ sends the rank in $S_i$ of the least $s\in S_i$ with $h_i(s)=h_i(x_i)$ (rank $0$ if
-none), $\lceil\log t\rceil$ bits each; the leaf carries the ranks sent. If the coins are
-good and $x_i\in S_i$, the only such $s$ is $x_i$, so the rank is right; if $x_i\notin
-S_i$ every answer is allowed. So $c_0=\ell(\lceil\log2t^2\rceil+\lceil\log t\rceil)$,
-$p=2^{-\ell}$. $|X|=\binom mt^\ell\ge2$ and $\ln|X|\le\ell t\ln m$. Lemma 2.2, item 2:
-$\lceil\log(\ln|X|/p)\rceil\le\ell+\lceil\log(\ell t\ln m)\rceil$. $\square$
-
-Read against the source: for $\ell=1$ the bound is $O(\log t+\log\log m)$, the order of
-the protocol of p. 5. For every $\ell$ it is $O(\ell\log t+\log\ell+\log\log m)$, which
-implies the bound of Claim 2 as a bound on $\mathrm{CC}(f^{(\ell)})$ (Claim 2 itself is a
-statement about FKNN's protocol). For $t=2$: $\frac1\ell\mathrm{CC}(f^{(\ell)})\le
-5+\frac1\ell\lceil\log(2\ell\ln m)\rceil$, so the amortized complexity is at most 5: the
-upper half of Theorem 1, with the constant 5. The lower half ($C(f)=\Theta(\log n)$,
-Orlitsky as cited) is not implied.
-
-*What the passage and the lemma share, and what not* (builder's reading).
-
-- (D-a) shared: whether $h$ is good is a predicate of $P_1$'s input ($S$, or the tuple);
-  $P_2$'s input plays no part.
-- (D-b) **not shared.** On p. 5 there is no covering family: $P_1$ names a good member of
-  the whole family $H$, at the cost of naming any member of $H$. On p. 6 the family $L$ is
-  **computed by $P_1$ from its $\ell$ given sets and sent** (its names cost
-  $O(\log\ell\,(\log t+\log\log m))$ bits); it covers the $\ell$ given instances, not every
-  input of one side. In Lemma 29.1 the family is fixed before the inputs, covers every
-  input of the vouching player, and only the index is sent.
-- (D-c) in part: on p. 6, $P_1$ names the indices $j(i)$ (a Huffman code, $O(\ell)$ bits
-  in all). The averaging count of Claim 1 is the count of Lemma 2.1′ at $p=\frac12$.
-- Terms. $\log\frac1p$ has a counterpart ($p=\frac12$ from Lemma 1). $\log\ln|X|$ has
-  **no counterpart** on pp. 5, 6: the printed protocols pay for naming members of $H$
-  instead (one name on p. 5; $|L|$ names on p. 6). $c_0$ has a counterpart: $P_2$'s hash
-  value and $P_1$'s answer.
-- *Same device?* **No** (builder's reading). The passage has (D-a) and the averaging
-  count, not (D-b). Proposition 5.1 shows that Lemma 29.1, with Lemma 1 of FKNN, gives
-  the upper bounds of pp. 5 and 6 by the fixed-family route, with the additive term
-  $\lceil\log(\ell t\ln m)\rceil$ in place of $O(\log\ell\,(\log t+\log\log m))$.
+| Element | Lemma 29.1 and its proof | FKNN pp. 5, 6 | Shared? |
+| --- | --- | --- | --- |
+| E1 coin, goodness, density | $\rho$; $G(x,\rho)$ a predicate of Alice's $x$; density $\ge p$ for every $x$ | $h\in H$; "good for $S$", a predicate of $P_1$'s $S$; density $\frac12$ stated in Lemma 1 (see the check above) | the form, yes; the density is the printed Lemma 1 |
+| E2 covering family | $\rho_1,\dots,\rho_t$, a good one for every $x\in X$ | p. 5: none, one good $h$ is named; p. 6: $L$, $\log\ell+1$ functions, a good one for each of the $\ell$ given sets | p. 6 only |
+| E3 fixed in advance, or computed and sent | fixed before the inputs; covers every input of Alice | p. 6: computed by $P_1$ from its $\ell$ sets; the names of its members are sent; covers the $\ell$ given sets only | no |
+| E4 how found | averaging count, greedy (Lemma 2.1) | averaging over the matrix of the remaining sets against $H$, half of each row (proof of Claim 1) | yes, at density $\frac12$ |
+| E5 who names the index | Alice, the player whose input decides goodness, $\lceil\log t\rceil$ bits | p. 5: $P_1$ names $h$ itself, $O(\log t+\log\log m)$ bits; p. 6: $P_1$ names the indices $j(i)$, $O(\ell)$ bits in all | the naming player, yes; an index into a fixed family, no |
+| E6 terms | $c_0$; $\log\frac1p$; $\log\ln|X|$ | $c_0$: $P_2$'s value $h(x)$ and $P_1$'s answer, $O(\log t)$ each; $\log\frac1p$: no separate term; $\log\ln|X|$: no counterpart (p. 5 pays the name of $h$; p. 6 pays the names of $L$, $O(\log\ell\,(\log t+\log\log m))$) | $c_0$ only |
 
 ### 5.2 Chukhin, Kulikov, Mihajlin, Smal, arXiv 2611.36230v1: Lemma 3.7 (p. 9) and the proof of Theorem 1.2 (pp. 12, 13)
 
-*What the pages say.* P. 8 (page image): a De Morgan formula is a binary tree whose inner
-nodes are AND and OR gates and whose leaves are literals; protocols; the KW game with
-Alice holding $x\in f^{-1}(0)$. P. 9 (page image): **Lemma 3.6** (credited to von
-Neumann): $\mathcal H$, $Z$ finite non-empty, $C\subseteq\mathcal H\times Z$,
-$\delta\in\mathbb R$; if for every distribution $\pi$ on $Z$ some $H\in\mathcal H$ has
-$\Pr_{z\sim\pi}[(H,z)\in C]\ge\delta$, then some distribution $\Lambda$ on $\mathcal H$
-has $\Pr_{H\sim\Lambda}[(H,z)\in C]\ge\delta$ for every $z\in Z$. **Lemma 3.7** (credited
-to Valiant 1984): $Z$ finite, $f\colon Z\to\{0,1\}$, $\mathcal F$ a set of functions
-$Z\to\{0,1\}$, $0<\varepsilon\le\frac12$; if a distribution $\Lambda$ over formulas of
-depth at most $d$ with AND and OR gates and leaves from $\mathcal F$ has
-$\Pr_{H\sim\Lambda}[H(z)=f(z)]\ge\frac12+\varepsilon$ for every $z\in Z$, then some formula
-$H^\ast$ of depth $d+O(\log(1/\varepsilon)+\log\log|Z|)$ with leaves from $\mathcal F$ has
-$H^\ast(z)=f(z)$ for every $z$. P. 13 (page image): the distribution $\Lambda$ on solvable
-rectangles with $\Pr[x\in A']\ge\delta$ for every $x\in A$ and $\Pr[y\in B']\ge\delta$ for
-every $y\in B$, $\delta=\frac12+k^{-2}/4$; Lemma 3.7 with $Z=A\sqcup B$,
-$\varepsilon=k^{-2}/4$ gives $\Psi$; the players walk down $\Psi$ (Alice at AND gates,
-Bob at OR gates) to a rectangle $A'\times B'$ with $x\in A'$, $y\in B'$, and finish there.
-P. 12: from the K-11 sheet §4.4.
+*Printed words.* P. 8, §3.1: "A De Morgan formula is a binary tree whose inner nodes are
+AND and OR gates and whose leaves are literals $x_j$ and $\neg x_j$ or constants. Its
+depth is the maximum number of gates on a path from the root to a leaf. A formula
+computes a partial function $f\colon\{0,1\}^n\to\{0,1,\ast\}$ if it is correct on the
+promise $f^{-1}(0)\cup f^{-1}(1)$, and we write $\mathrm D(f)$ and $\mathrm L(f)$ for
+the minimum depth and the minimum number of leaves of such a formula." P. 9, **Lemma
+3.7** (credited to [Val84]): "Let $Z$ be a finite set, let $f\colon Z\to\{0,1\}$, let
+$\mathcal F$ be a set of functions $Z\to\{0,1\}$, and let $0<\varepsilon\le1/2$. If a
+distribution $\Lambda$ over formulas of depth at most $d$ with AND and OR gates and
+leaves from $\mathcal F$ satisfies $\Pr_{H\sim\Lambda}[H(z)=f(z)]\ge1/2+\varepsilon$ for
+every $z\in Z$, then some formula $H^\ast$ of depth
+$d+O(\log(1/\varepsilon)+\log\log|Z|)$ with leaves from $\mathcal F$ satisfies
+$H^\ast(z)=f(z)$ for every $z\in Z$." P. 13: "Hence there is a distribution $\Lambda$ such
+that for a random rectangle $A'\times B'$ from $\Lambda$, $\Pr[x\in A']\ge\delta$ for
+every $x\in A$, $\Pr[y\in B']\ge\delta$ for every $y\in B$." ($\delta=\frac12+k^{-2}/4$.)
+"Regard every solvable rectangle $A'\times B'$ as the function on $A\sqcup B$ that equals
+$\mathbf 1[x\notin A']$ at each $x\in A$ and $\mathbf 1[y\in B']$ at each $y\in B$, and
+let $\mathcal F$ be the set of these functions." "Since $|A\sqcup B|\le2^{n+1}$, Lemma 3.7
+with $Z=A\sqcup B$ and $\varepsilon=k^{-2}/4$ gives a formula $\Psi$ of depth
+$O(\log k+\log n)$ with leaves from $\mathcal F$ that is zero at every $x\in A$ and one at
+every $y\in B$. On inputs $x\in A$ and $y\in B$, the players walk down $\Psi$ from the
+root while the current subformula is zero at $x$ and one at $y$ [...]: at an AND gate,
+both children are one at $y$, and Alice names a child that is zero at $x$; at an OR gate,
+both children are zero at $x$, and Bob names a child that is one at $y$. At the leaf
+$A'\times B'$ they reach, $x\in A'$ and $y\in B'$, so they finish by running a protocol
+of depth at most $\max\{\mathrm{CC}(\mathrm{choose}^k_{\mathcal R}),\lceil\log_2|O|\rceil\}$
+that solves $\mathcal R$ on $A'\times B'$." P. 12 (not read by me): Lemma 3.6 is applied
+to the rectangles, as recorded in the K-11 sheet §4.4.
 
-*Reading of the gate set* (builder's reading, used below): I read $H^\ast$ in Lemma 3.7 as
-a formula in the sense of p. 8, a binary tree with AND and OR inner nodes, whose leaves are
-members of $\mathcal F$, not negated. The statement says only "with leaves from
-$\mathcal F$"; the convention of p. 8 and the hypothesis "with AND and OR gates" support
-the reading.
+Whether $H^\ast$ in Lemma 3.7 may have constant leaves (which p. 8 admits for De Morgan
+formulas) is not decided here; the words "with leaves from $\mathcal F$", and the walk on
+p. 13 that ends at a leaf $A'\times B'$ from $\mathcal F$, read as excluding them. This
+note draws no statement from Lemma 3.7.
 
 - *Does it state Lemma 29.1?* No.
-- *Does it imply Lemma 29.1?* **Yes, with constants hidden**, under the reading of the
-  gate set above. Proof. Let $(\mathcal R,\Pi,G)$ be a protocol with one-sided coins,
-  Alice vouching, $|X|\ge2$. Put $Z=X$, $f\equiv1$ on $Z$, $\mathcal F=\{g_\rho\}$ with
-  $g_\rho(x)=[G(x,\rho)]$, and $r=\lceil\ln4/p\rceil$. Let $\Lambda$ be the law of the
-  formula $g_{\rho_1}\vee\dots\vee g_{\rho_r}$ (balanced, depth $\lceil\log r\rceil$),
-  $\rho_i$ independent uniform. At every $x$ it equals 1 with probability
-  $1-(1-p)^r\ge1-e^{-pr}\ge\frac34=\frac12+\frac14$. Lemma 3.7 with
-  $\varepsilon=\frac14$ gives $H^\ast$ with leaves in $\mathcal F$, of depth
-  $\lceil\log r\rceil+O(1+\log\log|X|)$, with $H^\ast(x)=1$ for all $x\in X$. Protocol:
-  from the root, at each $\vee$ gate Alice names a child that is 1 at $x$ (one bit); at
-  each $\wedge$ gate both children are 1 at $x$ and she sends the bit "left" (to keep a
-  tree of that depth). The subformula reached is 1 at $x$ at every step; at the leaf
-  $g_\rho$, $G(x,\rho)$ holds; they run $\Pi_\rho$. Cost
-  $c_0+\log\frac1p+O(1)+K\log\log|X|$, where $K$ is the constant hidden in Lemma 3.7,
-  which the source does not state. So Lemma 3.7 implies Lemma 29.1 with an unstated
-  factor $K$ on the $\log\log|X|$ term; not the constants of Lemma 2.2. $\square$
-- *Does Lemma 29.1 imply the step of the proof of Theorem 1.2?* Not shown. A usable
-  rectangle must contain $x$ and $y$ at once. Lemma 2.2 lets one player name a rectangle
-  that contains her input; the other's input need not lie in it. Lemma 2.3 does not apply:
-  $\Lambda$ is one shared object, not a product of one coin per player. The evident route
-  through a covering family breaks at finding a member good for both, which is the task
-  the majority formula $\Psi$ performs.
-- *What they share, and what not* (builder's reading). (D-a): goodness of a rectangle
-  for a player is a predicate of that player's input; but both players vouch, and
-  usability needs both. (D-b): no family fixed in advance with a good member for every
-  input of one player; the union is over $A\sqcup B$, with $\delta>\frac12$ on each side.
-  (D-c): no index is named; the players walk down $\Psi$. Terms: $\log\frac1p$ has the
-  counterpart $\log(1/\varepsilon)$; $\log\ln|X|$ the counterpart $\log\log|Z|$, with an
-  unstated constant.
-- *Same device?* **No** (builder's reading): two-sided majority amplification; it has
-  neither (D-b) nor (D-c).
 
-### 5.3 Chukhin and others, proof of Theorem 1.5 (pp. 9, 10), and Beimel, Ben Daniel, Kushilevitz, Weinreb, ICALP author copy, Theorem 4 (p. 6)
+*Elements, shared and not shared* (builder's reading).
 
-*What the pages say* (page images). Theorem 1.5: for every partial
+| Element | Lemma 29.1 and its proof | CKMS, Lemma 3.7 and the proof of Theorem 1.2 | Shared? |
+| --- | --- | --- | --- |
+| E1 coin, goodness, density | $G(x,\rho)$ a predicate of Alice's $x$, density $\ge p$ | a solvable rectangle; "$x\in A'$" a predicate of $x$, "$y\in B'$" of $y$, each with probability $\ge\delta>\frac12$; the rectangle is usable only if both hold | one-sided predicates, yes; usability by one player's input, no |
+| E2 covering family | $\rho_1,\dots,\rho_t$ | none: one formula $\Psi$ with leaves from $\mathcal F$ | no |
+| E3 fixed in advance, or computed and sent | fixed; covers every input of one player | $\Psi$ fixed, correct on $Z=A\sqcup B$, the inputs of both players | fixed, yes; one player's inputs, no |
+| E4 how found | averaging count over one player's inputs | majority amplification, Lemma 3.7 (as printed; proof not read) | no |
+| E5 who names the index | the vouching player | no index: Alice names children at AND gates, Bob at OR gates | no |
+| E6 terms | $c_0$; $\log\frac1p$; $\log\ln|X|$ | $c_0$: $\max\{\mathrm{CC}(\mathrm{choose}^k_{\mathcal R}),\lceil\log_2|O|\rceil\}$; $\log\frac1p$: the term $\log(1/\varepsilon)$; $\log\ln|X|$: the term $\log\log|Z|$, $Z=A\sqcup B$; constants not stated | the shape of the terms, yes; the constants, no |
+
+### 5.3 Chukhin and others, proof of Theorem 1.5 (pp. 9, 10); Beimel, Ben Daniel, Kushilevitz, Weinreb, ICALP author copy, Theorem 4 (p. 6)
+
+**The proof of Theorem 1.5.** *Printed words.* P. 9, **Theorem 1.5**: "For every partial
 $f\colon\{0,1\}^n\to\{0,1,\ast\}$ with $|f^{-1}(0)|,|f^{-1}(1)|\ge2$,
-$D(f)\le D(\mathrm{agree}^2_f)+\lceil\log n\rceil+1$ and $L(f)\le2n\cdot
-L(\mathrm{agree}^2_f)$. Proof: $H$ a formula for $\mathrm{agree}^2_f$ of depth $d$ with
-$\ell$ leaves, on $(u,v)$; $n_u,n_v\ge1$ the numbers of variables of $u$, $v$ read,
-$n_u+n_v\le\ell$. The matrix of $H$ on $F_0\times F_1$, distinct rows and columns kept:
-$r\le\min\{2^{n_u},2^n-1\}$ rows, $s\le\min\{2^{n_v},2^n-1\}$ columns. Claim: for some
-$t\le\min\{n,\ell\}$, either $v^{(1)},\dots,v^{(t)}\in F_1$ with every $x\in F_0$ having
-some $j$ with $H(x,v^{(j)})=0$, or $u^{(1)},\dots,u^{(t)}\in F_0$ with every $x\in F_1$
-having some $j$ with $H(u^{(j)},x)=1$. Proof by a two-sided halving (pick a column or a row,
-by the density of the remaining submatrix; at most $\lceil\log(r+1)\rceil$ columns or
-$\lceil\log(s+1)\rceil$ rows). First case:
-$G(x)=\bigwedge_{j\le t}\bigl(H(x,v^{(j)})\vee\mathrm{EQ}_{v^{(j)}}(x)\bigr)$; depth at most
-$\max\{d,\lceil\log n\rceil\}+1+\lceil\log t\rceil$ with $\lceil\log
-t\rceil\le\min\{d,\lceil\log n\rceil\}$, since $t\le\min\{n,\ell\}$, $\ell\le2^d$. BBKW,
-p. 6: Theorem 4, $D(\mathrm{agree}_{f_1,f_2})\ge\max\{\min\{N^1(f_1),N^0(f_2)\},
-\min\{N^0(f_1),N^1(f_2)\}\}-\log(2n)$; Proposition 2 (no proof in this copy): a sequence of
-$2n$ **pairs** $(x^i,y^i)\in f_2^{-1}(1)$ such that every $(x,y)\in f_1^{-1}(0)$ has some
-$i$ with $P(x,x^i,y,y^i)=0$, or the symmetric sequence; "Alice can guess an index $i$
-... send it to Bob": a nondeterministic protocol.
+$\mathrm D(f)\le\mathrm D(\mathrm{agree}^2_f)+\lceil\log_2n\rceil+1$,
+$\mathrm L(f)\le2n\cdot\mathrm L(\mathrm{agree}^2_f)$." $\mathrm D$, $\mathrm L$ are those
+of p. 8 (quoted in 5.2), where constant leaves are allowed. The proof (pp. 9, 10): $H$ is
+any formula for $\mathrm{agree}^2_f$ with depth $d$ and $\ell$ leaves, on $(u,v)$; $n_u$,
+$n_v$ are the numbers of distinct variables of $u$ and of $v$ in its leaves,
+$n_u+n_v\le\ell$; the case $n_u=0$ or $n_v=0$ is settled first, then $n_u,n_v\ge1$. "Consider
+the Boolean matrix on $F_0\times F_1$, where $F_0=f^{-1}(0)$ and $F_1=f^{-1}(1)$, with
+entries $H(u,v)$." Keeping one representative of each distinct row and column "gives an
+$r\times s$ matrix $M$ with $r\le\min\{2^{n_u},2^n-1\}$ and $s\le\min\{2^{n_v},2^n-1\}$. We
+claim that for some $t\le\min\{n,\ell\}$, $\exists v^{(1)},\dots,v^{(t)}\in F_1\colon\forall
+x\in F_0\ \exists j,\ H(x,v^{(j)})=0$, or $\exists u^{(1)},\dots,u^{(t)}\in F_0\colon\forall
+x\in F_1\ \exists j,\ H(u^{(j)},x)=1$." The proof of the claim: "If at least half of the
+entries of $M$ in $R\times C$ are zeros, then some column in $C$ has zeros in at least half
+of the rows in $R$, and we pick it and remove these rows from $R$. Otherwise,
+symmetrically, some row in $R$ has ones in more than half of the columns in $C$, and we pick
+it and remove these columns from $C$. Each picked column halves $R$ and each picked row
+halves $C$, so before $R$ or $C$ becomes empty, we pick at most $\lceil\log_2(r+1)\rceil$
+columns and at most $\lceil\log_2(s+1)\rceil$ rows." First case:
+$G(x)=\bigwedge_{j=1}^t\bigl(H(x,v^{(j)})\vee\mathrm{EQ}_{v^{(j)}}(x)\bigr)$; "Each term has
+depth at most $\max\{d,\lceil\log_2n\rceil\}+1$ and at most $\ell+n$ leaves, and a balanced
+tree over the $t$ terms adds depth $\lceil\log_2t\rceil\le\min\{d,\lceil\log_2n\rceil\}$,
+since $t\le\min\{n,\ell\}$ and $\ell\le2^d$." The depth and leaf counts are the paper's,
+under its convention (constants allowed: $G$ substitutes the fixed strings $v^{(j)}$ into
+$H$). This note counts nothing under that convention and uses none of these counts.
 
-**The proof of Theorem 1.5.**
+**Proposition 5.2 (Lemma 3.6 of Chukhin and others, as printed, with Lemma 2.1′).** Let
+$F_0$, $F_1$ be finite non-empty sets and $H\colon F_0\times F_1\to\{0,1\}$. Let $r$ be the
+number of distinct rows $H(x,\cdot)$, $x\in F_0$, and $s$ the number of distinct columns
+$H(\cdot,v)$, $v\in F_1$. Then either there are $v^{(1)},\dots,v^{(t)}\in F_1$ with
+$t=\lfloor\log r\rfloor+1$ such that every $x\in F_0$ has some $j$ with
+$H(x,v^{(j)})=0$; or there are $u^{(1)},\dots,u^{(t)}\in F_0$ with
+$t=\lfloor\log s\rfloor+1$ such that every $v\in F_1$ has some $j$ with
+$H(u^{(j)},v)=1$. If moreover $r\le\min\{2^{n_u},2^n-1\}$, $s\le\min\{2^{n_v},2^n-1\}$,
+$n_u,n_v\ge1$ and $n_u+n_v\le\ell$, then $t\le\min\{n,\ell\}$ in either case.
+
+*Proof.* Lemma 3.6 of Chukhin and others (p. 9; **as printed; proof not read**; it is
+credited there to von Neumann) reads: "Let $\mathcal H$ and $Z$ be finite nonempty sets,
+let $C\subseteq\mathcal H\times Z$, and let $\delta\in\mathbb R$. If for every distribution
+$\pi$ on $Z$ some $H\in\mathcal H$ satisfies $\Pr_{z\sim\pi}[(H,z)\in C]\ge\delta$, then
+some distribution $\Lambda$ on $\mathcal H$ satisfies $\Pr_{H\sim\Lambda}[(H,z)\in
+C]\ge\delta$ for every $z\in Z$." Apply it with $\mathcal H=F_1$, $Z=F_0$,
+$C=\{(v,x):H(x,v)=0\}$, $\delta=\frac12$. If its hypothesis holds, some distribution
+$\Lambda$ on $F_1$ has $\Lambda(\{v:H(x,v)=0\})\ge\frac12$ for every $x\in F_0$. Lemma
+2.1′ (section 2) with $U$ the set of distinct rows (the set $\{v:H(x,v)=0\}$ depends on
+the row of $x$ only), $\mu=\Lambda$, $p=\frac12$, gives the first alternative with
+$t=\lfloor\log r\rfloor+1$. If the hypothesis fails, some distribution $\pi$ on $F_0$ has
+$\pi(\{x:H(x,v)=0\})<\frac12$, that is $\pi(\{u:H(u,v)=1\})>\frac12$, for every $v\in F_1$;
+Lemma 2.1′ with $U$ the set of distinct columns, $\mu=\pi$, $p=\frac12$, gives the second
+alternative with $t=\lfloor\log s\rfloor+1$. Last sentence: $r<2^n$ gives
+$\lfloor\log r\rfloor\le n-1$, and $r\le2^{n_u}$ gives $\lfloor\log r\rfloor\le n_u$; so
+$t\le\min\{n,n_u+1\}\le\min\{n,\ell\}$, as $n_v\ge1$. The same for $s$. $\square$
+
+Under the hypotheses of its last sentence, which are those of the printed proof,
+Proposition 5.2 has the conclusion of the printed claim, by Lemma 3.6 and a covering
+count in place of the two-sided halving ($\lfloor\log r\rfloor+1=\lceil\log(r+1)\rceil$
+for $r\ge1$; check C8).
 
 - *Does it state Lemma 29.1?* No.
-- *Does it imply Lemma 29.1?* Not shown. Theorem 1.5 and the Claim in its proof are
-  statements about $f$, $\mathrm{agree}^2_f$ and the matrix of one formula $H$; a
-  black-box use gives facts about those only.
-- *Does Lemma 29.1 imply it?* **Yes, with the constants of Theorem 1.5**, through the
-  covering step of Lemma 29.1 (Lemma 2.1′) and Lemma 3.6 of the same paper. The first run
-  of this note answered "no" with the reason that the hypotheses do not give (a) of
-  Definition 1.1 for one fixed side; that reason is false, as follows.
 
-  *Argument.* Fix $H$ as in the proof, $n_u,n_v\ge1$ (the case $n_u=0$ or $n_v=0$ is
-  settled in the proof as printed). Apply Lemma 3.6 with $\mathcal H=F_1$, $Z=F_0$,
-  $C=\{(v,x):H(x,v)=0\}$, $\delta=\frac12$. Either its hypothesis holds, and some
-  distribution $\Lambda$ on $F_1$ has $\Pr_{v\sim\Lambda}[H(x,v)=0]\ge\frac12$ for every
-  $x\in F_0$ (case 1); or it fails, and some distribution $\pi$ on $F_0$ has
-  $\Pr_{u\sim\pi}[H(u,v)=1]>\frac12$ for every $v\in F_1$ (case 2; this is the negation of
-  the hypothesis). Case 1: Lemma 2.1′ with $U$ the $r$ distinct rows (the predicate
-  $H(x,v)=0$ depends on the row of $x$ only), $\mu=\Lambda$, $Q_x=\{v:H(x,v)=0\}$,
-  $p=\frac12$: there are $v^{(1)},\dots,v^{(t)}\in F_1$, $t=\lfloor\log r\rfloor+1$, with
-  every $x\in F_0$ having some $j$ with $H(x,v^{(j)})=0$. As $r<2^n$ and $r\le2^{n_u}$:
-  $t\le n$ and $t\le n_u+1\le\ell$ (as $n_v\ge1$). Case 2: the same with the $s$ distinct
-  columns, $\mu=\pi$, $Q_v=\{u:H(u,v)=1\}$: $u^{(1)},\dots,u^{(t)}\in F_0$,
-  $t\le\min\{n,\ell\}$. This is the Claim of the proof, with the same bound
-  ($\lfloor\log r\rfloor+1=\lceil\log(r+1)\rceil$ for $r\ge1$; check C8). The rest is the
-  printed proof, which I checked: in case 1, for $x\in F_0$ every
-  $\mathrm{EQ}_{v^{(j)}}(x)=0$ and some $H(x,v^{(j)})=0$, so $G(x)=0$; for $x\in F_1$ each
-  factor is 1 ($x=v^{(j)}$ gives $\mathrm{EQ}=1$; otherwise $(x,v^{(j)})$ are two distinct
-  1-inputs and $H=1$). Case 2 with
-  $G(x)=\bigvee_j\bigl(H(u^{(j)},x)\wedge\neg\mathrm{EQ}_{u^{(j)}}(x)\bigr)$, checked the
-  same way. Depth $\max\{d,\lceil\log n\rceil\}+1+\lceil\log t\rceil\le
-  d+\lceil\log n\rceil+1$, leaves $t(\ell+n)\le\min\{n,\ell\}(\ell+n)\le2n\ell$. With the
-  count $\lceil\ln|U|/p\rceil$ of Lemma 2.1 in place of $t'$ one gets
-  $t\le\lceil1.39\min\{n_u,n\}\rceil\le2\min\{n,\ell\}$, hence depth
-  $d+\lceil\log n\rceil+2$ and $L(f)\le4n\,L(\mathrm{agree}^2_f)$.
+*Elements, shared and not shared* (builder's reading).
 
-  What this rests on: Lemma 3.6 as printed (p. 9, page image; it rests on von Neumann's
-  minimax theorem, credited there, whose proof I did not read); Lemma 2.1′ (proved in
-  section 2, weighted, so no rational or uniform form of $\Lambda$ is needed); the formula
-  $G$ and its depth count, read on p. 10 and checked here.
-- *What they share, and what not* (builder's reading). (D-a): yes, after the minimax
-  step: in case 1 a column $v$ is good for $x\in F_0$ iff $H(x,v)=0$, a predicate of $x$,
-  with density $\frac12$ under $\Lambda$. (D-b): yes in the minimax route: a family fixed
-  once $H$ is fixed, before the input of the game, covering every input of one side, of
-  size $\lfloor\log r\rfloor+1$. In print it is found by a two-sided halving with no
-  distribution, and which side is covered is decided by the halving. (D-c): in print no
-  player names anything; in the KW reading ($D(f)=\mathrm{CC}(\mathrm{KW}_f)$, Theorem 3.2
-  of the paper, credited to Karchmer and Wigderson) the balanced $\wedge$ over $t$ terms
-  is an index $j$ named by the holder of $x\in F_0$, at $\lceil\log t\rceil$ bits. Terms:
-  $\lceil\log t\rceil$ is the counterpart of $\log\frac1p+\log\ln|X|$ (with $p=\frac12$
-  and $|X|=r$, the number of distinct rows); $c_0$ the counterpart of the depth
-  $\max\{d,\lceil\log n\rceil\}+1$ of one term.
-- *Same device?* **Yes in its covering-and-naming step** (builder's reading): with the
-  minimax step it has (D-a), (D-b), (D-c) at $p=\frac12$. It differs in how the family is
-  found (a deterministic two-sided halving in print), in having no randomness or
-  protocol in print, and in being one level with two instances.
+| Element | Lemma 29.1 and its proof | CKMS, proof of Theorem 1.5 | Shared? |
+| --- | --- | --- | --- |
+| E1 coin, goodness, density | $G(x,\rho)$ a predicate of Alice's $x$, density $\ge p$ | in print: no distribution. In the first case "$H(x,v)=0$" is a predicate of $x\in F_0$ for each column $v$; a density $\frac12$ for one side exists by Proposition 5.2's use of Lemma 3.6 (as printed; proof not read) | the predicate of one side's input, yes; the density, not in print |
+| E2 covering family | $\rho_1,\dots,\rho_t$ | $v^{(1)},\dots,v^{(t)}\in F_1$ (or $u^{(j)}\in F_0$), $t\le\min\{n,\ell\}$ | yes |
+| E3 fixed in advance, or computed and sent | fixed; covers every input of one player | fixed once $H$ is fixed, before the input $x$; covers every $x\in F_0$ (or every $x\in F_1$); which side, decided by the halving | yes |
+| E4 how found | averaging count at density $p$ | a two-sided halving with no distribution; the count $\lceil\log_2(r+1)\rceil$ is the count of Lemma 2.1′ at $p=\frac12$ (Proposition 5.2) | the count, yes; the averaging over one side's density, no |
+| E5 who names the index | the vouching player, $\lceil\log t\rceil$ bits | in print nobody: a balanced $\wedge$ over $t$ terms, adding depth $\lceil\log_2t\rceil$. In a reading through the game of $f$ (Theorem 3.2 of the paper, p. 8, as printed; proof not read), the holder of $x\in F_0$ names $j$ | not in print |
+| E6 terms | $c_0$; $\log\frac1p$; $\log\ln|X|$ | $c_0$: the depth $\max\{d,\lceil\log_2n\rceil\}+1$ of one term; $\log\frac1p+\log\ln|X|$: the added depth $\lceil\log_2t\rceil$ with $t\le\lceil\log_2(r+1)\rceil$, $r$ the number of distinct rows | yes, in the paper's convention |
 
-**BBKW, Theorem 4.**
+**BBKW, Theorem 4.** *Printed words* (p. 6). **Theorem 4**: "For every two functions
+$f_1,f_2\colon\{0,1\}^n\times\{0,1\}^n\to\{0,1\}$,
+$\mathcal D(\mathrm{agree}_{f_1,f_2})\ge\max\{\min\{\mathcal N^1(f_1),\mathcal N^0(f_2)\},
+\min\{\mathcal N^0(f_1),\mathcal N^1(f_2)\}\}-\log(2n)$." **Proposition 2** (no proof in
+this copy): "Either there is a sequence of $2n$ pairs
+$(x^1,y^1),\dots,(x^{2n},y^{2n})\in f_2^{-1}(1)$ s.t., for every $(x,y)\in f_1^{-1}(0)$, it
+holds that $\mathcal P(x,x^i,y,y^i)=0$ for at least one $i$, or there is a sequence of $2n$
+pairs $(x^1,y^1),\dots,(x^{2n},y^{2n})\in f_1^{-1}(0)$ s.t., for every $(x,y)\in
+f_2^{-1}(1)$, it holds that $\mathcal P(x^i,x,y^i,y)=1$ for at least one $i$." From the
+proof of Theorem 4: "Alice can guess an index $i$ such that $\mathcal P(x,x^i,y,y^i)=0$,
+send it to Bob, and Alice and Bob execute $\mathcal P(x,x^i,y,y^i)$, and output 0 iff
+$\mathcal P$ outputs 0."
 
-- *Does it state Lemma 29.1?* No. *Does it imply it?* Not shown: a lower bound on
-  deterministic complexity by one-sided nondeterministic complexity; no route to an upper
-  bound on $\mathrm{CC}$ is evident.
-- *Does Lemma 29.1 imply it?* Not shown. The covered objects of Proposition 2 are
-  **pairs** $(x,y)$; whether index $i$ is good depends on both inputs. The minimax step
-  of the paragraph above, applied to the matrix of $P$ on pairs, gives a density over
-  pairs, not a predicate of one player's input; Lemma 29.1 needs the latter, and
-  Proposition 2.4 shows that goodness by both inputs gives no bound of this form in
-  general. Theorem 4 is also a lower bound, and Lemma 29.1 gives upper bounds.
-- *Same device?* **No** (builder's reading): it lacks (D-a) (goodness of pairs) and the
-  index is guessed, not computed. Shared: a covering family of size about $\log$ of the
-  number of covered objects ($2n$ for at most $2^{2n}$ pairs), found by halving, and an
-  index of $\log(2n)$ bits.
+- *Does it state Lemma 29.1?* No.
+
+*Elements, shared and not shared* (builder's reading).
+
+| Element | Lemma 29.1 and its proof | BBKW, Theorem 4 and Proposition 2 | Shared? |
+| --- | --- | --- | --- |
+| E1 coin, goodness, density | $G(x,\rho)$ a predicate of Alice's $x$, density $\ge p$ | whether index $i$ is good for $(x,y)$ depends on both inputs; no distribution | no |
+| E2 covering family | $\rho_1,\dots,\rho_t$ | $2n$ pairs $(x^i,y^i)$ | yes |
+| E3 fixed in advance, or computed and sent | fixed; covers every input of one player | fixed once $\mathcal P$ is fixed; covers every pair of $f_1^{-1}(0)$, inputs of both players | fixed, yes; one player's inputs, no |
+| E4 how found | averaging count | not in this copy (Proposition 2 without proof); the journal copy's Propositions 4.5, 4.6, a recursive halving, as recorded in the K-11 sheet §4.5 (text layer; not read by me) | not decided |
+| E5 who names the index | the vouching player, a computed index | Alice guesses $i$ and sends it: a nondeterministic protocol | no |
+| E6 terms | $c_0$; $\log\frac1p$; $\log\ln|X|$ | $\log(2n)$ for the index, $2n=\log_2$ of the bound $2^{2n}$ on the number of pairs; no $\log\frac1p$; the theorem is a lower bound | the index term, in shape |
 
 ### 5.4 What of N29 is in print, and what is not found
 
-All decisions in this list are the builder's readings (5.1 to 5.3).
+All entries below are the builder's reading (5.1 to 5.3).
 
-- **Lemma 29.1's covering-and-naming step, in a special case:** the proof of Theorem 1.5
-  of Chukhin, Kulikov, Mihajlin, Smal (arXiv 2611.36230v1, pp. 9 to 10, page images), at
-  $p=\frac12$, once Lemma 3.6 of that paper (minimax) is applied; with Lemma 2.1′ it gives
-  Theorem 1.5 with its constants (5.3). In print the family is found by a two-sided
-  halving; no protocol and no randomness.
-- **Implied by a printed statement, constants hidden:** a form of Lemma 29.1,
-  $\mathrm{CC}(R)\le c_0+\log\frac1p+O(1)+K\log\log|X|$ with an unstated $K$, follows from
-  Lemma 3.7 of the same paper (p. 9, credited to Valiant 1984) by the argument of 5.2,
-  under my reading of its gate set. Valiant 1984 was not opened.
-- **Not the same device, shared parts named:** FKNN pp. 5, 6 (one-sided goodness and the
-  averaging count; the family is computed from the input and sent; 5.1); the proof of
-  Theorem 1.2 of Chukhin and others (5.2); BBKW Theorem 4 (5.3).
+- **The passages set beside N29**, with the elements each shares: the proof of Theorem
+  1.5 of Chukhin, Kulikov, Mihajlin, Smal (arXiv 2611.36230v1, pp. 9, 10) shares E2, E3,
+  the count of E4 and, in the paper's convention, E6; not in print: a density (E1) and a
+  named index (E5) (5.3). FKNN pp. 5, 6 (doi:10.1137/S0097539792235864) share the form
+  of E1, the averaging count of E4 and the naming player of E5; not E3: their family is
+  computed from the input and sent, and $\log\ln|X|$ has no counterpart (5.1). Lemma 3.7
+  and the proof of Theorem 1.2 of Chukhin and others share one-sided predicates (E1, in
+  part) and the shape of the terms of E6 (5.2). BBKW Theorem 4 shares a fixed covering
+  family (E2, E3 in part) and an index term in shape (5.3).
+- **Recorded by the K-11 sheet, not read** (§4.1, by search extract only, as the first
+  audit of K-11 reports it): Davis, Hatami, Pires, Tao, Usmani, ECCC TR21-123, "a
+  zero-error form of Newman's lemma with an additive $\log\log|X\times Y|$". The shape of
+  its additive term is that of $\log\ln|X|$ in Lemma 29.1, over pairs of inputs. Not
+  read by me; set beside N29 as recorded, with no comparison.
 - **The covering step itself.** Lemma 2.1 and Lemma 2.1′ are forms of the classical
-  bound for greedy set cover. The audit recalls Lovász 1975 (Discrete Math. 13, 383 to
-  390, doi:10.1016/0012-365X(75)90058-8) and Stein 1974; from memory, **to be sourced**,
-  not used here.
-- **Not found**, in the K-11 sheet's words: no source found after a search under the
-  search record of the K-11 sheet, §4.1 (Q1 to Q9, R1 to R7, L1, A1 to A12; the names
-  searched include "advice", "private coins of one player", "one-sided randomness",
-  "derandomization by a union bound over one player's inputs"), for the three items that
-  the sheet's §4.3 names: the definition of a protocol with one-sided coins as in N29;
-  the bound $D(R)\le D^1(R)+\log\ln|X|+2$ with its constants; the ceiling of Corollary
-  29.2 for $h^{\diamond k}$. This is a search record, open at the end (the K-11 ruling,
-  item 5). The witness form, the per-level sentence and the reading of N27 were not
-  searched as separate items; for N27 the sheet's §4.2 record applies. I ran no search of
-  my own.
+  bound for greedy set cover. The first audit recalls Lovász 1975 (Discrete Math. 13,
+  383 to 390, doi:10.1016/0012-365X(75)90058-8) and Stein 1974; from memory, **to be
+  sourced**, not used here.
+- **Not found**, in the K-11 sheet's words (§4.3): no source found after a search under
+  the search record of the K-11 sheet, §4.1 (Q1 to Q9, R1 to R7, L1, A1 to A12), and the
+  reading of FKNN §3 and p. 14 and of the statements of its §§4 to 7, of Newman, Ragde,
+  Wigderson pp. 91 to 96, and of Chukhin and others in full; searched also under the
+  names "advice", "private coins of one player", "one-sided randomness",
+  "derandomization by a union bound over one player's inputs" (in Q6, Q7 and in the
+  reading, as §4.3 records); for the three items that §4.3 names: the definition of a
+  protocol with one-sided coins as in N29; the bound $D(R)\le D^1(R)+\log\ln|X|+2$ with
+  its constants; the ceiling of Corollary 29.2 for $h^{\diamond k}$. This is a search
+  record, open at the end (the K-11 ruling, item 5). The witness form, the per-level
+  sentence and the reading of N27 were not searched as separate items; for N27 the
+  sheet's §4.2 record applies. I ran no search of my own.
 
 ## 6. N30 as a theorem (monotone kernels)
 
@@ -993,10 +955,10 @@ witnesses give $\mathrm H^\pm$ is not examined. Not shown.
 with one-sided coins for the game of $h^{\diamond k}$ ($h$ not constant; the monotone game
 for monotone $h$), so it applies here with no further hypothesis.
 
-*Verdict on claim 4.* Corrected: one level confirmed with $c_0$ (Proposition 9.2);
-"paid once" under iteration derived with $c_0^m$, for monotone $h$ and $g_\pi$
-(Proposition 9.3); with $c_0$ under iteration, and for kernels that are not monotone, not
-shown. *Sparse witnesses*: naming $\pi$ at every level costs
+*Verdict on claim 4.* Confirmed in N30's setting, the monotone game with its own cost:
+one level with $c_0$ (Proposition 9.2); "paid once" under iteration with $c_0^m$, for
+monotone $h$ and $g_\pi$ (Proposition 9.3). Open: "paid once" with the general-game cost
+$c_0$, and kernels that are not monotone. *Sparse witnesses*: naming $\pi$ at every level costs
 $\lceil\log|\Pi|\rceil=s$ per level ($D(h^{\diamond k})\le k\,D(h)$ by substituting
 formulas, and claim 2; an upper bound of one protocol, not a lower bound). *Confirmed as a
 statement about that protocol.*
@@ -1019,7 +981,7 @@ $D(h^{\diamond k})$ is. **Open.**
 | N29 reading (N27 is the case $h=T$) | confirmed; numbers checked against K-12 | §4, C3 |
 | N29 reading ($H(t)$; "one-sided coins cannot do this") | confirmed, read as a bound on the saving $D-D^1$ (Cor. 3.2); clarified: it says nothing on how small $D^1$ itself is | §3 |
 | N29 remark (shared coins) | not treated (figures from memory); Prop. 2.4 gives the qualitative point | §2 |
-| N29 "in print: not searched" | passages decided, **each decision the builder's reading**: the proof of Thm 1.5 of Chukhin and others is the covering-and-naming step of Lemma 29.1 at $p=\frac12$ once their Lemma 3.6 (minimax) is applied, and Lemma 2.1′ with Lemma 3.6 gives Thm 1.5 with its constants; their Lemma 3.7 implies Lemma 29.1 with an unstated constant (gate-set reading); FKNN pp. 5, 6: not the same device (family computed from the input and sent), and Lemma 29.1 with FKNN Lemma 1 gives their upper bounds (Prop. 5.1); proof of Thm 1.2 and BBKW Thm 4: not the same device. For the definition, the constants and the ceiling: no source found after a search under the K-11 record (open at the end) | §5 |
+| N29 "in print: not searched" | three passages compared, element by element; **each entry the builder's reading**. None states Lemma 29.1. Proof of Thm 1.5 of Chukhin and others: shares the covering family, fixed and covering one side, and the count; no density and no named index in print. FKNN pp. 5, 6: share one-sided goodness, the averaging count and the naming player; their family is computed from the input and sent; no counterpart of $\log\ln|X|$. Lemma 3.7 and proof of Thm 1.2 of Chukhin and others: one-sided predicates, but usability needs both inputs; the shape of the terms. BBKW Thm 4: a fixed family over pairs; the index guessed. Prop. 5.2 (Lemma 3.6 as printed, with Lemma 2.1′) gives the conclusion of the claim in the proof of Thm 1.5. For the definition, the constants and the ceiling: no source found after a search under the K-11 record (open at the end) | §5 |
 | N30 claim (monotone) | confirmed, with constants | Theorem 6.5 |
 | N30 "one level costs $c_0+\log\frac1p+\log\ln M+2$" | confirmed (constant 1 suffices); $\ln M\le C\ln m$ confirmed | §6 |
 | N30 sketch: Golomb code tail $\Pr[q\ge s]\le e^{-s}$ | confirmed (Rice parameter $2^{\lceil\log(1/p)\rceil}$) | Lemma 6.3 |
@@ -1032,7 +994,7 @@ $D(h^{\diamond k})$ is. **Open.**
 | N30 threshold $t$: lower bound $\log(t(n-t+1))$; $O(\log t)$ in print | not treated | §8 |
 | N34 claim 2 | confirmed; the example corrected (digit colourings) | §9 |
 | N34 claim 3 | made precise: the seed gives no law; a range $s\le m+O(\log m)$ is needed; some laws fail, also with distinct members; for random antichains of $m/2$-sets a version is derived: $s-\log\log(6m)-1<D(h_\Pi)\le s+\lceil\log(m/2)\rceil$ with probability at least $1-2^{-2^{s-1}}$ | §9, Prop. 9.1 |
-| N34 claim 4 | corrected: one level confirmed with $c_0=\max\mathrm{CC}(\mathrm{KW}_{g_\pi})$ (Prop. 9.2); "paid once" derived only with $c_0^m=\max\mathrm{CC}(\mathrm{KW}^m_{g_\pi})\ge c_0$, for monotone $h$ and $g_\pi$ (Prop. 9.3); **gap**: with $c_0$ under iteration, and for kernels not monotone, not shown; "at most about $\log m$ per level saved": Cor. 3.2 | §9 |
+| N34 claim 4 | confirmed in N30's setting (the monotone game, with its own cost): one level with $c_0=\max\mathrm{CC}(\mathrm{KW}_{g_\pi})$ (Prop. 9.2); "paid once" with $c_0^m=\max\mathrm{CC}(\mathrm{KW}^m_{g_\pi})\ge c_0$, for monotone $h$ and $g_\pi$ (Prop. 9.3); **open (a gap)**: "paid once" with the general-game cost $c_0$, and kernels not monotone; "at most about $\log m$ per level saved": Cor. 3.2 | §9 |
 | N34 claim 5 | open (a question) | §9 |
 
 ## 11. Not verified
@@ -1040,14 +1002,14 @@ $D(h^{\diamond k})$ is. **Open.**
 - Section 7: Lemmas 6.3 and 6.4 are applied to certificate trees "word for word"; the
   changes (paths with at most $k$ type-1 terms; labelled trees) are stated, not
   rewritten in full.
-- Section 5: every decision on a printed passage is the builder's reading. Lemma 3.7
-  of Chukhin and others is used as stated in the source, with my reading of its gate set
-  (5.2); its proof and Valiant 1984 were not read. Lemma 3.6 is used as printed; von
-  Neumann's theorem, on which it rests, was not read. Lemma 1 of FKNN is used as
-  printed (Proposition 5.1); its proof (Fredman, Komlós, Szemerédi) was not read. Not read
-  by me: FKNN p. 4 (the function and $C$; taken from the K-11 sheet §4.2) and CKMS printed
-  pp. 11, 12 (taken from the K-11 sheet §4.4). BBKW: the ICALP copy p. 6 only; the
-  journal propositions as recorded in the sheet.
+- Section 5: every answer and every entry of its tables is the builder's reading. The
+  one printed statement used as a premise is Lemma 3.6 of Chukhin and others, in
+  Proposition 5.2, as printed; its proof and von Neumann's theorem, on which it rests,
+  were not read. No statement is drawn from Lemma 3.7 of that paper or from Lemma 1 of
+  FKNN; Proposition 5.1 of the previous version is withdrawn. The check of Lemma 1 of
+  FKNN as printed (5.1) is a check by one auditor and by me, not audited further. Not read
+  by me: CKMS printed pp. 11, 12 (taken from the K-11 sheet §4.4). BBKW: the ICALP copy
+  p. 6 only; the journal propositions as recorded in the sheet.
 - From memory, to be sourced, not used in any proof: the classical greedy set-cover
   bound beside Lemma 2.1 (Lovász 1975, Stein 1974, as the audit recalls them);
   separations of monotone from general depth (beside the gap of claim 4); splitters of
