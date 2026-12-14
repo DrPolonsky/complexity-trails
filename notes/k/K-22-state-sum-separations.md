@@ -1,16 +1,20 @@
 # K-22. Statement sheet: the state-sum separations (repository `openai/math`)
 
-Scout run 299 of 13 Dec 2026. Status claimed: sourced, at the read depth given per
-item (first preprint: full text, TeX and PDF; companion: pp. 1 to 9; Lean: text of
-the named files and a name search of `lean/OAI/Hierarchy/`). Not audited. Everything
-marked "scout's remark" is my own reading and is unaudited. Hand-in:
-`ledger/2026-12-13-K-22-scout-1.md`.
+Scout run 299 of 13 Dec 2026; revised by scout run 317 of 14 Dec 2026 after the first
+audit (`ledger/2026-12-13-K-22-auditor-1.md`, fail). Status claimed: sourced, at the
+read depth given per item (first preprint: full text, TeX and PDF; companion: pp. 1 to
+9; Lean: text of the named files and a text search of `lean/OAI/Hierarchy/` with the
+terms and counts of section 5.3). Not audited after the revision. Everything marked
+"scout's remark" or "scout's reading" is a reading of a scout and is unaudited.
+Hand-ins: `ledger/2026-12-13-K-22-scout-1.md`, `ledger/2026-12-14-K-22-scout-2.md`.
 
 **Kind of source.** Both papers of this sheet are preprints in a public repository of
 the organization OpenAI. They are not refereed. The repository's own README calls its
 manuscripts "a form of raw research data, rather than polished academic papers", and
-says they were "produced by an unnamed internal OpenAI model" (root `README.md` at
-commit `0a7d702ba7`). Every statement below is "the source states" or "the source
+says they were "produced by an unnamed internal OpenAI model" (root `README.md`,
+`github:openai/math@0a7d702ba75db81ba09de7600adeefcd637588c1`). Citations of the two
+papers and of the Lean files use that tag with the path of the file (section 2): no DOI
+and no arXiv identifier was found. Every statement below is "the source states" or "the source
 claims". Nothing of it is checked here. No proof was checked.
 
 ## 1. Identification and versions
@@ -56,8 +60,12 @@ claims". Nothing of it is checked here. No proof was checked.
 
 ### 1.2 Files read and saved
 
+Source tag of every path below: `github:openai/math@0a7d702ba75db81ba09de7600adeefcd637588c1`.
 Saved under `sources/pdf/openai-math-0a7d702ba7/`, keeping the paths of the repository.
-Fetched anonymously over https at the full hash: raw files from
+In all 9870 distinct files: 51 outside `lean/OAI/Hierarchy/` and 9819 inside it
+(`Strict.lean`, inside it, was also fetched as a raw file, so the raw list below counts
+52); the 9871st file of the folder is the manifest (counts of the manifest rechecked in
+the second run). Fetched anonymously over https at the full hash: raw files from
 `https://raw.githubusercontent.com/openai/math/0a7d702ba75db81ba09de7600adeefcd637588c1/<path>`
 (52 files: the two preprint folders complete, `README.md`, `history.md`,
 `CONTENTS.md`, `lean/README.md`, `lean/lean-toolchain`, `lean/docs/379.md`,
@@ -73,7 +81,7 @@ against their blobs). Nothing was built or run.
 | Path in the repository | Role | sha256 | Read |
 | --- | --- | --- | --- |
 | `preprints/Paths-trees-and-grids-separate-Valiants-hierarchy-November-24-2026/paper.pdf` | first preprint, 21 pages; PDF metadata: CreationDate 2026-11-24 21:28:46Z, pdfTeX-1.40.25 | `5fb87fe08aba63af8258ae71d8105b6a26c94dd8fec1fe57a45e68e6303edb99` | full text, every page; statement pages also as page images |
-| same folder, `build/*.tex` (14 files: `main`, `style`, `locators`, `intro`, `models`, `cuts`, `move`, `grid`, `tree`, `path`, `clusters`, `coda`, `witness-cuts`) and `references.bib` | its TeX | see manifest | all read in full |
+| same folder, `build/*.tex` (13 files: `main`, `style`, `locators`, `intro`, `models`, `cuts`, `move`, `grid`, `tree`, `path`, `clusters`, `coda`, `witness-cuts`) and `references.bib` | its TeX | see manifest | all read in full |
 | same folder, `README.md` | folder README | see manifest | full |
 | `preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/paper.pdf` | companion, 86 pages; CreationDate 2026-11-24 21:31:06Z | `7800f8d812fefb03a080baf10662fa905cb932aaa3da94c8897eb8477fc385e5` | pp. 1 to 9 only (abstract, Section 1, Section 2 to Lemma 2.2) |
 | same folder, `build/*.tex` (24 files) and `references.bib` | its TeX | see manifest | `main.tex`, `intro.tex` in full; `prices.tex` lines 1 to 175 |
@@ -119,7 +127,8 @@ of text and images above, not a byte-level check.
 - Commit authors of `92b516ef8e` and `e07100d36b`: the account name "Dan Roberts";
   merges by the accounts "James R Lee" and "dr-openai" (GitHub metadata; scout's
   remark: these are committers, not authors named by the papers).
-- The repository names no human author of either paper.
+- No human author of either paper is named in the files read (root README, both folder
+  READMEs with their BibTeX, both title pages).
 
 ## 2. Registry search for identifiers
 
@@ -147,13 +156,27 @@ under:
   cite each paper as "OpenAI Math Release preprint" with a key
   `OAI:<folder name>` and a link to `blob/main/.../paper.pdf`.
 
-So the papers are cited here as: OpenAI, "Paths, trees and grids separate Valiant's
-hierarchy", November 24, 2026 edition, `github.com/openai/math`, commit
-`0a7d702ba75db81ba09de7600adeefcd637588c1` (files unchanged since
-`92b516ef8e2abf66c3db7aa31438d3010bc7956f`, 2026-11-25), path
-`preprints/Paths-trees-and-grids-separate-Valiants-hierarchy-November-24-2026/paper.pdf`;
-and OpenAI, "Euclidean geometry in the asymptotic spectrum of tensors", same commit,
-path `preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/paper.pdf`.
+Because no DOI and no arXiv identifier was found after the searches above, the papers
+and files are cited by the `github` tag of rule 5 of `CLAUDE.md` (in force since
+13 Dec 2026), with the path of the file:
+
+- First preprint: OpenAI, "Paths, trees and grids separate Valiant's hierarchy",
+  November 24, 2026 edition;
+  `github:openai/math@0a7d702ba75db81ba09de7600adeefcd637588c1`, path
+  `preprints/Paths-trees-and-grids-separate-Valiants-hierarchy-November-24-2026/paper.pdf`
+  (TeX: same folder, `build/`).
+- Companion: OpenAI, "Euclidean geometry in the asymptotic spectrum of tensors",
+  November 24, 2026 edition;
+  `github:openai/math@0a7d702ba75db81ba09de7600adeefcd637588c1`, path
+  `preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/paper.pdf`.
+- Lean files: `github:openai/math@0a7d702ba75db81ba09de7600adeefcd637588c1`, paths
+  `lean/ComparatorChallenges/ArithmeticHierarchy.lean` (and `.json`),
+  `lean/OAI/Hierarchy/<file>`, `lean/docs/379.md`, `lean/lean-toolchain`.
+
+The files at that commit are unchanged since
+`92b516ef8e2abf66c3db7aa31438d3010bc7956f` of 2026-11-25 (section 1.1). Below, "the tag"
+means `github:openai/math@0a7d702ba75db81ba09de7600adeefcd637588c1`, written out in full
+at the head of each section that uses it.
 
 ### 2.1 Rerun of the arXiv queries
 
@@ -166,8 +189,9 @@ not relevant here); `abs:"Valiant's hierarchy" AND abs:"state sum"` (0);
 
 ## 3. The statements of the first preprint
 
-Version read: `paper.pdf` and TeX at `0a7d702ba7` (= the files of 25 Nov 2026), in
-full. Unrefereed preprint, by its repository "raw research data". "Proof" below means
+Version read: `github:openai/math@0a7d702ba75db81ba09de7600adeefcd637588c1`, path
+`preprints/Paths-trees-and-grids-separate-Valiants-hierarchy-November-24-2026/paper.pdf`,
+and its TeX in `build/` (= the files of 25 Nov 2026), in full. Unrefereed preprint, by its repository "raw research data". "Proof" below means
 the paper prints an argument; I did not check any. Page numbers are those printed in
 `paper.pdf`.
 
@@ -183,9 +207,16 @@ have base two. $\mathsf{VNP}_F$: $f_n(X)=\sum_{b\in\{0,1\}^{p(n)}}g_n(b,X)$ with
 polynomially bounded and $(g_n)\in\mathsf{VP}_F$ (p. 5). Section 1 (p. 1): "In all
 four classes the number of variables and the output degree are polynomially bounded
 in the family index"; $\mathsf{VF}_F$, $\mathsf{VBP}_F$ are "the polynomial-size
-formula and branching-program classes". The paper gives no further definition of the
-four classes: reductions, uniformity and whether the classes are taken up to
-projections are not stated in the source.
+formula and branching-program classes". On its input conventions the source says (p. 4,
+seen on the page image): "These input conventions preserve the polynomial-size classes
+for families of polynomially bounded arity." For the non-strict inclusions it argues
+(pp. 4 to 5): "Series and parallel composition turn a formula into a branching program
+of linear size"; "A circuit can evaluate a branching program in topological order,
+summing at each vertex the value at each predecessor times the connecting edge label";
+with the form of $\mathsf{VNP}_F$ above, "Taking $p(n)=0$ gives the last inclusion in
+Theorem 1.1". Beyond these sentences the paper gives no definition of the four classes:
+reductions, uniformity and whether the classes are taken up to projections are not
+stated in the source.
 *Degree-component border size* (p. 5): for a homogeneous target of degree $D$ and
 $K=\overline F$, size at most $s$ if its coefficient vector lies in the Zariski closure,
 over $K$, of the degree-$D$ components of outputs of computations of size at most $s$
@@ -208,7 +239,7 @@ a finite loopless multigraph $G=(V,E)$, $Z_{G,q}(X)=\sum_{a\in[q]^E}\prod_{v\in 
 | S7 | Theorem 5.1 (Branching-program lower bound for binary trees); `thm:b`, `tree.tex` | 10 | $B_{q,h}=Z_{T_h,q}$, $T_h$ the complete binary tree with $h$ levels, $d=2^h-1$. Over every field, for all sufficiently large $q$ and $h$ such that $2^h-1\le(\log q)^{1/3}$, the degree-component border ABP size of $B_{q,h}$ is at least $q^{\Omega(\sqrt h)}$. | Proof (p. 11), via S4, S8 and the edge-isoperimetric bound of Bharadwaj and Chandran [1, Thm 1 and Cor 1], with a counting argument printed |
 | S7a | (unnumbered) upper bound, transfer, determinant | 10, 11 | A circuit of size $O(dq^3)$ computes $B_{q,h}$; $(B_{n,\lfloor\log(2n)\rfloor})_n\in\mathsf{VP}_F$ (p. 10). With $q=n$, $h_0=\lfloor(\log\log n)/3\rfloor$ and S2: $s\ge n^{\Omega(\sqrt{\log\log n})}$ for the taller tree (p. 11). The same bound for the order of a matrix of affine forms representing this family by its determinant, in the border sense (p. 11). | Short arguments |
 | S8 | Lemma 5.2 (Prefixes of prescribed size); `lem:prefix`, `tree.tex` | 10 | Fix $1\le k<d$. If an ABP of size at most $s$ computes $f$ on $d$ variable slots $V$, then $A(f)=\sum_{U\subset V,\ \lvert U\rvert=k}T_U$ with $\operatorname{rank}_{U\mid V\setminus U}T_U\le s$ (rank of the matrix grouping the slots of the two sides). | Proof (pp. 10 to 11) |
-| S9 | Theorem 6.1 (Short trees); `thm:full-flat-graph`, `path.tex` | 12 | Let $G$ be any tree on $d$ vertices, $w=\log q$. For $2\le d\le w^{1/3}$ and all sufficiently large $q$, the degree-component border formula size of $Z_{G,q}$ is at least $q^{c\log d}$ over every field. Moreover, if $Z_{G,q}$ lies in the Zariski closure of the degree-$d$ components of outputs of depth-$h$ binary arithmetic circuits over the algebraic closure, then $h\ge c'w\log d$. $c,c'>0$ absolute. | Proof (pp. 14 to 15), via S3, S6 of section 6 (= S10, S11), and balancing of formulas [Brent] with a division-free variant printed |
+| S9 | Theorem 6.1 (Short trees); `thm:full-flat-graph`, `path.tex` | 12 | Let $G$ be any tree on $d$ vertices, $w=\log q$. For $2\le d\le w^{1/3}$ and all sufficiently large $q$, the degree-component border formula size of $Z_{G,q}$ is at least $q^{c\log d}$ over every field. Moreover, if $Z_{G,q}$ lies in the Zariski closure of the degree-$d$ components of outputs of depth-$h$ binary arithmetic circuits over the algebraic closure, then $h\ge c'w\log d$. $c,c'>0$ absolute. | Proof (pp. 14 to 15, `path.tex` lines 184 to 246), via S10, S11 (Lemmas 6.2, 6.3), eqs (3.1), (3.2), (3.4), and balancing of formulas [Brent] with a division-free variant printed |
 | S9a | (unnumbered) range, path, determinant | 15 to 16 | "The estimate extends to $2\le d\le(\log q)^B$ for any fixed $B>1/3$, with lower bound $q^{\Omega_B(\log d)}$ on every tree in this range." With $q=n$ and projection to the first $\lfloor(\log n)^{1/3}\rfloor$ vertices: path, border formula size $n^{\Omega(\log\log n)}$. Determinant of order $n$: $q=\lfloor\sqrt n\rfloor$, $d=\lfloor(\log q)^{1/3}\rfloor$; the path polynomial is a signed minor of $I-A$ of order $(d-1)q+1\le n$; same lower bound. Upper bound: bisection gives formulas of size $q^{O(\log d)}$ (p. 12). | Sketch-length arguments |
 | S10 | Lemma 6.2 (Coefficient extraction at the product gates); `lem:formula-splits`, `path.tex` | 12 | For a binary formula of depth $h$ with output $f$, $A(f)$ is an ordinary sum of at most $4^dd!(h+1)^{d-1}$ tensors. Each summand is a local linear image, one map at each slot, of $\bigotimes_{s\text{ internal}}\Delta_{B_s}(2^{\ell_s})$ for some ordered full binary tree on the slots and nonnegative integers $\ell_s$ with $\sum_{s:\,v\in B_s}\ell_s\le h$ at every leaf $v$. Here $\Delta_B(2^\ell)$ supplies one $\ell$-bit label to every slot of $B$ ($\ell=0$: all local units), and $B_s$ is the set of leaves below $s$. | Proof (pp. 12 to 13) |
 | S11 | Lemma 6.3 (Placement of the leaves); `lem:formula-placement`, `path.tex` | 13 | For any ordered full binary tree $\tau$ on the $d$ slots of a connected graph $G$ with $d\ge2$, there are vectors $z_v$ in the terminal space with $\lVert z_v\rVert \le1$ such that $\sum_v\langle a_v,z_v\rangle\ge c_0\log d$ and $\delta(\{z_v:v\in B_s\})\le C_0\lvert B_s\rvert/d$ for every node $s$; $\delta$ as in S3; $c_0,C_0>0$ absolute. | Proof (pp. 13 to 14) |
@@ -242,7 +273,9 @@ constants and have unbounded depth and nonmultilinear intermediate gates" (p. 4)
 ## 4. The price theorem in the companion
 
 Companion: OpenAI, "Euclidean geometry in the asymptotic spectrum of tensors",
-November 24, 2026 edition, same repository and commit; unrefereed; 86 pages. Read:
+November 24, 2026 edition; `github:openai/math@0a7d702ba75db81ba09de7600adeefcd637588c1`,
+path `preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/paper.pdf`
+(TeX in `build/`); unrefereed; 86 pages. Read:
 pp. 1 to 9 (abstract, Section 1, Section 2 to the start of Section 2.4), as text and
 page images. Its proofs (Parts I to III) were not opened.
 
@@ -293,13 +326,16 @@ companion (listed, not judged).**
    remark of Lemma 2.1 that geometric closure takes tensors and spectral point over an
    algebraically closed field.
 3. Item (1) of the quotation (tensor products add; a local map per site does not
-   increase): in the companion this is part of the definition of a spectral point
-   (Section 2, p. 7) carried to $H$ by Theorem 1.1 (2), which is stated for sets $S$ of
-   positive diameter; Theorem 1.1 itself does not list it.
+   increase): Theorem 1.1 of the companion does not list it. The companion states it on
+   p. 7 for a spectral point: "Tensor products then add prices, and local maps can only
+   decrease them". Scout's reading, not said by the companion in these words: it reaches
+   the prices $H(T;x)$ of Theorem 1.1 through item (2) of that theorem, which is stated
+   for sets $S$ of positive diameter.
 4. Item (2): quotation, $\delta(S)\log q$ with $\delta$ the normalized Gaussian mean
    width, $S$ finite nonempty; companion Theorem 1.1 (1), $W(S)\log_2q$, $q\ge1$, same
-   formula for $W$, $g$ Gaussian in the span of $S$. The companion's Section 2 uses
-   $\delta(S)$ for $H(\Delta_S(2))$, which equals $W(S)$ by Theorem 1.1 (1).
+   formula for $W$, $g$ Gaussian in the span of $S$. The companion's Section 2 writes
+   $\delta(S)=H(\Delta_S(2))$ (p. 7). Scout's reading, not said by the companion in these
+   words: with $q=2$, Theorem 1.1 (1) gives $\delta(S)=W(S)$.
 5. Item (3): quotation, "tensors in the same format placed at the same sites $S$",
    bound $\max_iH(T_i)+\delta(S)\log L$; companion (2.3), "the same output spaces on a
    finite set $S$ of positive diameter", auxiliary sites may differ, with the sharper
@@ -312,10 +348,15 @@ companion (listed, not judged).**
    fixed format and placement; companion Lemma 2.1, the bound holds "at every nonzero
    point" of the Zariski closure of a set of nonzero tensors with the bound. (With
    $H(0)=-\infty$ the zero tensor lies in every sublevel; scout's remark.)
-7. Preamble: "Adjoining an unused site leaves the price unchanged" corresponds to
-   Theorem 1.1 (2), last sentence, and to "Inserting trivial slots leaves prices
-   unchanged" (p. 8). "The price is real for $T\ne0$, and $H(0)=-\infty$" corresponds
-   to p. 8.
+7. Preamble: "Adjoining an unused site leaves the price unchanged". The companion has
+   Theorem 1.1 (2), last sentence (a one-dimensional factor adjoined at each unused
+   site), and "Inserting trivial slots leaves prices unchanged" (p. 8); that these say
+   the same is the scout's reading. "The price is real for $T\ne0$, and $H(0)=-\infty$":
+   the companion states "We set $H(0)=-\infty$" (p. 8) and calls $H(T)=\log_2F(T)$ "the
+   price of a nonzero tensor" (p. 7). A sentence that the price of a nonzero tensor is
+   real was not found on pp. 7 to 9 (text layer). Scout's reading: it follows from p. 7,
+   where a spectral point takes nonnegative real values and "A nonzero tensor $T$ of rank
+   $R(T)$ satisfies $1\le T\le R(T)$" (text layer; symbols not checked on an image).
 8. Not quoted by the first preprint: Theorem 1.1 (3) (dependence on distances only;
    positive homogeneity in the placement).
 9. Citation form: the first preprint cites "[23, Theorem 1.1, Section 2 and
@@ -325,11 +366,14 @@ companion (listed, not judged).**
 ## 5. The Lean side
 
 Everything here is read as text. Nothing was built, run or checked. "Exists as text"
-is the strongest claim made. Toolchain file: `leanprover/lean4:v4.34.1`.
+is the strongest claim made. Files: `github:openai/math@0a7d702ba75db81ba09de7600adeefcd637588c1`,
+paths under `lean/`. Toolchain file (path `lean/lean-toolchain`): `leanprover/lean4:v4.34.1`.
 
 ### 5.1 The four classes in `lean/ComparatorChallenges/ArithmeticHierarchy.lean`
 
-The file has 216 lines and imports `Mathlib` only. It ends with (lines 209 to 212)
+File: `github:openai/math@0a7d702ba75db81ba09de7600adeefcd637588c1`, path
+`lean/ComparatorChallenges/ArithmeticHierarchy.lean`. It has 216 lines and imports
+`Mathlib` only. It ends with (lines 209 to 212)
 
 ```
 theorem strict_inclusions (F : Type*) [Field F] :
@@ -337,51 +381,90 @@ theorem strict_inclusions (F : Type*) [Field F] :
   sorry
 ```
 
-in namespace `OAI.Hierarchy.Valiant`. The solution module `lean/OAI/Hierarchy/Strict.lean`
-states the same theorem (its lines 9 to 12) and proves it, as text, by
+in namespace `OAI.Hierarchy.Valiant`. The solution module
+(`github:openai/math@0a7d702ba75db81ba09de7600adeefcd637588c1`, path `lean/OAI/Hierarchy/Strict.lean`)
+states the same theorem (its lines 9 to 12). Its text closes the statement with the terms
 `separations_of_prime_flats prime_flats F` for the first two inclusions and
-`vp_ssubset_vnp F` for the third.
+`vp_ssubset_vnp F` for the third. Nothing was built: whether this text compiles, and
+what it proves, is not checked here.
 
 **Standard definitions used for the comparison.** Meena Mahajan, "Algebraic
 Complexity Classes", arXiv:1307.3863v2 (resolved at the arXiv API: title, author,
 2013 match; v1 of 15 Jul 2013, v2 of 9 Dec 2013, comment "Corrected some typos, added
-some references"). Read: Section 2, pp. 2 to 5 (VF, VP, VNP) and p. 11 (ABPs, VBP),
-as page images. Saved as `sources/pdf/Mahajan-2013-algebraic-complexity-classes-arXiv1307.3863v2.pdf`.
+some references"). Read: Section 2, pp. 2 to 5 (VF, VP, VNP), p. 6 (projections) and
+p. 11 (ABPs, VBP). Second run: pp. 2, 3, 5, 11 again on page images, with the standing
+conditions that the survey states once (p. 2: number of variables; p. 3: degree) and
+uses throughout; pp. 1 to 12 in the text layer. Saved as `sources/pdf/Mahajan-2013-algebraic-complexity-classes-arXiv1307.3863v2.pdf`.
 It is a survey chapter; I take its definitions as "standard" for this sheet only.
 
-| Term | Lean challenge file (line) | Mahajan (page) | First preprint (page) |
+| Term | Lean challenge file (line) | Mahajan (page) | First preprint, unrefereed (page) |
 | --- | --- | --- | --- |
 | Field | any `F` with `[Field F]` (210) | "Let $\mathbb F$ be any field" (2) | "Over every field $F$" (2) |
 | Family | `PolynomialFamily F`: a type of variables `varsAt n` (finite) and a polynomial `polynomials n : MvPolynomial (varsAt n) F` for every `n : ℕ`, from $n=0$ (181 to 184) | $(f_n)_{n\ge1}$, $f_n\in\mathbb F[x_1,\dots,x_{s(n)}]$ (2) | "families"; index $n$; no formal definition |
 | Polynomially bounded | `PolynomiallyBounded f := ∃ A d N, ∀ n ≥ N, f n ≤ A * n ^ d`, a bound from some $N$ on (22, 49 to 50) | "$\exists c,\forall n,\ s(n)\le c+n^c$" (2) | not stated in the source |
-| Number of variables | bounded in all four classes (`PFamily`, 30 to 32, 61 to 63) | bounded (2) | bounded in all four classes (1) |
-| Degree | total degree bounded in all four classes (`PFamily`) | bounded for VP (3); for VF not imposed, "a formula of size $t$ cannot compute a polynomial of degree more than $t+1$" (3) | output degree bounded in all four classes (1) |
+| Number of variables | bounded in all four classes (`PFamily`, 30 to 32, 61 to 63) | a standing condition, set before the first class is defined: "we will henceforth demand that $s$ is a polynomially bounded function" (2) | bounded in all four classes (1) |
+| Degree | total degree bounded in all four classes (`PFamily`, 30 to 32, 61 to 63; used in `IsVP`, `IsVNP`, `IsVF`, `IsVBP`, 36, 40, 165, 170) | a standing condition: "Henceforth, to qualify for the label tractable, a family $(f_n)$ must have polynomially bounded degree" (3). Stated after the definition of VF (2) and before those of VP (3 to 4), VNP (5) and VBP (11). Repeated in the definition of VP (3: "the sequence degree$(f_n)$ is polynomially bounded"), in that of VNP (5: "$s(n)$ and $d(n)$ are polynomially-bounded, as always"), and for VQF, VQP (4 to 5: "the requirement that the degree and number of variables are polynomially bounded"). For VF: "a formula of size $t$ cannot compute a polynomial of degree more than $t+1$" (3). The definition of VBP (11) repeats no condition | output degree bounded in all four classes (1) |
 | Equality | `(f n).polynomial = p n` in `MvPolynomial`, for every $n$ (166, 171; `Computes` 13 to 19) | "computes $f_n$" (2, 4) | "All polynomials are formal and commutative" (4) |
-| Formula: leaves | `Expression.constant` or `Expression.input` (a scalar or a variable) (69 to 74) | "labeled from the set $\mathbb F\cup X$" (2) | "an arbitrary affine form in the input variables at each leaf, free of charge" (4) |
+| Formula: leaves | `Expression.constant` or `Expression.input` (a scalar or a variable) (69 to 74) | "labeled from the set $\mathbb F\cup X$" (2) | "an arbitrary affine form in the input variables at each leaf, free of charge"; "These input conventions preserve the polynomial-size classes for families of polynomially bounded arity" (4) |
 | Formula: gates | `add`, `sub`, `mul`, binary (72 to 74) | $+$ or $\times$, binary (2) | binary addition, subtraction, multiplication (4) |
 | Formula: size | `cost`: number of `add`, `sub`, `mul` nodes; leaves cost 0 (80 to 85); VF asks `cost` polynomially bounded (166) | "the number of non-leaf nodes" (2) | counts operation gates (4) |
 | ABP: graph | rows in topological order; row 0 is the source with value 1; each later row lists edges from earlier rows; a designated sink; "A row with no incoming edges has value zero" (131 to 159) | DAG, designated source $s$ and sink $t$; value at $v$ = sum over $s$ to $v$ paths of products of labels (11) | DAG, sum over source to sink paths of products of edge labels (4) |
 | ABP: labels | `Affine`: a constant plus $\sum_i c_iX_i$ (119 to 127) | "labeled from $\mathbb F\cup X$"; "In some parts of the literature, edge labels are allowed to be linear forms in $X$" (11) | affine edge labels (4) |
 | ABP: size | `vertices + edgeCount` (156) | not stated on p. 11 ("polynomial-size ABPs") | vertices and edges (4) |
-| Circuit | `Computes s p`: `s` gates, each `a + b`, `a - b` or `a * b` of values available before it; variables and scalars free; the output is any available value (11 to 19) | DAG, sources labeled from $\mathbb F\cup X$, gates of indegree 2 labeled $+$ or $\times$; size = number of non-source nodes (3) | binary $+,-,\times$; size counts operation gates; affine inputs free (4) |
+| Circuit | `Computes s p`: `s` gates, each `a + b`, `a - b` or `a * b` of values available before it; variables and scalars free; the output is any available value (11 to 19) | DAG, sources labeled from $\mathbb F\cup X$, gates of indegree 2 labeled $+$ or $\times$; size = number of non-source nodes (3) | binary $+,-,\times$; size counts operation gates (4); affine inputs free ("The circuit lower bound allows arbitrary constants, affine inputs", 2; "the $O(s+1)$ affine inputs used by the original circuit", 9) |
 | VP | `PFamily p ∧ ∃ s` polynomially bounded with `Computes (s n) (p n)` for all $n$ (35 to 36) | degree polynomially bounded and circuits of size at most $t(n)$, $t$ polynomially bounded (3 to 4) | polynomial-size circuits (1, 4) |
 | VNP | `PFamily p`, finite witness types `W n` of polynomially bounded size, `g` in `IsVP` on variables `σ n ⊕ W n`, and `p n = ∑ y : W n → Bool` of `g n` with each witness variable replaced by the constant $1$ or $0$ (39 to 43) | $f_n(\bar x)=\sum_{y\in\{0,1\}^{m(n)}}g_n(\bar x,\bar y)$, $m$ polynomially bounded, $(g_n)\in$ VP; Valiant's first form used VF, his later form VP (5) | $f_n=\sum_{b\in\{0,1\}^{p(n)}}g_n(b,X)$, $p$ polynomially bounded, $(g_n)\in\mathsf{VP}_F$ (5) |
 | Reductions | none in the class definitions | p-projections defined apart from the classes (6) | projections used in proofs, not in the class definitions |
-| Exact or border | exact | exact | classes exact; lower bounds in degree-component border |
-| Strict inclusion | `⊂` on `Set (PolynomialFamily F)` | (not defined there) | $\subsetneq$ |
-| Duplicates in the file | `PolynomiallyBounded`, `Family`, `PFamily` are defined twice, in `Computability.VPVNP.Valiant.Project` (used by `IsVP`, `IsVNP`) and in `Computability.VPVNP` (used by `IsVF`, `IsVBP`), with the same text | | |
+| Exact or border | exact (`=` in `MvPolynomial`) | "computes $f_n$" (2 to 5, 11); no border notion in the definitions on the pages read (scout's reading) | classes exact; lower bounds in degree-component border (2, 5) |
+| Strict inclusion | `⊂` on `Set (PolynomialFamily F)` | not defined on the pages read | $\subsetneq$ (2) |
+| Duplicates in the file | `PolynomiallyBounded`, `Family`, `PFamily` are defined twice, in `Computability.VPVNP.Valiant.Project` (lines 21 to 32; used by `IsVP`, `IsVNP`) and in `Computability.VPVNP` (lines 49 to 63; used by `IsVF`, `IsVBP`). The bodies agree. The binders and docstrings differ: `Family` takes `[Field F]` in the first (25) and `[CommSemiring F]` in the second (56); the docstrings of the three names differ between the copies (21, 24, 29 against none, 54 to 55, 59 to 60) | | |
 
-Differences, as facts (no judgement): formula leaves are scalars or variables in Lean and
-in Mahajan, affine forms in the preprint; the Lean bound "polynomially bounded" holds
-from some index on, Mahajan's for all $n$; Lean imposes the degree bound in all four
-classes, Mahajan explicitly for VP (VNP via VP); Mahajan's ABP labels are scalars or
-variables (with the remark on linear forms), Lean's and the preprint's are affine;
-Mahajan gives no ABP size measure on p. 11; Lean families start at $n=0$, Mahajan's at
-$n=1$; subtraction gates are in Lean and the preprint, not in Mahajan's formula or
-circuit definition. Scout's remark: `⊂` in Mathlib means "subset and not equal"; I did
-not open Mathlib.
+Differences in the wording of the definitions, each seen on both sides (lines of the Lean
+file as text; pages of the survey on page images; pages of the first preprint,
+unrefereed: pp. 1, 4 on page images in the second run; pp. 2, 5, 9 in the text layer
+and the TeX). Listed, not judged; whether a difference changes a class is not
+determined here.
+
+1. Formula leaves: scalars or variables in Lean (69 to 74) and in Mahajan (2); affine
+   forms in the preprint (4).
+2. Circuit inputs: variables and scalars free in Lean (`Computes`, 11 to 19) and in
+   Mahajan (sources "labeled from the set $\mathbb F\cup X$", 3); affine forms free in the
+   preprint ("We allow an arbitrary affine form in the input variables at each leaf, free
+   of charge", 4, for formulas; p. 2: "The circuit lower bound allows arbitrary constants,
+   affine inputs"; p. 9: "each of the $O(s+1)$ affine inputs used by the original
+   circuit").
+3. ABP edge labels: scalars or variables in Mahajan (11, with the remark that "In some
+   parts of the literature, edge labels are allowed to be linear forms in $X$"); affine
+   in Lean (119 to 127) and in the preprint (4).
+4. "Polynomially bounded": in Lean a bound $A\,n^d$ for all $n\ge N$ (22, 49 to 50); in
+   Mahajan $s(n)\le c+n^c$ for all $n$ (2).
+5. Index set: Lean families are indexed by all `n : ℕ`, from $0$ (181 to 184); Mahajan's by
+   $n\ge1$ (2).
+6. Subtraction gates: in Lean (72 to 74; 19) and in the preprint (4); not in Mahajan's
+   formula (2) or circuit (3) definitions, which have $+$ and $\times$.
+
+Not listed as differences:
+- The degree bound. Lean writes it into each of the four class definitions; the survey
+  states it once as a standing condition (p. 3) and repeats it for VP and VNP (pp. 3, 5).
+  Its definition of VF (p. 2) precedes that condition and states none; on p. 3 it asks
+  "Why didn't we face this problem when considering VF? Simply because a formula of size
+  $t$ cannot compute a polynomial of degree more than $t+1$." Scout's reading: the
+  standing condition of p. 3 ("Henceforth") covers VBP (p. 11) as well; the survey does
+  not repeat it there.
+- The number of variables: a standing condition in the survey (p. 2), before VF; in Lean
+  in each class.
+- The ABP size measure: Lean counts vertices plus edges (156), the preprint vertices and
+  edges (4); on p. 11 the survey says only "polynomial-size ABPs". No size measure of an
+  ABP was found on the pages of the survey read (pp. 2 to 6, 11, 12), so the survey's side
+  is not determined.
+
+Scout's remark: `⊂` in Mathlib means "subset and not equal"; I did not open Mathlib.
 
 ### 5.2 What the `.json` and `lean/docs/379.md` say
+
+Files: `github:openai/math@0a7d702ba75db81ba09de7600adeefcd637588c1`, paths
+`lean/ComparatorChallenges/ArithmeticHierarchy.json` and `lean/docs/379.md`. Both are
+the repository's own descriptions (unrefereed), quoted, not checked.
 
 - `ArithmeticHierarchy.json`: `"challenge_module": "ComparatorChallenges.ArithmeticHierarchy"`,
   `"solution_module": "OAI.Hierarchy.Strict"`, `"theorem_names":
@@ -402,9 +485,13 @@ not open Mathlib.
   shared among a nonempty finite set of sites costs the normalized mean width of their
   convex hull"; "The paper's extension to infinite-dimensional real Hilbert spaces
   remains unformalized."
-- Not said there: anything about the binary-tree bound $n^{\Omega(\sqrt{\log\log n})}$,
-  the path bound $n^{\Omega(\log\log n)}$, the determinant, the depth bound, or the
-  classification (Theorem 7.1).
+- Not found in the section "Valiant's arithmetic hierarchy" (lines 19 to 32 of the
+  94-line file): the binary-tree bound $n^{\Omega(\sqrt{\log\log n})}$, the path bound
+  $n^{\Omega(\log\log n)}$, the determinant, the depth bound, the classification
+  (Theorem 7.1). Search of the whole file (second run): `\log\log` 2 lines (37, 75),
+  `sqrt` 3 lines (43, 47, 53), all in other sections; `determinant`, `depth`,
+  `classif`, `7.1` 0; `binary tree` 1 line and `path` 2 lines (29, the sentence quoted
+  above, and 39, another section).
 - Doc comments in the Lean files name other titles: `Conditional.lean` says the graph
   assumption is "the degree-component border classification in Theorem 6.1 of
   *Low-degree VNP lower bounds*" and the flat hypothesis "the main geometric theorem of
@@ -417,29 +504,50 @@ not open Mathlib.
 
 ### 5.3 Lean counterparts of the items of N41
 
-Text search in `lean/OAI/Hierarchy/` (9819 files, 1,021,691 lines) by file name and by
-the names and docstrings of declarations. No `sorry` in the directory; no `axiom`
-declaration (one match of the word, inside a docstring of `FlatPrices.lean`). The
-type `SpectralPlacementPrices` is not defined in the directory (defined elsewhere; not
-opened). "Qualitative" below means: the Lean statement excludes size $n^k$ for each
-fixed $k$, or polynomial size, without the paper's exponent.
+Files: `github:openai/math@0a7d702ba75db81ba09de7600adeefcd637588c1`, path
+`lean/OAI/Hierarchy/<file name>`; every file named in this section lies directly in that
+folder. The items of N41 are statements of the first preprint (unrefereed).
+
+**Search record (second run, 14 Dec 2026).** A script of mine, kept outside the
+repository (`K-22-scout-2/scripts/leansearch.py` in the scratch folder of the run), reads
+every `.lean` file under `lean/OAI/Hierarchy/` as text: 9819 files, 1,021,691 lines.
+For each term it counts the lines and the files that contain it, once in the raw text
+and once with `--` and `/- -/` comments removed. A term is a fixed, case-sensitive
+substring unless marked "word" (a whole word). Peak memory 0.27 GB, 14 s. Counts below
+are "lines in files", raw text; "code" gives the count without comments where it
+differs. Positive finds of the first run (declaration names) were confirmed by the
+audit's declaration search (`checks/audit_K-22_leannames.log`) and are not repeated.
+
+- `sorry`: 0 (raw and code). `axiom` (word): 1 line in 1 file, `FlatPrices.lean`
+  line 12, inside a docstring ("axiom of the system recovers the Euclidean distance");
+  0 in code.
+- `SpectralPlacementPrices`: 89 lines in 46 files; no line of the form
+  `structure|class|def|abbrev|inductive SpectralPlacementPrices`; the files import it
+  from `OAI.LinearAlgebra.SpectralBooks.SpectralPlacementPrices.*`, outside the fetched
+  folder (not opened).
+- The terms of each row of the table are given in its cell. "Not found after a search
+  under ..." means 0 hits, or hits whose lines I read and none of which states the item.
+  "Not determined" means hits that I did not read.
+
+"Qualitative" below means: the Lean statement excludes size $n^k$ for each fixed $k$,
+or polynomial size, without the paper's exponent.
 
 | N41 item | Counterpart found as text (declaration, file) | Remark (scout's) |
 | --- | --- | --- |
 | 1 Models | `HasFormula` ("At most `s` binary operation gates, with arbitrary scalar or variable leaves"), `HasABP`, `ABP.size` (`Models.lean`); `circuitModel` (`GridCircuitTransfer.lean`, from `HasCircuit`), `formulaModel` (`PathFormulaTransfer.lean`), `abpModel` (`FixedGraphABP.lean`) | formula leaves are scalars or variables, not affine forms |
 | 2 Degree-component border size | `degreeModelClosure`, `DegreeBorderAtMost` (`DegreeBorder.lean`; closure over `AlgebraicClosure F`); `GraphBorderAtMost` (`FixedWitnessTransfer.lean`) | |
-| 3 Projection lemma | `degreeModelClosure_projection`, `DegreeBorderAtMost.projection` (`DegreeBorderProjection.lean`): "Any bounded exact simulation of the extracted component under projection transfers the same cost bound"; `HasFormula.homogeneousComponent` (`FormulaHomogeneous.lean`); `HasFormula.project` (`FormulaProjection.lean`) | the bounds $O((s+1)(D+1)^2)$, $O((s+1)^2)$ not found by name |
-| 4 Price theorem | `HomogeneousFlat`, `AllHomogeneousFlats` (`FlatPrices.lean`), used as a hypothesis; `prime_flats : UnboundedPrimeFieldFlats` (`PrimeFlats.lean`, "Prime fields admit spectral flats of unbounded dimension"); `diagonal_eq_meanWidth` (`BallWidth.lean`); `meanWidth_image_le_sqrt_card` (`BallWidth.lean`): mean width of at most $\lvert J\rvert$ points of the unit ball $\le\sqrt{2\pi}\sqrt{\lvert J\rvert}$ | the ball bound found is $\sqrt{\lvert J\rvert}$, not $\sqrt{\log(2\lvert S\rvert)}$; (iii) and (iv) not found by name in this directory |
-| 5 Terminals | `equalityWireRaw_price`, `equalityWireRaw_price_antipodal` (`GraphWirePrice.lean`: "For antipodal unit endpoints the wire product attains the sum of its leg widths") | $\lVert a_C\rVert^2=\lvert\partial C\rvert$ not found by name |
-| 6 One cut per summand | `cut_price_le`, `force_cut_rank` (`ForceCutRank.lean`); `hard_load_le_of_rankSumsOn` (`ForcedRankSums.lean`: "First-hit decompositions may use a different low-rank cut in every term"); `fixed_cut_family_hard` (`FixedCutFamilyForcing.lean`) | qualitative; $\log R\ge\tfrac12w\sqrt b$ not found |
+| 3 Projection lemma | `degreeModelClosure_projection`, `DegreeBorderAtMost.projection` (`DegreeBorderProjection.lean`): "Any bounded exact simulation of the extracted component under projection transfers the same cost bound"; `HasFormula.homogeneousComponent` (`FormulaHomogeneous.lean`); `HasFormula.project` (`FormulaProjection.lean`) | the bounds $O((s+1)(D+1)^2)$, $O((s+1)^2)$: not found after a search under `(D + 1) ^ 2` (0), `(s + 1) ^ 2` (0) |
+| 4 Price theorem | `HomogeneousFlat`, `AllHomogeneousFlats` (`FlatPrices.lean`), used as a hypothesis; `prime_flats : UnboundedPrimeFieldFlats` (`PrimeFlats.lean`, "Prime fields admit spectral flats of unbounded dimension"); `diagonal_eq_meanWidth` (`BallWidth.lean`); `meanWidth_image_le_sqrt_card` (`BallWidth.lean`): mean width of at most $\lvert J\rvert$ points of the unit ball $\le\sqrt{2\pi}\sqrt{\lvert J\rvert}$ | the ball bound found is $\sqrt{\lvert J\rvert}$. The bound $\sqrt{\log(2\lvert S\rvert)}$: `log (2` gives 9 lines in 3 files (`DescentTerminalFrozenLength.lean`, `TaggedGapScale.lean`, `TaggedRadixPrice.lean`), read: none states it; `sqrt` (word) gives 162 lines in 58 files, not read: not determined. (iv): `Zariski` gives 14 lines in 10 files (9 in 6 in code); `ForceSelection.lean` speaks of a "target price, including when the target belongs only to the Zariski closure" (line 39, docstring); whether a declaration states (iv) as the paper does: not determined. (iii): no search with recorded terms: not determined |
+| 5 Terminals | `equalityWireRaw_price`, `equalityWireRaw_price_antipodal` (`GraphWirePrice.lean`: "For antipodal unit endpoints the wire product attains the sum of its leg widths") | $\lVert a_C\rVert^2=\lvert\partial C\rvert$: `edgeBoundary` gives 0; `boundary` (word) gives 764 lines in 262 files, not read: not determined |
+| 6 One cut per summand | `cut_price_le`, `force_cut_rank` (`ForceCutRank.lean`); `hard_load_le_of_rankSumsOn` (`ForcedRankSums.lean`: "First-hit decompositions may use a different low-rank cut in every term"); `fixed_cut_family_hard` (`FixedCutFamilyForcing.lean`) | qualitative (scout's reading of the docstrings); $\log R\ge\tfrac12w\sqrt b$: `√` gives 1 line (a comment in `DescentColonySeries.lean`, on $(\sqrt2)^{-s}$); `sqrt` (word), 162 lines in 58 files, not read: not determined |
 | 7 Balanced slot sets | `circuit_balanced_factors` (`CircuitBalancedFactors.lean`); `balancedFamily`, `cutFactorization_of_products` (`CircuitSlotFactors.lean`); `border_circuit_slot_sums`, `border_circuit_wire_cut_sums` (`CircuitSlotBorder.lean`, docstring: rank at most $(3s+1)(d+1)$ on each balanced cut) | the Lean rank bound in the docstring is $(3s+1)(d+1)$; the paper's is $C(s+1)(d+1)^2$ |
-| 8 Grid theorem | `balanced_cut` (`GridBalancedCuts.lean`); `fixed_grid_hard`, `grid_witness_of_flats` (`FixedGridCircuit.lean`); `FixedGridCircuitHardness` (`GridCircuitTransfer.lean`: for every $k$ some fixed grid size $h$ and $N$ with no border circuit of size $n^k$ for $n\ge N$); `grid_witness_separation` (`GridSeparation.lean`, under the hypothesis `GraphBorderNecessity F`) | qualitative; $q^{\Omega(\sqrt r)}$ and $n^{\Omega((\log n)^{1/12})}$ not found; `379.md` says the latter is unformalized |
+| 8 Grid theorem | `balanced_cut` (`GridBalancedCuts.lean`); `fixed_grid_hard`, `grid_witness_of_flats` (`FixedGridCircuit.lean`); `FixedGridCircuitHardness` (`GridCircuitTransfer.lean`: for every $k$ some fixed grid size $h$ and $N$ with no border circuit of size $n^k$ for $n\ge N$); `grid_witness_separation` (`GridSeparation.lean`, under the hypothesis `GraphBorderNecessity F`) | qualitative (scout's reading of the docstrings); $n^{\Omega((\log n)^{1/12})}$: not found after a search under `1 / 12` (0), `1/12` (0), and `379.md` says it is unformalized; $q^{\Omega(\sqrt r)}$: `sqrt` hits not read: not determined |
 | 9 Prefixes | `abp_first_cut`, `hasABP_first_cut` (`ABPFirstCut.lean`: "one summand per allowed cut and a matrix-rank bound given by the size budget", over a family of cuts that hits every order); `border_abp_wire_cut_sums` (`GraphWireFirstCut.lean`) | stated for a family of cuts, not for one cardinality $k$ |
-| 10 Binary-tree theorem | `trees_eventually_not_borderABP_of_flats`, `trees_not_borderABP_of_flats`, `trees_not_isVBP_of_flats` (`TreeABPSeparation.lean`); `log_cutwidth_unbounded` (`BinaryTreeCutwidth.lean`); `BinaryTree.isVP` | qualitative; $q^{\Omega(\sqrt h)}$ not found |
-| 11 Coefficient extraction at product gates | not found in the paper's form after a text search under: `Delta`, `diagonal`, `split`, `address`, `4 ^ d`, `factorial`, `(h + 1) ^`. Different decomposition found: `hasFormula_factorization` (`FormulaPartitions.lean`: "One tensor of grouped rank at most `(s+2)^24` for each surjective slot coloring"), `hasFormula_sparse_factorization`, `partition_factors` (`FormulaPartitionRank.lean`) | |
-| 12 Placement of the leaves | not found after a text search under: `placement`, `Placement`, `cluster`, `scale`, `dyadic` (the hits are in other parts of the development). Related: `blockCount` ($\log_2\lvert V\rvert+1$), `connected_force_of_partition_closure` (`ConnectedFormulaForcing.lean`) | |
-| 13 Short trees | `connected_formula_force`, `fixed_path_hard`, `paths_eventually_not_borderFormula_of_flats`, `paths_not_borderFormula_of_flats` (`FixedPathFormula.lean`); `exists_balanced`, `exists_balanced_cost` (`FormulaBalance.lean`); `depth` (`FormulaDepth.lean`) | qualitative; $q^{c\log d}$, $h\ge c'w\log d$ and the determinant bound not found (`det`, `determinant`: no hit in a relevant file) |
-| 14 Classification | `GraphUpperBounds`, `GraphBorderNecessity` (structures), `LowDegreeGraphTheorem` (a definition: flats imply both) in `GraphClassification.lean`. No theorem in the directory concludes `GraphUpperBounds F` or `GraphBorderNecessity F` (text search of both names): they occur only as hypotheses (`GraphWitnessSeparation.lean`, `GridSeparation.lean`, `Conditional.lean`, `ConditionalGrid.lean`, `PaperBounds.lean`). Degree obstruction: not found after a search under `obstruction`, `flattening` (hits only in files `Probe*`, not read). Lemma 7.2 (minors): not found under `minor`, `Minor`; `GraphProjection.lean` has subgraph `Embedding` and `extendLabel` (the subgraph projection of Section 2) | |
+| 10 Binary-tree theorem | `trees_eventually_not_borderABP_of_flats`, `trees_not_borderABP_of_flats`, `trees_not_isVBP_of_flats` (`TreeABPSeparation.lean`); `log_cutwidth_unbounded` (`BinaryTreeCutwidth.lean`); `BinaryTree.isVP` | qualitative (scout's reading of the docstrings); $n^{\Omega(\sqrt{\log\log n})}$: not found after a search under the regular expression `log \(Real\.log\|log\(log\|loglog\|log log` (0); $q^{\Omega(\sqrt h)}$: `sqrt` hits not read: not determined |
+| 11 Coefficient extraction at product gates | In the paper's form: not determined. Search: `4 ^ d` (0) and `(h + 1) ^` (0), the factors of the count $4^dd!(h+1)^{d-1}$; `factorial` (1 line, `DescentCanonicalScalars.lean` line 27, a cardinality of tags, not this lemma); `Delta` (39 lines in 17 files, read: 22 are the option name `lazyProjDelta`, 17 the names `noDelta`, `reserveDelta`; none is the tensor $\Delta_B$); `diagonal` (160 lines in 59 files), `split` (4397 lines in 1613 files), `address` (6563 lines in 2515 files): not read. Different decomposition found: `hasFormula_factorization` (`FormulaPartitions.lean`: "One tensor of grouped rank at most `(s+2)^24` for each surjective slot coloring"), `hasFormula_sparse_factorization`, `partition_factors` (`FormulaPartitionRank.lean`) | |
+| 12 Placement of the leaves | Not determined. Search: `placement` (7812 lines in 1727 files), `Placement` (1968 lines in 973 files), `cluster` (84 lines in 39 files), `scale` (5215 lines in 1078 files), `dyadic` (900 lines in 370 files); the hits were not read (the first run's "not found" is withdrawn). Related: `blockCount` ($\log_2\lvert V\rvert+1$), `connected_force_of_partition_closure` (`ConnectedFormulaForcing.lean`) | |
+| 13 Short trees | `connected_formula_force`, `fixed_path_hard`, `paths_eventually_not_borderFormula_of_flats`, `paths_not_borderFormula_of_flats` (`FixedPathFormula.lean`); `exists_balanced`, `exists_balanced_cost` (`FormulaBalance.lean`); `depth` (`FormulaDepth.lean`) | qualitative (scout's reading of the docstrings). Determinant bound: not found after a search under `det` (word: 11 lines in 2 files, read: a variable `det : BitNetwork ...` in `DescentTerminalWeightedHost.lean` and `det : Deterministic P` in `TaggedShorterHistory.lean`), `determinant` (0), `Matrix.det` (0). $q^{c\log d}$ and $h\ge c'w\log d$: no search with recorded terms: not determined |
+| 14 Classification | `GraphUpperBounds`, `GraphBorderNecessity` (structures), `LowDegreeGraphTheorem` (a definition: flats imply both) in `GraphClassification.lean`. Search: `GraphUpperBounds` gives 2 lines in 1 file (`GraphClassification.lean` lines 64, 84: the structure and the definition of `LowDegreeGraphTheorem`); `GraphBorderNecessity` gives 5 lines in 3 files (`GraphClassification.lean` 74, 84; `GraphWitnessSeparation.lean` 22, 26 and `GridSeparation.lean` 15, each a hypothesis `lower`); `LowDegreeGraphTheorem` gives 5 lines in 5 files (its definition, `GraphClassification.lean` 83; a hypothesis in `Conditional.lean` 20, `ConditionalGrid.lean` 12, `GraphWitnessSeparation.lean` 36, `PaperBounds.lean` 24). So no line concludes `GraphUpperBounds F` or `GraphBorderNecessity F`; the two names occur as hypotheses in two files, and the other three files take `LowDegreeGraphTheorem F`, which unfolds to an implication with both as conclusion, as hypothesis. Degree obstruction: not found after a search under `obstruction` (3 lines in 2 files, `FixedMaskAdvice.lean`, `FixedMaskAdviceCounting.lean`, all in comments, on obstruction sets of colours; 0 in code) and `flattening` (30 lines in 17 files: `ABPFirstCutRegroup`, `DescentOrdinaryMarkFromVenue`, `DescentResetTapEmission`, `DescentSixPartySeed`, `GridReuse`, `MatrixBound`, `MatrixFieldTransfer`, and ten files `Probe*`); I read the 30 lines, not the declarations around them: none states the degree obstruction. Lemma 7.2 (minors): not found after a search under `minor` (word: 5 lines in 5 files, all comments on "major/minor" orders) and `Minor` (word: 0); `GraphProjection.lean` has subgraph `Embedding` and `extendLabel` (the subgraph projection of Section 2) | |
 | 15 Earlier work | not applicable | |
 
 ## 6. Public review since 24 Nov 2026
@@ -453,8 +561,9 @@ review; blog complexity OpenAI VP VNP proof November 24 2026 hierarchy VF VBP. A
 DataCite and arXiv (section 2). The repository has issues and discussions switched off
 and locks pull request conversations, so no comment thread exists there.
 
-No published review, erratum or refereed comment of either paper found. Hits, each a
-web page or a deposit, not a paper; nothing in them is "sourced" as a theorem here:
+No published review, erratum or refereed comment of either paper found. Hits: two
+deposits, a blog page, news pages, and one preprint on arXiv; none is a refereed paper,
+and nothing in them is "sourced" as a theorem here:
 
 | Who, where, date | Address | What it says | Read depth |
 | --- | --- | --- | --- |
@@ -468,12 +577,25 @@ web page or a deposit, not a paper; nothing in them is "sourced" as a theorem he
 
 ### 7.1 N41, sentence by sentence
 
-Pages are those of `paper.pdf`. "Confirmed" means the source states it (unrefereed).
+Source: the first preprint, unrefereed, `github:openai/math@0a7d702ba75db81ba09de7600adeefcd637588c1`,
+path `preprints/Paths-trees-and-grids-separate-Valiants-hierarchy-November-24-2026/paper.pdf`.
+Pages are those of `paper.pdf`. Each sentence of N41 has one verdict; where N41 joins
+clauses with a semicolon or lists (i) to (iv), they are split further.
+
+Rule of this table (the scout's, applied alike to every row; second run). *Confirmed*:
+the source states the sentence, or a statement that contains it, under every hypothesis
+that the source states; where the sentence's conclusion is weaker than the source's,
+the source's form is noted. *Corrected*: the sentence omits a hypothesis or a
+quantifier that the source states, or says what the source does not; the right
+statement follows. *Not found*: the version read does not state it. N41 fixes "a field
+$F$" in item 1; a later sentence that does not repeat the field is not marked for that
+alone.
 
 | Sentence of N41 | Verdict |
 | --- | --- |
 | Status: "Sourced; full text of the TeX files named above." | Corrected: the seven files named are 7 of the 13 TeX files; three more are figures (`move`, `witness-cuts`, `clusters`, whose captions the draft read), three are set-up (`main`, `style`, `locators`). This sheet read all 13, `references.bib` and `paper.pdf`. N41 stays a seed until the audit |
-| "Restated in my words. Nothing checked." | Confirmed as a description; nothing is checked here either |
+| "Restated in my words." | Confirmed: the items of N41 do not follow the source's wording (compare the rows of section 3) |
+| "Nothing checked." | Confirmed: N41 reports no check of a proof; this sheet checks none either |
 | "The source is not refereed." | Confirmed: root README ("raw research data"); no record of refereeing found (section 6) |
 | 1 "Formal commutative polynomials over a field $F$." | Confirmed, Section 2, p. 4 |
 | 1 "Circuits use binary $+,-,\times$; size counts operation gates;" | Confirmed, p. 4 |
@@ -481,35 +603,39 @@ Pages are those of `paper.pdf`. "Confirmed" means the source states it (unrefere
 | 1 "every leaf may carry an arbitrary affine form at no cost." | Confirmed, p. 4. The source applies affine inputs also to circuits and ABPs (pp. 2, 9, 17) |
 | 1 "Branching programs: size counts vertices and edges." | Confirmed, p. 4 |
 | 1 "Intermediate degrees are unbounded." | Confirmed, p. 4 |
-| 2 Degree-component border size | Confirmed, p. 5 (with "in the specified model") |
-| 3 "If an affine substitution takes ... for formulas and branching programs." | Confirmed, Lemma 2.1, p. 5 (with: $f$ of degree-component border size at most $s$; "in the same model") |
-| 3 "The proof extracts homogeneous components (convolution ...; interpolation ...)." | Confirmed, p. 5 (convolution for circuits; interpolation for formulas and ABPs) |
-| 4 "The price theorem as quoted (`cuts.tex`, from the companion paper). Indices of a tensor are assigned to sites in a Euclidean space. There is a price $H(T)$ with:" | Confirmed, Theorem 3.1, p. 6 (finite-dimensional space; tensors over $\overline F$) |
+| 2 "The target is homogeneous of degree $D$." | Confirmed, p. 5 ("Fix a homogeneous target of degree $D$") |
+| 2 "It has border size at most $s$ if its coefficient vector lies in the Zariski closure, over $K=\overline F$, of the degree-$D$ components of the outputs of computations of size at most $s$." | Confirmed, p. 5; the source names it "degree-component border size" and takes the computations "in the specified model" |
+| 3 "If an affine substitution takes a homogeneous $f$ of degree $D$ to a homogeneous $g$, the border size of $g$ is $O((s+1)(D+1)^2)$ for circuits and $O((s+1)^2)$ for formulas and branching programs." | Corrected: Lemma 2.1, p. 5, assumes that $f$ has degree-component border size at most $s$ (the seed leaves $s$ undefined); then "in the same model" $g$ has degree-component border size at most $O((s+1)(D+1)^2)$ for circuits and $O((s+1)^2)$ for formulas or ABPs |
+| 3 "The proof extracts homogeneous components (convolution at product gates; interpolation in a scaling parameter)." | Confirmed, p. 5 (convolution for circuits; interpolation in $t$ for formulas and ABPs) |
+| 4 "The price theorem as quoted (`cuts.tex`, from the companion paper)." | Confirmed: Theorem 3.1, p. 6, `cuts.tex`, quoted as "consequences of the Euclidean price theorem [23, Theorem 1.1, Section 2 and Lemma 2.1]" |
+| 4 "Indices of a tensor are assigned to sites in a Euclidean space." | Corrected: Theorem 3.1, p. 6: a Euclidean space "of any finite dimension"; every index of a finite tensor over $K=\overline F$ is assigned to a site, all indices at one site grouped into a single factor |
+| 4 "There is a price $H(T)$ with:" | Confirmed, p. 6 ("one compatible system of prices $H(T)$ for all such placements") |
 | 4 (i) | Confirmed, p. 6 |
-| 4 (ii) | Confirmed, p. 6 |
-| 4 (iii) | Confirmed, p. 6, eq. (3.1) |
-| 4 (iv) | Confirmed, p. 6 ("In each fixed format and placement") |
-| 4 "For $S$ in the unit ball $\delta(S)=O(\sqrt{\log(2\lvert S\rvert)})$." | Confirmed, eq. (3.2), p. 6; stated after the theorem, with its own short proof |
+| 4 (ii) | Corrected: p. 6 states it for "a finite nonempty set $S$ of sites"; otherwise as the seed, with $\delta$ "the Gaussian mean width of the convex hull, normalized to give a segment its length" |
+| 4 (iii) | Confirmed, p. 6, eq. (3.1) ("tensors in the same format placed at the same sites $S$") |
+| 4 (iv) | Corrected: p. 6 states it "In each fixed format and placement" |
+| 4 "For $S$ in the unit ball $\delta(S)=O(\sqrt{\log(2\lvert S\rvert)})$." | Corrected: eq. (3.2), p. 6, for "every finite nonempty $S$ in the unit ball"; stated after the theorem, with its own short proof |
 | 5 "Each edge gets its own axis ...; its two end indices sit at the opposite unit vectors." | Confirmed, p. 7 |
-| 5 "The graph tensor has price $2ew$ there." | Confirmed, p. 7 |
-| 5 "$\lVert a_C\rVert^2=\lvert\partial C\rvert$." | Confirmed, eq. (3.3), p. 7 |
-| 6 Lemma "One cut per summand" | Confirmed, Lemma 3.2, p. 7 |
-| 7 "For a circuit of size $s$ on $d\ge2$ slots, ... at most $C(s+1)(d+1)^2$." | Confirmed, Lemma 4.2, p. 8 |
+| 5 "The graph tensor has price $2ew$ there." | Confirmed, p. 7 ("The target price at the terminals is $H(A(Z_{G,q}))=2ew$") |
+| 5 "With $a_C$ the sum of the terminal vectors of the slots in $C$, $\lVert a_C\rVert^2=\lvert\partial C\rvert$." | Confirmed, eq. (3.3), p. 7 |
+| 6 "Let $2\le d\le w^{1/3}$, $1\le e\le2d$, $1\le b\le e$." | Confirmed, Lemma 3.2, p. 7 ($G$ with $d$ vertices and $e$ edges, $w=\log q$) |
+| 6 "If the graph tensor lies in the Zariski closure of sums of at most $2^d$ tensors, ... then $\log R\ge\tfrac12w\sqrt b$ for all large $w$." | Confirmed, Lemma 3.2, p. 7 ("for all sufficiently large $w$"; each summand has a bipartition with $\lvert\partial C\rvert\ge b$) |
+| 7 "For a circuit of size $s$ on $d\ge2$ slots, ... at most $C(s+1)(d+1)^2$." | Confirmed, Lemma 4.2, p. 8 (a commutative arithmetic circuit; $C$ absolute; at most $2^d$ terms) |
 | 7 "The proof peels ... $d/3<\deg P_v\le2d/3$." | Confirmed, p. 9 |
 | 8 "For the $r\times r$ grid with $r^2\le w^{1/3}$: border circuit size at least $q^{\Omega(\sqrt r)}$." | Corrected: Theorem 4.1, p. 8, also assumes $r\ge2$, and the bound holds "for all sufficiently large $q$", over every field |
-| 8 "For the $n\times n$ grid with $q=n$: $n^{\Omega((\log n)^{1/12})}$." | Confirmed, Theorem 1.1, p. 2; pp. 9 to 10 |
-| 9 Lemma "Prefixes of prescribed size" | Confirmed, Lemma 5.2, p. 10 (ABP of size at most $s$) |
+| 8 "For the $n\times n$ grid with $q=n$: $n^{\Omega((\log n)^{1/12})}$." | Confirmed, Theorem 1.1, p. 2 ("with absolute constants for all sufficiently large $n$"); pp. 9 to 10 |
+| 9 "For a branching program of size $s$ and $1\le k<d$: ... rank at most $s$ across $(U\mid V\setminus U)$." | Confirmed, Lemma 5.2, p. 10 (an ABP of size at most $s$ computing $f$ on $d$ variable slots) |
 | 10 "Complete binary tree with $h$ levels, $2^h-1\le w^{1/3}$: ... $q^{\Omega(\sqrt h)}$." | Corrected: Theorem 5.1, p. 10, holds "for all sufficiently large $q$ and $h$", over every field |
 | 10 "For the family in $\mathsf{VP}$: $n^{\Omega(\sqrt{\log\log n})}$." | Confirmed, Theorem 1.1, p. 2; p. 11 |
 | 11 "For a binary formula of depth $h$, $A(f)$ is a sum of at most $4^dd!(h+1)^{d-1}$ tensors." | Confirmed, Lemma 6.2, p. 12 |
-| 11 "Each is the image, under one linear map per slot, of ... for every slot $v$." | Confirmed, p. 12 (an ordered full binary tree; $\ell_s$ nonnegative integers) |
-| 12 Lemma "Placement of the leaves" | Confirmed, Lemma 6.3, p. 13 ($d\ge2$; $z_v$ in the terminal space; $c_0,C_0$ absolute) |
-| 13 "For every tree $G$ with $2\le d\le w^{1/3}$: border formula size at least $q^{c\log d}$;" | Corrected: Theorem 6.1, p. 12, holds "for all sufficiently large $q$", over every field |
-| 13 "if the closure is taken over binary circuits of depth $h$, then $h\ge c'w\log d$." | Confirmed, p. 12 |
+| 11 "Each is the image, under one linear map per slot, of ... for every slot $v$." | Confirmed, p. 12. The source's form: an ordered full binary tree on the slots; $\ell_s$ nonnegative integers; the seed's "a binary tree" is weaker |
+| 12 "For every such tree on the slots of a connected $G$ there are $z_v$ ... for every node $s$." | Corrected: Lemma 6.3, p. 13, assumes $d\ge2$; the tree is an ordered full binary tree on the $d$ slots; $z_v$ lie in the terminal space; $c_0,C_0>0$ absolute |
+| 13 "For every tree $G$ with $2\le d\le w^{1/3}$: border formula size at least $q^{c\log d}$;" | Corrected: Theorem 6.1, p. 12, holds "for all sufficiently large $q$", over every field; $c>0$ absolute |
+| 13 "if the closure is taken over binary circuits of depth $h$, then $h\ge c'w\log d$." | Confirmed, p. 12 ("Moreover, if $Z_{G,q}$ lies in the Zariski closure of the degree-$d$ components of outputs of depth-$h$ binary arithmetic circuits over the algebraic closure, then $h\ge c'w\log d$"; $c'>0$ absolute). Whether this sentence carries "all sufficiently large $q$" from the theorem's first sentence is not stated in the source |
 | 13 "For the path with $q=n$: $n^{\Omega(\log\log n)}$;" | Confirmed, p. 2; p. 16 |
 | 13 "the same for the determinant of order $n$." | Confirmed, p. 2; p. 16 |
-| 14 Classification | Confirmed, Theorem 7.1, p. 16 (class of nonempty finite loopless multigraphs; one polynomial for every $G$ and every $q\ge2$; upper bounds exact, necessity in border sense; also a sequence form) |
-| 14 "Degree obstruction: the flattening ... has rank at most the number of affine inputs, because ... from one factor." | Corrected: Section 7.1, pp. 16 to 17, bounds the rank by $\dim U$, $U$ the span of the linear parts in the variables at $v$ of the affine inputs, and says there are $O(s+1)$ inputs in each model |
+| 14 "$Z_{G,q}$ has size polynomial in $d+q$ on a class of graphs if and only if: ..." | Corrected: Theorem 7.1, p. 16: fix a field and a class $\mathcal G$ of nonempty finite loopless multigraphs; in each model, a single polynomial in $d+q$ bounds the size of $Z_{G,q}$ for every $G\in\mathcal G$ and every integer $q\ge2$ iff the parameters of the seed are bounded on $\mathcal G$; upper bounds exact, necessary conditions for degree-component border size; also a sequence form at $q=n$ |
+| 14 "*Degree obstruction:* the flattening ... has rank at most the number of affine inputs, because ... from one factor." | Confirmed, Section 7.1, pp. 16 to 17 (`coda.tex` lines 60 to 69). The source's form: rank at most $\dim U=O(s+1)$, $U$ the span of the linear parts, in the variables at $v$, of the affine inputs of a size-$s$ computation, with $O(s+1)$ such inputs in each model; also on the degree-component closure. The seed's bound is weaker: $\dim U$ is at most the number of those inputs, since they span $U$ (scout's reading, as in the audit, m5). The reason: "each product of input forms takes its $v$-linear term from exactly one factor" (p. 17) |
 | 15 Snir | Confirmed, pp. 4, 12 |
 | 15 Tavenas, Limaye, Srinivasan | Confirmed, pp. 4, 12 |
 | 15 Raz | Confirmed, p. 4 |
@@ -524,9 +650,25 @@ Pages are those of `paper.pdf`. "Confirmed" means the source states it (unrefere
 
 | Row | Verdict |
 | --- | --- |
-| The source | Confirmed: exists at the named folder and commit; commit `0a7d702` is `0a7d702ba7...` of 2026-12-12; folder files unchanged since 25 Nov. Corrected: the draft did not inspect history; there is one commit of the folder (`92b516ef8e`). Its README quotations confirmed ("OpenAI", "November 24, 2026 edition"; the root README's "raw research data") |
-| The companion | Confirmed: exists, same commit; same single history. This sheet read pp. 1 to 9 |
-| Lean files | Confirmed: toolchain `v4.34.1`; challenge file 216 lines, imports `Mathlib` only; statement of `strict_inclusions` as quoted; `.json` names the solution module and the three axioms; formula leaves are variables or constants; 9819 files; about 1.02 million lines (1,021,691); no `sorry`, no `axiom` declaration; the scope quotations of `379.md`. Corrected: the Lean counterparts are now determined as text (section 5.3) |
+| The source: title, "dated 24 Nov 2026" | Confirmed: title page of `paper.pdf` and folder README ("November 24, 2026 edition") |
+| The source: identifier (repository, folder, commit `0a7d702` of 12 Dec 2026) | Confirmed: the folder exists at the commit; `0a7d702` is `0a7d702ba75db81ba09de7600adeefcd637588c1`, 2026-12-12; now cited as `github:openai/math@0a7d702ba75db81ba09de7600adeefcd637588c1` (section 2) |
+| The source: registry record, "none known to me; no search for a DOI or an arXiv number was made" | Confirmed as a description of the draft; this sheet made the search: no DOI and no arXiv identifier found (section 2) |
+| The source: versions, "one commit read; the history of the folder was not inspected" | Confirmed as a description of the draft; this sheet inspected the history: one commit touches the folder, `92b516ef8e` of 2026-11-25, so the files read are those of 25 Nov (section 1.1) |
+| The source: "TeX sources `build/`: `intro`, ..., `coda` read in full, with the captions of the three figures" | Confirmed as a description of the draft; seven of the thirteen TeX files (section 7.1, status row) |
+| The source: "`paper.pdf` not opened" | Confirmed as a description of the draft; this sheet read `paper.pdf` |
+| The source: README author line "OpenAI", "November 24, 2026 edition"; root README "machine-produced research data" | Confirmed: folder README; root README ("raw research data", "produced by an unnamed internal OpenAI model"), section 1.4 |
+| The companion: title, same date; folder; same commit | Confirmed: exists at the commit; one commit touches the folder (`92b516ef8e`); cited with the tag of section 2 |
+| The companion: "README, `main.tex`, `intro.tex` read earlier ... The proof sections were not opened" | Confirmed as a description of the draft; this sheet read pp. 1 to 9 of `paper.pdf`, `main.tex`, `intro.tex`, `prices.tex` lines 1 to 175 (section 4) |
+| Lean files: same commit; toolchain `v4.34.1` | Confirmed: `lean/lean-toolchain` reads `leanprover/lean4:v4.34.1` |
+| Lean files: "The three files read in full (text)" | Confirmed as a description of the draft |
+| Lean files: the scope note on the strict inclusions, the state sums, the grid border circuits, the unformalized grid bound | Confirmed: `lean/docs/379.md`, section "Valiant's arithmetic hierarchy", lines 19 to 31 (quoted in section 5.2) |
+| Lean files: the challenge file (216 lines, imports Mathlib only) defines the four classes and states `strict_inclusions` | Confirmed: section 5.1 |
+| Lean files: the `.json` names the solution module and the three axioms | Confirmed: section 5.2 |
+| Lean files: "In its formula model the leaves are variables or constants" | Confirmed: challenge file lines 69 to 74 |
+| Lean files: 9819 files, about 1.02 million lines | Confirmed: 9819 files, 1,021,691 lines (section 5.3) |
+| Lean files: "a text search there found no `sorry` and no `axiom` declaration" | Confirmed: section 5.3, search record (`sorry` 0; `axiom` only in a docstring of `FlatPrices.lean`) |
+| Lean files: "Nothing was built or checked" | Confirmed as a description; nothing built here either |
+| Lean files: "Which lemmas of section 1 have a Lean counterpart was not determined" | Confirmed as a description of the draft; this sheet determines them as text, with the limits of section 5.3 |
 | Raz 2013, doi:10.1145/2535928 | Confirmed at Crossref: "Tensor-Rank and Lower Bounds for Arithmetic Formulas", Raz, 2013, J. ACM |
 | Tavenas, Limaye, Srinivasan, doi:10.1145/3519935.3520044 | Confirmed at Crossref: same title, first author Tavenas, 2022, STOC |
 | Raz 2009, doi:10.1145/1502793.1502797 | Confirmed at Crossref |
@@ -544,19 +686,20 @@ Pages are those of `paper.pdf`. "Confirmed" means the source states it (unrefere
 
 ### 7.3 N42 and N46, item 1, as statements about the source
 
-N42, the places "Used in items ...", checked against the source's own proofs:
+N42, the places "Used in items ...", checked against the source's own proofs (the
+first preprint, unrefereed, `paper.pdf` at the tag of section 2):
 
 - Property 1 (grading by degree; truncation; scaling), "Used in items 2, 3, 7":
   confirmed for item 3 (Lemma 2.1, p. 5: components through degree $D$ by
-  convolution; scaling $f_{\rm out}(tX)$) and item 7 (Lemma 4.2, p. 9: homogeneous
-  components through degree $d$). Item 2 is a definition that takes "the degree-$D$
+  convolution; scaling $f_{\rm out}(tX)$) and item 7 (proof of Lemma 4.2, p. 8:
+  homogeneous components through degree $d$). Item 2 is a definition that takes "the degree-$D$
   components" (p. 5): confirmed as a use. The mathematics: not for the sheet.
 - Property 2 (grading by slots; $A(f)$): the definition of $A(f)$ is on p. 5; no
   "Used in" is given in N42. Not for the sheet.
 - Property 3 (product rule), "Used in item 7 ... item 9 ... item 11": confirmed as places:
   p. 9 ("the variables contributed by $P_v$ occupy some set $U$ of size $\deg P_v$",
   quoted correctly); p. 10 to 11 ("Reading the selected variables in path order gives a
-  permutation of $V$"); p. 13 ("At each intervening product all variables come from
+  permutation of $V$"); pp. 12 to 13 ("At each intervening product all variables come from
   just one child, so the unused child contributes its constant term"). Whether these
   are the product rule: not for the sheet.
 - Property 4 (freeness; substitutions), "Used for all projections (items 3, 8, 10, 13,
@@ -567,7 +710,8 @@ N42, the places "Used in items ...", checked against the source's own proofs:
   interpolation"); Theorem 3.1 (4) and Lemmas 3.2, 4.2 (closure).
 
 N46, item 1, "Item 13 says that every level costs depth $\Omega(\log q)$, for
-$k\le\tfrac13\log\log q$": not found. Theorem 6.1 (p. 12) states $h\ge c'w\log d$ for a
+$k\le\tfrac13\log\log q$": not found. Theorem 6.1 of the first preprint (unrefereed;
+p. 12) states $h\ge c'w\log d$ for a
 tree on $d$ vertices with $2\le d\le w^{1/3}$; the source does not speak of levels of
 matrix products or of a cost per level. With $d=2^k$ the printed bound reads
 $h\ge c'wk$ and its range $k\le\tfrac13\log w=\tfrac13\log\log q$ (scout's
@@ -575,22 +719,47 @@ arithmetic; $w=\log q$). The rest of N46, item 1: not for the sheet.
 
 ## 8. Abstract against full text
 
-- The abstract (p. 1) says "We prove that $\mathsf{VP}\ne\mathsf{VNP}$ over every
-  field". The full text: the lower bounds hold for degree-component border size over
-  $\overline F$ "for all sufficiently large $n$" with constants not given; the
-  quantitative work is done on small graphs, $d\le(\log q)^{1/3}$, then transferred by
-  projection (Theorems 4.1, 5.1, 6.1; pp. 9 to 16).
-- The abstract says the grid sum "requires arithmetic circuits of size
-  $n^{\Omega((\log n)^{1/12})}$". The full text's circuits allow affine inputs at no
-  cost and count operation gates (p. 4).
-- The abstract says "We also characterize the graph families whose state sums have
-  polynomial size in each model". The full text (Theorem 7.1) requires one polynomial
-  in $d+q$ for every $q\ge2$, or the sequence form at $q=n$; the necessity proof uses
-  the excluded-forest and excluded-grid theorems by reference.
-- The folder README says "The Lean development proves all three strict inclusions for
-  the exact arithmetic classes over every field". `379.md` says the grid exponent is
-  unformalized; the Lean statements found are qualitative (section 5.3), and the
-  classification appears there only as a hypothesis.
+Source: the first preprint (unrefereed), `github:openai/math@0a7d702ba75db81ba09de7600adeefcd637588c1`,
+path `preprints/Paths-trees-and-grids-separate-Valiants-hierarchy-November-24-2026/paper.pdf`,
+abstract on p. 1, seen on the page image (text also in `build/main.tex` lines 14 to 24). Each
+sentence of the abstract is set beside the place where the full text states it. Where
+the full text adds a condition, the condition is given; whether it narrows the
+abstract's sentence is not judged here.
+
+- "We prove that $\mathsf{VP}\ne\mathsf{VNP}$ over every field." The full text states
+  it in Theorem 1.1 (p. 2): "Over every field $F$,
+  $\mathsf{VF}_F\subsetneq\mathsf{VBP}_F\subsetneq\mathsf{VP}_F\subsetneq\mathsf{VNP}_F$",
+  for the exact classes of p. 1 and pp. 4 to 5. No condition added to this sentence
+  was found.
+- "Our witness is the state sum on an $n\times n$ square grid. It belongs to
+  $\mathsf{VNP}$ and requires arithmetic circuits of size
+  $n^{\Omega((\log n)^{1/12})}$." The full text: Theorem 1.1 (p. 2), with $n$ states
+  per edge, "with absolute constants for all sufficiently large $n$", the constants not
+  given; membership pp. 9 to 10; the circuits of Section 2 (affine inputs free, size
+  counts operation gates, p. 4); the source states the bound for degree-component
+  border size (Theorem 4.1, p. 8; transfer pp. 9 to 10).
+- "On binary trees and paths, the same construction separates arithmetic circuits from
+  algebraic branching programs and branching programs from formulas, respectively."
+  The full text: Theorem 1.1 (p. 2) and Theorems 5.1 (p. 10), 6.1 (p. 12), with
+  "for all sufficiently large $q$" and the range $d\le(\log q)^{1/3}$; transfer by
+  projection (pp. 11, 16).
+- "All three lower bounds hold in degree-component border complexity." The full text:
+  definition p. 5, closure over $K=\overline F$; Theorems 1.1, 4.1, 5.1, 6.1.
+- "We also characterize the graph families whose state sums have polynomial size in each
+  model." The full text (Theorem 7.1, p. 16) requires one polynomial in $d+q$ for every
+  $G$ of the class and every $q\ge2$, or the sequence form at $q=n$; the upper bounds
+  are exact and the necessary conditions hold for degree-component border size; the
+  necessity proof uses the excluded-forest and excluded-grid theorems by reference.
+- Not the abstract, but the folder README of the source (unrefereed; same tag, path
+  `preprints/Paths-trees-and-grids-separate-Valiants-hierarchy-November-24-2026/README.md`) says "The Lean
+  development proves all three strict inclusions for the exact arithmetic classes over
+  every field". `379.md` (same repository) says the grid exponent is unformalized. The
+  Lean statements found in section 5.3 are qualitative, and the classification appears
+  there only as a hypothesis (text search; nothing built).
+
+Scout's remark, replacing a line of the first run: the abstract's first sentence is
+not qualified by the full text in what was read; the first run's line set it against
+the border statements, a comparison that the source does not make.
 
 ## 9. Not verified
 
@@ -610,4 +779,14 @@ arithmetic; $w=\log q$). The rest of N46, item 1: not for the sheet.
   summaries; the blog post only through a fetch tool's summary.
 - The ICALP 2022 identifier of Komarath, Pandey, Rahul, and arXiv:2411.15789 (the
   companion's reference for closure): not resolved.
-- Mahajan is a survey chosen by me as the standard; other texts may differ.
+- Mahajan is a survey chosen by me as the standard; other texts may differ. Second run:
+  pp. 4, 6, 12 of the survey only in the text layer.
+- Second run, Lean search (section 5.3): the hits under `sqrt`, `boundary`, `diagonal`,
+  `split`, `address`, `placement`, `Placement`, `cluster`, `scale`, `dyadic` were not
+  read; the items that depend on them are "not determined". For `flattening`,
+  `Zariski`, `log (2`, `det`, `minor`, `obstruction`, `Delta`, the matching lines were
+  read, not the declarations around them.
+- Second run, the first preprint: the sentences added on pp. 2, 5, 9 (sections 3 and
+  5.1) were checked in the text layer and the TeX, p. 4 and the abstract (p. 1) on page
+  images. Companion p. 7 ("$1\le T\le R(T)$"): text layer only; its symbols are not
+  checked.
