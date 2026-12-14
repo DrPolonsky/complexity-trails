@@ -3,6 +3,10 @@
 Text of `EXPEDITION-2.md`, section 3, copied at setup on 8 Dec 2026. The root
 `CHARTER.md` is the charter of expedition 1 and is frozen.
 
+Changed on 14 Dec 2026 by the chair, with the wording that the owner gave at gate E2-1
+(`notes/gates/e2-owner-word-2026-12-14.md`): test 5, and the "Refuted by" cell of
+hypothesis X2. Nothing else is changed.
+
 ## Purpose
 
 A **bridge** has four parts, as in expedition 1.
@@ -58,9 +62,11 @@ Tests 1 to 4 are those of expedition 1 (root `CHARTER.md`): oracle, natural proo
 unique witness, cost sensitivity. Two are added.
 
 5. **Locality test.** Add gates of fan-in at most $n^{\beta}$ that compute arbitrary
-   functions. Say what such a gate costs: one unit, or the cost of an AND of the same
-   fan-in. If the lemma survives, it cannot prove a bound at a threshold that such a
-   circuit meets. State $\beta$ and the cost convention.
+   functions. Each gate may compute a function of its own. Say what such a gate costs:
+   one unit, or the cost of an AND of the same fan-in. Record the bound that survives.
+   If it is at least the size of such a circuit for the target, the lemma cannot prove
+   the threshold that the circuit meets. State $\beta$, the cost convention, the class
+   of gate functions and the loss.
 6. **Composition test.** What does the lemma give for $f\diamond g$ beyond what it
    gives for $f$ and for $g$? "Nothing" is an answer. A lemma that says nothing under
    composition cannot use coordination across levels.
@@ -78,7 +84,7 @@ Each names what would refute it.
 | | Hypothesis | Refuted by |
 | --- | --- | --- |
 | X1 | Every amplification threshold in the ledger is met by a circuit of that size, in the same model, with oracle gates of small fan-in. In print as a thesis for the problems that Chen and others 2022 treat | A row of the ledger whose threshold has no such witness |
-| X2 | Every proved cost-to-structure lemma stops at one of three walls, and the wall can be named: locality, naturalness, relativization. This is T2 of expedition 1 with locality added | A lemma whose reach none of the three limits; or a lemma that passes all three tests above linear size for circuits, or above cubic size for De Morgan formulas |
+| X2 | Every proved cost-to-structure lemma stops at one of three walls, and the wall can be named: locality, naturalness, relativization. This is T2 of expedition 1 with locality added | A lemma whose reach none of the three limits; or a lemma that passes all three tests above linear size for general circuits (non-uniform, fan-in two, complete basis, unbounded depth, size in gates), or above cubic size for De Morgan formulas |
 | X3 | Hardness survives composition, at least a little: for a hardest $h$ on $m$ bits, $D(h^{\diamond k})\ge k\,t(m)$ with $t(m)/\log m\to\infty$. A weak form of the conjecture of Karchmer, Raz and Wigderson. See N7 | Formulas for iterated composition whose depth per level is $O(\log m)$: for depth, what Cook and Mertz 2024 did for space |
 | X4 | In each row of the ledger, an algorithm that reads the code beats black-box access up to the size where a bound is proved, and not beyond. This joins T7 with the black-box hypothesis of trail C6 | A class and size with a proved fast analysis algorithm and no bound of matching strength; or a proved bound with provably no analysis counterpart |
 

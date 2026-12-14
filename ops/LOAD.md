@@ -304,6 +304,23 @@ number here.
   - One computation run at a time. Runs that read and write notes are not limited by
     this rule.
 
+### Owner's word of 14 Dec 2026, about 03:28 EST (said to the chair): the pace
+
+- In full, on the pace: "Overnight MO confirmed." and, written after the night run:
+  "don't start anything new in this window, after the next rest read WP-k2 and do what
+  it says, also proceeding with the queue." The whole word, with the owner's answers
+  at the gates, is `notes/gates/e2-owner-word-2026-12-14.md`.
+- The chair's reading, applied until the owner says otherwise:
+  - The chair goes on across resets of the five-hour window, by night too, without
+    waiting for the owner. The marks stay: full rate to 90 percent of the window, at
+    most two agents to 95, nothing past 99; 80 and 95 for the week.
+  - At a mark the chair checkpoints, sets a timer of the form `caffeinate -i sleep N`
+    to the reset, and goes on when it ends.
+  - The game of work package K2 gets the share that the file itself names where the
+    owner names none: one round per block, after the gate work.
+- Measured on 13 and 14 Dec: a full five-hour window costs about 12 percent of the
+  week. To resume an agent whose context is cold costs about as much as a fresh run.
+
 ## Teams with their own chair
 
 Teams listed here are run from their own sessions. The expedition chair does not
