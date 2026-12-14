@@ -1,0 +1,13 @@
+section 5.3 at b617e8f: lines 512 to 584 (72 lines without trailing blanks)
+(a) the draft holds section 5.3 word for word: True | head of the draft: 17 lines
+(b) places where the sheet differs from b617e8f:
+  1. replace old 6-7 -> new 6-11 | under: (head)
+  2. replace old 13-13 -> new 17-17 | under: (head)
+  3. replace old 514-583 -> new 518-520 | under: ### 5.3 Lean counterparts of the items of N41
+  4. replace old 700-701 -> new 637-638 | under: ### 7.2 The table of section 0 of the draft
+  5. replace old 703-703 -> new 640-640 | under: ### 7.2 The table of section 0 of the draft
+  6. replace old 790-793 -> new 727-728 | under: ## 8. Abstract against full text
+  7. replace old 812-813 -> new 747-747 | under: ## 9. Not verified
+  8. replace old 822-826 -> new 756-757 | under: ## 9. Not verified
+places changed: 8
+RESULT: the cut is word for word; the changed places are listed above

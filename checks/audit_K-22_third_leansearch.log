@@ -1,0 +1,64 @@
+files: 9819 newlines: 1021691
+term | raw lines in files | code lines in files | sheet reports | first files
+'(s+2)^2'                    |    15 in    5 |    12 in    4 | 15 in 5                      | ABPHomogeneousComponent.lean, ConnectedFormulaForcing.lean, FormulaPartitionAssembly.lean, FormulaPartitions.lean
+'(s + 2)^2'                  |     1 in    1 |     1 in    1 | 1 in 1                       | TreeABPSeparation.lean
+'(s + 2) ^ 2'                |     1 in    1 |     1 in    1 | 1 in 1                       | ABPHomogeneousComponent.lean
+'(D+1)^2'                    |    10 in    6 |    10 in    6 | 10 in 6                      | DescentCanvasPricePolynomial.lean, DescentFallbackPeriodTariff.lean, DescentResetIssuedCatalogPrice.lean, DescentResetPreparedInvoice.lean
+'(d+1)^2'                    |     1 in    1 |     1 in    1 | 1 in 1                       | GridCircuitTransfer.lean
+'(D + 1)^2'                  |     0 in    0 |     0 in    0 | 0                            | 
+'(D+1) ^ 2'                  |     0 in    0 |     0 in    0 | 0                            | 
+'(d + 1) ^ 2'                |     0 in    0 |     0 in    0 | 0                            | 
+'(d + 1)^2'                  |     0 in    0 |     0 in    0 | 0                            | 
+'(d+1) ^ 2'                  |     0 in    0 |     0 in    0 | 0                            | 
+'(s+1)^2'                    |     0 in    0 |     0 in    0 | 0                            | 
+'(s + 1)^2'                  |     0 in    0 |     0 in    0 | 0                            | 
+'(s+1) ^ 2'                  |     0 in    0 |     0 in    0 | 0                            | 
+'(s+2) ^ 2'                  |     0 in    0 |     0 in    0 | 0                            | 
+'zariski'                    |     0 in    0 |     0 in    0 | 0                            | 
+'affineZariskiClosure'       |     9 in    6 |     9 in    6 | 9 in 6                       | ConnectedFormulaForcing.lean, FixedCutFamilyForcing.lean, ForceSelection.lean, ForcedRankSums.lean
+'Zariski'                    |    14 in   10 |     9 in    6 | 14 in 10                     | ABPFirstCutBorder.lean, ABPFirstCutRegroup.lean, ConnectedFormulaForcing.lean, DegreeBorder.lean
+'sqrt (Real.log'             |     2 in    2 |     2 in    2 | 2 in 2                       | ConnectedFormulaForcing.lean, FixedPathFormula.lean
+'Real.sqrt (Real.logb'       |     2 in    2 |     2 in    2 | 2 in 2                       | ConnectedFormulaForcing.lean, FixedPathFormula.lean
+'sqrt(Real.log'              |     0 in    0 |     0 in    0 | 0                            | 
+'√(Real.log'                 |     0 in    0 |     0 in    0 | 0                            | 
+'Real.log (2 *'              |     0 in    0 |     0 in    0 | 0                            | 
+'Real.log (2*'               |     6 in    1 |     6 in    1 | 6 in 1                       | TaggedRadixPrice.lean
+'log (2 *'                   |     0 in    0 |     0 in    0 | 0                            | 
+'log (2*'                    |     8 in    2 |     8 in    2 | 8 in 2                       | TaggedGapScale.lean, TaggedRadixPrice.lean
+'logb 2 (2 *'                |     2 in    1 |     2 in    1 | 2 in 1                       | PathBlockGrowth.lean
+'logb 2 (2*'                 |    21 in   10 |    21 in   10 | 21 in 10                     | CollapseOracle.lean, CollapseTagHeight.lean, DescentCopyLog.lean, DescentDyadicOpenNetworks.lean
+'boundaryEdges'              |    28 in    7 |    28 in    7 | 28 in 7                      | ConnectedBlockLoad.lean, ConnectedCut.lean, FixedCutFamilyForcing.lean, FixedGridCircuit.lean
+'norm_sq'                    |     8 in    3 |     8 in    3 | 8 in 3                       | CubeExclusion.lean, ProbeDensity.lean, ProbePayloadStrip.lean
+'‖ ^ 2'                      |     6 in    4 |     6 in    4 | 6 in 4                       | CubeExclusion.lean, ForceApproximation.lean, ForceLegBound.lean, OrthogonalCutLoad.lean
+'‖^2'                        |     9 in    6 |     9 in    6 | 9 in 6                       | BallWidth.lean, ProbeAltimeter.lean, ProbeDensity.lean, ProbePayload.lean
+'(1/12)'                     |     0 in    0 |     0 in    0 | 0                            | 
+'(1 / 12)'                   |     0 in    0 |     0 in    0 | 0                            | 
+'Real.sqrt r'                |     0 in    0 |     0 in    0 | 0                            | 
+'sqrt r'                     |     0 in    0 |     0 in    0 | 0                            | 
+'Real.sqrt h'                |     3 in    3 |     3 in    3 | 3 in 3                       | TaggedWideCalendarReduction.lean, TaggedWidthLimit.lean, TaggedWidthProtocol.lean
+'sqrt b'                     |     9 in    4 |     9 in    4 | 9 in 4                       | FixedCutFamilyForcing.lean, FixedGraphABP.lean, FixedGridCircuit.lean, PathBlockGrowth.lean
+'Real.log(Real.log'          |     0 in    0 |     0 in    0 | 0                            | 
+'logb 2 (Real.logb'          |     0 in    0 |     0 in    0 | 0                            | 
+'Nat.log 2 (Nat.log'         |     0 in    0 |     0 in    0 | 0                            | 
+'4 ^ ('                      |     0 in    0 |     0 in    0 | 0                            | 
+'4^('                        |    70 in   36 |    70 in   36 | 70 in 36                     | DescentCanvasNumericBill.lean, DescentCanvasPricePolynomial.lean, DescentPackedCanvasTariff.lean, DescentSortLiftHeight.lean
+'(h+1) ^'                    |     0 in    0 |     0 in    0 | 0                            | 
+'(h + 1)^'                   |     1 in    1 |     1 in    1 | 1 in 1                       | DescentPacketPullInvoiceVolume.lean
+'(h+1)^'                     |   260 in   80 |   260 in   80 | 260 in 80                    | DescentArgumentGeometryReceipt.lean, DescentArgumentRowVolume.lean, DescentArgumentWordRectangle.lean, DescentDatedOperandPageTariff.lean
+'4^d'                        |     4 in    1 |     3 in    1 | 4 in 1                       | TaggedSortLiftRecursive.lean
+'d !'                        |     1 in    1 |     1 in    1 | 1 in 1                       | TaggedWideCalendarEndpointSteps.lean
+'d!'                         |    48 in   18 |    48 in   18 | 48 in 18                     | BudgetSelectedOccupiedPorts.lean, DescentCutStoredPointerSites.lean, DescentProfiledOrdinarySpans.lean, DescentPurchasedFinalSiteArguments.lean
+'depth_ge'                   |     0 in    0 |     0 in    0 | 0                            | 
+'le_depth'                   |     3 in    3 |     3 in    3 | 3 in 3                       | DescentPrimitiveGuardedRoots.lean, FormulaPartitionAssembly.lean, FormulaPartitionPaths.lean
+'≤ g.depth'                  |     0 in    0 |     0 in    0 | 0                            | 
+'.depth ≥'                   |     0 in    0 |     0 in    0 | 0                            | 
+'Det'                        |    24 in   18 |    12 in    6 | 24 in 18                     | CheapISAMachine.lean, DescentFirstColonyPadding.lean, DescentNamedResetArchiveTags.lean, DescentPackedRejectionImage.lean
+'BoundedDegree'              |     5 in    1 |     5 in    1 | 5 in 1                       | GraphClassification.lean
+'IsMinor'                    |     0 in    0 |     0 in    0 | 0                            | 
+'contractEdge'               |     0 in    0 |     0 in    0 | 0                            | 
+'edgeContract'               |     0 in    0 |     0 in    0 | 0                            | 
+'w:sqrt'                     |    26 in    5 |    25 in    4 | 162 in 58 (its regex excludes a preceding dot; see second log) | FixedWidthGrowth.lean, PathBlockGrowth.lean, ProbeDensity.lean, ProbeFixedFundedSignedRow.lean
+'rankSumsOn'                 |    21 in    6 |    21 in    6 | -                            | ABPFirstCutBorder.lean, ABPFirstCutRegroup.lean, CircuitSlotBorder.lean, FixedCutFamilyForcing.lean
+'meanWidth'                  |     6 in    1 |     6 in    1 | -                            | BallWidth.lean
+'Lean proves'                |     0 in    0 |     0 in    0 | -                            | 
+mem_watch: peak 0.01 GB of a cap of 4.0 GB (read about once a second); 7 s; exit 0

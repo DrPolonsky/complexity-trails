@@ -3,10 +3,18 @@
 Scout run 299 of 13 Dec 2026; revised by scout run 317 of 14 Dec 2026 after the first
 audit (`ledger/2026-12-13-K-22-auditor-1.md`, fail). Status claimed: sourced, at the
 read depth given per item (first preprint: full text, TeX and PDF; companion: pp. 1 to
-9; Lean: text of the named files and a text search of `lean/OAI/Hierarchy/` with the
-terms and counts of section 5.3). Not audited after the revision. Everything marked
+9; Lean: text of the named files), for what the sheet says of the two preprints, the
+price theorem, the registry search, the public responses, the definitions of the four
+classes beside the standard ones, and the seed check. Whether a Lean counterpart exists
+for the rows of N41 is not part of this sheet: issue K-22a, draft
+`notes/k/K-22a-lean-counterparts-draft.md` (ruling `ledger/2026-12-14-K-22-chair-2.md`).
+Not audited after the revision. Everything marked
 "scout's remark" or "scout's reading" is a reading of a scout and is unaudited.
-Hand-ins: `ledger/2026-12-13-K-22-scout-1.md`, `ledger/2026-12-14-K-22-scout-2.md`.
+Hand-ins: `ledger/2026-12-13-K-22-scout-1.md`, `ledger/2026-12-14-K-22-scout-2.md`,
+`ledger/2026-12-14-K-22-scout-3.md` (run 328, after the second audit,
+`ledger/2026-12-14-K-22-auditor-2.md`, and the chair's ruling
+`ledger/2026-12-14-K-22-chair-1.md`: defects N1 to N7 only; the column of Lean
+counterparts, now in `notes/k/K-22a-lean-counterparts-draft.md`, issue K-22a).
 
 **Kind of source.** Both papers of this sheet are preprints in a public repository of
 the organization OpenAI. They are not refereed. The repository's own README calls its
@@ -442,15 +450,18 @@ determined here.
    $n\ge1$ (2).
 6. Subtraction gates: in Lean (72 to 74; 19) and in the preprint (4); not in Mahajan's
    formula (2) or circuit (3) definitions, which have $+$ and $\times$.
+7. Degree bound in the definition of VF: Lean's `IsVF` requires `PFamily`, a
+   polynomially bounded total degree (165; 61 to 63); the survey's definition of VF
+   (p. 2, page image) precedes its standing condition on the degree (p. 3) and states
+   none. On p. 3 the survey says why: "Why didn't we face this problem when considering
+   VF? Simply because a formula of size $t$ cannot compute a polynomial of degree more
+   than $t+1$."
 
 Not listed as differences:
-- The degree bound. Lean writes it into each of the four class definitions; the survey
-  states it once as a standing condition (p. 3) and repeats it for VP and VNP (pp. 3, 5).
-  Its definition of VF (p. 2) precedes that condition and states none; on p. 3 it asks
-  "Why didn't we face this problem when considering VF? Simply because a formula of size
-  $t$ cannot compute a polynomial of degree more than $t+1$." Scout's reading: the
-  standing condition of p. 3 ("Henceforth") covers VBP (p. 11) as well; the survey does
-  not repeat it there.
+- The degree bound in VP, VNP and VBP. Lean writes it into each class definition; the
+  survey states it once as a standing condition (p. 3) and repeats it for VP and VNP
+  (pp. 3, 5). Scout's reading: the standing condition of p. 3 ("Henceforth") covers VBP
+  (p. 11) as well; the survey does not repeat it there.
 - The number of variables: a standing condition in the survey (p. 2), before VF; in Lean
   in each class.
 - The ABP size measure: Lean counts vertices plus edges (156), the preprint vertices and
@@ -504,51 +515,9 @@ the repository's own descriptions (unrefereed), quoted, not checked.
 
 ### 5.3 Lean counterparts of the items of N41
 
-Files: `github:openai/math@0a7d702ba75db81ba09de7600adeefcd637588c1`, path
-`lean/OAI/Hierarchy/<file name>`; every file named in this section lies directly in that
-folder. The items of N41 are statements of the first preprint (unrefereed).
-
-**Search record (second run, 14 Dec 2026).** A script of mine, kept outside the
-repository (`K-22-scout-2/scripts/leansearch.py` in the scratch folder of the run), reads
-every `.lean` file under `lean/OAI/Hierarchy/` as text: 9819 files, 1,021,691 lines.
-For each term it counts the lines and the files that contain it, once in the raw text
-and once with `--` and `/- -/` comments removed. A term is a fixed, case-sensitive
-substring unless marked "word" (a whole word). Peak memory 0.27 GB, 14 s. Counts below
-are "lines in files", raw text; "code" gives the count without comments where it
-differs. Positive finds of the first run (declaration names) were confirmed by the
-audit's declaration search (`checks/audit_K-22_leannames.log`) and are not repeated.
-
-- `sorry`: 0 (raw and code). `axiom` (word): 1 line in 1 file, `FlatPrices.lean`
-  line 12, inside a docstring ("axiom of the system recovers the Euclidean distance");
-  0 in code.
-- `SpectralPlacementPrices`: 89 lines in 46 files; no line of the form
-  `structure|class|def|abbrev|inductive SpectralPlacementPrices`; the files import it
-  from `OAI.LinearAlgebra.SpectralBooks.SpectralPlacementPrices.*`, outside the fetched
-  folder (not opened).
-- The terms of each row of the table are given in its cell. "Not found after a search
-  under ..." means 0 hits, or hits whose lines I read and none of which states the item.
-  "Not determined" means hits that I did not read.
-
-"Qualitative" below means: the Lean statement excludes size $n^k$ for each fixed $k$,
-or polynomial size, without the paper's exponent.
-
-| N41 item | Counterpart found as text (declaration, file) | Remark (scout's) |
-| --- | --- | --- |
-| 1 Models | `HasFormula` ("At most `s` binary operation gates, with arbitrary scalar or variable leaves"), `HasABP`, `ABP.size` (`Models.lean`); `circuitModel` (`GridCircuitTransfer.lean`, from `HasCircuit`), `formulaModel` (`PathFormulaTransfer.lean`), `abpModel` (`FixedGraphABP.lean`) | formula leaves are scalars or variables, not affine forms |
-| 2 Degree-component border size | `degreeModelClosure`, `DegreeBorderAtMost` (`DegreeBorder.lean`; closure over `AlgebraicClosure F`); `GraphBorderAtMost` (`FixedWitnessTransfer.lean`) | |
-| 3 Projection lemma | `degreeModelClosure_projection`, `DegreeBorderAtMost.projection` (`DegreeBorderProjection.lean`): "Any bounded exact simulation of the extracted component under projection transfers the same cost bound"; `HasFormula.homogeneousComponent` (`FormulaHomogeneous.lean`); `HasFormula.project` (`FormulaProjection.lean`) | the bounds $O((s+1)(D+1)^2)$, $O((s+1)^2)$: not found after a search under `(D + 1) ^ 2` (0), `(s + 1) ^ 2` (0) |
-| 4 Price theorem | `HomogeneousFlat`, `AllHomogeneousFlats` (`FlatPrices.lean`), used as a hypothesis; `prime_flats : UnboundedPrimeFieldFlats` (`PrimeFlats.lean`, "Prime fields admit spectral flats of unbounded dimension"); `diagonal_eq_meanWidth` (`BallWidth.lean`); `meanWidth_image_le_sqrt_card` (`BallWidth.lean`): mean width of at most $\lvert J\rvert$ points of the unit ball $\le\sqrt{2\pi}\sqrt{\lvert J\rvert}$ | the ball bound found is $\sqrt{\lvert J\rvert}$. The bound $\sqrt{\log(2\lvert S\rvert)}$: `log (2` gives 9 lines in 3 files (`DescentTerminalFrozenLength.lean`, `TaggedGapScale.lean`, `TaggedRadixPrice.lean`), read: none states it; `sqrt` (word) gives 162 lines in 58 files, not read: not determined. (iv): `Zariski` gives 14 lines in 10 files (9 in 6 in code); `ForceSelection.lean` speaks of a "target price, including when the target belongs only to the Zariski closure" (line 39, docstring); whether a declaration states (iv) as the paper does: not determined. (iii): no search with recorded terms: not determined |
-| 5 Terminals | `equalityWireRaw_price`, `equalityWireRaw_price_antipodal` (`GraphWirePrice.lean`: "For antipodal unit endpoints the wire product attains the sum of its leg widths") | $\lVert a_C\rVert^2=\lvert\partial C\rvert$: `edgeBoundary` gives 0; `boundary` (word) gives 764 lines in 262 files, not read: not determined |
-| 6 One cut per summand | `cut_price_le`, `force_cut_rank` (`ForceCutRank.lean`); `hard_load_le_of_rankSumsOn` (`ForcedRankSums.lean`: "First-hit decompositions may use a different low-rank cut in every term"); `fixed_cut_family_hard` (`FixedCutFamilyForcing.lean`) | qualitative (scout's reading of the docstrings); $\log R\ge\tfrac12w\sqrt b$: `√` gives 1 line (a comment in `DescentColonySeries.lean`, on $(\sqrt2)^{-s}$); `sqrt` (word), 162 lines in 58 files, not read: not determined |
-| 7 Balanced slot sets | `circuit_balanced_factors` (`CircuitBalancedFactors.lean`); `balancedFamily`, `cutFactorization_of_products` (`CircuitSlotFactors.lean`); `border_circuit_slot_sums`, `border_circuit_wire_cut_sums` (`CircuitSlotBorder.lean`, docstring: rank at most $(3s+1)(d+1)$ on each balanced cut) | the Lean rank bound in the docstring is $(3s+1)(d+1)$; the paper's is $C(s+1)(d+1)^2$ |
-| 8 Grid theorem | `balanced_cut` (`GridBalancedCuts.lean`); `fixed_grid_hard`, `grid_witness_of_flats` (`FixedGridCircuit.lean`); `FixedGridCircuitHardness` (`GridCircuitTransfer.lean`: for every $k$ some fixed grid size $h$ and $N$ with no border circuit of size $n^k$ for $n\ge N$); `grid_witness_separation` (`GridSeparation.lean`, under the hypothesis `GraphBorderNecessity F`) | qualitative (scout's reading of the docstrings); $n^{\Omega((\log n)^{1/12})}$: not found after a search under `1 / 12` (0), `1/12` (0), and `379.md` says it is unformalized; $q^{\Omega(\sqrt r)}$: `sqrt` hits not read: not determined |
-| 9 Prefixes | `abp_first_cut`, `hasABP_first_cut` (`ABPFirstCut.lean`: "one summand per allowed cut and a matrix-rank bound given by the size budget", over a family of cuts that hits every order); `border_abp_wire_cut_sums` (`GraphWireFirstCut.lean`) | stated for a family of cuts, not for one cardinality $k$ |
-| 10 Binary-tree theorem | `trees_eventually_not_borderABP_of_flats`, `trees_not_borderABP_of_flats`, `trees_not_isVBP_of_flats` (`TreeABPSeparation.lean`); `log_cutwidth_unbounded` (`BinaryTreeCutwidth.lean`); `BinaryTree.isVP` | qualitative (scout's reading of the docstrings); $n^{\Omega(\sqrt{\log\log n})}$: not found after a search under the regular expression `log \(Real\.log\|log\(log\|loglog\|log log` (0); $q^{\Omega(\sqrt h)}$: `sqrt` hits not read: not determined |
-| 11 Coefficient extraction at product gates | In the paper's form: not determined. Search: `4 ^ d` (0) and `(h + 1) ^` (0), the factors of the count $4^dd!(h+1)^{d-1}$; `factorial` (1 line, `DescentCanonicalScalars.lean` line 27, a cardinality of tags, not this lemma); `Delta` (39 lines in 17 files, read: 22 are the option name `lazyProjDelta`, 17 the names `noDelta`, `reserveDelta`; none is the tensor $\Delta_B$); `diagonal` (160 lines in 59 files), `split` (4397 lines in 1613 files), `address` (6563 lines in 2515 files): not read. Different decomposition found: `hasFormula_factorization` (`FormulaPartitions.lean`: "One tensor of grouped rank at most `(s+2)^24` for each surjective slot coloring"), `hasFormula_sparse_factorization`, `partition_factors` (`FormulaPartitionRank.lean`) | |
-| 12 Placement of the leaves | Not determined. Search: `placement` (7812 lines in 1727 files), `Placement` (1968 lines in 973 files), `cluster` (84 lines in 39 files), `scale` (5215 lines in 1078 files), `dyadic` (900 lines in 370 files); the hits were not read (the first run's "not found" is withdrawn). Related: `blockCount` ($\log_2\lvert V\rvert+1$), `connected_force_of_partition_closure` (`ConnectedFormulaForcing.lean`) | |
-| 13 Short trees | `connected_formula_force`, `fixed_path_hard`, `paths_eventually_not_borderFormula_of_flats`, `paths_not_borderFormula_of_flats` (`FixedPathFormula.lean`); `exists_balanced`, `exists_balanced_cost` (`FormulaBalance.lean`); `depth` (`FormulaDepth.lean`) | qualitative (scout's reading of the docstrings). Determinant bound: not found after a search under `det` (word: 11 lines in 2 files, read: a variable `det : BitNetwork ...` in `DescentTerminalWeightedHost.lean` and `det : Deterministic P` in `TaggedShorterHistory.lean`), `determinant` (0), `Matrix.det` (0). $q^{c\log d}$ and $h\ge c'w\log d$: no search with recorded terms: not determined |
-| 14 Classification | `GraphUpperBounds`, `GraphBorderNecessity` (structures), `LowDegreeGraphTheorem` (a definition: flats imply both) in `GraphClassification.lean`. Search: `GraphUpperBounds` gives 2 lines in 1 file (`GraphClassification.lean` lines 64, 84: the structure and the definition of `LowDegreeGraphTheorem`); `GraphBorderNecessity` gives 5 lines in 3 files (`GraphClassification.lean` 74, 84; `GraphWitnessSeparation.lean` 22, 26 and `GridSeparation.lean` 15, each a hypothesis `lower`); `LowDegreeGraphTheorem` gives 5 lines in 5 files (its definition, `GraphClassification.lean` 83; a hypothesis in `Conditional.lean` 20, `ConditionalGrid.lean` 12, `GraphWitnessSeparation.lean` 36, `PaperBounds.lean` 24). So no line concludes `GraphUpperBounds F` or `GraphBorderNecessity F`; the two names occur as hypotheses in two files, and the other three files take `LowDegreeGraphTheorem F`, which unfolds to an implication with both as conclusion, as hypothesis. Degree obstruction: not found after a search under `obstruction` (3 lines in 2 files, `FixedMaskAdvice.lean`, `FixedMaskAdviceCounting.lean`, all in comments, on obstruction sets of colours; 0 in code) and `flattening` (30 lines in 17 files: `ABPFirstCutRegroup`, `DescentOrdinaryMarkFromVenue`, `DescentResetTapEmission`, `DescentSixPartySeed`, `GridReuse`, `MatrixBound`, `MatrixFieldTransfer`, and ten files `Probe*`); I read the 30 lines, not the declarations around them: none states the degree obstruction. Lemma 7.2 (minors): not found after a search under `minor` (word: 5 lines in 5 files, all comments on "major/minor" orders) and `Minor` (word: 0); `GraphProjection.lean` has subgraph `Embedding` and `extendLabel` (the subgraph projection of Section 2) | |
-| 15 Earlier work | not applicable | |
+The section moved to `notes/k/K-22a-lean-counterparts-draft.md` by the chair's ruling
+`ledger/2026-12-14-K-22-chair-2.md`; whether a Lean counterpart exists for the rows of N41
+is issue K-22a and is not answered by this sheet.
 
 ## 6. Public review since 24 Nov 2026
 
@@ -631,7 +600,7 @@ alone.
 | 11 "Each is the image, under one linear map per slot, of ... for every slot $v$." | Confirmed, p. 12. The source's form: an ordered full binary tree on the slots; $\ell_s$ nonnegative integers; the seed's "a binary tree" is weaker |
 | 12 "For every such tree on the slots of a connected $G$ there are $z_v$ ... for every node $s$." | Corrected: Lemma 6.3, p. 13, assumes $d\ge2$; the tree is an ordered full binary tree on the $d$ slots; $z_v$ lie in the terminal space; $c_0,C_0>0$ absolute |
 | 13 "For every tree $G$ with $2\le d\le w^{1/3}$: border formula size at least $q^{c\log d}$;" | Corrected: Theorem 6.1, p. 12, holds "for all sufficiently large $q$", over every field; $c>0$ absolute |
-| 13 "if the closure is taken over binary circuits of depth $h$, then $h\ge c'w\log d$." | Confirmed, p. 12 ("Moreover, if $Z_{G,q}$ lies in the Zariski closure of the degree-$d$ components of outputs of depth-$h$ binary arithmetic circuits over the algebraic closure, then $h\ge c'w\log d$"; $c'>0$ absolute). Whether this sentence carries "all sufficiently large $q$" from the theorem's first sentence is not stated in the source |
+| 13 "if the closure is taken over binary circuits of depth $h$, then $h\ge c'w\log d$." | Corrected: Theorem 6.1, p. 12, states it as "Moreover, if $Z_{G,q}$ lies in the Zariski closure of the degree-$d$ components of outputs of depth-$h$ binary arithmetic circuits over the algebraic closure, then $h\ge c'w\log d$" ($c'>0$ absolute), for a tree on $d$ vertices with $2\le d\le w^{1/3}$; its proof (p. 15, page image; `path.tex` lines 224 to 233) concludes "for all sufficiently large $w$" and then "Unfolding a binary circuit into a formula preserves its depth and its output, giving the claimed circuit depth bound as well". The seed omits that quantifier |
 | 13 "For the path with $q=n$: $n^{\Omega(\log\log n)}$;" | Confirmed, p. 2; p. 16 |
 | 13 "the same for the determinant of order $n$." | Confirmed, p. 2; p. 16 |
 | 14 "$Z_{G,q}$ has size polynomial in $d+q$ on a class of graphs if and only if: ..." | Corrected: Theorem 7.1, p. 16: fix a field and a class $\mathcal G$ of nonempty finite loopless multigraphs; in each model, a single polynomial in $d+q$ bounds the size of $Z_{G,q}$ for every $G\in\mathcal G$ and every integer $q\ge2$ iff the parameters of the seed are bounded on $\mathcal G$; upper bounds exact, necessary conditions for degree-component border size; also a sequence form at $q=n$ |
@@ -665,10 +634,10 @@ alone.
 | Lean files: the challenge file (216 lines, imports Mathlib only) defines the four classes and states `strict_inclusions` | Confirmed: section 5.1 |
 | Lean files: the `.json` names the solution module and the three axioms | Confirmed: section 5.2 |
 | Lean files: "In its formula model the leaves are variables or constants" | Confirmed: challenge file lines 69 to 74 |
-| Lean files: 9819 files, about 1.02 million lines | Confirmed: 9819 files, 1,021,691 lines (section 5.3) |
-| Lean files: "a text search there found no `sorry` and no `axiom` declaration" | Confirmed: section 5.3, search record (`sorry` 0; `axiom` only in a docstring of `FlatPrices.lean`) |
+| Lean files: 9819 files, about 1.02 million lines | Confirmed: 9819 files, 1,021,691 lines (search record now in `notes/k/K-22a-lean-counterparts-draft.md`) |
+| Lean files: "a text search there found no `sorry` and no `axiom` declaration" | Confirmed: search record now in `notes/k/K-22a-lean-counterparts-draft.md` (`sorry` 0; `axiom` only in a docstring of `FlatPrices.lean`) |
 | Lean files: "Nothing was built or checked" | Confirmed as a description; nothing built here either |
-| Lean files: "Which lemmas of section 1 have a Lean counterpart was not determined" | Confirmed as a description of the draft; this sheet determines them as text, with the limits of section 5.3 |
+| Lean files: "Which lemmas of section 1 have a Lean counterpart was not determined" | Confirmed as a description of the draft; this sheet does not determine them: issue K-22a, draft `notes/k/K-22a-lean-counterparts-draft.md` |
 | Raz 2013, doi:10.1145/2535928 | Confirmed at Crossref: "Tensor-Rank and Lower Bounds for Arithmetic Formulas", Raz, 2013, J. ACM |
 | Tavenas, Limaye, Srinivasan, doi:10.1145/3519935.3520044 | Confirmed at Crossref: same title, first author Tavenas, 2022, STOC |
 | Raz 2009, doi:10.1145/1502793.1502797 | Confirmed at Crossref |
@@ -687,7 +656,8 @@ alone.
 ### 7.3 N42 and N46, item 1, as statements about the source
 
 N42, the places "Used in items ...", checked against the source's own proofs (the
-first preprint, unrefereed, `paper.pdf` at the tag of section 2):
+first preprint, unrefereed, `github:openai/math@0a7d702ba75db81ba09de7600adeefcd637588c1`,
+path `preprints/Paths-trees-and-grids-separate-Valiants-hierarchy-November-24-2026/paper.pdf`):
 
 - Property 1 (grading by degree; truncation; scaling), "Used in items 2, 3, 7":
   confirmed for item 3 (Lemma 2.1, p. 5: components through degree $D$ by
@@ -754,8 +724,8 @@ abstract's sentence is not judged here.
   `preprints/Paths-trees-and-grids-separate-Valiants-hierarchy-November-24-2026/README.md`) says "The Lean
   development proves all three strict inclusions for the exact arithmetic classes over
   every field". `379.md` (same repository) says the grid exponent is unformalized. The
-  Lean statements found in section 5.3 are qualitative, and the classification appears
-  there only as a hypothesis (text search; nothing built).
+  Lean statements beside the paper's rows: issue K-22a, draft
+  `notes/k/K-22a-lean-counterparts-draft.md`.
 
 Scout's remark, replacing a line of the first run: the abstract's first sentence is
 not qualified by the full text in what was read; the first run's line set it against
@@ -768,11 +738,13 @@ the border statements, a comparison that the source does not make.
   rest of its 86 pages: not opened.
 - Formulas: read on page images for every statement of section 3 (pp. 2, 5 to 13,
   15, 16, 18) and for the companion pp. 2, 8, 9. Taken from the TeX only, not seen on
-  an image: pp. 3, 4, 14, 17, 19 to 21 of the first preprint (proof of Lemma 6.3, end
-  of the necessity proof, upper bounds of Section 7.2, references).
+  an image: pp. 3, 14, 17, 19 to 21 of the first preprint (proof of Lemma 6.3, end of
+  the necessity proof, upper bounds of Section 7.2, references). P. 4: from the TeX in
+  the first run; seen on the page image in the second run (the sentences of section 3,
+  "Conventions of the source", and of section 5.1). P. 15: seen on the page image again
+  in the third run (the end of the proof of Theorem 6.1, section 7.1).
 - The Lean files were read as text only. Nothing built. Whether a Lean declaration
-  states what its docstring says was not checked; section 5.3 relies on names,
-  docstrings and the statements printed in sections 5.1, 5.2.
+  states what its docstring says was not checked.
 - `OAI.Computability.VPVNP.ClassSeparation`, the type `SpectralPlacementPrices`, and
   `lean/formalization.yaml`, `lean/ComparatorChallenges/README.md`: not opened.
 - The two Zenodo deposits and the news pages: only registry records or search
@@ -781,11 +753,8 @@ the border statements, a comparison that the source does not make.
   companion's reference for closure): not resolved.
 - Mahajan is a survey chosen by me as the standard; other texts may differ. Second run:
   pp. 4, 6, 12 of the survey only in the text layer.
-- Second run, Lean search (section 5.3): the hits under `sqrt`, `boundary`, `diagonal`,
-  `split`, `address`, `placement`, `Placement`, `cluster`, `scale`, `dyadic` were not
-  read; the items that depend on them are "not determined". For `flattening`,
-  `Zariski`, `log (2`, `det`, `minor`, `obstruction`, `Delta`, the matching lines were
-  read, not the declarations around them.
+- The Lean search and its unread hits: in `notes/k/K-22a-lean-counterparts-draft.md`
+  (issue K-22a).
 - Second run, the first preprint: the sentences added on pp. 2, 5, 9 (sections 3 and
   5.1) were checked in the text layer and the TeX, p. 4 and the abstract (p. 1) on page
   images. Companion p. 7 ("$1\le T\le R(T)$"): text layer only; its symbols are not
