@@ -57,11 +57,12 @@ and after simplification of no larger depth and no more non-constant leaves.
 **The Karchmer-Wigderson game** $\mathrm{KW}_f$ of a non-constant $f$ on $N$ bits:
 Alice holds $x\in f^{-1}(1)$, Bob holds $y\in f^{-1}(0)$, they must name $i$ with
 $x_i\ne y_i$. $\mathrm{CC}$ is deterministic communication complexity (depth of the
-protocol tree). Taken from `notes/k/K-14-one-sided-coins.md` (status proved, ruling
-`ledger/2026-12-14-K-14-chair-3.md`): Lemma 1.4, $\mathrm{CC}(\mathrm{KW}_f)\le D(f)$;
+protocol tree). Taken from `notes/k/K-14-one-sided-coins.md`: Lemma 1.4 (status
+proved: ruling `ledger/2026-12-14-K-14-chair-3.md`, its table, row "Lemma 1.4"), $\mathrm{CC}(\mathrm{KW}_f)\le D(f)$;
 the reverse inequality $D(f)\le\mathrm{CC}(\mathrm{KW}_f)$ is cited there as K-12,
-Lemma 2.1 (`notes/k/K-12-k-level-protocol.md`, proved by ruling
-`ledger/2026-12-13-K-12-chair-1.md`; I did not reread its proof). In section 5 I prove
+Lemma 2.1 (`notes/k/K-12-k-level-protocol.md`; status proved: ruling
+`ledger/2026-12-13-K-12-chair-1.md`, its table, row "Lemma 2.1"; I did not reread its
+proof). In section 5 I prove
 the form I need for parity leaves directly.
 
 **Words of the seeds** (`e2/STATE.md`, "Origin of N47 to N57"). A *refuter* for a
@@ -125,7 +126,8 @@ $a_i$; there are $n_j(a_i)$ of them (for $j=0$ the child is a leaf and the facto
 
 (3) By (2) the set is non-empty iff $n_j(a_i)>0$ for every $i$. If $h$ is not
 constant, $h^{\diamond j}$ is not constant for every $j\ge1$
-(`notes/k/K-14-one-sided-coins.md`, Lemma 3.1, proved), and $n_0(b)=1$. If $h\equiv c$
+(`notes/k/K-14-one-sided-coins.md`, Lemma 3.1; status proved: ruling
+`ledger/2026-12-14-K-14-chair-3.md`, its table, row "Lemma 3.1"), and $n_0(b)=1$. If $h\equiv c$
 and $j\ge1$, then $n_j(1-c)=0$, so no $a$ with a coordinate $1-c$ occurs, while
 $h^{-1}(b)=\{0,1\}^m$ for $b=c$.
 
@@ -828,7 +830,7 @@ compares each such number of the note with its log (log
 
 | Part | What | Cases | Result | Log lines |
 | --- | --- | --- | --- | --- |
-| A | $D$ and $D_\oplus$ of all functions of 4 variables, by full closure | 65536, two leaf sets | depth at most 1 to 5: 58, 742, 17806, 65440, 65536 functions for $D$, as in `checks/K-15b_closure4.log` (the method is in `notes/k/K-15b-tiny-bases.md`, 2.1, audited; reference corrected after the first audit, m11); controls $\wedge_2$ 1, $\oplus_2$ 2, $\oplus_3$ 4, $\oplus_4$ 4, $\mathrm{maj}_3$ 3, $\wedge_4$ 2 agree with its section 3 | "mode 0 layer 1:" to "mode 0 layer 5:"; "D(and2) =", "D(xor2) =", "D(xor3) =", "D(xor4) =", "D(and4) =", "D(maj3) ="; in `checks/K-15b_closure4.log`, "layer 1:" to "layer 5:" |
+| A | $D$ and $D_\oplus$ of all functions of 4 variables, by full closure | 65536, two leaf sets | depth at most 1 to 5: 58, 742, 17806, 65440, 65536 functions for $D$, as in `checks/K-15b_closure4.log` (the method is in `notes/k/K-15b-tiny-bases.md`, 2.1, audited, verdict pass: `ledger/2026-12-14-K-15-auditor-2.md`; reference corrected after the first audit, m11); controls $\wedge_2$ 1, $\oplus_2$ 2, $\oplus_3$ 4, $\oplus_4$ 4, $\mathrm{maj}_3$ 3, $\wedge_4$ 2 agree with its section 3 | "mode 0 layer 1:" to "mode 0 layer 5:"; "D(and2) =", "D(xor2) =", "D(xor3) =", "D(xor4) =", "D(and4) =", "D(maj3) ="; in `checks/K-15b_closure4.log`, "layer 1:" to "layer 5:" |
 | B | N51, Props 3.1 to 3.3, Cor 3.4 (1), $m=2$, $c=2$, all $R\subseteq\{0,1\}^2$ with $\lvert R\rvert\ge2$, all $\nu,\rho$ | 14 kernels, 7072 pairs each, 276 to 348 factorizations each | identity of 3.1 (1) at $k=2$ on all inputs; $D(M_j)\ge D(\nu_j)$; $D(M_j)\ge D(\rho)$ for non-constant $\nu_j$; $B\ge D(h\diamond h)$ (exact values from A); $2B\ge3D(h)$: no violation. The least $B$ at $k=2$ equals $D(h\diamond h)$ for every kernel ($2$ for $\wedge_2$-like, $4$ for $\oplus_2$). The hypothesis "$h$ not constant" is needed: $h\equiv0$, $\nu\equiv00$, $\rho=\oplus_2$ gives $D(M)=0<D(\rho)=2$ | "search size:"; the fourteen lines "h=[...]:" (factorizations, least $B$; $\wedge_2$: "h=[0, 0, 0, 1]:", $\oplus_2$: "h=[0, 1, 1, 0]:"); "constant kernel h=0, nu=const 00" |
 | C | N52, Lemma 2.1 | every kernel for $(m,k)=(2,2),(2,3),(3,2)$ | bijection; number of consistent labellings $=2^{m^k}$ (full count for $(2,2),(3,2)$); product count $\prod_in_j(a_i)$ and support in 414336 cells: no violation; constant kernel: support fails | "(m,k)=(2,2):", "(m,k)=(2,3):", "(m,k)=(3,2):"; "product-count and support checks:"; "constant kernel h=0, m=2, k=2:" |
 | D | N55, Lemmas 4.2, 4.3 | $m=4,5,6$, six maps $\sigma$ (three pseudo-random, first column, sum of rows, diagonal), $2^{m-3}$ disjoint pairs each | Lemma 4.2 and $2\,\mathrm{rank}\ge\lvert U\rvert$ (Gaussian elimination, independent of the forest argument); least ranks 8 to 46 against $T=2,4,8$ (the first version said 8 to 37; first audit, m9) | the eighteen lines "sigma=...: least rank over the pairs" under "m=4: T=2", "m=5: T=4", "m=6: T=8" |
@@ -841,8 +843,9 @@ compares each such number of the note with its log (log
 | F | N54, Prop 6.2, Prop 6.3 (1), Lemma 6.1 (1) | $f,g\in\{\wedge_2,\vee_2,\oplus_2,\mathrm{maj}_3\}$, 16 pairs, optimal formulas ($L$ by a leaf-size closure) | $o_{ij}=o^f_io^g_j$; row and column sums; 236 live row contexts keep at least $L(g)$ leaves, all in the row; a column context with a dead row keeps 1 leaf $<L(\wedge_2)=2$ | "L(and2)=L(or2)=2"; "composed formulas: 16 pairs"; "column context with a dead row" |
 | F′ (run 364) | N54, Lemma 6.1 (2), Prop 6.4 (2) and its example, the example of the correction | the same 16 pairs; $\wedge_3\diamond\vee_2$ | 116 column contexts with every row live keep at least $L(f)$ leaves, all in the column; in 236 live row contexts the kept leaves are exactly $q$ copies of $G$, $1\le q\le o^f_i$; the $\oplus_2$ example gives $q=1$; the $C=1$ example keeps 1 of 3 column leaves. Prop 6.3 (2) (averaging) is not tested (first audit, m11) | "116 column contexts"; "Prop 6.4 (2) example:"; "m12: and3 <> or2" |
 
-These are tests beside the proofs, not steps of them. No value of the audited sheets
-K-15 and K-15b contradicts a bound of this note: the only exact values used (part A
+These are tests beside the proofs, not steps of them. No value of the sheets K-15
+(audited, verdict pass: `ledger/2026-12-13-K-15-auditor-1.md`) and K-15b (audited,
+verdict pass: `ledger/2026-12-14-K-15-auditor-2.md`) contradicts a bound of this note: the only exact values used (part A
 controls, $D(\oplus_4)=4$, $D(\wedge_4)=2$, the lines "D(xor4) =" and "D(and4) =" of
 `checks/K-28_small_cases.log`) agree with K-15b, section 3, and the bound
 $B$ of Proposition 3.1 is at least the exact $D(h\diamond h)$ in every case of part B.
@@ -850,7 +853,8 @@ $B$ of Proposition 3.1 is at least the exact $D(h\diamond h)$ in every case of p
 ## 8. What is in print
 
 Taken from the scout's note `notes/k/K-28-prior-art.md` (runs 339 and 343). **That note
-is handed in and not audited**; its second half (N51, N55, N54, N52) rests on few
+is handed in and not audited** (no audit of it is in `ledger/`; the board's row of K-28
+says the audit is owed); its second half (N51, N55, N54, N52) rests on few
 queries (two or three web queries per item). Every row below is quoted from it, at the
 read depth it records; I did not open the sources. Where it records no source, the
 search record stays open.
@@ -895,8 +899,10 @@ search record stays open.
   "inner", "outer" (five web queries in all). Set beside claim 3 by the scout's note
   (added after the first audit, m14): the restriction step (fix all blocks but one) is
   printed for the outer function $\vee_m$ only, GMWW revision 11, Theorem 3.10, p. 22, as
-  recorded in the audited sheet K-03a, row GM-4, and quoted in the unaudited note K-27,
-  item 6a (a special case, for size and $\vee$, not of the bound on $D(M)$). Nearest
+  recorded in the sheet K-03a, row GM-4 (audited, verdict pass:
+  `ledger/2026-12-08-K-03a-auditor-2.md`), and quoted in the note
+  `notes/k/K-27-prior-art.md`, item 6a (not audited: `ledger/2026-12-14-K-27-auditor-1.md`
+  says so) (a special case, for size and $\vee$, not of the bound on $D(M)$). Nearest
   lead for claims 1 to 3: Ignatiev, Mihajlin, Smal, ECCC TR22-016 revision 1, Definitions
   5 and 7 and Conjecture 6 (text layer; an XOR-composition through inner maps with $k$
   output bits, and a game for maps with several output bits); by the scout's reading
@@ -905,11 +911,12 @@ search record stays open.
   "self-reducible", "downward self-reducible", "functional equation", "random Boolean
   function", "composition with itself", "for almost all" (three web queries). The count
   of formulas by size is a lead only (Wegener 1987; Jukna 2012), quoted by the scout
-  from the unaudited note K-27 and not reread; Lemma 4.5 above is argued here and does
+  from the note `notes/k/K-27-prior-art.md` (not audited, as above) and not reread; Lemma 4.5 above is argued here and does
   not use it.
 - **N54.** Claim 1, rows, for the outer function $\vee_m$ only: GMWW revision 11,
-  Theorem 3.10, p. 22, as recorded in the audited sheet
-  `notes/k/K-03a-composition-table-part-1.md`, row GM-4 (a special case). Rows for a
+  Theorem 3.10, p. 22, as recorded in the sheet
+  `notes/k/K-03a-composition-table-part-1.md`, row GM-4 (audited, verdict pass:
+  `ledger/2026-12-08-K-03a-auditor-2.md`) (a special case). Rows for a
   general outer function, columns, claims 2 and 3: no source found after a search
   under: "leaves per variable" or "per block" with "composition"; "formula size" with
   "restriction" and "composition"; "subfunctions" (Nečiporuk) with "block"; "context"
@@ -946,15 +953,16 @@ Every "no source found" above is a search record with few queries; the record is
 
 ## 10. What this note builds on, and what is not verified
 
-Built on: `notes/k/K-14-one-sided-coins.md`, Definition 1.1, Lemma 1.4, Lemma 2.1,
-Lemma 2.2, Lemma 2.3, Proposition 2.4, Lemma 3.1, Corollary 3.2 (proved; ruling
-`ledger/2026-12-14-K-14-chair-3.md`), read in the note in full for these statements;
-and two unnumbered paragraphs of K-14 quoted in section 2.2 with their places (the
-bound for the minimum over both players, re-checked from Lemma 2.2; the figure for
-product coins after Corollary 3.2) (list completed after the first audit, D2, m5);
+Built on: the statements of `notes/k/K-14-one-sided-coins.md` quoted in section 2.2,
+rows Q1 to Q15 of its table, read in K-14 in full; the status of each is the one its row
+gives, row by row. Outside that table: K-14, Lemma 1.4 (section 1 of this note) and K-14,
+Lemma 3.1 (Lemma 2.1 (3) of this note), each with its status at the place where it is
+used (repaired by order of the chair after the third hand-in; ruling
+`ledger/2026-12-14-K-28-chair-1.md`, item 2, read for the whole note);
 K-12, Lemma 2.1 ($D(f)\le\mathrm{CC}(\mathrm{KW}_f)$), as cited by K-14, not reread
-(used only in the comment on Corollary 3.2, not in a proof of this note). The audited
-sheet K-15b, section 3, for controls only.
+(used only in the comment on Corollary 3.2, not in a proof of this note). The sheet
+K-15b, section 3, audited with the verdict pass (`ledger/2026-12-14-K-15-auditor-2.md`),
+for controls only.
 
 Not verified:
 
@@ -966,6 +974,7 @@ Not verified:
   not read (section 2.2; added after the first audit, m13).
 - The root bound for polynomials over a field (Lemma 5.4): standard algebra, not
   sourced (added after the first audit, m8).
-- Section 8 is quoted from an unaudited scout's note; no source was opened in this run.
+- Section 8 is quoted from the scout's note `notes/k/K-28-prior-art.md`, not audited (see
+  the head of section 8); no source was opened in this run.
 - The script tests $m=2$ factorizations with $c=2$ only, and N55 at $m\le6$; larger
   cases rest on the proofs alone.
