@@ -1,0 +1,7 @@
+# run 295: caffeinate -i timeout 840 /usr/bin/time -l rect xor5 all dm 3 (binary: cc -O2 checks/K-15b_rect.c as of commit 2bf1155). Stopped by its 840 s limit while it built the side H of level 5 (so no /usr/bin/time lines). Only the level-4 line is used.
+function xor5 on n=5 variables; points all: |P1|=16 |P0|=16; mode De Morgan; full levels up to 3
+level 0: 10 maximal rectangles; top reached: no  (0.0 s)
+level 1: 92 maximal rectangles; top reached: no  (0.0 s)
+level 2: 2592 maximal rectangles; top reached: no  (0.0 s)
+level 3: 261960 maximal rectangles; top reached: no  (16.6 s)
+level 4: top not reached (all pairs of level 3 tried)  (101.8 s)
