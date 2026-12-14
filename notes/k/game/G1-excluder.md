@@ -1,11 +1,9 @@
 # G1, excluder line (K-34, round 1)
 
-Builder run 353, 14 Dec 2026. Opening position: GD-1 to GD-5 of `GAME.md`. Model unless
-said otherwise: De Morgan formulas as in the opening paragraph of `e2/STATE.md` and
-`notes/k/K-27-anatomy-of-a-refuter.md`, section 1 (gates $\wedge,\vee$ of fan-in 2,
-literals at the leaves, no constants, depth in gates, non-uniform); deterministic
-two-party protocols, cost the largest number of bits sent. $\log=\log_2$. Everything
-here is derived or computed, and not audited.
+Builder run 353, 14 Dec 2026. Opening position: GD-1 to GD-5 of `GAME.md`. Model: De
+Morgan formulas ($\wedge,\vee$ of fan-in 2, literals at the leaves, no constants, depth
+in gates, non-uniform), as in `e2/STATE.md`; deterministic protocols, cost the largest
+number of bits sent. $\log=\log_2$. All here is derived or computed, not audited.
 
 ## 1. Reply
 
@@ -15,40 +13,32 @@ here is derived or computed, and not audited.
 no defect and did not re-read them. Stands: for those statements. The part that rests on
 `notes/k/K-13-lower-bounds.md` (derived, audited once): not attacked in this round.
 
-**GD-2 (N49; K-27, section 2).** Statement: well formed for maps with $c$ output bits,
-$D$ of the worst output bit; T1 is its case $c=1$, $\pi=\mathrm{id}$, where the bound
-$2k$ equals $D(\oplus_{2^k})$ and claims no saving. Proof, step by step: Proposition 2.1
-(identity by induction; depth $(c-1+\lceil\log c\rceil)+2k+(c-1+\lceil\log c\rceil)$,
-Lemma 0b also at $t=1$); Lemma 2.2 (an additive bijection of $\mathbb F_2^c$ is linear;
-the fibres are cosets $\rho\circ\mathrm{GL}$); Lemma 2.3
-($C_{s-1}2^{s-1}(4c)^s<(32c)^s/8$ on $2c$ variables); Proposition 2.4 (the exponent
-algebra, $\log(2^c!)\ge(c-\log e)2^c$, $|\mathrm{GL}|<2^{c^2}$). One remark for its
-auditor, no defect: $d_\varepsilon(c)$ is not an integer; the first bound is monotone
-in $d$, so it is read at $\lfloor d_\varepsilon\rfloor$, and $D>\lfloor d_\varepsilon\rfloor$
-gives $D>d_\varepsilon$. The scripts of K-27 were not rerun. Stands.
+**GD-2 (N49; K-27, section 2).** Statement well formed ($c$ output bits, $D$ of the
+worst bit); T1 is its case $c=1$, $\pi=\mathrm{id}$, bound $2k=D(\oplus_{2^k})$. Checked
+step by step: Proposition 2.1 (depth $2(c-1+\lceil\log c\rceil)+2k$; Lemma 0b also at
+$t=1$); Lemma 2.2 (an additive bijection of $\mathbb F_2^c$ is linear); Lemma 2.3
+($C_{s-1}2^{s-1}(4c)^s<(32c)^s/8$); Proposition 2.4 ($\log(2^c!)\ge(c-\log e)2^c$,
+$|\mathrm{GL}|<2^{c^2}$, the exponent). Remark for its auditor, no defect:
+$d_\varepsilon(c)$ is not an integer; the bound is monotone in $d$, so read it at
+$\lfloor d_\varepsilon\rfloor$. Scripts of K-27 not rerun. Stands.
 
-**GD-3 (N50, claim 3).** Read against the audited sheet `notes/k/K-07-tree-evaluation.md`
-(sections 2.1 and 7). (i) The printed problem has a table at every node; $h^{\diamond k}$
-is the instance whose tables all equal the table of $h$, a special case. So "one table
-for all nodes" is no break for $h^{\diamond k}$; it matters only for $T'_{m,k}$. (ii)
-The seed's length $2^m+m^k$ is wrong for this road (K-07: it is that of $T'_{m,k}$ of
-N37); with a table at each node the source's length is $m^k2^m$, and its logarithm is
-still $m+k\log m$. (iii) Space $O(h\log d+d)$ for values of one bit is a scout's
-substitution, marked in K-07, section 2.1; the version caveat there concerns the STOC
-proof, not the journal version cited. (iv) The step from space to branching programs of
-$2^{O(s)}$ states is listed by K-07 (CMW12, p. A:7); not read by me. Fixing the tables
-as constants does not enlarge a branching program. The seed's conclusion is for
-branching programs only. Stands, with the length corrected as in K-07.
+**GD-3 (N50, claim 3).** Against the audited sheet `notes/k/K-07-tree-evaluation.md`,
+sections 2.1 and 7. (i) The printed problem has a table at every node; $h^{\diamond k}$
+is the instance with all tables equal to that of $h$, a special case; "one table for all
+nodes" matters only for $T'_{m,k}$. (ii) The seed's length $2^m+m^k$ is that of
+$T'_{m,k}$ (K-07); with a table per node it is $m^k2^m$, whose logarithm is still
+$m+k\log m$. (iii) Space $O(h\log d+d)$ for values of one bit is a scout's substitution
+(K-07, 2.1); the step from space to $2^{O(s)}$ states is listed there (CMW12, p. A:7),
+not read by me. Fixed tables do not enlarge a branching program. Stands, for branching
+programs, with the length corrected as in K-07.
 
-**GD-4 (N48, claim 4; K-27, section 3.1).** Statement: a promise problem; its set of
-pairs is not a rectangle, and it says nothing on pairs whose differences cancel in every
-column. Proof checked: the invariant, $\lceil\log m\rceil$ rounds of 2 bits, (c) from
-"no row is mute". Edges: $n=1$ (Bob sends 0 bits), $m=1$ (no rounds). One remark for the
-auditor, no defect: the protocol as described sends $\bot$, so Bob's message has $n+1$
-values; the bound $n+\lceil\log n\rceil+2\lceil\log m\rceil$ is that of the variant that
-sends some $j$ always, which the note's definition of "a protocol on a set of pairs"
-allows; for $n$ a power of 2 the two differ by one bit. T1 is not contradicted: the
-protocol is not one for the whole game. Stands.
+**GD-4 (N48, claim 4; K-27, section 3.1).** A promise problem: its pairs are not a
+rectangle; nothing is said where every column cancels. Checked: the invariant,
+$\lceil\log m\rceil$ rounds of 2 bits, (c) from "no row is mute"; edges $n=1$, $m=1$.
+Remark, no defect: with $\bot$ Bob's message has $n+1$ values; the bound with
+$\lceil\log n\rceil$ is that of the variant that always sends some $j$ (one bit less
+when $n$ is a power of 2), as the note's (a) says. Not a protocol for the whole game,
+so T1 stands. Stands.
 
 **GD-5 (N48, claim 1; K-27, section 3.2).** Proof checked; edge $t=m$ ($y$ empty, every
 $f_c$ constant, an AND of $t$ conjuncts). Computed: every case with at most 3 variables,
@@ -145,8 +135,8 @@ same for $\neg h$; (G2) $h$ is constant on no subcube of dimension $\lceil\log m
   most $2\lceil\log m\rceil$ and accepts $2^{m-1}>4m^2(3+\log m)+2m$, so (G1) fails. The
   item says nothing about parity.
 - T2, and, or: $\wedge_m$ has one 1 and fails (G3) and (G2). Rounding is untouched.
-- T3, kernel K1: $T_2^n$ is 1 on the subcube $x_1=x_2=1$ of dimension $n-2$, which
-  exceeds $\lceil\log n\rceil$ for $n\ge5$; it fails (G2). The saving of K1 is allowed.
+- T3, kernel K1: $T_2^n$ is 1 on the subcube $x_1=x_2=1$ of dimension $n-2$, at least
+  $\lceil\log n\rceil+1$ for $n\ge6$; it fails (G2). The saving of K1 is allowed.
 - T4, $\mathrm{maj}_3$: it lies in $\mathcal G_3$ ((G1) is empty at $m=3$), but the item
   is empty there: claim 2 needs $\#G\ge12>8$, and the bound of claim 4 is negative. No
   contradiction with $D_m(\mathrm{maj}_3\diamond\mathrm{maj}_3)=6$.
@@ -158,23 +148,17 @@ same for $\neg h$; (G2) $h$ is constant on no subcube of dimension $\lceil\log m
 
 ## 5. Depends on
 
-- Rulings `ledger/2026-12-13-K-12-chair-1.md`, `ledger/2026-12-14-K-14-chair-3.md`
-  (proved statements; GD-1 only). `notes/k/K-07-tree-evaluation.md` (sourced, audited;
-  GD-3 only). `notes/k/K-15b-tiny-bases.md` (computed, audited; values of T1 cited by
-  K-27).
-- `notes/k/K-27-anatomy-of-a-refuter.md` (handed in, not audited): the object of the
-  attacks on GD-2, GD-4, GD-5, and the words of the model. No lemma of it is used in
-  the annex: Lemma A.3, the walk of Corollary A.8 and the formula in disjunctive normal
-  form are proved there again.
-- `notes/k/K-32-opening-of-the-game.md` (scout note, not audited), section 4(a): only
-  for the mark on the bound from memory. Section 6: no source found that states claim 2,
-  after the searches listed there (terms: "one-sided" approximation, "random function",
-  "subrectangle", "implicant", "fortified", "fortification", "Karchmer-Wigderson"); the
-  record is open.
-- Seeds N48, N49, N50, N58: under test, not used.
-- `checks/G1-excluder_small.py`, log `checks/G1-excluder_small.log` (computed, not
-  audited; 1 s, peak 0.01 GB).
-- Status of the item: derived.
+- Rulings of K-12 and K-14 (proved; GD-1 only); `notes/k/K-07-tree-evaluation.md`
+  (sourced, audited; GD-3 only); `notes/k/K-15b-tiny-bases.md` (computed, audited).
+- `notes/k/K-27-anatomy-of-a-refuter.md` (not audited): the object of the attacks on
+  GD-2, GD-4, GD-5. No lemma of it is used in the annex; what the annex needs is proved
+  there again (Lemma A.3, the walk and the normal form of Corollary A.8).
+- `notes/k/K-32-opening-of-the-game.md` (scout note, not audited): section 4(a) only for
+  the mark on the bound from memory. Its section 6: no source found that states claim 2
+  after a search under "one-sided" approximation, "random function", "subrectangle",
+  "implicant", "fortified", "fortification", "Karchmer-Wigderson"; the record is open.
+- Seeds N48, N49, N50, N58: under test, not used. Script and log: `checks/G1-excluder_small.py`,
+  `.log` (computed, not audited; 1 s, peak 0.01 GB). Status of the item: derived.
 
 ## 6. Requests
 
@@ -191,8 +175,6 @@ same for $\neg h$; (G2) $h$ is constant on no subcube of dimension $\lceil\log m
 - That a protocol which uses a one-sided scheme pays the cost of Proposition A.7 on some
   input: not proved (part 3, (i)).
 - The bound $D(h)\le m-\log\log m+O(1)$: memory; not a step of any proof here.
-- GD-2, GD-4, GD-5: read step by step; the scripts of K-27 were not rerun. Part B of my
-  script covers at most 3 variables.
-- GD-3: the step from space to branching programs (CMW12, p. A:7) and the space bound for
-  values of one bit are taken from K-07 as it reports them; I did not read the sources.
-- GD-1: the rulings were read in their heads only; K-13 not attacked.
+- GD-2, GD-4, GD-5: scripts of K-27 not rerun; my part B covers at most 3 variables.
+  GD-3: the steps taken from K-07 as it reports them; sources not read by me. GD-1: the
+  rulings read in their heads only; K-13 not attacked.
