@@ -9,14 +9,14 @@ $n=2^b$ unless said; $h^{\diamond k}$: $h$ at every node of the complete tree of
 $a(k)=D(T^{\diamond k})$; $\varepsilon(n)=\lim_k\frac{a(k)}k-\log n$. In $\mathrm{KW}_f$ Alice
 holds $x\in f^{-1}(1)$, Bob $y\in f^{-1}(0)$, and they name $i$ with $x_i\ne y_i$; $\mathrm{CC}$
 is its cost; $D(f)=\mathrm{CC}(\mathrm{KW}_f)$ for $f$ non-constant **[p]**. *One-sided coins*
-$(c_0,p)$: a tree of depth $\le c_0$ per coin string; \"good\" reads the input of one player,
-the voucher; each of the voucher's inputs has a fraction $\ge p$ of good strings, each correct
+$(c_0,p)$: a tree of depth $\le c_0$ per coin string; "good" reads the input of one player, the
+voucher; each of the voucher's inputs has a fraction $\ge p$ of good strings, each correct
 against all inputs of the other; $D^1=\inf(c_0+\log\frac1p)$. $\mathcal W_k$: Alice's witness
 trees (K-12 §1.4); $\lambda_k=\log\ln|\mathcal W_k|$. $A$: an adversary bound in depth,
 unrounded: $k\log2(n-1)$ (Khrapchenko, K-13) or $\log\mu^2$, $\mu$ sumPI or ADV (K-05 §8).
 $H(t)$: for all large $m$ some $h$ on $m$ bits has $D(h^{\diamond k})\ge kt(m)$ for all $k\ge1$;
-$H'(t)$: $k$ functions $h_i$; bridge hypothesis: $H(t)$ for a $t$ with $t/\log m\to\infty$
-(K-06).
+$H'(t)$: $h_1\diamond\dots\diamond h_k$ for $h^{\diamond k}$; bridge hypothesis: $H(t)$ for a
+$t$ with $t/\log m\to\infty$ (K-06).
 
 ## 1. What is charged once, and what per level
 
@@ -33,7 +33,7 @@ $k\ge1$: $\lambda_k=\log(2^k-1)+\lambda_1$, $\lambda_1<\log b+0.4713$, $\lambda_
 k\log\frac{2(n-1)}n\rceil)$, the first term on the printed bound; for all $n\ge2$,
 $\varepsilon(n)\ge1-\log\frac n{n-1}$ (both **[da]**, audited once); and $\varepsilon(2^b)\le6$
 **[p]**. *Open:* the constant between; whether the lower terms add. *The saving shows* **[ca]**
-in depth iff $\lceil\log b\rceil\ge7$, i.e. $n>2^{64}$; in size from $b=25$ (\"none\" for
+in depth iff $\lceil\log b\rceil\ge7$, i.e. $n>2^{64}$; in size from $b=25$ ("none" for
 $b\le24$, $k\le2000$: K-15 l. 178).
 
 ## 2. The ceiling
@@ -43,15 +43,14 @@ $\mathrm{KW}_{h^{\diamond k}}$, either voucher: $c_0+\log\frac1p>D(h^{\diamond k
 m-0.472$; for monotone $h$ and its monotone game, likewise with $D_m$. *Why:*
 $\mathrm{CC}<c_0+\log\frac1p+\log\ln|X|+1$, $X$ the voucher's side, $|X|\ge2$ **[p]**; and
 $|X|<2^{m^k}$. *Reading* **[da]**: such coins, however organised, save less than $\log
-m+\frac{0.472}k$ per level; \"It says nothing about how small $D^1(\mathrm{KW}_f)$ itself is\"
-(K-14 l. 326). If \"good\" reads both inputs: product coins save less than $2\log m+\frac1k$ per
-level; joint goodness admits no bound $\alpha k\log m+\beta$ at $k=1$ (both **[da]**); \"For
-$k\ge2$ nothing is proved here\" (K-14 l. 325). *Marked gap*, for $h=\bigvee_\pi g_\pi$ with
-each 1-input in a fraction $\ge p$ of the $g_\pi$: for monotone $h,g_\pi$, Prop. 9.3 **[p]**
-pays $\log\log M$ once with $c_0^m$, the largest cost of the monotone games of the $g_\pi$; with
-the general cost, or $h$ not monotone, open (K-14 l. 1028 to 1033). Outside that setting, Thm
-7.1 **[p]** treats non-monotone $h$ under its hypothesis $\mathrm H^\pm$, with a term paid once
-(its remark (1) **[da]**).
+m+\frac{0.472}k$ per level; "It says nothing about how small $D^1(\mathrm{KW}_f)$ itself is"
+(K-14 l. 326). If "good" reads both inputs: product coins save less than $2\log m+\frac1k$ per
+level; joint goodness admits no bound $\alpha k\log m+\beta$ at $k=1$ (both **[da]**); "For
+$k\ge2$ nothing is proved here" (K-14 l. 325). *Marked gap*, for $h=\bigvee_\pi g_\pi$ with each
+1-input in a fraction $\ge p$ of the $g_\pi$: for monotone $h,g_\pi$, Prop. 9.3 **[p]** proves
+the bound of Thm 6.5 (a term paid once, by its reading **[da]**) with $c_0^m$, the largest cost
+of the monotone games of the $g_\pi$; with the general cost, or $h$ not monotone, open (K-14 l.
+1028 to 1033). Outside it, Thm 7.1 **[p]** covers non-monotone $h$ under $\mathrm H^\pm$.
 
 ## 3. What this means for the bridge (terms of K-06)
 
@@ -62,9 +61,9 @@ bridge hypothesis, and its $H'$ form, read the same with $D^1$ for $D$ **[h]**. 
 One level pays $\lceil\log b\rceil$, on the printed bound **[da]**. So for $b,k\ge1$, $k$ levels
 cost at least $(k-1)\lceil\log b\rceil-6k-1$ less than $k$ single levels, positive for some $k$
 iff $b\ge65$ **[ca]**. Reading **[h]**: that is what naming one system once saves, and one-sided
-coins take less than $\log m+\frac{0.472}k$ per level from $D$, lower order against $t(m)$. For
-coins that read both inputs the files give the bounds of §2; for these and other devices reason
-(3) stands. Pudlák's two-level example ($-\log\log n$) is printed without proof **[s]**.
+coins take less than $\log m+\frac{0.472}k$ per level from $D$, lower order against $t(m)$.
+Beyond one-sided coins (§2 lists what the files give) reason (3) stands. Pudlák's two-level
+example ($-\log\log n$) is printed without proof **[s]**.
 
 ## 4. What replaces K1 as the small case
 
@@ -92,9 +91,9 @@ $\lambda_k+1<k+2+\log b$ **[h]** (K-14: $\lambda_k<k+1+\log b$ **[da]**). So $\D
 term's order; the lemma isolates the $\log b$ paid once, not the rest. A kernel fails when every
 such protocol has large $\Delta$; by §2, for $\mathrm{KW}_{h^{\diamond k}}$, $\Delta>(D-A)-k\log
 m-0.472$ for each **[h]**. With $A=\log\mu^2\le2k\log m$ **[da]** and $D(h^{\diamond k})\ge
-kt(m)$: $\Delta>k(t(m)-3\log m)-0.472$ **[h]**. Beside it, not ranked: FKNN 1995, §3
-(doi:10.1137/S0097539792235864): by K-11's reading a $\log\log$ naming cost shared by many
-instances. No search was made for the test.
+kt(m)$: $\Delta>k(t(m)-3\log m)-0.472$ **[h]**. Beside it, not ranked: Feder, Kushilevitz, Naor,
+Nisan 1995, §3 (doi:10.1137/S0097539792235864), by K-11's reading a $\log\log$ naming cost
+shared by many instances. No search was made for the test.
 
 ## Annex A. Statements, files, places, status (outside the page)
 
