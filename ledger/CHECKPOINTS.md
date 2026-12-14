@@ -772,3 +772,52 @@ corrected (run 169); the second audit of A-11 passed with three minor defects (r
      with the path, is the chair's choice. The owner may set another.
   6. Carried from Checkpoints 15 and 16: the sources to fetch by browser; the note for
      the analysis session on N57 and the second run of K-15.
+
+## Checkpoint 18, 14 Dec 2026, 03:27 EST: both gates open; K-14 proved; the window at its mark (block 5)
+
+- **Profile.** `standard`. Usage watch now: 96 percent of the five-hour window (resets
+  07:30), 41 percent of the week. Nothing is in flight. Memory watch: the team at 0.4 GB
+  of 40 all night; guard on; no job was stopped.
+- **Runs.** 312 to 332, as the run log of `e2/BOARD.md` lists them. All handed in.
+- **Gate E2-K1 is open** (`notes/gates/e2-gate-K1.md`). K-14 is ruled: its numbered
+  statements are **proved** (`ledger/2026-12-14-K-14-chair-3.md`), after a pass on the
+  fourth audit (run 316) and a blind referee (runs 315 and 321: accept). The ceiling of
+  N29 is among them. The owner decides whether K-13 and K-17 run.
+- **Gate E2-1 is open** (`notes/gates/e2-gate-1.md`). Its three pieces of evidence are
+  audited: M-10; the note K-06, pass on its fourth audit (run 325); the reach table as
+  a record, R-01a, pass on its third audit (run 330), after R-01 was split. The owner
+  decides the working target, whether R-05 starts, which trail wakes, and three
+  questions on the charter.
+- **K-22 is audited** by the ruling `ledger/2026-12-14-K-22-chair-2.md`, after three
+  audits and a checked cut (run 332): the statement sheet of the two preprints stands;
+  its column of Lean counterparts, which failed twice, is a draft for the new issue
+  K-22a.
+- **Rulings since Checkpoint 17:** `2026-12-14-K-14-chair-3.md` (proved),
+  `2026-12-14-K-06-chair-2.md`, `2026-12-14-R-01a-chair-1.md`,
+  `2026-12-14-K-22-chair-1.md`, `2026-12-14-K-22-chair-2.md`.
+- **Handed in, not audited.** The sheet of K-07 on tree evaluation (run 327). The
+  scout note of K-27. The second run of K-15. M-11, M-12, M-13 and K-10, as before.
+- **Merged to `main`:** `team/k` (K-14, K-06, K-22) and `team/r` (R-01a).
+- **Work package K2.** `WP-K2.md` stood in the root at the reset, dated 00:00, with no
+  word of the owner to the chair. It is committed unchanged and not acted on. Its
+  section 0 asks for the owner's word and for the share of the runs.
+- **What is stopped.** The gated lines: R-05 and Z-22 to Z-25 (gate E2-1); K-13 and
+  K-17 (gate E2-K1). The chair also holds the other lines until the owner is back.
+  That departs from the rule that the other lines keep running at a gate. The reasons:
+  the week stands at 41 percent after its first day, and two gates and a work package
+  wait for decisions that set the order of the work.
+- **Owed, in this order, when work goes on.** The audits of K-07, of the second run of
+  K-15 (the one computation place) and of the scout note of K-27. The short scout run
+  of K-28. The audits of M-11, M-12, M-13 and K-10. A diff read of the lines of K-14
+  that changed after its last audit. K-16. The scout runs of K-19, K-20 and K-21. Then
+  K-30, K-25, Z-27, K-29, K-22a, K-31, R-06, R-07.
+- **For the owner.**
+  1. The two gates, as above.
+  2. `WP-K2.md`: the word to act on its section 0, and the share of the runs.
+  3. The push is the owner's. `main`, `team/k` and `team/r` are ahead of the remote.
+  4. The week: 41 percent after one day. The owner may set a daily figure.
+  5. Sources: the J. ACM text of Williams 2025 is open by licence and refuses scripts
+     (reported by the scout of K-07, not audited); the lists of Checkpoints 15 and 16
+     stand.
+  6. Held in the repository: the check on Lemma 1 of Feder, Kushilevitz, Naor and
+     Nisan 1995 (issue K-31).

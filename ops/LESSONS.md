@@ -177,3 +177,11 @@ Added by the chair on 13 Dec 2026, after eleven runs in which six audits failed
   marked as one check, and gets an issue of its own.
 - Write "running" on the board only after the dispatch has gone out. One status of
   13 Dec had to be corrected a minute later.
+- Each pass of that night came on the run after the rule on form was applied: K-14
+  (run 316), K-06 (run 325), R-01a (run 330). Where the same part failed again after
+  the rule, the part was cut and given an issue of its own (the reading columns of
+  R-01; the column of Lean counterparts of K-22), and the rest passed.
+- A part that is cut is moved word for word by its author, and the chair checks the
+  move by a script (`checks/chair_K-22_cut_check.py` is the pattern).
+- In zsh write `"${VAR}:path"`, not `$VAR:path`: a colon and a letter after a variable
+  can be read as a modifier.
