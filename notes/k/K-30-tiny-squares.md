@@ -16,6 +16,9 @@ used). Nothing here is audited.
   $(h\diamond h)(x)=h(y_0,y_1,y_2)$ with $y_i=h(x_{3i},x_{3i+1},x_{3i+2})$. In bit
   order: variable $p$ of $h$ is bit $p$ of the input number. This is the convention of all
   programs below.
+- **Names of variables.** In sections 3 and 4, and in the programs, $x_{ij}$ means
+  $x_{3i+j}$: variable $j\in\{0,1,2\}$ of block $i\in\{0,1,2\}$ (the programs print it as
+  `xij`).
 - $F=\mathrm{MAJ}_3\diamond\mathrm{MAJ}_3$, $\mathrm{MAJ}_3(a,b,c)=1$ iff $a+b+c\ge2$.
 - **Dual.** $f^d(x)=\neg f(\neg x)$. The dual of a formula (swap $\wedge$ and $\vee$, keep
   the literals) computes the dual function and has the same depth and leaves. $F$ is
@@ -52,11 +55,18 @@ $P_1$, $\beta$ = the accepted points of $P_0$ (the errors). AND and OR act bit b
   definition and asserts that there are exactly 27 of each. The lists of A are distinct
   by construction, so the two lists are the same sets; they are in different orders. The
   counts of records do not depend on the order of the bits.
-- A also checks that the record of the composed formula
-  $(y_0\wedge y_1)\vee(y_2\wedge(y_0\vee y_1))$, each $y_i$ the depth-3 majority of block
-  $i$, is the target. It does not build the formula on 512 inputs (item 7 of section 4 of
-  `WP-K1-ADD2.md`). That formula is verified on all 512 inputs in the audited note
-  `notes/k/K-15b-tiny-bases.md`, section 6 (`maj3_composed`, depth 6).
+- A also checks that the outer formula $(y_0\wedge y_1)\vee(y_2\wedge(y_0\vee y_1))$,
+  applied to the records of the functions $y_i=\mathrm{MAJ}_3(\text{block }i)$, gives the
+  target record. It checks no inner formula and builds no formula on 512 inputs (item 7
+  of section 4 of `WP-K1-ADD2.md`). The formula with this outer part and the 5-leaf inner
+  majorities $(a\wedge b)\vee(c\wedge(a\vee b))$ is verified on all 512 inputs only in this
+  run (section 4; `checks/K-30b_classes3.log`; rechecked in `checks/audit_K-30_classes.log`).
+  The formula of the audited K-15b is another one: `maj3_composed`
+  (`checks/K-15b_formulas_composed.txt`, line 6), outer and inner majority both as
+  $(a\vee b)\wedge(a\vee c)\wedge(b\vee c)$; what K-15b checks of it is
+  `checks/K-15b_verify_composed.log`, line 6: "maj3_composed sq_maj3 N=9 depth=6
+  leaves=36 monotone=True CORRECT on all 512 inputs". (Corrected in the second run; the
+  first version credited K-15b with the 25-leaf formula.)
 
 ### 1.2 Is the argument of N57, claims 1 to 4, complete for monotone formulas?
 
@@ -81,7 +91,8 @@ Yes, as far as I can check by reading. Step by step:
 
 The step that uses monotonicity is only the base: $S_0$ holds the 9 positive literals.
 With negated literals the same records give nothing: on these 54 points the De Morgan
-depth is 4 (`checks/K-15b_maj3_dm54.log`, audited in K-15b).
+depth is 4 (`checks/K-15b_maj3_dm54.log`, audited in K-15b; its line 7 reads "RESULT exact
+depth over P = 4", with a formula of depth 4 in line 8).
 
 ### 1.3 Reruns
 
@@ -111,11 +122,17 @@ Comparison, count by count, with the logs of the analysis session and with N57:
 | pairs reaching 13 / 12 | 0 / 369 | 0 / 369 | 0 / 369 | 0 / 369 | 0 / 369 |
 | verdict | no depth 5 | no depth 5 | no depth 5 | no depth 5 | no depth 5 |
 
-Every count agrees. One reading differs from N57, claim 3: "369 pairs" is the number of
-ordered pairs $(p,q)$ with $p$ in the list of at most 13 errors, $q$ in the list of all
-candidates, disjoint errors and $|\alpha_p\cap\alpha_q|\ge12$. A pair in which both
-parts have at most 13 errors is counted twice. It is not a number of functions or of
-distinct sets $\alpha_p\cap\alpha_q$.
+Every count agrees. "369 pairs" in N57, claim 3, is what both programs print: the number
+of ordered pairs $(p,q)$ with $p$ in the list of at most 13 errors, $q$ in the list of all
+candidates, disjoint errors and $|\alpha_p\cap\alpha_q|\ge12$. The first version of this
+note said that such a pair is counted twice when both parts have at most 13 errors, and
+did not check whether that happens. It does not: the audit's own program counts, at
+$T=12$, "ordered pairs reaching T: 369 (p = q: 0; both sides <= 13 errors, p != q: 0, so
+unordered pairs: 369); distinct sets alpha_p & alpha_q: 45" (`checks/audit_K-30_mono.log`,
+line for $T=12$; taken from that log, not recomputed in this run). So 369 is also the
+number of unordered pairs of records, and N57's "369 pairs" is accurate as a count of
+pairs of records. It is not a number of functions; the distinct sets
+$\alpha_p\cap\alpha_q$ number 45.
 
 ### 1.4 Independence
 
@@ -133,9 +150,15 @@ distinct sets $\alpha_p\cap\alpha_q$.
 - A fourth check of claim 3 by a third method (SAT) is control C1/C2 of section 3: no
   monotone formula of depth at most 4 that is 0 on the 27 maximal zeros accepts 13 of the
   27 minimal ones (unsat), and one accepts 12 (sat, formula verified below $F$ on all 512
-  inputs). Log `checks/K-30b_half_cover.log`.
+  inputs). Log `checks/K-30b_half_cover.log`. Not verified: the "unsat" answer of C2 is not
+  certified by a proof checker; this check of the value 12 rests on the solver.
 
 ## 2. Part (iv): kernels on 3 bits
+
+*Scope (a choice of this note).* "Kernel on 3 bits" is taken to mean a function on 3
+bits that depends on all 3 variables: 218 functions. Functions of fewer variables are left
+out. Classes are those of the group $G$ below (order 12); the NPN classes are a coarser
+grouping, used only to arrange the table.
 
 Program `checks/K-30b_classes3.py` (standard library), log `checks/K-30b_classes3.log`
 (1.3 s, peak 0.01 GB). Its header states the method; in short:
@@ -146,8 +169,9 @@ Program `checks/K-30b_classes3.py` (standard library), log `checks/K-30b_classes
   pair is formed; nothing is pruned. So both are exact (computed, exact). Controls in the
   log: $D(\mathrm{MAJ}_3)=3$, $L(\mathrm{MAJ}_3)=5$, $D(\oplus_3)=4$, $L(\oplus_3)=10$.
 - 218 functions on 3 bits depend on all 3 variables.
-- **The symmetry group for the square.** $G$ of order 12, generated by the permutations
-  of the 3 variables and the duality $h\mapsto h^d$. It keeps $D$ and $L$ of the square:
+- **The symmetry group for the square (derived; argued by hand).** $G$ of order 12,
+  generated by the permutations of the 3 variables and the duality $h\mapsto h^d$. It
+  keeps $D$ and $L$ of the square:
   $(h\circ\sigma)\diamond(h\circ\sigma)$ is $h\diamond h$ with its 9 variables permuted,
   and $h^d\diamond h^d=(h\diamond h)^d$. Negation of single inputs or of the output alone
   is not used: $\neg h\diamond\neg h=h^d\diamond h$, and negating input $i$ of the outer
@@ -199,7 +223,9 @@ one line per class. "example" names a member only where I checked it by hand. Cl
 the class of $\mathrm{ite}$: it is the only class with $D=2$, $L=4$ (log: the 24 functions
 of its three $G$-classes), and $\mathrm{ite}$ depends on all 3 variables with $D=2$, $L=4$.
 For the $\mathrm{MAJ}_3$ row the lower bound 5 on the depth agrees with the audited
-complete search of K-15b on all 512 inputs. For $\oplus_3$:
+complete search of K-15b on all 512 inputs: `checks/K-15b_small.log`, run
+`sq_maj3_depth4` (lines 141 to 149), "points all: |P1|=256 |P0|=256; mode De Morgan", ending
+"RESULT depth over P > 4". For $\oplus_3$:
 $\oplus_3\diamond\oplus_3=\oplus_9$, $L\ge81$ is Khrapchenko on all inputs, and the depth
 is the open cell "7 or 8" of K-15b, section 5.
 
@@ -209,9 +235,10 @@ $2D(h)=4$ by substitution; lower $\lceil\log_29\rceil=4$ since all 9 variables o
 both derived). The 10 $G$-classes of NPN classes 0 and 2 have $L(h\diamond h)=9$, exact
 by bounds (upper $L(h)^2=9$, lower 9 variables). Every other cell is a pair of bounds:
 the Khrapchenko values are computed, the restriction and substitution bounds are
-derived. No complete search on a square was run in this run. Every kernel with $D(h)=3$ has $D(h\diamond h)\in\{5,6\}$
-(the restriction bound gives $L\ge17$, so $D\ge5$); whether any of them reaches 5 is the
-same open question as part (ii).
+derived. No complete search on a square was run in this run. Every kernel with $D(h)=3$
+has $D(h\diamond h)\in\{5,6\}$: the upper 6 by substitution, the lower 5 by the
+restriction bound ($L\ge17$, so $D\ge5$); both derived, not computed. Whether any of them
+reaches 5 is not decided; for $\mathrm{MAJ}_3$ it is the open question of part (ii).
 
 ## 3. Part (ii): is there a De Morgan formula of depth 5 for $F$?
 
@@ -353,7 +380,7 @@ Controls (limit 150 s each; peak in the log):
 - C1: monotone literals, $Z$ = the 27 maximal zeros, $Q$ = the 27 minimal ones, $t=12$:
   **sat** in 15.6 s; the formula found is below $F$ on all 512 inputs and accepts 12.
 - C2: the same with $t=13$: **unsat** in 88.8 s. With C1 this is a third method for the
-  value 12 of N57, claim 3.
+  value 12 of N57, claim 3. Not verified: the "unsat" is not certified by a proof checker.
 - C3: De Morgan, $Z$ = all zeros, $Q=Q_{81}$, $t=27$, where a solution is known: **timeout
   at 150 s**.
 
@@ -402,22 +429,31 @@ of reach). I did not try a records method in this run.
 ## 5. What differs from seed N57
 
 - Claims 1 to 4: every count is reproduced by both programs (1.3). The argument is
-  complete for monotone formulas (1.2). Not a difference, a reading: "369 pairs" in claim 3
-  counts ordered pairs of records under the enumeration rule of the programs (1.3), not
+  complete for monotone formulas (1.2). "369 pairs" in claim 3 is accurate as a count of
+  pairs of records, ordered or unordered (1.3, from the audit's log); it is not a count of
   functions.
 - Claim 4 calls the formula of depth 6 "the formula of sheet K-15". The formula verified
   on 512 inputs in the audited K-15b has 36 leaves; the 25-leaf formula of claim 5 is the
   substitution of section 4, verified here on all 512 inputs.
 - Claim 6: "between 16 and 25" for $L(F)$. The seed gives no proof of 16. The lower
   bound here is 17 (section 4, derived); 16 is not wrong, only weaker.
-- Claim 6: the SAT search at depth 5 and 6 times out. Confirmed with one worker: depth 6
-  with refinement, 150 s, timeout; depth 5 with refinement, one worker, 600 s, timeout.
+- Claim 6: the SAT search at depth 5 and 6 timed out at 210 s. Not a confirmation of
+  that claim as stated: the instances of the session are not named in the seed, and this
+  run used other limits and, at depth 6, another instance (refinement from the 54 points,
+  150 s, timeout; the given program's two tests of $F$ at depth 6 on all 512 inputs were
+  not run). At depth 5: refinement from the 54 points, one worker, 600 s, timeout. Both
+  agree with the seed only in kind: neither decides anything.
 
 ## 6. Not verified
 
 - The SAT solver's answers "unsat" (C2) are not certified by a proof checker.
+- The argument that $G$ keeps $D$ and $L$ of the square (section 2) is by hand
+  (derived). The class counts do not rest on it; the grouping of the table of squares by
+  $G$-classes does.
 - The claim that the four $G$-classes of the $\mathrm{MAJ}_3$ family have squares of the
-  same depth (section 2) is argued by hand only.
+  same depth (section 2) is argued by hand only. (The audit checked by computation that
+  the square of 23 is $F$ and the squares of 43 and 142 are $F$ with some inputs negated,
+  `checks/audit_K-30_classes.log`.)
 - "Proposition 36.4", cited by the SAT program, was not found in the repository; the
   constraint it names is proved in 3.1 instead.
 - I did not check the K-15b programs again; their results are used as audited.
