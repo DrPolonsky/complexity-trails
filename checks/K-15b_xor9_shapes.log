@@ -1,0 +1,273 @@
+# build: cc -O2 -o rect checks/K-15b_rect.c (Apple clang version 21.0.0 (clang-2100.4.1.1)); Sun Dec 13 20:28:25 EST 2026
+### shape 4,4,1, arrival levels 4,4,0
+function xor3 on n=3 variables; points all: |P1|=4 |P0|=4; mode De Morgan; full levels up to 8
+arrival levels of the literals: 4 4 0
+level 0: 2 maximal rectangles; top reached: no  (0.0 s)
+level 1: 4 maximal rectangles; top reached: no  (0.0 s)
+level 2: 4 maximal rectangles; top reached: no  (0.0 s)
+level 3: 4 maximal rectangles; top reached: no  (0.0 s)
+level 4: 8 maximal rectangles; top reached: no  (0.0 s)
+level 5: 32 maximal rectangles; top reached: no  (0.0 s)
+level 6: 38 maximal rectangles; top reached: no  (0.0 s)
+level 7: 28 maximal rectangles; top reached: no  (0.0 s)
+level 8: 1 maximal rectangles; top reached: yes  (0.0 s)
+RESULT exact depth over P = 8
+FORMULA ( ( ( ( ~x1 & x0 ) | ( ~x1 & x2 ) ) & ( ~x2 | ( ~x1 & ~x0 ) ) ) | ( ( x1 & ( ~x2 | x0 ) ) & ( ~x0 | ( x1 & x2 ) ) ) )
+real 0.17
+user 0.00
+sys 0.00
+### shape 4,3,2, arrival levels 4,4,2
+function xor3 on n=3 variables; points all: |P1|=4 |P0|=4; mode De Morgan; full levels up to 8
+arrival levels of the literals: 4 4 2
+level 0: 0 maximal rectangles; top reached: no  (0.0 s)
+level 1: 0 maximal rectangles; top reached: no  (0.0 s)
+level 2: 2 maximal rectangles; top reached: no  (0.0 s)
+level 3: 4 maximal rectangles; top reached: no  (0.0 s)
+level 4: 8 maximal rectangles; top reached: no  (0.0 s)
+level 5: 32 maximal rectangles; top reached: no  (0.0 s)
+level 6: 38 maximal rectangles; top reached: no  (0.0 s)
+level 7: 28 maximal rectangles; top reached: no  (0.0 s)
+level 8: 1 maximal rectangles; top reached: yes  (0.0 s)
+RESULT exact depth over P = 8
+FORMULA ( ( ( ( ~x1 & x0 ) | ( ~x1 & x2 ) ) & ( ~x2 | ( ~x1 & ~x0 ) ) ) | ( ( x1 & ( ~x2 | x0 ) ) & ( ~x0 | ( x1 & x2 ) ) ) )
+real 0.00
+user 0.00
+sys 0.00
+### shape 3,3,3, arrival levels 4,4,4
+function xor3 on n=3 variables; points all: |P1|=4 |P0|=4; mode De Morgan; full levels up to 8
+arrival levels of the literals: 4 4 4
+level 0: 0 maximal rectangles; top reached: no  (0.0 s)
+level 1: 0 maximal rectangles; top reached: no  (0.0 s)
+level 2: 0 maximal rectangles; top reached: no  (0.0 s)
+level 3: 0 maximal rectangles; top reached: no  (0.0 s)
+level 4: 6 maximal rectangles; top reached: no  (0.0 s)
+level 5: 32 maximal rectangles; top reached: no  (0.0 s)
+level 6: 38 maximal rectangles; top reached: no  (0.0 s)
+level 7: 28 maximal rectangles; top reached: no  (0.0 s)
+level 8: 1 maximal rectangles; top reached: yes  (0.0 s)
+RESULT exact depth over P = 8
+FORMULA ( ( ( ( ~x1 & x0 ) | ( ~x1 & x2 ) ) & ( ~x2 | ( ~x1 & ~x0 ) ) ) | ( ( x1 & ( ~x2 | x0 ) ) & ( ~x0 | ( x1 & x2 ) ) ) )
+real 0.00
+user 0.00
+sys 0.00
+### shape 4,3,1,1, arrival levels 4,4,0,0
+function xor4 on n=4 variables; points all: |P1|=8 |P0|=8; mode De Morgan; full levels up to 8
+arrival levels of the literals: 4 4 0 0
+level 0: 4 maximal rectangles; top reached: no  (0.0 s)
+level 1: 14 maximal rectangles; top reached: no  (0.0 s)
+level 2: 16 maximal rectangles; top reached: no  (0.0 s)
+level 3: 16 maximal rectangles; top reached: no  (0.0 s)
+level 4: 20 maximal rectangles; top reached: no  (0.0 s)
+level 5: 140 maximal rectangles; top reached: no  (0.0 s)
+level 6: 546 maximal rectangles; top reached: no  (0.0 s)
+level 7: 416 maximal rectangles; top reached: no  (0.0 s)
+level 8: 1 maximal rectangles; top reached: yes  (0.0 s)
+RESULT exact depth over P = 8
+FORMULA ( ( ( ( ( ~x2 & ( ( ~x3 & x2 ) | x3 ) ) & ~x1 ) | ( x0 & ( ~x2 | ( ( ~x2 | ( x2 & x3 ) ) & ( ( ~x3 & x2 ) | x3 ) ) ) ) ) | ( ( ( ( ( ~x3 & ( x2 | x3 ) ) | ( ~x2 & x3 ) ) & ( ( ( ~x3 | ~x2 ) & ( ~x3 | x2 ) ) | ( x2 & x3 ) ) ) & ~x0 ) | ( x1 & ( ( ~x2 & ( ( ~x3 | x2 ) & ( ~x2 | x3 ) ) ) | ( ( ~x3 & ( x2 | x3 ) ) | ( x2 & x3 ) ) ) ) ) ) & ( ( ( ( ~x2 & ( ( ~x3 & x2 ) | x3 ) ) & x1 ) | ( ~x1 & ( ( ~x2 & ( ( ~x3 | x2 ) & ( ~x2 | x3 ) ) ) | ( ( ~x3 & ( x2 | x3 ) ) | ( x2 & x3 ) ) ) ) ) | ( ( ( ( ( ~x3 & ( x2 | x3 ) ) | ( ~x2 & x3 ) ) & ( ( ( ~x3 | ~x2 ) & ( ~x3 | x2 ) ) | ( x2 & x3 ) ) ) & x0 ) | ( ~x0 & ( ~x2 | ( ( ~x2 | ( x2 & x3 ) ) & ( ( ~x3 & x2 ) | x3 ) ) ) ) ) ) )
+real 0.04
+user 0.04
+sys 0.00
+### shape 4,2,2,1, arrival levels 4,2,2,0
+function xor4 on n=4 variables; points all: |P1|=8 |P0|=8; mode De Morgan; full levels up to 8
+arrival levels of the literals: 4 2 2 0
+level 0: 2 maximal rectangles; top reached: no  (0.0 s)
+level 1: 4 maximal rectangles; top reached: no  (0.0 s)
+level 2: 8 maximal rectangles; top reached: no  (0.0 s)
+level 3: 32 maximal rectangles; top reached: no  (0.0 s)
+level 4: 128 maximal rectangles; top reached: no  (0.0 s)
+level 5: 372 maximal rectangles; top reached: no  (0.0 s)
+level 6: 1432 maximal rectangles; top reached: no  (0.0 s)
+level 7: 120 maximal rectangles; top reached: no  (0.2 s)
+level 8: 1 maximal rectangles; top reached: yes  (0.2 s)
+RESULT exact depth over P = 8
+FORMULA ( ( ( ( x0 & ( ( ~x3 & ~x1 ) | x2 ) ) & ( ( ( ~x3 & x1 ) | ( ~x2 | ~x1 ) ) & ( ( ~x3 & x1 ) | ( ~x2 | x3 ) ) ) ) | ( ( ( ( ~x2 & x3 ) & ( x1 | x2 ) ) | ~x0 ) & ( ( ~x2 & ( x1 | x3 ) ) | ( x2 & ( ~x1 | x3 ) ) ) ) ) & ( ( ( x0 | ( x1 & ( ~x3 | x2 ) ) ) | ( ( ( ~x3 | ~x2 ) & ( ~x3 | ~x1 ) ) & ( ( ~x1 & x3 ) | ( x1 | x2 ) ) ) ) & ( ( ( ~x2 & ( ~x3 | x1 ) ) | ~x0 ) | ( ( ( ~x3 & x1 ) | ( ~x1 & x2 ) ) & ( ( ~x3 & x1 ) | ( ~x2 | x3 ) ) ) ) ) )
+real 0.24
+user 0.21
+sys 0.01
+### shape 3,3,2,1, arrival levels 4,4,2,0
+function xor4 on n=4 variables; points all: |P1|=8 |P0|=8; mode De Morgan; full levels up to 8
+arrival levels of the literals: 4 4 2 0
+level 0: 2 maximal rectangles; top reached: no  (0.0 s)
+level 1: 4 maximal rectangles; top reached: no  (0.0 s)
+level 2: 6 maximal rectangles; top reached: no  (0.0 s)
+level 3: 14 maximal rectangles; top reached: no  (0.0 s)
+level 4: 20 maximal rectangles; top reached: no  (0.0 s)
+level 5: 140 maximal rectangles; top reached: no  (0.0 s)
+level 6: 546 maximal rectangles; top reached: no  (0.0 s)
+level 7: 416 maximal rectangles; top reached: no  (0.0 s)
+level 8: 1 maximal rectangles; top reached: yes  (0.0 s)
+RESULT exact depth over P = 8
+FORMULA ( ( ( ( ( ~x2 & x3 ) & ~x1 ) | ( x0 & ( ~x2 | x3 ) ) ) | ( ( ( ( ~x3 | ~x2 ) & x2 ) & ~x0 ) | ( x1 & ( ~x3 | x2 ) ) ) ) & ( ( ( ( ~x2 & x3 ) & x1 ) | ( ~x1 & ( ~x3 | x2 ) ) ) | ( ( ( ( ~x3 | ~x2 ) & x2 ) & x0 ) | ( ~x0 & ( ~x2 | x3 ) ) ) ) )
+real 0.05
+user 0.04
+sys 0.00
+### shape 3,2,2,2, arrival levels 4,2,2,2
+function xor4 on n=4 variables; points all: |P1|=8 |P0|=8; mode De Morgan; full levels up to 8
+arrival levels of the literals: 4 2 2 2
+level 0: 0 maximal rectangles; top reached: no  (0.0 s)
+level 1: 0 maximal rectangles; top reached: no  (0.0 s)
+level 2: 6 maximal rectangles; top reached: no  (0.0 s)
+level 3: 32 maximal rectangles; top reached: no  (0.0 s)
+level 4: 128 maximal rectangles; top reached: no  (0.0 s)
+level 5: 372 maximal rectangles; top reached: no  (0.0 s)
+level 6: 1432 maximal rectangles; top reached: no  (0.0 s)
+level 7: 120 maximal rectangles; top reached: no  (0.2 s)
+level 8: 1 maximal rectangles; top reached: yes  (0.2 s)
+RESULT exact depth over P = 8
+FORMULA ( ( ( ( x0 & ( ( ~x3 & ~x1 ) | x2 ) ) & ( ( ( ~x3 & x1 ) | ( ~x2 | ~x1 ) ) & ( ( ~x3 & x1 ) | ( ~x2 | x3 ) ) ) ) | ( ( ( ( ~x2 & x3 ) & ( x1 | x2 ) ) | ~x0 ) & ( ( ~x2 & ( x1 | x3 ) ) | ( x2 & ( ~x1 | x3 ) ) ) ) ) & ( ( ( x0 | ( x1 & ( ~x3 | x2 ) ) ) | ( ( ( ~x3 | ~x2 ) & ( ~x3 | ~x1 ) ) & ( ( ~x1 & x3 ) | ( x1 | x2 ) ) ) ) & ( ( ( ~x2 & ( ~x3 | x1 ) ) | ~x0 ) | ( ( ( ~x3 & x1 ) | ( ~x1 & x2 ) ) & ( ( ~x3 & x1 ) | ( ~x2 | x3 ) ) ) ) ) )
+real 0.24
+user 0.21
+sys 0.01
+### shape 4,2,1,1,1, arrival levels 4,2,0,0,0
+function xor5 on n=5 variables; points all: |P1|=16 |P0|=16; mode De Morgan; full levels up to 8
+arrival levels of the literals: 4 2 0 0 0
+level 0: 6 maximal rectangles; top reached: no  (0.0 s)
+level 1: 32 maximal rectangles; top reached: no  (0.0 s)
+level 2: 128 maximal rectangles; top reached: no  (0.0 s)
+level 3: 736 maximal rectangles; top reached: no  (0.0 s)
+level 4: 23648 maximal rectangles; top reached: no  (0.0 s)
+stopped (time limit or error)
+### shape 3,3,1,1,1, arrival levels 4,4,0,0,0
+function xor5 on n=5 variables; points all: |P1|=16 |P0|=16; mode De Morgan; full levels up to 8
+arrival levels of the literals: 4 4 0 0 0
+level 0: 6 maximal rectangles; top reached: no  (0.0 s)
+level 1: 32 maximal rectangles; top reached: no  (0.0 s)
+level 2: 126 maximal rectangles; top reached: no  (0.0 s)
+level 3: 238 maximal rectangles; top reached: no  (0.0 s)
+level 4: 260 maximal rectangles; top reached: no  (0.0 s)
+level 5: 2300 maximal rectangles; top reached: no  (0.0 s)
+level 6: 126498 maximal rectangles; top reached: no  (2.0 s)
+# run 295: the script was stopped by hand at 20:33:31 during the shape 3,3,1,1,1 (in the build of level 7). The shape 4,2,1,1,1 had hit its own 300 s limit in the reduction at level 5. The shapes 3,2,2,1,1 and 2,2,2,2,1 were not reached by this script; see part 2 below.
+### part 2: shape 3,3,1,1,1, arrival levels 4,4,0,0,0, full levels up to 6
+function xor5 on n=5 variables; points all: |P1|=16 |P0|=16; mode De Morgan; full levels up to 6
+arrival levels of the literals: 4 4 0 0 0
+level 0: 6 maximal rectangles; top reached: no  (0.0 s)
+level 1: 32 maximal rectangles; top reached: no  (0.0 s)
+level 2: 126 maximal rectangles; top reached: no  (0.0 s)
+level 3: 238 maximal rectangles; top reached: no  (0.0 s)
+level 4: 260 maximal rectangles; top reached: no  (0.0 s)
+level 5: 2300 maximal rectangles; top reached: no  (0.0 s)
+level 6: 126498 maximal rectangles; top reached: no  (3.3 s)
+level 7: top not reached (all pairs of level 6 tried)  (29.5 s)
+stopped (time limit or error)
+### part 2: shape 3,2,2,1,1, arrival levels 4,2,2,0,0, full levels up to 6
+function xor5 on n=5 variables; points all: |P1|=16 |P0|=16; mode De Morgan; full levels up to 6
+arrival levels of the literals: 4 2 2 0 0
+level 0: 4 maximal rectangles; top reached: no  (0.0 s)
+level 1: 14 maximal rectangles; top reached: no  (0.0 s)
+level 2: 20 maximal rectangles; top reached: no  (0.0 s)
+level 3: 140 maximal rectangles; top reached: no  (0.0 s)
+level 4: 3044 maximal rectangles; top reached: no  (0.0 s)
+level 5: 46040 maximal rectangles; top reached: no  (1.2 s)
+stopped (time limit or error)
+### part 2: shape 2,2,2,2,1, arrival levels 2,2,2,2,0, full levels up to 6
+function xor5 on n=5 variables; points all: |P1|=16 |P0|=16; mode De Morgan; full levels up to 6
+arrival levels of the literals: 2 2 2 2 0
+level 0: 2 maximal rectangles; top reached: no  (0.0 s)
+level 1: 4 maximal rectangles; top reached: no  (0.0 s)
+level 2: 12 maximal rectangles; top reached: no  (0.0 s)
+level 3: 92 maximal rectangles; top reached: no  (0.0 s)
+level 4: 2592 maximal rectangles; top reached: no  (0.0 s)
+level 5: 261960 maximal rectangles; top reached: no  (26.8 s)
+stopped (time limit or error)
+### part 3: shape 3,2,2,1,1, arrival levels 4,2,2,0,0, levels 0..5 in full, 6 and 7 by K-15b_table16
+function xor5 on n=5 variables; points all: |P1|=16 |P0|=16; mode De Morgan; full levels up to 5
+arrival levels of the literals: 4 2 2 0 0
+level 0: 4 maximal rectangles; top reached: no  (0.0 s)
+level 1: 14 maximal rectangles; top reached: no  (0.0 s)
+level 2: 20 maximal rectangles; top reached: no  (0.0 s)
+level 3: 140 maximal rectangles; top reached: no  (0.0 s)
+level 4: 3044 maximal rectangles; top reached: no  (0.0 s)
+level 5: 46040 maximal rectangles; top reached: no  (0.6 s)
+dumped level 5: 46040 rectangles to /private/tmp/claude-502/-Users-andrewpolonsky-ai-CT-complexity-trails/f2d6776f-dc17-40a2-b6d8-038eb80b5212/scratchpad/K-15b/shapes3/L5-3,2,2,1,1.bin
+read 46040 maximal rectangles of level 5
+|R_5| = 62911949 rectangles (A,B) in the downward closure
+top in R_5: no
+level 6: |{A : (A,P0) in R}| = 557, |{B : (P1,B) in R}| = 557
+top in R_6: no (from h), no (from k)
+top in R_7: no
+real 15.35
+user 15.17
+sys 0.03
+### part 3: shape 2,2,2,2,1, arrival levels 2,2,2,2,0, levels 0..5 in full, 6 and 7 by K-15b_table16
+function xor5 on n=5 variables; points all: |P1|=16 |P0|=16; mode De Morgan; full levels up to 5
+arrival levels of the literals: 2 2 2 2 0
+level 0: 2 maximal rectangles; top reached: no  (0.0 s)
+level 1: 4 maximal rectangles; top reached: no  (0.0 s)
+level 2: 12 maximal rectangles; top reached: no  (0.0 s)
+level 3: 92 maximal rectangles; top reached: no  (0.0 s)
+level 4: 2592 maximal rectangles; top reached: no  (0.0 s)
+level 5: 261960 maximal rectangles; top reached: no  (16.8 s)
+dumped level 5: 261960 rectangles to /private/tmp/claude-502/-Users-andrewpolonsky-ai-CT-complexity-trails/f2d6776f-dc17-40a2-b6d8-038eb80b5212/scratchpad/K-15b/shapes3/L5-2,2,2,2,1.bin
+read 261960 maximal rectangles of level 5
+|R_5| = 416067877 rectangles (A,B) in the downward closure
+top in R_5: no
+level 6: |{A : (A,P0) in R}| = 4757, |{B : (P1,B) in R}| = 4757
+top in R_6: no (from h), no (from k)
+top in R_7: no
+real 14.47
+user 14.40
+sys 0.05
+### part 4: shape 5,4, arrival levels 6,4
+arrival levels of the literals: 6 4
+level 6: 6 maximal rectangles; top reached: no  (0.0 s)
+level 7: 4 maximal rectangles; top reached: no  (0.0 s)
+level 8: 1 maximal rectangles; top reached: yes  (0.0 s)
+RESULT exact depth over P = 8
+### part 4: shape 6,3, arrival levels 6,4
+arrival levels of the literals: 6 4
+level 6: 6 maximal rectangles; top reached: no  (0.0 s)
+level 7: 4 maximal rectangles; top reached: no  (0.0 s)
+level 8: 1 maximal rectangles; top reached: yes  (0.0 s)
+RESULT exact depth over P = 8
+### part 4: shape 7,2, arrival levels 6,2
+arrival levels of the literals: 6 2
+level 6: 6 maximal rectangles; top reached: no  (0.0 s)
+level 7: 4 maximal rectangles; top reached: no  (0.0 s)
+level 8: 1 maximal rectangles; top reached: yes  (0.0 s)
+RESULT exact depth over P = 8
+### part 4: shape 8,1, arrival levels 6,0
+arrival levels of the literals: 6 0
+level 6: 6 maximal rectangles; top reached: no  (0.0 s)
+level 7: 4 maximal rectangles; top reached: no  (0.0 s)
+level 8: 1 maximal rectangles; top reached: yes  (0.0 s)
+RESULT exact depth over P = 8
+### part 4: shape 5,3,1, arrival levels 6,4,0
+arrival levels of the literals: 6 4 0
+level 6: 18 maximal rectangles; top reached: no  (0.0 s)
+level 7: 8 maximal rectangles; top reached: no  (0.0 s)
+level 8: 1 maximal rectangles; top reached: yes  (0.0 s)
+RESULT exact depth over P = 8
+### part 4: shape 5,2,2, arrival levels 6,2,2
+arrival levels of the literals: 6 2 2
+level 6: 18 maximal rectangles; top reached: no  (0.0 s)
+level 7: 8 maximal rectangles; top reached: no  (0.0 s)
+level 8: 1 maximal rectangles; top reached: yes  (0.0 s)
+RESULT exact depth over P = 8
+### part 4: shape 6,2,1, arrival levels 6,2,0
+arrival levels of the literals: 6 2 0
+level 6: 18 maximal rectangles; top reached: no  (0.0 s)
+level 7: 8 maximal rectangles; top reached: no  (0.0 s)
+level 8: 1 maximal rectangles; top reached: yes  (0.0 s)
+RESULT exact depth over P = 8
+### part 4: shape 7,1,1, arrival levels 6,0,0
+arrival levels of the literals: 6 0 0
+level 6: 18 maximal rectangles; top reached: no  (0.0 s)
+level 7: 8 maximal rectangles; top reached: no  (0.0 s)
+level 8: 1 maximal rectangles; top reached: yes  (0.0 s)
+RESULT exact depth over P = 8
+### part 4: shape 5,2,1,1, arrival levels 6,2,0,0
+arrival levels of the literals: 6 2 0 0
+level 6: 258 maximal rectangles; top reached: no  (0.0 s)
+level 7: 200 maximal rectangles; top reached: no  (0.0 s)
+level 8: 1 maximal rectangles; top reached: yes  (0.0 s)
+RESULT exact depth over P = 8
+### part 4: shape 6,1,1,1, arrival levels 6,0,0,0
+arrival levels of the literals: 6 0 0 0
+level 6: 258 maximal rectangles; top reached: no  (0.0 s)
+level 7: 200 maximal rectangles; top reached: no  (0.0 s)
+level 8: 1 maximal rectangles; top reached: yes  (0.0 s)
+RESULT exact depth over P = 8
+### part 4: shape 5,1,1,1,1, arrival levels 6,0,0,0,0
+arrival levels of the literals: 6 0 0 0 0
+# run 295: this case was stopped by its 120 s limit before level 6 (the pipe through grep hides the exit status of timeout). Not reached; the remark of the note, section 5, covers it.

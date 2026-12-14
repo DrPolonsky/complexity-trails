@@ -1,9 +1,11 @@
 #!/bin/sh
 # K-15b (run 295): the medium runs (each under 15 minutes), with their logs.
 # Usage (from the repository root): sh checks/K-15b_run_medium.sh BUILD_DIR
-# BUILD_DIR must be outside the repository. Memory: up to about 5 GB (sq_maj3 monotone).
-# The logs filed in checks/ were written by run 295 with exactly these commands, one at a
-# time, the last lines of each log are the output of /usr/bin/time -l (time and memory).
+# BUILD_DIR must be outside the repository. Memory: up to about 9 GB (sq_maj3 De Morgan).
+# How the filed logs were made: run 295 ran these same commands by hand, in parallel, in its
+# scratch folder, and copied each output into the log named here (lines of /usr/bin/time -l
+# kept for time and memory, its other counters dropped). This script itself was not run as a
+# whole. Running it reproduces the logs up to the times.
 set -e
 B="$1"; mkdir -p "$B"
 cc -O2 -o "$B/rect" checks/K-15b_rect.c
