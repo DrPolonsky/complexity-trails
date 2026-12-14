@@ -1,0 +1,6 @@
+# cc -O2 -o atab checks/audit_K-27_tables4.c; mem_watch run --gb 4 --minutes 10 -- atab atab.txt; auditor run 361, Mon Dec 14 13:25:24 EST 2026
+cubes 81
+D: 0:8 1:50 2:684 3:17064 4:47634 5:96
+L: 1:8 2:50 3:256 4:940 5:2048 6:5248 7:8672 8:11768 9:10592 10:11536 11:5472 12:6304 13:960 14:1472 15:96 16:114
+C1: 0:1 1:81 2:1804 3:13472 4:28904 5:17032 6:3704 7:512 8:26
+mem_watch: peak 0.00 GB of a cap of 4.0 GB (read about once a second); 3 s; exit 0

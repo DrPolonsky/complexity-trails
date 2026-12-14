@@ -1,0 +1,44 @@
+# python3 -I checks/audit_K-27_small.py ATAB TABLE4, auditor run 361, Mon Dec 14 13:28:26 EST 2026
+# ATAB from checks/audit_K-27_tables4.c; TABLE4 from checks/K-27_closure4.c (builder), both rebuilt in the scratch folder
+== tables: functions where the builder's (D,L,C1) differ from the auditor's: 0 of 65536
+  xor2: D=2 L=4 C1=2
+  xor3: D=4 L=10 C1=4
+  xor4: D=4 L=16 C1=8
+  maj3: D=3 L=5 C1=3
+  T2^4: D=3 L=8 C1=6
+  and4: D=2 L=4 C1=1
+== Prop 3.3 (b): all f depending on all m inputs, m=1..4
+  m=1: 2 functions, violations 0, equality 2
+  m=2: 10 functions, violations 0, equality 6
+  m=3: 218 functions, violations 0, equality 66
+  m=4: 64594 functions, violations 0, equality 28024
+== Prop 4.3 (c): m=n=2, 100 pairs
+  violations 0, equality 96
+== Prop 3.2: D(F) <= t + clog(t+1) + max(D(g), max_c D(f_c)), all shapes with t*n+m-t <= 4
+  664964 cases (m,t,n) x f x g; violations 0; equality 15116
+  of these, f and g depending on all inputs and at most 3 variables: 1908 cases, equality 256
+== Lemma 2.2: kernels for c=1,2,3 (2, 24, 40320 permutations)
+  c=1: kernels 2, fibre sizes {1}, |GL|=1, 2^c!/|GL|=2
+  c=2: kernels 4, fibre sizes {6}, |GL|=6, 2^c!/|GL|=4
+  c=3: kernels 240, fibre sizes {168}, |GL|=168, 2^c!/|GL|=240
+  c=3: |GL| found 168; A o rho keeps the kernel in 13 of 300 random (rho, A)
+== Prop 3.1: protocol with Bob's first message encoded; costs with and without promise
+  (m,n)=(2,2): wrong 0; max on promise 5 (claim 5); max without promise 6 (claim 6)
+  (m,n)=(2,3): wrong 0; max on promise 7 (claim 7); max without promise 7 (claim 7)
+  (m,n)=(3,2): wrong 0; max on promise 7 (claim 7); max without promise 8 (claim 8)
+  (m,n)=(3,3): wrong 0; max on promise 9 (claim 9); max without promise 9 (claim 9)
+  (m,n)=(4,2): wrong 0; max on promise 7 (claim 7); max without promise 8 (claim 8)
+  (m,n)=(2,4): wrong 0; max on promise 8 (claim 8); max without promise 9 (claim 9)
+== Prop 4.1 (c): m=n=2, all 100 (f,g), 40 random rectangles inside H each
+  rectangles 2649; failures 0
+== Prop 2.4: algebra and asymptotics
+  c=2: d_1/c=-3.4284; c-loglog c-log(1+5/log c)=-0.5850; diff*c=5.687; exponent identity rel.err=0.0e+00; log(2^c!)-(c-log e)2^c=2.356
+  c=3: d_1/c=-1.2500; c-loglog c-log(1+5/log c)=0.2808; diff*c=4.593; exponent identity rel.err=9.2e-16; log(2^c!)-(c-log e)2^c=2.841
+  c=4: d_1/c=0.1322; c-loglog c-log(1+5/log c)=1.1926; diff*c=4.242; exponent identity rel.err=3.1e-16; log(2^c!)-(c-log e)2^c=3.333
+  c=8: d_1/c=4.5205; c-loglog c-log(1+5/log c)=5.0000; diff*c=3.836; exponent identity rel.err=4.7e-15; log(2^c!)-(c-log e)2^c=5.326
+  c=16: d_1/c=12.6006; c-loglog c-log(1+5/log c)=12.8301; diff*c=3.671; exponent identity rel.err=1.2e-14; log(2^c!)-(c-log e)2^c=9.326
+  c=32: d_1/c=28.5657; c-loglog c-log(1+5/log c)=28.6781; diff*c=3.595; exponent identity rel.err=7.6e-14; log(2^c!)-(c-log e)2^c=17.326
+  c=64: d_1/c=60.4850; c-loglog c-log(1+5/log c)=60.5406; diff*c=3.559; exponent identity rel.err=3.0e-15; log(2^c!)-(c-log e)2^c=nan
+  c=256: d_1/c=252.2858; c-loglog c-log(1+5/log c)=252.2996; diff*c=3.533; exponent identity rel.err=1.7e-12; log(2^c!)-(c-log e)2^c=nan
+TOTAL FAILURES: 0
+mem_watch: peak 0.02 GB of a cap of 4.0 GB (read about once a second); 8 s; exit 0

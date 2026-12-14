@@ -1,0 +1,5 @@
+# python3 -I checks/audit_K-27_cut.py TABLE4 ATAB, auditor run 361, Mon Dec 14 13:29:20 EST 2026
+Part A: 64594 functions, 305810 cuts; failures 0
+Part B: 100 pairs, 340 cuts; failures 0
+TOTAL FAILURES: 0
+mem_watch: peak 0.01 GB of a cap of 4.0 GB (read about once a second); 6 s; exit 0
