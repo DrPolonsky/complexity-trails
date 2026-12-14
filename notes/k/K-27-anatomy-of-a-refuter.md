@@ -177,3 +177,110 @@ has $L=4$ (exact, by the closure of all functions of 4 variables,
 for $c=2$. Small cases
 do not test an asymptotic bound; they test only that nothing small contradicts it.
 
+## 3. N48: the price of a one-bit interface
+
+### 3.1 Claim 4: the protocol by the sum mod 2 of the rows
+
+**The protocol $\Pi_{m,n}$.** Alice sends $S_A=\bigoplus_{i=1}^mX_i\in\{0,1\}^n$ ($n$ bits).
+Bob computes $S_B=\bigoplus_iY_i$. If $S_A=S_B$ the protocol stops with no answer (a
+fixed leaf, say $(1,1)$; it is not claimed correct there). Otherwise Bob sends the least
+$j$ with $(S_A)_j\ne(S_B)_j$ ($\lceil\log n\rceil$ bits). Then the players keep an
+interval $I$ of rows, at first $\{1,\dots,m\}$, with
+$\bigoplus_{i\in I}X_{ij}\ne\bigoplus_{i\in I}Y_{ij}$. While $|I|>1$: split $I$ into its
+first $\lceil|I|/2\rceil$ rows $I_1$ and the rest $I_2$; Alice sends
+$\bigoplus_{i\in I_1}X_{ij}$; Bob answers one bit: $I_1$ if this differs from
+$\bigoplus_{i\in I_1}Y_{ij}$, else $I_2$. When $I=\{i\}$ the answer is $(i,j)$.
+
+**Proposition 3.1.** For all $m,n\ge1$, all $f$, $g$ (no hypothesis on them):
+(a) $\Pi_{m,n}$ costs at most $n+\lceil\log n\rceil+2\lceil\log m\rceil$ bits.
+(b) Its answer is legal for the game of $f\diamond g$ on exactly the pairs with
+$\bigoplus_i(X_i\oplus Y_i)\ne0^n$ (some column has an odd number of differing entries),
+and on these pairs it is $(i,j)$ with $X_{ij}\ne Y_{ij}$.
+(c) On the pairs of the hard family $\mathcal H$ with an odd column, the answer is also
+legal for the strong game $KW_f\circledast KW_g$.
+
+*Proof.* (b) If $S_A\ne S_B$ at column $j$, then $\bigoplus_i(X_{ij}\oplus Y_{ij})=1$. The
+invariant holds at the start. If it holds for $I$ and fails for $I_1$, it holds for
+$I_2$, since the two sums over $I$ split into the sums over $I_1$ and $I_2$. At $|I|=1$
+the invariant says $X_{ij}\ne Y_{ij}$. On pairs with $S_A=S_B$ the protocol gives no answer;
+"exactly" is about the protocol as defined, which is not claimed to answer there.
+(a) Each round takes an interval of size $r$ to one of size at most $\lceil r/2\rceil$;
+from $m$ to 1 this takes at most $\lceil\log m\rceil$ rounds of 2 bits. (c) On
+$\mathcal H$ a row with $X_i\ne Y_i$ is not mute, so it is live. $\square$
+
+So the seed's claim 4 holds as stated, and more: the hard family is not needed for the
+ordinary game. It is needed only for the strong game, and there only to make the row of
+the answer live. The cost does not depend on $f$ or $g$.
+
+*Which inputs.* The set "some column odd" is not a rectangle and is not all of the hard
+family. The protocol says nothing about pairs whose differences cancel in every column
+(the seed's claim 5, not asked here).
+
+*Computed* (`checks/K-27_small_cases.py`, log): all pairs of matrices for
+$(m,n)=(2,2),(2,3),(3,2),(3,3),(4,2),(2,4)$ (256 to 262144 pairs each): no wrong answer;
+no answer exactly on the pairs with $S_A=S_B$; the largest number of bits equals
+$n+\lceil\log n\rceil+2\lceil\log m\rceil$ in each case. For the strong game: for
+$(m,n)=(2,2),(3,2),(2,3)$ and every $g$ depending on all inputs (10, 10, 218 functions),
+on every pair without a mute row and with an odd column, the answer is in a live row.
+
+### 3.2 Claim 1: guessing $t$ bits of the interface
+
+**Proposition 3.2.** Let $f$ on $m$ bits, $g$ on $n$ bits non-constant, $1\le t\le m$,
+and $F(X_1,\dots,X_t,y)=f(g(X_1),\dots,g(X_t),y)$ with $y\in\{0,1\}^{m-t}$. For
+$c\in\{0,1\}^t$ let $f_c(y)=f(c,y)$, and read $D(f_c)$ as 0 when $f_c$ is constant. Then
+$$D(F)\le t+\lceil\log(t+1)\rceil+\max\big(D(g),\max_cD(f_c)\big).$$
+
+*Proof.* $F=\bigvee_{c\in\{0,1\}^t}\big(\bigwedge_{i=1}^t\lambda_{c_i}(X_i)\wedge f_c(y)\big)$
+with $\lambda_1=g$, $\lambda_0=\neg g$: for each input exactly one $c$, the vector of
+inner values, has its first $t$ conjuncts true. Drop the terms with $f_c\equiv0$ and the
+conjunct $f_c$ where $f_c\equiv1$; the function is unchanged. If no term is left, $F\equiv0$,
+which is excluded when $f$ is non-constant ($g$ is onto $\{0,1\}$). Each conjunct has depth
+at most $M=\max(D(g),\max_cD(f_c))$, using $D(\neg g)=D(g)$. An AND of at most $t+1$ of
+them: a balanced tree, depth at most $M+\lceil\log(t+1)\rceil$. An OR of at most $2^t$
+terms: depth at most $t$ more. $\square$
+
+The seed's claim 1 holds as stated. The hypotheses used: $f$ and $g$ non-constant.
+
+*Against small cases* (values of `notes/k/K-15b-tiny-bases.md`, computed, audited, and of
+`checks/K-27_closure4.log`): $f=g=\oplus_2$, $t=1$: $F=\oplus_3$; the bound is
+$1+1+\max(2,0)=4$ and $D(\oplus_3)=4$. Equality. $f=g=\oplus_2$, $t=2$: $F=\oplus_4$, bound
+$2+2+2=6$, $D(\oplus_4)=4$. $f=g=\wedge_2$, $t=2$: bound 5, $D(\wedge_4)=2$. No value
+contradicts the bound. A search over many $(f,g,t)$ by a script was not run (section 7).
+
+### 3.3 Claim 2: the cover by subcubes, and the price
+
+$C_1(f)$ is the least number of subcubes of $\{0,1\}^m$, each contained in $f^{-1}(1)$,
+whose union is $f^{-1}(1)$ (the least number of terms of a DNF for $f$).
+
+**Proposition 3.3.** Let $f$ on $m$ bits be non-constant and $g$ on $n$ bits be
+non-constant.
+(a) Let $\Phi=\bigvee_{\ell=1}^s\bigwedge_{i\in S_\ell}\lambda_{\ell,i}(X_i)$ with
+$S_\ell\subseteq\{1,\dots,m\}$ non-empty and $\lambda_{\ell,i}\in\{g,\neg g\}$ (one
+conjunct per row and term; a term with both $g$ and $\neg g$ on one row is
+$\equiv0$ and may be dropped first). If $\Phi=f\diamond g$, then $s\ge C_1(f)$.
+(b) $D(f)\le\lceil\log C_1(f)\rceil+\lceil\log m\rceil$.
+(c) If such a $\Phi$ is a formula in which the OR of the $s$ terms is a tree of OR gates,
+each term a tree of AND gates, and each conjunct a formula for $g$ or $\neg g$ on its row,
+then the depth of $\Phi$ is at least $\lceil\log C_1(f)\rceil+D(g)\ge D(f)+D(g)-\lceil\log m\rceil$.
+
+*Proof.* (a) Term $\ell$ equals $[\,g(X)\in Q_\ell\,]$, where $Q_\ell$ is the subcube
+fixing $a_i=1$ where $\lambda_{\ell,i}=g$ and $a_i=0$ where $\lambda_{\ell,i}=\neg g$. So
+$\Phi(X)=[\,g(X)\in\bigcup_\ell Q_\ell\,]$. Since $g$ is non-constant, $X\mapsto g(X)$ is
+onto $\{0,1\}^m$. So $\Phi=f\diamond g$ iff $\bigcup_\ell Q_\ell=f^{-1}(1)$; then each
+$Q_\ell\subseteq f^{-1}(1)$ and $s\ge C_1(f)$.
+(b) A DNF with $C_1(f)$ terms, each an AND of at most $m$ literals (at least one, since
+$f\not\equiv1$): depth at most $\lceil\log m\rceil+\lceil\log C_1(f)\rceil$.
+(c) A tree of OR gates with $s$ leaves has a leaf at depth at least $\lceil\log s\rceil$.
+Below it lies a conjunct, a formula for $g$ or $\neg g$ of depth at least $D(g)$. So the
+depth is at least $\lceil\log s\rceil+D(g)$; use (a) and (b). $\square$
+
+The seed's claim 2 holds as stated, with (c) as the exact sense of "guessing the
+interface and checking it costs at least $D(f)+D(g)-\lceil\log m\rceil$": the bound is
+for formulas of this syntactic shape only. It says nothing about other formulas for
+$f\diamond g$.
+
+*Computed* (`checks/K-27_small_cases.py` with the table of `checks/K-27_closure4.c`):
+(b) holds for every $f$ depending on all of its $m$ inputs, $m=1,2,3,4$ (2, 10, 218, 64594
+functions), with equality in 2, 6, 66, 28024 of them. Examples: $C_1(\oplus_2)=2$,
+$C_1(\oplus_3)=4$, $C_1(\oplus_4)=8$, $C_1(\mathrm{maj}_3)=3$, $C_1(T_2^4)=6$.
+
