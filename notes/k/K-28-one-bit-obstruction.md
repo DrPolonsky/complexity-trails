@@ -1,9 +1,9 @@
 # K-28. The one-bit obstruction: seeds N51 to N55
 
 Builder note, run 345, 14 Dec 2026. Status of everything argued here: **derived** (not
-audited). Computations: `checks/K-28_small_cases.py` and its log (section 8), status
-computed once audited. The seeds N51 to N55 of `e2/STATE.md` are claims of an analysis
-session. They are proved, corrected or refuted here; none is used as a step.
+audited). Computations: `checks/K-28_small_cases.py` and its log (section 7); they
+are tests beside the arguments, not steps of them. The seeds N51 to N55 of `e2/STATE.md` are claims of an analysis
+session. Each is argued here, corrected or refuted; none is used as a step.
 
 ## 1. Definitions and conventions
 
@@ -42,7 +42,7 @@ root form the $i$-th consecutive block of $m^{k-1}$ bits. $h^{\diamond1}=h$, and
 $h^{\diamond0}=\mathrm{id}$ on one bit. For a map $F$ on $a$ bits, $F^{\times t}$ applies
 $F$ to $t$ consecutive blocks of $a$ bits.
 
-**Substitution lemma** (used throughout; routine, proved here). Let $F$ be a formula on
+**Substitution lemma** (used throughout; routine, argued here). Let $F$ be a formula on
 variables $u_1,\dots,u_t$, and let $G_1,\dots,G_t$ be formulas on variables $x$. Replace
 every leaf $u_l$ by $G_l$ and every leaf $\neg u_l$ by $G_l^*$. The result computes
 $F(G_1(x),\dots,G_t(x))$ and has depth at most $\mathrm{depth}(F)+\max_l
@@ -184,7 +184,7 @@ one player only."
   $(D(f)-(c_0+\log\frac1p))/k$ is below $\log m+0.472/k$.
 - The source of the loss is the covering step in the proof of Lemma 2.2, item 2: a
   family of $\lceil\ln|X|/p\rceil$ coin strings with a good one for every input of the
-  vouching player (Lemma 2.1, a union bound over $X$). Its price is
+  vouching player (K-14, Lemma 2.1, the covering lemma: a union bound over $X$). Its price is
   $\lceil\log(\ln|X|/p)\rceil$ bits; with $|X|<2^{m^k}$ this is below
   $\log\frac1p+k\log m+0.472$ (Corollary 3.2, proof).
 
@@ -209,7 +209,7 @@ Sentence (c) is **not given**. Lemma 2.2 and Corollary 3.2 bound $\mathrm{CC}-D^
 above. They give no lower bound on $D^1(\mathrm{KW}_{h^{\diamond k}})$, so nothing about
 "information which coin is good" being paid at every node (K-14 says so itself, section
 3, "What the corollary says, and what it does not", third item). The inference "by
-claim 1 that is new at every node" passes from Lemma 2.1 above (a statement about
+claim 1 that is new at every node" passes from Lemma 2.1 of this note (a statement about
 inputs) to a statement about protocols. No step of that passage is written in the seed
 or here. Sentence (a) is a name.
 
@@ -750,7 +750,7 @@ search record stays open.
   "self-reducible", "downward self-reducible", "functional equation", "random Boolean
   function", "composition with itself", "for almost all" (three web queries). The count
   of formulas by size is a lead only (Wegener 1987; Jukna 2012), quoted by the scout
-  from the unaudited note K-27 and not reread; Lemma 4.5 above is proved here and does
+  from the unaudited note K-27 and not reread; Lemma 4.5 above is argued here and does
   not use it.
 - **N54.** Claim 1, rows, for the outer function $\vee_m$ only: GMWW revision 11,
   Theorem 3.10, p. 22, as recorded in the audited sheet
