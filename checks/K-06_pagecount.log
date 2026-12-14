@@ -13,4 +13,4 @@ section on page 4: 7. Since
 end of body on page 4: used 693.89581pt of 702.78308pt
 pages: 4
 mem_watch: peak 0.01 GB of a cap of 2.0 GB (read about once a second); 1 s; exit 0
-spare room on page 4, by a separate probe that adds vertical space at the top until a fifth page appears (scratch script, not part of this check): about 3 pt, less than one line
+spare room on page 4: about 3 pt, less than one line (checks/K-06_pagespare.py, log checks/K-06_pagespare.log)
