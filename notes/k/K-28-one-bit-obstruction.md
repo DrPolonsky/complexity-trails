@@ -164,52 +164,34 @@ correlations it creates itself is not addressed.
 
 ### 2.2 N52, claim 4, against Lemma 2.2 and Corollary 3.2 of K-14
 
-Taken from `notes/k/K-14-one-sided-coins.md`, read there in full for these statements;
-each is listed as proved by the ruling `ledger/2026-12-14-K-14-chair-3.md`, and is quoted
-here with every hypothesis (repaired after the first audit, D2 and m5).
+The statements of `notes/k/K-14-one-sided-coins.md` that this section uses stand in the
+table below (form set by the chair's ruling `ledger/2026-12-14-K-28-chair-1.md`, item 2,
+after the second audit, N1, N3, N4). Each row gives the place in K-14; the statement in
+the words of K-14, copied from the note with every hypothesis; the measure it speaks of
+and the relations for which it is stated; and the status that the ruling
+`ledger/2026-12-14-K-14-chair-3.md` gives it, in the ruling's word, with the place in the
+ruling. "Table of the ruling" means its section "The statements, where each is written,
+and who read it". In the cells, K-14's $|\cdot|$ is written $\lvert\cdot\rvert$, since a
+table cell cannot hold a bar; nothing else is changed. A row whose status is not
+"proved" is marked again at each use below.
 
-- *Definition 1.1.* A protocol with one-sided coins for $R\subseteq X\times Y\times Z$,
-  Alice vouching, parameters $(c_0,p)$: coin strings $\mathcal R$, a protocol tree
-  $\Pi_\rho$ of depth at most $c_0$ for each $\rho$, and a predicate $G\subseteq
-  X\times\mathcal R$ of Alice's input and the string, with (a) every $x\in X$ good for
-  at least a fraction $p$ of the strings, (b) $\Pi_\rho$ correct on $(x,y)$ for every
-  $y$ when $G(x,\rho)$. Cost $c_0+\log\frac1p$. $D^1_A(R)$ is the infimum of the cost
-  with Alice vouching; $D^1_B(R)$ the same with the players exchanged
-  ($G\subseteq Y\times\mathcal R$); $D^1(R)=\min(D^1_A(R),D^1_B(R))$.
-- *Lemma 2.1 (covering).* $U$ finite non-empty, $Q_u\subseteq\mathcal R$ with
-  $|Q_u|\ge p|\mathcal R|$: if $|U|\ge2$, $t=\lceil\ln|U|/p\rceil$ strings meet every
-  $Q_u$; if $|U|=1$, $t=1$ suffices. Proved there by a greedy cover; K-14 remarks after
-  it that the seed's random choice (a union bound over $U$) gives the same $t$.
-- *Lemma 2.2*, for a protocol with one-sided coins, **Alice vouching**, parameters
-  $(c_0,p)$: (1) if $|X|=1$, $\mathrm{CC}(R)\le c_0$; (2) if $|X|\ge2$,
-  $\mathrm{CC}(R)\le c_0+\lceil\log\frac{\ln|X|}p\rceil^+$; (3) if $|X|\ge2$,
-  $\mathrm{CC}(R)<c_0+\log\frac1p+\log\ln|X|+1$, hence $D^1_A(R)\le\mathrm{CC}(R)\le
-  D^1_A(R)+\log\ln|X|+1$; (4) the same with the players exchanged and $|Y|$ in place of
-  $|X|$ (so with $D^1_B$).
-- *The minimum over both players* (K-14, section 2, the paragraph "With the minimum over
-  both players the inequality is false", after Lemma 2.2): with $D^1=\min(D^1_A,D^1_B)$
-  the bound with $|X|$ fails (an example there); what holds is: if
-  $\max(|X|,|Y|)\ge2$, then $\mathrm{CC}(R)\le D^1(R)+\log\ln\max(|X|,|Y|)+1$. This
-  paragraph is not a numbered statement of the ruling. Its proof there uses only Lemma
-  2.2, items 1, 3 and 4, and I checked it: for each side, item 3 (or item 1 when that
-  side has one input, as $\log\ln2+1>0$) bounds $\mathrm{CC}(R)$ by that side's $D^1$
-  plus at most $\log\ln\max(|X|,|Y|)+1$, and $\ln$ is increasing.
-- *Corollary 3.2.* $m\ge1$, $h$ on $m$ bits not constant, $k\ge1$, $f=h^{\diamond k}$,
-  $R=\mathrm{KW}_f$ ($X=f^{-1}(1)$, $Y=f^{-1}(0)$, both non-empty): for every protocol
-  with one-sided coins for $R$, **with either player vouching**, parameters $(c_0,p)$:
-  $c_0+\log\frac1p>\mathrm{CC}(R)-k\log m-0.472\ge D(f)-k\log m-0.472$. Its proof
-  treats $|X|=1$ (or $|Y|=1$) by Lemma 2.2, item 1, and $|X|\ge2$ by item 3 with
-  $\log\ln|X|<k\log m+\log\ln2$.
-- *Lemma 2.3* (two-sided product coins, Definition 1.3), with $|X|,|Y|\ge2$:
-  $\mathrm{CC}(R)<c_0+\log\frac1{p_A}+\log\frac1{p_B}+\log\ln|X|+\log\ln|Y|+2$; if
-  $|X|=1$ the term for $X$ is $0$, likewise for $Y$. The figure $2k\log m+0.95$ is not in
-  Lemma 2.3: it is in K-14's unnumbered paragraph "What the corollary says, and what it
-  does not" after Corollary 3.2, second item, derived there from Lemma 2.3 for
-  $f=h^{\diamond k}$: $D(f)-(c_0+\log\frac1{p_A}+\log\frac1{p_B})<2k\log m+0.95$.
-- *Proposition 2.4.* If $G$ may depend on both inputs, the conclusion of Lemma 2.2, item
-  3, fails: for every $N\ge16$ some $f$ on $N$ bits has such a protocol for its game with
-  $c_0+\log\frac1p=\log N$ while $\mathrm{CC}(\mathrm{KW}_f)>\log N+\log\ln|X|+1$, and
-  $|X|\ge2$.
+| Row | Place in K-14 | Statement, in the words of K-14 | Measure; relations | Status in the ruling |
+| --- | --- | --- | --- | --- |
+| Q1 | Definition 1.1, section 1 | "Let $R\subseteq X\times Y\times Z$ be a relation, $c_0\ge0$ an integer, $0<p\le1$. A protocol with one-sided coins for $R$, Alice vouching, with parameters $(c_0,p)$, is a triple $(\mathcal R,\Pi,G)$: 1. $\mathcal R$ is a finite non-empty set (the coin strings); 2. $\Pi=(\Pi_\rho)_{\rho\in\mathcal R}$, each $\Pi_\rho$ a protocol tree over $X\times Y$ of depth at most $c_0$ (labels in $Z$); 3. $G\subseteq X\times\mathcal R$, a predicate of $x$ and $\rho$ only ("$\rho$ is good for $x$"); such that (a) every $x\in X$ has $\lvert\{\rho:G(x,\rho)\}\rvert\ge p\,\lvert\mathcal R\rvert$; and (b) if $G(x,\rho)$, then for every $y\in Y$ the run of $\Pi_\rho$ on $(x,y)$ ends at a label $z$ with $(x,y,z)\in R$. The *cost* is $c_0+\log\frac1p$. $D^1_A(R)=\inf\{c_0+\log\frac1p\}$ over all such triples. *Players exchanged*: $G\subseteq Y\times\mathcal R$, (a) for every $y$, (b) for every $x$; the measure is $D^1_B(R)$. $D^1(R)=\min(D^1_A(R),D^1_B(R))$." | defines $D^1_A$ (Alice vouching), $D^1_B$ (Bob vouching), $D^1$ (the minimum); a general relation | a definition: not listed in the ruling (its conventions paragraph, before its table, describes it, without a status) |
+| Q2 | Definition 1.3, section 1 | "$\mathcal R=\mathcal R_A\times\mathcal R_B$, trees $\Pi_{\rho,\tau}$ of depth at most $c_0$, $G_A\subseteq X\times\mathcal R_A$, $G_B\subseteq Y\times\mathcal R_B$, with densities at least $p_A$ and $p_B$, and $\Pi_{\rho,\tau}$ correct on $(x,y)$ whenever $G_A(x,\rho)$ and $G_B(y,\tau)$. This is **not** a protocol with one-sided coins: goodness of $(\rho,\tau)$ depends on both inputs. It is the form of "two announcements" in N30." | both players (two-sided product coins); a general relation | a definition: not listed in the ruling |
+| Q3 | Lemma 2.1, section 2 | "Let $U$ be a finite non-empty set, $\mathcal R$ finite, and for every $u\in U$ let $Q_u\subseteq\mathcal R$ with $\lvert Q_u\rvert\ge p\lvert\mathcal R\rvert$, $0<p\le1$. If $\lvert U\rvert\ge2$, there are $\rho_1,\dots,\rho_t\in\mathcal R$ with $t=\lceil\ln\lvert U\rvert/p\rceil$ such that every $Q_u$ contains some $\rho_i$. If $\lvert U\rvert=1$, $t=1$ suffices." | no measure (a cover of a set $U$) | proved (table of the ruling, row "Lemma 2.1") |
+| Q4 | the remark after the proof of Lemma 2.1, section 2, first sentence | "(The seed's random choice gives the same $t$: a fixed $u$ is missed by $t$ independent uniform strings with probability $(1-p)^t<e^{-pt}\le1/\lvert U\rvert$, and the expected number of missed $u$ is below 1." | no measure | not listed in the ruling |
+| Q5 | Lemma 2.2, preamble and item 1, section 2 | "Let $(\mathcal R,\Pi,G)$ be a protocol with one-sided coins for $R$, Alice vouching, parameters $(c_0,p)$. Write $\lceil r\rceil^+=\max(0,\lceil r\rceil)$. 1. If $\lvert X\rvert=1$: $\mathrm{CC}(R)\le c_0$." | Alice vouching, one protocol; a general relation | proved (table of the ruling, row "Lemma 2.2, items 1 to 6") |
+| Q6 | Lemma 2.2, item 2 (preamble as in Q5) | "2. If $\lvert X\rvert\ge2$: $\mathrm{CC}(R)\le c_0+\bigl\lceil\log\frac{\ln\lvert X\rvert}{p}\bigr\rceil^+$." | Alice vouching, one protocol; a general relation | proved (table of the ruling, row "Lemma 2.2, items 1 to 6") |
+| Q7 | Lemma 2.2, item 3 (preamble as in Q5) | "3. If $\lvert X\rvert\ge2$: $\mathrm{CC}(R)<c_0+\log\frac1p+\log\ln\lvert X\rvert+1$. Hence $D^1_A(R)\le\mathrm{CC}(R)\le D^1_A(R)+\log\ln\lvert X\rvert+1$." | Alice vouching: one protocol, and $D^1_A$; a general relation | proved (table of the ruling, row "Lemma 2.2, items 1 to 6") |
+| Q8 | Lemma 2.2, item 4 (preamble as in Q5) | "4. The same with the players exchanged and $\lvert Y\rvert$ in place of $\lvert X\rvert$." | Bob vouching: one protocol, and $D^1_B$; a general relation | proved (table of the ruling, row "Lemma 2.2, items 1 to 6") |
+| Q9 | section 2, the paragraph "With the minimum over both players the inequality is false", its statement (its proof follows it there) | "Read with $D^1=\min(D^1_A,D^1_B)$ of Definition 1.1, the inequality $D(R)\le D^1(R)+\log\ln\lvert X\rvert+2$ fails. Example (given by the referee of this note): $q=9$, $X=\{0,1,2\}$, $Y=Z=\mathbb F_2^q\setminus\{0\}$, and $(x,y,a)\in R$ iff $\langle a,y\rangle=1$ (inner product over $\mathbb F_2$); Alice's input plays no part." | the minimum $D^1$; one relation, which is not a Karchmer-Wigderson game | derived (the ruling, "What keeps a weaker status", item 2: "the example that shows the seed's inequality false for the minimum") |
+| Q10 | the same paragraph, its last part | "**What holds for the minimum:** if $\max(\lvert X\rvert,\lvert Y\rvert)\ge2$, then $\mathrm{CC}(R)\le D^1(R)+\log\ln\max(\lvert X\rvert,\lvert Y\rvert)+1$." | the minimum $D^1$; a general relation | derived (the ruling, "What keeps a weaker status", item 2: "the bound for the minimum") |
+| Q11 | Lemma 2.3, section 2 | "In the setting of Definition 1.3, with $\lvert X\rvert,\lvert Y\rvert\ge2$: $\mathrm{CC}(R)\le c_0+\lceil\log\frac{\ln\lvert X\rvert}{p_A}\rceil^++\lceil\log\frac{\ln\lvert Y\rvert}{p_B}\rceil^+<c_0+\log\frac1{p_A}+\log\frac1{p_B}+\log\ln\lvert X\rvert+\log\ln\lvert Y\rvert+2$. If $\lvert X\rvert=1$ the term for $X$ is $0$ (and likewise for $Y$)." | both players (product coins), one protocol; a general relation | proved (table of the ruling, row "Lemma 2.3") |
+| Q12 | Proposition 2.4, section 2 | "Drop the requirement that $G$ depend on $x$ only: let $G\subseteq X\times Y\times\mathcal R$, with (a) for every pair and (b) for every good triple. Then the conclusion of Lemma 2.2, item 3, fails: for every $N\ge16$ there is $f$ on $N$ bits whose game has such a protocol with $c_0+\log\frac1p=\log N$, while $\mathrm{CC}(\mathrm{KW}_f)\ge D(f)>2\log N+2>\log N+\log\ln\lvert X\rvert+1$, and $\lvert X\rvert\ge2$." | goodness read from both inputs; the game $\mathrm{KW}_f$ of one $f$ for each $N$ | proved (table of the ruling, row "Proposition 2.4") |
+| Q13 | Corollary 3.2, section 3 | "Let $m\ge1$, let $h$ on $m$ bits be non-constant, $k\ge1$, $f=h^{\diamond k}$. Let $R=\mathrm{KW}_f$: $X=f^{-1}(1)$, $Y=f^{-1}(0)$, both non-empty by Lemma 3.1, $X,Y\subseteq\{0,1\}^{m^k}$. For every protocol with one-sided coins for $R$, with either player vouching, with parameters $(c_0,p)$: $$c_0+\log\tfrac1p\ >\ \mathrm{CC}(R)-k\log m-0.472\ \ge\ D(f)-k\log m-0.472 .$$ The same holds for the monotone game of a monotone non-constant $h$, with $D_m(f)$. Per level: $$\frac{D(f)-(c_0+\log\frac1p)}{k}\ <\ \log m+\frac{0.472}{k}\ \le\ \log m+\frac2k .$$" | either player vouching, each protocol; the game $\mathrm{KW}_{h^{\diamond k}}$ (and the monotone game) | proved (table of the ruling, row "Corollary 3.2") |
+| Q14 | section 3, the paragraph "What the corollary says, and what it does not", second item | "It does **not** cover goodness that depends on both inputs. For product coins (Definition 1.3; "two announcements") Lemma 2.3 (with its last sentence when $\lvert X\rvert=1$ or $\lvert Y\rvert=1$, where that side's term is $0$, below $\log\frac1{p_A}+k\log m+0.472$, resp. the same with $p_B$) gives the ceiling $D(f)-(c_0+\log\frac1{p_A}+\log\frac1{p_B})<2k\log m+0.95$: at most $2\log m+1/k$ per level. For coins whose goodness is a joint predicate, Proposition 2.4 and its proof show at $k=1$ ($h=f$ on $N$ bits, so $m=N$): $D(f)-(c_0+\log\frac1p)>N-\log\log(6N)-1-\log N$, which exceeds $a\log N+b$ for any fixed $a,b$ once $N$ is large. So no ceiling of the form $a\,k\log m+b$ holds at $k=1$. For $k\ge2$ nothing is proved here." | both players (product coins), and joint goodness; $\mathrm{KW}_{h^{\diamond k}}$ | not listed in the ruling |
+| Q15 | the same paragraph, third item | "It says nothing about how small $D^1(\mathrm{KW}_f)$ itself is. The seed's reading ("a kernel that refutes $H(t)$ of N7 for $t=\omega(\log m)$ must lose, per level, more than $O(\log m)$; one-sided coins cannot do this") is confirmed in this form: the part of a saving that comes from passing to one-sided coins and naming a string is at most $\log m+0.472/k$ per level (at most $2\log m+1/k$ with two announcements). A refuter of $H(t)$ would need $D^1(\mathrm{KW}_{h^{\diamond k}})$ itself to be small; the corollary does not speak to that." | the minimum $D^1$; $\mathrm{KW}_{h^{\diamond k}}$ | not listed in the ruling |
 
 The seed's claim 4 has four sentences. (a) "This is K1." (b) "It amortizes the union
 bound over the inputs of a node, about $\log m$ per level (the ceiling of the package)."
