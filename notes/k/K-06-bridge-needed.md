@@ -224,19 +224,19 @@ is an equivalence. **For it:** the only form with a proved implication, all para
 | 1 | Conventions of $D$; Lemma 0 | K-04 §1.1, l. 46 | proved (`ledger/2026-12-09-K-04-chair-2.md`) |
 | 1 | Depth implies size; class definition | K-04 §1.6 | derived, audited with K-04 (not a numbered statement) |
 | 1 | $L\le2^D$ (Lemma D) | K-05 l. 568 | proved (`ledger/2026-12-09-K-05-chair-2.md`) |
-| 1 | Formulas give the target, one line | M-10 LT4 col. 1 | derived, audited (minor n5 of `2026-12-13-M-10-auditor-2.md`: the ledger's summary lists it as proved; carried here as derived) |
+| 1 | Formulas give the target, one line | M-10 LT4 col. 1 | derived, audited (minor n5 of `ledger/2026-12-13-M-10-auditor-2.md`: carried as derived) |
 | 1 | Balancing (equality) as stated by three sources | M-10 LT4; M-04 9.1, 9.2; R-02 §5; M-07 2.5 | recorded as the papers state it; Atserias, Müller unrefereed; proof to be sourced |
 | 1 | Padding equivalence P2 | M-08 §5 | derived, audited once, no ruling |
 | 1 | Completeness of circuit evaluation for $\mathsf P$ | none | to be sourced |
 | 2 | $d(f)=C(R_f)$, KRW Thm 2.2, cited | K-02 §1.3, §6 | sourced as a citation; author copy of the journal |
-| 3.1 | $T$, P2, $T\in\mathsf P$, Lemma 2, Thm 4, Prop. 5, Lemma 6a, Lemma 7 | K-04 §§1.3 to 9 | proved |
+| 3.1 | $T$, P2, $T\in\mathsf P$, Lemma 2, Thm 4, Prop. 5 | K-04 §§1.3 to 6 | proved |
 | 3.1 | $T$ in logspace-uniform $\mathsf{NC}^2$ (Lemma 1U) | K-04 §2 | derived, sketch |
-| 3.1 | Prop. E; Lemmas O0 to O4, M, Cor. M; Lemmas T, T$'$, T2, P, C (upper), Cor. C (c) | K-05 §§1 to 7 | proved |
+| 3.1, 4 | Prop. E; Lemmas O1, M, Cor. M, D, P, Cor. C (c), T, T$'$, T2 | K-05 §§1 to 7 | proved |
 | 3.1 | Remark 1 ($H'$ version of Prop. E) | K-05 §3 | derived, audited |
-| 3.1 | Claim D1 (a); (b) on the Ta-1 reading | M-10 §2.0 | derived, audited; computed (`checks/M-10_tn_bounds.py`); its "Computed" comparison of (a) and (b) is not carried (minor n2) |
+| 3.1 | Claim D1 (a); (b) on the Ta-1 reading; the floor $k\log m$ | M-10 §2.0, LT1 col. 5 | derived, audited; arithmetic computed (`checks/M-10_tn_bounds.py`); the comparison of (a) and (b) not carried (minor n2) |
 | 3.1 | Lemma C lower bound, Cor. C (a), (b); Lemma A | K-05 §§5.3, 8 | derived (on the Ta-1 reading; one definition unsourced) |
 | 3.1 | Record $(3-o(1))\log n$; Håstad Thm 8.1, Tal Thm 7.2, Lemma 7.1 | K-03a 5.1, rows Hå-1, Ta-1, Ta-2; K-03b row "dR p. 3; Me p. 3; Wu p. 3" | sourced (sections; K-03a read-depth list); the depth form "as the papers report" |
-| 3.1 | Printed composition hypotheses | M-10 LT2; M-07 Table A; K-04-prior-art | sourced; steps marked in M-07 derived, audited. Minor n6 (A11, "on $m$ bits"): the two-level gap of A11 is not used here |
+| 3.1 | Printed composition hypotheses | M-10 LT2; M-07 Table A; K-04-prior-art | sourced; steps marked in M-07 derived, audited; A11's gap (minor n6) not used |
 | 3.2 | Lipton, Williams Thm 1.1, Cor. 3.2 | M-03 §§1 to 7 (V2); M-10 LO8 | sourced; S-L and the step to $\mathsf{NC}/\mathrm{poly}$ derived in the sheet, not audited there |
 | 3.3 | Cor. B1, B2, Prop. B3, Remarks B4, B5 | M-08 §3 | derived, audited once, no ruling |
 | 3.3 | Håstad 1986 Thm 1; 2026 preprints | M-08-prior-art §4.1; M-08 §4 | sourced ("sections"); preprints unrefereed |
@@ -259,8 +259,9 @@ is an equivalence. **For it:** the only form with a proved implication, all para
   contradiction step of the proof of Theorem 4); "no $t$ above $\log n+6$" for threshold 2
   in §7 (divide Theorem 27 by $k$ and let $k\to\infty$). Not audited.
 - The criteria table of §6 is my reading of the six tests; tests 1 to 4 are taken from
-  the root charter, read for their definitions only. "Not applicable" for test 3 is my
-  reading: the target problems have no witness structure.
+  the root charter, read for their definitions only. Test 3 (unique witness) seems not to
+  apply to these decision problems; that is my reading, and the note says only that no
+  file records it.
 - The read depths of §5 are summarized from the sheets' own tables.
 - Page count: the body (parts 1 to 7) typesets to four pages in the layout of
   `checks/K-06_pagecount.py` (article, 11pt, A4, 2.5 cm margins, tables small); log
