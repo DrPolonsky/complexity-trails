@@ -244,12 +244,18 @@ int main(void) {
     for (int k = 0; k < P[1]; k++) s_add(&B, k);
     normalise(&A, &B);
     int cost = -1, lbound = 0; /* lbound: every depth below it is excluded */
+    int ubound = -1; /* with K35B_TOPFIRST: depth dmax-1 is tried first, with its own budget */
+    if (getenv("K35B_TOPFIRST") && dmax >= 1) {
+      if (solve(A, B, dmax - 1)) ubound = dmax - 1;
+      full_flag = 0; calls = 0; /* the table keeps only exact facts, so it stays valid */
+    }
     for (int d = 0; d <= dmax; d++) {
+      if (ubound >= 0 && d == ubound) { cost = d; lbound = d; break; }
       if (solve(A, B, d)) { cost = d; lbound = d; break; }
       if (!full_flag) lbound = d + 1;
       if (full_flag) { cost = -1 - full_flag; break; } /* -2: table full; -3: budget spent */
     }
-    printf("RES %d %d %d %llu %d %d entries %llu lb %d\n", m, n, ftt, gin, mode, cost, (unsigned long long)used, lbound);
+    printf("RES %d %d %d %llu %d %d entries %llu lb %d ub %d\n", m, n, ftt, gin, mode, cost, (unsigned long long)used, lbound, ubound);
     if (wanttree && cost >= 0) { printf("TREE\n"); print_tree(A, B, cost); printf("END\n"); }
     fflush(stdout);
   }

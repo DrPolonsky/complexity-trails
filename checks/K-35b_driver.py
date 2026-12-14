@@ -13,7 +13,7 @@ Usage: python3 K-35b_driver.py m n BINARY [all|reps] [OUT.json]
   pairs, 1 = legal on H) with dmax = D(f) + D(g) + 1, and collects the least costs.
 - "all": every pair is run; "reps": one pair per orbit.
 """
-import itertools, json, math, subprocess, sys
+import itertools, json, math, os, subprocess, sys
 
 
 def lits(k):
@@ -139,11 +139,15 @@ def main():
     for o in orbs:
         assert len({(Dm[f], Dn[g], Lm[f]) for f, g in o}) == 1
     pairs = [p for o in orbs for p in o] if which == "all" else [o[0] for o in orbs]
+    if len(sys.argv) > 6:  # a list of orbits to run, e.g. 2,5,6
+        keep = set(int(x) for x in sys.argv[6].split(","))
+        pairs = [orbs[i][0] for i in sorted(keep)]
+    modes = (1,) if os.environ.get("K35B_ONLY_H") else (0, 1)
     print(f"m={m} n={n}: {len(orbs)} orbits, {sum(len(o) for o in orbs)} pairs; running {len(pairs)} pairs x 2 modes", flush=True)
     lines = []
     for f, g in pairs:
         dm = Dm[f] + Dn[g] + 1
-        for mode in (0, 1):
+        for mode in modes:
             lines.append(f"{m} {n} {f} {g} {mode} {dm} 0\n")
     proc = subprocess.Popen([binary], stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True)
     res = {}
@@ -154,17 +158,17 @@ def main():
         assert out.startswith("RES"), out
         print(out.strip(), flush=True)
         p = out.split()
-        res[(int(p[3]), int(p[4]), int(p[5]))] = (int(p[6]), int(p[8]), int(p[10]))
+        res[(int(p[3]), int(p[4]), int(p[5]))] = (int(p[6]), int(p[8]), int(p[10]), int(p[12]))
     proc.stdin.close()
     proc.wait()
     rows = []
     for oi, o in enumerate(orbs):
-        mem = [p for p in o if (p[0], p[1], 0) in res]
+        mem = [p for p in o if (p[0], p[1], 1) in res]
         for f, g in mem:
-            ca, ea, la = res[(f, g, 0)]
-            ch, eh, lh = res[(f, g, 1)]
+            ca, ea, la, ua = res.get((f, g, 0), (-9, 0, 0, -1))
+            ch, eh, lh, uh = res[(f, g, 1)]
             rows.append(dict(orbit=oi, size=len(o), f=f, g=g, Df=Dm[f], Dg=Dn[g], Lf=Lm[f],
-                             sum=Dm[f] + Dn[g], cost_all=ca, cost_H=ch, ent_all=ea, ent_H=eh, lb_all=la, lb_H=lh,
+                             sum=Dm[f] + Dn[g], cost_all=ca, cost_H=ch, ent_all=ea, ent_H=eh, lb_all=la, lb_H=lh, ub_all=ua, ub_H=uh,
                              ga1a=(Dm[f] + Dn[g]) if f in ((1 << ((1 << m) - 1)), ((1 << (1 << m)) - 2)) else None,
                              ga1b_real=math.log2((Lm[f] + 2) / 3) + Dn[g],
                              ga1b_int=ceil_ga1b(Lm[f]) + Dn[g]))
@@ -179,7 +183,7 @@ def main():
     for r_ in rows:
         flags = []
         if r_["cost_all"] < 0 or r_["cost_H"] < 0:
-            flags.append(f"UNDECIDED lb_all={r_['lb_all']} lb_H={r_['lb_H']}")
+            flags.append(f"UNDECIDED lb_all={r_['lb_all']} lb_H={r_['lb_H']} ub_all={r_['ub_all']} ub_H={r_['ub_H']}")
         else:
             if r_["ga1a"] is not None and r_["cost_H"] < r_["ga1a"]:
                 flags.append("BELOW-GA1A")
