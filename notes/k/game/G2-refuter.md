@@ -15,14 +15,10 @@ determined). I read pp. 6 to 9 in full, on the text layer of the held copy:
 Section 2 at read depth "sections" and transcribes Definition 2.2 and Proposition 2.5
 (K-07, section 2).
 
-- Definition 2.1 (p. 6). A register program over an alphabet $\Sigma$ has registers
-  $R_1,\dots,R_s$, each holding one element of $\Sigma$. It is an ordered list of
-  instructions, each an update of one register $R_i$ "based on the current values of the
-  registers and an input $x\in\{0,1\}^n$".
-- Definition 2.2 (p. 6): space-$c(n)$ uniform families. cm25 allows any instruction
-  $R_i\leftarrow g(x_1,\dots,x_n,R_1,\dots,R_s)$ with $g$ computable in space $c(n)$:
-  "Although it is common to restrict register programs to a small vocabulary of
-  instructions, in this work we make no restriction beyond Definition 2.2" (p. 6).
+- Definitions 2.1, 2.2 (p. 6). Registers $R_1,\dots,R_s$ each hold one element of an
+  alphabet; a program is an ordered list of updates of one register "based on the current
+  values of the registers and an input". Any $R_i\leftarrow g(x,R_1,\dots,R_s)$ with $g$
+  computable in space $c(n)$ is allowed: "we make no restriction beyond Definition 2.2".
 - Definition 2.3 (p. 6), *clean computation* of $f$ into $R_o$, over a ring $R$: for
   all $x$ and all initial contents $\tau$, the run ends with $R_o=\tau_o+f(x)$ and
   $R_i=\tau_i$ for $i\ne o$. Definition 2.4 (p. 6): an inverse computes $-f$ cleanly.
@@ -61,36 +57,29 @@ length, stays open, as the audit says.
 
 **Concessions** (each due; from `ledger/2026-12-14-K-28-auditor-1.md` and
 `-K-34-auditor-1.md`):
-- (c1) GO-1: I wrote "no defect" on K-28, Corollary 3.4, having read (2) for $k\ge2$
-  only. As stated for $k\ge1$, its last sentence was false at $k=1$. Conceded. The
-  restated corollary stands.
-- (c2) GO-5: my "arithmetic checked" on Proposition 4.6 checked a subtraction and not the
-  constant $0.05188$, which was false (D3). Conceded. The rate holds as the repaired
-  note checks it.
-- (c3) GO-5: "open: $\Sigma$ with at least $m-1$ output bits" was wrong. The case
-  $s=m-1$ follows from the proof of Proposition 4.7, so N55, claim 5 is open only for
-  $s\ge m$. Conceded.
+- (c1) GO-1: my "no defect" on K-28, Corollary 3.4, read (2) for $k\ge2$ only; its last
+  sentence was false at $k=1$. Conceded; the restated corollary stands.
+- (c2) GO-5: I checked a subtraction in Proposition 4.6, not its constant $0.05188$,
+  which was false (D3). Conceded; the rate holds in the repaired note.
+- (c3) GO-5: "open for at least $m-1$ output bits" was wrong: $s=m-1$ follows from the
+  proof of Proposition 4.7; N55, claim 5 is open only for $s\ge m$. Conceded.
 - (c4) My part 2 paragraph on GO-7 ("Closed: ... such a node costs at least
-  $D(h)-O(1)$") is withdrawn. The annex bounds the lists of one advice value at the
-  nodes outside $W$. It does not show that a protocol pays this, and "$O(1)$" rested on
-  memory. Protocols that walk level by level with such lists are open too. Part 2
-  replaces it.
-- GO-4: agreed with the audit. My counterexample refutes the text of the row (N54,
-  claim 4), not a statement of the note. That was its claim. The answer is the other
-  line's.
+  $D(h)-O(1)$") is withdrawn: the annex bounds the lists of one advice value outside $W$,
+  not what a protocol pays; "$O(1)$" rested on memory; level-by-level protocols with
+  such lists are open too. Part 2 replaces it.
+- GO-4: agreed: my counterexample refutes the text of the row (N54, claim 4), not the
+  note. That was its claim; the answer is the other line's.
 
 ## 2. Lean
 
-*GO-7a.* For all but a fraction $0.82\cdot2^{-2m}$ of the kernels: every $\varphi\le h$
-(or $\le\neg h$) with $D(\varphi)\le d$ accepts fewer than $2^d(3+\log m)+2m$ inputs.
-What this forces: no construction for a generic kernel can rest on cheap one-sided
-certificates, that is, formulas below $h$ that accept many inputs. It leaves restrictions
-of both sides open, and models other than formulas. GA-5 is one of those.
+*GO-7a* (counting, condition (G1)). What this forces: no construction for a generic
+kernel can rest on cheap one-sided certificates (formulas below $h$ that accept many
+inputs). Left open: restrictions of both sides, and models other than formulas, GA-5
+among them.
 
-*GO-7b.* For such $h$, non-constant, $m\ge2$ and $\#G\ge4m$: every protocol on
-$G\times h^{-1}(0)$ costs more than $\log\#G-\log\log m-3$. What this forces: any part of
-a protocol that serves a large set of Alice's node inputs against all of Bob's pays about
-$\log\#G$. A refuter has to restrict both sides (row GP-6).
+*GO-7b* (a protocol on $G\times h^{-1}(0)$ costs more than $\log\#G-\log\log m-3$). What
+this forces: a part of a protocol that serves many of Alice's node inputs against all of
+Bob's pays about $\log\#G$. A refuter has to restrict both sides (row GP-6).
 
 *GO-7d.* What this forces: one-sided schemes with lists fixed by the advice and the node,
 named with names of fixed length. For each such scheme some advice value has lists
@@ -113,10 +102,9 @@ and items R2-1 and R2-2 give its two ends.
   $\delta(h)\le(1-\varepsilon)m$: rung U1 of N59, a claim of the wall (`RULES.md`,
   section 7). So "$B=o(m/\log m)$ is enough" is no target of this sheet; it is stated
   only as the boundary, with status open.
-- *Between* $m/\log m$ and $m\log m$ register bits: open. K-07, section 2, records the
-  packed case of cm25, Theorem 1.3: space $O(h\log d+d\log k)$, that is $O(m)$ for the
-  registers at $k=2$, $d=m$. An observation of an audit on that proof is held (K-36).
-  Whether it fits V, and with how many registers: not checked.
+- *Between* $m/\log m$ and $m\log m$ register bits: open. The packed case of cm25,
+  Theorem 1.3 (K-07, section 2; K-36 pending) has register space $O(m)$ at $k=2$, $d=m$;
+  whether it fits V: not checked.
 
 ## 3. New items (arena GA-5)
 
@@ -132,14 +120,12 @@ polynomial $q_h$ of the kernel at the points $\omega^j\tau+y$, $j=1,\dots,M$
 ($M=2^r-1$), with each child run twice. One pool of $m+1$ registers serves all levels,
 and two more registers compute $q_h$ by products (annex, sections 2 and 3). Correct on
 all inputs and all initial contents: annex, Claim 3.1. Count: annex, section 3.
-*Rests on:* cm25, Proposition 3.2 and Corollary 3.4 (p. 7, read in full; reproved in the
-annex, Fact 1.1). The method of cm25, Lemmas 4.4 and 4.5, comes through K-07, section 3
-(sourced, depth "sections"); the annex proves the form it uses. The vocabulary, the
-register sharing, the product step and the count are mine: derived. *Computed:* $m=2$,
-all 16 kernels, $k=1,2$ on all inputs, $k=3$ for 4 kernels on 48 inputs; $m=3$, all 256
-kernels at $k=1$, 4 kernels at $k=2$ on 24 inputs. 5152 runs, each with random initial
-contents; every run is clean. The largest lengths are far below the bound (log,
-part A).
+*Rests on:* cm25, Proposition 3.2, Corollary 3.4 (p. 7, read in full; reproved, annex
+Fact 1.1); the method of cm25, Lemmas 4.4, 4.5, through K-07, section 3 (sourced,
+"sections"), in a form the annex proves. Vocabulary, register sharing, product step and
+count are mine: derived. *Computed* (log, part A): $m=2$, all 16 kernels, $k\le2$ on all
+inputs, $k=3$ sampled; $m=3$, all 256 kernels at $k=1$, four at $k=2$ sampled; 5152
+runs with random initial contents, all clean; lengths far below the bound.
 
 **R2-2 (construction: the formula end).** (a) For every De Morgan formula of depth $D$
 computing $f$, there is a V-program over $\mathbb F_2$ with 3 registers and length below
@@ -167,11 +153,9 @@ running the composition on three programs (log, parts B and C).
   negations, and from R2-1 at $m=3$, $k=2$ ($t=58352$) they have depth at most
   $16\cdot23$. Nothing is said about monotone formulas, so the 25 values of K-35 are not
   touched.
-- **GO-7a, GO-7b.** They are about formulas below $h$ and protocols on
-  $G\times h^{-1}(0)$. No item yields one: R2-2 (b) applied to R2-1 at $k=1$ gives a
-  formula of depth at most about $m\cdot m\log m$.
-- **GO-7d.** By the same count, the depth bound is far above A.8's lower bound. R2-1 is
-  no one-sided scheme.
+- **GO-7a, GO-7b, GO-7d.** No item yields a formula below $h$ or a protocol on
+  $G\times h^{-1}(0)$: R2-2 (b) on R2-1 at $k=1$ gives depth about $m\cdot m\log m$, far
+  above A.8's lower bound. R2-1 is no one-sided scheme.
 - **Standing obstacles.** GO-1: R2-1 is no factorization of $h$; the values cross levels
   in registers, and row GP-3 says a proof must fail there. GO-2: each node uses only its
   children's values, as Lemma 2.1 of K-28 allows. GO-3: no guess and check, and no sum
@@ -193,17 +177,13 @@ the statement and the page of the simulation of formulas of depth $D$ by program
 three registers of length about $4^D$, and its vocabulary of instructions. This would
 place R2-2 (a) in print.
 
-*Computation (GA-5, small cases).* For each kernel on 2 bits, the least length of a
-V-program over $\mathbb F_2$ with $s=2,3,4$ registers that cleanly computes $h\diamond h$.
-Use a breadth-first search over the maps (input, initial contents) $\to$ contents, and
-bound the number of states before the run. Purpose: the first measured point of the
-trade.
+*Computation (GA-5).* For each kernel on 2 bits, the least length of a V-program over
+$\mathbb F_2$ with $s=2,3,4$ registers that cleanly computes $h\diamond h$, by a
+breadth-first search bounded before the run: the first measured point of the trade.
 
 ## 7. Not verified
 
-- The vocabulary V and $c=O(r)$ are my reading, not a definition of the sources.
-- cm25 is the author copy; equality with the SICOMP text is not determined (K-07).
-- [BC92] was not read. The packed case of cm25, Theorem 1.3, was not checked against V
-  (K-36 is pending).
+- V and $c=O(r)$ are my reading. cm25 is the author copy (equality with SICOMP not
+  determined, K-07). [BC92] not read; the packed case of Theorem 1.3 not checked.
 - The script covers $m\le3$, $k\le3$, partly on sampled inputs and random initial
   contents. Larger cases rest on the annex.
