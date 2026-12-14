@@ -368,28 +368,48 @@ input of $P_1$ is $S$, a subset of $M$ of size $t$ (the length of this input is
 $n=t\cdot\log m$ bits). The input of $P_2$ is $x\in S$ (the length of this input is
 $\log m<n$ bits). The parties wish to compute the rank of $x$ in the subset $S$ (a number
 in the range $0,\dots,t-1$). If $x\notin S$ then any output (in the range
-$0,\dots,t-1$) is allowed." $C(f^{(\ell)})$ is the deterministic communication
-complexity (p. 4, top). P. 5: "Let $p\simeq t^2\log m$ be a prime. Define
+$0,\dots,t-1$) is allowed." P. 4, top: "The (deterministic) communication complexity of
+the relation $f^{(\ell)}$, denoted $C(f^{(\ell)})$, is the minimum of $C(\mathcal F)$, over
+all deterministic protocols $\mathcal F$ computing $f^{(\ell)}$." P. 5: "Let $p\simeq t^2\log m$ be a prime. Define
 $H=\{h\colon M\to\{0,1,\dots,2t^2-1\}\mid h(x)=(ax\bmod p)\bmod2t^2,\ 1\le a\le p-1\}$.
 We say that $h\in H$ is good for a set $S\subseteq M$ if $h$ is $1-1$ with respect to
 the elements of $S$." **Lemma 1**: "Let $H$ be as above and let $S$ be any subset of $M$
 of size $t$. Then, at least $\frac12$ of the functions in $H$ are good for $S$." The
-protocol from [16]: "$P_1$ finds a function $h\in H$ which is good with respect to $S$.
-It sends its name ($O(\log t+\log\log m)$ bits) to $P_2$." **Claim 1**: "Let $H$ be as
+protocol from [16], its three bullets: "$P_1$ finds a function $h\in H$ which is good
+with respect to $S$. It sends its name ($O(\log t+\log\log m)$ bits) to $P_2$."
+"$P_2$ computes $h(x)$ and sends this value ($O(\log t)$ bits) to $P_1$." "Since $h$ is
+good with respect to $S$, then if $x\in S$ the value $h(x)$ determines $x$. (If
+$x\notin S$ then either $h(x)=h(s)$ for some $s\in S$ or not. For the correctness of the
+protocol it does not matter which is the case.) Now $P_1$ computes the value $f(S,x)$
+and sends it to $P_2$ ($O(\log t)$ bits)." Then: "We now show how to generalize the
+protocol in order to efficiently compute the values $f(S_1,x_1),f(S_2,x_2),\dots,
+f(S_\ell,x_\ell)$ simultaneously." **Claim 1**: "Let $H$ be as
 above and let $S_1,\dots,S_\ell$ be any $\ell$ subsets of $M$ of size $t$. Then, there
 exists a set $L$ of $\log\ell+1$ hash-functions $h_1,h_2,\dots,h_{\log\ell+1}\in H$
 such that: For every $j$ ($1\le j\le\log\ell+1$), $h_j$ is good with respect to at least
-$\frac12$ of the $S_i$'s for which $h_1,\dots,h_{j-1}$ are all bad." Its proof: in the
-matrix of the remaining $S_i$ against $H$, "By Lemma 1, at least half of the entries in
-every row are 1's. Therefore, there exists a column in which at least half of the
-entries are 1's." P. 6: "$P_1$ finds a set $L$ of $\log\ell+1$ hash functions as above,
-and sends the names of functions in $L$ to $P_2$. In addition, for every
-$1\le i\le\ell$, it sends the index $j(i)$." **Claim 2**: "The above protocol can be
-implemented so that the number of bits exchanged is
-$O(\ell\cdot\log t+\log\ell\cdot(\log t+\log\log m))$"; in its proof the names of $L$
-cost $O(\log\ell\cdot(\log t+\log\log m))$ bits and the indices $O(\ell)$ bits by
-Huffman coding. **Theorem 1**: a partial function with $C(f)=\Theta(\log n)$ and
-amortized complexity $O(1)$.
+$\frac12$ of the $S_i$'s for which $h_1,\dots,h_{j-1}$ are all bad." "In particular, it
+follows that for every $S_i$ ($1\le i\le\ell$) there exists at least one hash-function
+in $L$, denoted $h_{j(i)}$, such that $h_{j(i)}$ is good for $S_i$." Its proof: "We show
+how to construct $L$ iteratively. In the $j^{th}$ iteration we consider a matrix with all
+the subsets $S_i$ for which $h_1,\dots,h_{j-1}$ are bad as rows, and the hash functions
+in $H$ as columns. The $(S,h)$ entry in this matrix is 1 if $h$ is good with respect to
+$S$, and 0 otherwise. By Lemma 1, at least half of the entries in every row are 1's.
+Therefore, there exists a column in which at least half of the entries are 1's. We take
+the corresponding hash-function to be $h_j$." P. 6, the first two bullets of the
+protocol on $\ell$ instances: "$P_1$ finds a set $L$ of $\log\ell+1$ hash functions as
+above, and sends the names of functions in $L$ to $P_2$. In addition, for every
+$1\le i\le\ell$, it sends the index $j(i)$." "$P_2$ computes $h_{j(i)}(x_i)$, for every
+$i$, and sends it to $P_1$." **Claim 2**: "The above protocol can be implemented so that
+the number of bits exchanged is $O(\ell\cdot\log t+\log\ell\cdot(\log t+\log\log m))$."
+From its proof: "To specify the names of functions in $L$, $P_1$ uses
+$O(\log\ell\cdot(\log t+\log\log m))$ bits. In addition, for specifying *all* the
+indices $j(i)$, $P_1$ needs only $O(\ell)$ bits (which is better than the obvious
+$O(\ell\log\ell)$ bits)." "Therefore, by using, say Huffman coding, we get that
+$O(\ell)$ bits are enough. In the second step $P_2$ sends the results of applying
+$h_{j(i)}$ on $x_i$, for every $i$, which requires $O(\ell\cdot\log t)$ bits."
+**Theorem 1**: "There exists a (partial) function $f$ with communication complexity
+$C(f)=\Theta(\log n)$, and amortized communication complexity
+$\overline C(f)=\limsup_{\ell\to\infty}\frac1\ell C(f^{(\ell)})=O(1)$.
 
 *A check of Lemma 1, as printed.* Lemma 1 states that for every $t$-subset $S$ of
 $M=\{0,\dots,m-1\}$ at least half of $H$ is one-to-one on $S$; a check by the auditor of
@@ -410,7 +430,7 @@ further. This note uses Lemma 1 for nothing.
 | E3 fixed in advance, or computed and sent | fixed before the inputs; covers every input of Alice | p. 6: computed by $P_1$ from its $\ell$ sets; the names of its members are sent; covers the $\ell$ given sets only | no |
 | E4 how found | averaging count, greedy (Lemma 2.1) | averaging over the matrix of the remaining sets against $H$, half of each row (proof of Claim 1) | yes, at density $\frac12$ |
 | E5 who names the index | Alice, the player whose input decides goodness, $\lceil\log t\rceil$ bits | p. 5: $P_1$ names $h$ itself, $O(\log t+\log\log m)$ bits; p. 6: $P_1$ names the indices $j(i)$, $O(\ell)$ bits in all | the naming player, yes; an index into a fixed family, no |
-| E6 terms | $c_0$; $\log\frac1p$; $\log\ln|X|$ | $c_0$: $P_2$'s value $h(x)$ and $P_1$'s answer, $O(\log t)$ each; $\log\frac1p$: no separate term; $\log\ln|X|$: no counterpart (p. 5 pays the name of $h$; p. 6 pays the names of $L$, $O(\log\ell\,(\log t+\log\log m))$) | $c_0$ only |
+| E6 terms | $c_0$; $\log\frac1p$; $\log\ln|X|$ | $c_0$: p. 5, $P_2$'s value $h(x)$ and $P_1$'s value $f(S,x)$, $O(\log t)$ bits each (bullets 2 and 3); p. 6, $P_2$'s values $h_{j(i)}(x_i)$, $O(\ell\cdot\log t)$ bits (bullet 2 and the proof of Claim 2); $\log\frac1p$: no separate term in the bound of Claim 2; $\log\ln|X|$: no counterpart (p. 5 pays the name of $h$, $O(\log t+\log\log m)$ bits; p. 6 pays the names of $L$, $O(\log\ell\cdot(\log t+\log\log m))$ bits) | $c_0$ only |
 
 ### 5.2 Chukhin, Kulikov, Mihajlin, Smal, arXiv 2611.36230v1: Lemma 3.7 (p. 9) and the proof of Theorem 1.2 (pp. 12, 13)
 
