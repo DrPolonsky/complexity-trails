@@ -151,3 +151,29 @@ Added by the chair on 13 Dec 2026, after the second crash of that day.
   `git log` of each team branch with the run log. The second crash left two of them.
 - An audit that wrote each defect into its file when it found it lost only its last
   minutes (run 300). The rule of section 6 worked.
+
+## 8. What audits fail on, and how to rule
+
+Added by the chair on 13 Dec 2026, after eleven runs in which six audits failed
+(Checkpoint 17).
+
+- The proofs held, and so did the cells that quote files. What failed was text that
+  sums up, relates or recommends: the reading columns of a table; "the same device"
+  and "implies" between a printed passage and a lemma; a recommendation with its
+  table; sentences with "none", "only" or "every" about the sheets.
+- A repair of such text by more argument brings new defects of the same kind. Rule on
+  the form instead: a list of rows with the cell behind each; a quotation in full; a
+  yes or no on one exact question; a status word that says no more than its file. A
+  sentence that cannot take one of these forms is dropped.
+- Say in the ruling how the issue ends if it fails once more. Separate the part that
+  holds, so that it does not wait: the mathematics goes to a referee, the record to
+  an audit of its own.
+- A page limit makes a builder shorten cells until they say more than their file.
+  Rule that prose gives way, never a statement or a status.
+- For a repair, resume the builder that wrote the text. For the diff read, resume the
+  auditor that found the defects. Both then ran in six to twelve minutes. Take a fresh
+  agent for a first audit and for a referee.
+- A finding about a printed text that one auditor makes is held in the repository,
+  marked as one check, and gets an issue of its own.
+- Write "running" on the board only after the dispatch has gone out. One status of
+  13 Dec had to be corrected a minute later.

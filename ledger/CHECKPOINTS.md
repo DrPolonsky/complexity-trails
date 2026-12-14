@@ -698,3 +698,77 @@ corrected (run 169); the second audit of A-11 passed with three minor defects (r
   5. Carried from Checkpoint 15: the sources to fetch by browser, listed there; the
      question of the R-01 builder on the words "above linear size for circuits" in
      hypothesis X2.
+
+## Checkpoint 17, 13 Dec 2026, 23:40 EST: the mark of the usage window; six audits, six fails, five rulings (block 5)
+
+- **Profile.** `standard`. Usage watch now: 96 percent of the five-hour window (resets
+  02:30), 27 percent of the week. Nothing is in flight. Nothing is dispatched before
+  the reset. Memory watch: the team at 0.4 GB of 40; guard on; no job was stopped.
+- **Runs.** 301 to 311, as the run log of `e2/BOARD.md` lists them. All handed in.
+- **Audits of this stretch: all six failed, each on a narrow part.**
+  - R-01, third audit (run 301): three major, seven minor; fourth audit (run 310),
+    after a fourth builder run (306): three major, seven minor. The cells and the
+    lemmas hold in both; the reading columns fail in both.
+  - K-14, second audit (run 305), after a second builder run (303): three major, all
+    in the section on what is in print, six minor; third audit (run 311), after a
+    third builder run (309): one major, a quotation that is missing, seven minor. The
+    mathematics outside that section is confirmed by both, and by the first audit.
+  - K-06, second audit (run 308), after a second builder run (302): three major,
+    eleven minor; five of the six major defects of the first audit fixed; four pages.
+  - K-22, first audit (run 304): one major, sixteen minor; the thirteen statements of
+    the source, the price theorem, the saved copy and the registry search confirmed.
+- **Rulings** (in `ledger/`, none rules anything proved or audited):
+  - `2026-12-13-R-01-chair-2.md`: a fourth attempt; sentences about the whole table
+    only as lists of rows.
+  - `2026-12-13-R-01-chair-3.md`: the issue is split. R-01a is the record (the
+    conventions, the table of cells, the four lemmas): one builder run and an audit
+    are owed. The reading columns go to R-04 as a draft.
+  - `2026-12-13-K-14-chair-1.md`: a third attempt, limited to the section on what is
+    in print, with a rule for it: quotations, a yes or no on "does it state the
+    lemma", a table of shared elements, no relation words.
+  - `2026-12-13-K-14-chair-2.md`: the mathematics is separated and goes to a blind
+    referee; one last run for that section, to quote and not to argue. This ruling
+    changes item 6 of ruling 1 and says so.
+  - `2026-12-13-K-06-chair-1.md`: a third attempt, limited to three major defects and
+    the minor ones; rules for sentences about the sheets, for status words and for
+    room on the page.
+- **Handed in, not audited.** The short scout run for K-27 (run 307):
+  `notes/k/K-27-prior-art.md`. The second run of K-15, M-11, M-12, M-13 and K-10, as
+  before.
+- **New on the board.** R-01a; R-06 and R-07 (from the audits of R-01); K-31 (from
+  the audit of K-14). Rule 5 of `CLAUDE.md` now names the `github` tag, on the owner's
+  word.
+- **Where the gates stand.** E2-1: M-10 audited; K-06 stuck, its third builder run
+  owed; R-01 split, R-01a one run and one audit from done. E2-K1: K-11 audited; K-12
+  ruled; K-14: the mathematics confirmed by three audits and owed to a blind referee,
+  the section on what is in print one run and one diff read from done.
+- **What the six fails have in common** (the chair's reading): the proofs and the
+  cells that quote files held every time. What failed was text that sums up, relates
+  or recommends: reading columns, decisions on how a printed passage relates to a
+  lemma, a recommendation with its table. The rulings answer in one way: such text is
+  written as a list of rows or as a quotation, or it is dropped.
+- **Next, after the reset at 02:30, in this order.** The run for R-01a and its audit.
+  The third builder run of K-06 and its diff read. The last run for section 5 of K-14
+  and its diff read; the blind referee for K-14. The second scout run of K-22 and its
+  diff read. The audit of the second run of K-15 (the one computation place). K-07.
+  The short scout runs for K-28, K-19 and K-20; the audit of the scout note of K-27.
+  The audits of M-11, M-12, M-13 and K-10. Then K-30, K-25, Z-27, K-29.
+- **For the owner.**
+  1. The push is the owner's. Pushed last at about 23:00. What is committed since
+     then, on `main`, `team/k` and `team/r`, waits for the next push.
+  2. The week stands at 27 percent after its first day. A full five-hour window costs
+     about 12 percent of the week. By the owner's standing word the chair goes on
+     across the reset at the usual marks. The owner may set a daily figure.
+  3. Held in the repository: the audit of run 305 reports that Lemma 1 of Feder,
+     Kushilevitz, Naor and Nisan 1995 is false as printed, by a small counterexample.
+     The builder of run 309 reports the same from its own check. Nobody else has
+     checked it. Issue K-31 is a scout run on it. Nothing of it leaves the repository
+     without the owner's word.
+  4. Three questions on the charter have come out of R-01 and will be put at gate
+     E2-1: whether "circuits" in hypothesis X2 means general circuits only; whether
+     test 5 lets each oracle gate compute a function of its own; whether a bound that
+     survives oracle gates with a loss counts as surviving.
+  5. The form of the `github` tag, `github:<owner>/<repository>@<full commit hash>`
+     with the path, is the chair's choice. The owner may set another.
+  6. Carried from Checkpoints 15 and 16: the sources to fetch by browser; the note for
+     the analysis session on N57 and the second run of K-15.
