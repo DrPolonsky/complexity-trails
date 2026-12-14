@@ -1,6 +1,7 @@
 # K-14. One-sided coins (seeds N29, N30, N34 claims 2 to 5)
 
-Builder run 290, 13 Dec 2026, on the branch `run/290-K-14`. Everything proved here has
+13 Dec 2026; revised the same day after the first audit
+(`ledger/2026-12-13-K-14-auditor-1.md`). Everything proved here has
 the status **derived**: an argument made here, not yet audited. The checks in
 `checks/K-14_constants.py` (log `checks/K-14_constants.log`) sit beside the proofs; no
 proof step rests on them. Seeds N29, N30, N34 of `e2/STATE.md` are claims of the
@@ -10,10 +11,15 @@ analysis session; nothing below uses them as premises.
 
 - `notes/k/K-12-k-level-protocol.md`, ruled proved (`ledger/2026-12-13-K-12-chair-1.md`):
   Lemma 2.1 (a protocol tree of depth $c$ for the game of $f$ gives a formula of depth at
-  most $c$; monotone case likewise), Lemma 26.1, Lemma 4.1, Lemma 26.2, Theorem 27.
-- `notes/k/K-11-prior-art-kernel-K1.md`, audited pass on its third audit: its search
-  record (§4.1) and its passages §4.3 to §4.5. The passages themselves I read again on
-  page images (section 5).
+  most $c$; monotone case likewise), Lemma 26.1, Lemma 4.1, Lemma 26.2, Theorem 27, and,
+  in section 4, the systems of §1.4, the rounds of §5.1 and Lemmas 5.1, 5.2.
+- `notes/k/K-11-prior-art-kernel-K1.md`, audited pass on its third audit after the
+  ruling `ledger/2026-12-13-K-11-chair-1.md`: its search record (§4.1) and its passages
+  §4.3 to §4.5. The passages themselves I read again on page images (section 5). By the
+  ruling the sheet does not rank the passages; the decisions of section 5 are mine.
+- Statements of printed sources, read on page images, used only in section 5 (to compare,
+  never as a step of a numbered statement of sections 1 to 4 or 6 to 9): Lemma 1 of Feder,
+  Kushilevitz, Naor, Nisan (p. 5); Lemma 3.6 of Chukhin, Kulikov, Mihajlin, Smal (p. 9).
 - Nothing else. Facts recalled and not pointed to are marked "to be sourced" and are not
   used in proofs.
 
@@ -27,7 +33,8 @@ label. $\mathrm{CC}(R)$ is the least depth of a protocol tree that solves $R$. T
 of a non-constant $f$: $X=f^{-1}(1)$ (Alice), $Y=f^{-1}(0)$ (Bob), answers the positions
 $i$ with $x_i\ne y_i$; the monotone game: $x_i=1$, $y_i=0$. By Lemma 2.1 of K-12,
 $D(f)\le\mathrm{CC}(\mathrm{KW}_f)$ and $D_m(f)\le\mathrm{CC}(\mathrm{KW}^m_f)$. The
-converse direction is not used. Logarithms are to base 2; $\ln$ is natural.
+converse direction is Lemma 1.4 below, proved here. Logarithms are to base 2; $\ln$ is
+natural.
 
 ## 1. Definitions
 
@@ -77,6 +84,23 @@ $G_B\subseteq Y\times\mathcal R_B$, with densities at least $p_A$ and $p_B$, and
 $\Pi_{\rho,\tau}$ correct on $(x,y)$ whenever $G_A(x,\rho)$ and $G_B(y,\tau)$. This is
 **not** a protocol with one-sided coins: goodness of $(\rho,\tau)$ depends on both
 inputs. It is the form of "two announcements" in N30.
+
+**Lemma 1.4 (formula to protocol).** Let $g$ on $m$ bits be non-constant, and let $F$ be a
+formula for $g$ (conventions above) of depth $d$. Then $\mathrm{CC}(\mathrm{KW}_g)\le d$.
+If $F$ has no negated leaves (so $g$ is monotone), $\mathrm{CC}(\mathrm{KW}^m_g)\le d$.
+Hence $\mathrm{CC}(\mathrm{KW}_g)\le D(g)$, and $\mathrm{CC}(\mathrm{KW}^m_g)\le D_m(g)$
+for monotone $g$.
+
+*Proof.* The players walk down $F$ from the root, keeping the invariant: the current
+subformula $F'$ has $F'(x)=1$ and $F'(y)=0$. It holds at the root. At an $\vee$ gate some
+child is 1 at $x$ and both are 0 at $y$: Alice names a child that is 1 at $x$ (one bit).
+At an $\wedge$ gate both children are 1 at $x$ and some child is 0 at $y$: Bob names it.
+At a leaf, a literal $\ell$ with $\ell(x)=1$, $\ell(y)=0$: if $\ell=x_i$ then $x_i=1$,
+$y_i=0$; if $\ell=\neg x_i$ then $x_i=0$, $y_i=1$. Output $i$. One bit per gate on one
+path: depth at most $d$. Without negated leaves only the first form occurs, an answer of
+the monotone game. A non-constant $g$ has a formula without constants (a DNF), and a
+monotone non-constant one a monotone formula without constants (the $\vee$ of its
+minterms). $\square$
 
 ## 2. Lemma 29.1, corrected constants
 
@@ -660,27 +684,80 @@ for some laws it fails. Two facts:
   the witnesses are sparse: a 1-input with exactly $m/2$ ones has at most one good
   $\pi$.
 
-**Claim 4.** *Dense witnesses.* If every 1-input $x$ of $h$ has
-$\Pr_{\pi\in\Pi}[g_\pi(x)=1]\ge p$, then $(\Pi,\Pi_\pi,G)$ with $G(x,\pi)=[g_\pi(x)=1]$
-and $\Pi_\pi$ an optimal protocol for the game of $g_\pi$ (a 0 of $h$ is a 0 of every
-$g_\pi$) is a protocol with one-sided coins with $c_0=\max_\pi\mathrm{CC}(\mathrm{KW}_{g_\pi})$.
-That $c_0\le d$ uses the direction formula to protocol of the theorem of Karchmer and
-Wigderson, which this note does not prove (source owed by K-01; **not verified** here).
-So by Lemma 2.2, $\mathrm{CC}(\mathrm{KW}_h)<c_0+\log\frac1p+\log\ln|h^{-1}(1)|+1
-<c_0+\log\frac1p+\log m+0.48$: the naming cost is of union-bound type
-($\log\frac1p+\log\ln|X|$ in place of $\log|\Pi|$). "Paid once" under iteration needs
-Theorem 6.5: $h$ and all $g_\pi$ monotone, minterms of size at most $C$, and goodness
-read through a minterm ($G'(S,\pi)=[g_\pi(\mathbf 1_S)=1]$, density at least $p$ at
-$\mathbf 1_S$ by hypothesis). Then the per-level cost is
-$c_0+\log\frac1p+O(\log C)+O(1)$. "At most about $\log m$ per level is saved" is
-Corollary 3.2. *Confirmed under these hypotheses; for non-monotone $h$ only under
-$\mathrm H^\pm$ (section 7).* *Sparse witnesses*: naming $\pi$ at every level costs
-$\lceil\log|\Pi|\rceil=s$ per level (claim 2 applied level by level; an upper bound of
-one protocol, not a lower bound). *Confirmed as a statement about that protocol.*
+**Claim 4.** *Setting.* $h=\bigvee_{\pi\in\Pi}g_\pi$ on $m$ bits, $h$ not constant,
+$\Pi$ a finite non-empty index set. *Dense witnesses with density $p$*: every
+$x\in h^{-1}(1)$ has $|\{\pi:g_\pi(x)=1\}|\ge p|\Pi|$, $0<p\le1$. Let
+$\Pi^+=\{\pi:g_\pi\not\equiv0\}$. For $\pi\in\Pi^+$, $g_\pi$ is not constant, since
+$g_\pi\le h$ gives $g_\pi^{-1}(0)\supseteq h^{-1}(0)\ne\emptyset$. Two quantities:
+$$c_0=\max_{\pi\in\Pi^+}\mathrm{CC}(\mathrm{KW}_{g_\pi}),\qquad
+c_0^m=\max_{\pi\in\Pi^+}\mathrm{CC}(\mathrm{KW}^m_{g_\pi})\ \ (\text{when every }g_\pi
+\text{ is monotone}).$$
+By Lemma 1.4, $c_0\le\max_\pi D(g_\pi)$ and $c_0^m\le\max_\pi D_m(g_\pi)$. **How they
+differ:** $c_0\le c_0^m$ always (an answer of the monotone game is an answer of the general
+game, on the same inputs); $c_0^m$ may be larger, and how much larger is not examined here
+(separations of monotone from general depth are from memory, to be sourced, and are not
+used).
+
+**Proposition 9.2 (one level, general game).** In this setting, if $|h^{-1}(1)|\ge2$,
+$\mathrm{CC}(\mathrm{KW}_h)<c_0+\log\frac1p+\log m+0.472$; if $|h^{-1}(1)|=1$,
+$\mathrm{CC}(\mathrm{KW}_h)\le c_0$.
+
+*Proof.* Coins $\Pi$, uniform; $G(x,\pi)=[g_\pi(x)=1]$, a predicate of $x$. Trees over
+$X\times Y=h^{-1}(1)\times h^{-1}(0)$: for $\pi\in\Pi^+$ take an optimal tree for
+$\mathrm{KW}_{g_\pi}$, over $g_\pi^{-1}(1)\times g_\pi^{-1}(0)$, and extend it: Bob's node
+functions are already defined on $Y\subseteq g_\pi^{-1}(0)$; Alice's are set to $0$ on
+$X\setminus g_\pi^{-1}(1)$. For $\pi\notin\Pi^+$ take any tree of depth 0. Depth at most
+$c_0$. (a) is the density hypothesis. (b): if $g_\pi(x)=1$ then $\pi\in\Pi^+$, and the run
+on $(x,y)$ is a run of the optimal tree; it ends at $i$ with $x_i\ne y_i$, an answer of
+$\mathrm{KW}_h$. Lemma 2.2, item 3, with $|X|\le2^m-1$, so
+$\log\ln|X|<\log m+\log\ln2<\log m-0.528$; item 1 if $|X|=1$. $\square$
+
+So at one level the naming cost is of union-bound type: $\log\frac1p+\log\ln|X|+1$ in
+place of $\lceil\log|\Pi|\rceil$.
+
+**Proposition 9.3 (under iteration, monotone).** In this setting let $h$ and every
+$g_\pi$ be monotone, and let $h$ have $M$ minterms of size at most $C$. Then
+$\mathrm H(c_0^m,p)$ of section 6 holds, and for every $k\ge1$
+$$D_m(h^{\diamond k})\le k\bigl(c_0^m+\lceil\log\tfrac1p\rceil+1\bigr)+s_k-1
++\bigl\lceil\log\bigl(\lfloor e_k\log M\rfloor+1\bigr)\bigr\rceil ,$$
+with $s_k$, $e_k$ as in section 6.
+
+*Proof.* Witness map $w(x)=S(x)$, a minterm of $h$ inside $\{i:x_i=1\}$ chosen by a fixed
+rule from $x$. Goodness $G'(S,\pi)=[g_\pi(\mathbf 1_S)=1]$. (a): $\mathbf 1_S$ is a
+1-input of $h$, so the density hypothesis at $\mathbf 1_S$ gives at least $p|\Pi|$ good
+$\pi$. Trees: for $\pi\in\Pi^+$ let $T_\pi$ be an optimal tree for
+$\mathrm{KW}^m_{g_\pi}$. Define the tree for $\pi$ over $X\times Y$: Bob plays as in
+$T_\pi$ ($Y\subseteq g_\pi^{-1}(0)$); Alice, holding $x$, plays the node functions of
+$T_\pi$ at the point $\mathbf 1_{S(x)}$ (and $0$ where $\mathbf 1_{S(x)}\notin
+g_\pi^{-1}(1)$). For $\pi\notin\Pi^+$, any tree of depth 0. (b): if
+$G'(S(x),\pi)$, the run on $(x,y)$ is the run of $T_\pi$ on $(\mathbf 1_{S(x)},y)$; it
+ends at $i$ with $(\mathbf 1_{S(x)})_i=1$ and $y_i=0$, so $i\in S(x)$, $x_i=1$, $y_i=0$:
+an answer of the monotone game of $h$. Depth at most $c_0^m$. This is $\mathrm
+H(c_0^m,p)$, in witness form with $w(x)=S(x)$. Theorem 6.5 gives the bound. $\square$
+
+**What is not shown (a gap, marked).** The same bound with $c_0$ in place of $c_0^m$.
+Theorem 6.5 needs a protocol for the **monotone** game of $h$: on $(\mathbf 1_S,y)$ a tree
+for the general game of $g_\pi$ may end at $i\notin S$ with $y_i=1$, and the reduction of
+section 6 ("the run ends at some $i\in S$ with $y_i=0$") fails. For $h$ or some $g_\pi$
+not monotone: Theorem 7.1 would apply under $\mathrm H^\pm(c_0,p)$; whether dense
+witnesses give $\mathrm H^\pm$ is not examined. Not shown.
+
+"At most about $\log m$ per level is saved" is Corollary 3.2; it holds for every protocol
+with one-sided coins for the game of $h^{\diamond k}$ ($h$ not constant; the monotone game
+for monotone $h$), so it applies here with no further hypothesis.
+
+*Verdict on claim 4.* Corrected: one level confirmed with $c_0$ (Proposition 9.2);
+"paid once" under iteration derived with $c_0^m$, for monotone $h$ and $g_\pi$
+(Proposition 9.3); with $c_0$ under iteration, and for kernels that are not monotone, not
+shown. *Sparse witnesses*: naming $\pi$ at every level costs
+$\lceil\log|\Pi|\rceil=s$ per level ($D(h^{\diamond k})\le k\,D(h)$ by substituting
+formulas, and claim 2; an upper bound of one protocol, not a lower bound). *Confirmed as a
+statement about that protocol.*
 
 **Claim 5** (for sparse witnesses, is $\delta(h)\ge s-O(\log m)$?). A question; nothing
-above answers it. Corollary 3.2 shows only that one-sided coins cannot lower $D$ by more
-than $\log m+0.472/k$ per level below $D^1$. **Open.**
+above answers it. Corollary 3.2 shows only that $D^1(\mathrm{KW}_{h^{\diamond k}})$ is at
+most $\log m+0.472/k$ per level below $D(h^{\diamond k})$; it says nothing on how large
+$D(h^{\diamond k})$ is. **Open.**
 
 ## 10. Verdict table
 
@@ -708,7 +785,7 @@ than $\log m+0.472/k$ per level below $D^1$. **Open.**
 | N30 threshold $t$: lower bound $\log(t(n-t+1))$; $O(\log t)$ in print | not treated | §8 |
 | N34 claim 2 | confirmed; the example corrected (digit colourings) | §9 |
 | N34 claim 3 | corrected: false without hypotheses; a version proved for random antichains, with $s-\log\log(6m)-2$ | Prop. 9.1 |
-| N34 claim 4 | confirmed under hypotheses (monotone, minterm size $C$; else $\mathrm H^\pm$) | §9 |
+| N34 claim 4 | corrected: one level confirmed with $c_0=\max\mathrm{CC}(\mathrm{KW}_{g_\pi})$ (Prop. 9.2); "paid once" derived only with $c_0^m=\max\mathrm{CC}(\mathrm{KW}^m_{g_\pi})\ge c_0$, for monotone $h$ and $g_\pi$ (Prop. 9.3); **gap**: with $c_0$ under iteration, and for kernels not monotone, not shown; "at most about $\log m$ per level saved": Cor. 3.2 | §9 |
 | N34 claim 5 | open (a question) | §9 |
 
 ## 11. Not verified
