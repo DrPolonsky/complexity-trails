@@ -547,34 +547,50 @@ sheet.
 
 ## 9. Verdict table
 
-"Confirmed" means: true as stated, proved here (status derived), with the hypotheses
-named. "Rests on Fact 2.3" means: the one step taken from print.
+Each verdict word is used in one sense only.
+
+- **confirmed**: the seed's sub-claim is true in the range that the row names, and this
+  note proves it (status derived), with no step taken from print. Where the seed names no
+  range, the row names one, and names any degenerate end at which the seed's formula fails.
+- **confirmed, rests on Fact 2.3**: as "confirmed", except that the proof uses Fact 2.3,
+  the one step taken from print. Such a row carries the cautions C1 (the lemma not proved
+  in print), C2 (the base, a reading) and C3 (the model, a reading), defined under the
+  header table.
+- **sourced, not proved here**: the sub-claim is Fact 2.3 itself, taken from print; with
+  C1, C2, C3.
+- **accurate (status line)**: a status line of a seed that truly records how the seed was
+  made; the row says what this note changes in the dependence.
+- **not settled**: an open question of a seed that this note does not answer.
+- **not treated**: outside what this note proves; the row says why.
+
+No row is "corrected" or "refuted": no sub-claim treated here fails in the range that its
+row names.
 
 | Seed, sub-claim | Verdict | Where |
 | --- | --- | --- |
 | N24 definitions: $a(j+k)\le a(j)+a(k)$; $\delta(T)=\lim_ka(k)/k=\inf_ka(k)/k$ exists | confirmed (used in N28.2) | Lemmas 1.3, 1.4 |
-| N24.2 $L(T)\ge n\log n$ | confirmed as a sourced statement, not proved here; for $L$ and $L_m$, all $n\ge2$ | Fact 2.3 |
-| N24.2 $a(1)\ge\lceil\log L(T)\rceil$ | confirmed | Lemma 1.2 |
-| N24.2 $a(1)\ge b+\lceil\log b\rceil$ | confirmed for $n=2^b$; rests on Fact 2.3 | Corollary 2.4, $k=1$ |
-| N24.2 $a(1)=a_m(1)=b+\lceil\log b\rceil$ | confirmed for $n=2^b$; rests on Fact 2.3 | Corollary 2.4 and Proposition 2.5 |
+| N24.2 $L(T)\ge n\log n$ | sourced, not proved here: for $L$, all $n\ge2$, and so for $L_m$ ($L_m\ge L$); cautions C1 (the lemma not proved in print), C2 (base 2 a reading), C3 (the model a reading) | Fact 2.3 |
+| N24.2 $a(1)\ge\lceil\log L(T)\rceil$ | confirmed, every $n\ge2$ | Lemma 1.2 |
+| N24.2 $a(1)\ge b+\lceil\log b\rceil$ | confirmed, rests on Fact 2.3 (C1, C2, C3); $n=2^b$, $b\ge1$ | Corollary 2.4, $k=1$ |
+| N24.2 $a(1)=a_m(1)=b+\lceil\log b\rceil$ | confirmed, rests on Fact 2.3 (C1, C2, C3) through the lower bound; the upper bound uses no source; $n=2^b$, $b\ge1$ | Corollary 2.4 and Proposition 2.5 |
 | N24.2 "the bound on $L$ is Krichevskii's" | not treated (an attribution; K-11 §1.7 records a conflict) | |
-| N24.2 "if monotone only, ... for $L_m$ and $a_m$ only" | the condition does not hold: the bound is printed for De Morgan formulas | section 8, point 4 |
-| N25 status "(a) uses Krichevskii's bound" | corrected: the recursion of (a) uses no bound; only its numerical consequence uses Fact 2.3 | section 2 |
-| N25 status "(b) uses Khrapchenko's bound ... from memory" | corrected: Khrapchenko's bound is proved here (Lemma 3.1) | section 3.1 |
+| N24.2 "if monotone only, ... for $L_m$ and $a_m$ only" | not treated: a conditional addressed to the scout. Its condition does not hold: the bound is printed for De Morgan formulas (Fact 2.3; C3: the model is K-11's reading) | section 8, point 4 |
+| N25 status "(a) uses Krichevskii's bound" | accurate (status line): the numerical claims of (a) do use the one-level bound. In this note the recursion of (a) uses no bound; only its numerical consequences use it, as Fact 2.3 (C1, C2, C3) | section 2 |
+| N25 status "(b) uses Khrapchenko's bound ... from memory" | accurate (status line): (b) did use Khrapchenko's bound from memory. This note proves the bound (Lemma 3.1), so (b) here rests on no source and on no memory | section 3.1 |
 | N25 (a) $L(T^{\diamond k})\ge nL(T^{\diamond(k-1)})$ | confirmed, all $n\ge2$, $k\ge1$; no source | Proposition 2.1 |
-| N25 (a) $L(T^{\diamond k})\ge n^{k-1}L(T)$ | confirmed, all $n\ge2$, $k\ge1$ | Corollary 2.2 |
-| N25 (a) $\ge n^kb$ | confirmed for $n=2^b$; rests on Fact 2.3; general $n$: $n^{k-1}\lceil n\log n\rceil$ | Corollary 2.4 |
-| N25 (a) $a(k)\ge kb+\lceil\log b\rceil$ | confirmed for $n=2^b$, $k\ge1$; rests on Fact 2.3; general $n$: $\lceil\log(n^{k-1}\lceil n\log n\rceil)\rceil$ | Corollary 2.4 |
-| N25 (a) "the same holds for $L_m$" | confirmed, both the recursion and the bounds | Proposition 2.1, Corollary 2.4 |
-| N25 (a) the proof sketch | confirmed; the step "so at least $L(T^{\diamond(k-1)})$ leaves carry variables of block $i$" needs Lemma 1.1, supplied | Lemma 1.1 |
-| N25 (b) Khrapchenko in the degree form | confirmed; De Morgan formulas, partial functions allowed | Lemma 3.1, Corollary 3.2 |
-| N25 (b) $A_k$ zeros, $B_k$ ones | confirmed | Proposition 3.3 (1) |
-| N25 (b) $d_A(k)\ge(n-1)d_A(k-1)$, $d_B(k)\ge2d_B(k-1)$ | confirmed, with equality | Proposition 3.3 (2) |
+| N25 (a) $L(T^{\diamond k})\ge n^{k-1}L(T)$ | confirmed, all $n\ge2$, $k\ge1$; no source | Corollary 2.2 |
+| N25 (a) $\ge n^kb$ | confirmed, rests on Fact 2.3 (C1, C2, C3); $n=2^b$, $b\ge1$, $k\ge1$. For general $n$ the note proves $n^{k-1}\lceil n\log n\rceil$, resting on Fact 2.3 in the same way | Corollary 2.4 |
+| N25 (a) $a(k)\ge kb+\lceil\log b\rceil$ | confirmed, rests on Fact 2.3 (C1, C2, C3); $n=2^b$, $b\ge1$, $k\ge1$. Degenerate end $k=0$: the formula reads $\lceil\log b\rceil\le a(0)=0$, false for every $b\ge2$ (in the seed, $k\ge1$ is implicit, since its recursion has $k-1$). For general $n$ the note proves $\lceil\log(n^{k-1}\lceil n\log n\rceil)\rceil$, resting on Fact 2.3 in the same way | Corollary 2.4 |
+| N25 (a) "the same holds for $L_m$" | confirmed for the recursion, all $n\ge2$, $k\ge1$, no source (Proposition 2.1); confirmed, rests on Fact 2.3 (C1, C2, C3), for the bounds $n^kb$ and $kb+\lceil\log b\rceil$ on $L_m$ and $a_m$, which come from Corollary 2.4 through $L_m\ge L$; $n=2^b$, $k\ge1$ | Proposition 2.1, Corollary 2.4 |
+| N25 (a) the proof sketch | confirmed, all $n\ge2$, $k\ge1$; the step "so at least $L(T^{\diamond(k-1)})$ leaves carry variables of block $i$" needs Lemma 1.1, supplied | Lemma 1.1 |
+| N25 (b) Khrapchenko in the degree form | confirmed, De Morgan formulas, partial functions allowed; no source | Lemma 3.1, Corollary 3.2 |
+| N25 (b) $A_k$ zeros, $B_k$ ones | confirmed, all $n\ge2$, $k\ge0$ | Proposition 3.3 (1) |
+| N25 (b) $d_A(k)\ge(n-1)d_A(k-1)$, $d_B(k)\ge2d_B(k-1)$ | confirmed, with equality, all $n\ge2$, $k\ge1$ | Proposition 3.3 (2) |
 | N25 (b) $L(T^{\diamond k})\ge(2(n-1))^k$ | confirmed, all $n\ge2$, $k\ge0$; also for $L_m$ | Theorem 3.4 |
 | N25 (b) $a(k)\ge\lceil k\log(2(n-1))\rceil$ | confirmed, all $n\ge2$, $k\ge0$ | Theorem 3.4 |
-| N25 (b) "which is $kb+k$ when $k\le(n-1)/2$" | confirmed with the hypothesis $n=2^b$ made explicit (for $b=1$ the range is empty); exact range $k<1/\log\frac n{n-1}$ | Theorem 3.4 |
+| N25 (b) "which is $kb+k$ when $k\le(n-1)/2$" | confirmed for $n=2^b$ (the seed's $b$ presupposes it), $1\le k\le(n-1)/2$; for $b=1$ the range is empty. The exact range is $k<1/\log\frac n{n-1}$ | Theorem 3.4 |
 | N25 open: $a(k)\ge kb+k+\log b-O(1)$? | not settled; best proved bound is the maximum (Proposition 5.1); Lemma 3.1 alone cannot give more than (b) (Proposition 5.2) | section 5 |
-| N28.1 lower end | confirmed for $n=2^b$, $k\ge1$; the term $\lceil\log b\rceil$ rests on Fact 2.3 | Proposition 4.1 |
+| N28.1 lower end | confirmed, rests on Fact 2.3 (C1, C2, C3) through the term $\lceil\log b\rceil$; the other term uses no source; $n=2^b$, $b\ge1$, $k\ge1$. Degenerate end $k=0$ (the seed names no range): the lower end reads $\max(\lceil\log b\rceil,0)\le a(0)=0$, false for every $b\ge2$ | Proposition 4.1 |
 | N28.2 lower end $1-\log\frac n{n-1}\le\varepsilon(n)$ | confirmed for every $n\ge2$; no source; attained at $n=2$ | Proposition 4.2 |
 
 ## 10. Not verified
