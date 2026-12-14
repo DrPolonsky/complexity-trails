@@ -15,6 +15,22 @@ n k |A| |B| d_A d_B (n-1)^k 2^k d_A*d_B (2(n-1))^k |E|^2/(|A||B|) values_ok
 6 2 skipped: a set would exceed the cap 2000000
 part 1 all ok: True
 
+Part 1b. Exact degrees, in integers: |E| = (n-1)^k |A| = 2^k |B|, least degrees as in part 1
+n k |E| (n-1)^k*|A| 2^k*|B| |E|^2==(2(n-1))^k*|A|*|B| exact_ok
+2 1 2 2 2 True True
+2 2 4 4 4 True True
+2 3 8 8 8 True True
+2 4 16 16 16 True True
+3 1 6 6 6 True True
+3 2 324 324 324 True True
+3 3 12754584 12754584 12754584 True True
+4 1 12 12 12 True True
+4 2 13824 13824 13824 True True
+5 1 20 20 20 True True
+5 2 500000 500000 500000 True True
+6 1 30 30 30 True True
+part 1b all ok: True
+
 Part 2. Bounds against the exact values of K-15
 k=1: n | ceil(n log n) | 2(n-1) | K-15 L | K-15 L_m | K-15 L upper | depth lower (a) | depth lower (b) | K-15 D
 2 2 2 2 2 None 1 1 1
@@ -104,4 +120,4 @@ b k (a)=kb+ceil(log b) (b)=ceil(k log 2(n-1)) max  upper(K-12 Thm 27)
 16 8 132 136 136 181
 
 ALL OK
-mem_watch: peak 0.29 GB of a cap of 8.0 GB (read about once a second); 12 s; exit 0
+mem_watch: peak 0.29 GB of a cap of 4.0 GB (read about once a second); 12 s; exit 0
