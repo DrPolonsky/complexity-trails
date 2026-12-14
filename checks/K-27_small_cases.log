@@ -1,0 +1,45 @@
+# python3 checks/K-27_small_cases.py table4.bin (table from checks/K-27_closure4.c), run 340, Mon Dec 14 08:49:48 EST 2026
+== N49.2: kernels H_pi(u,v) = pi(pi^-1(u) xor pi^-1(v)) ==
+c=1: 2 permutations, |GL(c,2)|=1
+  distinct kernels 2, expected 2^c!/|GL| = 2; every class is p0 o GL: True
+c=2: 24 permutations, |GL(c,2)|=6
+  distinct kernels 4, expected 2^c!/|GL| = 4; every class is p0 o GL: True
+c=3: 40320 permutations, |GL(c,2)|=168
+  distinct kernels 240, expected 2^c!/|GL| = 240; every class is p0 o GL: True
+c=4: 200 random pi; for each a random invertible linear A, a random translation t != 0, a random permutation s
+  violations of 'H_pi = H_rho iff pi^-1 rho is linear': 0
+== N49: exact D(H) and L(H) for c=2 (u = x0 + 2 x1, v = x2 + 2 x3) ==
+  pi=(0, 1, 2, 3): output bits (D,L) = [(2, 4), (2, 4)]; D(H) = 2
+  pi=(1, 0, 2, 3): output bits (D,L) = [(2, 4), (2, 4)]; D(H) = 2
+  pi=(2, 0, 1, 3): output bits (D,L) = [(2, 4), (2, 4)]; D(H) = 2
+  pi=(3, 0, 1, 2): output bits (D,L) = [(2, 4), (2, 4)]; D(H) = 2
+== N49.1: formula for H^k built as in the note, checked on all inputs ==
+  c=1 k=1: 2 permutations, 2 input bits; correct on all inputs: True; largest depth 2; bound 2c-2+2ceil(log c)+2k = 2; seed's bound 4
+  c=1 k=2: 2 permutations, 4 input bits; correct on all inputs: True; largest depth 4; bound 2c-2+2ceil(log c)+2k = 4; seed's bound 6
+  c=1 k=3: 2 permutations, 8 input bits; correct on all inputs: True; largest depth 6; bound 2c-2+2ceil(log c)+2k = 6; seed's bound 8
+  c=1 k=4: 2 permutations, 16 input bits; correct on all inputs: True; largest depth 8; bound 2c-2+2ceil(log c)+2k = 8; seed's bound 10
+  c=2 k=1: 24 permutations, 4 input bits; correct on all inputs: True; largest depth 6; bound 2c-2+2ceil(log c)+2k = 6; seed's bound 8
+  c=2 k=2: 24 permutations, 8 input bits; correct on all inputs: True; largest depth 8; bound 2c-2+2ceil(log c)+2k = 8; seed's bound 10
+  c=2 k=3: 3 permutations, 16 input bits; correct on all inputs: True; largest depth 10; bound 2c-2+2ceil(log c)+2k = 10; seed's bound 12
+  c=3 k=1: 5 permutations, 6 input bits; correct on all inputs: True; largest depth 10; bound 2c-2+2ceil(log c)+2k = 10; seed's bound 12
+  c=3 k=2: 3 permutations, 12 input bits; correct on all inputs: True; largest depth 12; bound 2c-2+2ceil(log c)+2k = 12; seed's bound 14
+== N48.4: protocol by the sum of rows, all pairs of matrices ==
+  (m,n)=(2,2): 256 pairs; answered 192, wrong 0, no odd column 64; max bits 5, bound n+ceil(log n)+2 ceil(log m) = 5
+  (m,n)=(2,3): 4096 pairs; answered 3584, wrong 0, no odd column 512; max bits 7, bound n+ceil(log n)+2 ceil(log m) = 7
+  (m,n)=(3,2): 4096 pairs; answered 3072, wrong 0, no odd column 1024; max bits 7, bound n+ceil(log n)+2 ceil(log m) = 7
+  (m,n)=(3,3): 262144 pairs; answered 229376, wrong 0, no odd column 32768; max bits 9, bound n+ceil(log n)+2 ceil(log m) = 9
+  (m,n)=(4,2): 65536 pairs; answered 49152, wrong 0, no odd column 16384; max bits 7, bound n+ceil(log n)+2 ceil(log m) = 7
+  (m,n)=(2,4): 65536 pairs; answered 61440, wrong 0, no odd column 4096; max bits 8, bound n+ceil(log n)+2 ceil(log m) = 8
+  strong composition: pairs with no mute row and an odd column; is the answer in a live row
+  (m,n)=(2,2), all 10 g depending on all inputs: 768 pairs; answers in a non-live row: 0
+  (m,n)=(3,2), all 10 g depending on all inputs: 8512 pairs; answers in a non-live row: 0
+  (m,n)=(2,3), all 218 g depending on all inputs: 250624 pairs; answers in a non-live row: 0
+== N48.2: D(f) <= ceil(log2 C1(f)) + ceil(log2 m), all f depending on all m inputs ==
+  m=1: 2 functions; violations 0; cases with equality 2
+  m=2: 10 functions; violations 0; cases with equality 6
+  m=3: 218 functions; violations 0; cases with equality 66
+  m=4: 64594 functions; violations 0; cases with equality 28024
+== N47.3: L(f o g) >= max(m L(g), n L(f)) for m = n = 2 (row i = variables 2i, 2i+1) ==
+  100 pairs (f,g); violations 0; equality in 96
+TOTAL FAILURES: 0
+mem_watch: peak 0.05 GB of a cap of 8.0 GB (read about once a second); 5 s; exit 0
