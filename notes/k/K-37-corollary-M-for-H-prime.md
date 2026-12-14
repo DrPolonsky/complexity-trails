@@ -18,7 +18,10 @@ auditor reruns it. Logarithms are base 2.
   others of its table. Used here: Section 1.1 ($h$-circuits, weighted depth,
   $D_{h,w}$, $D_{\{h_i\},w}$; definitions), Section 4.1 (depth bound, $D^{q,a}_{h,w}$,
   Definition R, N8's case, Remarks 1 and 2 after it, Lemma M, Corollary M and the
-  paragraph "What Corollary M does not say"). The withdrawn statements of run 1 are not
+  paragraph "What Corollary M does not say"). Remarks 1 and 2 after Definition R are
+  not in the table of the ruling; neither is a premise of a proof here: Remark 2 is
+  cited only as the origin of Definition R$^\sharp$, a definition of this note (1.5), and
+  Remark 1 is not cited again. The withdrawn statements of run 1 are not
   used. **Remark 1 of K-05, Section 3** (the oracle form $O'(\rho)$ for $H'$) is not in
   the table of the ruling; K-06 calls it derived, audited. It is **not used** here.
 - `notes/k/K-06-bridge-needed.md` (K-06), parts 3, 4 and 6: derived, audited. Used only
@@ -37,23 +40,44 @@ Nothing is taken from the seeds of `e2/STATE.md`, from the files `WP-K*.md`, or 
    allowed gate fan-in must reach $m+\lceil\log k\rceil$ in place of $m$. In N8's case
    (fan-in $\lfloor\log n\rfloor$, charge $c\log\log n$, no bound on the number of
    oracle gates): a method that certifies $H'(t)$ has
-   $t(m)<c\log(2m+\log m)\le c\log(3m)$ for every $m\ge\max(m_0,2,\frac12\log n_1)$, so
-   $t(m)\le2c\log m$ once also $m\ge3$; it certifies $H'(t)$ for no $t$ with
-   $t(m)/\log m\to\infty$. For $H$ the bound was $c(1+\log m)=c\log(2m)$; the excess is
-   $c\log(1+\frac{\log m}{2m})$, which tends to 0. At the pairs $(m_2(N),k_2(N))$ of
-   K-04's route the price is larger: computed, the gate $\sigma$ fits for 229813 of the
-   1049590 values of $N$ that K-05 checked, where K-05's gate fits for 1033146 (Section
-   4).
+   $t(m)<c\log(2m+\log m)$ for every $m\ge\max(m_0,2,\frac12\log n_1)$; it certifies
+   $H'(t)$ for no $t$ with $t(m)/\log m\to\infty$.
+   **Against the bound for $H$** (K-05, Corollary M (b): $t(m)\le c\log(2m)=c(1+\log m)$
+   for $m\ge\max(m_0,2,\log n_1)$), as the arithmetic gives it:
+   $$c\log(2m+\log m)\;=\;c(1+\log m)\;+\;c\log\Big(1+\frac{\log m}{2m}\Big).$$
+   The leading constant is the same: $c$ in front of $\log m$, the $c$ of the charge. The
+   difference is an additive term $c\log(1+\frac{\log m}{2m})$; over the integers
+   $m\ge2$ it is largest at $m=3$, where it is $c\log(1+\frac{\log3}6)\approx0.338\,c$,
+   and it tends to 0 as $m\to\infty$. The range starts at $\frac12\log n_1$ in place of
+   $\log n_1$. Cruder forms, given below only for use: $c\log(2m+\log m)\le c\log(3m)$,
+   and $t(m)\le2c\log m$ for $m\ge3$; the same cruder form $2c\log m$ holds for $H$ from
+   $m\ge2$. They are cruder than the displayed bound, not a larger constant.
+   **K-04's route.** Corollary M$'$ (c) bounds what K-04's route draws from a
+   certificate of $H'(t)$: at most $2c\log N$ for $T_N$, at every $N$ with
+   $m_2(N)\ge\max(m_0,3,\frac12\log n_1)$. It holds at all those $N$, whether or not the
+   gate $\sigma$ is allowed at the pair $(m_2(N),k_2(N))$ itself, since it bounds $t(m)$
+   through $k^*$ and multiplies by $k$. The count of Section 4 (part D: $\sigma$
+   allowed at the pair for 229813 of 1049590 values of $N$, K-05's gate $h$ for
+   1033146) measures only at how many $N$ Lemma M$'$ applies directly at the pair
+   $(m_2(N),k_2(N))$. (reading) It bears only on a version of the target that asks for
+   the pairs of P2 alone, as K-06, part 6 states one: some
+   $h_1,\dots,h_{k_2(N)}$ on $m_2(N)$ bits with
+   $\limsup_ND(h_1\diamond\dots\diamond h_{k_2(N)})/\log N=\infty$. It does not bear on
+   $H'(t)$, which asks for every $k$.
 2. **Exactly one step of the proof for $H$ uses that the same function stands at every
-   level:** in Lemma M, "the tree of Lemma O1a is an $h$-circuit for it", together with
+   level** (the table of 3.1 marks three rows: two lines of this step, and the
+   definition of "certifies $H(t)$", which is a definition, replaced by the certificate
+   of $H'(t)$, and not a step of a proof): in Lemma M, "the tree of Lemma O1a is an $h$-circuit for it", together with
    the use of Definition R "with the gate $h$". The tree for $h_1\diamond\dots\diamond h_k$
    needs gates for $k$ functions; Definition R allows one gate function per circuit.
    This is K-05's own remark ("What Corollary M does not say", item 2). The step is
    **repaired, not lost**: Lemma U hardwires the level into one gate function on
    $m+\lceil\log k\rceil$ bits through constant leaves.
 3. For methods robust against gates for several functions in one circuit (Definition
-   R$^\sharp$, Section 1.5), the proof for $H$ goes through verbatim for $H'$, with the
-   same $K(m)$, $W(m)$ and the same bound $c(1+\log m)$ (Corollary M$^\sharp$).
+   R$^\sharp$, Section 1.5), the proof for $H$ goes through for $H'$ unchanged in shape,
+   with two steps replaced: Definition R$^\sharp$ with $r=k$ in place of Definition R,
+   and Lemma T0 for the correctness of the tree. It gives the same $K(m)$, $W(m)$ and
+   the same bound $c(1+\log m)$ (Corollary M$^\sharp$).
 4. **The oracle form of $H'$ is not needed.** The proof of Corollary M uses Lemma M and
    Definition R only; it does not use Proposition E or any oracle form.
 
@@ -183,9 +207,11 @@ at every level:
 | Cor. M (b), l. 445 to 450 | the choice $k=\lceil m/\log m\rceil$ and its arithmetic | no | the fan-in condition changes, so the choice of $k$ changes: $k=\lceil2m/\log m\rceil$ (Corollary M$'$ (b)) |
 | Cor. M (c), l. 451 to 453 | K-04 Lemma 2; $n(m,k)\le N$ under P2 | no: K-04 Lemma 2 is stated for distinct $h_1,\dots,h_k$ | the same |
 
-So two lines use one function at all levels, and both belong to one step: the oracle
-circuit for the composition is a circuit with gates for one function. Section 3.2
-repairs that step.
+So three rows are marked "yes". One of them is the definition of "certifies $H(t)$": a
+definition, which this note replaces by the certificate of $H'(t)$ (1.5); it is not a
+step of a proof. The other two are lines of the proof, and both belong to one step: the
+oracle circuit for the composition is a circuit with gates for one function. Section
+3.2 repairs that step.
 
 ### 3.2 The tree, and the level hardwired
 
@@ -227,8 +253,10 @@ $v$ computes $\sigma(\beta_{|v|+1},\cdot)=h_{|v|+1}$ of its children; by Lemma T
 root computes $h_1\diamond\dots\diamond h_k$. Constants are allowed leaves of an
 $h$-circuit (K-05, 1.1; 1.4 here). Gates: one per word of length $<k$, that is
 $\sum_{i=0}^{k-1}m^i$. A path from the leaf $x_w$ meets the $k$ gates at the prefixes of
-$w$; a path from a constant leaf at node $v$ meets the $k-|v|\le k$ gates at the prefixes
-of $v$ and at $v$. Leaves have weighted depth 0, so every path sum is at most $k\,w$.
+$w$; a path from a constant leaf at node $v$ meets the $|v|+1$ gates at $v$ and at its
+proper prefixes (the words of length $0,\dots,|v|-1$ that begin $v$), and $|v|+1\le k$
+since $|v|\le k-1$. So every path from a leaf to the output meets at most $k$ oracle
+gates. Leaves have weighted depth 0, so every path sum is at most $k\,w$.
 $\square$
 
 *The owner's remark.* The owner's word of 14 Dec, question 2, says: "The second grade
