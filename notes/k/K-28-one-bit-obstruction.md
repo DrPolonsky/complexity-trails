@@ -456,3 +456,102 @@ $h\diamond h$ is constant on such a box, which needs a forced-equation argument 
 Proposition 4.4 for a box in place of the sets $X(r,r';\cdot)$; (iii) the union bound
 over $\Sigma$ of small depth, by Lemma 4.5 with $s$ in place of $m$. The seed's remark
 that counting allows the wider form when $s\ge m$ was not checked.
+
+## 5. N53, claims 1 to 3: the game with coins, with parity leaves, at small distance
+
+**Setting.** $f$ on $N\ge1$ bits, not constant; $X=f^{-1}(1)$, $Y=f^{-1}(0)$; the game
+$\mathrm{KW}_f$ as in section 1. For $S\subseteq[N]$, $x(S)=\bigoplus_{i\in S}x_i$.
+
+**Proposition 5.1 (N53, claim 1).**
+
+1. There is a public-coin protocol with zero error for $\mathrm{KW}_f$ such that for
+   every $(x,y)\in X\times Y$ the expected number of bits sent is at most
+   $2\lceil\log N\rceil+4$.
+2. The relation has a cover by $2N$ rectangles on each of which one answer is correct;
+   hence its nondeterministic complexity is at most $\lceil\log(2N)\rceil=
+   \lceil\log N\rceil+1$.
+
+*Protocol (1).* Phase 1, repeated: the public coins give a uniform $S\subseteq[N]$;
+Alice sends $x(S)$, Bob sends $y(S)$ (2 bits). Stop at the first $S$ with
+$x(S)\ne y(S)$. Phase 2, while $|S|\ge2$: split $S$ into $S_1$ (the
+$\lceil|S|/2\rceil$ least elements) and $S_2$; Alice sends $x(S_1)$, Bob sends $y(S_1)$;
+if they differ put $S=S_1$, else $S=S_2$. When $S=\{i\}$, output $i$.
+
+*Proof.* Correctness: the invariant $x(S)\ne y(S)$ holds after phase 1 and is kept in
+phase 2, since $x(S)=x(S_1)\oplus x(S_2)$; at $S=\{i\}$ it reads $x_i\ne y_i$. The
+output is always correct (zero error) whenever the protocol stops, and it stops with
+probability 1. Cost: $x\ne y$, so $x(S)\oplus y(S)=\bigoplus_{i\in S}(x_i\oplus y_i)$ is a
+uniform bit for uniform $S$; the number of rounds of phase 1 is geometric with mean 2,
+so phase 1 costs 4 bits in expectation. Phase 2 halves $|S|\le N$ at each round, so it
+has at most $\lceil\log N\rceil$ rounds of 2 bits. (2) The rectangles
+$\{x:x_i=b\}\times\{y:y_i=1-b\}$, $i\le N$, $b\in\{0,1\}$, cover $X\times Y$ (take $i$
+with $x_i\ne y_i$, $b=x_i$), and the answer $i$ is correct on each. A prover names
+$(i,b)$ in $\lceil\log(2N)\rceil$ bits. $\square$
+
+Confirmed as stated. (The seed's "exchange parities, $\lceil\log N\rceil$ times" is
+phase 2; the worst case over coins is unbounded, the expectation is what is bounded.)
+
+**Definition.** A *parity formula* has gates $\wedge,\vee$ of fan-in 2 and leaves
+$x(S)$ or $\neg x(S)$ with $\emptyset\ne S\subseteq[N]$, or constants. $D_\oplus(f)$ is
+the least depth of a parity formula for $f$. The relation $R^\oplus_f\subseteq X\times
+Y\times2^{[N]}$ holds at $(x,y,S)$ iff $x(S)\ne y(S)$.
+
+**Proposition 5.2 (N53, claim 2).**
+
+1. $D_\oplus(f)\le D(f)\le D_\oplus(f)+2\lceil\log N\rceil$.
+2. $\mathrm{CC}(R^\oplus_f)=D_\oplus(f)$ for non-constant $f$.
+
+*Proof.* (1) Left: a literal $x_i$ is $x(\{i\})$. Right: $D(\oplus_s)\le2\lceil\log
+s\rceil$ and $D(\neg\oplus_s)$ the same, by the balanced tree with $a\oplus
+b=(a\wedge\neg b)\vee(\neg a\wedge b)$, two levels per halving, negations pushed by
+duality. Substitute such a formula for every leaf of a parity formula (substitution
+lemma); $|S|\le N$.
+
+(2) "$\le$": walk down a parity formula of depth $d$ without constants (simplify first;
+$f$ is not constant) with the invariant "current subformula is 1 at $x$ and 0 at $y$":
+at $\vee$ Alice names a child true at $x$, at $\wedge$ Bob names a child false at $y$;
+a leaf $x(S)$ or $\neg x(S)$ that is 1 at $x$ and 0 at $y$ gives $x(S)\ne y(S)$; answer
+$S$. Cost $d$. "$\ge$": let $\Pi$ be a protocol tree for $R^\oplus_f$ of depth $d$.
+Every node $u$ has a rectangle $A_u\times B_u$ of inputs that reach it. Build $F_u$ by
+induction from the leaves, with the invariant $F_u=1$ on $A_u$ and $F_u=0$ on $B_u$.
+At a leaf labelled $S$ with $A_u,B_u\ne\emptyset$: for $x,x'\in A_u$ and $y\in B_u$,
+$x(S)\ne y(S)$ and $x'(S)\ne y(S)$, so $x(S)=x'(S)$: $x(S)$ is a constant $a$ on $A_u$,
+and $y(S)=1-a$ on $B_u$. Put $F_u=x(S)$ if $a=1$, $\neg x(S)$ if $a=0$. If $A_u$ or
+$B_u$ is empty, put $F_u$ the constant 0 or 1 that satisfies the invariant. At an
+Alice node with children $u_0,u_1$: $A_u=A_{u_0}\cup A_{u_1}$, $B_u=B_{u_0}=B_{u_1}$;
+put $F_u=F_{u_0}\vee F_{u_1}$. At a Bob node, $\wedge$, symmetrically. At the root
+$A=X$, $B=Y$: $F$ computes $f$, depth $d$. $\square$
+
+Confirmed as stated. The seed's sentence "in the game, $D_\oplus(f)$ is the cost of
+agreeing on a set $S$ on which the parities differ" is item 2.
+
+**Proposition 5.3 (N53, claim 3).** Let $d\ge1$ and $s=\lceil\log(N+1)\rceil$. Restricted
+to pairs $(x,y)\in X\times Y$ at Hamming distance at most $d$, the game has a
+deterministic protocol of cost $ds+\lceil\log N\rceil$, for every $f$. So the seed's
+bound $d\lceil\log(N+1)\rceil+\lceil\log N\rceil+1$ holds with one bit to spare.
+
+*The code.* The binary BCH code of length $2^s-1$ with designed distance $2d+1$,
+shortened to length $N$. Concretely: let $\alpha_1,\dots,\alpha_N$ be distinct non-zero
+elements of $\mathbb F_{2^s}$ (there are $2^s-1\ge N$). The syndrome of $x$ is
+$\mathrm{syn}(x)=\big(\sum_i x_i\alpha_i^{t}\big)_{t=1,3,\dots,2d-1}\in\mathbb
+F_{2^s}^d$: $d$ field elements, $ds$ bits.
+
+*Lemma 5.4.* If $x\ne x'$ and the Hamming distance of $x,x'$ is at most $2d$, then
+$\mathrm{syn}(x)\ne\mathrm{syn}(x')$.
+
+*Proof.* Let $E=\{i:x_i\ne x'_i\}$, $1\le|E|\le2d$, and $p_t=\sum_{i\in E}\alpha_i^t$.
+Equal syndromes give $p_t=0$ for odd $t\le2d-1$. In characteristic 2,
+$p_{2t}=p_t^2$, so $p_t=0$ for all $t\le2d$ by induction on $t$. The $|E|\times|E|$
+matrix $(\alpha_i^t)_{1\le t\le|E|,\,i\in E}$ is a Vandermonde matrix times the diagonal
+of the $\alpha_i$, non-singular since the $\alpha_i$ are distinct and non-zero; it maps
+the all-ones vector to $(p_1,\dots,p_{|E|})=0$, a contradiction. $\square$
+
+*Protocol and proof of 5.3.* Alice sends $\mathrm{syn}(x)$ ($ds$ bits). Bob finds the
+unique $x'$ at distance at most $d$ from $y$ with $\mathrm{syn}(x')=\mathrm{syn}(x)$:
+$x$ is one; two such would be at distance at most $2d$ from each other, contrary to
+Lemma 5.4. So Bob knows $x$, and sends an $i$ with $x_i\ne y_i$ ($\lceil\log N\rceil$
+bits; $x\ne y$ since $f(x)\ne f(y)$). $\square$
+
+The existence of the field $\mathbb F_{2^s}$ is used without proof (standard algebra;
+to be sourced if an audit asks). The script checks Lemma 5.4 for small $s,d$
+(section 8).
