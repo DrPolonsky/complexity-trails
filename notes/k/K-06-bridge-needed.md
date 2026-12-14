@@ -32,15 +32,16 @@ sources; its proof is **to be sourced**.
 $L(\mathrm{pad}_CA,N)\ge N^{1+\varepsilon}$ infinitely often" iff "$A$ has no
 polynomial-size formulas", $\mathrm{pad}_CA=\{x0^{|x|^C-|x|}:x\in A\}$ (M-08 Prop. P2)
 [derived, audited once]. An equivalence, not an amplification. Seed N2's form through
-circuit evaluation needs a completeness that no audited file records: **to be sourced**.
+circuit evaluation needs its completeness for $\mathsf P$; I found it in no file of Annex A:
+**to be sourced**.
 
 ## 2. The step from code to extension
 
 In $KW_f$ Alice holds $x\in f^{-1}(1)$, Bob $y\in f^{-1}(0)$; they name $i$ with
-$x_i\ne y_i$. The audited files hold $D(f)=C(KW_f)$ only as Thm 2.2 of Karchmer, Raz,
-Wigderson 1995 (KRW), cited there from Karchmer, Wigderson [sourced as a citation], with
-no fan-in or negation convention. Seed N3's "a formula is a protocol with the same tree"
-is not found there. **The source is owed by issue K-01.** One direction is proved since
+$x_i\ne y_i$. K-02 (§1.3; its N3 verdicts) records $D(f)=C(KW_f)$ as Thm 2.2 of
+Karchmer, Raz, Wigderson 1995 (KRW), "cited from Karchmer and Wigderson" [sourced as a
+citation]; "the circuit convention [is] not stated in the source"; N3's "a formula is a
+protocol with the same tree": "not found in this paper". **The source is owed by issue K-01.** One direction is proved since
 the ledger (K-12 Lemma 2.1, Annex D).
 
 ## 3. The forms of the missing lemma
@@ -100,11 +101,12 @@ $n^{1+\varepsilon}$, depth $n^{1-\delta'}$ for some $\delta'>0$; **basis, fan-in
 measure not stated**; non-uniform. Cor. 3.2 (no proof printed): no circuits of size
 $n^{1.1}$, depth $n^{1-\delta}$, for every $\delta$, gives $\mathsf{NC}\ne\mathsf P$
 (uniformity not stated); the step to $\mathsf P\not\subseteq\mathsf{NC}/\mathrm{poly}$ is
-not audited in the sheet. **Best proved:** none reported; no gap. **Local witness** (Chen
+not audited in the sheet. **Best proved:** "The paper reports no lower bound" (LO8
+col. 5); no gap. **Local witness** (Chen
 and others, Prop. 64, "by inspection") [sourced]: for every $\delta>0$, fan-in 2, size
 $n\,\mathrm{poly}(\log n)$, at most as many oracle gates, of fan-in $n^\delta$, adaptivity
 $n^{1-\delta}$; depth not stated; no charge. Seed N12: Thm 1.1 confirmed; its form with
-$\varepsilon$ free (S-L) not printed.
+$\varepsilon$ free (S-L) "is not printed" (LO8 col. 4).
 
 **3.3 Constant depth (row LT3).** M-08 Cor. B2 [derived, audited once]: if for every
 $d\ge2$, $s_d(f_n)\ge\exp(n^{\varepsilon_d})$ for infinitely many $n$, and
@@ -138,7 +140,7 @@ reading of "separate"); size not $O(n^{2c+3})$ at dimension 3 (an equivalence) g
 $\mathsf{GapNC}^1\not\subseteq\mathsf{NC}^1$ (the sheet's contraposition); each, the
 target [derived, audited]. For LT7 the source reports the conjecture
 $\mathsf{GapNC}^1=\mathsf{NC}^1$, which makes the threshold false (a step of the sheet
-M-07). No bound stated for LT5 to LT7. **Padding** (row LT4): (R3).
+M-07). Col. 5 of LT5 to LT7: "not stated in the source". **Padding** (row LT4): (R3).
 
 ## 4. The atom
 
@@ -155,7 +157,7 @@ two-random-level case for their measure (a reading in K-05). Whether Atom$(t)$ i
 is implied by $H(t)$ or $H'(t)$: **not argued**. My comparison: the step of Lemma 7 needs
 the gain over the inner iterate $h^{\diamond j}$ (or $g_{i+1}$), for every $j$; Atom asks
 it over an independent uniform $g$, at two levels. **What methods give.** The cubic bound takes its inner cost from parity, whose iterates
-are parity: no gain for a second hard level [derived, on the Ta-1 reading]. Two adversary
+are parity: "no gain for a second hard level" (K-05 §5.3) [derived, on the Ta-1 reading]. Two adversary
 measures (sumPI, ADV): at most $2\log m$ per level [derived, audited; one definition no
 sheet records]. In the sheets [sourced], with K-05's readings (§§6, 7): Filmus, Meir,
 Tal (Thm 8.1, Cor. 8.3) bound $L(f\diamond g)$ for every non-constant $f$, $g$, so two
@@ -163,8 +165,8 @@ random levels too, where Thm 8.1 gives "nothing" (K-05's reading); they prove KR
 formula size when $f$ or $g$ is AND or OR. Tal's Lemma 7.1 and Gál, Tal, Trejo Nuñez
 need inner parity or majority, MS-1 the multiplexer; of the communication bounds Wu-4,
 Chukhin and others, Me-1, KM-2: "None has two random functions". From the formula-size
-bounds and MS-1 K-05 derives "no depth gain"; for the multiplexer and further inner
-functions as deep as $h$ up to $C\log m$ it makes "no claim either way". The method limit (Cor. M) needs $k\ge m/\log m$; at $k=2$ a gate of fan-in $m$ exceeds
+bounds and MS-1 K-05 derives "no depth gain"; for $g=M_n$ and "the other functions of
+class (iii)" (inner $g$ not parity, $D(g)\ge D(h)-C\log m$) it makes "no claim either way". The method limit (Cor. M) needs $k\ge m/\log m$; at $k=2$ a gate of fan-in $m$ exceeds
 $\lfloor\log m^2\rfloor$ once $m>4$: it misses the atom (derived here). Seed N9:
 corrected; one sentence refuted.
 
@@ -178,13 +180,14 @@ names 2, 3; Q1–3, Q8, Q9); $H(t)$ as a hypothesis (R1 names 1, 3, 4; Q4–6, Q
 hypothesis, one level at the top (R1 names 1, 3; Q4–6); Prop. 5 (R1 name 4; Q10–12); a
 depth lower bound valid in the sense of Def. R, K-05's formalization (S1–5; T2–4, T8, T9;
 Q13–15); Atom$(t)$, $t\ge1$ (S7, S9; T5, T10; the K-03 sources). Thm 4: the same order is
-printed (Meir 2020 Prop. 2.9). M-08 searched only the seeds' wording, not B2, P2.
+printed (Meir 2020 Prop. 2.9). M-08 §6 records searches for "the seed's statement in its
+words" and "the seed's inequality", not for B2, P2 as stated.
 
 **Natural proofs** (R-02 [sourced]; open at the end): a natural proof of
 $\mathsf P\ne\mathsf{NC}^1$ would break a generator from $\mathsf{NC}^1$ that Razborov,
 Rudich call plausible; for the composition route three sources say it "does not seem" to
-fall into, or break, that framework. **Relativization:** not recorded for any form
-(M-10 col. 10); other cells not recorded: Annex C.
+fall into, or break, that framework. **Relativization** (M-10 col. 10): "not recorded" in
+rows LT1 to LT7, "not stated" in LO8; other cells not recorded: Annex C.
 
 ## 6. Recommendation (the builder's proposal)
 
@@ -193,16 +196,17 @@ Atom(1) as its test case. Its oracle form is derived, audited, its locality limi
 recorded; both are proved for the stronger $H(t)$. A version for the pairs of P2: some
 $h_1,\dots,h_{k_2(N)}$ on $m_2(N)$ bits with $\limsup_N D(h_1\diamond\dots\diamond h_k)/\log N=\infty$
 gives the target by K-04 Lemma 2 and the last step of the proof of Thm 4 (derived here). **Why not the others** (each test and the status of each step to the target: Annex C):
-circuit evaluation has no stated model and no bound; constant depth needs
-$\sup(d-1)\varepsilon_d=\infty$ against $\le1$; no bound is stated for LT5 to LT7; padding
-is an equivalence. Tests 1 (oracle), 3 (unique witness): recorded for no form. **For it:** a proved implication with all parameters and an exact ceiling; a
+circuit evaluation has no stated basis or size measure and no reported bound; constant
+depth needs $\sup(d-1)\varepsilon_d=\infty$ against $\le1$; LT5 to LT7 have no bound stated
+in the source; padding is an equivalence. Test 1 (oracle): relativization as in §5; test
+3 (unique witness): not found in the files of Annex A (my search). **For it:** a proved implication with all parameters and an exact ceiling; a
 best bound and gap in the same problem and model; a proved per-level condition (Lemma 7);
 for $H$, proved locality.
 
 **Against it, as a critic would say.**
 
 (1) *The 1995 program restated.* The step from per-level gain to separation is in print
-(Meir 2020; KRW), and M-10 lists every printed hypothesis as open. Of the composition
+(Meir 2020; KRW); M-10 §2.8 lists "every hypothesis" as open. Of the composition
 theorems recorded (§4), Filmus, Meir, Tal cover two random levels and give "nothing"
 there (K-05's reading); K-05 derives "no depth gain" from the formula-size bounds and
 MS-1; of four communication bounds, "None has two random functions".
@@ -226,8 +230,9 @@ Razborov, Rudich call plausible; for this route R-02's search is open. Relativiz
 not recorded.
 
 (5) *The less analysed form.* For $H'$ the oracle form is not proved and the locality limit
-is not recorded; a critic would take $H(t)$, or first extend Cor. M to $H'$. (6) *The test case may not count:* no argument here relates Atom to $H$, $H'$ or the step
-of Lemma 7; and $H'$ asks for all $k$, the route for one $k$ per $N$.
+is not recorded; a critic would take $H(t)$, or first extend Cor. M to $H'$. (6) *The test case may not count:* whether Atom$(t)$ implies or is implied by $H(t)$ or
+$H'(t)$ is "not argued" (K-05 §7); Atom differs from Lemma 7's step (§4, my comparison);
+and $H'$ asks for all $k$, the route for one $k$ per $N$.
 
 ## Annex A. Statements, files, status (outside the four pages)
 
