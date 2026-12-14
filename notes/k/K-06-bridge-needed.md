@@ -1,6 +1,6 @@
 # K-06. Bridge needed for $\mathsf{NC}^1$ against $\mathsf P$
 
-Note for gate E2-1, 13 Dec 2026, revised after audit. Argued here: **derived**, not
+Note for gate E2-1, 13 Dec 2026. Argued here: **derived**, not
 audited. **[proved]**: ruled proved after audit and blind referee; **[sourced]**: read
 in full text by an audited sheet; **[derived, audited]**: argued in an audited note, not
 ruled. Places: Annex A. Seed N$i$: a claim of the analysis session
@@ -61,7 +61,7 @@ for all $m$, no $T_{m,k}$ fitting in $N$ bits gets more than $C\log N$ this way.
 [proved]. If for every $m\ge m_0$ some $h$ on $m$ bits has $D(h)\ge t(m)$ and
 $D(h\diamond h^{\diamond j})\ge D(h^{\diamond j})+t(m)$ for all $j\ge1$, then $H(t)$. With
 distinct functions: $D(h_k)\ge t(m)$ and $D(h_i\diamond g_{i+1})\ge D(g_{i+1})+t(m)$,
-$g_i=h_i\diamond\dots\diamond h_k$, give $H'(t)$. Its shape in print: Annex A. **Oracle form.** $D_{h,w}$ allows gates for $h$ and $\neg h$ at depth charge $w$. For $H$
+$g_i=h_i\diamond\dots\diamond h_k$, give $H'(t)$ (in print: Annex A). **Oracle form.** $D_{h,w}$ allows gates for $h$ and $\neg h$ at depth charge $w$. For $H$
 (K-05 Prop. E) [proved]: $\exists t\,[t/\log m\to\infty\wedge H(t)]$ iff for some
 $\rho\to\infty$, for all large $m$, some $h$ on $m$ bits depending on all variables has
 $D(h^{\diamond k})\ge\rho(m)\,D_{h,\lceil\log m\rceil}(h^{\diamond k})$ for all $k$. For
@@ -70,9 +70,8 @@ $H'$, with gates for the $k$ functions (K-05 Remark 1): [derived, audited], not 
 **Best proved, same problem and model** (M-10 Claim D1) [derived, audited]. (a) From
 ruled statements, all tables parity: $D(T_N)\ge2k\log m>2\log N-2\log\log N-4$ for every
 $N\ge128$: $2\log m$ per level. (b) $(3-o(1))\log N$ on the **Ta-1 reading** (Tal's
-$L(h\diamond\oplus_m)=\Theta(L(h)m^2)$ with one constant for all $h,m$). Other functions:
-$(3-o(1))\log n$, printed as formula size for Andreev's function (Håstad 1998; Tal)
-[sourced]. **Floor:** $D(h^{\diamond k})\ge k\log m$ if $h$ depends on all variables
+$L(h\diamond\oplus_m)=\Theta(L(h)m^2)$ with one constant for all $h,m$); other functions:
+Annex A. **Floor:** $D(h^{\diamond k})\ge k\log m$ if $h$ depends on all variables
 [derived, audited]. **Status:
 open** for every $t$ with $t(m)/\log m\to\infty$; open too: a per-level gain
 $\omega(\log m)$ with $k\ge3$ hard non-parity levels (M-10 §2.8). **Gap:** per level
@@ -174,14 +173,11 @@ corrected; one sentence refuted.
 
 **In print**, read depths as the sheets give them (versions: Annex A). Full text: KRW,
 Razborov, Rudich, Meir 2020, Lipton, Williams. Statements in full: Allender, Koucký.
-Sections: the rest. **Ours.** No source found after a search under the terms of the audited notes
-K-04-prior-art (R1, Q) and K-05-prior-art (S, T) for: $T_{m,k}$ with $k$ tables (R1
-names 2, 3; Q1–3, Q8, Q9); $H(t)$ as a hypothesis (R1 names 1, 3, 4; Q4–6, Q10); Lemma 7's
-hypothesis, one level at the top (R1 names 1, 3; Q4–6); Prop. 5 (R1 name 4; Q10–12); a
-depth lower bound valid in the sense of Def. R, K-05's formalization (S1–5; T2–4, T8, T9;
-Q13–15); Atom$(t)$, $t\ge1$ (S7, S9; T5, T10; the K-03 sources). Thm 4: the same order is
-printed (Meir 2020 Prop. 2.9). M-08 §6 records searches for "the seed's statement in its
-words" and "the seed's inequality", not for B2, P2 as stated.
+Sections: the rest. **Ours.** No source found after a search under the terms of K-04-prior-art and
+K-05-prior-art (per statement: Annex A) for: $T_{m,k}$ with $k$
+tables; $H(t)$ as a hypothesis; Lemma 7's hypothesis, one level at the top; Prop. 5; a
+depth lower bound valid in the sense of Def. R (K-05's formalization); Atom$(t)$,
+$t\ge1$. Thm 4: the same order is printed (Meir 2020 Prop. 2.9). M-08's searches: Annex A.
 
 **Natural proofs** (R-02 [sourced]; open at the end): a natural proof of
 $\mathsf P\ne\mathsf{NC}^1$ would break a generator from $\mathsf{NC}^1$ that Razborov,
@@ -195,11 +191,11 @@ rows LT1 to LT7, "not stated" in LO8; other cells not recorded: Annex C.
 Atom(1) as its test case. Its oracle form is derived, audited, its locality limit not
 recorded; both are proved for the stronger $H(t)$. A version for the pairs of P2: some
 $h_1,\dots,h_{k_2(N)}$ on $m_2(N)$ bits with $\limsup_N D(h_1\diamond\dots\diamond h_k)/\log N=\infty$
-gives the target by K-04 Lemma 2 and the last step of the proof of Thm 4 (derived here). **Why not the others** (each test and the status of each step to the target: Annex C):
+gives the target by K-04 Lemma 2 and the last step of the proof of Thm 4 (derived here). **Why not the others** (tests, status of each step: Annex C):
 circuit evaluation has no stated basis or size measure and no reported bound; constant
 depth needs $\sup(d-1)\varepsilon_d=\infty$ against $\le1$; LT5 to LT7 have no bound stated
 in the source; padding is an equivalence. Test 1 (oracle): relativization as in §5; test
-3 (unique witness): not found in the files of Annex A (my search). **For it:** a proved implication with all parameters and an exact ceiling; a
+3 (unique witness): in no file of Annex A (my search). **For it:** a proved implication with all parameters and an exact ceiling; a
 best bound and gap in the same problem and model; a proved per-level condition (Lemma 7);
 for $H$, proved locality.
 
@@ -212,10 +208,9 @@ there (K-05's reading); K-05 derives "no depth gain" from the formula-size bound
 MS-1; of four communication bounds, "None has two random functions".
 
 (2) *Constant factors are worthless.* By the ceiling they give $\Theta(\log N)$. The
-$2\log m$ per level of Claim D1 [derived, audited] is the floor's order, and the methods
-of §4 stop near it: two adversary measures at $2\log m$ [derived, audited]; the cubic
-bound gains nothing at a second hard level [Ta-1 reading]; two random levels gain 0
-[derived, audited]. A gain $\omega(\log m)$ with $k\ge3$ hard non-parity levels is open.
+$2\log m$ per level of Claim D1 [derived, audited] is the floor's order. Of the methods of
+§4: two adversary measures give at most $2\log m$ [derived, audited]; the cubic bound, "no
+gain for a second hard level" [Ta-1 reading]; two random levels, gain 0 [derived, audited]. A gain $\omega(\log m)$ with $k\ge3$ hard non-parity levels is open.
 
 (3) *Composition is not additive.* Two levels of $T_2^n$ cost at least $\log\log n$ less
 than the sum (Pudlák, §3.1). For $n=2^b$, $D((T_2^n)^{\diamond k})\le kb+6k+\lceil\log b\rceil+1$,
@@ -226,13 +221,12 @@ not determined (K-18 row 5: "No sheet records a value of $D(T_2^m)$").
 $c\log\log n$, a method certifies $H(t)$ only for $t(m)\le c(1+\log m)$; a proof needs a
 method that fails with such gates; of the bounds in the sheets, none "is a depth lower
 bound in the fan-in-2 model ... stated to survive" them (K-05 §4.2). A natural proof of $\mathsf P\ne\mathsf{NC}^1$ would break a generator
-Razborov, Rudich call plausible; for this route R-02's search is open. Relativization:
-not recorded.
+Razborov, Rudich call plausible; R-02's search is open (§5). Relativization: not recorded.
 
 (5) *The less analysed form.* For $H'$ the oracle form is not proved and the locality limit
-is not recorded; a critic would take $H(t)$, or first extend Cor. M to $H'$. (6) *The test case may not count:* whether Atom$(t)$ implies or is implied by $H(t)$ or
-$H'(t)$ is "not argued" (K-05 §7); Atom differs from Lemma 7's step (§4, my comparison);
-and $H'$ asks for all $k$, the route for one $k$ per $N$.
+is not recorded; a critic would take $H(t)$, or first extend Cor. M to $H'$. (6) *The test case may not count:* Atom and $H(t)$, $H'(t)$: implication "not argued"
+(K-05 §7); Atom differs from Lemma 7's step (§4, mine); $H'$ asks for all $k$, the route
+for one $k$ per $N$.
 
 ## Annex A. Statements, files, status (outside the four pages)
 
@@ -262,7 +256,7 @@ and $H'$ asks for all $k$, the route for one $k$ per $N$.
 | 3.1 | Open: gain $\omega(\log m)$ with $k\ge3$ hard non-parity levels | M-10 §2.8, LT1 "Open" | open |
 | 3.1, 4 | Lemma C lower bound, Cor. C (a), (b) | K-05 §5.3 | derived, on the Ta-1 reading |
 | 4 | Lemma A (sumPI, ADV) | K-05 §8 | derived; one definition no sheet records |
-| 3.1 | Record $(3-o(1))\log n$; Håstad Thm 8.1, Tal Thm 7.2, Lemma 7.1 | K-03a 5.1, rows Hå-1, Ta-1, Ta-2; K-03b row "dR p. 3; Me p. 3; Wu p. 3" | sourced (sections; K-03a read-depth list); the depth form "as the papers report" |
+| 3.1 | Record for other functions (moved from the body): $(3-o(1))\log n$, printed as formula size for Andreev's function; Håstad Thm 8.1, Tal Thm 7.2, Lemma 7.1 | K-03a 5.1, rows Hå-1, Ta-1, Ta-2; K-03b row "dR p. 3; Me p. 3; Wu p. 3" | sourced (sections; K-03a read-depth list); the depth form "as the papers report" |
 | 3.1 | Printed composition hypotheses: Cook, Mertz (A8); KRW (A9); Meir 2020 (A10); Gavinsky, Meir, Weinstein, Wigderson (A11); Mihajlin, Smal (A12, A20); Edmonds, Impagliazzo, Rudich, Sgall (A16); Koroth, Meir (A17); Meir 2025 (A18); de Rezende, Meir, Nordström, Pitassi, Robere (A19) | M-10 LT2 (entries of M-07 Table A); K-04-prior-art | sourced; steps marked in M-07 derived, audited; A11's gap (minor n6) not used; all open (M-10 §2.8) |
 | 3.1 | Pudlák's example, $T_2^n$ | K-02 §2, form B context, l. 182 to 185; K-11 §3; K-18 row 5 | sourced (KRW p. 196; no proof in KRW) |
 | 3.2 | Lipton, Williams Thm 1.1, Cor. 3.2 (no proof printed) | M-03 §§1 to 7 (V2); M-10 LO8 cols. 1 to 5 | sourced; S-L and the step to $\mathsf{NC}/\mathrm{poly}$ derived in the sheet, not audited there |
@@ -299,7 +293,7 @@ each** (a selection; all of them: K-04 §11, K-05 §§4.2, 6, 7, M-08 §6):
 | Prop. 5, the ceiling | R1 name 4; Q10–12 | Edmonds and others p. 2 |
 | A depth lower bound valid in the sense of Def. R (Def. R itself is K-05's formalization, l. 529) | S1–5; T2–4, T8, T9; Q13–15 | Chen and others Def. 11 |
 | Atom$(t)$, $t\ge1$ | S7, S9; T5, T10; K-03 sources | Koroth, Meir p. 48:5 |
-| M-08 B2, P2 | not searched as stated; the seeds' wording only, under the queries quoted in M-08 §6 (rows S-D (b), S-pad) | Goldreich, Wigderson (unrefereed, versions disagree); Chen, Jin, Williams |
+| M-08 B2, P2 (moved from the body) | not searched as stated: M-08 §6 records searches for "the seed's statement in its words" (S-D (b)) and "the seed's inequality" (S-pad), under the queries quoted there | Goldreich, Wigderson (unrefereed, versions disagree); Chen, Jin, Williams |
 
 ## Annex C. The tests for each form (moved from part 6; outside the four pages)
 
