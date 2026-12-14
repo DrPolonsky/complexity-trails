@@ -129,3 +129,25 @@ runs in flight, and a new chair session took over.
   defect. Ask a long audit to write each defect into its file when it is found.
 - The session's permission mode may refuse `git push`. Then say so in the checkpoint
   and leave the push to the owner. Do not look for a way around it.
+
+## 7. Memory
+
+Added by the chair on 13 Dec 2026, after the second crash of that day.
+
+- Both crashes of 13 Dec came from memory, not from the usage window. The machine has
+  16 GB of RAM. The team's jobs held more than 50 GB, by the owner's reading.
+- A time limit does not bound memory. The closure search of K-15 ran under `timeout`
+  and grew by gigabytes. Several cases ran side by side.
+- The resident size hides the problem on a machine that swaps: one job showed 5.1 GB
+  resident and 8.6 GB of footprint. Read the footprint.
+- What to do is in `ops/LOAD.md`, "Memory": every job through
+  `tools/mem_watch.py run`, a cap per job, one computation run at a time, the guard on.
+- After a restart, start the guard first. The line "Memory at this prompt" says whether
+  it is on.
+- A brief for a computation names the cap, says "one job at a time", and asks for the
+  largest size of each table before the search starts. A brief for an audit of a
+  computation says the same: the auditor reruns the same heavy programs.
+- A hand-in that was committed but not yet on the board is found by comparing
+  `git log` of each team branch with the run log. The second crash left two of them.
+- An audit that wrote each defect into its file when it found it lost only its last
+  minutes (run 300). The rule of section 6 worked.

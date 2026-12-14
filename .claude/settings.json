@@ -12,6 +12,11 @@
             "type": "command",
             "command": "python3 \"${CLAUDE_PROJECT_DIR:-.}/tools/usage_watch.py\" hook",
             "timeout": 10
+          },
+          {
+            "type": "command",
+            "command": "python3 \"${CLAUDE_PROJECT_DIR:-.}/tools/mem_watch.py\" hook",
+            "timeout": 10
           }
         ]
       }
@@ -22,6 +27,11 @@
           {
             "type": "command",
             "command": "python3 \"${CLAUDE_PROJECT_DIR:-.}/tools/usage_watch.py\" prompt",
+            "timeout": 10
+          },
+          {
+            "type": "command",
+            "command": "python3 \"${CLAUDE_PROJECT_DIR:-.}/tools/mem_watch.py\" prompt",
             "timeout": 10
           }
         ]

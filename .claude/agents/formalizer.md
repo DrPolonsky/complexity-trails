@@ -17,5 +17,9 @@ You are a formalizer working in Lean 4 with mathlib.
 - Check what mathlib and the complexity library already provide before you define
   anything. Report the Lean and mathlib versions you used.
 - Keep one topic per file and follow the folder layout that issue L-01 fixed.
+- Memory. The machine has 16 GB of RAM. Run every job (a script, a compiled program,
+  a solver, a build) through the watch at the repository root, one heavy job at a
+  time: `python3 tools/mem_watch.py run --gb 8 --minutes 15 -- <command>`. Follow
+  ops/LOAD.md, section "Memory". End your background jobs before you hand in.
 - End with a hand-in file in ledger/, in the format of ledger/README.md, with the
   build log.
