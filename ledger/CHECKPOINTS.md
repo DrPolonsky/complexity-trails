@@ -938,3 +938,7 @@ corrected (run 169); the second audit of A-11 passed with three minor defects (r
   4. The heads of the notes K-12 and K-15 still carry earlier status words; the board
      and the rulings are right. To be mended when each note is next touched.
   5. The push is the owner's.
+- **Added at 14:11.** The audit of K-35 is in (run 371): pass, nine minor defects; all
+  25 values recomputed by a method of the auditor's own. The monotone depth is the sum
+  of the two depths in every one of the 25 pairs. No run is in flight. The timer to
+  the reset ends at 17:51.
