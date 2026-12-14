@@ -4,12 +4,17 @@
 Part 1. The sets A_k, B_k of N25 (b), built for small (n, k). Checks:
   A_k is inside the zeros and B_k inside the ones of T^{<>k} (evaluated directly);
   least degrees d_A, d_B against (n-1)^k and 2^k; |E|^2/(|A||B|).
+Part 1b (added after the first audit). For the same cases, in exact integers:
+  |E| = (n-1)^k |A| and |E| = 2^k |B|. With the least degrees of part 1 this shows that
+  every point of A_k has exactly (n-1)^k, and every point of B_k exactly 2^k, neighbours
+  on the other side; and |E|^2 = (2(n-1))^k |A||B|, so phi(A_k,B_k) = (2(n-1))^k exactly.
 Part 2. The bounds of the note, in exact integer arithmetic, against the exact
   values of the audited note K-15 (copied by hand from its tables 3.2 and 4.4).
 Part 3. Identities used in the note, checked on a grid:
   ceil(k log 2(n-1)) = kb + ceil(k log(2(n-1)/n)) for n = 2^b;
   ceil(k log 2(n-1)) = kb + k  iff  (1-1/n)^k > 1/2  (and the seed's range k <= (n-1)/2
-  lies inside it);  lower bound <= upper bound of Theorem 6.1 of K-12.
+  lies inside it);  lower bound <= upper bound of Theorem 27 of K-12
+  (kb+6k+ceil(log b)+1; for n = 2^b it is also the bound of Theorem 6.1 of K-12).
 Pure Python, no third-party modules. Sizes are bounded before building (cap below).
 """
 import itertools
@@ -84,6 +89,7 @@ def part1():
     print("n k |A| |B| d_A d_B (n-1)^k 2^k d_A*d_B (2(n-1))^k |E|^2/(|A||B|) values_ok")
     cases = [(2, 1), (2, 2), (2, 3), (2, 4), (3, 1), (3, 2), (3, 3), (4, 1), (4, 2), (5, 1), (5, 2), (6, 1), (6, 2)]
     allok = True
+    exact = []  # (n, k, |E|, |A|, |B|) for part 1b
     for n, k in cases:
         res = build_sets(n, k)
         if res is None:
@@ -97,10 +103,23 @@ def part1():
         kh = eA * eA / (len(A) * len(B))
         ok = ok and dA >= (n - 1) ** k and dB >= 2 ** k and dA * dB >= (2 * (n - 1)) ** k
         allok = allok and ok
+        exact.append((n, k, eA, len(A), len(B), dA, dB))
         print(n, k, len(A), len(B), dA, dB, (n - 1) ** k, 2 ** k, dA * dB, (2 * (n - 1)) ** k,
               f"{kh:.4f}", ok)
     print("part 1 all ok:", allok)
-    return allok
+    print()
+    print("Part 1b. Exact degrees, in integers: |E| = (n-1)^k |A| = 2^k |B|, least degrees as in part 1")
+    print("n k |E| (n-1)^k*|A| 2^k*|B| |E|^2==(2(n-1))^k*|A|*|B| exact_ok")
+    ok1b = True
+    for n, k, e, a, bb, dA, dB in exact:
+        c1 = (e == (n - 1) ** k * a) and dA >= (n - 1) ** k
+        c2 = (e == 2 ** k * bb) and dB >= 2 ** k
+        c3 = (e * e == (2 * (n - 1)) ** k * a * bb)
+        ok = c1 and c2 and c3
+        ok1b = ok1b and ok
+        print(n, k, e, (n - 1) ** k * a, 2 ** k * bb, c3, ok)
+    print("part 1b all ok:", ok1b)
+    return allok and ok1b
 
 
 # Exact values from the audited note K-15 (tables 3.2 and 4.4). None = not exact there.
