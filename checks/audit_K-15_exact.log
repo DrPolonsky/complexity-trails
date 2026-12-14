@@ -1,0 +1,59 @@
+A. Full truth tables, size DP
+  L  (T_2^2) = 2   (0.0 s)
+  L_m(T_2^2) = 2   (0.0 s)
+  L  (T_2^3) = 5   (0.0 s)
+  L_m(T_2^3) = 5   (0.0 s)
+  L  (T_2^4) = 8   (0.3 s)
+  L_m(T_2^4) = 8   (0.3 s)
+B. Restricted to weight-1 and weight-2 inputs
+  L|P(T_2^4) on |P|=10: least size 8   (0.3 s)
+  L|P(T_2^5) on |P|=15: least size 12   (8.9 s)
+  L_m(T_2^5) on |P|=15: least size 12   (8.9 s)
+  L_m(T_2^6) on |P|=21: least size 16   (31.8 s)
+C. Depth, full truth tables (S_2 built, S_3 membership by brute force over pairs)
+  D  (T_2^2): = 1   (31.8 s)
+  D_m(T_2^2): = 1   (31.8 s)
+  D  (T_2^3): = 3   (31.8 s)
+  D_m(T_2^3): = 3   (31.8 s)
+  D  (T_2^4): = 3   (31.8 s)
+  D_m(T_2^4): = 3   (31.8 s)
+  D  (T_2^5): >= 4   (31.8 s)
+  D_m(T_2^5): >= 4   (31.8 s)
+  D  (T_2^6): >= 4   (31.8 s)
+  D_m(T_2^6): >= 4   (31.8 s)
+D. Filed formulas, evaluated input by input
+  K-15_formulas.txt: T2_2 prefix-code: target T2_2, leaves 2, depth 1, monotone True, correct on all 2^2: True
+  K-15_formulas.txt: T2_3 prefix-code: target T2_3, leaves 5, depth 3, monotone True, correct on all 2^3: True
+  K-15_formulas.txt: T2_4 prefix-code: target T2_4, leaves 8, depth 3, monotone True, correct on all 2^4: True
+  K-15_formulas.txt: T2_5 prefix-code: target T2_5, leaves 12, depth 5, monotone True, correct on all 2^5: True
+  K-15_formulas.txt: T2_6 prefix-code: target T2_6, leaves 16, depth 5, monotone True, correct on all 2^6: True
+  K-15_formulas.txt: T2_7 prefix-code: target T2_7, leaves 20, depth 5, monotone True, correct on all 2^7: True
+  K-15_formulas.txt: T2_8 prefix-code: target T2_8, leaves 24, depth 5, monotone True, correct on all 2^8: True
+  K-15_formulas.txt: T2_2 L-optimal: target T2_2, leaves 2, depth 1, monotone True, correct on all 2^2: True
+  K-15_formulas.txt: T2_3 L-optimal: target T2_3, leaves 5, depth 3, monotone True, correct on all 2^3: True
+  K-15_formulas.txt: T2_4 L-optimal: target T2_4, leaves 8, depth 5, monotone True, correct on all 2^4: True
+  K-15_formulas.txt: T2_2 Lm-optimal: target T2_2, leaves 2, depth 1, monotone True, correct on all 2^2: True
+  K-15_formulas.txt: T2_3 Lm-optimal: target T2_3, leaves 5, depth 3, monotone True, correct on all 2^3: True
+  K-15_formulas.txt: T2_4 Lm-optimal: target T2_4, leaves 8, depth 5, monotone True, correct on all 2^4: True
+  K-15_formulas.txt: T2_5 Lm-optimal: target T2_5, leaves 12, depth 7, monotone True, correct on all 2^5: True
+  K-15_formulas.txt: T_2^2 D-optimal: target T2_2, leaves 2, depth 1, monotone True, correct on all 2^2: True
+  K-15_formulas.txt: T_2^3 D-depth3: target T2_3, leaves 6, depth 3, monotone True, correct on all 2^3: True
+  K-15_formulas.txt: T_2^4 D-depth3: target T2_4, leaves 8, depth 3, monotone True, correct on all 2^4: True
+  K-15_formulas.txt: T_2^2 Dm-optimal: target T2_2, leaves 2, depth 1, monotone True, correct on all 2^2: True
+  K-15_formulas.txt: T_2^3 Dm-depth3: target T2_3, leaves 6, depth 3, monotone True, correct on all 2^3: True
+  K-15_formulas.txt: T_2^4 Dm-depth3: target T2_4, leaves 8, depth 3, monotone True, correct on all 2^4: True
+  K-15_formulas.txt: T_2^5 Dm-depth4: target T2_5, leaves 15, depth 4, monotone True, correct on all 2^5: True
+  K-15_formulas.txt: T_2^6 Dm-depth4: target T2_6, leaves 16, depth 4, monotone True, correct on all 2^6: True
+  K-15_formulas_restricted_size.txt: T2_5 Lm=12: target T2_5, leaves 12, depth 7, monotone True, correct on all 2^5: True
+  K-15_formulas_restricted_size.txt: T2_6 Lm=16: target T2_6, leaves 16, depth 8, monotone True, correct on all 2^6: True
+  K-15_formulas_restricted_size.txt: T2_4 L|P=8: target T2_4, leaves 8, depth 5, monotone True, correct on all 2^4: True
+  K-15_formulas_restricted_size.txt: T2_5 L|P=12: target T2_5, leaves 12, depth 7, monotone True, correct on all 2^5: True
+  K-15_formulas_restricted_depth.txt: T2_5 D|P=4: target T2_5, leaves 15, depth 4, monotone True, correct on all 2^5: True
+  K-15_formulas_restricted_depth.txt: T2_6 D|P=4: target T2_6, leaves 16, depth 4, monotone True, correct on all 2^6: True
+  K-15_composed_formulas.txt: T2_3 prefix-code: target T2_3, leaves 5, depth 3, monotone True, correct on all 2^3: True
+  K-15_composed_formulas.txt: T2_3o3 composed: target T2_3o3, leaves 25, depth 6, monotone True, correct on all 2^9: True
+  K-15_composed_formulas.txt: T2_4 prefix-code: target T2_4, leaves 8, depth 3, monotone True, correct on all 2^4: True
+  K-15_composed_formulas.txt: T2_4o4 composed: target T2_4o4, leaves 64, depth 6, monotone True, correct on all 2^16: True
+  32 formulas, 0 wrong
+DONE 32.0 s
+exit 0

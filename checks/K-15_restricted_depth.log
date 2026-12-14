@@ -1,0 +1,28 @@
+DEPTH, non-monotone on P (lower bound), S_3 built, cover for depth 4:
+  D|P(T2_5): |P| = 15
+    |S_1| = 92, 0 s
+    |S_2| = 1202, 0 s
+    |S_3| = 18822, 0 s
+    cover: 95 maximal below, 10 maximal complements above
+  D|P(T2_5) = 4
+  D|P(T2_6): |P| = 21
+    |S_1| = 134, 0 s
+    |S_2| = 2934, 0 s
+    |S_3| = 199716, 1 s
+    cover: 655 maximal below, 15 maximal complements above
+  D|P(T2_6) = 4
+  D|P(T2_7): |P| = 28
+    |S_1| = 184, 1 s
+    |S_2| = 6106, 1 s
+    |S_3| = 1237308, 3 s
+    cover: 3220 maximal below, 21 maximal complements above
+  D|P(T2_7) >= 5  (complete)
+  D|P(T2_8): |P| = 36
+    |S_1| = 242, 3 s
+    |S_2| = 11358, 3 s
+    |S_3| = 5389264, 16 s
+    cover: 11025 maximal below, 28 maximal complements above
+  D|P(T2_8) >= 5  (complete)
+RESULTS {('D|P', 'T2_5'): ('=', 4), ('D|P', 'T2_6'): ('=', 4), ('D|P', 'T2_7'): ('>=', 5), ('D|P', 'T2_8'): ('>=', 5)}
+DONE. seconds: 19.9
+exit 0

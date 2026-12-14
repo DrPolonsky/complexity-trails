@@ -1,0 +1,68 @@
+P1 uniform colourings n=2..14: every pair separated with prob 2AB/(n(n-1)) >= 1/2 (= n/(2(n-1)) for even n): True
+P1 linear colourings n=2..64 in F_2^{b'}: prob 2^(b'-1)/(2^b'-1) >= 1/2, classes <= 2^(b'-1), balanced for n=2^b: True
+P2 exact law of the cost (max over paths) vs the bounds of Lemma 26.1
+   p=1/2        k=1: Pr[not good]=3.1250e-02  U1=3.1250e-02  U2=3.1250e-02  U3=3.8156e-01
+   p=1/2        k=2: Pr[not good]=1.8557e-02  U1=2.1484e-02  U2=2.1484e-02  U3=2.9118e-01
+   p=1/2        k=5: Pr[not good]=4.9694e-03  U1=7.2842e-03  U2=7.2842e-03  U3=1.2941e-01
+   p=1/2        k=9: Pr[not good]=1.1443e-03  U1=1.9679e-03  U2=1.9679e-03  U3=4.3889e-02
+   n=4 p=2/3    k=1: Pr[not good]=4.1152e-03  U1=4.1152e-03  U2=3.1250e-02  U3=3.8156e-01
+   n=4 p=2/3    k=2: Pr[not good]=6.4353e-04  U1=7.1127e-04  U2=2.1484e-02  U3=2.9118e-01
+   n=4 p=2/3    k=5: Pr[not good]=3.3764e-06  U1=4.1932e-06  U2=7.2842e-03  U3=1.2941e-01
+   n=4 p=2/3    k=9: Pr[not good]=4.0617e-09  U1=5.3338e-09  U2=1.9679e-03  U3=4.3889e-02
+   n=8 p=4/7    k=1: Pr[not good]=1.4458e-02  U1=1.4458e-02  U2=3.1250e-02  U3=3.8156e-01
+   n=8 p=4/7    k=2: Pr[not good]=5.2958e-03  U1=5.9925e-03  U2=2.1484e-02  U3=2.9118e-01
+   n=8 p=4/7    k=5: Pr[not good]=3.4661e-04  U1=4.6500e-04  U2=7.2842e-03  U3=1.2941e-01
+   n=8 p=4/7    k=9: Pr[not good]=1.2174e-05  U1=1.7984e-05  U2=1.9679e-03  U3=4.3889e-02
+   n=16 p=8/15  k=1: Pr[not good]=2.2133e-02  U1=2.2133e-02  U2=3.1250e-02  U3=3.8156e-01
+   n=16 p=8/15  k=2: Pr[not good]=1.0637e-02  U1=1.2176e-02  U2=2.1484e-02  U3=2.9118e-01
+   n=16 p=8/15  k=5: Pr[not good]=1.5436e-03  U1=2.1613e-03  U2=7.2842e-03  U3=1.2941e-01
+   n=16 p=8/15  k=9: Pr[not good]=1.5713e-04  U1=2.4915e-04  U2=1.9679e-03  U3=4.3889e-02
+   p=1/2        k=10: Pr[not good]=8.1268e-04  U1=1.4372e-03  U2=1.4372e-03  U3=3.3493e-02
+   p=1/2        k=15: Pr[not good]=1.5907e-04  U1=3.1193e-04  U2=3.1193e-04  U3=8.6685e-03
+   p=1/2        k=20: Pr[not good]=3.3769e-05  U1=7.0851e-05  U2=7.0851e-05  U3=2.2436e-03
+   p=1/2        k=30: Pr[not good]=1.7175e-06  U1=3.9238e-06  U2=3.9238e-06  U3=1.5029e-04
+   p=1/2        k=40: Pr[not good]=9.5046e-08  U1=2.2880e-07  U2=2.2880e-07  U3=1.0067e-05
+   n=4 p=2/3    k=10: Pr[not good]=7.7247e-10  U1=1.0228e-09  U2=1.4372e-03  U3=3.3493e-02
+   n=4 p=2/3    k=15: Pr[not good]=2.0477e-13  U1=2.7854e-13  U2=3.1193e-04  U3=8.6685e-03
+   n=4 p=2/3    k=20: Pr[not good]=5.7758e-17  U1=7.9748e-17  U2=7.0851e-05  U3=2.2436e-03
+   n=4 p=2/3    k=30: Pr[not good]=5.0260e-24  U1=7.0526e-24  U2=3.9238e-06  U3=1.5029e-04
+   n=4 p=2/3    k=40: Pr[not good]=4.6527e-31  U1=6.5850e-31  U2=2.2880e-07  U3=1.0067e-05
+P2 all comparisons hold: Pr[not good] <= U1 <= U2 < U3 (exact for k<=9, 80-digit Decimal for k<=40)
+P3 Monte Carlo, actual uniform colourings, fixed witness tree (pairs (0,1) everywhere: worst for nothing, any pair has the same law)
+   n=4 k=1: sampled Pr[not good]=0.0043  exact=0.0041  (|diff|/se=0.41)
+   n=4 k=2: sampled Pr[not good]=0.0006  exact=0.0006  (|diff|/se=0.52)
+   n=4 k=3: sampled Pr[not good]=0.0001  exact=0.0001  (|diff|/se=0.79)
+   n=4 k=4: sampled Pr[not good]=0.0000  exact=0.0000  (|diff|/se=0.61)
+   n=8 k=1: sampled Pr[not good]=0.0137  exact=0.0145  (|diff|/se=0.90)
+   n=8 k=2: sampled Pr[not good]=0.0049  exact=0.0053  (|diff|/se=0.87)
+   n=8 k=3: sampled Pr[not good]=0.0022  exact=0.0021  (|diff|/se=0.45)
+   n=8 k=4: sampled Pr[not good]=0.0006  exact=0.0008  (|diff|/se=1.14)
+P4 Lemma 3.5 (exact, m<=80, all alpha=a/m<=1/2): True
+P4 C1: 3125^100 < 2^1161: True ; float margin 13-log2(3125)-1.39 = 0.0003595255631878569
+P4 5H(1/5) = 3.6096404744368114  log2(3125)-8 = 3.6096404744368122
+P5 2^(k-1)Pr[Bin(5k,1/2)<=k-1] < 2^(-0.39k-1) for all k<=400: True
+   k=1: 0.03125
+   k=2: 0.0214844
+   k=10: 0.00143721
+P6 c=1: least k<=300 with 2^(k-1)Pr[Bin(ck,1/2)<=k-1] >= 1/2: 1
+P6 c=2: least k<=300 with 2^(k-1)Pr[Bin(ck,1/2)<=k-1] >= 1/2: 2
+P6 c=3: least k<=300 with 2^(k-1)Pr[Bin(ck,1/2)<=k-1] >= 1/2: 4
+P6 c=4: least k<=300 with 2^(k-1)Pr[Bin(ck,1/2)<=k-1] >= 1/2: 18
+P6 c=5: least k<=300 with 2^(k-1)Pr[Bin(ck,1/2)<=k-1] >= 1/2: None
+P6 c=6: least k<=300 with 2^(k-1)Pr[Bin(ck,1/2)<=k-1] >= 1/2: None
+P6 c* = 4.4034979, c*+1 = 5.4034979
+P7 (2,3): closed 1 (= C(n,2)^(2^k-1): True), literal 1, seed bound 2^((2^(k+1)-2)b) = 16384
+P7 (3,2): closed 27 (= C(n,2)^(2^k-1): True), literal 216, seed bound 2^((2^(k+1)-2)b) = -
+P7 (4,2): closed 216 (= C(n,2)^(2^k-1): True), literal 55296, seed bound 2^((2^(k+1)-2)b) = 4096
+P7 (4,3): closed 279936 (= C(n,2)^(2^k-1): True), literal 1006746503359607341056, seed bound 2^((2^(k+1)-2)b) = 268435456
+P7 (8,2): closed 21952 (= C(n,2)^(2^k-1): True), literal 6178938688752320512, seed bound 2^((2^(k+1)-2)b) = 262144
+P7 brute force (4,2): literal 55296, closed 216
+P8 hockey stick and C(5k,k) <= (3125/256)^k, k<=300: True ; 3125/128 = 24.4140625
+P8 (2,1): r-tuples 5 = C(5k,k) 5; tuples 40 = 2b C(5k,k)(2n)^k 40
+P8 (2,2): r-tuples 45 = C(5k,k) 45; tuples 1440 = 2b C(5k,k)(2n)^k 1440
+P8 (4,1): r-tuples 5 = C(5k,k) 5; tuples 160 = 2b C(5k,k)(2n)^k 160
+P8 (4,2): r-tuples 45 = C(5k,k) 45; tuples 11520 = 2b C(5k,k)(2n)^k 11520
+P8 (8,1): r-tuples 5 = C(5k,k) 5; tuples 480 = 2b C(5k,k)(2n)^k 480
+P8 (8,2): r-tuples 45 = C(5k,k) 45; tuples 69120 = 2b C(5k,k)(2n)^k 69120
+P9 ceil(log2 ceil(n/2)) = ceil(log2 n) - 1 for 2<=n<=200000: True
+ALL ASSERTIONS PASSED

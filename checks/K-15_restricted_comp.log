@@ -1,0 +1,33 @@
+T_2^3 o T_2^3 (9 variables):
+  Dm(T2_3o3): |P| = 54
+    |S_1| = 81, 0 s
+    |S_2| = 3165, 0 s
+    |S_3| = 2283029, 1 s
+    cover: 126 maximal below, 126 maximal complements above
+  Dm(T2_3o3) >= 5  (complete)
+  D|P(T2_3o3): |P| = 54
+    |S_1| = 308, 2 s
+    |S_2| = 45608, 2 s
+    cover: 93 maximal below, 93 maximal complements above
+  D|P(T2_3o3) >= 4  (complete)
+  Lm(T2_3o3): |P| = 54 (27 true, 27 false)
+    size 2: 72 new, 81 in all, 2 s
+    size 3: 672 new, 753 in all, 2 s
+    size 4: 6444 new, 7197 in all, 2 s
+    size 5: 48722 new, 55919 in all, 2 s
+    size 6: 348576 new, 404495 in all, 2 s
+    size 7: 2393532 new, 2798027 in all, 4 s
+    size 8: 15707667 new, 18505694 in all, 31 s
+    STOPPED at the time limit during size 9
+  Lm(T2_3o3) > 8  (complete for sizes <= 8)
+  L|P(T2_3o3): |P| = 54 (27 true, 27 false)
+    size 2: 290 new, 308 in all, 97 s
+    size 3: 5376 new, 5684 in all, 97 s
+    size 4: 99036 new, 104720 in all, 97 s
+    size 5: 1312548 new, 1417268 in all, 97 s
+    size 6: 17786388 new, 19203656 in all, 118 s
+    STOPPED at the time limit during size 7
+  L|P(T2_3o3) > 6  (complete for sizes <= 6)
+RESULTS {('Dm', 'T2_3o3'): ('>=', 5), ('D|P', 'T2_3o3'): ('>=', 4), ('Lm', 'T2_3o3'): ('>', 8), ('L|P', 'T2_3o3'): ('>', 6)}
+DONE. seconds: 191.4
+exit 0

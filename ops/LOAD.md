@@ -236,6 +236,15 @@ number here.
   keeps to at most 4 agents at once, checkpoints after each wave, and asks the owner
   to read `/usage` at each checkpoint.
 
+### Owner's word of 13 Dec 2026, 14:43 EST (said to the chair)
+
+- In full: "Yes, proceed them side by side. Yes, the week is fresh. You'll probably see
+  usage move soon."
+- The chair's reading: the package K1 and the work owed before it run side by side, as
+  the chair's note of 13 Dec on the board says. The count of the week is fresh. The
+  watch reports again: 14 percent of the five-hour window (resets 19:30), 2 percent of
+  the week. The marks are those of 8 Dec, 20:09, and the week's marks 80 and 95.
+
 ## Teams with their own chair
 
 Teams listed here are run from their own sessions. The expedition chair does not

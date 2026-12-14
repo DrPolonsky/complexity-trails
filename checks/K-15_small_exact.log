@@ -1,0 +1,135 @@
+PART II. Threshold 2.  Remembered value n*floor(log n) + 2(n - 2^floor(log n)): {2: 2, 3: 5, 4: 8, 5: 12, 6: 16, 7: 20, 8: 24}
+  Upper bounds from the prefix-code formula (monotone):
+    n=2: leaves 2, external path length 2, remembered 2
+    n=3: leaves 5, external path length 5, remembered 5
+    n=4: leaves 8, external path length 8, remembered 8
+    n=5: leaves 12, external path length 12, remembered 12
+    n=6: leaves 16, external path length 16, remembered 16
+    n=7: leaves 20, external path length 20, remembered 20
+    n=8: leaves 24, external path length 24, remembered 24
+  L exact (non-monotone), n = 2,3,4:
+    size 2: 10 new functions, 14 in all, 0 s
+    formula for T2_2 L-optimal: depth 1, leaves 2 
+  L(T_2^2) = 2  (exact, size DP)
+    size 2: 26 new functions, 32 in all, 0 s
+    size 3: 64 new functions, 96 in all, 0 s
+    size 4: 30 new functions, 126 in all, 0 s
+    size 5: 80 new functions, 206 in all, 0 s
+    formula for T2_3 L-optimal: depth 3, leaves 5 
+  L(T_2^3) = 5  (exact, size DP)
+    size 2: 50 new functions, 58 in all, 0 s
+    size 3: 256 new functions, 314 in all, 0 s
+    size 4: 940 new functions, 1254 in all, 0 s
+    size 5: 2048 new functions, 3302 in all, 0 s
+    size 6: 5248 new functions, 8550 in all, 0 s
+    size 7: 8672 new functions, 17222 in all, 0 s
+    size 8: 11768 new functions, 28990 in all, 0 s
+    formula for T2_4 L-optimal: depth 5, leaves 8 
+  L(T_2^4) = 8  (exact, size DP)
+  Lm exact (monotone), n = 2,...,5:
+    size 2: 2 new functions, 4 in all, 0 s
+    formula for T2_2 Lm-optimal: depth 1, leaves 2 
+  Lm(T_2^2) = 2  (exact, size DP)
+    size 2: 6 new functions, 9 in all, 0 s
+    size 3: 8 new functions, 17 in all, 0 s
+    size 4: 0 new functions, 17 in all, 0 s
+    size 5: 1 new functions, 18 in all, 0 s
+    formula for T2_3 Lm-optimal: depth 3, leaves 5 
+  Lm(T_2^3) = 5  (exact, size DP)
+    size 2: 12 new functions, 16 in all, 0 s
+    size 3: 32 new functions, 48 in all, 0 s
+    size 4: 52 new functions, 100 in all, 0 s
+    size 5: 16 new functions, 116 in all, 0 s
+    size 6: 44 new functions, 160 in all, 0 s
+    size 7: 4 new functions, 164 in all, 0 s
+    size 8: 2 new functions, 166 in all, 0 s
+    formula for T2_4 Lm-optimal: depth 5, leaves 8 
+  Lm(T_2^4) = 8  (exact, size DP)
+    size 2: 20 new functions, 25 in all, 0 s
+    size 3: 80 new functions, 105 in all, 0 s
+    size 4: 260 new functions, 365 in all, 0 s
+    size 5: 542 new functions, 907 in all, 0 s
+    size 6: 820 new functions, 1727 in all, 0 s
+    size 7: 1800 new functions, 3527 in all, 0 s
+    size 8: 1724 new functions, 5251 in all, 0 s
+    size 9: 1615 new functions, 6866 in all, 0 s
+    size 10: 530 new functions, 7396 in all, 0 s
+    size 11: 100 new functions, 7496 in all, 0 s
+    size 12: 82 new functions, 7578 in all, 0 s
+    formula for T2_5 Lm-optimal: depth 7, leaves 12 
+  Lm(T_2^5) = 12  (exact, size DP)
+  D exact (non-monotone):
+    |S_1| = 14, 0 s
+    formula for T_2^2 D-optimal: depth 1, leaves 2 
+  D(T_2^2) = 1  (exact)
+    |S_1| = 32, 0 s
+    |S_2| = 126, 0 s
+      OR-cover: 11 distinct projections, 3 maximal
+    formula for T_2^3 D-depth3: depth 3, leaves 6 
+  D(T_2^3) = 3  (exact: not in S_2, found in S_3)
+    |S_1| = 58, 0 s
+    |S_2| = 742, 0 s
+      OR-cover: 88 distinct projections, 3 maximal
+    formula for T_2^4 D-depth3: depth 3, leaves 8 
+  D(T_2^4) = 3  (exact: not in S_2, found in S_3)
+    |S_1| = 92, 0 s
+    |S_2| = 2592, 0 s
+      OR-cover: 346 distinct projections, 15 maximal
+      AND-cover: 6 distinct projections, 5 maximal
+  D(T_2^5) >= 4  (complete: not in S_3)
+    |S_1| = 134, 0 s
+    |S_2| = 6724, 0 s
+      OR-cover: 951 distinct projections, 45 maximal
+      AND-cover: 1 distinct projections, 1 maximal
+  D(T_2^6) >= 4  (complete: not in S_3)
+    |S_1| = 184, 0 s
+    |S_2| = 14506, 0 s
+      OR-cover: 2122 distinct projections, 105 maximal
+      AND-cover: 1 distinct projections, 1 maximal
+  D(T_2^7) >= 4  (complete: not in S_3)
+    |S_1| = 242, 0 s
+    |S_2| = 27626, 0 s
+      OR-cover: 4131 distinct projections, 210 maximal
+      AND-cover: 1 distinct projections, 1 maximal
+  D(T_2^8) >= 4  (complete: not in S_3)
+  Dm exact (monotone):
+    |S_1| = 4, 0 s
+    formula for T_2^2 Dm-optimal: depth 1, leaves 2 
+  Dm(T_2^2) = 1  (exact)
+    |S_1| = 9, 0 s
+    |S_2| = 17, 0 s
+      OR-cover: 7 distinct projections, 3 maximal
+    formula for T_2^3 Dm-depth3: depth 3, leaves 6 
+  Dm(T_2^3) = 3  (exact: not in S_2, found in S_3)
+    |S_1| = 16, 0 s
+    |S_2| = 68, 0 s
+      OR-cover: 25 distinct projections, 3 maximal
+    formula for T_2^4 Dm-depth3: depth 3, leaves 8 
+  Dm(T_2^4) = 3  (exact: not in S_2, found in S_3)
+    |S_1| = 25, 0 s
+    |S_2| = 205, 0 s
+    |S_3| = 3337, 0 s
+      OR-cover: 791 distinct projections, 95 maximal
+    formula for T_2^5 Dm-depth4: depth 4, leaves 15 
+  Dm(T_2^5) = 4  (exact: not in S_3, found in S_4)
+    |S_1| = 36, 0 s
+    |S_2| = 496, 0 s
+    |S_3| = 38210, 1 s
+      OR-cover: 6256 distinct projections, 655 maximal
+    formula for T_2^6 Dm-depth4: depth 4, leaves 16 
+  Dm(T_2^6) = 4  (exact: not in S_3, found in S_4)
+    |S_1| = 49, 1 s
+    |S_2| = 1029, 1 s
+    |S_3| = 242174, 1 s
+      OR-cover: 32152 distinct projections, 3220 maximal
+      AND-cover: 29 distinct projections, 21 maximal
+  Dm(T_2^7) >= 5  (complete: not in S_4)
+    |S_1| = 64, 1 s
+    |S_2| = 1912, 1 s
+    |S_3| = 1066476, 2 s
+      OR-cover: 123348 distinct projections, 11025 maximal
+      AND-cover: 37 distinct projections, 28 maximal
+  Dm(T_2^8) >= 5  (complete: not in S_4)
+RESULTS {('L', 2): 2, ('L', 3): 5, ('L', 4): 8, ('Lm', 2): 2, ('Lm', 3): 5, ('Lm', 4): 8, ('Lm', 5): 12, ('D', 'T_2^2'): ('exact', 1), ('D', 'T_2^3'): ('at most', 3, 'and at least', 3), ('D', 'T_2^4'): ('at most', 3, 'and at least', 3), ('D', 'T_2^5'): ('at least', 4), ('D', 'T_2^6'): ('at least', 4), ('D', 'T_2^7'): ('at least', 4), ('D', 'T_2^8'): ('at least', 4), ('Dm', 'T_2^2'): ('exact', 1), ('Dm', 'T_2^3'): ('at most', 3, 'and at least', 3), ('Dm', 'T_2^4'): ('at most', 3, 'and at least', 3), ('Dm', 'T_2^5'): ('at most', 4, 'and at least', 4), ('Dm', 'T_2^6'): ('at most', 4, 'and at least', 4), ('Dm', 'T_2^7'): ('at least', 5), ('Dm', 'T_2^8'): ('at least', 5)}
+DONE. seconds: 5.5
+exit 0
