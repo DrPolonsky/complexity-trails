@@ -28,11 +28,12 @@ for a change found by searching the note for a defect of the same kind. The hand
 `ledger/2026-12-13-R-01-chair-2.md`, marks its changes "(r4: ...)"; the hand-in
 `ledger/2026-12-13-R-01-builder-4.md` lists every changed line.
 
-**Status claimed.** Every cell either quotes a statement recorded in an audited file of
-the repository, with the file, its place and its status, or is marked **derived** (an
-argument of this note, not audited), or is marked **to be sourced** with what would have
-to be read, or reads **not recorded** in the sense of 0.1 (r5: ruling 3, item 3), or
-quotes a file's own "not determined" (B-032, B-037). Nothing
+**Status claimed.** The rule for cells (ruling 1, item 2; r5: written as the rule, not as
+a claim about every cell, ruling 2 item 6): a cell quotes a statement recorded in an
+audited file of the repository, with the file, its place and its status; or it is marked
+**derived** (an argument of this note, not audited); or it is marked **to be sourced**
+with what would have to be read; or it reads **not recorded** in the sense of 0.1 (r5:
+ruling 3, item 3); or it quotes a file's own "not determined" (B-032, B-037). Nothing
 is written from memory as known. The four lemmas of Section 2 are mine: **derived**. No
 source was opened in any run. No list of the note claims
 completeness (r3: ruling item 4). I write "the files" for the
