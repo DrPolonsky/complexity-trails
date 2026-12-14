@@ -1,8 +1,10 @@
 # K-30. Tiny squares
 
-Builder run 341, 14 Dec 2026. Issue K-30 of `e2/BOARD.md` ("Computation. Tiny squares").
-Seed checked: N57 of `e2/STATE.md` (a claim of the analysis session; checked here, not
-used). Nothing here is audited.
+Builder run 341, 14 Dec 2026; revised in builder run 357 after the first audit (run 354,
+`ledger/2026-12-14-K-30-auditor-1.md`, defects D1 to D10; each corrected passage says so).
+Issue K-30 of `e2/BOARD.md` ("Computation. Tiny squares"). Seed checked: N57 of
+`e2/STATE.md` (a claim of the analysis session; checked here, not used). Nothing here is
+audited. Parts (ii) and (iii) are not decided.
 
 ## 0. Definitions
 
@@ -16,6 +18,9 @@ used). Nothing here is audited.
   $(h\diamond h)(x)=h(y_0,y_1,y_2)$ with $y_i=h(x_{3i},x_{3i+1},x_{3i+2})$. In bit
   order: variable $p$ of $h$ is bit $p$ of the input number. This is the convention of all
   programs below.
+- **Names of variables.** In sections 3 and 4, and in the programs, $x_{ij}$ means
+  $x_{3i+j}$: variable $j\in\{0,1,2\}$ of block $i\in\{0,1,2\}$ (the programs print it as
+  `xij`).
 - $F=\mathrm{MAJ}_3\diamond\mathrm{MAJ}_3$, $\mathrm{MAJ}_3(a,b,c)=1$ iff $a+b+c\ge2$.
 - **Dual.** $f^d(x)=\neg f(\neg x)$. The dual of a formula (swap $\wedge$ and $\vee$, keep
   the literals) computes the dual function and has the same depth and leaves. $F$ is
@@ -52,11 +57,18 @@ $P_1$, $\beta$ = the accepted points of $P_0$ (the errors). AND and OR act bit b
   definition and asserts that there are exactly 27 of each. The lists of A are distinct
   by construction, so the two lists are the same sets; they are in different orders. The
   counts of records do not depend on the order of the bits.
-- A also checks that the record of the composed formula
-  $(y_0\wedge y_1)\vee(y_2\wedge(y_0\vee y_1))$, each $y_i$ the depth-3 majority of block
-  $i$, is the target. It does not build the formula on 512 inputs (item 7 of section 4 of
-  `WP-K1-ADD2.md`). That formula is verified on all 512 inputs in the audited note
-  `notes/k/K-15b-tiny-bases.md`, section 6 (`maj3_composed`, depth 6).
+- A also checks that the outer formula $(y_0\wedge y_1)\vee(y_2\wedge(y_0\vee y_1))$,
+  applied to the records of the functions $y_i=\mathrm{MAJ}_3(\text{block }i)$, gives the
+  target record. It checks no inner formula and builds no formula on 512 inputs (item 7
+  of section 4 of `WP-K1-ADD2.md`). The formula with this outer part and the 5-leaf inner
+  majorities $(a\wedge b)\vee(c\wedge(a\vee b))$ is verified on all 512 inputs only in this
+  run (section 4; `checks/K-30b_classes3.log`; rechecked in `checks/audit_K-30_classes.log`).
+  The formula of the audited K-15b is another one: `maj3_composed`
+  (`checks/K-15b_formulas_composed.txt`, line 6), outer and inner majority both as
+  $(a\vee b)\wedge(a\vee c)\wedge(b\vee c)$; what K-15b checks of it is
+  `checks/K-15b_verify_composed.log`, line 6: "maj3_composed sq_maj3 N=9 depth=6
+  leaves=36 monotone=True CORRECT on all 512 inputs". (Corrected in the second run; the
+  first version credited K-15b with the 25-leaf formula.)
 
 ### 1.2 Is the argument of N57, claims 1 to 4, complete for monotone formulas?
 
@@ -81,7 +93,8 @@ Yes, as far as I can check by reading. Step by step:
 
 The step that uses monotonicity is only the base: $S_0$ holds the 9 positive literals.
 With negated literals the same records give nothing: on these 54 points the De Morgan
-depth is 4 (`checks/K-15b_maj3_dm54.log`, audited in K-15b).
+depth is 4 (`checks/K-15b_maj3_dm54.log`, audited in K-15b; its line 7 reads "RESULT exact
+depth over P = 4", with a formula of depth 4 in line 8).
 
 ### 1.3 Reruns
 
@@ -111,11 +124,17 @@ Comparison, count by count, with the logs of the analysis session and with N57:
 | pairs reaching 13 / 12 | 0 / 369 | 0 / 369 | 0 / 369 | 0 / 369 | 0 / 369 |
 | verdict | no depth 5 | no depth 5 | no depth 5 | no depth 5 | no depth 5 |
 
-Every count agrees. One reading differs from N57, claim 3: "369 pairs" is the number of
-ordered pairs $(p,q)$ with $p$ in the list of at most 13 errors, $q$ in the list of all
-candidates, disjoint errors and $|\alpha_p\cap\alpha_q|\ge12$. A pair in which both
-parts have at most 13 errors is counted twice. It is not a number of functions or of
-distinct sets $\alpha_p\cap\alpha_q$.
+Every count agrees. "369 pairs" in N57, claim 3, is what both programs print: the number
+of ordered pairs $(p,q)$ with $p$ in the list of at most 13 errors, $q$ in the list of all
+candidates, disjoint errors and $|\alpha_p\cap\alpha_q|\ge12$. The first version of this
+note said that such a pair is counted twice when both parts have at most 13 errors, and
+did not check whether that happens. It does not: the audit's own program counts, at
+$T=12$, "ordered pairs reaching T: 369 (p = q: 0; both sides <= 13 errors, p != q: 0, so
+unordered pairs: 369); distinct sets alpha_p & alpha_q: 45" (`checks/audit_K-30_mono.log`,
+line for $T=12$; taken from that log, not recomputed in this run). So 369 is also the
+number of unordered pairs of records, and N57's "369 pairs" is accurate as a count of
+pairs of records. It is not a number of functions; the distinct sets
+$\alpha_p\cap\alpha_q$ number 45.
 
 ### 1.4 Independence
 
@@ -133,9 +152,15 @@ distinct sets $\alpha_p\cap\alpha_q$.
 - A fourth check of claim 3 by a third method (SAT) is control C1/C2 of section 3: no
   monotone formula of depth at most 4 that is 0 on the 27 maximal zeros accepts 13 of the
   27 minimal ones (unsat), and one accepts 12 (sat, formula verified below $F$ on all 512
-  inputs). Log `checks/K-30b_half_cover.log`.
+  inputs). Log `checks/K-30b_half_cover.log`. Not verified: the "unsat" answer of C2 is not
+  certified by a proof checker; this check of the value 12 rests on the solver.
 
 ## 2. Part (iv): kernels on 3 bits
+
+*Scope (a choice of this note).* "Kernel on 3 bits" is taken to mean a function on 3
+bits that depends on all 3 variables: 218 functions. Functions of fewer variables are left
+out. Classes are those of the group $G$ below (order 12); the NPN classes are a coarser
+grouping, used only to arrange the table.
 
 Program `checks/K-30b_classes3.py` (standard library), log `checks/K-30b_classes3.log`
 (1.3 s, peak 0.01 GB). Its header states the method; in short:
@@ -146,8 +171,9 @@ Program `checks/K-30b_classes3.py` (standard library), log `checks/K-30b_classes
   pair is formed; nothing is pruned. So both are exact (computed, exact). Controls in the
   log: $D(\mathrm{MAJ}_3)=3$, $L(\mathrm{MAJ}_3)=5$, $D(\oplus_3)=4$, $L(\oplus_3)=10$.
 - 218 functions on 3 bits depend on all 3 variables.
-- **The symmetry group for the square.** $G$ of order 12, generated by the permutations
-  of the 3 variables and the duality $h\mapsto h^d$. It keeps $D$ and $L$ of the square:
+- **The symmetry group for the square (derived; argued by hand).** $G$ of order 12,
+  generated by the permutations of the 3 variables and the duality $h\mapsto h^d$. It
+  keeps $D$ and $L$ of the square:
   $(h\circ\sigma)\diamond(h\circ\sigma)$ is $h\diamond h$ with its 9 variables permuted,
   and $h^d\diamond h^d=(h\diamond h)^d$. Negation of single inputs or of the output alone
   is not used: $\neg h\diamond\neg h=h^d\diamond h$, and negating input $i$ of the outer
@@ -199,7 +225,9 @@ one line per class. "example" names a member only where I checked it by hand. Cl
 the class of $\mathrm{ite}$: it is the only class with $D=2$, $L=4$ (log: the 24 functions
 of its three $G$-classes), and $\mathrm{ite}$ depends on all 3 variables with $D=2$, $L=4$.
 For the $\mathrm{MAJ}_3$ row the lower bound 5 on the depth agrees with the audited
-complete search of K-15b on all 512 inputs. For $\oplus_3$:
+complete search of K-15b on all 512 inputs: `checks/K-15b_small.log`, run
+`sq_maj3_depth4` (lines 141 to 149), "points all: |P1|=256 |P0|=256; mode De Morgan", ending
+"RESULT depth over P > 4". For $\oplus_3$:
 $\oplus_3\diamond\oplus_3=\oplus_9$, $L\ge81$ is Khrapchenko on all inputs, and the depth
 is the open cell "7 or 8" of K-15b, section 5.
 
@@ -209,9 +237,10 @@ $2D(h)=4$ by substitution; lower $\lceil\log_29\rceil=4$ since all 9 variables o
 both derived). The 10 $G$-classes of NPN classes 0 and 2 have $L(h\diamond h)=9$, exact
 by bounds (upper $L(h)^2=9$, lower 9 variables). Every other cell is a pair of bounds:
 the Khrapchenko values are computed, the restriction and substitution bounds are
-derived. No complete search on a square was run in this run. Every kernel with $D(h)=3$ has $D(h\diamond h)\in\{5,6\}$
-(the restriction bound gives $L\ge17$, so $D\ge5$); whether any of them reaches 5 is the
-same open question as part (ii).
+derived. No complete search on a square was run in this run. Every kernel with $D(h)=3$
+has $D(h\diamond h)\in\{5,6\}$: the upper 6 by substitution, the lower 5 by the
+restriction bound ($L\ge17$, so $D\ge5$); both derived, not computed. Whether any of them
+reaches 5 is not decided; for $\mathrm{MAJ}_3$ it is the open question of part (ii).
 
 ## 3. Part (ii): is there a De Morgan formula of depth 5 for $F$?
 
@@ -249,10 +278,40 @@ the given `run_batch` runs two instances side by side by default).
   For a column (more generally any choice of one variable $x_{ij_i}$ per block), set the
   other two variables of each block to 0 and 1: $F$ becomes $\mathrm{MAJ}_3$ of the three
   chosen variables. These are properties of every formula for $F$, so they cut no solution.
-- *Refinement.* Solve on a subset of inputs; if the formula is wrong somewhere, add up to
-  24 inputs where it is wrong and solve again. "unsat" on a subset implies "unsat" on all
-  inputs (fewer constraints), also with the options, since each option keeps a solution
-  on all inputs and the restriction of that solution is a solution on the subset.
+- *Refinement.* Solve on a list `XS` of inputs (a subset, in the order of the list); if
+  the formula is wrong somewhere, add up to 24 inputs where it is wrong and solve again.
+  *Soundness of "unsat" on a list (derived; corrected in the second run).* The first
+  version of this note restricted a solution on all 512 inputs to the subset. That step is
+  false for lex: lex order on all coordinates does not give lex order on a subset of them
+  (on $(0,1)<(1,0)$ the second coordinate alone reverses the order). The argument that
+  holds goes from a formula to the instance on the list directly:
+  1. Suppose some formula of depth at most $d$ computes $F$. Pad it to the complete tree
+     of depth $d$ (a literal above the bottom becomes $\ell\wedge\ell$).
+  2. root_or: if the root is AND, take the dual formula (swap every gate, keep the
+     literals). It computes $F^d=F$, has the same depth, the same padding and the same
+     leaf counts.
+  3. blocks: apply the permutation of $S_3\wr S_3$ that sorts the leaf counts inside each
+     block and the block totals. The permuted formula computes $F$ (the group fixes $F$).
+  4. minima and each_var hold for every formula of $F$ (the restrictions above).
+  5. lex on the list: for every gate, bottom-up, swap its two children if the value
+     vector of the left child on `XS`, in the order of `XS`, is lexicographically greater
+     than that of the right. A swap keeps the function of every node, the gate types
+     (the root stays OR), the padding and the leaf counts. The vector of a node depends
+     only on the function it computes, so a swap at a gate does not change the vectors of
+     its children; one bottom-up pass leaves every gate ordered. The clauses of lines 132
+     to 145 require exactly this: at the first coordinate where the two vectors differ,
+     the left is 0 and the right is 1.
+  6. Take the gate types, the leaf literals and the true values of every node on `XS`;
+     give each auxiliary variable its intended value (the lex variable of a coordinate:
+     "equal on all coordinates so far"; the counters: the true counts). This satisfies
+     every clause on `XS`: gate clauses and root constraints because the values are true
+     values of a formula for $F$; the option clauses by steps 2 to 5.
+
+  So "unsat" on any list `XS`, with these options, implies that no formula of depth at
+  most $d$ computes $F$. *What rests on this:* nothing in this note. No refinement run
+  returned "unsat": the depth-6 control and the depth-5 attempt timed out (3.2). The
+  half-cover runs (3.3) use no refinement; their "unsat" (C2) rests on steps 3 and 5 for
+  the list $Z\cup Q$, the same argument for a constraint set fixed by $S_3\wr S_3$.
 - *Solver.* CaDiCaL 1.9.5 through python-sat 1.9.dev27. An "unsat" answer is not
   certified by a proof checker.
 
@@ -261,20 +320,42 @@ the given `run_batch` runs two instances side by side by default).
 All under the memory watch, one at a time, one worker. Logs: `checks/K-30b_run_sat_sanity.log`,
 `checks/K-30b_run_sat_d5.log`, `checks/K-30b_half_cover.log`.
 
-- *Tests of the encoder* (limit 150 s each). The eight small tests of the program (AND3,
-  MAJ3, XOR3, $T_2^4$ at their depth and one below): all as expected (0.5 s each; each
-  formula found is re-verified on all inputs). A weakness of these tests: three of the four
-  "expect unsat" cases are decided by the leaf minima alone, not by the gate clauses
-  ($\mathrm{MAJ}_3$ at depth 2: 4 leaves against a minimum of 5; $\oplus_3$ at depth 3: 8
-  against 9; $T_2^4$ at depth 2: 4 against 8). Only "AND3 depth 1" tests an unsat answer
-  of the gate clauses. Control C2 of 3.3 is a second such test, of the same encoder at
-  size 9 variables (unsat, as part (i) predicts). The control "$F$ at depth 6, refinement from
-  the 54 min/max points, all options", where a formula exists: **timeout at 150 s**. So
-  the solver did not find a known solution of depth 6 within 150 s. Peak 0.41 GB.
+- *Tests of the encoder* (limit 150 s each). The eight small tests of the given stage
+  "sanity" (AND3, MAJ3, XOR3, $T_2^4$ at their depth and one below): all as expected
+  (0.5 s each; each formula found is re-verified on all inputs). The wrapper did not run
+  the other two tests of that stage, $F$ at depth 6 on all 512 inputs, De Morgan and
+  monotone (lines 370 and 371 of the given program); in their place it ran one job of the
+  stage "m5", "d6 general, refinement from 54 points" (below).
+- *What the four "expect unsat" tests test (corrected in the second run).* All four are
+  decided by counting leaves; none tests an "unsat" answer of the gate clauses. The first
+  version of this note said "three of four" and exempted "AND3 depth 1"; that was wrong.
+  The reason in the program's text: `encode` has the default `each_var=True` (line 103),
+  and no option dict of the stage sets it, so every test gets "every variable occurs at
+  least once" (lines 146, 161 to 163). "AND3 depth 1" has 2 leaves, each with exactly one
+  literal, and 3 variables: unsat by that alone. The other three: $\mathrm{MAJ}_3$ at
+  depth 2 has 4 leaves against a minimum of 5; $\oplus_3$ at depth 3, 8 against 9;
+  $T_2^4$ at depth 2, 4 against 8. Checked in `checks/K-30b_sat_tests2.py`, log
+  `checks/K-30b_sat_tests2.log` (32 small CNFs, 1 s, peak 0.01 GB): for each of the four,
+  the clauses that mention no node value are already unsat. With `each_var=False` and
+  `minima=None` (root_or, lex, blocks as given) the same four instances are still unsat,
+  and their clauses without node values are sat: there the gate clauses decide. The four
+  "expect sat" tests stay sat in every variant. The audit found the same
+  (`checks/audit_K-30_sat_tests.log`).
+- *What follows for the validation of the program.* The given tests check the sat side
+  (each formula found is re-verified on all inputs by a separate evaluator) and the
+  counting clauses. They do not check that an "unsat" answer comes from correct gate
+  clauses. Evidence for that side is only: the four variants without counting of
+  `K-30b_sat_tests2.log` (3 or 4 variables), and control C2 of 3.3 (9 variables, monotone,
+  unsat as part (i) predicts; not certified by a proof checker). No result of the note
+  rests on an "unsat" answer of the given program: every run of it on $F$ timed out.
+- *Control.* "d6 general, all options, refinement from the 54 min/max points", where a
+  formula exists: **timeout at 150 s**. So the solver did not find a known solution of
+  depth 6 within 150 s. Peak 0.41 GB.
 - *Depth 5* ("d5 general, all options, refinement from 54 points", limit 600 s):
-  **timeout at 600 s** (peak 0.38 GB). The given program reports no round count on a
-  timeout, so the stopping point is: the refinement loop was inside a solver call at
-  600 s; the number of rounds done and inputs added is not known. Nothing is decided.
+  **timeout at 600 s** (peak 0.38 GB). The log holds only "timeout 600.3s": the given
+  program reports nothing of the worker on a timeout. So the stopping point is not known
+  beyond the time: whether the worker was encoding, solving or checking a candidate on
+  512 inputs, and how many rounds and added inputs it had done. Nothing is decided.
 
 ### 3.3 A method of my own: the half cover (tried; not decisive)
 
@@ -303,7 +384,7 @@ Controls (limit 150 s each; peak in the log):
 - C1: monotone literals, $Z$ = the 27 maximal zeros, $Q$ = the 27 minimal ones, $t=12$:
   **sat** in 15.6 s; the formula found is below $F$ on all 512 inputs and accepts 12.
 - C2: the same with $t=13$: **unsat** in 88.8 s. With C1 this is a third method for the
-  value 12 of N57, claim 3.
+  value 12 of N57, claim 3. Not verified: the "unsat" is not certified by a proof checker.
 - C3: De Morgan, $Z$ = all zeros, $Q=Q_{81}$, $t=27$, where a solution is known: **timeout
   at 150 s**.
 
@@ -352,22 +433,31 @@ of reach). I did not try a records method in this run.
 ## 5. What differs from seed N57
 
 - Claims 1 to 4: every count is reproduced by both programs (1.3). The argument is
-  complete for monotone formulas (1.2). Not a difference, a reading: "369 pairs" in claim 3
-  counts ordered pairs of records under the enumeration rule of the programs (1.3), not
+  complete for monotone formulas (1.2). "369 pairs" in claim 3 is accurate as a count of
+  pairs of records, ordered or unordered (1.3, from the audit's log); it is not a count of
   functions.
 - Claim 4 calls the formula of depth 6 "the formula of sheet K-15". The formula verified
   on 512 inputs in the audited K-15b has 36 leaves; the 25-leaf formula of claim 5 is the
   substitution of section 4, verified here on all 512 inputs.
 - Claim 6: "between 16 and 25" for $L(F)$. The seed gives no proof of 16. The lower
   bound here is 17 (section 4, derived); 16 is not wrong, only weaker.
-- Claim 6: the SAT search at depth 5 and 6 times out. Confirmed with one worker: depth 6
-  with refinement, 150 s, timeout; depth 5 with refinement, one worker, 600 s, timeout.
+- Claim 6: the SAT search at depth 5 and 6 timed out at 210 s. Not a confirmation of
+  that claim as stated: the instances of the session are not named in the seed, and this
+  run used other limits and, at depth 6, another instance (refinement from the 54 points,
+  150 s, timeout; the given program's two tests of $F$ at depth 6 on all 512 inputs were
+  not run). At depth 5: refinement from the 54 points, one worker, 600 s, timeout. Both
+  agree with the seed only in kind: neither decides anything.
 
 ## 6. Not verified
 
 - The SAT solver's answers "unsat" (C2) are not certified by a proof checker.
+- The argument that $G$ keeps $D$ and $L$ of the square (section 2) is by hand
+  (derived). The class counts do not rest on it; the grouping of the table of squares by
+  $G$-classes does.
 - The claim that the four $G$-classes of the $\mathrm{MAJ}_3$ family have squares of the
-  same depth (section 2) is argued by hand only.
+  same depth (section 2) is argued by hand only. (The audit checked by computation that
+  the square of 23 is $F$ and the squares of 43 and 142 are $F$ with some inputs negated,
+  `checks/audit_K-30_classes.log`.)
 - "Proposition 36.4", cited by the SAT program, was not found in the repository; the
   constraint it names is proved in 3.1 instead.
 - I did not check the K-15b programs again; their results are used as audited.
