@@ -387,7 +387,8 @@ every factorization:
    \ge D(h)$. The condition $B\le D(h)-0\cdot\delta$ then says only $B=D(h)$ and
    bounds no composition: for $h=\wedge_2$, $R=\{0,1\}$, $\nu=h$, $\rho=\mathrm{id}$,
    $\delta=1$ it holds ($B=1=D(h)$), while $D(\nu_1\diamond\rho)=D(h)=1>
-   D(\nu_1)+D(\rho)-\delta=0$ (first audit, D1; `checks/K-28_constants.py`, part 5).
+   D(\nu_1)+D(\rho)-\delta=0$ (first audit, D1; log `checks/K-28_constants.log`, part 5,
+   the line "D(and2) = 1, B = 1").
 
 *Proof.* (1): $D(\rho)+D(\nu)\ge D(h)$ (Proposition 3.3 (iii)) and Proposition 3.3.
 (2): the first inequality is (1) rearranged. For the second,
@@ -495,7 +496,9 @@ the revealed values as constants, and the equations with $u\in W$ are dropped.
 *Difference from the seed.* The seed states $m\ge6$; the claim is true as stated, and
 the proof works for every $m\ge3$. The bound $(3/4)^T+2^{-T}$ is below 1 from $m=4$ on
 ($13/16$ at $m=4$); the seed's form $2(3/4)^T$ is below 1 from $m=5$ on ($9/8$ at $m=4$,
-$27/32$ at $m=5$); both exact, `checks/K-28_constants.py`, part 2 (first audit, m1, m2). The seed's sentence "Each $u$ has one equation, and a
+$81/128$ at $m=5$); both exact, log `checks/K-28_constants.log`, part 2, the lines "m=4:"
+and "m=5:" (first audit, m1, m2; the value at $m=5$ was written $27/32$ before the second
+audit, N2). The seed's sentence "Each $u$ has one equation, and a
 cycle loses one" is Lemma 4.3, (b); that a component with a cycle has at least two
 equations, which the seed does not say, is what gives the factor $1/2$. Otherwise
 confirmed.
@@ -525,7 +528,10 @@ $\frac18\log\frac43=0.0518796\ldots\ge0.05187$ (rounded down; exactly:
 $2^{158504}\ge3^{100000}$). So $\log\Pr\le1-(0.05187-0.02735)\,2^m=1-0.02452\cdot2^m\le
 1-0.0245\cdot2^m$. (Repaired after the first audit, D3: the first version wrote
 $\frac18\log\frac43\ge0.05188$, which is false. Each constant is checked in exact
-arithmetic in `checks/K-28_constants.py`, part 1.) $\square$
+arithmetic in `checks/K-28_constants.py`, part 1; the values are those of its log
+`checks/K-28_constants.log`, part 1, the lines "(1/8) log2(4/3) enclosed in",
+"(1/8) log2(4/3) >= 0.05187", "first version", "3/(128*2) + 1/64 = 7/256" and
+"0.05187 - 0.02735 = 0.02452".) $\square$
 
 So claim 3 is confirmed, with the rate. (If the bound on $d$ is negative, the set of
 $\sigma$ is empty and the statement is empty.)
@@ -562,7 +568,8 @@ with $s'\le m-2$ bits in place of $m$, at most $\sum_{s'\le m-2}2^{s'2^d(3+2\log
 m\ge2$, $m2^d(3+2\log m)\le2^m(\frac3{128}+\frac1{32})=\frac7{128}2^m=0.0546875\cdot2^m
 <0.0547\cdot2^m$ (rounded up), and $2^{-2^{m-3}}+2^{-2^{m-1}}\le2\cdot2^{-0.125\cdot2^m}$.
 So the fraction is at most $(m-1)\,2^{1-(0.125-0.0547)2^m}=(m-1)\,2^{1-0.0703\cdot2^m}\le
-(m-1)\,2^{1-0.07\cdot2^m}$ (exact, `checks/K-28_constants.py`, part 1). $\square$
+(m-1)\,2^{1-0.07\cdot2^m}$ (exact; log `checks/K-28_constants.log`, part 1, the lines
+"Prop 4.7: 3/128 + 1/32 = 7/128" and "Prop 4.7: 0.125 - 0.0547 = 0.0703"). $\square$
 
 **Proposition 4.7′ (the range $s=m-1$; added after the first audit, m3).** Let
 $m\ge3$ and $\Sigma\colon\{0,1\}^{m\times m}\to\{0,1\}^{m-1}$ fixed. Then
@@ -579,8 +586,11 @@ $2^{-2^{m-3}}=2^{-0.125\cdot2^m}$. For the second sentence: at most
 $\sum_{s'\le m-1}2^{s'2^d(3+2\log m)}\le m\,2^{m2^d(3+2\log m)}$ maps $\Sigma$, the
 bound of Proposition 4.7 for $s'\le m-2$ and the first sentence for $s'=m-1$; the rest
 as there. $\square$ The first audit checked the count of equations at $s=m-1$ by its own
-code (its part 3: least rank 4, 9, 18 at $m=4,5,6$, against $2^{m-2}=4,8,16$);
-`checks/K-28_small_cases.py`, part D, now checks it too.
+code (log `checks/audit_K-28_constants.log`, part 3, the lines "m=4, s=3:", "m=5, s=4:"
+and "m=6, s=5:": least rank 4, 9, 18 at $m=4,5,6$, against $2^{m-2}=4,8,16$);
+`checks/K-28_small_cases.py`, part D, now checks it too (log
+`checks/K-28_small_cases.log`, the lines "Sigma=random0" to "Sigma=random2" under
+"Prop 4.7': m=4", "Prop 4.7': m=5" and "Prop 4.7': m=6").
 
 What is missing for claim 5 proper ($s\ge m$, where $\kappa$ can be injective and the
 sets $X(r,r';\cdot)$ may give no equation; the first version said $s\ge m-1$, which is
@@ -794,7 +804,8 @@ leaf $X_{21}$, while $L(\wedge_2)=2$. Against the fraction sentence: column 1 ha
 leaves, so $\sum_io_{i1}\le2C\,L(f)$ holds for $C\ge1/2$, and the kept fraction $1/2$ is
 below $1/(2C)$ for $C<1$. At $C=1$: $f=\wedge_m$ with $m\ge3$, $g=\vee_2$, the composed
 formula; column 1 has $m=L(\wedge_m)$ leaves, a context with every row but one dead keeps
-1 leaf, and $1/m<1/2$ (`checks/K-28_small_cases.py`, part F′, at $m=3$). With the
+1 leaf, and $1/m<1/2$ (log `checks/K-28_small_cases.log`, part F′, the line
+"m12: and3 <> or2", at $m=3$). With the
 hypothesis "every row live" claim 3 is confirmed.
 
 ## 7. Small cases (computed; script and log in `checks/`)
@@ -803,28 +814,35 @@ Script `checks/K-28_small_cases.py` (pure Python; it compiles and runs
 `checks/K-28_closure4.c` with `cc` for the depth tables), log
 `checks/K-28_small_cases.log`, extended in run 364 (parts D and F′). The rounded
 constants of the note are checked in exact arithmetic by `checks/K-28_constants.py`,
-log `checks/K-28_constants.log` (run 364, after the first audit, D3). Run through the memory watch: peak 0.05 GB, 7 s. The
-sizes of the searches were fixed before the run and are printed in the log before
-each search.
+log `checks/K-28_constants.log` (run 364, after the first audit, D3). Run through the
+memory watch: peak 0.05 GB, 8 s (the last line of `checks/K-28_small_cases.log`,
+"mem_watch: peak", run 370). The sizes of the searches were fixed before the run and are
+printed in the log before each search. Each number in the table is the number in the
+log; the last column gives the label of each line used (the beginning of the line, in
+quotes), in `checks/K-28_small_cases.log` unless another log is named (second audit, N2;
+ruling `ledger/2026-12-14-K-28-chair-1.md`, item 3). `checks/K-28_note_numbers.py`
+compares each such number of the note with its log (log
+`checks/K-28_note_numbers.log`).
 
-| Part | What | Cases | Result |
-| --- | --- | --- | --- |
-| A | $D$ and $D_\oplus$ of all functions of 4 variables, by full closure | 65536, two leaf sets | depth at most 1 to 5: 58, 742, 17806, 65440, 65536 functions for $D$, as in `checks/K-15b_closure4.log` (the method is in `notes/k/K-15b-tiny-bases.md`, 2.1, audited; reference corrected after the first audit, m11); controls $\wedge_2$ 1, $\oplus_2$ 2, $\oplus_3$ 4, $\oplus_4$ 4, $\mathrm{maj}_3$ 3, $\wedge_4$ 2 agree with its section 3 |
-| B | N51, Props 3.1 to 3.3, Cor 3.4 (1), $m=2$, $c=2$, all $R\subseteq\{0,1\}^2$ with $\lvert R\rvert\ge2$, all $\nu,\rho$ | 14 kernels, 7072 pairs each, 276 to 348 factorizations each | identity of 3.1 (1) at $k=2$ on all inputs; $D(M_j)\ge D(\nu_j)$; $D(M_j)\ge D(\rho)$ for non-constant $\nu_j$; $B\ge D(h\diamond h)$ (exact values from A); $2B\ge3D(h)$: no violation. The least $B$ at $k=2$ equals $D(h\diamond h)$ for every kernel ($2$ for $\wedge_2$-like, $4$ for $\oplus_2$). The hypothesis "$h$ not constant" is needed: $h\equiv0$, $\nu\equiv00$, $\rho=\oplus_2$ gives $D(M)=0<D(\rho)=2$ |
-| C | N52, Lemma 2.1 | every kernel for $(m,k)=(2,2),(2,3),(3,2)$ | bijection; number of consistent labellings $=2^{m^k}$ (full count for $(2,2),(3,2)$); product count $\prod_in_j(a_i)$ and support in 414336 cells: no violation; constant kernel: support fails |
-| D | N55, Lemmas 4.2, 4.3 | $m=4,5,6$, six maps $\sigma$ (three pseudo-random, first column, sum of rows, diagonal), $2^{m-3}$ disjoint pairs each | Lemma 4.2 and $2\,\mathrm{rank}\ge\lvert U\rvert$ (Gaussian elimination, independent of the forest argument); least ranks 8 to 46 against $T=2,4,8$ (the first version said 8 to 37; first audit, m9) |
-| D | N55, Prop 4.7 | $m=4,5,6$, $s=m-2$, three pseudo-random $\Sigma$, both orientations per pair | rank of the class equations at least $2^{m-1}$ (equal to it in every case) |
-| D | N55, Prop 4.7′ (run 364) | $m=4,5,6$, $s=m-1$, three pseudo-random $\Sigma$, both orientations per pair | rank at least $2^{m-2}$; least ranks 4 to 6, 9 to 10, 18 to 22 against 4, 8, 16 |
-| D | N55, exact probability at $m=4$ | six maps, all 65536 kernels | 2 to 6 kernels satisfy the identity (the two constants always do), below the bound $13/16=0.8125$ of Prop 4.4 (that bound is below 1 at $m=4$; the seed's form $2(3/4)^2=9/8$ is not; corrected after the first audit, m2) |
-| E | N53, claim 1 | every difference pattern, $N\le7$ | exact expected cost at most $2\lceil\log N\rceil+4$; every answer correct |
-| E | N53, claim 2 | all functions on $N=2,3,4$ variables | $D_\oplus\le D\le D_\oplus+2\lceil\log N\rceil$, no violation; equality on the right for 2, 2, 10 functions |
-| E | N53, Lemma 5.4 | $(s,d)\in\{(2,1),(3,1),(3,2),(3,3),(4,1),(4,2),(4,3),(5,1),(5,2)\}$ (the first version said $s\le5$, $d\le3$; first audit, m10) | no non-zero vector of weight at most $2d$ has syndrome 0 |
-| F | N54, Prop 6.2, Prop 6.3 (1), Lemma 6.1 (1) | $f,g\in\{\wedge_2,\vee_2,\oplus_2,\mathrm{maj}_3\}$, 16 pairs, optimal formulas ($L$ by a leaf-size closure) | $o_{ij}=o^f_io^g_j$; row and column sums; 236 live row contexts keep at least $L(g)$ leaves, all in the row; a column context with a dead row keeps 1 leaf $<L(\wedge_2)=2$ |
-| F′ (run 364) | N54, Lemma 6.1 (2), Prop 6.4 (2) and its example, the example of the correction | the same 16 pairs; $\wedge_3\diamond\vee_2$ | 116 column contexts with every row live keep at least $L(f)$ leaves, all in the column; in 236 live row contexts the kept leaves are exactly $q$ copies of $G$, $1\le q\le o^f_i$; the $\oplus_2$ example gives $q=1$; the $C=1$ example keeps 1 of 3 column leaves. Prop 6.3 (2) (averaging) is not tested (first audit, m11) |
+| Part | What | Cases | Result | Log lines |
+| --- | --- | --- | --- | --- |
+| A | $D$ and $D_\oplus$ of all functions of 4 variables, by full closure | 65536, two leaf sets | depth at most 1 to 5: 58, 742, 17806, 65440, 65536 functions for $D$, as in `checks/K-15b_closure4.log` (the method is in `notes/k/K-15b-tiny-bases.md`, 2.1, audited; reference corrected after the first audit, m11); controls $\wedge_2$ 1, $\oplus_2$ 2, $\oplus_3$ 4, $\oplus_4$ 4, $\mathrm{maj}_3$ 3, $\wedge_4$ 2 agree with its section 3 | "mode 0 layer 1:" to "mode 0 layer 5:"; "D(and2) =", "D(xor2) =", "D(xor3) =", "D(xor4) =", "D(and4) =", "D(maj3) ="; in `checks/K-15b_closure4.log`, "layer 1:" to "layer 5:" |
+| B | N51, Props 3.1 to 3.3, Cor 3.4 (1), $m=2$, $c=2$, all $R\subseteq\{0,1\}^2$ with $\lvert R\rvert\ge2$, all $\nu,\rho$ | 14 kernels, 7072 pairs each, 276 to 348 factorizations each | identity of 3.1 (1) at $k=2$ on all inputs; $D(M_j)\ge D(\nu_j)$; $D(M_j)\ge D(\rho)$ for non-constant $\nu_j$; $B\ge D(h\diamond h)$ (exact values from A); $2B\ge3D(h)$: no violation. The least $B$ at $k=2$ equals $D(h\diamond h)$ for every kernel ($2$ for $\wedge_2$-like, $4$ for $\oplus_2$). The hypothesis "$h$ not constant" is needed: $h\equiv0$, $\nu\equiv00$, $\rho=\oplus_2$ gives $D(M)=0<D(\rho)=2$ | "search size:"; the fourteen lines "h=[...]:" (factorizations, least $B$; $\wedge_2$: "h=[0, 0, 0, 1]:", $\oplus_2$: "h=[0, 1, 1, 0]:"); "constant kernel h=0, nu=const 00" |
+| C | N52, Lemma 2.1 | every kernel for $(m,k)=(2,2),(2,3),(3,2)$ | bijection; number of consistent labellings $=2^{m^k}$ (full count for $(2,2),(3,2)$); product count $\prod_in_j(a_i)$ and support in 414336 cells: no violation; constant kernel: support fails | "(m,k)=(2,2):", "(m,k)=(2,3):", "(m,k)=(3,2):"; "product-count and support checks:"; "constant kernel h=0, m=2, k=2:" |
+| D | N55, Lemmas 4.2, 4.3 | $m=4,5,6$, six maps $\sigma$ (three pseudo-random, first column, sum of rows, diagonal), $2^{m-3}$ disjoint pairs each | Lemma 4.2 and $2\,\mathrm{rank}\ge\lvert U\rvert$ (Gaussian elimination, independent of the forest argument); least ranks 8 to 46 against $T=2,4,8$ (the first version said 8 to 37; first audit, m9) | the eighteen lines "sigma=...: least rank over the pairs" under "m=4: T=2", "m=5: T=4", "m=6: T=8" |
+| D | N55, Prop 4.7 | $m=4,5,6$, $s=m-2$, three pseudo-random $\Sigma$, both orientations per pair | rank of the class equations at least $2^{m-1}$ (equal to it in every case) | "Sigma=random0" to "Sigma=random2" under "Prop 4.7: m=4", "Prop 4.7: m=5", "Prop 4.7: m=6" |
+| D | N55, Prop 4.7′ (run 364) | $m=4,5,6$, $s=m-1$, three pseudo-random $\Sigma$, both orientations per pair | rank at least $2^{m-2}$; least ranks 4 to 6, 9 to 10, 18 to 22 against 4, 8, 16 | "Sigma=random0" to "Sigma=random2" under "Prop 4.7': m=4", "Prop 4.7': m=5", "Prop 4.7': m=6" |
+| D | N55, exact probability at $m=4$ | six maps, all 65536 kernels | 2 to 6 kernels satisfy the identity (the two constants always do), below the bound $13/16=0.8125$ of Prop 4.4 (that bound is below 1 at $m=4$; the seed's form $2(3/4)^2=9/8$ is not; corrected after the first audit, m2) | the six lines "sigma=...: ... kernels satisfy the identity" under "exact count at m=4"; in `checks/K-28_constants.log`, part 2, "m=4:" |
+| E | N53, claim 1 | every difference pattern, $N\le7$ | exact expected cost at most $2\lceil\log N\rceil+4$; every answer correct | "N=1: worst expected cost" to "N=7: worst expected cost" |
+| E | N53, claim 2 | all functions on $N=2,3,4$ variables | $D_\oplus\le D\le D_\oplus+2\lceil\log N\rceil$, no violation; equality on the right for 2, 2, 10 functions | "N=2: 16 functions", "N=3: 256 functions", "N=4: 65536 functions" |
+| E | N53, Lemma 5.4 | $(s,d)\in\{(2,1),(3,1),(3,2),(3,3),(4,1),(4,2),(4,3),(5,1),(5,2)\}$ (the first version said $s\le5$, $d\le3$; first audit, m10) | no non-zero vector of weight at most $2d$ has syndrome 0 | the nine lines "s=2, N=3, d=1:" to "s=5, N=31, d=2:" |
+| F | N54, Prop 6.2, Prop 6.3 (1), Lemma 6.1 (1) | $f,g\in\{\wedge_2,\vee_2,\oplus_2,\mathrm{maj}_3\}$, 16 pairs, optimal formulas ($L$ by a leaf-size closure) | $o_{ij}=o^f_io^g_j$; row and column sums; 236 live row contexts keep at least $L(g)$ leaves, all in the row; a column context with a dead row keeps 1 leaf $<L(\wedge_2)=2$ | "L(and2)=L(or2)=2"; "composed formulas: 16 pairs"; "column context with a dead row" |
+| F′ (run 364) | N54, Lemma 6.1 (2), Prop 6.4 (2) and its example, the example of the correction | the same 16 pairs; $\wedge_3\diamond\vee_2$ | 116 column contexts with every row live keep at least $L(f)$ leaves, all in the column; in 236 live row contexts the kept leaves are exactly $q$ copies of $G$, $1\le q\le o^f_i$; the $\oplus_2$ example gives $q=1$; the $C=1$ example keeps 1 of 3 column leaves. Prop 6.3 (2) (averaging) is not tested (first audit, m11) | "116 column contexts"; "Prop 6.4 (2) example:"; "m12: and3 <> or2" |
 
 These are tests beside the proofs, not steps of them. No value of the audited sheets
 K-15 and K-15b contradicts a bound of this note: the only exact values used (part A
-controls, $D(\oplus_4)=4$, $D(\wedge_4)=2$) agree with K-15b, section 3, and the bound
+controls, $D(\oplus_4)=4$, $D(\wedge_4)=2$, the lines "D(xor4) =" and "D(and4) =" of
+`checks/K-28_small_cases.log`) agree with K-15b, section 3, and the bound
 $B$ of Proposition 3.1 is at least the exact $D(h\diamond h)$ in every case of part B.
 
 ## 8. What is in print
