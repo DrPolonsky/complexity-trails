@@ -1,7 +1,7 @@
 # K-06. Bridge needed for $\mathsf{NC}^1$ against $\mathsf P$
 
-Note for gate E2-1, 13 Dec 2026, revised after its first audit; argued here: **derived**,
-not audited. **[proved]**: ruled proved after audit and blind referee; **[sourced]**: read
+Note for gate E2-1, 13 Dec 2026, revised after audit. Argued here: **derived**, not
+audited. **[proved]**: ruled proved after audit and blind referee; **[sourced]**: read
 in full text by an audited sheet; **[derived, audited]**: argued in an audited note, not
 ruled. Places, versions, search terms: Annex A. Seed N$i$: a claim of the analysis session
 (`e2/STATE.md`), as the audited files left it; row LT$i$: a row of the audited ledger
@@ -33,9 +33,7 @@ sources; its proof is **to be sourced**.
 **(R3) Padding.** For each $\varepsilon>0$: "for every $C$,
 $L(\mathrm{pad}_CA,N)\ge N^{1+\varepsilon}$ infinitely often" iff "$A$ has no
 polynomial-size formulas", $\mathrm{pad}_CA=\{x0^{|x|^C-|x|}:x\in A\}$ (M-08 Prop. P2)
-[derived, audited once]. An equivalence, not an amplification.
-
-Seed N2's form through circuit evaluation needs a completeness that no audited file
+[derived, audited once]. An equivalence, not an amplification. Seed N2's form through circuit evaluation needs a completeness that no audited file
 records: **to be sourced**.
 
 ## 2. The step from code to extension
@@ -45,7 +43,7 @@ $x_i\ne y_i$. The audited files hold $D(f)=C(KW_f)$ only as Thm 2.2 of Karchmer,
 Wigderson 1995 (KRW), cited there from Karchmer, Wigderson [sourced as a citation], with
 no fan-in or negation convention. Seed N3's "a formula is a protocol with the same tree"
 is not found there. **The source is owed by issue K-01.** One direction is proved since
-the ledger (§7). Parts 3, 4 do not use this step.
+the ledger (§7).
 
 ## 3. The forms of the missing lemma
 
@@ -75,24 +73,22 @@ ruled statements, all tables parity: $D(T_N)\ge2k\log m>2\log N-2\log\log N-4$ f
 $N\ge128$: $2\log m$ per level. (b) $(3-o(1))\log N$ on the **Ta-1 reading** (Tal's
 $L(h\diamond\oplus_m)=\Theta(L(h)m^2)$ with one constant for all $h,m$). Other functions:
 $(3-o(1))\log n$, printed as formula size for Andreev's function (Håstad 1998; Tal)
-[sourced]. **Per level:** $D(h\diamond g)\ge D(h)$ for non-constant $g$ [proved]; the floor
-$D(h^{\diamond k})\ge k\log m$ if $h$ depends on all variables [derived, audited].
-
-**Status: open** for every $t$ with $t(m)/\log m\to\infty$; open too: a per-level gain
+[sourced]. **Floor:** $D(h^{\diamond k})\ge k\log m$ if $h$ depends on all variables
+[derived, audited]; $D(h\diamond g)\ge D(h)$ for non-constant $g$ [proved]. **Status: open** for every $t$ with $t(m)/\log m\to\infty$; open too: a per-level gain
 $\omega(\log m)$ with $k\ge3$ hard non-parity levels (M-10 §2.8). **Gap:** per level
 $2\log m$ against $\omega(\log m)$; in total $(2-o(1))\log N$ against $\omega(\log N)$.
 
-**Locality**, for $H$ only (K-05 Lemmas O1, O3, M, Cor. M) [proved]. Under P2,
-$D_{h,\lceil\log m\rceil}(h^{\diamond k})<(1+\frac1{\log m})\log N$ (a tree of $h$-gates):
-the threshold is met with oracle gates of fan-in $\le\log N$. Let $\mu\le D$ be *robust*:
+**Locality**, for $H$ only (K-05 Lemmas O1, O3, M, Cor. M) [proved]. Under P2 a tree of
+$h$-gates gives $D_{h,\lceil\log m\rceil}(h^{\diamond k})<(1+\frac1{\log m})\log N$: oracle
+gates of fan-in $\le\log N$ meet the threshold. Let $\mu\le D$ be *robust*:
 from some $n_1$ on, for $f$ on $n$ bits and each $h$ on $m\le\lfloor\log n\rfloor$ bits,
 $\mu(f)$ is at most the depth of $f$ with gates for $h$ (one function per circuit) charged
-$c\log\log n$ (Def. R). If $\mu$ certifies $H(t)$ (for $m\ge m_0$ some $h$ has
+$c\log\log n$ (Def. R). If $\mu$ certifies $H(t)$ (some $h$ per $m\ge m_0$ has
 $\mu(h^{\diamond k})\ge k\,t(m)$ for all $k$), then $t(m)\le c(1+\log m)$ for all
 $m\ge\max(m_0,2,\log n_1)$. Silent on $D(T_N)$. For $H'$ the tree needs gates for $k$
 functions, Def. R allows one; the witness is derived, audited (Remark 1); whether Cor. M
-extends: **not recorded**. **Robust bounds** (K-05 §4.2): no bound the sheets record is a
-depth bound in this model stated to survive such gates; $\log r(f)$ ($r$: relevant
+extends: **not recorded**. **Robust bounds** (K-05 §4.2): none in the sheets is a depth
+bound in this model stated to survive such gates; $\log r(f)$ ($r$: relevant
 variables; $c\ge1$) and $\mu^*$ of Lemma R0 are robust, neither a method from a source.
 
 **In print** (row LT2) [sourced]: eight sources state composition hypotheses with a
@@ -144,28 +140,26 @@ LT7. **Padding** (row LT4): (R3).
 
 ## 4. The atom
 
-K-05 §7 [derived, audited], with $h,g$ independent uniform functions on $m$ bits:
+K-05 §7 [derived, audited], $h,g$ independent uniform functions on $m$ bits:
 $$\mathrm{Atom}(t):\ \exists m_0\,\forall m\ge m_0:\ \Pr_{h,g}\big[D(h\diamond g)\ge D(g)+t(m)\big]\ge\tfrac12.$$
 **Proved:** $\max(D(h),D(g))\le D(h\diamond g)\le D(h)+D(g)$ for non-constant $h,g$ on $m$
 bits; a uniform $h$ has $D(h)>m-1-\log(1+\log(2m+2))$ with probability $>1-2^{-2^{m-1}}$.
-Atom(0) holds [derived, audited]. **Open:** Atom$(t)$ for any $t\ge1$. Both levels are
-random since the existential form is trivial: $h$ hard and $g$ a hard function of $m/2$
-of its variables give $D(h\diamond g)-D(g)\ge\frac m2-O(\log m)$ [derived, audited]. The
-printed one-random-level hypotheses (Koroth, Meir; Gavinsky and others) each imply the
+Atom(0) holds [derived, audited]. **Open:** Atom$(t)$, $t\ge1$. Both levels are random
+since the existential form is trivial: $h$ hard, $g$ a hard function of $m/2$ of its
+variables give $D(h\diamond g)-D(g)\ge\frac m2-O(\log m)$ [derived, audited]. The printed
+one-random-level hypotheses (Koroth, Meir; Gavinsky and others) each imply the
 two-random-level case for their measure (a reading in K-05). Whether Atom$(t)$ implies or
 is implied by $H(t)$ or $H'(t)$: **not argued**.
 
-**What methods give.** The cubic bound charges one outer level and takes the inner cost
-from parity, whose iterates are parity: no gain for a second hard level [derived, on the
-Ta-1 reading]. Two adversary measures (sumPI, ADV): at most $2\log m$ per level [derived,
+**What methods give.** The cubic bound takes its inner cost from parity, whose iterates
+are parity: no gain for a second hard level [derived, on the Ta-1 reading]. Two adversary measures (sumPI, ADV): at most $2\log m$ per level [derived,
 audited; one definition no sheet records]. In the sheets [sourced]: formula-size bounds
 for $f\diamond g$ with a general inner $g$ (Filmus, Meir, Tal; also outer or inner AND, OR)
 or inner majority (Gál, Tal, Trejo Nuñez); communication bounds for an outer universal
 relation or XOR over a random inner function (Wu; Chukhin and others). None has two
-random functions; K-05 derives no depth gain from any (§§6, 7). **The method limit**
-(Cor. M) needs $k\ge m/\log m$; at $k=2$ a gate of fan-in $m$ exceeds
-$\lfloor\log m^2\rfloor$ once $m>4$: it does not reach the atom (derived here). Seed N9:
-corrected; one sentence refuted (K-05 §6).
+random functions; K-05 derives no depth gain from any (§§6, 7). The method limit (Cor. M)
+needs $k\ge m/\log m$; at $k=2$ a gate of fan-in $m$ exceeds $\lfloor\log m^2\rfloor$ once
+$m>4$: it misses the atom (derived here). Seed N9: corrected; one sentence refuted.
 
 ## 5. What is in print; what is ours
 
@@ -195,39 +189,45 @@ $h_1,\dots,h_{k_2(N)}$ on $m_2(N)$ bits with $\limsup_N D(h_1\diamond\dots\diamo
 gives the target by K-04 Lemma 2 and the last step of the proof of Thm 4 (derived here).
 
 Tests 2, 4, 6: my reading; 1 (oracle), 3 (unique witness): recorded for no form. n.r.:
-not recorded. Locality of composition: proved for $H$, n.r. for $H'$.
+not recorded.
 
 | Test | Composition | Circ. eval. | Const. depth | Log depth | Padding |
 | --- | --- | --- | --- | --- | --- |
 | implication | proved | printed | aud. once | printed | aud. once |
-| best bound | $2\log m$/level | none | parity | none | – |
 | 2 natural | "not seem" | n.r. | parity: yes | n.r. | n.r. |
 | 4 cost | ceiling exact | graded | graded | graded | none |
 | 5 locality | $H$: proved | witness | n.r. | LT5 witness | n.r. |
 | 6 compose | yes | no | no | no | no |
 
-**For it** (table): a proved implication with all parameters and an exact ceiling; a best
-bound and gap in the same problem and model; an exact test case; for $H$, proved locality.
+**For it:** a proved implication with all parameters and an exact ceiling; a best bound
+($2\log m$ per level) and gap in the same problem and model; an exact test case; for $H$,
+proved locality.
 
 **Against it, as a critic would say.**
-1. *The 1995 program restated.* The step from per-level gain to separation is in print
-   (Meir 2020; KRW); all printed hypotheses are open; the sheets' composition theorems (§4)
-   have general, majority or random inner functions, never two random ones, and give no
-   depth gain here.
-2. *Constant factors are worthless.* By the ceiling they give $\Theta(\log N)$; the proved
-   $2\log m$ is the floor's order; $\omega(\log m)$ with $k\ge3$ hard non-parity levels is
-   open.
-3. *Composition is not additive.* Two levels of $T_2^n$ cost at least $\log\log n$ less
-   than the sum (Pudlák, §3.1); an upper bound pays $\lceil\log\log n\rceil+1$ once for $k$
-   levels; whether one level pays it is not determined (§7).
-4. *Locality.* For $H$, proved (Cor. M): robust at fan-in $\lfloor\log n\rfloor$, charge
-   $c\log\log n$, a method certifies $H(t)$ only for $t(m)\le c(1+\log m)$; a proof needs
-   a method that fails with such gates, and no depth bound in the sheets is stated to
-   survive them. Natural proofs: open; relativization: not recorded.
-5. *The less analysed form.* For $H'$ the oracle form is not proved and the locality limit
-   is not recorded; a critic would take $H(t)$, or first extend Cor. M to $H'$.
-6. *The test case may not count:* no argument here relates Atom to $H$ or $H'$; and $H'$
-   asks for all $k$, the route for one $k$ per $N$.
+
+(1) *The 1995 program restated.* The step from per-level gain to separation is in print
+(Meir 2020; KRW); all printed hypotheses are open; the sheets' composition theorems (§4)
+have general, majority or random inner functions, never two random ones, and give no
+depth gain here.
+
+(2) *Constant factors are worthless.* By the ceiling they give $\Theta(\log N)$; the proved
+$2\log m$ is the floor's order; $\omega(\log m)$ with $k\ge3$ hard non-parity levels is
+open.
+
+(3) *Composition is not additive.* Two levels of $T_2^n$ cost at least $\log\log n$ less
+than the sum (Pudlák, §3.1); an upper bound pays $\lceil\log\log n\rceil+1$ once for $k$
+levels; whether one level pays it is not determined (§7).
+
+(4) *Locality.* For $H$, proved (Cor. M): robust at fan-in $\lfloor\log n\rfloor$, charge
+$c\log\log n$, a method certifies $H(t)$ only for $t(m)\le c(1+\log m)$; a proof needs
+a method that fails with such gates, and no depth bound in the sheets is stated to
+survive them. Natural proofs: open; relativization: not recorded.
+
+(5) *The less analysed form.* For $H'$ the oracle form is not proved and the locality limit
+is not recorded; a critic would take $H(t)$, or first extend Cor. M to $H'$.
+
+(6) *The test case may not count:* no argument here relates Atom to $H$ or $H'$; and $H'$
+asks for all $k$, the route for one $k$ per $N$.
 
 ## 7. Since the ledger (13 Dec)
 
@@ -236,14 +236,10 @@ $D((T_2^n)^{\diamond k})\le kb+6k+\lceil\log b\rceil+1$: the last term comes onc
 levels; whether one level pays it is not determined (no sheet records $D(T_2^m)$, K-18
 row 5; lower bounds owed by K-13). Per level $b+6$ in the limit: no $H(t)$ with
 $t>\log n+6$ from this kernel (derived here). Also proved: a $KW_f$ protocol of cost $c$
-gives a formula of depth $\le c$.
-
-**K-18** [audited]: small kernels under self-composition; for a hardest kernel the
-per-level cost is not determined (row 9; a reading of the sheet).
-
-**K-11** [audited; open at the end]: for the $k$-level protocol and the term paid once,
-no source found after a search under its record (Q1–9, R1–7, L1, A1–12); set beside
-it: KRW p. 196; Feder and others §3 (a direct sum).
+gives a formula of depth $\le c$. **K-18** [audited]: small kernels under self-composition; for a hardest kernel the
+per-level cost is not determined (row 9; the sheet's reading). **K-11** [audited; open at the end]: for the $k$-level protocol and the term paid once,
+no source found after a search under its record (Q1–9, R1–7, L1, A1–12); beside it: KRW
+p. 196; Feder and others §3 (a direct sum).
 
 ## Annex A. Statements, files, status (outside the four pages)
 
