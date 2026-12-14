@@ -182,8 +182,10 @@ do not test an asymptotic bound; they test only that nothing small contradicts i
 ### 3.1 Claim 4: the protocol by the sum mod 2 of the rows
 
 **The protocol $\Pi_{m,n}$.** Alice sends $S_A=\bigoplus_{i=1}^mX_i\in\{0,1\}^n$ ($n$ bits).
-Bob computes $S_B=\bigoplus_iY_i$. If $S_A=S_B$ the protocol stops with no answer (a
-fixed leaf, say $(1,1)$; it is not claimed correct there). Otherwise Bob sends the least
+Bob computes $S_B=\bigoplus_iY_i$. If $S_A=S_B$ the protocol stops with the symbol
+$\bot$, "no answer". (Then Bob's message has $n+1$ values and costs
+$\lceil\log(n+1)\rceil$ bits. On the promise that some column is odd it has $n$ values and
+costs $\lceil\log n\rceil$ bits.) Otherwise Bob sends the least
 $j$ with $(S_A)_j\ne(S_B)_j$ ($\lceil\log n\rceil$ bits). Then the players keep an
 interval $I$ of rows, at first $\{1,\dots,m\}$, with
 $\bigoplus_{i\in I}X_{ij}\ne\bigoplus_{i\in I}Y_{ij}$. While $|I|>1$: split $I$ into its
@@ -192,7 +194,9 @@ $\bigoplus_{i\in I_1}X_{ij}$; Bob answers one bit: $I_1$ if this differs from
 $\bigoplus_{i\in I_1}Y_{ij}$, else $I_2$. When $I=\{i\}$ the answer is $(i,j)$.
 
 **Proposition 3.1.** For all $m,n\ge1$, all $f$, $g$ (no hypothesis on them):
-(a) $\Pi_{m,n}$ costs at most $n+\lceil\log n\rceil+2\lceil\log m\rceil$ bits.
+(a) On the promise that some column is odd, $\Pi_{m,n}$ costs at most
+$n+\lceil\log n\rceil+2\lceil\log m\rceil$ bits; without the promise, at most
+$n+\lceil\log(n+1)\rceil+2\lceil\log m\rceil$.
 (b) Its answer is legal for the game of $f\diamond g$ on exactly the pairs with
 $\bigoplus_i(X_i\oplus Y_i)\ne0^n$ (some column has an odd number of differing entries),
 and on these pairs it is $(i,j)$ with $X_{ij}\ne Y_{ij}$.
@@ -202,8 +206,8 @@ legal for the strong game $KW_f\circledast KW_g$.
 *Proof.* (b) If $S_A\ne S_B$ at column $j$, then $\bigoplus_i(X_{ij}\oplus Y_{ij})=1$. The
 invariant holds at the start. If it holds for $I$ and fails for $I_1$, it holds for
 $I_2$, since the two sums over $I$ split into the sums over $I_1$ and $I_2$. At $|I|=1$
-the invariant says $X_{ij}\ne Y_{ij}$. On pairs with $S_A=S_B$ the protocol gives no answer;
-"exactly" is about the protocol as defined, which is not claimed to answer there.
+the invariant says $X_{ij}\ne Y_{ij}$. On pairs with $S_A=S_B$ it outputs $\bot$, which is not an answer. So the set of pairs
+on which it gives a legal answer is exactly the set of pairs with an odd column.
 (a) Each round takes an interval of size $r$ to one of size at most $\lceil r/2\rceil$;
 from $m$ to 1 this takes at most $\lceil\log m\rceil$ rounds of 2 bits. (c) On
 $\mathcal H$ a row with $X_i\ne Y_i$ is not mute, so it is live. $\square$
@@ -283,4 +287,125 @@ $f\diamond g$.
 (b) holds for every $f$ depending on all of its $m$ inputs, $m=1,2,3,4$ (2, 10, 218, 64594
 functions), with equality in 2, 6, 66, 28024 of them. Examples: $C_1(\oplus_2)=2$,
 $C_1(\oplus_3)=4$, $C_1(\oplus_4)=8$, $C_1(\mathrm{maj}_3)=3$, $C_1(T_2^4)=6$.
+
+## 4. N47: the anatomy of a refuter
+
+### 4.1 Claim 1: the hard family
+
+**Proposition 4.1.** Let $f$, $g$ be non-constant.
+(a) On every pair of $\mathcal H$, a pair $(i,j)$ is a legal answer of the game of
+$f\diamond g$ iff it is a legal answer of the strong game $KW_f\circledast KW_g$. So the
+two games restricted to $\mathcal H$ are the same relation, and every protocol for the
+game of $f\diamond g$ (on all pairs) is, restricted to $\mathcal H$, a protocol for the
+strong game on $\mathcal H$ of no larger cost.
+(b) On every pair of $\mathcal H$: $X_i=Y_i$ iff $g(X_i)=g(Y_i)$. That is, the dead rows
+are exactly the rows of equal inner value, and the live rows exactly the rows that differ.
+(c) Let $\mathcal X\subseteq(f\diamond g)^{-1}(1)$, $\mathcal Y\subseteq(f\diamond g)^{-1}(0)$
+with $\mathcal X\times\mathcal Y\subseteq\mathcal H$. Then the game of $f\diamond g$ on
+$\mathcal X\times\mathcal Y$ has a protocol of cost at most
+$\max\big(D(g),\,D(f)+1+\lceil\log n\rceil\big)$.
+
+*Proof.* (a) A legal answer of the strong game is legal for $f\diamond g$. Conversely,
+if $X_{ij}\ne Y_{ij}$ then row $i$ is not dead; on $\mathcal H$ it is not mute; so it is
+live. The rest follows because a protocol correct on all pairs is correct on
+$\mathcal H$. (b) "If" is the absence of mute rows; "only if" is trivial.
+(c) For row $i$ let $V_A(i)=\{g(X_i):X\in\mathcal X\}$, $V_B(i)=\{g(Y_i):Y\in\mathcal Y\}$.
+Case 1: some row has $V_A(i)\cap V_B(i)=\emptyset$. Then $V_A(i)=\{v\}$,
+$V_B(i)=\{1-v\}$; the players play the game of $g$ (if $v=1$) or of $\neg g$ (if $v=0$)
+on row $i$, at cost $D(g)$ by Lemma 0c, and the answer differs in row $i$. Case 2: every
+row has a common value $v_i$. For any $X\in\mathcal X$, $Y\in\mathcal Y$ with
+$g(X_i)=g(Y_i)=v_i$, the pair is in $\mathcal H$, so $X_i=Y_i$. Hence all rows $X_i$
+($X\in\mathcal X$, $g(X_i)=v_i$) and $Y_i$ ($Y\in\mathcal Y$, $g(Y_i)=v_i$) are one
+string $z_i$, known to both players in advance. They play $KW_f$ on $(g(X),g(Y))$ at
+cost $D(f)$ (Lemma 0c) and get $i$ with $g(X_i)\ne g(Y_i)$. Alice says whether
+$g(X_i)=v_i$ (1 bit). The player whose row has value $v_i$ holds $z_i$; the other one's
+row has the other value, so differs from $z_i$, and he names a column where it differs
+($\lceil\log n\rceil$ bits). $\square$
+
+*The seed's sentences, checked.*
+
+- "On them every valid answer lies in a live row": confirmed, (a).
+- "Composition and strong composition are the same game" on this family: confirmed in
+  the exact sense of (a): the same relation on $\mathcal H$. On a pair outside
+  $\mathcal H$ they differ.
+- "A protocol that beats the rule beats it on this family": confirmed only in the
+  trivial sense of (a), restriction lowers cost. It does not say that the family is
+  as hard as the whole game.
+- "A rectangle spanned by inputs of the family contains pairs with mute rows": false as
+  stated. A rectangle with one pair of $\mathcal H$, or any
+  $\mathcal X\times\mathcal Y\subseteq\mathcal H$, contains none. Corrected statement:
+  (c). A rectangle on which the game costs more than
+  $\max(D(g),D(f)+1+\lceil\log n\rceil)$ contains a pair with a mute row. This is the
+  precise sense in which "mute rows are the obstacle of the prover".
+- "What the refuter can use is the correlation: the two matrices agree exactly on the
+  rows where the one-bit values agree": the fact is (b); "can use" is a reading, not a
+  statement.
+
+Hypotheses used: $f$, $g$ non-constant. "Depending on all inputs" is not used.
+
+### 4.2 Claim 2: the cut at depth $\tau$
+
+Let $\Phi$ be a formula for $f\diamond g$ and $\tau\ge0$. The *parts* $G_1,\dots,G_r$
+are the subformulas rooted at the nodes of depth exactly $\tau$, together with the leaves
+of depth less than $\tau$; $\mathrm{Top}$ is $\Phi$ with each part replaced by a new
+variable. $\mathrm{Top}$ has depth at most $\tau$. A part *depends on* a variable if its
+function does (semantic dependence; this implies that the variable occurs in it).
+
+**Proposition 4.2.** (a) If $g$ is non-constant, some part depends on at least
+$T$ rows, where $T$ is the least integer $\ge1$ with
+$T-1+\lceil\log T\rceil\ge D(f)-\tau$; in particular some part depends on at least
+$D(f)-\tau-\lceil\log m\rceil+1$ rows.
+(b) If $f$ depends on input $i$ and $g$ is non-constant, some part depends on at least
+$D(g)-\tau-\lceil\log n\rceil+1$ entries of row $i$.
+So the seed's claim 2 holds, with 1 to spare in each bound. For (b) "every row" needs $f$
+to depend on all inputs.
+
+*Proof.* (a) $g$ non-constant has two strings $u$, $w$ that differ only in one position
+$p$ with $g(u)\ne g(w)$ (walk from a 0-input to a 1-input one bit at a time). In every
+row fix every entry except $X_{ip}$ to the entries of $u$, and let $z_i=X_{ip}$ be free.
+Then $g(X_i)=z_i$ for every row, or $g(X_i)=\neg z_i$ for every row. The restricted
+$\Phi$ computes $f(z)$ or $f(\neg z)$; in the second case rename the literals, which keeps
+depth. Each part restricts to a function of the $z_i$ of the rows it depends on (a
+restriction creates no dependence). Let $t_\ell$ be that number for part $\ell$ and
+$t=\max_\ell t_\ell$. If $t=0$ every part is constant and so is the restricted $\Phi$,
+but $f$ is not. Replace each restricted part by a formula of depth at most
+$t_\ell-1+\lceil\log t_\ell\rceil$ (Lemma 0b; a constant part is removed by Lemma 0a,
+which does not raise depth). The result is a formula for $f$ of depth at most
+$\tau+t-1+\lceil\log t\rceil$. So $t-1+\lceil\log t\rceil\ge D(f)-\tau$, and as $t\le m$,
+$t\ge D(f)-\tau-\lceil\log m\rceil+1$.
+(b) Take $a\in\{0,1\}^m$ with $f(a)\ne f(a\oplus e_i)$. Fix each row $k\ne i$ to a string
+$s_k$ with $g(s_k)=a_k$. The restricted $\Phi$ computes $f(a_{-i},g(X_i))$, which is
+$g(X_i)$ or $\neg g(X_i)$, of depth $D(g)$. The same argument with $n$ in place of $m$.
+$\square$
+
+*Against small cases.* For $\tau=0$ the bounds say only that $\Phi$ depends on
+$D(f)-\lceil\log m\rceil+1$ rows. A search over formulas and cuts was not run (section 7).
+
+### 4.3 Claim 3: leaves by rows and by columns
+
+**Proposition 4.3.** (a) If $f$ depends on input $i$ and $g$ is non-constant, every
+formula for $f\diamond g$ has at least $L(g)$ leaves labelled by variables of row $i$.
+(b) If $g$ depends on input $j$ and $f$ is non-constant, every formula for $f\diamond g$
+has at least $L(f)$ leaves labelled by variables of column $j$.
+(c) If $f$ and $g$ depend on all their inputs,
+$L(f\diamond g)\ge\max\big(m\,L(g),\,n\,L(f)\big)$.
+
+*Proof.* (a) Restrict as in 4.2(b). The leaves outside row $i$ become constants. By
+Lemma 0a the result is a constant or a formula whose leaves are among the row-$i$ leaves.
+It computes $g$ or $\neg g$ on row $i$, which is not constant, so it has at least
+$L(g)$ leaves. (b) $g$ depends on input $j$: take $u$, $w$ differing only at $j$ with
+$g(u)\ne g(w)$. Fix every row to $u$ off column $j$. Then the restricted $\Phi$ computes
+$f(z)$ or $f(\neg z)$ in the column-$j$ variables $z_i=X_{ij}$, and the argument of (a)
+gives at least $L(f)$ column-$j$ leaves. (c) Rows are disjoint and columns are disjoint.
+$\square$
+
+The seed's claim 3 holds as stated, with the hypotheses above.
+
+*Against small cases* (`notes/k/K-15-kernel-K1-computations.md` and
+`notes/k/K-15b-tiny-bases.md`, computed, audited; `checks/K-27_closure4.log`):
+$\mathrm{maj}_3\diamond\mathrm{maj}_3$: bound $\max(15,15)=15$, K-15 has $16\le L\le25$.
+$T_2^4\diamond T_2^4$: bound 32, K-15 has $36\le L\le64$. $\oplus_2\diamond\oplus_2=\oplus_4$:
+bound 8, $L(\oplus_4)=16$. $\wedge_2\diamond\wedge_2=\wedge_4$: bound 4, $L=4$, equality.
+By the script, for $m=n=2$ and all 100 pairs $(f,g)$ depending on all inputs, the exact
+$L(f\diamond g)$ satisfies the bound, with equality in 96. No value contradicts it.
 
