@@ -189,7 +189,11 @@ here with every hypothesis (repaired after the first audit, D2 and m5).
 - *The minimum over both players* (K-14, section 2, the paragraph "With the minimum over
   both players the inequality is false", after Lemma 2.2): with $D^1=\min(D^1_A,D^1_B)$
   the bound with $|X|$ fails (an example there); what holds is: if
-  $\max(|X|,|Y|)\ge2$, then $\mathrm{CC}(R)\le D^1(R)+\log\ln\max(|X|,|Y|)+1$.
+  $\max(|X|,|Y|)\ge2$, then $\mathrm{CC}(R)\le D^1(R)+\log\ln\max(|X|,|Y|)+1$. This
+  paragraph is not a numbered statement of the ruling. Its proof there uses only Lemma
+  2.2, items 1, 3 and 4, and I checked it: for each side, item 3 (or item 1 when that
+  side has one input, as $\log\ln2+1>0$) bounds $\mathrm{CC}(R)$ by that side's $D^1$
+  plus at most $\log\ln\max(|X|,|Y|)+1$, and $\ln$ is increasing.
 - *Corollary 3.2.* $m\ge1$, $h$ on $m$ bits not constant, $k\ge1$, $f=h^{\diamond k}$,
   $R=\mathrm{KW}_f$ ($X=f^{-1}(1)$, $Y=f^{-1}(0)$, both non-empty): for every protocol
   with one-sided coins for $R$, **with either player vouching**, parameters $(c_0,p)$:
@@ -803,7 +807,9 @@ hypothesis "every row live" claim 3 is confirmed.
 
 Script `checks/K-28_small_cases.py` (pure Python; it compiles and runs
 `checks/K-28_closure4.c` with `cc` for the depth tables), log
-`checks/K-28_small_cases.log`. Run through the memory watch: peak 0.05 GB, 7 s. The
+`checks/K-28_small_cases.log`, extended in run 364 (parts D and F′). The rounded
+constants of the note are checked in exact arithmetic by `checks/K-28_constants.py`,
+log `checks/K-28_constants.log` (run 364, after the first audit, D3). Run through the memory watch: peak 0.05 GB, 7 s. The
 sizes of the searches were fixed before the run and are printed in the log before
 each search.
 
@@ -926,9 +932,12 @@ Every "no source found" above is a search record with few queries; the record is
 
 ## 10. What this note builds on, and what is not verified
 
-Built on: `notes/k/K-14-one-sided-coins.md`, Definition 1.1, Lemma 1.4, Lemma 2.2,
-Lemma 2.3, Proposition 2.4, Lemma 3.1, Corollary 3.2 (proved; ruling
+Built on: `notes/k/K-14-one-sided-coins.md`, Definition 1.1, Lemma 1.4, Lemma 2.1,
+Lemma 2.2, Lemma 2.3, Proposition 2.4, Lemma 3.1, Corollary 3.2 (proved; ruling
 `ledger/2026-12-14-K-14-chair-3.md`), read in the note in full for these statements;
+and two unnumbered paragraphs of K-14 quoted in section 2.2 with their places (the
+bound for the minimum over both players, re-checked from Lemma 2.2; the figure for
+product coins after Corollary 3.2) (list completed after the first audit, D2, m5);
 K-12, Lemma 2.1 ($D(f)\le\mathrm{CC}(\mathrm{KW}_f)$), as cited by K-14, not reread
 (used only in the comment on Corollary 3.2, not in a proof of this note). The audited
 sheet K-15b, section 3, for controls only.
