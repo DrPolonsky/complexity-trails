@@ -567,29 +567,23 @@ the non-constant leaves of the simplified restricted formula (section 1).
 
 **Lemma 6.1 (contexts keep a full formula).**
 
-1. Let $Z$ be a row context for row $i$ such that $y\mapsto f(c_1,\dots,y,\dots,c_m)$,
-   with $c_{i'}=g(Z_{i'})$, is not constant. Then $\Phi|_Z$ computes $g(X_i)$ or
-   $\neg g(X_i)$, and keeps at least $L(g)$ leaves, all in row $i$.
-2. Let $Z$ be a column context for column $j$ (rows $X_{i,-j}=a_i$) such that for
-   every row $i$ the function $t\mapsto g(a_i,t)$ (entry $j$ free) is not constant.
-   Then $\Phi|_Z$ computes $y\mapsto f(y\oplus b)$ on the column ($b_i=g(a_i,0)$), and
-   keeps at least $L(f)$ leaves, all in column $j$.
+1. Let $g$ be not constant, and let $Z$ be a row context for row $i$ such that
+   $y\mapsto f(c_1,\dots,y,\dots,c_m)$, with $c_{i'}=g(Z_{i'})$, is not constant.
+   Then $\Phi|_Z$ computes $g(X_i)$ or $\neg g(X_i)$, and keeps at least $L(g)$ leaves,
+   all in row $i$.
+2. Let $f$ be not constant, and let $Z$ be a column context for column $j$ (rows
+   $X_{i,-j}=a_i$) such that for every row $i$ the function $t\mapsto g(a_i,t)$ (entry
+   $j$ free) is not constant. Then $\Phi|_Z$ computes $y\mapsto f(y\oplus b)$ on the
+   column ($b_i=g(a_i,0)$), and keeps at least $L(f)$ leaves, all in column $j$.
 
 *Proof.* (1) $\Phi|_Z$ computes $f(c_1,\dots,g(X_i),\dots,c_m)$, which is $g(X_i)$ or
-$\neg g(X_i)$ because a non-constant function of one bit is $y$ or $\neg y$. Its
-remaining variables are those of row $i$. After simplification it is a formula without
-constants (the function is not constant, since $g$ is not: a non-constant
-$y\mapsto f(\dots)$ composed with a constant $g$ would be constant, so the hypothesis
-forces $g$ non-constant... see the remark below) for $g$ or $\neg g$, so it has at least
-$L(g)=L(\neg g)$ leaves. (2) Under $Z$, $g(X_i)=g(a_i,X_{ij})=b_i\oplus X_{ij}$, so
-$\Phi|_Z$ computes $f(y\oplus b)$ with $y$ the column. $L(f(\cdot\oplus b))=L(f)$ (swap
-the literals of the variables with $b_i=1$). The rest as in (1), for non-constant $f$.
-$\square$
-
-*Remark on (1).* If $g$ is constant the hypothesis of (1) cannot hold (then $c$ does not
-depend on $X_i$, but the hypothesis is about $y$, a free bit); the formula then
-computes a constant and $L(g)=0$ under our conventions, so (1) still holds with
-"at least $0$ leaves". The statement is used below only for non-constant $g$.
+$\neg g(X_i)$ because a non-constant function of one bit is $y$ or $\neg y$. This
+function is not constant because $g$ is not. Its remaining variables are those of row
+$i$. After simplification it is a formula without constant leaves for $g$ or $\neg g$,
+so it has at least $L(g)=L(\neg g)$ leaves, all in row $i$. (2) Under $Z$,
+$g(X_i)=g(a_i,X_{ij})=b_i\oplus X_{ij}$, so $\Phi|_Z$ computes $f(y\oplus b)$ with $y$
+the column. $L(f(\cdot\oplus b))=L(f)$ (swap the literals of the variables with
+$b_i=1$). The rest as in (1). $\square$
 
 **Proposition 6.2 (N54, claim 1).** Let $f$ depend on its $i$-th input and $g$ be not
 constant. Then $\sum_jo_{ij}\ge L(g)$. Let $g$ depend on its $j$-th input and $f$ be not
