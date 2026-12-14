@@ -1,0 +1,39 @@
+log2 ln 2 = -0.528766372945 ; 1 + log2 ln 2 = 0.471233627055
+Part 1: log2 ln C(n,2) against log2 b + 0.47, n = 2^b
+ least b with log2 ln C(n,2) >= log2 b + 0.47: 585
+  b=2: log2 ln C(n,2) - log2 b = -0.158623021
+  b=64: log2 ln C(n,2) - log2 b = 0.4599183138
+  b=584: log2 ln C(n,2) - log2 b = 0.4699979139
+  b=585: log2 ln C(n,2) - log2 b = 0.4700000271
+  b=586: log2 ln C(n,2) - log2 b = 0.4700021331
+  b=1000: log2 ln C(n,2) - log2 b = 0.4705120991
+  b=1000000: log2 ln C(n,2) - log2 b = 0.4712329057
+Part 2: term log2 ln|W_k| + 1 against k + 1 + log2 b and k + 2 + log2 b
+ pairs (b,k), 2<=b<=64, 1<=k<=60, with term >= k+1+log2 b: 3646 of 3780
+ least k for b = 3, 4, 8, 16, 64: [4, 3, 3, 2, 2]
+ b = 2 among them: False
+  b=3, k=2: term = 4.3214394, k+1+log2 b = 4.5849625
+  b=8, k=1: term = 4.377581, k+1+log2 b = 5.0
+  b=8, k=3: term = 7.184936, k+1+log2 b = 7.0
+  b=16, k=10: term = 15.424019, k+1+log2 b = 15.0
+ K-14 sec. 4 form log2 ln|W_k| < k+1+log2 b: holds on the whole range
+Part 3: coins of K-14 sec. 8 at t = 2
+ perfect-hashing bound minus (b + ceil(log2 b)), b = 2..64: [1, 2]
+ b with difference 1: [2, 3, 5, 6, 9, 10, 11, 12, 17, 18, 19, 20, 21, 22, 23, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46]
+Part 4: one level
+ ceil(log2 2(n-1)) = b+1 and excess ceil(log2 b)-1 for 2<=b<=64: checked
+ on at most 16 bits (b<=4): excess [0, 1, 1]
+Part 5: K1 iterated, (c0 + log2 1/p) of K-14 sec. 4 minus A = ceil(k log2 2(n-1))
+  b=2: (k, cost - A, union-bound term) [(1, 5, '1.8414'), (2, 9, '3.4263'), (5, 23, '6.7956'), (10, 45, '11.84'), (20, 89, '21.841')]
+  b=3: (k, cost - A, union-bound term) [(1, 5, '2.7365'), (2, 9, '4.3214'), (5, 21, '7.6907'), (10, 42, '12.735'), (20, 84, '22.736')]
+  b=8: (k, cost - A, union-bound term) [(1, 5, '4.3776'), (2, 9, '5.9625'), (5, 21, '9.3318'), (10, 41, '14.376'), (20, 81, '24.378')]
+  b=16: (k, cost - A, union-bound term) [(1, 5, '5.4254'), (2, 9, '7.0104'), (5, 21, '10.38'), (10, 41, '15.424'), (20, 81, '25.425')]
+Part 6: (k-1) ceil(log2 b) - 6k - 1 > 0
+ least b with some k <= 399: 65 ; n > 2^64 iff b >= 65
+Part 7: steps log2((2^(k+1)-1)/(2^k-1))
+ k=1..5: ['1.58496', '1.22239', '1.09954', '1.04731', '1.02308'] ; k=40: 1.0 ; total log2(2^k-1) < k:  True
+Part 8: the builder's two inequalities, as algebra on random samples
+ D1 > k(t - log m - 1) and c - A > k(t - 3 log m) - 0.472: no failure in 50000 samples
+ largest ceil(2k log2 m) - 2k log2 m, 2<=m<200, k<20: 0.999685
+ALL OK
+mem_watch: peak 0.01 GB of a cap of 4.0 GB (read about once a second); 2 s; exit 0

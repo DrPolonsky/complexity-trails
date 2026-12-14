@@ -1,0 +1,118 @@
+A. depth closures of all 65536 functions of 4 variables (checks/K-28_closure4.c)
+  mode 0 layer 1: 58 functions of depth <= 1
+  mode 0 layer 2: 742 functions of depth <= 2
+  mode 0 layer 3: 17806 functions of depth <= 3
+  mode 0 layer 4: 65440 functions of depth <= 4
+  mode 0 layer 5: 65536 functions of depth <= 5
+  mode 0 layer 6: 65536 functions of depth <= 6
+  mode 1 layer 1: 312 functions of depth <= 1
+  mode 1 layer 2: 13184 functions of depth <= 2
+  mode 1 layer 3: 65536 functions of depth <= 3
+  mode 1 layer 4: 65536 functions of depth <= 4
+  D(and2) = 1, D_xor(and2) = 1
+  D(xor2) = 2, D_xor(xor2) = 0
+  D(xor3) = 4, D_xor(xor3) = 0
+  D(xor4) = 4, D_xor(xor4) = 0
+  D(and4) = 2, D_xor(and4) = 2
+  D(maj3) = 3, D_xor(maj3) = 2
+  controls agree with K-15b section 3 (and2 1, xor2 2, xor3 4, xor4 4, maj3 3, and4 2)
+
+B. N51 for kernels on m=2 bits, factorizations through R in {0,1}^2 (c=2)
+  search size: 11 sets R, 7072 pairs (nu, rho) per kernel, 14 non-constant kernels
+  h=[1, 0, 0, 0]: D(h)=1, D(h<>h)=2, factorizations=348, least B at k=2: 2
+  h=[0, 1, 0, 0]: D(h)=1, D(h<>h)=2, factorizations=348, least B at k=2: 2
+  h=[1, 1, 0, 0]: D(h)=0, D(h<>h)=0, factorizations=276, least B at k=2: 0
+  h=[0, 0, 1, 0]: D(h)=1, D(h<>h)=2, factorizations=348, least B at k=2: 2
+  h=[1, 0, 1, 0]: D(h)=0, D(h<>h)=0, factorizations=276, least B at k=2: 0
+  h=[0, 1, 1, 0]: D(h)=2, D(h<>h)=4, factorizations=276, least B at k=2: 4
+  h=[1, 1, 1, 0]: D(h)=1, D(h<>h)=2, factorizations=348, least B at k=2: 2
+  h=[0, 0, 0, 1]: D(h)=1, D(h<>h)=2, factorizations=348, least B at k=2: 2
+  h=[1, 0, 0, 1]: D(h)=2, D(h<>h)=4, factorizations=276, least B at k=2: 4
+  h=[0, 1, 0, 1]: D(h)=0, D(h<>h)=0, factorizations=276, least B at k=2: 0
+  h=[1, 1, 0, 1]: D(h)=1, D(h<>h)=2, factorizations=348, least B at k=2: 2
+  h=[0, 0, 1, 1]: D(h)=0, D(h<>h)=0, factorizations=276, least B at k=2: 0
+  h=[1, 0, 1, 1]: D(h)=1, D(h<>h)=2, factorizations=348, least B at k=2: 2
+  h=[0, 1, 1, 1]: D(h)=1, D(h<>h)=2, factorizations=348, least B at k=2: 2
+  violations of Prop 3.1(2) vs exact D(h<>h), Prop 3.3, Cor 3.4(1): 0
+  constant kernel h=0, nu=const 00, rho=xor2 on all of R: D(M)=0, D(rho)=2 (first inequality fails)
+
+C. N52, Lemma 2.1, exhaustive for (m,k) in {(2,2),(2,3),(3,2)}, every kernel on m bits
+  (m,k)=(2,2): 16 kernels x 16 inputs
+  (m,k)=(2,3): 16 kernels x 256 inputs
+  (m,k)=(3,2): 256 kernels x 512 inputs
+  product-count and support checks: 414336 cells, violations 0
+  constant kernel h=0, m=2, k=2: labels at the root that occur: [(0, 0)] (not all of h^-1(0))
+
+D. N55: Lemmas 4.2, 4.3 and the bound of Proposition 4.4
+  m=4: T=2 disjoint pairs, 6 maps sigma, the case of Lemma 4.2 chosen per pair
+    sigma=random0: least rank over the pairs 10 >= T=2
+    sigma=random1: least rank over the pairs 11 >= T=2
+    sigma=random2: least rank over the pairs 10 >= T=2
+    sigma=first column: least rank over the pairs 8 >= T=2
+    sigma=xor of rows: least rank over the pairs 10 >= T=2
+    sigma=diagonal: least rank over the pairs 10 >= T=2
+  m=5: T=4 disjoint pairs, 6 maps sigma, the case of Lemma 4.2 chosen per pair
+    sigma=random0: least rank over the pairs 22 >= T=4
+    sigma=random1: least rank over the pairs 23 >= T=4
+    sigma=random2: least rank over the pairs 23 >= T=4
+    sigma=first column: least rank over the pairs 14 >= T=4
+    sigma=xor of rows: least rank over the pairs 24 >= T=4
+    sigma=diagonal: least rank over the pairs 15 >= T=4
+  m=6: T=8 disjoint pairs, 6 maps sigma, the case of Lemma 4.2 chosen per pair
+    sigma=random0: least rank over the pairs 44 >= T=8
+    sigma=random1: least rank over the pairs 45 >= T=8
+    sigma=random2: least rank over the pairs 45 >= T=8
+    sigma=first column: least rank over the pairs 30 >= T=8
+    sigma=xor of rows: least rank over the pairs 46 >= T=8
+    sigma=diagonal: least rank over the pairs 37 >= T=8
+  Prop 4.7: m=4, s=2, 3 pseudo-random maps Sigma, 2 pairs, both orientations
+    Sigma=random0 (s=2 bits: value mod 2^s): least rank 8 >= 8
+    Sigma=random1 (s=2 bits: value mod 2^s): least rank 8 >= 8
+    Sigma=random2 (s=2 bits: value mod 2^s): least rank 8 >= 8
+  Prop 4.7: m=5, s=3, 3 pseudo-random maps Sigma, 4 pairs, both orientations
+    Sigma=random0 (s=3 bits: value mod 2^s): least rank 16 >= 16
+    Sigma=random1 (s=3 bits: value mod 2^s): least rank 16 >= 16
+    Sigma=random2 (s=3 bits: value mod 2^s): least rank 16 >= 16
+  Prop 4.7: m=6, s=4, 3 pseudo-random maps Sigma, 8 pairs, both orientations
+    Sigma=random0 (s=4 bits: value mod 2^s): least rank 32 >= 32
+    Sigma=random1 (s=4 bits: value mod 2^s): least rank 32 >= 32
+    Sigma=random2 (s=4 bits: value mod 2^s): least rank 32 >= 32
+  exact count at m=4: 6 maps sigma x 65536 kernels, each tested until the first failing X
+    sigma=random0: 2 kernels satisfy the identity, fraction 0.000031; bound 0.8125
+    sigma=random1: 2 kernels satisfy the identity, fraction 0.000031; bound 0.8125
+    sigma=random2: 2 kernels satisfy the identity, fraction 0.000031; bound 0.8125
+    sigma=first column: 3 kernels satisfy the identity, fraction 0.000046; bound 0.8125
+    sigma=xor of rows: 4 kernels satisfy the identity, fraction 0.000061; bound 0.8125
+    sigma=diagonal: 6 kernels satisfy the identity, fraction 0.000092; bound 0.8125
+
+E. N53
+  claim 1: exact expected cost of the protocol for every difference pattern, N=1..7
+    N=1: worst expected cost 4.0000 <= 4
+    N=2: worst expected cost 5.0000 <= 6
+    N=3: worst expected cost 6.0000 <= 8
+    N=4: worst expected cost 6.7500 <= 8
+    N=5: worst expected cost 7.3750 <= 10
+    N=6: worst expected cost 7.9375 <= 10
+    N=7: worst expected cost 8.4375 <= 10
+  claim 2: D_xor <= D <= D_xor + 2 ceil(log N) for all functions on N=2,3,4 variables
+    N=2: 16 functions, violations 0, cases with equality on the right 2
+    N=3: 256 functions, violations 0, cases with equality on the right 2
+    N=4: 65536 functions, violations 0, cases with equality on the right 10
+  claim 3 (Lemma 5.4): no non-zero vector of weight <= 2d has syndrome 0
+    s=2, N=3, d=1: 6 vectors of weight 1..2, with syndrome 0: 0; syndrome bits 2
+    s=3, N=7, d=1: 28 vectors of weight 1..2, with syndrome 0: 0; syndrome bits 3
+    s=3, N=7, d=2: 98 vectors of weight 1..4, with syndrome 0: 0; syndrome bits 6
+    s=3, N=7, d=3: 126 vectors of weight 1..6, with syndrome 0: 0; syndrome bits 9
+    s=4, N=15, d=1: 120 vectors of weight 1..2, with syndrome 0: 0; syndrome bits 4
+    s=4, N=15, d=2: 1940 vectors of weight 1..4, with syndrome 0: 0; syndrome bits 8
+    s=4, N=15, d=3: 9948 vectors of weight 1..6, with syndrome 0: 0; syndrome bits 12
+    s=5, N=31, d=1: 496 vectors of weight 1..2, with syndrome 0: 0; syndrome bits 5
+    s=5, N=31, d=2: 36456 vectors of weight 1..4, with syndrome 0: 0; syndrome bits 10
+
+F. N54: composed formulas, leaf counts, contexts
+  L(and2)=L(or2)=2, L(xor2)=4, L(maj3)=5 by a leaf-size closure; the formulas used are optimal
+  composed formulas: 16 pairs (f,g); o_ij = o^f_i o^g_j, row and column sums, and 236 live row contexts checked
+  column context with a dead row (f=and2, g=or2): kept leaves 1 < L(and2)=2
+
+all checks passed; time 7.8 s
+mem_watch: peak 0.05 GB of a cap of 8.0 GB (read about once a second); 8 s; exit 0
