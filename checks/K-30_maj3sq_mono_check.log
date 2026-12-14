@@ -1,0 +1,10 @@
+$ uv run --python 3.13 --with numpy python K-30_maj3sq_mono_check.py   (copy of checks/K-30_maj3sq_mono_check.py, unchanged, run in the scratch folder)
+signatures: depth<=1: 81  depth<=2: 3165  depth<=3: 2283029  (0.8 s)
+depth<=3 below F: 613 functions, best accepts 4;  top-OR depth<=4 below F: best accepts 8
+top-AND, both parts accept >= 14 ones: 4197 x 805372 candidates, best 12, pairs reaching 14: 0  (1.5 s)
+top-AND, both parts accept >= 13 ones: 5574 x 866500 candidates, best 12, pairs reaching 13: 0  (2.6 s)
+top-AND, both parts accept >= 12 ones: 14304 x 1001572 candidates, best 12, pairs reaching 12: 369  (6.3 s)
+exact maximum for a top-AND depth<=4 function below F: 12
+RESULT: no monotone formula of depth 5 (two parts accept at most 24 < 27)
+mem_watch: peak 0.79 GB of a cap of 8.0 GB (read about once a second); 7 s; exit 0
+numpy 2.5.5
