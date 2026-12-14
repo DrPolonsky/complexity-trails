@@ -1,0 +1,8 @@
+$ uv run --with python-sat python K-30b_half_cover.py controls 150   (python-sat 1.9.dev27, CaDiCaL 1.9.5; copy of checks/K-30_tiny_square_depth.py as tiny_square_depth.py in the working directory)
+=== K-30b half cover, stage controls, limit 150 s per instance, 2026-12-14 08:54:48
+  C1 monotone, 27 max zeros, 27 min ones, t=12 (expect sat)    {'status': 'sat', 'vars': 3445, 'clauses': 23436, 'solve_s': 15.6, 'below_F_on_all_inputs': True, 'zero_on_Z': True, 'accepted_in_Q': 12, 'accepted_ones_of_F': 156, 'formula': '((((x21 & x20) | (x12 & x10)) | ((x22 & x20) | (x11 & x10))) & (((x02 | x01) & (x01 | x00)) & ((x02 | x00) & (x10 | x20))))', 'wall_s': 15.7}
+  C2 monotone, 27 max zeros, 27 min ones, t=13 (expect unsat)  {'status': 'unsat', 'vars': 3445, 'clauses': 23436, 'solve_s': 88.8, 'wall_s': 88.8}
+  C3 De Morgan, all zeros, Q81, t=27 (expect sat)              {'status': 'timeout', 'wall_s': 150.1}
+  controls: NOT AS EXPECTED
+=== finished after 255 s
+mem_watch: peak 0.28 GB of a cap of 8.0 GB (read about once a second); 255 s; exit 0

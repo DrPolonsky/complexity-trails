@@ -1,0 +1,5 @@
+$ uv run --with python-sat python K-30b_run_sat.py d5ref 600   (python-sat 1.9.dev27, CaDiCaL 1.9.5; one worker; copy of checks/K-30_tiny_square_depth.py as tiny_square_depth.py in the working directory)
+=== K-30b wrapper, one worker; stage: d5ref limit per instance 600 s 2026-12-14 09:00:01
+  d5 general, all options, refinement from 54 points timeout  600.3s
+=== K-30b wrapper finished after 600 s
+mem_watch: peak 0.38 GB of a cap of 8.0 GB (read about once a second); 601 s; exit 0

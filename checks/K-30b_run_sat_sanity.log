@@ -1,0 +1,14 @@
+$ uv run --with python-sat python K-30b_run_sat.py sanity 150   (python-sat 1.9.dev27; copy of checks/K-30_tiny_square_depth.py as tiny_square_depth.py in the working directory)
+=== K-30b wrapper, one worker; stage: sanity limit per instance 150 s 2026-12-14 08:50:02
+  AND3 depth 1 (expect unsat)                  unsat      0.5s  
+  AND3 depth 2 (expect sat)                    sat        0.5s  verified=True leaves=3  (c & (b & a))
+  MAJ3 depth 2 (expect unsat)                  unsat      0.5s  
+  MAJ3 depth 3 (expect sat)                    sat        0.5s  verified=True leaves=6  ((c & (b | a)) | (a & (b | ~a)))
+  XOR3 depth 3 (expect unsat)                  unsat      0.5s  
+  XOR3 depth 4 (expect sat)                    sat        0.5s  verified=True leaves=15  ((((c & ~b) & (b | ~a)) | ((b & ~c) & (c | ~a))) | ((a & (c | ~b)) & ((b | ~c) & (a | ~a))))
+  T2of4 depth 2 (expect unsat)                 unsat      0.5s  
+  T2of4 depth 3 (expect sat)                   sat        0.5s  verified=True leaves=8  (((d | c) & (b | a)) | ((d | b) & (c | a)))
+  d6 general, refinement from 54 points (expect sat) timeout  150.2s
+   sanity: NOT AS EXPECTED: {'d6 general, refinement from 54 points (expect sat)': 'timeout'}
+=== K-30b wrapper finished after 154 s
+mem_watch: peak 0.41 GB of a cap of 8.0 GB (read about once a second); 155 s; exit 0
