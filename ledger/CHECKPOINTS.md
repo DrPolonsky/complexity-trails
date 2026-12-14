@@ -879,3 +879,66 @@ corrected (run 169); the second audit of A-11 passed with three minor defects (r
   same auditor; then round 1 of the game and the audit of K-30. No run is in flight.
   The memory guard ended after its twelve hours and was started again. The timer to
   the reset ends at 12:31.
+
+## Checkpoint 20, 14 Dec 2026, 14:04 EST: round 1 of the game played and audited; K-13 (first half) ruled proved; the window near its mark (block 5)
+
+- **Profile.** `standard`. Usage watch now: 87 percent of the five-hour window (resets
+  17:50), 67 percent of the week. One run in flight (371). Memory watch: no job above
+  1 GB in this stretch; the guard was started again at 10:54.
+- **Runs.** 351 to 374, as the run log of `e2/BOARD.md` lists them.
+- **Ruled.** K-13, first half: **proved**, for the statements that
+  `ledger/2026-12-14-K-13-chair-1.md` lists: outright, among others, N25 (b) for every
+  $n\ge2$ and the lower end of the constant per level; as implications from one
+  printed bound, the statements with the factor $\log n$. Three audits and a blind
+  referee. K-28: ruling 1 allowed a third, limited run after two fails; it passed.
+- **Audited-pass in this stretch, all on `main`.** K-16, the page for the owner on
+  what kernel K1 says (run 351). K-27, the anatomy of a refuter, N47 to N49 (run 361).
+  K-28, the one-bit obstruction, N51 to N55 (run 374, third audit). K-30, tiny
+  squares, as partial (run 358): its parts (ii) and (iii) go on as the new issue
+  K-30a. K-32, the sheet for the opening of the game, twice (runs 355, 367).
+- **The game (work package K2).** Round 1 is played (runs 352, 353) and entered in
+  `notes/k/game/GAME.md`. Audits after the round: the notes K-27 and K-28 with the
+  attack sheets; one judge audit (run 362); one scout run with its audit (runs 363,
+  367). Result: no end of the scoreboard moved. N58, claims 1 and 2, passed the judge
+  audit (claim 2 with one hypothesis added): derived, audited once. N58, claim 4, in
+  the form "one-sided schemes save $O(1)$ on a generic kernel", is not established:
+  given up by its own line, and the form put in its place failed the judge audit. It
+  is struck, its scoreboard entry with it, and test case T7 is suspended, as
+  `WP-K2.md`, section 10, item 6, foresaw. Row GO-4 is disputed: the refuter's
+  counterexample, confirmed by an audit's rerun, refutes the row's wording, not the
+  note behind it. The depth bound that N58 took from memory is in print (Lozhkin
+  1983), sourced and audited. The first run of K-35 (the 25 compositions of monotone
+  functions on 3 bits) is handed in; its audit is in flight (run 371).
+- **Audited-fail, open.** The scout note `notes/k/K-27-prior-art.md` (run 372): one
+  major defect, a relation word reversed; ten minor. A second scout run is owed.
+- **Handed in, not audited.** The scout note `notes/k/K-28-prior-art.md`. K-35 (audit
+  in flight). M-11, M-12, M-13 and K-10, as before.
+- **Held in the repository.** As before: issues K-31 and K-36.
+- **The chair's readings in this stretch, for the owner to confirm or overrule.**
+  (a) An annex was allowed for the proofs of N58, beside the three pages of a move
+  sheet. (b) No item of the game is struck on the fail of the note behind it while the
+  note is in repair. (c) T7 is suspended until a statement on one-sided schemes passes
+  an audit. (d) One round per block is read as: the next round after the next
+  checkpoint, when the audits of the last round are in.
+- **Next, after the reset of 17:50, in this order.** Round 2 of the game: K-33 and
+  K-34 together; the dispatch names the audits of round 1 and says that T7 is
+  suspended. The audit of K-35, if not in. The second scout run on the K-27 scout note
+  and its diff read. The audit of the K-28 scout note. Then the audits of M-11, M-12,
+  M-13 and K-10; a diff read of the lines of K-14 changed after its last audit; the
+  computation that the refuter's sheet asked (a later run of K-35). Then K-19, K-20,
+  K-21, K-29, K-25, Z-27, K-22a, K-30a, K-31, K-36, R-04, R-06, R-07.
+- **For the owner.**
+  1. Gate E2-1 is open as before: the working target, R-05, the trails.
+  2. The week: 67 percent. At this pace the mark of 80 percent comes tonight and the
+     stop at 95 percent tomorrow morning; then nothing runs until Sunday 09:00. The
+     chair goes on at the marks, as the owner said, unless told otherwise.
+  3. Sources with no open copy found: Gaskov 1978 (Problemy Kibernetiki 34, pp. 265
+     to 268), on which one step of the depth bound rests; Khrapchenko 1978; Raz and
+     Wigderson 1989. The journal text of the paper of Williams, by browser.
+  4. The heads of the notes K-12 and K-15 still carry earlier status words; the board
+     and the rulings are right. To be mended when each note is next touched.
+  5. The push is the owner's.
+- **Added at 14:11.** The audit of K-35 is in (run 371): pass, nine minor defects; all
+  25 values recomputed by a method of the auditor's own. The monotone depth is the sum
+  of the two depths in every one of the 25 pairs. No run is in flight. The timer to
+  the reset ends at 17:51.
