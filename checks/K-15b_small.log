@@ -134,8 +134,8 @@ function sq_ite on n=9 variables; points all: |P1|=256 |P0|=256; mode De Morgan;
 level 0: 18 maximal rectangles; top reached: no  (0.0 s)
 level 1: 308 maximal rectangles; top reached: no  (0.0 s)
 level 2: 43694 maximal rectangles; top reached: no  (0.8 s)
-level 3: top not reached (all pairs of level 2 tried)  (5.3 s)
-level 3, B full: 414 maximal rectangles  (13.7 s)
+level 3: top not reached (all pairs of level 2 tried)  (6.7 s)
+level 3, B full: 414 maximal rectangles  (14.8 s)
 RESULT exact depth over P = 4
 FORMULA ( ( ( ( x8 | x6 ) & ( ~x1 | ~x0 ) ) & ( ( x7 | ~x6 ) & ( ~x2 | x0 ) ) ) | ( ( ( x4 | ~x3 ) & ( ~x0 | x1 ) ) & ( ( x5 | x3 ) & ( x0 | x2 ) ) ) )
 ### sq_maj3_depth4: rect sq_maj3 all dm 2 
@@ -143,10 +143,10 @@ function sq_maj3 on n=9 variables; points all: |P1|=256 |P0|=256; mode De Morgan
 level 0: 18 maximal rectangles; top reached: no  (0.0 s)
 level 1: 308 maximal rectangles; top reached: no  (0.0 s)
 level 2: 45750 maximal rectangles; top reached: no  (0.9 s)
-level 3: top not reached (all pairs of level 2 tried)  (6.3 s)
-level 3, B full: 2259 maximal rectangles  (15.4 s)
-level 3, A full: 2259 maximal rectangles  (24.9 s)
-RESULT depth over P > 4  (24.9 s)
+level 3: top not reached (all pairs of level 2 tried)  (7.3 s)
+level 3, B full: 2259 maximal rectangles  (16.6 s)
+level 3, A full: 2259 maximal rectangles  (25.4 s)
+RESULT depth over P > 4  (25.4 s)
 ### sq_maj3_mono_depth4: rect sq_maj3 minmax mono 2 
 function sq_maj3 on n=9 variables; points minmax: |P1|=27 |P0|=27; mode monotone; full levels up to 2
 level 0: 9 maximal rectangles; top reached: no  (0.0 s)

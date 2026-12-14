@@ -28,7 +28,9 @@ From the first run of K-15 (`notes/k/K-15-kernel-K1-computations.md`, audited pa
 `ledger/2026-12-13-K-15-auditor-1.md`) I reuse: Khrapchenko's bound as argued in its 4.3
 (status derived; the audit confirmed every step); the degrees behind
 $D(T_2^4\diamond T_2^4)\ge6$ (its 4.2, recomputed by the audit); the monotone min/max
-argument of its M3 (confirmed by the audit). No code of the first run is reused.
+argument of its M3 (confirmed by the audit). The method R below is the depth closure of
+its M2 and M3, kept as maximal rectangles instead of vectors. No code of the first run is
+reused.
 
 ## 1. Conventions
 
@@ -45,8 +47,9 @@ argument of its M3 (confirmed by the audit). No code of the first run is reused.
   $\beta$ on block $i$ as its input $i$. As functions, $\wedge_b\diamond\wedge_b=\wedge_{b^2}$,
   $\vee_b\diamond\vee_b=\vee_{b^2}$, $\oplus_b\diamond\oplus_b=\oplus_{b^2}$.
 - **Words in the tables.** "computed, exact": a verified formula and a complete search
-  (or a computed bound with a derived lemma) meet. "upper bound only": a verified formula,
-  no matching lower bound. "lower bound, by ...": the method named.
+  meet. Where the lower bound is a derived lemma (LB1, LB2, the first run's 4.3), the cell
+  says so. "upper bound only": a verified formula, no matching lower bound. "lower
+  bound, by ...": the method named.
 
 ## 2. Methods
 
@@ -94,18 +97,19 @@ $P$ = minimal true points $\cup$ maximal false points, it decides $D_m(f)\le d$ 
 (first run, M3, audited).
 
 *Meet in the middle* (levels $m+1$, $m+2$ without building them). Top $\in R_{m+1}$ iff
-top $=r\circ s$ for some $r,s\in G_m$ (top $\le r\circ s$ forces equality). Top
-$=r\vee s$ with $r,s\in R_{m+2}$... more exactly with $r,s\in\max R_{m+1}$ forces
-$B_r=B_s=P_0$ and $A_r\cup A_s=P_1$. Every such $r$ lies below an element of $C_{m+1}$
-with $B=P_0$, and enlarging $A_r$ keeps the union equal to $P_1$. So it suffices to take
+top $=r\circ s$ for some $r,s\in G_m$ (top $\le r\circ s$ forces equality). For level
+$m+2$ with $\vee$ at the top: top $=r\vee s$ with $r,s\in R_{m+1}$ forces
+$B_r=B_s=P_0$ and $A_r\cup A_s=P_1$. Every such $r$ lies below an element of $C_{m+1}$,
+which then also has $B=P_0$, and enlarging $A_r$ keeps the union equal to $P_1$. So it suffices to take
 $H=\max\{c\in C_{m+1}:B_c=P_0\}$ and test all pairs of $H$; the program does this. The
 $\wedge$ side is dual with $A_c=P_1$. Both sides are run in every run filed here (the
 option `h`, one side only, is not used).
 
 *Arrival times* (added in run 295). If the literals of variable $v$ enter at level $t_v$
 (they are pushed into $C_{t_v}$), the same induction shows that $G_d$ is the set of maximal
-$\rho(F)$ over formulas $F$ whose leaves on $v$ have depth at most $d-t_v$. Used only with
-all levels built in full.
+$\rho(F)$ over formulas $F$ whose leaves on $v$ have depth at most $d-t_v$. Used with all
+levels built in full, or with the meet in the middle or T (2.4) from a level $m$ by which
+every literal has arrived (then levels $m+1$, $m+2$ add no literal).
 
 ### 2.3 Elementary lower bounds (derived)
 
@@ -127,7 +131,9 @@ $h[A]=1$ iff $(A,P_0)\in R_{m+1}^{\downarrow}$: either $(A,P_0)\in R_m^\downarro
 $A=A_1\cup(A\setminus A_1)$ with both parts in, or $P_0=B_1\cup(P_0\setminus B_1)$ with
 $(A,B_1),(A,P_0\setminus B_1)\in R_m^\downarrow$; all $A_1\subseteq A$ and all
 $B_1\subseteq P_0$ are tried. $k[B]$ is dual. Top $\in R_{m+2}$ iff $h[A]=h[P_1\setminus A]=1$
-for some $A$, or the dual with $k$. Every split is enumerated; nothing is pruned. The
+for some $A$, or the dual with $k$. Every split is enumerated; nothing is pruned. With
+arrival times (section 5) T is used only when every literal has arrived by level $m$, so
+levels $m+1$, $m+2$ add no literal. The
 correctness of each case is the computation of 2.2 written for one fixed side.
 
 *Control* (in `checks/K-15b_xor5_table.log`): parity of $x_0,\dots,x_3$ read on 5
@@ -167,8 +173,8 @@ Every non-constant function of 4 variables has depth at most 5 (C4).
 - Upper: the balanced formula `xor5_balanced`, depth 6, 28 leaves, verified on all 32
   inputs (`checks/K-15b_verify_composed.log`).
 - Lower: R on all 32 inputs builds $G_0,\dots,G_3$ in full (10, 92, 2592, 261960 maximal
-  rectangles; 19 s). T decides levels 4 and 5: the top is not in $R_4$ and not in $R_5$
-  (`checks/K-15b_xor5_table.log`; 20 s, 0.54 GB). So no formula of depth at most 5
+  rectangles; 17 s). T decides levels 4 and 5: the top is not in $R_4$ and not in $R_5$
+  (`checks/K-15b_xor5_table.log`; 16 s, 0.54 GB). So no formula of depth at most 5
   computes $\oplus_5$. A second check of level 4 by meet in the middle, independent of
   T: "level 4: top not reached (all pairs of level 3 tried)"
   (`checks/K-15b_xor5_mitm.log`). Its level-5 part did not finish within its 14-minute
@@ -203,14 +209,33 @@ $n\le8$.
    dual, same depth). The depth of the result is the least $d$ such that $F$ has its
    $y_i$-leaves at depth at most $d-t_i$. R with arrival times computes this least $d$
    exactly over all such $F$ (`checks/K-15b_xor9_shapes.sh`, log
-   `checks/K-15b_xor9_shapes.log`). A block with $s_i\ge5$ has $t_i=6$; in depth 7 its
-   leaves would be at depth at most 1, and no formula of $\oplus$ has that form (derived:
-   if $F=(y\circ G)\circ H$ or $F=y\circ G$, setting $y$ to a constant makes $F$ constant
-   or makes $G\vee H$, $G\wedge H$ equal to both $g$ and $\neg g$ for $g=\oplus$ of the
-   rest, which is impossible; I checked the eight cases by hand, not by script). Results:
-   every shape with at most 4 blocks, namely $(4,4,1)$, $(4,3,2)$, $(3,3,3)$,
-   $(4,3,1,1)$, $(4,2,2,1)$, $(3,3,2,1)$, $(3,2,2,2)$, gives exactly 8. Shapes with 5
-   blocks: see the log (state at the time of writing in section 8).
+   `checks/K-15b_xor9_shapes.log`).
+
+   *Remark (derived).* A block with $s_i\ge5$ has $t_i=6$ (section 4). In depth 7 its
+   leaves would be at depth at most 1. This is impossible. Write $F$ for $y\oplus g$, where
+   $y=y_i$ and $g$, the parity of the other blocks, is not constant and does not depend
+   on $y$. $F$ is not a literal: a literal of $y$ does not depend on $g$, and any other
+   literal does not depend on $y$. So $F=F_1\circ F_2$. A child that contains a $y$-leaf
+   has it at depth 0 inside the child, so that child is a literal $\ell\in\{y,\neg y\}$.
+   If both children are $y$-literals, $F$ does not depend on $g$. So $F=\ell\vee F_2$ or
+   $F=\ell\wedge F_2$ with $F_2$ free of $y$. Setting $\ell=1$ (resp. $\ell=0$) makes $F$
+   constant, while $y\oplus g$ with $y$ fixed is $g$ or $\neg g$, not constant. A
+   contradiction. Checked also by computation for every shape with such a block and at
+   most 4 blocks (part 4 of the script: 10 shapes, each gives exactly 8); the shape
+   $(5,1,1,1,1)$ was stopped by its time limit.
+
+   *Results.* Every shape is a partition of 9. With all blocks at most 4 bits:
+   - 3 blocks $(4,4,1)$, $(4,3,2)$, $(3,3,3)$; 4 blocks $(4,3,1,1)$, $(4,2,2,1)$,
+     $(3,3,2,1)$, $(3,2,2,2)$: each gives exactly 8 (all levels in full).
+   - 5 blocks: $(3,3,1,1,1)$: no depth 7 (levels to 6 in full, level 7 by meet in the
+     middle, 30 s). $(3,2,2,1,1)$ and $(2,2,2,2,1)$: no depth 7 (levels to 5 in full,
+     levels 6 and 7 by the table T, 15 s each). $(4,2,1,1,1)$: **not reached** (the
+     reduction at level 5 exceeded 300 s).
+   - 6 or more blocks (including the full problem, 9 blocks of 1): not run; the methods
+     here stop at 5 variables.
+
+   So no block-substitution formula of depth 7 exists for the shapes run. This is
+   evidence, not a proof: a formula of depth 7 for $\oplus_9$ need not be of this form.
 
 So this run neither confirms nor refutes the value 7 of the seed. What is in print on
 this example, from the audited table `notes/k/K-18-self-composition-table.md`, row 3:
@@ -229,8 +254,8 @@ records $a(2)\in\{7,8\}$. I write nothing else about what is in print.
   first run's complete lower bound 4 to 5.
 - $D_m=6$. Computed, exact: R in monotone mode on the 27 minimal true and 27 maximal
   false points, $G_0,\dots,G_3$ in full (9, 81, 1476, 158223), levels 4 and 5 by meet in
-  the middle, both sides: "depth over $P>5$" (`checks/K-15b_maj3_mono.log`; 169 s,
-  peak 4.6 GB). With the monotone formula of depth 6, $D_m=6$. This settles the first
+  the middle, both sides: "depth over $P>5$" (`checks/K-15b_maj3_mono.log`; 128 s,
+  peak 6.1 GB). With the monotone formula of depth 6, $D_m=6$. This settles the first
   run's $5\le D_m\le6$.
 
 **The frontier for $D$.** Whether a De Morgan formula of depth 5 computes
@@ -245,9 +270,9 @@ would have to use negated literals.
   give no De Morgan bound beyond 4; the lower bound 5 needs inputs off the min/max set.
 - On subsets of 16 true and 16 false inputs (method T, exact per subset): 12 seeded random
   subsets from three pools (min/max points; inputs with every block of weight 1 or 2; all
-  inputs). Each admits a formula of depth at most 5 that agrees on it, most of depth 4
-  (`checks/K-15b_maj3_subsets.py`, log `checks/K-15b_maj3_subsets.log`). Subsets this
-  small are too easy to force depth 6.
+  inputs). Each admits a formula of depth at most 4 that agrees on it (11 of depth 4, one
+  of depth 3) (`checks/K-15b_maj3_subsets.py`, log `checks/K-15b_maj3_subsets.log`).
+  Subsets this small are far too easy to force depth 6; the route was dropped.
 
 ## 7. The cells on 9 and 16 variables, other than sections 5 and 6
 
@@ -287,7 +312,9 @@ Also asked: $D(\oplus_5)=6$, computed, exact (section 4); $7\le D(\oplus_9)\le8$
 1. **$\oplus_3\diamond\oplus_3$, seed 7.** Not established. What is established is
    $7\le D(\oplus_9)\le8$. The seed's 7 rests on a reported sentence without proof (K-18,
    row 3). The natural constructions of depth 7 fail: the route through $\oplus_5$
-   (because $D(\oplus_5)=6$) and every block-substitution shape with at most 4 blocks.
+   (because $D(\oplus_5)=6$) and every block-substitution shape that was run (all shapes
+   with at most 4 blocks, three of the four with 5 blocks; section 5). The value 8 is not
+   established either.
 2. **$\mathrm{maj}_3\diamond\mathrm{maj}_3$, seed "4, 5 or 6".** The value 4 is excluded:
    $D\ge5$ by a complete search. The monotone depth is 6. The cell is now "5 or 6".
 3. **Parity of 5 (claim 1, not in the table).** No disagreement with the range
@@ -299,8 +326,10 @@ No other cell disagrees.
 
 ## 10. Not verified
 
-- The lemma of 5, item 2, that a block of depth 6 cannot occur in depth 7: eight cases
-  checked by hand, no script. It only limits which shapes were run.
+- The remark of 5, item 2 (a block of depth 6 cannot occur in depth 7) is argued by
+  hand; the computation of part 4 checks it on 10 of the 11 shapes it concerns. It only
+  limits which shapes were run.
+- The shape $(4,2,1,1,1)$ for $\oplus_9$ and all shapes with 6 or more blocks: not run.
 - LB1 for $\mathrm{ite}\diamond\mathrm{ite}$ (dependence on all variables) is argued, not
   computed; the cell does not need it (R on all inputs is complete).
 - The equivalence of the closure R with the game form (Karchmer and Wigderson) is not

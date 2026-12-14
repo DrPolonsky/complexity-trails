@@ -1,12 +1,13 @@
+# run 295, Sun Dec 13 20:44:11 EST 2026; source as committed
 function sq_maj3 on n=9 variables; points minmax: |P1|=27 |P0|=27; mode monotone; full levels up to 3
 level 0: 9 maximal rectangles; top reached: no  (0.0 s)
 level 1: 81 maximal rectangles; top reached: no  (0.0 s)
 level 2: 1476 maximal rectangles; top reached: no  (0.0 s)
-level 3: 158223 maximal rectangles; top reached: no  (9.3 s)
-level 4: top not reached (all pairs of level 3 tried)  (43.6 s)
-level 4, B full: 4851 maximal rectangles  (104.6 s)
-level 4, A full: 4851 maximal rectangles  (165.7 s)
-RESULT depth over P > 5  (165.7 s)
-      168.96 real       157.63 user         8.16 sys
-          2996633600  maximum resident set size
-          4600483896  peak memory footprint
+level 3: 158223 maximal rectangles; top reached: no  (7.6 s)
+level 4: top not reached (all pairs of level 3 tried)  (36.6 s)
+level 4, B full: 4851 maximal rectangles  (82.4 s)
+level 4, A full: 4851 maximal rectangles  (127.5 s)
+RESULT depth over P > 5  (127.5 s)
+      127.58 real       126.61 user         0.90 sys
+          6125453312  maximum resident set size
+          6128538952  peak memory footprint
