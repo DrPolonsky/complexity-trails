@@ -104,3 +104,28 @@ Rules that follow from these lessons and from the owner's review of 8 Dec are in
 Changed on 8 Dec 2026, in expedition 2, by the owner's word: the marks of the usage
 watch are 90 and 95 for the five-hour window; builders commit on run branches of
 their own. See `ops/LOAD.md` and "Chair's notes" of `e2/BOARD.md`.
+
+## 6. After a crash of the machine
+
+Added by the chair on 13 Dec 2026. On that day the owner's machine went down with four
+runs in flight, and a new chair session took over.
+
+- Nothing committed was lost. Lost were: the chair's session, its agents, and the
+  scratch folder, which the restart cleared. Keep nothing of record in the scratch
+  folder: binaries and downloads only.
+- A new session cannot resume the agents of a lost session by their IDs. Each cut run
+  needs a fresh agent with a full brief. The briefs of the lost session are in its
+  transcript, `~/.claude/projects/<project>/<session>.jsonl`, in the tool calls named
+  `Agent` and `SendMessage`. Take them from there; do not rewrite them from memory.
+- First secure, then repair. The order that worked: `git status` in every worktree;
+  `git fsck`; a look for locks and half-done merges; a commit of what each cut run left
+  on disk, on its own branch, with a message that says "cut, not handed in"; only then
+  the merges of finished run branches and the new dispatches.
+- A fresh agent that continues a cut run is told: the files on disk are a colleague's
+  unreviewed draft; check each before you keep it; a result counts only if your own
+  rerun reproduces it; say in the hand-in what you took over.
+- A builder that commits as it goes loses minutes. An auditor that only saves a stub
+  loses every finding that was in its context: the stub of the cut audit held no
+  defect. Ask a long audit to write each defect into its file when it is found.
+- The session's permission mode may refuse `git push`. Then say so in the checkpoint
+  and leave the push to the owner. Do not look for a way around it.
