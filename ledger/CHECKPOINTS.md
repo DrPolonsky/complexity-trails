@@ -637,3 +637,64 @@ corrected (run 169); the second audit of A-11 passed with three minor defects (r
   linear size for circuits" in hypothesis X2 include restricted classes such as
   depth-$d$ threshold circuits and $\mathsf{AC}^0$?
 
+## Checkpoint 16, 13 Dec 2026, 22:51 EST: two crashes of the machine; the memory watch; addendum 2 (block 5)
+
+- **Profile.** `standard`. Usage watch now: 40 percent of the five-hour window (resets
+  02:30), 19 percent of the week. Memory watch now: the team at 0.4 GB of 40; guard on.
+- **The crashes.** The owner's machine went down at about 19:58 and the chair's session
+  ended again at about 20:48. The owner's word of 22:25: memory was the cause; the team
+  held more than 50 GB on a machine of 16 GB. Nothing committed was lost either time.
+  Cut and made anew by fresh agents: runs 292, 293 and 294 (as runs 295, 296 and 298),
+  and run 300 (as run 301). The record is in "Chair's notes" of `e2/BOARD.md` and in
+  sections 6 and 7 of `ops/LESSONS.md`.
+- **The memory watch.** `tools/mem_watch.py`, on the owner's word, wired in
+  `.claude/settings.json`: a line at each prompt, a notice at 30 GB, a cap for each job
+  (8 GB unless a brief names another), a guard that stops the largest job at 40 GB. The
+  rule is `ops/LOAD.md`, "Memory"; the common briefs and the role files carry it. At
+  most one computation run at a time.
+- **Taken in since Checkpoint 15.** The draft note K-22 with its script (seeds N41 to
+  N46, issues K-22 to K-26 and Z-27), by the chair session of 20:10. Addendum 2 to
+  package K1, `WP-K1-ADD2.md` (seeds N47 to N57, issues K-27 to K-30, K-07 moved up),
+  with three programs and two logs, filed in `checks/` as `K-30_*`, unchanged and not
+  run by the chair.
+- **Runs.** 288 to 304, as the run log of `e2/BOARD.md` lists them. Running: 301 to 304.
+- **Audited-pass.** K-11, prior art for kernel K1 (third audit, run 288), merged to
+  `main`.
+- **Audited-fail, in rework.**
+  - K-06, the note for gate E2-1 (run 298): six major defects, all in part 6 or by
+    omission, nineteen minor; parts 1 to 5 and 7 match their files, by the auditor. The
+    second builder run is running (run 302).
+  - K-14, one-sided coins (run 297): three major defects, eighteen minor; the
+    mathematics of sections 1 to 4 and 6 to 8 confirmed, by the auditor. The second
+    builder run is running (run 303).
+- **Stuck, ruled.** R-01, the reach table: two fails (runs 263, 289); ruling
+  `2026-12-13-R-01-chair-1.md`; the third builder run is handed in (run 296). Its
+  audit, a diff read, was cut once (run 300) and is running anew (run 301).
+- **Handed in, not audited.** The second run of K-15, `notes/k/K-15b-tiny-bases.md`
+  (run 295): its audit is owed and takes the computation place next. The sheet of K-22
+  (run 299): its audit is running (run 304). M-11, M-12, M-13 and K-10 as before.
+- **Where the gates stand.** E2-1: M-10 audited; K-06 in its second builder run; R-01
+  in its third audit. E2-K1: K-11 audited; K-12 ruled; K-14 in its second builder run.
+- **Next, in this order.** The verdicts of runs 301 and 304. The diff reads of K-06 and
+  K-14 when their builders hand in. The audit of the second run of K-15. K-07 (scout,
+  tree evaluation). Short scout runs for K-27, K-28, K-19, K-20 and the scout part of
+  K-21. The audits of M-11, M-12, M-13 and K-10. Then K-30 (computation), K-25, Z-27,
+  K-29. K-13 and K-17 wait for gate E2-K1.
+- **For the owner.**
+  1. The push is the owner's: the session's permission mode refuses `git push`. Pushed
+     by the owner at about 22:50: `main` at `bb70e69`, `team/k` at `7b6c3c2`, `team/m`
+     at `10c27fa`, `team/r` at `8aed276`. What is committed after that waits for the
+     next push.
+  2. The source of K-22 has no DOI and no arXiv number, by the scout's hand-in, which
+     is not audited yet. The sheet cites it by repository, full commit hash, path and
+     date. Rule 5 of `CLAUDE.md` asks for a DOI or an arXiv identifier: the owner
+     decides whether that form of citation stands.
+  3. For the analysis session: N57 says that sheet K-15 left the cell of the monotone
+     depth of the square of the majority of three open. The second run of K-15 was
+     merged after the commit that the addendum read. It hands in the same value, by
+     another program. Neither is audited.
+  4. The guard stops the largest job at 40 GB. The owner said "when possible"; the
+     chair set the mark and reported it. The owner may set another.
+  5. Carried from Checkpoint 15: the sources to fetch by browser, listed there; the
+     question of the R-01 builder on the words "above linear size for circuits" in
+     hypothesis X2.
