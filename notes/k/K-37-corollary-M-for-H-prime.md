@@ -39,7 +39,10 @@ Nothing is taken from the seeds of `e2/STATE.md`, from the files `WP-K*.md`, or 
    $t(m)<c\log(2m+\log m)\le c\log(3m)$ for every $m\ge\max(m_0,2,\frac12\log n_1)$, so
    $t(m)\le2c\log m$ once also $m\ge3$; it certifies $H'(t)$ for no $t$ with
    $t(m)/\log m\to\infty$. For $H$ the bound was $c(1+\log m)=c\log(2m)$; the excess is
-   $c\log(1+\frac{\log m}{2m})$, which tends to 0.
+   $c\log(1+\frac{\log m}{2m})$, which tends to 0. At the pairs $(m_2(N),k_2(N))$ of
+   K-04's route the price is larger: computed, the gate $\sigma$ fits for 229813 of the
+   1049590 values of $N$ that K-05 checked, where K-05's gate fits for 1033146 (Section
+   4).
 2. **Exactly one step of the proof for $H$ uses that the same function stands at every
    level:** in Lemma M, "the tree of Lemma O1a is an $h$-circuit for it", together with
    the use of Definition R "with the gate $h$". The tree for $h_1\diamond\dots\diamond h_k$
@@ -324,7 +327,16 @@ lemma is missing. What the extension costs, exactly:
 - in N8's case, the certificate is used at $k^*=\lceil2m/\log m\rceil$ in place of
   $\lceil m/\log m\rceil$, and the bound on $t(m)$ is $c\log(2m+\log m)$ in place of
   $c\log(2m)$;
-- for robust$^\sharp$ methods nothing changes.
+- for robust$^\sharp$ methods nothing changes;
+- at the pairs of K-04's route the price is not small. Under P2 the slack between
+  $\lfloor k\log m\rfloor$ and $m$ is about $\log L$, and $\lceil\log k\rceil$ is about
+  $\log L-\log\log L$. Computed (part D of the script): over K-05's set of 1049590
+  values of $N$, the gate $h$ of fan-in $m_2(N)$ fits ($2^m\le m^k$) for 1033146 values,
+  as K-05's log says; the gate $\sigma$ fits ($2^{m+\lceil\log k\rceil}\le m^k$) for
+  229813 values. The first $N$ where $\sigma$ does not fit and $h$ does is $N=256$
+  ($m=5$, $k=3$: $2^{7}=128>125=5^3$). This does not touch Corollary M$'$, which uses
+  $k^*=\lceil2m/\log m\rceil$, but it changes what the corollary says of K-04's route
+  (Section 5, item 1).
 
 **Not argued here.** Whether Lemma M$'$ holds with the plain fan-in condition
 $m\le\ell(n)$ for one gate function per circuit. The script's part B shows only that the
@@ -347,8 +359,10 @@ same fan-in and charge, certifies $H'(t)$ only if $t(m)\le c(1+\log m)$ for all 
 the same bound as for $H$ (Corollary M$^\sharp$). (3) (reading) So the limit that K-05
 proves for $H$ is not an artefact of the one function at all levels: the working target
 $H'(t)$ with $t(m)/\log m\to\infty$, which the owner fixed at gate E2-1, meets the same
-wall, up to a change of $c\log(1+\frac{\log m}{2m})$ in the bound. The rate at which the
-method is stopped is $t(m)=\Theta(\log m)$ with the constant $c$ of the charge.
+wall, up to a change of $c\log(1+\frac{\log m}{2m})$ in the bound, as long as the
+certificate is asked for every $k$, as $H'$ asks. The rate at which the method is
+stopped is $t(m)=\Theta(\log m)$ with the constant $c$ of the charge. For the pairs of
+P2 alone the wall is thinner: item 1 below.
 
 *What it does not say.* (1) It uses the certificate only at $k\in K'(m)$; in N8's case
 the proof uses $k^*=\lceil2m/\log m\rceil$, and every $k\in K'(m)$ has
@@ -356,9 +370,16 @@ $m+\lceil\log k\rceil\le\lfloor k\log m\rfloor$, so $k\ge m/\log m$. A method th
 proves $D(h_1\diamond\dots\diamond h_k)\ge k\,t(m)$ only for smaller $k$ is not limited
 by it. (reading) $H'(t)$ asks for every $k$; K-04's route uses one pair
 $(m_2(N),k_2(N))$ per $N$. For that pair the gate $\sigma$ is allowed in N8's case iff
-$2^{m+\lceil\log k\rceil}\le m^k$; the script's part D counts the $N$ for which this
-holds (Section 6). At an $N$ where it fails, Corollary M$'$ says nothing about the bound
-that a method gives for the pair $(m_2(N),k_2(N))$. (2) It says nothing on $\mu(T_N)$,
+$2^{m+\lceil\log k\rceil}\le m^k$. Computed (part D): this holds for 229813 of the
+1049590 values of $N$ checked, against 1033146 for the gate $h$ of K-05 (Section 4).
+At an $N$ where it fails, Lemma M$'$ says nothing about the bound that a method robust
+in N8's case gives for $h_1\diamond\dots\diamond h_{k_2(N)}$ on $m_2(N)$ bits. (reading)
+So for a version of the target that asks only for the pairs of P2, such as the one of
+K-06, part 6 ($\limsup_ND(h_1\diamond\dots\diamond h_{k_2(N)})/\log N=\infty$), the limit
+of this note applies at fewer $N$ than K-05's limit does for the same version with one
+function; for robust$^\sharp$ methods it applies at the same $N$ as K-05's. Whether a
+method robust in N8's case can certify that version along the $N$ where $\sigma$ does
+not fit is not argued here. (2) It says nothing on $\mu(T_N)$,
 for the reason K-05 gives for $H$ (its item 3): whether a method robust in N8's case can
 have $\mu(T_N)=\omega(\log N)$ is not argued; $T_N$ reads its tables as inputs, and the
 limit is about the composed functions with the tables fixed. (3) It is a limit on
@@ -394,7 +415,23 @@ the memory watch. Parts:
   (the condition of K-05; K-05's log gives 1033146) and with
   $2^{m+\lceil\log k\rceil}\le m^k$ (the condition here).
 
-Results: Section 6 of this note is filled in from the log below.
+**Results** (log `checks/K-37_selector_tree.log`; 10.3 s; peak 0.01 GB under the
+memory watch):
+- A: all assertions hold. $k=1$ is the degenerate case: $b=0$, $\sigma=h_1$, one gate.
+  $k=2$, $m=2$, all 256 pairs: $\sigma$ on 3 bits, 3 gates, 2 on every path from a
+  variable. $k=3$, $m=2$, all 4096 triples: $\sigma$ on 4 bits, 7 gates. Also $k=5$
+  ($b=3$, with unused codes) on random tuples.
+- B: such trees compute 136 functions on 4 bits; $h_1\diamond h_2$ is among them for 136
+  of the 256 pairs; $\mathrm{AND}\diamond\mathrm{XOR}$ is not. So the step "the tree is an
+  $h$-circuit" fails as written for distinct functions (for this shape of circuit only).
+- C: all integer assertions hold for $2\le m\le3000$: $k^*\le2m$, $k^*\le2^m$,
+  $2^{m+\lceil\log k^*\rceil}\le m^{k^*}$, $16\le m^{k^*}<4^m\,m$. The largest value of
+  $\log(2m+\log m)-(1+\log m)$ in the range is 0.338, at $m=3$ (floating point, reported
+  only, not used).
+- D: 1049590 values of $N$; K-05's condition holds for 1033146 (the count of K-05's log,
+  reproduced by an independent implementation of P2); the condition for $\sigma$ holds
+  for 229813. It fails for $L=\lfloor\log N\rfloor\in\{8,\dots,14,18,19,20\}$ and for
+  most $L\le400$ above (the list is in the log).
 
 ## 7. What is in print
 
@@ -406,8 +443,10 @@ the function computed by these oracles'", and Chen and others, p. 25:10, a depth
 bound "cannot be extended to circuits containing a certain number of oracles of fan-in
 $n^\varepsilon$"; the sheet's verdict: "No source found that states the consequence for
 depth methods and $H(t)$, after a search under: S1 to S5; T2 to T4, T8, T9; K-04 search
-Q13 to Q15." Row A5 (M-06, Section 1): Definition 11 of Chen and others fixes one
-language $\mathcal O$, and "There is no formal definition of 'the locality barrier'".
+Q13 to Q15." Row A5 quotes M-06, Section 1: "There is no formal definition of 'the
+locality barrier'". K-05, 4.3, records from M-06, 1.1, that Definition 11 of Chen and
+others asks the oracle circuits to compute $L$ "for some language $\mathcal O$", one
+function per fan-in.
 For $H'(t)$, for distinct functions per level, and for the selector of Lemma U: not
 searched in this run.
 
@@ -425,7 +464,8 @@ searched in this run.
 | Lemma M$^\sharp$ | 3.3 | derived |
 | Corollary M$'$ (a), (b), (c) | 3.4 | derived; (b) arithmetic computed once rerun (part C); (c) uses K-04 Lemma 2 and Lemma P2 item 2, proved (`ledger/2026-12-09-K-04-chair-2.md`) |
 | Corollary M$^\sharp$ | 3.4 | derived; (b) rests on the arithmetic of K-05's Corollary M (b), proved (`ledger/2026-12-09-K-05-chair-2.md`) |
-| No step fails; the cost of the extension | 4 | derived |
+| No step fails; the cost of the extension | 4 | derived; the counts under P2 computed once rerun (part D) |
+| Part B: the one-function tree of K-05's shape misses $\mathrm{AND}\diamond\mathrm{XOR}$; 136 of 256 pairs | 6 | computed once rerun |
 | Whether Lemma M$'$ holds with fan-in $m$ for one gate function | 4 | not argued |
 | What the limit says and does not say | 5 | derived; the sentences marked (reading) are readings |
 | What is in print | 7 | quoted from an audited sheet; nothing searched |
