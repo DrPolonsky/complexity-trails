@@ -1,0 +1,39 @@
+0. ln 2 enclosed: 0.693147180560 < ln 2 <= 0.693147180560 (series, tail bound proved in the comment)
+
+1. Section 4, Props 4.6 and 4.7; section 2.2 (K-14 figures)
+  (1/8) log2(4/3) >= 0.05187 (rounded down): 2^158504 >= 3^100000: True
+  first version, (1/8) log2(4/3) >= 0.05188: 2^158496 >= 3^100000: False (false, as the audit found: D3)
+  3/(128*2) + 1/64 = 7/256 <= 0.02735 (rounded up): True
+  0.05187 - 0.02735 = 0.02452 >= 0.0245: True
+  Prop 4.7: 3/128 + 1/32 = 7/128 < 0.0547 (rounded up): True
+  Prop 4.7: 0.125 - 0.0547 = 0.0703 >= 0.07: True
+  1 + log2 ln 2 < 0.472: U^1000 * 2^528 < 1 with U >= ln 2: True
+  2 + 2 log2 ln 2 < 2 - 1.056 = 0.944 < 0.95: follows from the line above: True
+  and 1 + log2 ln 2 > 0.47: Lo^1000 * 2^530 > 1: True
+
+2. Section 4, Prop 4.4: the bound (3/4)^T + 2^-T and the seed's 2 (3/4)^T, T = 2^(m-3)
+  m=3: (3/4)^T+2^-T = 5/4 (<1: False); 2(3/4)^T = 3/2 (<1: False)
+  m=4: (3/4)^T+2^-T = 13/16 (<1: True); 2(3/4)^T = 9/8 (<1: False)
+  m=5: (3/4)^T+2^-T = 0.37890625 (<1: True); 2(3/4)^T = 81/128 (<1: True)
+  m=6: (3/4)^T+2^-T = 0.1040191650390625 (<1: True); 2(3/4)^T = 0.200225830078125 (<1: True)
+  m=7: (3/4)^T+2^-T = 0.010037854546681046 (<1: True); 2(3/4)^T = 0.020045191515237093 (<1: True)
+  m=8: (3/4)^T+2^-T = 0.00010045265855127694 (<1: True); 2(3/4)^T = 0.00020090485144126657 (<1: True)
+  so (3/4)^T+2^-T < 1 exactly from m=4 on, 2(3/4)^T < 1 exactly from m=5 on (both decrease in T)
+
+3. Lemma 4.5: 2(2m^2+2) = 4(m^2+1) <= 8 m^2 for m >= 1 (proof: m^2 >= 1); checked for m <= 10^4
+  True
+
+4. Props 4.4, 4.7, 4.7': the counts of equations
+  m=3..11: |U| >= 2^(m-2), rank >= T; s=m-2: 2^(m-1) equations; s=m-1: 2^(m-2) equations: True
+
+5. Corollary 3.4 (3): the example at k=1 (h = and2, R = {0,1}, nu = h, rho = id, delta = 1)
+  D(and2) = 1, B = 1; hypothesis B <= kD(h) - (k-1)delta = 1: True; conclusion D(nu1<>rho) = 1 <= D(nu1)+D(rho)-delta = 0: False
+
+6. Section 5, Prop 5.1: the expected cost of phase 1 is exactly 4 (2 bits a round, rounds geometric with mean 2)
+  partial sum + closed-form tail = 4 exactly (R = 10, 50): True
+
+7. Section 2.2: log ln|X| < k log m + log ln 2 when |X| <= 2^(m^k) - 1 (ln is increasing; ln(2^N - 1) < N ln 2)
+  algebra only; no rounded constant beyond part 1
+
+all constant checks passed
+mem_watch: peak 0.00 GB of a cap of 4.0 GB (read about once a second); 1 s; exit 0
