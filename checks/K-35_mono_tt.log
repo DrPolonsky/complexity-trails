@@ -1,0 +1,70 @@
+$ cc -O3 -Wall -o K-35_mono_tt checks/K-35_mono_tt.c
+  (Apple clang version 21.0.0 (clang-2100.4.1.1); built in the scratch folder)
+$ ./K-35_mono_tt   (under tools/mem_watch.py run --gb 8 --minutes 5)
+
+T_1: 81 functions, T_2: 3273 functions (the same for every target)
+cases per target: 5357901 pairs (a,b) of T_2 with a <= b in the list, two operations each
+AND3        <> AND3       : F in T_2: no, F in T_3: no; constants met: 0; |B| = 0, |A| = 0; maximal of B: 0, minimal of A: 0; OR pairs of maximal elements equal to F: 0, AND pairs of minimal elements: 0 => D_m >= 4 (depth-4 phase not run)  (0.05 s)
+AND3        <> OR3        : F in T_2: no, F in T_3: no; constants met: 0; |B| = 0, |A| = 0; maximal of B: 0, minimal of A: 0; OR pairs of maximal elements equal to F: 0, AND pairs of minimal elements: 0 => D_m >= 4 (depth-4 phase not run)  (0.02 s)
+  cross-check: 27 minimal ones, 9 maximal zeros; distinct records of B: 352, of A: 256
+AND3        <> MAJ3       : F in T_2: no, F in T_3: no; constants met: 0; |B| = 522, |A| = 613782; maximal of B: 81, minimal of A: 2610; OR pairs of maximal elements equal to F: 0, AND pairs of minimal elements: 0 => D_m >= 5  (0.15 s)
+AND3        <> x0&(x1|x2) : F in T_2: no, F in T_3: no; constants met: 0; |B| = 0, |A| = 0; maximal of B: 0, minimal of A: 0; OR pairs of maximal elements equal to F: 0, AND pairs of minimal elements: 0 => D_m >= 4 (depth-4 phase not run)  (0.02 s)
+AND3        <> x0|(x1&x2) : F in T_2: no, F in T_3: no; constants met: 0; |B| = 0, |A| = 0; maximal of B: 0, minimal of A: 0; OR pairs of maximal elements equal to F: 0, AND pairs of minimal elements: 0 => D_m >= 4 (depth-4 phase not run)  (0.02 s)
+OR3         <> AND3       : F in T_2: no, F in T_3: no; constants met: 0; |B| = 0, |A| = 0; maximal of B: 0, minimal of A: 0; OR pairs of maximal elements equal to F: 0, AND pairs of minimal elements: 0 => D_m >= 4 (depth-4 phase not run)  (0.02 s)
+OR3         <> OR3        : F in T_2: no, F in T_3: no; constants met: 0; |B| = 0, |A| = 0; maximal of B: 0, minimal of A: 0; OR pairs of maximal elements equal to F: 0, AND pairs of minimal elements: 0 => D_m >= 4 (depth-4 phase not run)  (0.02 s)
+  cross-check: 9 minimal ones, 27 maximal zeros; distinct records of B: 256, of A: 352
+OR3         <> MAJ3       : F in T_2: no, F in T_3: no; constants met: 0; |B| = 613782, |A| = 522; maximal of B: 2610, minimal of A: 81; OR pairs of maximal elements equal to F: 0, AND pairs of minimal elements: 0 => D_m >= 5  (0.15 s)
+OR3         <> x0&(x1|x2) : F in T_2: no, F in T_3: no; constants met: 0; |B| = 0, |A| = 0; maximal of B: 0, minimal of A: 0; OR pairs of maximal elements equal to F: 0, AND pairs of minimal elements: 0 => D_m >= 4 (depth-4 phase not run)  (0.02 s)
+OR3         <> x0|(x1&x2) : F in T_2: no, F in T_3: no; constants met: 0; |B| = 0, |A| = 0; maximal of B: 0, minimal of A: 0; OR pairs of maximal elements equal to F: 0, AND pairs of minimal elements: 0 => D_m >= 4 (depth-4 phase not run)  (0.02 s)
+  cross-check: 3 minimal ones, 27 maximal zeros; distinct records of B: 4, of A: 61285
+MAJ3        <> AND3       : F in T_2: no, F in T_3: no; constants met: 0; |B| = 30, |A| = 1780464; maximal of B: 3, minimal of A: 4176; OR pairs of maximal elements equal to F: 0, AND pairs of minimal elements: 0 => D_m >= 5  (0.46 s)
+  cross-check: 27 minimal ones, 3 maximal zeros; distinct records of B: 61285, of A: 4
+MAJ3        <> OR3        : F in T_2: no, F in T_3: no; constants met: 0; |B| = 1780464, |A| = 30; maximal of B: 4176, minimal of A: 3; OR pairs of maximal elements equal to F: 0, AND pairs of minimal elements: 0 => D_m >= 5  (0.43 s)
+  cross-check: 27 minimal ones, 27 maximal zeros; distinct records of B: 613, of A: 613
+MAJ3        <> MAJ3       : F in T_2: no, F in T_3: no; constants met: 0; |B| = 29865, |A| = 29865; maximal of B: 2259, minimal of A: 2259; OR pairs of maximal elements equal to F: 0, AND pairs of minimal elements: 0 => D_m >= 5  (0.07 s)
+  cross-check: 12 minimal ones, 12 maximal zeros; distinct records of B: 106, of A: 236
+MAJ3        <> x0&(x1|x2) : F in T_2: no, F in T_3: no; constants met: 0; |B| = 7412, |A| = 143011; maximal of B: 300, minimal of A: 777; OR pairs of maximal elements equal to F: 0, AND pairs of minimal elements: 0 => D_m >= 5  (0.06 s)
+  cross-check: 12 minimal ones, 12 maximal zeros; distinct records of B: 236, of A: 106
+MAJ3        <> x0|(x1&x2) : F in T_2: no, F in T_3: no; constants met: 0; |B| = 143011, |A| = 7412; maximal of B: 777, minimal of A: 300; OR pairs of maximal elements equal to F: 0, AND pairs of minimal elements: 0 => D_m >= 5  (0.06 s)
+x0&(x1|x2)  <> AND3       : F in T_2: no, F in T_3: no; constants met: 0; |B| = 0, |A| = 0; maximal of B: 0, minimal of A: 0; OR pairs of maximal elements equal to F: 0, AND pairs of minimal elements: 0 => D_m >= 4 (depth-4 phase not run)  (0.02 s)
+x0&(x1|x2)  <> OR3        : F in T_2: no, F in T_3: no; constants met: 0; |B| = 0, |A| = 0; maximal of B: 0, minimal of A: 0; OR pairs of maximal elements equal to F: 0, AND pairs of minimal elements: 0 => D_m >= 4 (depth-4 phase not run)  (0.02 s)
+  cross-check: 18 minimal ones, 12 maximal zeros; distinct records of B: 301, of A: 158
+x0&(x1|x2)  <> MAJ3       : F in T_2: no, F in T_3: no; constants met: 0; |B| = 13469, |A| = 93079; maximal of B: 327, minimal of A: 583; OR pairs of maximal elements equal to F: 0, AND pairs of minimal elements: 0 => D_m >= 5  (0.05 s)
+x0&(x1|x2)  <> x0&(x1|x2) : F in T_2: no, F in T_3: no; constants met: 0; |B| = 0, |A| = 0; maximal of B: 0, minimal of A: 0; OR pairs of maximal elements equal to F: 0, AND pairs of minimal elements: 0 => D_m >= 4 (depth-4 phase not run)  (0.02 s)
+x0&(x1|x2)  <> x0|(x1&x2) : F in T_2: no, F in T_3: no; constants met: 0; |B| = 0, |A| = 0; maximal of B: 0, minimal of A: 0; OR pairs of maximal elements equal to F: 0, AND pairs of minimal elements: 0 => D_m >= 4 (depth-4 phase not run)  (0.02 s)
+x0|(x1&x2)  <> AND3       : F in T_2: no, F in T_3: no; constants met: 0; |B| = 0, |A| = 0; maximal of B: 0, minimal of A: 0; OR pairs of maximal elements equal to F: 0, AND pairs of minimal elements: 0 => D_m >= 4 (depth-4 phase not run)  (0.02 s)
+x0|(x1&x2)  <> OR3        : F in T_2: no, F in T_3: no; constants met: 0; |B| = 0, |A| = 0; maximal of B: 0, minimal of A: 0; OR pairs of maximal elements equal to F: 0, AND pairs of minimal elements: 0 => D_m >= 4 (depth-4 phase not run)  (0.02 s)
+  cross-check: 12 minimal ones, 18 maximal zeros; distinct records of B: 158, of A: 301
+x0|(x1&x2)  <> MAJ3       : F in T_2: no, F in T_3: no; constants met: 0; |B| = 93079, |A| = 13469; maximal of B: 583, minimal of A: 327; OR pairs of maximal elements equal to F: 0, AND pairs of minimal elements: 0 => D_m >= 5  (0.05 s)
+x0|(x1&x2)  <> x0&(x1|x2) : F in T_2: no, F in T_3: no; constants met: 0; |B| = 0, |A| = 0; maximal of B: 0, minimal of A: 0; OR pairs of maximal elements equal to F: 0, AND pairs of minimal elements: 0 => D_m >= 4 (depth-4 phase not run)  (0.02 s)
+x0|(x1&x2)  <> x0|(x1&x2) : F in T_2: no, F in T_3: no; constants met: 0; |B| = 0, |A| = 0; maximal of B: 0, minimal of A: 0; OR pairs of maximal elements equal to F: 0, AND pairs of minimal elements: 0 => D_m >= 4 (depth-4 phase not run)  (0.02 s)
+
+TABLE2 (second method; ">= 5": no monotone formula of depth <= 4; "= 4": not in T_3 and a pair of depth 3 gives F;
+        ">= 4 (not in T_3)": no monotone formula of depth <= 3, depth-4 phase not run)
+TABLE2 AND3        AND3        >= 4 (not in T_3)
+TABLE2 AND3        OR3         >= 4 (not in T_3)
+TABLE2 AND3        MAJ3        >= 5
+TABLE2 AND3        x0&(x1|x2)  >= 4 (not in T_3)
+TABLE2 AND3        x0|(x1&x2)  >= 4 (not in T_3)
+TABLE2 OR3         AND3        >= 4 (not in T_3)
+TABLE2 OR3         OR3         >= 4 (not in T_3)
+TABLE2 OR3         MAJ3        >= 5
+TABLE2 OR3         x0&(x1|x2)  >= 4 (not in T_3)
+TABLE2 OR3         x0|(x1&x2)  >= 4 (not in T_3)
+TABLE2 MAJ3        AND3        >= 5
+TABLE2 MAJ3        OR3         >= 5
+TABLE2 MAJ3        MAJ3        >= 5
+TABLE2 MAJ3        x0&(x1|x2)  >= 5
+TABLE2 MAJ3        x0|(x1&x2)  >= 5
+TABLE2 x0&(x1|x2)  AND3        >= 4 (not in T_3)
+TABLE2 x0&(x1|x2)  OR3         >= 4 (not in T_3)
+TABLE2 x0&(x1|x2)  MAJ3        >= 5
+TABLE2 x0&(x1|x2)  x0&(x1|x2)  >= 4 (not in T_3)
+TABLE2 x0&(x1|x2)  x0|(x1&x2)  >= 4 (not in T_3)
+TABLE2 x0|(x1&x2)  AND3        >= 4 (not in T_3)
+TABLE2 x0|(x1&x2)  OR3         >= 4 (not in T_3)
+TABLE2 x0|(x1&x2)  MAJ3        >= 5
+TABLE2 x0|(x1&x2)  x0&(x1|x2)  >= 4 (not in T_3)
+TABLE2 x0|(x1&x2)  x0|(x1&x2)  >= 4 (not in T_3)
+total 1.82 s
+mem_watch: peak 0.67 GB of a cap of 8.0 GB (read about once a second); 2 s; exit 0
