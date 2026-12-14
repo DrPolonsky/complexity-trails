@@ -1,0 +1,9 @@
+manifest rows: 9870
+duplicate paths in manifest: 0
+rows checked: 9870 mismatches: 0 missing: 0
+files on disk: 9871 without a manifest row: 0
+files on disk under lean/OAI/Hierarchy/: 9819
+  of which .lean: 9819
+  directories: 1
+  newline count: 1021691 bytes: 57528549
+mem_watch: peak 0.02 GB of a cap of 8.0 GB (read about once a second); 2 s; exit 0

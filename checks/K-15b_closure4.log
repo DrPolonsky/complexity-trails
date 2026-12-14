@@ -1,0 +1,26 @@
+# build: cc -O2 -o closure4 checks/K-15b_closure4.c (Apple clang version 21.0.0 (clang-2100.4.1.1)); run Sun Dec 13 20:21:18 EST 2026
+layer 0: 8 functions
+layer 1: 58 functions of depth <= 1 (added 50)
+layer 2: 742 functions of depth <= 2 (added 684)
+layer 3: 17806 functions of depth <= 3 (added 17064)
+layer 4: 65440 functions of depth <= 4 (added 47634)
+layer 5: 65536 functions of depth <= 5 (added 96)
+layer 6: 65536 functions of depth <= 6 (added 0)
+D(and2) = 1   (truth table 0x8888)
+D(and3) = 2   (truth table 0x8080)
+D(and4) = 2   (truth table 0x8000)
+D(or2) = 1   (truth table 0xeeee)
+D(or3) = 2   (truth table 0xfefe)
+D(or4) = 2   (truth table 0xfffe)
+D(xor2) = 2   (truth table 0x6666)
+D(xor3) = 4   (truth table 0x9696)
+D(xor4) = 4   (truth table 0x6996)
+D(ite) = 2   (truth table 0xd8d8)
+D(maj3) = 3   (truth table 0xe8e8)
+D(t24) = 3   (truth table 0xfee8)
+D(sq_and2) = 2   (truth table 0x8000)
+D(sq_or2) = 2   (truth table 0xfffe)
+D(sq_xor2) = 4   (truth table 0x6996)
+largest depth of a non-constant function of 4 variables: 5
+        2.28 real         2.11 user         0.00 sys
+             1589248  maximum resident set size
