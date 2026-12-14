@@ -51,6 +51,12 @@ work needs. The expedition is a team of teams: M, K, R, P, L, Z.
 
 - Resolve every DOI or arXiv identifier and compare title, first author and year
   before use. A guessed identifier is not an identifier.
+- A source with neither, kept in a public GitHub repository, is cited with a `github`
+  tag in their place (rule 5 of `CLAUDE.md`; the owner's word of 13 Dec 2026):
+  `github:<owner>/<repository>@<full commit hash>`, with the path of the file. Resolve
+  it too: open the repository at that commit and check that the path holds the file,
+  with its title and date. Search the registries first: the tag is used only when no
+  DOI and no arXiv identifier is found.
 - Use open copies: arXiv, author pages, open publisher pages. Never use a shadow
   library. What cannot be opened is listed for the owner.
 - Record read depth: full text, sections, summary of the full text, abstract, memory.

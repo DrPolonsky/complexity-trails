@@ -290,7 +290,13 @@ Proposed by hand-ins, or split off by the chair, and added by the chair.
     and no hand-in cites the draft as a source.
   - The source has no DOI and no arXiv number known to the draft (rule 5 of
     `CLAUDE.md`). K-22 searches the registries; failing that it cites repository, full
-    commit hash, path and date, and the chair reports this to the owner.
+    commit hash, path and date, and the chair reports this to the owner. Reported in
+    Checkpoint 16. The owner's word of 13 Dec, 23:00 EST: "for citation, use "github"
+    tag where you would use DOI or arXiv. Update Rule 5 accordingly." Done by the chair:
+    rule 5 of `CLAUDE.md` and "Sources" of `ops/PROTOCOL.md` now name the tag
+    `github:<owner>/<repository>@<full commit hash>`, with the path of the file. The
+    form of the tag is the chair's; the owner may set another. The sheet of K-22 takes
+    the tag in its second run.
   - Not covered by a proposed row: N42, and N46, items 1 to 4. The chair names N42 and
     N46, item 1, in the dispatch of K-22 for a check against the source. Their
     mathematics waits for K-24 or for a later row; the owner's word decides.
