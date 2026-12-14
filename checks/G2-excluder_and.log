@@ -1,0 +1,10 @@
+m n | least GA-1 depth on the restricted pairs | ceil(log m)+ceil(log n) | ceil(log mn) = D(AND_mn)
+2 2 | 2 | 2 | 2
+2 3 | 3 | 3 | 3
+3 3 | 4 | 4 | 4
+3 5 | 5 | 5 | 4
+5 3 | 5 | 5 | 4
+3 6 | 5 | 5 | 5
+4 4 | 4 | 4 | 4
+done: in every case the least depth equals ceil(log m)+ceil(log n), as Proposition A says it is at least
+mem_watch: peak 0.04 GB of a cap of 2.0 GB (read about once a second); 10 s; exit 0
