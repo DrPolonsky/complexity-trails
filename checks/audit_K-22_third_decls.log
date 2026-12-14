@@ -1,0 +1,291 @@
+=== Models.lean:26  (file has 107 lines)
+    25| /-- At most `s` binary operation gates, with arbitrary scalar or variable leaves. -/
+    26| def HasFormula {F : Type*} {σ : Type} [Field F] (s : ℕ) (p : MvPolynomial σ F) : Prop :=
+=== Models.lean:30  (file has 107 lines)
+    29| /-- The independent scalar coefficients of an affine-linear edge label. -/
+    30| structure Affine (F : Type u) (σ : Type) where
+=== Models.lean:82  (file has 107 lines)
+    82| def ABP.size {F : Type*} {σ : Type} (g : ABP F σ) : ℕ := g.vertices + g.rows.edgeCount
+=== Models.lean:88  (file has 107 lines)
+    87| /-- Vertices and edges together use at most `s` units of size. -/
+    88| def HasABP {F : Type*} {σ : Type} [Field F] [Fintype σ] (s : ℕ) (p : MvPolynomial σ F) : Prop :=
+=== CircuitBorderExtension.lean:16  (file has 69 lines)
+    15| /-- A formal polynomial admits a circuit with at most the given number of operation gates. -/
+    16| abbrev HasCircuit (s : ℕ) (f : MvPolynomial σ F) : Prop := Computability.VPVNP.circuitSize f ≤ s
+=== GridCircuitTransfer.lean:14  (file has 56 lines)
+    14| abbrev circuitModel (K : Type*) [Field K] : SizeModel K := fun _ _ => HasCircuit
+=== PathFormulaTransfer.lean:14  (file has 43 lines)
+    14| abbrev formulaModel (K : Type*) [Field K] : SizeModel K := fun _ _ => HasFormula
+=== FixedGraphABP.lean:18  (file has 61 lines)
+    18| abbrev abpModel (K : Type*) [Field K] : SizeModel K :=
+=== DegreeBorder.lean:20  (file has 76 lines)
+    18| /-- Zariski closure of the attainable degree-component vectors at size at most `s`.
+    19| The predicate `model s q` describes exact formal outputs over `K`. -/
+    20| def degreeModelClosure (model : ℕ → MvPolynomial σ K → Prop) (d s : ℕ) :
+    21|     Set (Computability.BorderVNP.DegreeMonomial σ d → K) :=
+=== DegreeBorder.lean:26  (file has 76 lines)
+    24| /-- A target over `F` meets the degree-component border bound if its coefficient
+    25| vector after scalar extension belongs to the attainable image closure. -/
+    26| def DegreeBorderAtMost (model : ℕ → MvPolynomial σ (AlgebraicClosure F) → Prop)
+    27|     (d s : ℕ) (f : MvPolynomial σ F) : Prop :=
+=== FixedWitnessTransfer.lean:22  (file has 74 lines)
+    22| def GraphBorderAtMost (model : SizeModel (AlgebraicClosure F)) (G : IncidenceGraph)
+    23|     (n s : ℕ) : Prop :=
+=== HereditaryWitnesses.lean:15  (file has 63 lines)
+    13| /-- Polynomial overhead for specializing a homogeneous polynomial in a bounded
+    14| model, with the simulation checked on all exact outputs in the closure field. -/
+    15| structure ComponentSimulation (K : Type*) [Field K] (model : SizeModel K) where
+=== GridCircuitTransfer.lean:16  (file has 56 lines)
+    16| def circuitComponentSimulation (K : Type*) [Field K] :
+    17|     ComponentSimulation K (circuitModel K) where
+=== PathFormulaTransfer.lean:16  (file has 43 lines)
+    16| noncomputable def formulaComponentSimulation (K : Type*) [Field K] [Infinite K] :
+    17|     ComponentSimulation K (formulaModel K) where
+=== TreeABPSeparation.lean:15  (file has 51 lines)
+    15| noncomputable def abpComponentSimulation (K : Type*) [Field K] [Infinite K] :
+    16|     ComponentSimulation K (abpModel K) where
+=== FormulaHomogeneous.lean:63  (file has 84 lines)
+    63| theorem HasFormula.homogeneousComponent [Infinite F] {s : ℕ} {p : MvPolynomial σ F}
+    64|     (h : HasFormula s p) (d : ℕ) :
+    65|     HasFormula ((s+2)*(2*s+3)) (MvPolynomial.homogeneousComponent d p) := by
+=== ABPHomogeneousComponent.lean:15  (file has 36 lines)
+    13| /-- Over an infinite field, one homogeneous component of a size-`s` affine ABP
+    14| has an affine ABP of size at most `(s+2)^2`. -/
+    15| theorem HasABP.homogeneousComponent {F : Type*} {σ : Type} [Field F] [Infinite F] [Fintype σ]
+    16|     {s : ℕ} {p : MvPolynomial σ F} (h : HasABP s p) (d : ℕ) :
+    17|     HasABP ((s + 2) ^ 2) (MvPolynomial.homogeneousComponent d p) := by
+=== FormulaProjection.lean:37  (file has 45 lines)
+    37| theorem HasFormula.project [Field F] {s : ℕ} {p : MvPolynomial σ F} (h : HasFormula s p)
+    38|     (φ : Computability.VPVNP.Projection F σ τ) : HasFormula s (φ.hom p) := by
+=== DegreeBorderProjection.lean:49  (file has 89 lines)
+    47| /-- Any bounded exact simulation of the extracted component under projection
+    48| transfers the same cost bound to degree-component border approximation. -/
+    49| theorem degreeModelClosure_projection [Finite σ] (D d s t : ℕ)
+    50|     (model : ℕ → MvPolynomial σ K → Prop) (other : ℕ → MvPolynomial τ K → Prop)
+    51|     (φ : Projection K σ τ) (p : MvPolynomial σ K)
+    52|     (hs : coeffVector D p ∈ degreeModelClosure model D s)
+    53|     (simulation : ∀ g, model s g → other t (φ.hom (homogeneousComponent D g))) :
+    54|     coeffVector d (φ.hom (homogeneousComponent D p)) ∈ degreeModelClosure other d t := by
+=== DegreeBorderProjection.lean:67  (file has 89 lines)
+    67| theorem DegreeBorderAtMost.projection [Finite σ] {D d s t : ℕ}
+    68|     {model : ℕ → MvPolynomial σ (AlgebraicClosure F) → Prop}
+    69|     {other : ℕ → MvPolynomial τ (AlgebraicClosure F) → Prop}
+    70|     (φ : Projection F σ τ) {p : MvPolynomial σ F} (homogeneous : p.IsHomogeneous D)
+    71|     (h : DegreeBorderAtMost model D s p)
+    72|     (simulation : ∀ g, model s g → other t
+    73|       ((castProjection (algebraMap F (AlgebraicClosure F)) φ).hom (homogeneousComponent D g))) :
+    74|     DegreeBorderAtMost other d t (φ.hom p) := by
+=== FlatPrices.lean:13  (file has 35 lines)
+    11| /-- The restriction of the price system to the full Euclidean flat. The wire
+    12| axiom of the system recovers the Euclidean distance at every pair of sites. -/
+    13| abbrev HasSpectralFlat (F : Type*) [Field F] (d : ℕ) : Prop :=
+=== FlatPrices.lean:17  (file has 35 lines)
+    16| /-- Homogeneous flat prices as in the paper. All tensor formats use the same choice of prices. -/
+    17| structure HomogeneousFlat (F : Type*) [Field F] (d : ℕ) where
+=== FlatPrices.lean:29  (file has 35 lines)
+    28| /-- The geometric input of the graph-contraction classification in the field of coefficients. -/
+    29| def AllHomogeneousFlats (F : Type*) [Field F] : Prop :=
+=== PrimeFlats.lean:15  (file has 21 lines)
+    14| /-- Prime fields admit spectral flats of unbounded dimension. -/
+    15| theorem prime_flats : UnboundedPrimeFieldFlats :=
+=== BallWidth.lean:19  (file has 117 lines)
+    17| /-- Joint convexity of the placed tensor price is precisely the synchronized
+    18| convexity of the diagonal finite-set price. -/
+    19| theorem diagonal_eq_meanWidth (P : HomogeneousFlat F d) (S : Finset (EuclideanSpace ℝ (Fin d))) (hS : S.Nonempty) :
+    20|     P.prices.diagonal S = meanWidth S hS := by
+=== GraphWirePrice.lean:16  (file has 39 lines)
+    15| /-- Assigning a point to each edge end charges each edge its length times its width. -/
+    16| theorem equalityWireRaw_price [MetricSpace X] (P : SpectralPlacementPrices F X)
+    17|     (x : E × Bool → X) (q : ℕ) (hq : 0 < q) :
+    18|     P.price (equalityWireRaw E F q) x =
+    19|       ∑ e, dist (x (e,false)) (x (e,true)) * Real.logb 2 q :=
+=== BallWidth.lean:52  (file has 117 lines)
+    49| /-- Each projection of the standard Gaussian has variance at most one. A quadratic
+    50| upper bound on the maximum of the projections costs only the square root of the
+    51| number of sites. -/
+    52| theorem meanWidth_image_le_sqrt_card {J : Type} [Fintype J] [Nonempty J]
+    53|     (y : J → (EuclideanSpace ℝ (Fin d))) (hy : ∀ j, ‖y j‖ ≤ 1) :
+    54|     meanWidth (Finset.univ.image y) (Finset.univ_nonempty.image _) ≤
+    55|       Real.sqrt (2 * Real.pi) * Real.sqrt (Fintype.card J : ℝ) := by
+=== GraphWirePrice.lean:23  (file has 39 lines)
+    22| /-- For antipodal unit endpoints the wire product attains the sum of its leg widths. -/
+    23| theorem equalityWireRaw_price_antipodal [NormedAddCommGroup X] [NormedSpace ℝ X]
+    24|     (P : SpectralPlacementPrices F X) (x : E × Bool → X) (q : ℕ) (hq : 0 < q)
+    25|     (unit : ∀ e, ‖x (e,false)‖ = 1) (antipodal : ∀ e, x (e,true) = -x (e,false)) :
+    26|     P.price (equalityWireRaw E F q) x = ∑ _ : E × Bool, Real.logb 2 q := by
+=== FixedCutFamilyForcing.lean:56  (file has 83 lines)
+    56|     rw [Fintype.card_fin, G.norm_orthogonal_cut U.val hw, mul_comm (Real.sqrt b)]
+    57|     exact mul_le_mul_of_nonneg_left (Real.sqrt_le_sqrt (by exact_mod_cast crosses U.val U.property)) hw
+    58|   have price := equalityWireRaw_price_antipodal P.prices x n pos
+=== FixedCutFamilyForcing.lean:25  (file has 83 lines)
+    23| /-- The rank threshold holds uniformly in the edge alphabet once the graph,
+    24| the finite menu of cuts, and its flat are fixed. -/
+    25| theorem fixed_cut_family_hard (F : Type*) [Field F] (G : IncidenceGraph) [Nonempty G.E]
+    26|     (P : HomogeneousFlat F (Fintype.card G.E)) (C : Finset (Finset G.V)) (b k : ℕ)
+    27|     (crosses : ∀ U∈C, b ≤ (G.boundaryEdges U).card) (slope : (k:ℝ)+1 < Real.sqrt b) :
+    28|     ∃ N : ℕ, ∀ n ≥ N, ∀ t : ℕ,
+    29|       (equalityWireRaw G.E F n).coeff ∈ affineZariskiClosure
+    30|         (ABPFirstCut.rankSumsOn (fun U : C => ABPFirstCut.legsOfCut G.portOwner U.val) t) →
+    31|       n^k < t := by
+=== ForcedRankSums.lean:18  (file has 47 lines)
+    16| /-- First-hit decompositions may use a different low-rank cut in every term.
+    17| A single geometric lower bound valid on all these possible cuts is enough. -/
+    18| theorem hard_load_le_of_rankSumsOn (P : HomogeneousFlat F d)
+    19|     (x : I → EuclideanSpace ℝ (Fin d)) (hx : ∀ i, ‖x i‖ = 1)
+    20|     (cuts : J → Finset I) {s : ℕ} {t : (∀ i, A i) → F}
+    21|     (cl : t ∈ affineZariskiClosure (rankSumsOn cuts s)) (ht : t ≠ 0)
+    22|     (price : P.prices.price (ForceSelection.raw t) x = ∑ i, Real.logb 2 (Fintype.card (A i)))
+    23|     (load : ℝ) (hard : ∀ j, load ≤ ‖∑ i ∈ cuts j, Real.logb 2 (Fintype.card (A i)) • x i‖)
+    24|     {ε : ℝ} (hε : 0 < ε) :
+    25|     load ≤ Real.logb 2 (s+2 : ℕ) + Real.sqrt (2 * (∑ i, Real.logb 2 (Fintype.card (A i))) *
+    26|       (ε + P.prices.price (Raw.diagonal I F (Fin 2)) x * Real.logb 2 (Fintype.card J))) := by
+=== ForceCutRank.lean:77  (file has 130 lines)
+    76| /-- The two-site placement in directions `z` and `0` costs at most distance times log rank. -/
+    77| theorem cut_price_le {d : ℕ} (P : HomogeneousFlat F d) (T : Raw.{0} I F)
+    78|     (hne : T.coeff ≠ 0) (U : Finset I) (z : EuclideanSpace ℝ (Fin d)) :
+    79|     P.prices.price T (fun i => if i ∈ U then z else 0) ≤
+    80|       ‖z‖ * Real.logb 2 (ABPFirstCut.flatten U T.coeff).rank := by
+=== ForceCutRank.lean:102  (file has 130 lines)
+   101| /-- A single jointly supporting force configuration obeys this inequality for every cut. -/
+   102| theorem force_cut_rank {d : ℕ} (P : HomogeneousFlat F d) (T : Raw.{0} I F)
+   103|     (hne : T.coeff ≠ 0) (g : I → EuclideanSpace ℝ (Fin d))
+   104|     (h : ∀ y, (∑ i, ⟪g i, y i⟫_ℝ) ≤ P.prices.price T y) (U : Finset I) :
+   105|     ‖∑ i ∈ U, g i‖ ≤ Real.logb 2 (ABPFirstCut.flatten U T.coeff).rank := by
+=== CircuitBalancedFactors.lean:11  (file has 35 lines)
+    11| theorem circuit_balanced_factors {F σ : Type*} [Field F] {p : MvPolynomial σ F}
+    12|     {d s : ℕ} (hd : 2 ≤ d) (small : circuitSize p ≤ s) :
+    13|     ∃ Q P : Fin (balancedCircuitTerms d s) → MvPolynomial σ F,
+    14|       (∀ v, ∃ j, (P v).IsHomogeneous j ∧ d < 3*j ∧ 3*j ≤ 2*d) ∧
+    15|       homogeneousComponent d p = ∑ v, Q v * P v := by
+=== CircuitGenerators.lean:13  (file has 77 lines)
+    13| def balancedCircuitTerms (d s : ℕ) : ℕ := (3*s+1)*(d+1)
+=== CircuitSlotBorder.lean:29  (file has 77 lines)
+    27| /-- Each balanced vertex cut has one summand. The matrix rank bound is the
+    28| number of product generators in the homogeneous circuit decomposition. -/
+    29| theorem border_circuit_slot_sums {p : MvPolynomial (Σ i, τ i) F} {s : ℕ}
+    30|     (hd : 2 ≤ Fintype.card V)
+    31|     (small : DegreeBorderAtMost (fun t f => circuitSize f ≤ t) (Fintype.card V) s p) :
+    32|     (fun a => slotCoeff a Finset.univ (map (algebraMap F (AlgebraicClosure F)) p)) ∈
+    33|       imageClosure (rankSumsOn (fun U : balancedFamily V => U.val)
+    34|         (balancedCircuitTerms (Fintype.card V) s)) := by
+=== GridCircuitTransfer.lean:24  (file has 56 lines)
+    24| def FixedGridCircuitHardness (K : Type*) [Field K] : Prop :=
+=== FixedGridCircuit.lean:16  (file has 76 lines)
+    13| /-- In a fixed grid every balanced circuit term faces the same lower bound
+    14| on the number of cut edge axes. The fixed generator-count coefficient is
+    15| absorbed by raising the test exponent by one. -/
+    16| theorem fixed_grid_hard (F : Type*) [Field F]
+    17|     (flats : AllHomogeneousFlats (AlgebraicClosure F)) : FixedGridCircuitHardness F := by
+=== GridCircuitTransfer.lean:28  (file has 56 lines)
+    28| theorem grids_eventually_not_borderCircuit_of_fixed (F : Type*) [Field F]
+    29|     (hard : FixedGridCircuitHardness (⊥ : Subfield F))
+    30|     (s : ℕ → ℕ) (hs : PolynomiallyBounded s) :
+    31|     ∃ N, ∀ n ≥ N,
+    32|       ¬ GraphBorderAtMost (circuitModel (AlgebraicClosure F)) (SquareGrid.graph n) n (s n) := by
+=== GridSeparation.lean:15  (file has 27 lines)
+    12| /-- A Boolean assignment to the edges specifies a summand representation
+    13| over each field. A uniform degree-component border circuit bound would
+    14| force a uniform treewidth bound on the growing square grids. -/
+    15| theorem grid_witness_separation (F : Type*) [Field F] (lower : GraphBorderNecessity F) :
+    16|     IsVNP (contractionFamily F SquareGrid.graph) ∧
+    17|     ¬ IsVP (contractionFamily F SquareGrid.graph) ∧
+    18|     ¬ GraphFamily.PolynomialBorderCircuit SquareGrid.graph F := by
+=== ABPFirstCut.lean:132  (file has 146 lines)
+   130| /-- The branching-program assertion of the coefficient partition lemma, with
+   131| one summand per allowed cut and a matrix-rank bound given by the size budget. -/
+   132| theorem hasABP_first_cut {s : ℕ} {p : MvPolynomial (Σ i, τ i) F} (h : HasABP s p)
+   133|     (family : Finset (Finset V)) (hempty : ∅ ∉ family) (hcover : HitsEveryOrder family) :
+   134|     ∃ t : ↥family → (∀ i, τ i) → F,
+   135|       (∀ a, slotCoeff a Finset.univ p = ∑ U : ↥family, t U a) ∧
+   136|       ∀ U, (flatten U.val (t U)).rank ≤ s := by
+=== ABPFirstCutAvoid.lean:22  (file has 89 lines)
+    21| /-- Every order of the full slot set has a prefix in the family. -/
+    22| def HitsEveryOrder [Fintype V] (family : Finset (Finset V)) : Prop :=
+=== TreeABPSeparation.lean:23  (file has 51 lines)
+    21| /-- The only geometric hypothesis is a homogeneous flat in each positive
+    22| dimension over the algebraic closure of the prime field. -/
+    23| theorem trees_eventually_not_borderABP_of_flats (F : Type*) [Field F]
+    24|     (flats : AllHomogeneousFlats (AlgebraicClosure (⊥ : Subfield F)))
+    25|     (s : ℕ → ℕ) (hs : PolynomiallyBounded s) :
+    26|     ∃ N, ∀ n ≥ N, ¬ GraphBorderAtMost (abpModel (AlgebraicClosure F)) (completeBinaryTrees n) n (s n) := by
+=== TreeABPSeparation.lean:43  (file has 51 lines)
+    43| theorem trees_not_isVBP_of_flats (F : Type*) [Field F]
+    44|     (flats : AllHomogeneousFlats (AlgebraicClosure (⊥ : Subfield F))) :
+    45|     ¬ IsVBP (contractionFamily F completeBinaryTrees) := fun h =>
+=== BinaryTreeCutwidth.lean:133  (file has 142 lines)
+   131| /-- The paper's height `⌊log₂ n⌋` gives unbounded cutwidth even after discarding
+   132| an arbitrary finite prefix of input lengths. -/
+   133| theorem log_cutwidth_unbounded (bound start : ℕ) :
+   134|     ∃ n, start≤n ∧ ¬ (graph (Nat.log 2 n)).CutwidthAtMost bound :=
+=== TreeABPSeparation.lean:28  (file has 51 lines)
+    28|   have fixedHard := fixed_binaryTree_hard K flats
+=== FormulaPartitions.lean:24  (file has 61 lines)
+    23| /-- One tensor of grouped rank at most `(s+2)^24` for each surjective slot coloring. -/
+    24| theorem hasFormula_factorization {s : ℕ} {p : MvPolynomial (Σ v,τ v) F}
+    25|     (size : HasFormula s p) (d : 2 ≤ Fintype.card V) :
+    26|     ∃ g : (π : Partition V (Nat.log 2 (Fintype.card V)+1)) → Fin ((s+2)^24) →
+    27|         (j : Fin (Nat.log 2 (Fintype.card V)+1)) → Fiber τ π j → F,
+    28|       ∀ a, slotCoeff a Finset.univ p = ∑ π, ∑ r, ∏ j, g π r j (restrict π j a) := by
+=== ConnectedFormulaForcing.lean:19  (file has 96 lines)
+    19| def blockCount (G : IncidenceGraph) : ℕ := Nat.log 2 (Fintype.card G.V) + 1
+=== ConnectedFormulaForcing.lean:23  (file has 96 lines)
+    21| /-- The selector error constant only depends on the fixed graph, including the
+    22| number of surjective partitions of its vertices. -/
+    23| def selectorError (G : IncidenceGraph) : ℝ :=
+=== ConnectedFormulaForcing.lean:29  (file has 96 lines)
+    28| /-- A closure certificate for partitioned tensors forces a lower bound on the prescribed loads. -/
+    29| theorem connected_force_of_partition_closure (K : Type*) [Field K] (G : IncidenceGraph) [Nonempty G.E]
+    30|     (P : HomogeneousFlat K (Fintype.card G.E))
+    31|     (connected : ∀ u v, G.Connected u v) (hd : 2 ≤ Fintype.card G.V)
+    32|     {q s : ℕ} (hq : 2 ≤ q)
+    33|     (cl : (equalityWireRaw G.E K q).coeff ∈ affineZariskiClosure
+    34|       (partitionRankSums (ν := fun _ : G.E × Bool => Fin q)
+=== FixedPathFormula.lean:18  (file has 69 lines)
+    18| theorem connected_formula_force (F : Type*) [Field F] (G : IncidenceGraph) [Nonempty G.E]
+    19|     (P : HomogeneousFlat (AlgebraicClosure F) (Fintype.card G.E))
+    20|     (connected : ∀ u v, G.Connected u v) (hd : 2 ≤ Fintype.card G.V)
+    21|     {q s : ℕ} (hq : 2 ≤ q)
+    22|     (small : GraphBorderAtMost (formulaModel (AlgebraicClosure F)) G q s) :
+    23|     G.blockCount * Real.logb 2 q ≤
+    24|       (24 * Real.sqrt (2*Real.pi)) * Real.sqrt G.blockCount * Real.logb 2 ((s : ℝ)+2) +
+    25|         G.selectorError * Real.sqrt (Real.logb 2 q) :=
+=== FixedPathFormula.lean:32  (file has 69 lines)
+    32| theorem fixed_path_hard (F : Type*) [Field F] (flats : AllHomogeneousFlats (AlgebraicClosure F)) :
+    33|     ∀ k : ℕ, ∃ d N, ∀ n ≥ N,
+    34|       ¬ GraphBorderAtMost (formulaModel (AlgebraicClosure F)) (IncidenceGraph.path d) n (n ^ k) := by
+=== FixedPathFormula.lean:58  (file has 69 lines)
+    58| theorem paths_not_borderFormula_of_flats (F : Type*) [Field F]
+    59|     (flats : AllHomogeneousFlats (AlgebraicClosure (⊥ : Subfield F))) :
+    60|     ¬ GraphFamily.PolynomialBorderFormula IncidenceGraph.path F := by
+=== FormulaDepth.lean:13  (file has 37 lines)
+    12| /-- The number of binary gates on the longest root-to-leaf path. -/
+    13| def depth : Formula F σ → ℕ
+    14|   | .constant _ | .input _ => 0
+    15|   | .add a b | .sub a b | .mul a b => max (depth a) (depth b) + 1
+    16| 
+    17| theorem depth_le_cost (f : Formula F σ) : depth f ≤ f.cost := by
+=== FormulaBalance.lean:80  (file has 90 lines)
+    79| /-- The logarithmic-depth formula can simultaneously be chosen with polynomial size. -/
+    80| theorem exists_balanced_cost (f : Formula F σ) :
+    81|     ∃ g : Formula F σ, g.polynomial = f.polynomial ∧
+    82|       g.depth ≤ 6 * Nat.log 2 (f.cost + 2) + 6 ∧ g.cost ≤ (f.cost + 2) ^ 12 := by
+=== GraphClassification.lean:64  (file has 89 lines)
+    63| /-- The exact algorithms in LD Theorem 6.1. -/
+    64| structure GraphUpperBounds (F : Type*) [Field F] : Prop where
+=== GraphClassification.lean:74  (file has 89 lines)
+    72| /-- The three lower bounds of LD Theorem 6.1 use the degree components of
+    73| approximating computations with scalars in the algebraic closure. -/
+    74| structure GraphBorderNecessity (F : Type*) [Field F] : Prop where
+=== GraphClassification.lean:83  (file has 89 lines)
+    81| /-- The conditional graph classification, with separate geometric and arithmetic
+    82| statements. All bound constants are uniform in the family index. -/
+    83| def LowDegreeGraphTheorem (F : Type*) [Field F] : Prop :=
+=== GraphClassification.lean:25  (file has 89 lines)
+    25| def BoundedDegree (G : GraphFamily) : Prop :=
+=== GraphProjection.lean:20  (file has 165 lines)
+    19| /-- An incidence-preserving injection on vertices and edges. -/
+    20| structure Embedding (H G : IncidenceGraph) where
+=== GraphProjection.lean:50  (file has 165 lines)
+    49| /-- Extend a legal labeling by fixing the deleted edges. -/
+    50| noncomputable def extendLabel (base : Fin q) (a : H.E → Fin q) : G.E → Fin q :=
+mem_watch: peak 0.00 GB of a cap of 4.0 GB (read about once a second); 1 s; exit 0
