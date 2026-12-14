@@ -1,0 +1,40 @@
+# build: cc -O2 (rect, table16) (Apple clang version 21.0.0 (clang-2100.4.1.1)); run 295, Sun Dec 13 20:26:33 EST 2026
+function xor5 on n=5 variables; points all: |P1|=16 |P0|=16; mode De Morgan; full levels up to 3
+level 0: 10 maximal rectangles; top reached: no  (0.0 s)
+level 1: 92 maximal rectangles; top reached: no  (0.0 s)
+level 2: 2592 maximal rectangles; top reached: no  (0.0 s)
+level 3: 261960 maximal rectangles; top reached: no  (19.3 s)
+dumped level 3: 261960 rectangles to /private/tmp/claude-502/-Users-andrewpolonsky-ai-CT-complexity-trails/f2d6776f-dc17-40a2-b6d8-038eb80b5212/scratchpad/K-15b/xor5_L3.bin
+read 261960 maximal rectangles of level 3
+|R_3| = 416067877 rectangles (A,B) in the downward closure
+top in R_3: no
+level 4: |{A : (A,P0) in R}| = 4757, |{B : (P1,B) in R}| = 4757
+top in R_4: no (from h), no (from k)
+top in R_5: no
+       19.71 real        19.27 user         0.12 sys
+           538099712  maximum resident set size
+           538395320  peak memory footprint
+# control: parity of x0..x3 read on 5 variables (depth 4), from level 2 and from level 3
+function xor4p5 on n=5 variables; points all: |P1|=16 |P0|=16; mode De Morgan; full levels up to 2
+level 0: 10 maximal rectangles; top reached: no  (0.0 s)
+level 1: 92 maximal rectangles; top reached: no  (0.0 s)
+level 2: 1806 maximal rectangles; top reached: no  (0.0 s)
+dumped level 2: 1806 rectangles to /private/tmp/claude-502/-Users-andrewpolonsky-ai-CT-complexity-trails/f2d6776f-dc17-40a2-b6d8-038eb80b5212/scratchpad/K-15b/c2.bin
+read 1806 maximal rectangles of level 2
+|R_2| = 40044693 rectangles (A,B) in the downward closure
+top in R_2: no
+level 3: |{A : (A,P0) in R}| = 1411, |{B : (P1,B) in R}| = 1411
+top in R_3: no (from h), no (from k)
+top in R_4: yes; OR at the top, A1 = 0x3c3c, A2 = 0xc3c3; AND at the top, B1 = 0x3c3c, B2 = 0xc3c3
+function xor4p5 on n=5 variables; points all: |P1|=16 |P0|=16; mode De Morgan; full levels up to 3
+level 0: 10 maximal rectangles; top reached: no  (0.0 s)
+level 1: 92 maximal rectangles; top reached: no  (0.0 s)
+level 2: 1806 maximal rectangles; top reached: no  (0.0 s)
+level 3: 81148 maximal rectangles; top reached: no  (3.2 s)
+dumped level 3: 81148 rectangles to /private/tmp/claude-502/-Users-andrewpolonsky-ai-CT-complexity-trails/f2d6776f-dc17-40a2-b6d8-038eb80b5212/scratchpad/K-15b/c3.bin
+read 81148 maximal rectangles of level 3
+|R_3| = 654532361 rectangles (A,B) in the downward closure
+top in R_3: no
+level 4: |{A : (A,P0) in R}| = 65536, |{B : (P1,B) in R}| = 65536
+top in R_4: yes (from h), yes (from k)
+top in R_5: yes; OR at the top, A1 = 0x0000, A2 = 0xffff; AND at the top, B1 = 0x0000, B2 = 0xffff

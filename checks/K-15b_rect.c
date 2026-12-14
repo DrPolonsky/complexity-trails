@@ -21,7 +21,8 @@
  *   by: elements of G_m with B = P0, r|s with r,s such, and r&s with B_r u B_s = P0.
  *
  * Usage: K-15b_rect FUNC POINTS MODE FULL
- *   FUNC   : and<b> or<b> xor<b> ite maj3 t24, or sq_<base> for base o base (block i =
+ *   FUNC   : and<b> or<b> xor<b> ite maj3 t24, xor4p5 (parity of x0..x3 on 5 variables, a
+ *            control case added in run 295), or sq_<base> for base o base (block i =
  *            variables b*i .. b*i+b-1), e.g. sq_xor3, sq_maj3.
  *   POINTS : all | minmax (minimal true and maximal false points; for monotone f)
  *            | w:<list> (inputs of the listed Hamming weights, e.g. w:3,4,5)
@@ -53,6 +54,7 @@ static int nlev;
 
 static int base_arity(const char *s) {
   if (!strcmp(s, "maj5")) return 5;
+  if (!strcmp(s, "xor4p5")) return 5;   /* control (run 295): parity of x0..x3, read on 5 variables */
   if (!strncmp(s, "and", 3) || !strncmp(s, "xor", 3)) return atoi(s + 3);
   if (!strncmp(s, "or", 2)) return atoi(s + 2);
   if (!strcmp(s, "ite") || !strcmp(s, "maj3")) return 3;
@@ -61,6 +63,7 @@ static int base_arity(const char *s) {
 }
 static int base_eval(const char *s, uint32_t x, int b) {
   int w = __builtin_popcount(x & ((1u << b) - 1));
+  if (!strcmp(s, "xor4p5")) return __builtin_popcount(x & 15) & 1;
   if (!strncmp(s, "and", 3)) return w == b;
   if (!strncmp(s, "or", 2)) return w >= 1;
   if (!strncmp(s, "xor", 3)) return w & 1;
