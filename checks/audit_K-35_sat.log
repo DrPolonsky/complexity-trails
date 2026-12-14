@@ -1,0 +1,252 @@
+$ sh <scratch>/batch5.sh  (under tools/mem_watch.py run --gb 2 --minutes 10; loop over the 8 pairs of value 5, depths 4 and 5)
+== AND3,MAJ3 (value 5 in the note): depth 4 must be UNSAT, depth 5 SAT
+13:55:04
+CNF AND3<>MAJ3 depth 4: 16031 variables, 129104 clauses; trees: 2^15 gate types x 9^16 leaf choices
+kissat: UNSATISFIABLE (exit 20): no monotone formula of depth <= 4 for AND3,MAJ3
+CNF AND3<>MAJ3 depth 5: 32575 variables, 260768 clauses; trees: 2^31 gate types x 9^32 leaf choices
+kissat: SATISFIABLE (exit 10)
+CNF AND3<>MAJ3 depth 5: 32575 variables, 260768 clauses; trees: 2^31 gate types x 9^32 leaf choices
+decoded formula of depth 5, 32 leaves, equals F on all 512 inputs: True
+== OR3,MAJ3 (value 5 in the note): depth 4 must be UNSAT, depth 5 SAT
+13:55:12
+CNF OR3<>MAJ3 depth 4: 16031 variables, 129104 clauses; trees: 2^15 gate types x 9^16 leaf choices
+kissat: UNSATISFIABLE (exit 20): no monotone formula of depth <= 4 for OR3,MAJ3
+CNF OR3<>MAJ3 depth 5: 32575 variables, 260768 clauses; trees: 2^31 gate types x 9^32 leaf choices
+kissat: SATISFIABLE (exit 10)
+CNF OR3<>MAJ3 depth 5: 32575 variables, 260768 clauses; trees: 2^31 gate types x 9^32 leaf choices
+decoded formula of depth 5, 32 leaves, equals F on all 512 inputs: True
+== MAJ3,AND3 (value 5 in the note): depth 4 must be UNSAT, depth 5 SAT
+13:55:15
+CNF MAJ3<>AND3 depth 4: 16031 variables, 129104 clauses; trees: 2^15 gate types x 9^16 leaf choices
+kissat: UNSATISFIABLE (exit 20): no monotone formula of depth <= 4 for MAJ3,AND3
+CNF MAJ3<>AND3 depth 5: 32575 variables, 260768 clauses; trees: 2^31 gate types x 9^32 leaf choices
+kissat: SATISFIABLE (exit 10)
+CNF MAJ3<>AND3 depth 5: 32575 variables, 260768 clauses; trees: 2^31 gate types x 9^32 leaf choices
+decoded formula of depth 5, 32 leaves, equals F on all 512 inputs: True
+== MAJ3,OR3 (value 5 in the note): depth 4 must be UNSAT, depth 5 SAT
+13:55:26
+CNF MAJ3<>OR3 depth 4: 16031 variables, 129104 clauses; trees: 2^15 gate types x 9^16 leaf choices
+kissat: UNSATISFIABLE (exit 20): no monotone formula of depth <= 4 for MAJ3,OR3
+CNF MAJ3<>OR3 depth 5: 32575 variables, 260768 clauses; trees: 2^31 gate types x 9^32 leaf choices
+kissat: SATISFIABLE (exit 10)
+CNF MAJ3<>OR3 depth 5: 32575 variables, 260768 clauses; trees: 2^31 gate types x 9^32 leaf choices
+decoded formula of depth 5, 32 leaves, equals F on all 512 inputs: True
+== MAJ3,A (value 5 in the note): depth 4 must be UNSAT, depth 5 SAT
+13:55:40
+CNF MAJ3<>A depth 4: 16031 variables, 129104 clauses; trees: 2^15 gate types x 9^16 leaf choices
+kissat: UNSATISFIABLE (exit 20): no monotone formula of depth <= 4 for MAJ3,A
+CNF MAJ3<>A depth 5: 32575 variables, 260768 clauses; trees: 2^31 gate types x 9^32 leaf choices
+kissat: SATISFIABLE (exit 10)
+CNF MAJ3<>A depth 5: 32575 variables, 260768 clauses; trees: 2^31 gate types x 9^32 leaf choices
+decoded formula of depth 5, 32 leaves, equals F on all 512 inputs: True
+== MAJ3,O (value 5 in the note): depth 4 must be UNSAT, depth 5 SAT
+13:55:54
+CNF MAJ3<>O depth 4: 16031 variables, 129104 clauses; trees: 2^15 gate types x 9^16 leaf choices
+kissat: UNSATISFIABLE (exit 20): no monotone formula of depth <= 4 for MAJ3,O
+CNF MAJ3<>O depth 5: 32575 variables, 260768 clauses; trees: 2^31 gate types x 9^32 leaf choices
+kissat: SATISFIABLE (exit 10)
+CNF MAJ3<>O depth 5: 32575 variables, 260768 clauses; trees: 2^31 gate types x 9^32 leaf choices
+decoded formula of depth 5, 32 leaves, equals F on all 512 inputs: True
+== A,MAJ3 (value 5 in the note): depth 4 must be UNSAT, depth 5 SAT
+13:56:05
+CNF A<>MAJ3 depth 4: 16031 variables, 129104 clauses; trees: 2^15 gate types x 9^16 leaf choices
+kissat: UNSATISFIABLE (exit 20): no monotone formula of depth <= 4 for A,MAJ3
+CNF A<>MAJ3 depth 5: 32575 variables, 260768 clauses; trees: 2^31 gate types x 9^32 leaf choices
+kissat: SATISFIABLE (exit 10)
+CNF A<>MAJ3 depth 5: 32575 variables, 260768 clauses; trees: 2^31 gate types x 9^32 leaf choices
+decoded formula of depth 5, 32 leaves, equals F on all 512 inputs: True
+== O,MAJ3 (value 5 in the note): depth 4 must be UNSAT, depth 5 SAT
+13:56:13
+CNF O<>MAJ3 depth 4: 16031 variables, 129104 clauses; trees: 2^15 gate types x 9^16 leaf choices
+kissat: UNSATISFIABLE (exit 20): no monotone formula of depth <= 4 for O,MAJ3
+CNF O<>MAJ3 depth 5: 32575 variables, 260768 clauses; trees: 2^31 gate types x 9^32 leaf choices
+kissat: SATISFIABLE (exit 10)
+CNF O<>MAJ3 depth 5: 32575 variables, 260768 clauses; trees: 2^31 gate types x 9^32 leaf choices
+decoded formula of depth 5, 32 leaves, equals F on all 512 inputs: True
+13:56:21
+mem_watch: peak 0.07 GB of a cap of 2.0 GB (read about once a second); 77 s; exit 0
+
+$ sh <scratch>/batch4.sh  (under tools/mem_watch.py run --gb 2 --minutes 10; the 16 pairs of value 4 at depths 3 and 4; MAJ3,MAJ3 at depth 4)
+== AND3,AND3 (value 4 in the note): depth 3 must be UNSAT, depth 4 SAT
+13:56:29
+CNF AND3<>AND3 depth 3: 7759 variables, 63272 clauses; trees: 2^7 gate types x 9^8 leaf choices
+kissat: UNSATISFIABLE (exit 20): no monotone formula of depth <= 3 for AND3,AND3
+CNF AND3<>AND3 depth 4: 16031 variables, 129104 clauses; trees: 2^15 gate types x 9^16 leaf choices
+kissat: SATISFIABLE (exit 10)
+CNF AND3<>AND3 depth 4: 16031 variables, 129104 clauses; trees: 2^15 gate types x 9^16 leaf choices
+decoded formula of depth 4, 16 leaves, equals F on all 512 inputs: True
+== AND3,OR3 (value 4 in the note): depth 3 must be UNSAT, depth 4 SAT
+13:56:30
+CNF AND3<>OR3 depth 3: 7759 variables, 63272 clauses; trees: 2^7 gate types x 9^8 leaf choices
+kissat: UNSATISFIABLE (exit 20): no monotone formula of depth <= 3 for AND3,OR3
+CNF AND3<>OR3 depth 4: 16031 variables, 129104 clauses; trees: 2^15 gate types x 9^16 leaf choices
+kissat: SATISFIABLE (exit 10)
+CNF AND3<>OR3 depth 4: 16031 variables, 129104 clauses; trees: 2^15 gate types x 9^16 leaf choices
+decoded formula of depth 4, 16 leaves, equals F on all 512 inputs: True
+== AND3,A (value 4 in the note): depth 3 must be UNSAT, depth 4 SAT
+13:56:30
+CNF AND3<>A depth 3: 7759 variables, 63272 clauses; trees: 2^7 gate types x 9^8 leaf choices
+kissat: UNSATISFIABLE (exit 20): no monotone formula of depth <= 3 for AND3,A
+CNF AND3<>A depth 4: 16031 variables, 129104 clauses; trees: 2^15 gate types x 9^16 leaf choices
+kissat: SATISFIABLE (exit 10)
+CNF AND3<>A depth 4: 16031 variables, 129104 clauses; trees: 2^15 gate types x 9^16 leaf choices
+decoded formula of depth 4, 16 leaves, equals F on all 512 inputs: True
+== AND3,O (value 4 in the note): depth 3 must be UNSAT, depth 4 SAT
+13:56:30
+CNF AND3<>O depth 3: 7759 variables, 63272 clauses; trees: 2^7 gate types x 9^8 leaf choices
+kissat: UNSATISFIABLE (exit 20): no monotone formula of depth <= 3 for AND3,O
+CNF AND3<>O depth 4: 16031 variables, 129104 clauses; trees: 2^15 gate types x 9^16 leaf choices
+kissat: SATISFIABLE (exit 10)
+CNF AND3<>O depth 4: 16031 variables, 129104 clauses; trees: 2^15 gate types x 9^16 leaf choices
+decoded formula of depth 4, 16 leaves, equals F on all 512 inputs: True
+== OR3,AND3 (value 4 in the note): depth 3 must be UNSAT, depth 4 SAT
+13:56:31
+CNF OR3<>AND3 depth 3: 7759 variables, 63272 clauses; trees: 2^7 gate types x 9^8 leaf choices
+kissat: UNSATISFIABLE (exit 20): no monotone formula of depth <= 3 for OR3,AND3
+CNF OR3<>AND3 depth 4: 16031 variables, 129104 clauses; trees: 2^15 gate types x 9^16 leaf choices
+kissat: SATISFIABLE (exit 10)
+CNF OR3<>AND3 depth 4: 16031 variables, 129104 clauses; trees: 2^15 gate types x 9^16 leaf choices
+decoded formula of depth 4, 16 leaves, equals F on all 512 inputs: True
+== OR3,OR3 (value 4 in the note): depth 3 must be UNSAT, depth 4 SAT
+13:56:31
+CNF OR3<>OR3 depth 3: 7759 variables, 63272 clauses; trees: 2^7 gate types x 9^8 leaf choices
+kissat: UNSATISFIABLE (exit 20): no monotone formula of depth <= 3 for OR3,OR3
+CNF OR3<>OR3 depth 4: 16031 variables, 129104 clauses; trees: 2^15 gate types x 9^16 leaf choices
+kissat: SATISFIABLE (exit 10)
+CNF OR3<>OR3 depth 4: 16031 variables, 129104 clauses; trees: 2^15 gate types x 9^16 leaf choices
+decoded formula of depth 4, 16 leaves, equals F on all 512 inputs: True
+== OR3,A (value 4 in the note): depth 3 must be UNSAT, depth 4 SAT
+13:56:32
+CNF OR3<>A depth 3: 7759 variables, 63272 clauses; trees: 2^7 gate types x 9^8 leaf choices
+kissat: UNSATISFIABLE (exit 20): no monotone formula of depth <= 3 for OR3,A
+CNF OR3<>A depth 4: 16031 variables, 129104 clauses; trees: 2^15 gate types x 9^16 leaf choices
+kissat: SATISFIABLE (exit 10)
+CNF OR3<>A depth 4: 16031 variables, 129104 clauses; trees: 2^15 gate types x 9^16 leaf choices
+decoded formula of depth 4, 16 leaves, equals F on all 512 inputs: True
+== OR3,O (value 4 in the note): depth 3 must be UNSAT, depth 4 SAT
+13:56:32
+CNF OR3<>O depth 3: 7759 variables, 63272 clauses; trees: 2^7 gate types x 9^8 leaf choices
+kissat: UNSATISFIABLE (exit 20): no monotone formula of depth <= 3 for OR3,O
+CNF OR3<>O depth 4: 16031 variables, 129104 clauses; trees: 2^15 gate types x 9^16 leaf choices
+kissat: SATISFIABLE (exit 10)
+CNF OR3<>O depth 4: 16031 variables, 129104 clauses; trees: 2^15 gate types x 9^16 leaf choices
+decoded formula of depth 4, 16 leaves, equals F on all 512 inputs: True
+== A,AND3 (value 4 in the note): depth 3 must be UNSAT, depth 4 SAT
+13:56:32
+CNF A<>AND3 depth 3: 7759 variables, 63272 clauses; trees: 2^7 gate types x 9^8 leaf choices
+kissat: UNSATISFIABLE (exit 20): no monotone formula of depth <= 3 for A,AND3
+CNF A<>AND3 depth 4: 16031 variables, 129104 clauses; trees: 2^15 gate types x 9^16 leaf choices
+kissat: SATISFIABLE (exit 10)
+CNF A<>AND3 depth 4: 16031 variables, 129104 clauses; trees: 2^15 gate types x 9^16 leaf choices
+decoded formula of depth 4, 16 leaves, equals F on all 512 inputs: True
+== A,OR3 (value 4 in the note): depth 3 must be UNSAT, depth 4 SAT
+13:56:33
+CNF A<>OR3 depth 3: 7759 variables, 63272 clauses; trees: 2^7 gate types x 9^8 leaf choices
+kissat: UNSATISFIABLE (exit 20): no monotone formula of depth <= 3 for A,OR3
+CNF A<>OR3 depth 4: 16031 variables, 129104 clauses; trees: 2^15 gate types x 9^16 leaf choices
+kissat: SATISFIABLE (exit 10)
+CNF A<>OR3 depth 4: 16031 variables, 129104 clauses; trees: 2^15 gate types x 9^16 leaf choices
+decoded formula of depth 4, 16 leaves, equals F on all 512 inputs: True
+== A,A (value 4 in the note): depth 3 must be UNSAT, depth 4 SAT
+13:56:33
+CNF A<>A depth 3: 7759 variables, 63272 clauses; trees: 2^7 gate types x 9^8 leaf choices
+kissat: UNSATISFIABLE (exit 20): no monotone formula of depth <= 3 for A,A
+CNF A<>A depth 4: 16031 variables, 129104 clauses; trees: 2^15 gate types x 9^16 leaf choices
+kissat: SATISFIABLE (exit 10)
+CNF A<>A depth 4: 16031 variables, 129104 clauses; trees: 2^15 gate types x 9^16 leaf choices
+decoded formula of depth 4, 16 leaves, equals F on all 512 inputs: True
+== A,O (value 4 in the note): depth 3 must be UNSAT, depth 4 SAT
+13:56:34
+CNF A<>O depth 3: 7759 variables, 63272 clauses; trees: 2^7 gate types x 9^8 leaf choices
+kissat: UNSATISFIABLE (exit 20): no monotone formula of depth <= 3 for A,O
+CNF A<>O depth 4: 16031 variables, 129104 clauses; trees: 2^15 gate types x 9^16 leaf choices
+kissat: SATISFIABLE (exit 10)
+CNF A<>O depth 4: 16031 variables, 129104 clauses; trees: 2^15 gate types x 9^16 leaf choices
+decoded formula of depth 4, 16 leaves, equals F on all 512 inputs: True
+== O,AND3 (value 4 in the note): depth 3 must be UNSAT, depth 4 SAT
+13:56:34
+CNF O<>AND3 depth 3: 7759 variables, 63272 clauses; trees: 2^7 gate types x 9^8 leaf choices
+kissat: UNSATISFIABLE (exit 20): no monotone formula of depth <= 3 for O,AND3
+CNF O<>AND3 depth 4: 16031 variables, 129104 clauses; trees: 2^15 gate types x 9^16 leaf choices
+kissat: SATISFIABLE (exit 10)
+CNF O<>AND3 depth 4: 16031 variables, 129104 clauses; trees: 2^15 gate types x 9^16 leaf choices
+decoded formula of depth 4, 16 leaves, equals F on all 512 inputs: True
+== O,OR3 (value 4 in the note): depth 3 must be UNSAT, depth 4 SAT
+13:56:35
+CNF O<>OR3 depth 3: 7759 variables, 63272 clauses; trees: 2^7 gate types x 9^8 leaf choices
+kissat: UNSATISFIABLE (exit 20): no monotone formula of depth <= 3 for O,OR3
+CNF O<>OR3 depth 4: 16031 variables, 129104 clauses; trees: 2^15 gate types x 9^16 leaf choices
+kissat: SATISFIABLE (exit 10)
+CNF O<>OR3 depth 4: 16031 variables, 129104 clauses; trees: 2^15 gate types x 9^16 leaf choices
+decoded formula of depth 4, 16 leaves, equals F on all 512 inputs: True
+== O,A (value 4 in the note): depth 3 must be UNSAT, depth 4 SAT
+13:56:35
+CNF O<>A depth 3: 7759 variables, 63272 clauses; trees: 2^7 gate types x 9^8 leaf choices
+kissat: UNSATISFIABLE (exit 20): no monotone formula of depth <= 3 for O,A
+CNF O<>A depth 4: 16031 variables, 129104 clauses; trees: 2^15 gate types x 9^16 leaf choices
+kissat: SATISFIABLE (exit 10)
+CNF O<>A depth 4: 16031 variables, 129104 clauses; trees: 2^15 gate types x 9^16 leaf choices
+decoded formula of depth 4, 16 leaves, equals F on all 512 inputs: True
+== O,O (value 4 in the note): depth 3 must be UNSAT, depth 4 SAT
+13:56:36
+CNF O<>O depth 3: 7759 variables, 63272 clauses; trees: 2^7 gate types x 9^8 leaf choices
+kissat: UNSATISFIABLE (exit 20): no monotone formula of depth <= 3 for O,O
+CNF O<>O depth 4: 16031 variables, 129104 clauses; trees: 2^15 gate types x 9^16 leaf choices
+kissat: SATISFIABLE (exit 10)
+CNF O<>O depth 4: 16031 variables, 129104 clauses; trees: 2^15 gate types x 9^16 leaf choices
+decoded formula of depth 4, 16 leaves, equals F on all 512 inputs: True
+== MAJ3,MAJ3 (value 6 in the note): depth 4 must be UNSAT
+13:56:36
+CNF MAJ3<>MAJ3 depth 4: 16031 variables, 129104 clauses; trees: 2^15 gate types x 9^16 leaf choices
+kissat: UNSATISFIABLE (exit 20): no monotone formula of depth <= 4 for MAJ3,MAJ3
+13:56:54
+mem_watch: peak 0.04 GB of a cap of 2.0 GB (read about once a second); 26 s; exit 0
+
+$ sh checks/audit_K-35_sat.sh <scratch> MAJ3,MAJ3 5  (under tools/mem_watch.py run --gb 2 --minutes 6; all 512 inputs, top gate free; kissat limit 290 s)
+13:57:00
+CNF MAJ3<>MAJ3 depth 5: 32575 variables, 260768 clauses; trees: 2^31 gate types x 9^32 leaf choices
+kissat: NOT DECIDED (exit 0)
+s UNKNOWN
+mem_watch: peak 0.49 GB of a cap of 2.0 GB (read about once a second); 290 s; exit 0
+14:01:50
+
+$ sh <scratch>/batchcard.sh  (under tools/mem_watch.py run --gb 2 --minutes 10; self-duality, then checks/audit_K-35_card.sh for K = 14, 12, 13; kissat limit 290 s each)
+sh: /private/tmp/claude-502/-Users-andrewpolonsky-ai-CT-complexity-trails/f867a5a7-d529-4b3b-95d6-08175257ca7f/scratchpad/audit-K-35/batchcard.sh: No such file or directory
+mem_watch: peak 0.00 GB of a cap of 2.0 GB (read about once a second); 1 s; exit 127
+(the line above: the batch file had not been written, as an earlier command of the same line failed; nothing ran. Rerun:)
+$ sh <scratch>/batchcard.sh  (under tools/mem_watch.py run --gb 2 --minutes 10; self-duality, then checks/audit_K-35_card.sh for K = 14, 12, 13; kissat limit 290 s each)
+== self-duality of MAJ3<>MAJ3 (own code)
+F(x) = 1 - F(511 - x) for all 512 x: True
+== K = 14
+14:03:45
+CNF-card MAJ3<>MAJ3 depth 4: G = 0 on 27 maximal zeros, G = 1 on at least 14 of 27 minimal ones: 2171 variables, 14808 clauses; trees: 2^15 x 9^16
+kissat: NOT DECIDED (exit 0)
+s UNKNOWN
+== K = 12
+14:08:35
+CNF-card MAJ3<>MAJ3 depth 4: G = 0 on 27 maximal zeros, G = 1 on at least 12 of 27 minimal ones: 2223 variables, 14910 clauses; trees: 2^15 x 9^16
+kissat: SATISFIABLE (exit 10)
+CNF-card MAJ3<>MAJ3 depth 4: G = 0 on 27 maximal zeros, G = 1 on at least 12 of 27 minimal ones: 2223 variables, 14910 clauses; trees: 2^15 x 9^16
+decoded G: depth 4; G <= F on all 512 inputs: True; accepts 12 of 27 minimal ones
+== K = 13
+14:08:39
+CNF-card MAJ3<>MAJ3 depth 4: G = 0 on 27 maximal zeros, G = 1 on at least 13 of 27 minimal ones: 2197 variables, 14859 clauses; trees: 2^15 x 9^16
+(batch stopped by the auditor at 14:08:45 during K = 13, to free the time for the run below; K = 13 not decided)
+
+$ sh checks/audit_K-35_card.sh <scratch> 14 cardfix  (under tools/mem_watch.py run --gb 2 --minutes 6; kissat limit 290 s)
+14:09:11
+(run as <scratch>/batchfix.sh: first K = 12 cardfix as a control, then K = 14 cardfix)
+== cardfix, K = 12 (control, expected SAT)
+14:09:18
+  1296 permutations of the variables; all keep F: True; orbit of P1[0] = P1: True
+CNF-card MAJ3<>MAJ3 depth 4: G = 0 on 27 maximal zeros, G = 1 on at least 12 of 27 minimal ones: 3033 variables, 17311 clauses; trees: 2^15 x 9^16
+kissat: SATISFIABLE (exit 10)
+CNF-card MAJ3<>MAJ3 depth 4: G = 0 on 27 maximal zeros, G = 1 on at least 12 of 27 minimal ones: 2223 variables, 14910 clauses; trees: 2^15 x 9^16
+decoded G: depth 4; G <= F on all 512 inputs: True; accepts 12 of 27 minimal ones
+== cardfix, K = 14
+14:09:19
+  1296 permutations of the variables; all keep F: True; orbit of P1[0] = P1: True
+CNF-card MAJ3<>MAJ3 depth 4: G = 0 on 27 maximal zeros, G = 1 on at least 14 of 27 minimal ones: 2981 variables, 17209 clauses; trees: 2^15 x 9^16
+kissat: UNSATISFIABLE (exit 20): no depth-4 G <= F accepts 14 or more minimal ones
+14:09:49
+mem_watch: peak 0.03 GB of a cap of 2.0 GB (read about once a second); 32 s; exit 0
