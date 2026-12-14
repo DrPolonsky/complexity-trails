@@ -302,8 +302,10 @@ for m in [4, 5, 6]:
         worst_ratio = min(worst_ratio, minrank / T)
         log(f"    sigma={nm}: least rank over the pairs {minrank} >= T={T}")
 # Proposition 4.7: Sigma with s = m-2 output bits; rank of the class equations >= 2^(m-1)
-for m in [4, 5, 6]:
-    T = 2 ** (m - 3); sb = m - 2
+# Proposition 4.7' (run 364): s = m-1 output bits; rank >= 2^m - 2T - 2^(m-1) = 2^(m-2)
+for m, sb in [(4, 2), (5, 3), (6, 4), (4, 3), (5, 4), (6, 5)]:
+    T = 2 ** (m - 3)
+    need = 2 ** m - 2 * T - 2 ** sb
     log(f"  Prop 4.7: m={m}, s={sb}, 3 pseudo-random maps Sigma, {T} pairs, both orientations")
     for salt in range(3):
         Sg = sigma_random(m, 1000 + salt)
@@ -325,8 +327,8 @@ for m in [4, 5, 6]:
                         formsP.append((1 << u) ^ (1 << Cv[0]))
                 rk = rank_gf2(formsP)
                 least = min(least, rk)
-        assert least >= 2 ** (m - 1)
-        log(f"    Sigma=random{salt} (s={sb} bits: value mod 2^s): least rank {least} >= {2 ** (m - 1)}")
+        assert least >= need
+        log(f"    Sigma=random{salt} (s={sb} bits: value mod 2^s): least rank {least} >= {need}")
 # exact probability at m=4 for the six maps (all 65536 kernels, early exit)
 m = 4
 log("  exact count at m=4: 6 maps sigma x 65536 kernels, each tested until the first failing X")
@@ -549,5 +551,57 @@ Phi = subst(F, lambda i: relabel(G, i, 2))
 R_ = restrict(Phi, {1: 1, 3: 0})   # entries outside column 0: X_01=1 (row 0 dead), X_11=0 (row 1 live)
 log(f"  column context with a dead row (f=and2, g=or2): kept leaves {len(leaves(R_))} < L(and2)=2")
 assert len(leaves(R_)) == 1
+
+# ---------------------------------------------------------------- F'. run 364 (first audit, m11, m12)
+log("\nF'. N54 (run 364): Lemma 6.1 (2) on live column contexts; the count q of Prop 6.4 (2); its xor2 example; m12")
+nlive_col = 0; nq = 0
+for fn, (m_, F) in forms.items():
+    for gn, (n_, G) in forms.items():
+        Phi = subst(F, lambda i: relabel(G, i, n_))
+        fG = lambda a: ev(G, a)
+        nG = len(leaves(G))
+        assert all(x[0] != "const" for x in [G])  # G has no constant leaf (formulas above)
+        # Lemma 6.1 (2): every column context with every row live keeps >= L(f) leaves, all in column j
+        for j in range(n_):
+            others = [(i, jj) for i in range(m_) for jj in range(n_) if jj != j]
+            for Z in itertools.product([0, 1], repeat=len(others)):
+                fixed = {i * n_ + jj: z for (i, jj), z in zip(others, Z)}
+                live = all(len({fG([fixed.get(i * n_ + jj, t) if jj != j else t for jj in range(n_)]) for t in (0, 1)}) == 2
+                           for i in range(m_))
+                if not live:
+                    continue
+                lv = leaves(restrict(Phi, fixed))
+                assert all(v % n_ == j for v in lv) and len(lv) >= Lmin[fn]
+                nlive_col += 1
+        # Prop 6.4 (2): a live row context keeps exactly q copies of G, q = y_i-leaves of simplified F|c
+        for i in range(m_):
+            for Z in itertools.product([0, 1], repeat=(m_ - 1) * n_):
+                fixed = {}; idx = 0
+                for i2 in range(m_):
+                    if i2 == i:
+                        continue
+                    for jj in range(n_):
+                        fixed[i2 * n_ + jj] = Z[idx]; idx += 1
+                c = {i2: fG([fixed[i2 * n_ + jj] for jj in range(n_)]) for i2 in range(m_) if i2 != i}
+                Fc = restrict(F, c)
+                if len({ev(Fc, [y if q_ == i else 0 for q_ in range(m_)]) for y in (0, 1)}) < 2:
+                    continue
+                q = leaves(Fc).count(i)
+                assert 1 <= q <= leaves(F).count(i)
+                assert len(leaves(restrict(Phi, fixed))) == q * nG
+                nq += 1
+log(f"  {nlive_col} column contexts with every row live: kept >= L(f), all in the column; {nq} live row contexts: kept = q * |leaves(G)|, 1 <= q <= o^f_i")
+Fx = forms["xor2"][1]
+ex = restrict(Fx, {1: 0})
+log(f"  Prop 6.4 (2) example: xor2 formula with y2 = 0 simplifies to {ex} (q = 1, o^f_1 = 2)")
+assert ex == ("lit", 0, 0) and leaves(Fx).count(0) == 2
+# m12: f = and3 (L = 3), g = or2, composed formula; column 0; rows 1, 2 dead (entry of column 1 is 1), row 0 live
+F3 = A_(A_(L_(0), L_(1)), L_(2)); G2 = forms["or2"][1]
+Phi3 = subst(F3, lambda i: relabel(G2, i, 2))
+col0 = sum(1 for v in leaves(Phi3) if v % 2 == 0)
+R3 = restrict(Phi3, {1: 0, 3: 1, 5: 1})
+kept = len(leaves(R3))
+log(f"  m12: and3 <> or2, column 0 has {col0} leaves = L(and3) <= 2C L(f) at C=1; a context with rows 2, 3 dead keeps {kept} leaf: fraction 1/{col0} < 1/(2C) = 1/2")
+assert col0 == 3 and kept == 1
 
 log(f"\nall checks passed; time {time.time() - T0:.1f} s")

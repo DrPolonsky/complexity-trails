@@ -1,0 +1,22 @@
+own closure on 4 variables: functions of depth <= 0..5: [10, 58, 742, 17806, 65440, 65536]
+
+1. Corollary 3.4 on all factorizations, m = 2, c = 2
+  14 kernels, 4440 factorizations; violations: {'item3_k1': 0, 'disp': 0, 'item2_k2': 0, 'item2_k3': 0}
+  example of item 3: h = and2, D(h) = 1, R = {0,1}, nu = h, rho = id: B(k=1) = 1; D(nu1 o rho) = D(h) = 1 > D(nu1) + D(rho) - 1 = 0
+
+2. Proposition 4.7', first sentence: exact counts
+  m=3, random0: 2 of 256 kernels; fraction 0.007812 <= bound 0.7500: True
+  m=3, random1: 2 of 256 kernels; fraction 0.007812 <= bound 0.7500: True
+  m=3, random2: 2 of 256 kernels; fraction 0.007812 <= bound 0.7500: True
+  m=3, first column, rows 1..m-1: 4 of 256 kernels; fraction 0.015625 <= bound 0.7500: True
+  m=3, xor of rows, low m-1 bits: 2 of 256 kernels; fraction 0.007812 <= bound 0.7500: True
+  m=3, row 1, low m-1 bits: 4 of 256 kernels; fraction 0.015625 <= bound 0.7500: True
+  m=4, random0: 2 of 65536 kernels; fraction 0.000031 <= bound 0.3125: True
+  m=4, random1: 2 of 65536 kernels; fraction 0.000031 <= bound 0.3125: True
+  m=4, random2: 2 of 65536 kernels; fraction 0.000031 <= bound 0.3125: True
+  m=4, first column, rows 1..m-1: 4 of 65536 kernels; fraction 0.000061 <= bound 0.3125: True
+  m=4, xor of rows, low m-1 bits: 2 of 65536 kernels; fraction 0.000031 <= bound 0.3125: True
+  m=4, row 1, low m-1 bits: 4 of 65536 kernels; fraction 0.000061 <= bound 0.3125: True
+
+all audit checks done
+mem_watch: peak 0.04 GB of a cap of 4.0 GB (read about once a second); 14 s; exit 0

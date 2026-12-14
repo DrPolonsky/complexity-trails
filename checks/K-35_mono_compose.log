@@ -1,0 +1,536 @@
+$ cc -O3 -Wall -o K-35_mono_compose checks/K-35_mono_compose.c
+  (Apple clang version 21.0.0 (clang-2100.4.1.1); built in the scratch folder)
+$ ./K-35_mono_compose   (under tools/mem_watch.py run --gb 8 --minutes 10)
+
+== Part 1: functions on 3 bits ==
+  monotone, depends on all 3: table 0x80, orbit min 0x80, D_m = 2
+  monotone, depends on all 3: table 0xA8, orbit min 0xA8, D_m = 2
+  monotone, depends on all 3: table 0xC8, orbit min 0xA8, D_m = 2
+  monotone, depends on all 3: table 0xE0, orbit min 0xA8, D_m = 2
+  monotone, depends on all 3: table 0xE8, orbit min 0xE8, D_m = 3
+  monotone, depends on all 3: table 0xEA, orbit min 0xEA, D_m = 2
+  monotone, depends on all 3: table 0xEC, orbit min 0xEA, D_m = 2
+  monotone, depends on all 3: table 0xF8, orbit min 0xEA, D_m = 2
+  monotone, depends on all 3: table 0xFE, orbit min 0xFE, D_m = 2
+monotone functions on 3 bits: 20; depending on all three: 9
+orbits under permutations of the variables: 5
+  rep 0: AND3        table 0x80  D_m = 2  formula ((x0 & x1) & (x0 & x2))  depth 2, checked on 8 inputs: yes
+  rep 1: OR3         table 0xFE  D_m = 2  formula (x0 | (x1 | x2))  depth 2, checked on 8 inputs: yes
+  rep 2: MAJ3        table 0xE8  D_m = 3  formula ((x0 & x1) | ((x0 & x2) | (x1 & x2)))  depth 3, checked on 8 inputs: yes
+  rep 3: x0&(x1|x2)  table 0xA8  D_m = 2  formula ((x0 & x1) | (x0 & x2))  depth 2, checked on 8 inputs: yes
+  rep 4: x0|(x1&x2)  table 0xEA  D_m = 2  formula (x0 | (x1 & x2))  depth 2, checked on 8 inputs: yes
+the 5 representatives lie in 5 distinct orbits, D_m constant on each orbit: yes
+
+== Part 2: the 25 pairs ==
+
+-- pair f = AND3, g = AND3  (D_m(f) = 2, D_m(g) = 2)
+points: 1 minimal ones, 9 maximal zeros (found on all 512 inputs)
+before the closure: |S_0| = 9; bounds |S_1| <= 81, |S_2| <= 6561; the array for S_3 has at most 43053283 entries (344 MB)
+  S_2 array: 2163 entries
+  S_3 array: 65793 entries (1 MB)
+records: |S_0| = 9, |S_1| = 46, |S_2| = 256, |S_3| = 511
+  target in S_0: no
+  target in S_1: no
+  target in S_2: no
+  target in S_3: no
+depth-4 test: |Z| (depth<=3, no accepted zero) = 0, |W| (depth<=3, all ones accepted) = 511
+  cases: 0 OR pairs, 130816 AND pairs (p = q allowed)
+  top OR: best |alpha_p u alpha_q| = 0 of 1; witness pairs: 0
+  top AND: least |beta_p n beta_q| = 0 of 9; witness pairs: 9330
+substitution formula: depth 4, 16 leaves, equals F on all 512 inputs: yes
+  ((((x0 & x1) & (x0 & x2)) & ((x3 & x4) & (x3 & x5))) & (((x0 & x1) & (x0 & x2)) & ((x6 & x7) & (x6 & x8))))
+search witness: depth 4, 16 leaves, equals F on all 512 inputs: yes
+  ((((x0 & x1) & (x2 & x3)) & ((x4 & x5) & (x6 & x7))) & (((x0 & x1) & (x2 & x3)) & ((x4 & x5) & (x6 & x8))))
+RESULT AND3 <> AND3: lower 4 (search), upper 4 (formula checked on 512 inputs), exact; 0.00 s
+
+-- pair f = AND3, g = OR3  (D_m(f) = 2, D_m(g) = 2)
+points: 27 minimal ones, 3 maximal zeros (found on all 512 inputs)
+before the closure: |S_0| = 9; bounds |S_1| <= 81, |S_2| <= 6561; the array for S_3 has at most 43053283 entries (344 MB)
+  S_2 array: 5701 entries
+  S_3 array: 4188163 entries (34 MB)
+records: |S_0| = 9, |S_1| = 75, |S_2| = 2046, |S_3| = 378681
+  target in S_0: no
+  target in S_1: no
+  target in S_2: no
+  target in S_3: no
+depth-4 test: |Z| (depth<=3, no accepted zero) = 6238, |W| (depth<=3, all ones accepted) = 7
+  cases: 19459441 OR pairs, 28 AND pairs (p = q allowed)
+  top OR: best |alpha_p u alpha_q| = 21 of 27; witness pairs: 0
+  top AND: least |beta_p n beta_q| = 0 of 3; witness pairs: 6
+substitution formula: depth 4, 12 leaves, equals F on all 512 inputs: yes
+  (((x0 | (x1 | x2)) & (x3 | (x4 | x5))) & ((x0 | (x1 | x2)) & (x6 | (x7 | x8))))
+search witness: depth 4, 12 leaves, equals F on all 512 inputs: yes
+  (((x0 | (x1 | x2)) & (x3 | (x4 | x5))) & ((x0 | (x1 | x2)) & (x6 | (x7 | x8))))
+RESULT AND3 <> OR3: lower 4 (search), upper 4 (formula checked on 512 inputs), exact; 0.17 s
+
+-- pair f = AND3, g = MAJ3  (D_m(f) = 2, D_m(g) = 3)
+points: 27 minimal ones, 9 maximal zeros (found on all 512 inputs)
+before the closure: |S_0| = 9; bounds |S_1| <= 81, |S_2| <= 6561; the array for S_3 has at most 43053283 entries (344 MB)
+  S_2 array: 6643 entries
+  S_3 array: 5839473 entries (47 MB)
+records: |S_0| = 9, |S_1| = 81, |S_2| = 2416, |S_3| = 818652
+  target in S_0: no
+  target in S_1: no
+  target in S_2: no
+  target in S_3: no
+depth-4 test: |Z| (depth<=3, no accepted zero) = 352, |W| (depth<=3, all ones accepted) = 256
+  cases: 62128 OR pairs, 32896 AND pairs (p = q allowed)
+  top OR: best |alpha_p u alpha_q| = 8 of 27; witness pairs: 0
+  top AND: least |beta_p n beta_q| = 1 of 9; witness pairs: 0
+substitution formula: depth 5, 24 leaves, equals F on all 512 inputs: yes
+  ((((x0 & x1) | ((x0 & x2) | (x1 & x2))) & ((x3 & x4) | ((x3 & x5) | (x4 & x5)))) & (((x0 & x1) | ((x0 & x2) | (x1 & x2))) & ((x6 & x7) | ((x6 & x8) | (x7 & x8)))))
+RESULT AND3 <> MAJ3: lower 5 (search), upper 5 (formula checked on 512 inputs), exact; 0.19 s
+
+-- pair f = AND3, g = x0&(x1|x2)  (D_m(f) = 2, D_m(g) = 2)
+points: 8 minimal ones, 6 maximal zeros (found on all 512 inputs)
+before the closure: |S_0| = 9; bounds |S_1| <= 81, |S_2| <= 6561; the array for S_3 has at most 43053283 entries (344 MB)
+  S_2 array: 3783 entries
+  S_3 array: 543907 entries (4 MB)
+records: |S_0| = 9, |S_1| = 61, |S_2| = 737, |S_3| = 8197
+  target in S_0: no
+  target in S_1: no
+  target in S_2: no
+  target in S_3: no
+depth-4 test: |Z| (depth<=3, no accepted zero) = 39, |W| (depth<=3, all ones accepted) = 63
+  cases: 780 OR pairs, 2016 AND pairs (p = q allowed)
+  top OR: best |alpha_p u alpha_q| = 8 of 8; witness pairs: 3
+  top AND: least |beta_p n beta_q| = 0 of 6; witness pairs: 301
+substitution formula: depth 4, 16 leaves, equals F on all 512 inputs: yes
+  ((((x0 & x1) | (x0 & x2)) & ((x3 & x4) | (x3 & x5))) & (((x0 & x1) | (x0 & x2)) & ((x6 & x7) | (x6 & x8))))
+search witness: depth 4, 16 leaves, equals F on all 512 inputs: yes
+  ((((x0 & x3) & (x1 | x2)) & ((x4 | x5) & (x6 & x7))) | (((x0 & x3) & (x1 | x2)) & ((x4 | x5) & (x6 & x8))))
+RESULT AND3 <> x0&(x1|x2): lower 4 (search), upper 4 (formula checked on 512 inputs), exact; 0.01 s
+
+-- pair f = AND3, g = x0|(x1&x2)  (D_m(f) = 2, D_m(g) = 2)
+points: 8 minimal ones, 6 maximal zeros (found on all 512 inputs)
+before the closure: |S_0| = 9; bounds |S_1| <= 81, |S_2| <= 6561; the array for S_3 has at most 43053283 entries (344 MB)
+  S_2 array: 4033 entries
+  S_3 array: 504811 entries (4 MB)
+records: |S_0| = 9, |S_1| = 63, |S_2| = 710, |S_3| = 7926
+  target in S_0: no
+  target in S_1: no
+  target in S_2: no
+  target in S_3: no
+depth-4 test: |Z| (depth<=3, no accepted zero) = 24, |W| (depth<=3, all ones accepted) = 57
+  cases: 300 OR pairs, 1653 AND pairs (p = q allowed)
+  top OR: best |alpha_p u alpha_q| = 4 of 8; witness pairs: 0
+  top AND: least |beta_p n beta_q| = 0 of 6; witness pairs: 130
+substitution formula: depth 4, 12 leaves, equals F on all 512 inputs: yes
+  (((x0 | (x1 & x2)) & (x3 | (x4 & x5))) & ((x0 | (x1 & x2)) & (x6 | (x7 & x8))))
+search witness: depth 4, 12 leaves, equals F on all 512 inputs: yes
+  (((x0 | (x1 & x2)) & (x3 | (x4 & x5))) & ((x0 | (x1 & x2)) & (x6 | (x7 & x8))))
+RESULT AND3 <> x0|(x1&x2): lower 4 (search), upper 4 (formula checked on 512 inputs), exact; 0.01 s
+
+-- pair f = OR3, g = AND3  (D_m(f) = 2, D_m(g) = 2)
+points: 3 minimal ones, 27 maximal zeros (found on all 512 inputs)
+before the closure: |S_0| = 9; bounds |S_1| <= 81, |S_2| <= 6561; the array for S_3 has at most 43053283 entries (344 MB)
+  S_2 array: 5701 entries
+  S_3 array: 4188163 entries (34 MB)
+records: |S_0| = 9, |S_1| = 75, |S_2| = 2046, |S_3| = 378681
+  target in S_0: no
+  target in S_1: no
+  target in S_2: no
+  target in S_3: no
+depth-4 test: |Z| (depth<=3, no accepted zero) = 7, |W| (depth<=3, all ones accepted) = 6238
+  cases: 28 OR pairs, 19459441 AND pairs (p = q allowed)
+  top OR: best |alpha_p u alpha_q| = 3 of 3; witness pairs: 6
+  top AND: least |beta_p n beta_q| = 6 of 27; witness pairs: 0
+substitution formula: depth 4, 12 leaves, equals F on all 512 inputs: yes
+  (((x0 & x1) & (x0 & x2)) | (((x3 & x4) & (x3 & x5)) | ((x6 & x7) & (x6 & x8))))
+search witness: depth 4, 12 leaves, equals F on all 512 inputs: yes
+  (((x0 & x1) & (x0 & x2)) | (((x3 & x4) & (x3 & x5)) | ((x6 & x7) & (x6 & x8))))
+RESULT OR3 <> AND3: lower 4 (search), upper 4 (formula checked on 512 inputs), exact; 0.13 s
+
+-- pair f = OR3, g = OR3  (D_m(f) = 2, D_m(g) = 2)
+points: 9 minimal ones, 1 maximal zeros (found on all 512 inputs)
+before the closure: |S_0| = 9; bounds |S_1| <= 81, |S_2| <= 6561; the array for S_3 has at most 43053283 entries (344 MB)
+  S_2 array: 2163 entries
+  S_3 array: 65793 entries (1 MB)
+records: |S_0| = 9, |S_1| = 46, |S_2| = 256, |S_3| = 511
+  target in S_0: no
+  target in S_1: no
+  target in S_2: no
+  target in S_3: no
+depth-4 test: |Z| (depth<=3, no accepted zero) = 511, |W| (depth<=3, all ones accepted) = 0
+  cases: 130816 OR pairs, 0 AND pairs (p = q allowed)
+  top OR: best |alpha_p u alpha_q| = 9 of 9; witness pairs: 9330
+  top AND: least |beta_p n beta_q| = -1 of 1; witness pairs: 0
+substitution formula: depth 4, 9 leaves, equals F on all 512 inputs: yes
+  ((x0 | (x1 | x2)) | ((x3 | (x4 | x5)) | (x6 | (x7 | x8))))
+search witness: depth 4, 9 leaves, equals F on all 512 inputs: yes
+  (x0 | (((x1 | x2) | (x3 | x4)) | ((x5 | x6) | (x7 | x8))))
+RESULT OR3 <> OR3: lower 4 (search), upper 4 (formula checked on 512 inputs), exact; 0.00 s
+
+-- pair f = OR3, g = MAJ3  (D_m(f) = 2, D_m(g) = 3)
+points: 9 minimal ones, 27 maximal zeros (found on all 512 inputs)
+before the closure: |S_0| = 9; bounds |S_1| <= 81, |S_2| <= 6561; the array for S_3 has at most 43053283 entries (344 MB)
+  S_2 array: 6643 entries
+  S_3 array: 5839473 entries (47 MB)
+records: |S_0| = 9, |S_1| = 81, |S_2| = 2416, |S_3| = 818652
+  target in S_0: no
+  target in S_1: no
+  target in S_2: no
+  target in S_3: no
+depth-4 test: |Z| (depth<=3, no accepted zero) = 256, |W| (depth<=3, all ones accepted) = 352
+  cases: 32896 OR pairs, 62128 AND pairs (p = q allowed)
+  top OR: best |alpha_p u alpha_q| = 8 of 9; witness pairs: 0
+  top AND: least |beta_p n beta_q| = 19 of 27; witness pairs: 0
+substitution formula: depth 5, 18 leaves, equals F on all 512 inputs: yes
+  (((x0 & x1) | ((x0 & x2) | (x1 & x2))) | (((x3 & x4) | ((x3 & x5) | (x4 & x5))) | ((x6 & x7) | ((x6 & x8) | (x7 & x8)))))
+RESULT OR3 <> MAJ3: lower 5 (search), upper 5 (formula checked on 512 inputs), exact; 0.19 s
+
+-- pair f = OR3, g = x0&(x1|x2)  (D_m(f) = 2, D_m(g) = 2)
+points: 6 minimal ones, 8 maximal zeros (found on all 512 inputs)
+before the closure: |S_0| = 9; bounds |S_1| <= 81, |S_2| <= 6561; the array for S_3 has at most 43053283 entries (344 MB)
+  S_2 array: 4033 entries
+  S_3 array: 504811 entries (4 MB)
+records: |S_0| = 9, |S_1| = 63, |S_2| = 710, |S_3| = 7926
+  target in S_0: no
+  target in S_1: no
+  target in S_2: no
+  target in S_3: no
+depth-4 test: |Z| (depth<=3, no accepted zero) = 57, |W| (depth<=3, all ones accepted) = 24
+  cases: 1653 OR pairs, 300 AND pairs (p = q allowed)
+  top OR: best |alpha_p u alpha_q| = 6 of 6; witness pairs: 130
+  top AND: least |beta_p n beta_q| = 4 of 8; witness pairs: 0
+substitution formula: depth 4, 12 leaves, equals F on all 512 inputs: yes
+  (((x0 & x1) | (x0 & x2)) | (((x3 & x4) | (x3 & x5)) | ((x6 & x7) | (x6 & x8))))
+search witness: depth 4, 12 leaves, equals F on all 512 inputs: yes
+  (((x0 & x1) | (x0 & x2)) | (((x3 & x4) | (x3 & x5)) | ((x6 & x7) | (x6 & x8))))
+RESULT OR3 <> x0&(x1|x2): lower 4 (search), upper 4 (formula checked on 512 inputs), exact; 0.01 s
+
+-- pair f = OR3, g = x0|(x1&x2)  (D_m(f) = 2, D_m(g) = 2)
+points: 6 minimal ones, 8 maximal zeros (found on all 512 inputs)
+before the closure: |S_0| = 9; bounds |S_1| <= 81, |S_2| <= 6561; the array for S_3 has at most 43053283 entries (344 MB)
+  S_2 array: 3783 entries
+  S_3 array: 543907 entries (4 MB)
+records: |S_0| = 9, |S_1| = 61, |S_2| = 737, |S_3| = 8197
+  target in S_0: no
+  target in S_1: no
+  target in S_2: no
+  target in S_3: no
+depth-4 test: |Z| (depth<=3, no accepted zero) = 63, |W| (depth<=3, all ones accepted) = 39
+  cases: 2016 OR pairs, 780 AND pairs (p = q allowed)
+  top OR: best |alpha_p u alpha_q| = 6 of 6; witness pairs: 301
+  top AND: least |beta_p n beta_q| = 0 of 8; witness pairs: 3
+substitution formula: depth 4, 9 leaves, equals F on all 512 inputs: yes
+  ((x0 | (x1 & x2)) | ((x3 | (x4 & x5)) | (x6 | (x7 & x8))))
+search witness: depth 4, 9 leaves, equals F on all 512 inputs: yes
+  (x0 | (((x1 & x2) | (x4 & x5)) | ((x3 | x6) | (x7 & x8))))
+RESULT OR3 <> x0|(x1&x2): lower 4 (search), upper 4 (formula checked on 512 inputs), exact; 0.01 s
+
+-- pair f = MAJ3, g = AND3  (D_m(f) = 3, D_m(g) = 2)
+points: 3 minimal ones, 27 maximal zeros (found on all 512 inputs)
+before the closure: |S_0| = 9; bounds |S_1| <= 81, |S_2| <= 6561; the array for S_3 has at most 43053283 entries (344 MB)
+  S_2 array: 5701 entries
+  S_3 array: 3680643 entries (29 MB)
+records: |S_0| = 9, |S_1| = 75, |S_2| = 1918, |S_3| = 408816
+  target in S_0: no
+  target in S_1: no
+  target in S_2: no
+  target in S_3: no
+depth-4 test: |Z| (depth<=3, no accepted zero) = 4, |W| (depth<=3, all ones accepted) = 61285
+  cases: 10 OR pairs, 1877956255 AND pairs (p = q allowed)
+  top OR: best |alpha_p u alpha_q| = 2 of 3; witness pairs: 0
+  top AND: least |beta_p n beta_q| = 4 of 27; witness pairs: 0
+substitution formula: depth 5, 24 leaves, equals F on all 512 inputs: yes
+  ((((x0 & x1) & (x0 & x2)) & ((x3 & x4) & (x3 & x5))) | ((((x0 & x1) & (x0 & x2)) & ((x6 & x7) & (x6 & x8))) | (((x3 & x4) & (x3 & x5)) & ((x6 & x7) & (x6 & x8)))))
+RESULT MAJ3 <> AND3: lower 5 (search), upper 5 (formula checked on 512 inputs), exact; 0.60 s
+
+-- pair f = MAJ3, g = OR3  (D_m(f) = 3, D_m(g) = 2)
+points: 27 minimal ones, 3 maximal zeros (found on all 512 inputs)
+before the closure: |S_0| = 9; bounds |S_1| <= 81, |S_2| <= 6561; the array for S_3 has at most 43053283 entries (344 MB)
+  S_2 array: 5701 entries
+  S_3 array: 3680643 entries (29 MB)
+records: |S_0| = 9, |S_1| = 75, |S_2| = 1918, |S_3| = 408816
+  target in S_0: no
+  target in S_1: no
+  target in S_2: no
+  target in S_3: no
+depth-4 test: |Z| (depth<=3, no accepted zero) = 61285, |W| (depth<=3, all ones accepted) = 4
+  cases: 1877956255 OR pairs, 10 AND pairs (p = q allowed)
+  top OR: best |alpha_p u alpha_q| = 23 of 27; witness pairs: 0
+  top AND: least |beta_p n beta_q| = 1 of 3; witness pairs: 0
+substitution formula: depth 5, 18 leaves, equals F on all 512 inputs: yes
+  (((x0 | (x1 | x2)) & (x3 | (x4 | x5))) | (((x0 | (x1 | x2)) & (x6 | (x7 | x8))) | ((x3 | (x4 | x5)) & (x6 | (x7 | x8)))))
+RESULT MAJ3 <> OR3: lower 5 (search), upper 5 (formula checked on 512 inputs), exact; 1.45 s
+
+-- pair f = MAJ3, g = MAJ3  (D_m(f) = 3, D_m(g) = 3)
+points: 27 minimal ones, 27 maximal zeros (found on all 512 inputs)
+before the closure: |S_0| = 9; bounds |S_1| <= 81, |S_2| <= 6561; the array for S_3 has at most 43053283 entries (344 MB)
+  S_2 array: 6643 entries
+  S_3 array: 10020391 entries (80 MB)
+records: |S_0| = 9, |S_1| = 81, |S_2| = 3165, |S_3| = 2283029
+  target in S_0: no
+  target in S_1: no
+  target in S_2: no
+  target in S_3: no
+depth-4 test: |Z| (depth<=3, no accepted zero) = 613, |W| (depth<=3, all ones accepted) = 613
+  cases: 188191 OR pairs, 188191 AND pairs (p = q allowed)
+  top OR: best |alpha_p u alpha_q| = 8 of 27; witness pairs: 0
+  top AND: least |beta_p n beta_q| = 19 of 27; witness pairs: 0
+substitution formula: depth 6, 36 leaves, equals F on all 512 inputs: yes
+  ((((x0 & x1) | ((x0 & x2) | (x1 & x2))) & ((x3 & x4) | ((x3 & x5) | (x4 & x5)))) | ((((x0 & x1) | ((x0 & x2) | (x1 & x2))) & ((x6 & x7) | ((x6 & x8) | (x7 & x8)))) | (((x3 & x4) | ((x3 & x5) | (x4 & x5))) & ((x6 & x7) | ((x6 & x8) | (x7 & x8))))))
+RESULT MAJ3 <> MAJ3: lower 5 (search), upper 6 (formula checked on 512 inputs); 0.38 s
+
+-- pair f = MAJ3, g = x0&(x1|x2)  (D_m(f) = 3, D_m(g) = 2)
+points: 12 minimal ones, 12 maximal zeros (found on all 512 inputs)
+before the closure: |S_0| = 9; bounds |S_1| <= 81, |S_2| <= 6561; the array for S_3 has at most 43053283 entries (344 MB)
+  S_2 array: 6163 entries
+  S_3 array: 3696007 entries (30 MB)
+records: |S_0| = 9, |S_1| = 78, |S_2| = 1922, |S_3| = 223864
+  target in S_0: no
+  target in S_1: no
+  target in S_2: no
+  target in S_3: no
+depth-4 test: |Z| (depth<=3, no accepted zero) = 106, |W| (depth<=3, all ones accepted) = 236
+  cases: 5671 OR pairs, 27966 AND pairs (p = q allowed)
+  top OR: best |alpha_p u alpha_q| = 8 of 12; witness pairs: 0
+  top AND: least |beta_p n beta_q| = 1 of 12; witness pairs: 0
+substitution formula: depth 5, 24 leaves, equals F on all 512 inputs: yes
+  ((((x0 & x1) | (x0 & x2)) & ((x3 & x4) | (x3 & x5))) | ((((x0 & x1) | (x0 & x2)) & ((x6 & x7) | (x6 & x8))) | (((x3 & x4) | (x3 & x5)) & ((x6 & x7) | (x6 & x8)))))
+RESULT MAJ3 <> x0&(x1|x2): lower 5 (search), upper 5 (formula checked on 512 inputs), exact; 0.10 s
+
+-- pair f = MAJ3, g = x0|(x1&x2)  (D_m(f) = 3, D_m(g) = 2)
+points: 12 minimal ones, 12 maximal zeros (found on all 512 inputs)
+before the closure: |S_0| = 9; bounds |S_1| <= 81, |S_2| <= 6561; the array for S_3 has at most 43053283 entries (344 MB)
+  S_2 array: 6163 entries
+  S_3 array: 3696007 entries (30 MB)
+records: |S_0| = 9, |S_1| = 78, |S_2| = 1922, |S_3| = 223864
+  target in S_0: no
+  target in S_1: no
+  target in S_2: no
+  target in S_3: no
+depth-4 test: |Z| (depth<=3, no accepted zero) = 236, |W| (depth<=3, all ones accepted) = 106
+  cases: 27966 OR pairs, 5671 AND pairs (p = q allowed)
+  top OR: best |alpha_p u alpha_q| = 11 of 12; witness pairs: 0
+  top AND: least |beta_p n beta_q| = 4 of 12; witness pairs: 0
+substitution formula: depth 5, 18 leaves, equals F on all 512 inputs: yes
+  (((x0 | (x1 & x2)) & (x3 | (x4 & x5))) | (((x0 | (x1 & x2)) & (x6 | (x7 & x8))) | ((x3 | (x4 & x5)) & (x6 | (x7 & x8)))))
+RESULT MAJ3 <> x0|(x1&x2): lower 5 (search), upper 5 (formula checked on 512 inputs), exact; 0.11 s
+
+-- pair f = x0&(x1|x2), g = AND3  (D_m(f) = 2, D_m(g) = 2)
+points: 2 minimal ones, 12 maximal zeros (found on all 512 inputs)
+before the closure: |S_0| = 9; bounds |S_1| <= 81, |S_2| <= 6561; the array for S_3 has at most 43053283 entries (344 MB)
+  S_2 array: 3307 entries
+  S_3 array: 430993 entries (3 MB)
+records: |S_0| = 9, |S_1| = 57, |S_2| = 656, |S_3| = 8553
+  target in S_0: no
+  target in S_1: no
+  target in S_2: no
+  target in S_3: no
+depth-4 test: |Z| (depth<=3, no accepted zero) = 3, |W| (depth<=3, all ones accepted) = 1704
+  cases: 6 OR pairs, 1452660 AND pairs (p = q allowed)
+  top OR: best |alpha_p u alpha_q| = 2 of 2; witness pairs: 1
+  top AND: least |beta_p n beta_q| = 0 of 12; witness pairs: 1564
+substitution formula: depth 4, 16 leaves, equals F on all 512 inputs: yes
+  ((((x0 & x1) & (x0 & x2)) & ((x3 & x4) & (x3 & x5))) | (((x0 & x1) & (x0 & x2)) & ((x6 & x7) & (x6 & x8))))
+search witness: depth 4, 16 leaves, equals F on all 512 inputs: yes
+  ((((x0 & x1) & (x2 & x3)) & ((x0 & x1) & (x4 & x5))) | (((x0 & x1) & (x2 & x6)) & ((x0 & x1) & (x7 & x8))))
+RESULT x0&(x1|x2) <> AND3: lower 4 (search), upper 4 (formula checked on 512 inputs), exact; 0.01 s
+
+-- pair f = x0&(x1|x2), g = OR3  (D_m(f) = 2, D_m(g) = 2)
+points: 18 minimal ones, 2 maximal zeros (found on all 512 inputs)
+before the closure: |S_0| = 9; bounds |S_1| <= 81, |S_2| <= 6561; the array for S_3 has at most 43053283 entries (344 MB)
+  S_2 array: 4291 entries
+  S_3 array: 1417291 entries (11 MB)
+records: |S_0| = 9, |S_1| = 65, |S_2| = 1190, |S_3| = 64342
+  target in S_0: no
+  target in S_1: no
+  target in S_2: no
+  target in S_3: no
+depth-4 test: |Z| (depth<=3, no accepted zero) = 10233, |W| (depth<=3, all ones accepted) = 3
+  cases: 52362261 OR pairs, 6 AND pairs (p = q allowed)
+  top OR: best |alpha_p u alpha_q| = 18 of 18; witness pairs: 310
+  top AND: least |beta_p n beta_q| = 0 of 2; witness pairs: 1
+substitution formula: depth 4, 12 leaves, equals F on all 512 inputs: yes
+  (((x0 | (x1 | x2)) & (x3 | (x4 | x5))) | ((x0 | (x1 | x2)) & (x6 | (x7 | x8))))
+search witness: depth 4, 15 leaves, equals F on all 512 inputs: yes
+  ((((x0 & x3) | (x0 & x4)) | ((x1 | x2) & (x3 | x4))) | ((x0 | (x1 | x2)) & ((x5 | x6) | (x7 | x8))))
+RESULT x0&(x1|x2) <> OR3: lower 4 (search), upper 4 (formula checked on 512 inputs), exact; 0.07 s
+
+-- pair f = x0&(x1|x2), g = MAJ3  (D_m(f) = 2, D_m(g) = 3)
+points: 18 minimal ones, 12 maximal zeros (found on all 512 inputs)
+before the closure: |S_0| = 9; bounds |S_1| <= 81, |S_2| <= 6561; the array for S_3 has at most 43053283 entries (344 MB)
+  S_2 array: 6643 entries
+  S_3 array: 4754581 entries (38 MB)
+records: |S_0| = 9, |S_1| = 81, |S_2| = 2180, |S_3| = 409537
+  target in S_0: no
+  target in S_1: no
+  target in S_2: no
+  target in S_3: no
+depth-4 test: |Z| (depth<=3, no accepted zero) = 301, |W| (depth<=3, all ones accepted) = 158
+  cases: 45451 OR pairs, 12561 AND pairs (p = q allowed)
+  top OR: best |alpha_p u alpha_q| = 8 of 18; witness pairs: 0
+  top AND: least |beta_p n beta_q| = 5 of 12; witness pairs: 0
+substitution formula: depth 5, 24 leaves, equals F on all 512 inputs: yes
+  ((((x0 & x1) | ((x0 & x2) | (x1 & x2))) & ((x3 & x4) | ((x3 & x5) | (x4 & x5)))) | (((x0 & x1) | ((x0 & x2) | (x1 & x2))) & ((x6 & x7) | ((x6 & x8) | (x7 & x8)))))
+RESULT x0&(x1|x2) <> MAJ3: lower 5 (search), upper 5 (formula checked on 512 inputs), exact; 0.14 s
+
+-- pair f = x0&(x1|x2), g = x0&(x1|x2)  (D_m(f) = 2, D_m(g) = 2)
+points: 8 minimal ones, 6 maximal zeros (found on all 512 inputs)
+before the closure: |S_0| = 9; bounds |S_1| <= 81, |S_2| <= 6561; the array for S_3 has at most 43053283 entries (344 MB)
+  S_2 array: 4557 entries
+  S_3 array: 564753 entries (5 MB)
+records: |S_0| = 9, |S_1| = 67, |S_2| = 751, |S_3| = 7745
+  target in S_0: no
+  target in S_1: no
+  target in S_2: no
+  target in S_3: no
+depth-4 test: |Z| (depth<=3, no accepted zero) = 51, |W| (depth<=3, all ones accepted) = 39
+  cases: 1326 OR pairs, 780 AND pairs (p = q allowed)
+  top OR: best |alpha_p u alpha_q| = 8 of 8; witness pairs: 3
+  top AND: least |beta_p n beta_q| = 0 of 6; witness pairs: 23
+substitution formula: depth 4, 16 leaves, equals F on all 512 inputs: yes
+  ((((x0 & x1) | (x0 & x2)) & ((x3 & x4) | (x3 & x5))) | (((x0 & x1) | (x0 & x2)) & ((x6 & x7) | (x6 & x8))))
+search witness: depth 4, 16 leaves, equals F on all 512 inputs: yes
+  ((((x0 & x3) & (x1 | x2)) & ((x0 & x3) & (x4 | x5))) | (((x0 & x6) & (x1 | x2)) & ((x0 & x6) & (x7 | x8))))
+RESULT x0&(x1|x2) <> x0&(x1|x2): lower 4 (search), upper 4 (formula checked on 512 inputs), exact; 0.01 s
+
+-- pair f = x0&(x1|x2), g = x0|(x1&x2)  (D_m(f) = 2, D_m(g) = 2)
+points: 8 minimal ones, 6 maximal zeros (found on all 512 inputs)
+before the closure: |S_0| = 9; bounds |S_1| <= 81, |S_2| <= 6561; the array for S_3 has at most 43053283 entries (344 MB)
+  S_2 array: 3907 entries
+  S_3 array: 468541 entries (4 MB)
+records: |S_0| = 9, |S_1| = 62, |S_2| = 684, |S_3| = 7745
+  target in S_0: no
+  target in S_1: no
+  target in S_2: no
+  target in S_3: no
+depth-4 test: |Z| (depth<=3, no accepted zero) = 77, |W| (depth<=3, all ones accepted) = 31
+  cases: 3003 OR pairs, 496 AND pairs (p = q allowed)
+  top OR: best |alpha_p u alpha_q| = 8 of 8; witness pairs: 24
+  top AND: least |beta_p n beta_q| = 0 of 6; witness pairs: 9
+substitution formula: depth 4, 12 leaves, equals F on all 512 inputs: yes
+  (((x0 | (x1 & x2)) & (x3 | (x4 & x5))) | ((x0 | (x1 & x2)) & (x6 | (x7 & x8))))
+search witness: depth 4, 15 leaves, equals F on all 512 inputs: yes
+  ((((x0 & x4) & (x0 & x5)) | ((x1 & x2) & (x4 & x5))) | ((x0 | (x1 & x2)) & ((x3 | x6) | (x7 & x8))))
+RESULT x0&(x1|x2) <> x0|(x1&x2): lower 4 (search), upper 4 (formula checked on 512 inputs), exact; 0.01 s
+
+-- pair f = x0|(x1&x2), g = AND3  (D_m(f) = 2, D_m(g) = 2)
+points: 2 minimal ones, 18 maximal zeros (found on all 512 inputs)
+before the closure: |S_0| = 9; bounds |S_1| <= 81, |S_2| <= 6561; the array for S_3 has at most 43053283 entries (344 MB)
+  S_2 array: 4291 entries
+  S_3 array: 1417291 entries (11 MB)
+records: |S_0| = 9, |S_1| = 65, |S_2| = 1190, |S_3| = 64342
+  target in S_0: no
+  target in S_1: no
+  target in S_2: no
+  target in S_3: no
+depth-4 test: |Z| (depth<=3, no accepted zero) = 3, |W| (depth<=3, all ones accepted) = 10233
+  cases: 6 OR pairs, 52362261 AND pairs (p = q allowed)
+  top OR: best |alpha_p u alpha_q| = 2 of 2; witness pairs: 1
+  top AND: least |beta_p n beta_q| = 0 of 18; witness pairs: 310
+substitution formula: depth 4, 12 leaves, equals F on all 512 inputs: yes
+  (((x0 & x1) & (x0 & x2)) | (((x3 & x4) & (x3 & x5)) & ((x6 & x7) & (x6 & x8))))
+search witness: depth 4, 12 leaves, equals F on all 512 inputs: yes
+  (((x0 & x1) & (x0 & x2)) | (((x3 & x4) & (x5 & x6)) & ((x3 & x4) & (x7 & x8))))
+RESULT x0|(x1&x2) <> AND3: lower 4 (search), upper 4 (formula checked on 512 inputs), exact; 0.05 s
+
+-- pair f = x0|(x1&x2), g = OR3  (D_m(f) = 2, D_m(g) = 2)
+points: 12 minimal ones, 2 maximal zeros (found on all 512 inputs)
+before the closure: |S_0| = 9; bounds |S_1| <= 81, |S_2| <= 6561; the array for S_3 has at most 43053283 entries (344 MB)
+  S_2 array: 3307 entries
+  S_3 array: 430993 entries (3 MB)
+records: |S_0| = 9, |S_1| = 57, |S_2| = 656, |S_3| = 8553
+  target in S_0: no
+  target in S_1: no
+  target in S_2: no
+  target in S_3: no
+depth-4 test: |Z| (depth<=3, no accepted zero) = 1704, |W| (depth<=3, all ones accepted) = 3
+  cases: 1452660 OR pairs, 6 AND pairs (p = q allowed)
+  top OR: best |alpha_p u alpha_q| = 12 of 12; witness pairs: 1564
+  top AND: least |beta_p n beta_q| = 0 of 2; witness pairs: 1
+substitution formula: depth 4, 9 leaves, equals F on all 512 inputs: yes
+  ((x0 | (x1 | x2)) | ((x3 | (x4 | x5)) & (x6 | (x7 | x8))))
+search witness: depth 4, 10 leaves, equals F on all 512 inputs: yes
+  ((x0 | x1) | (((x2 | x3) | (x4 | x5)) & ((x2 | x6) | (x7 | x8))))
+RESULT x0|(x1&x2) <> OR3: lower 4 (search), upper 4 (formula checked on 512 inputs), exact; 0.01 s
+
+-- pair f = x0|(x1&x2), g = MAJ3  (D_m(f) = 2, D_m(g) = 3)
+points: 12 minimal ones, 18 maximal zeros (found on all 512 inputs)
+before the closure: |S_0| = 9; bounds |S_1| <= 81, |S_2| <= 6561; the array for S_3 has at most 43053283 entries (344 MB)
+  S_2 array: 6643 entries
+  S_3 array: 4754581 entries (38 MB)
+records: |S_0| = 9, |S_1| = 81, |S_2| = 2180, |S_3| = 409537
+  target in S_0: no
+  target in S_1: no
+  target in S_2: no
+  target in S_3: no
+depth-4 test: |Z| (depth<=3, no accepted zero) = 158, |W| (depth<=3, all ones accepted) = 301
+  cases: 12561 OR pairs, 45451 AND pairs (p = q allowed)
+  top OR: best |alpha_p u alpha_q| = 7 of 12; witness pairs: 0
+  top AND: least |beta_p n beta_q| = 10 of 18; witness pairs: 0
+substitution formula: depth 5, 18 leaves, equals F on all 512 inputs: yes
+  (((x0 & x1) | ((x0 & x2) | (x1 & x2))) | (((x3 & x4) | ((x3 & x5) | (x4 & x5))) & ((x6 & x7) | ((x6 & x8) | (x7 & x8)))))
+RESULT x0|(x1&x2) <> MAJ3: lower 5 (search), upper 5 (formula checked on 512 inputs), exact; 0.14 s
+
+-- pair f = x0|(x1&x2), g = x0&(x1|x2)  (D_m(f) = 2, D_m(g) = 2)
+points: 6 minimal ones, 8 maximal zeros (found on all 512 inputs)
+before the closure: |S_0| = 9; bounds |S_1| <= 81, |S_2| <= 6561; the array for S_3 has at most 43053283 entries (344 MB)
+  S_2 array: 3907 entries
+  S_3 array: 468541 entries (4 MB)
+records: |S_0| = 9, |S_1| = 62, |S_2| = 684, |S_3| = 7745
+  target in S_0: no
+  target in S_1: no
+  target in S_2: no
+  target in S_3: no
+depth-4 test: |Z| (depth<=3, no accepted zero) = 31, |W| (depth<=3, all ones accepted) = 77
+  cases: 496 OR pairs, 3003 AND pairs (p = q allowed)
+  top OR: best |alpha_p u alpha_q| = 6 of 6; witness pairs: 9
+  top AND: least |beta_p n beta_q| = 0 of 8; witness pairs: 24
+substitution formula: depth 4, 12 leaves, equals F on all 512 inputs: yes
+  (((x0 & x1) | (x0 & x2)) | (((x3 & x4) | (x3 & x5)) & ((x6 & x7) | (x6 & x8))))
+search witness: depth 4, 12 leaves, equals F on all 512 inputs: yes
+  (((x0 & x1) | (x0 & x2)) | (((x3 & x6) & (x4 | x5)) & ((x3 & x6) & (x7 | x8))))
+RESULT x0|(x1&x2) <> x0&(x1|x2): lower 4 (search), upper 4 (formula checked on 512 inputs), exact; 0.01 s
+
+-- pair f = x0|(x1&x2), g = x0|(x1&x2)  (D_m(f) = 2, D_m(g) = 2)
+points: 6 minimal ones, 8 maximal zeros (found on all 512 inputs)
+before the closure: |S_0| = 9; bounds |S_1| <= 81, |S_2| <= 6561; the array for S_3 has at most 43053283 entries (344 MB)
+  S_2 array: 4557 entries
+  S_3 array: 564753 entries (5 MB)
+records: |S_0| = 9, |S_1| = 67, |S_2| = 751, |S_3| = 7745
+  target in S_0: no
+  target in S_1: no
+  target in S_2: no
+  target in S_3: no
+depth-4 test: |Z| (depth<=3, no accepted zero) = 39, |W| (depth<=3, all ones accepted) = 51
+  cases: 780 OR pairs, 1326 AND pairs (p = q allowed)
+  top OR: best |alpha_p u alpha_q| = 6 of 6; witness pairs: 23
+  top AND: least |beta_p n beta_q| = 0 of 8; witness pairs: 3
+substitution formula: depth 4, 9 leaves, equals F on all 512 inputs: yes
+  ((x0 | (x1 & x2)) | ((x3 | (x4 & x5)) & (x6 | (x7 & x8))))
+search witness: depth 4, 10 leaves, equals F on all 512 inputs: yes
+  ((x1 & x2) | (((x0 | x3) | (x4 & x5)) & ((x0 | x6) | (x7 & x8))))
+RESULT x0|(x1&x2) <> x0|(x1&x2): lower 4 (search), upper 4 (formula checked on 512 inputs), exact; 0.01 s
+
+== Table: D_m(f), D_m(g), lower, upper of D_m(f<>g) ==
+TABLE AND3        AND3        2 2  lower 4 upper 4  sum 4
+TABLE AND3        OR3         2 2  lower 4 upper 4  sum 4
+TABLE AND3        MAJ3        2 3  lower 5 upper 5  sum 5
+TABLE AND3        x0&(x1|x2)  2 2  lower 4 upper 4  sum 4
+TABLE AND3        x0|(x1&x2)  2 2  lower 4 upper 4  sum 4
+TABLE OR3         AND3        2 2  lower 4 upper 4  sum 4
+TABLE OR3         OR3         2 2  lower 4 upper 4  sum 4
+TABLE OR3         MAJ3        2 3  lower 5 upper 5  sum 5
+TABLE OR3         x0&(x1|x2)  2 2  lower 4 upper 4  sum 4
+TABLE OR3         x0|(x1&x2)  2 2  lower 4 upper 4  sum 4
+TABLE MAJ3        AND3        3 2  lower 5 upper 5  sum 5
+TABLE MAJ3        OR3         3 2  lower 5 upper 5  sum 5
+TABLE MAJ3        MAJ3        3 3  lower 5 upper 6  sum 6
+TABLE MAJ3        x0&(x1|x2)  3 2  lower 5 upper 5  sum 5
+TABLE MAJ3        x0|(x1&x2)  3 2  lower 5 upper 5  sum 5
+TABLE x0&(x1|x2)  AND3        2 2  lower 4 upper 4  sum 4
+TABLE x0&(x1|x2)  OR3         2 2  lower 4 upper 4  sum 4
+TABLE x0&(x1|x2)  MAJ3        2 3  lower 5 upper 5  sum 5
+TABLE x0&(x1|x2)  x0&(x1|x2)  2 2  lower 4 upper 4  sum 4
+TABLE x0&(x1|x2)  x0|(x1&x2)  2 2  lower 4 upper 4  sum 4
+TABLE x0|(x1&x2)  AND3        2 2  lower 4 upper 4  sum 4
+TABLE x0|(x1&x2)  OR3         2 2  lower 4 upper 4  sum 4
+TABLE x0|(x1&x2)  MAJ3        2 3  lower 5 upper 5  sum 5
+TABLE x0|(x1&x2)  x0&(x1|x2)  2 2  lower 4 upper 4  sum 4
+TABLE x0|(x1&x2)  x0|(x1&x2)  2 2  lower 4 upper 4  sum 4
+dual pairs have equal bounds, and the dual map of the representatives is as stated: yes
+total 3.84 s
+mem_watch: peak 0.17 GB of a cap of 8.0 GB (read about once a second); 4 s; exit 0

@@ -1,0 +1,57 @@
+(1) number of functions with D <= d, and the bound (1/2)(4m)^(2^d) of Lemma A.1(i)
+    m=1 d=0: 2 functions <= 2; max accepted 1; T_d = 5.000
+    m=1 d=1: 4 functions <= 8; max accepted 2; T_d = 8.000
+    m=1 d=2: 4 functions <= 128; max accepted 2; T_d = 14.000
+    m=2 d=0: 4 functions <= 4; max accepted 2; T_d = 8.000
+    m=2 d=1: 14 functions <= 32; max accepted 4; T_d = 12.000
+    m=2 d=2: 16 functions <= 2048; max accepted 4; T_d = 20.000
+    m=2 d=3: 16 functions <= 8388608; max accepted 4; T_d = 36.000
+    m=3 d=0: 6 functions <= 6; max accepted 4; T_d = 10.585
+    m=3 d=1: 32 functions <= 72; max accepted 8; T_d = 15.170
+    m=3 d=2: 126 functions <= 10368; max accepted 8; T_d = 24.340
+    m=3 d=3: 238 functions <= 214990848; max accepted 8; T_d = 42.680
+    m=3 d=4: 256 functions <= 92442129447518208; max accepted 8; T_d = 79.359
+    m=3 d=5: 256 functions <= 17091094593583426055684420983062528; max accepted 8; T_d = 152.719
+    m=4 d=0: 8 functions <= 8; max accepted 8; T_d = 13.000
+    m=4 d=1: 58 functions <= 128; max accepted 16; T_d = 18.000
+    m=4 d=2: 742 functions <= 32768; max accepted 16; T_d = 28.000
+(2) sum_(d>=0) 2^(-2^d) in [0.8164215090, 0.8164215090]; < 0.8165: True
+    Lemma A.1: 2 * (1/2) * sum = 0.816422 < 0.82: True
+    Remark A.9: (1/2) * sum * pi^2/6 = 0.671480 < 0.68: True; doubled 1.342960 < 1.35: True
+    exponent of Remark A.9 checked at 18 points
+(2) seed's count F_d <= (8m)^(2^d)/4: checked for 1 <= m <= 10, 1 <= d <= 5
+(3) constant h = 1: does it meet (G1), and is #G >= 4m possible (#G <= 2^m)?
+    m=2: meets (G1): True; 2^m >= 4m: False; bound log(2^m) - loglog m - 3 = -1.000
+    m=3: meets (G1): True; 2^m >= 4m: False; bound log(2^m) - loglog m - 3 = -0.664
+    m=4: meets (G1): True; 2^m >= 4m: True; bound log(2^m) - loglog m - 3 = 0.000
+    m=5: meets (G1): False; 2^m >= 4m: True; bound log(2^m) - loglog m - 3 = 0.785
+    m=6: meets (G1): False; 2^m >= 4m: True; bound log(2^m) - loglog m - 3 = 1.630
+    m=7: meets (G1): False; 2^m >= 4m: True; bound log(2^m) - loglog m - 3 = 2.511
+    m=8: meets (G1): False; 2^m >= 4m: True; bound log(2^m) - loglog m - 3 = 3.415
+(4) A.5 second inequality for 2<=m<=1e5: True; seed's 'log m - 1' fails at m in [3, 5]
+    A.5 values m=2..7: [(2, 1, 1.0), (3, 1, 0.946), (4, 2, 1.0), (5, 2, 1.077), (6, 3, 1.161), (7, 4, 1.247)]
+(4) A.8: 2^(m-1)(1-1/m) >= 4m: [(2, False), (3, False), (4, False), (5, False), (6, True), (7, True), (8, True), (9, True)]
+(4) exact form after A.8 checked for 2 <= m < 2000
+(4) A.2 bound at m=8: 4.5024e-01
+(4) A.2 bound at m=16: 2.3951e-02
+(4) A.2 bound at m=32: 2.0114e-04
+(4) A.2: kappa <= m, C(m,kappa)2^(m-kappa) <= 3^m, 2^kappa >= 2m for 2 <= m < 64
+(4) T1: parity fails (G1) via phi = parity at m in [12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23]...; sheet's inequality 2^(m-1) > 4m^2(3+log m)+2m from m = 14 (all m up to 199: True)
+(5) m=8, 4000 random h, 1120 subcubes of dim 4: fail (G2) 0.0270 (bound 0.2002); fail (G3) 0.0395 (bound 0.2500)
+(6) test set: (G2), (G3); (G1) is empty for m <= 3 since T_0 > 2^m: [(2, True), (3, True), (4, False)]
+    AND_2: (G2) True, (G3) True
+    AND_3: (G2) True, (G3) False
+    AND_4: (G2) False, (G3) False
+    AND_5: (G2) False, (G3) False
+    AND_6: (G2) False, (G3) False
+    AND_7: (G2) False, (G3) False
+    T_2^2: (G2) True, (G3) True
+    T_2^3: (G2) True, (G3) True
+    T_2^4: (G2) True, (G3) False
+    T_2^5: (G2) True, (G3) False
+    T_2^6: (G2) False, (G3) False
+    T_2^7: (G2) False, (G3) False
+    maj_3: (G2) True, (G3) True; (G1) empty at m=3 -> maj_3 in G_3
+    m=5: T_0=15.32, T_1=20.64, T_2=31.29
+done
+mem_watch: peak 0.01 GB of a cap of 4.0 GB (read about once a second); 1 s; exit 0
