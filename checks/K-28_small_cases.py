@@ -306,7 +306,8 @@ for m in [4, 5, 6]:
 for m, sb in [(4, 2), (5, 3), (6, 4), (4, 3), (5, 4), (6, 5)]:
     T = 2 ** (m - 3)
     need = 2 ** m - 2 * T - 2 ** sb
-    log(f"  Prop 4.7: m={m}, s={sb}, 3 pseudo-random maps Sigma, {T} pairs, both orientations")
+    prop = "Prop 4.7" if sb == m - 2 else "Prop 4.7'"   # run 370: the note's names (second audit, N5)
+    log(f"  {prop}: m={m}, s={sb}, 3 pseudo-random maps Sigma, {T} pairs, both orientations")
     for salt in range(3):
         Sg = sigma_random(m, 1000 + salt)
         perm = list(range(1 << m)); random.Random(salt).shuffle(perm)
@@ -560,7 +561,13 @@ for fn, (m_, F) in forms.items():
         Phi = subst(F, lambda i: relabel(G, i, n_))
         fG = lambda a: ev(G, a)
         nG = len(leaves(G))
-        assert all(x[0] != "const" for x in [G])  # G has no constant leaf (formulas above)
+        def const_leaves(Fm):   # number of constant leaves of a formula (run 370, second audit, N5)
+            if Fm[0] == "const":
+                return 1
+            if Fm[0] == "lit":
+                return 0
+            return const_leaves(Fm[1]) + const_leaves(Fm[2])
+        assert const_leaves(G) == 0  # G has no constant leaf: every leaf is tested
         # Lemma 6.1 (2): every column context with every row live keeps >= L(f) leaves, all in column j
         for j in range(n_):
             others = [(i, jj) for i in range(m_) for jj in range(n_) if jj != j]
