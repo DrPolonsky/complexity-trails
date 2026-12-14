@@ -589,3 +589,51 @@ corrected (run 169); the second audit of A-11 passed with three minor defects (r
   Beside them the audits of these four comparisons, and then the wording pass on the
   four sheets that the comparisons call for.
 
+## Checkpoint 15, 13 Dec 2026, 15:41 EST: package K1 taken in; first results (block 5)
+
+- **Profile.** `standard`. The owner's words of 13 Dec (`ops/LOAD.md`): the week is
+  fresh; package K1 and the work owed before it run side by side. Usage watch now:
+  95 percent of the five-hour window (resets 19:30), 13 percent of the week.
+  The window is past its 90 mark: one or two agents at once, none past 99.
+- **Taken in.** `WP-K1.md` (seeds N24 to N34, issues K-11 to K-18, gate E2-K1) and
+  `WP-K1-ADD1.md` (seeds N35 to N40, issues K-19 to K-21). The given script is
+  `checks/K-15_k1_protocol_check.py`; it ran clean. The chair's board helper is now
+  `tools/chair_board.py`.
+- **Runs.** 268 to 288, as the run log of `e2/BOARD.md` lists them; run 289 is queued.
+- **Proved.** K-12, by the ruling `2026-12-13-K-12-chair-1.md`, after an audit and a
+  blind referee: for $n=2^b$ and every $k\ge1$,
+  $D_m(T^{\diamond k})\le kb+6k+\lceil\log b\rceil+1$ for $T=T_2^n$; a version for
+  general $n$; a size bound. The definition of a witness tree in seed N26 needed one
+  more condition. Nothing is ruled on what is in print.
+- **Audited-pass.** M-10, the threshold ledger (second audit), merged to `main`: the
+  first of the three pieces of evidence for gate E2-1. K-18, the table of kernels
+  under self-composition (second audit). K-15, the computations for kernel K1 (first
+  audit): the given script samples outside one case and builds no real inputs; the
+  builder's extension does; exact values of $L$, $L_m$, $D$ of $T_2^n$ for small $n$.
+- **Stuck, ruled.** K-11, prior art for kernel K1: two fails. Ruling
+  `2026-12-13-K-11-chair-1.md`: a third attempt; a sheet does not rank printed
+  passages; an archived copy of an open-licence file is an open copy. The third scout
+  run is handed in; its diff read is running (run 288). Two passages of Chukhin,
+  Kulikov, Mihajlin, Smal 2026 and a 2010 source they credit are set beside the lemma
+  of N29; whether they are the same device is left to K-14. For the protocol of N27:
+  no source found after the searches of three scout runs and one audit.
+- **In rework.** R-01, the reach table: second builder run merged to `team/r`; its
+  audit is queued (run 289).
+- **Where the gates stand.** E2-1: M-10 audited; R-01 in its second round; K-06 not
+  started, its inputs are ready. E2-K1: K-12 ruled; K-11 in its third audit; K-14 not
+  started.
+- **Next, in this order.** The verdict of run 288. After 19:30: the audit of R-01;
+  K-14 (builder, one-sided coins, with section 1 of the addendum); K-06 (builder, the
+  note for gate E2-1); the second run of K-15 (claim 4 of N39); short scout runs for
+  K-19, K-20 and K-21; the audits of M-11, M-12, M-13 and K-10. K-13 and K-17 wait for
+  gate E2-K1.
+- **For the owner.** (1) Sources to fetch by browser into `sources/pdf/`, reported
+  open by licence but closed to a script: Bollobás, Scott 2007; Ueno 2012 (COCOON,
+  doi 10.1007/978-3-642-32241-9_37). No open copy found: Krichevskii 1964, Hansel 1964,
+  Khrapchenko 1971, Newman 1991, Karchmer, Kushilevitz, Nisan 1995, the publisher
+  versions of Beimel and others 2010. (2) For the analysis session: the status line of
+  N27 says "exhaustively" where the given script samples; the definition of a witness
+  tree in N26 lacks a condition. (3) A question from the R-01 builder: does "above
+  linear size for circuits" in hypothesis X2 include restricted classes such as
+  depth-$d$ threshold circuits and $\mathsf{AC}^0$?
+

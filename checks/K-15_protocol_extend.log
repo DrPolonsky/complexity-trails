@@ -1,0 +1,41 @@
+E1. Exhaustive on inputs; formula built from the protocol and compared with T^k.
+  E1 {'n': 2, 'k': 2, 'mode': 'linear', 'inputs': 16, 'ones': 1, 'zeros': 15, 'distinct_W': 1, 'runs': 15, 'max_bits': 7, 'bound': 15, 'largest_index_used': 0, 'formula_depth': 2, 'formula_leaves': 4, 'formula_equals_T_on_all_inputs': True, 'seconds': 0.0}
+  E1 {'n': 2, 'k': 2, 'mode': 'uniform', 'inputs': 16, 'ones': 1, 'zeros': 15, 'distinct_W': 1, 'runs': 15, 'max_bits': 7, 'bound': 15, 'largest_index_used': 0, 'formula_depth': 2, 'formula_leaves': 4, 'formula_equals_T_on_all_inputs': True, 'seconds': 0.0}
+  E1 {'n': 2, 'k': 3, 'mode': 'linear', 'inputs': 256, 'ones': 1, 'zeros': 255, 'distinct_W': 1, 'runs': 255, 'max_bits': 10, 'bound': 22, 'largest_index_used': 0, 'formula_depth': 3, 'formula_leaves': 8, 'formula_equals_T_on_all_inputs': True, 'seconds': 0.0}
+  E1 {'n': 2, 'k': 3, 'mode': 'uniform', 'inputs': 256, 'ones': 1, 'zeros': 255, 'distinct_W': 1, 'runs': 255, 'max_bits': 10, 'bound': 22, 'largest_index_used': 0, 'formula_depth': 3, 'formula_leaves': 8, 'formula_equals_T_on_all_inputs': True, 'seconds': 0.0}
+  E1 {'n': 2, 'k': 4, 'mode': 'linear', 'inputs': 65536, 'ones': 1, 'zeros': 65535, 'distinct_W': 1, 'runs': 65535, 'max_bits': 13, 'bound': 29, 'largest_index_used': 0, 'formula_depth': 4, 'formula_leaves': 16, 'formula_equals_T_on_all_inputs': True, 'seconds': 1.0}
+  E1 {'n': 2, 'k': 4, 'mode': 'uniform', 'inputs': 65536, 'ones': 1, 'zeros': 65535, 'distinct_W': 1, 'runs': 65535, 'max_bits': 13, 'bound': 29, 'largest_index_used': 0, 'formula_depth': 4, 'formula_leaves': 16, 'formula_equals_T_on_all_inputs': True, 'seconds': 1.0}
+  E1 {'n': 4, 'k': 2, 'mode': 'linear', 'inputs': 65536, 'ones': 59411, 'zeros': 6125, 'distinct_W': 216, 'runs': 1323000, 'max_bits': 13, 'bound': 18, 'largest_index_used': 0, 'formula_depth': 6, 'formula_leaves': 64, 'formula_equals_T_on_all_inputs': True, 'seconds': 4.0}
+  E1 {'n': 4, 'k': 2, 'mode': 'uniform', 'inputs': 65536, 'ones': 59411, 'zeros': 6125, 'distinct_W': 216, 'runs': 1323000, 'max_bits': 12, 'bound': 18, 'largest_index_used': 0, 'formula_depth': 6, 'formula_leaves': 64, 'formula_equals_T_on_all_inputs': True, 'seconds': 4.0}
+E2. Covering: every witness tree has a good system in the family (exhaustive).
+  E2 {'n': 4, 'k': 1, 'mode': 'linear', 'systems': 8, 'witness_trees': 6, 'all_covered': True, 'largest_first_good_index': 0, 'seconds': 0.0}
+  E2 {'n': 4, 'k': 1, 'mode': 'uniform', 'systems': 8, 'witness_trees': 6, 'all_covered': True, 'largest_first_good_index': 0, 'seconds': 0.0}
+  E2 {'n': 8, 'k': 1, 'mode': 'linear', 'systems': 12, 'witness_trees': 28, 'all_covered': True, 'largest_first_good_index': 0, 'seconds': 0.0}
+  E2 {'n': 8, 'k': 1, 'mode': 'uniform', 'systems': 12, 'witness_trees': 28, 'all_covered': True, 'largest_first_good_index': 1, 'seconds': 0.0}
+  E2 {'n': 4, 'k': 2, 'mode': 'linear', 'systems': 16, 'witness_trees': 216, 'all_covered': True, 'largest_first_good_index': 0, 'seconds': 0.0}
+  E2 {'n': 4, 'k': 2, 'mode': 'uniform', 'systems': 16, 'witness_trees': 216, 'all_covered': True, 'largest_first_good_index': 0, 'seconds': 0.0}
+  E2 {'n': 8, 'k': 2, 'mode': 'linear', 'systems': 24, 'witness_trees': 21952, 'all_covered': True, 'largest_first_good_index': 0, 'seconds': 0.0}
+  E2 {'n': 8, 'k': 2, 'mode': 'uniform', 'systems': 24, 'witness_trees': 21952, 'all_covered': True, 'largest_first_good_index': 1, 'seconds': 0.0}
+  E2 {'n': 16, 'k': 2, 'mode': 'linear', 'systems': 32, 'witness_trees': 1728000, 'all_covered': True, 'largest_first_good_index': 2, 'seconds': 0.0}
+  E2 {'n': 16, 'k': 2, 'mode': 'uniform', 'systems': 32, 'witness_trees': 1728000, 'all_covered': True, 'largest_first_good_index': 2, 'seconds': 0.1}
+  E2 {'n': 4, 'k': 3, 'mode': 'linear', 'systems': 32, 'witness_trees': 279936, 'all_covered': True, 'largest_first_good_index': 0, 'seconds': 0.0}
+  E2 {'n': 4, 'k': 3, 'mode': 'uniform', 'systems': 32, 'witness_trees': 279936, 'all_covered': True, 'largest_first_good_index': 0, 'seconds': 0.0}
+  E2 {'n': 32, 'k': 2, 'mode': 'linear', 'systems': 40, 'witness_trees': 122023936, 'all_covered': True, 'largest_first_good_index': 2, 'seconds': 0.3}
+  E2 {'n': 32, 'k': 2, 'mode': 'uniform', 'systems': 40, 'witness_trees': 122023936, 'all_covered': True, 'largest_first_good_index': 3, 'seconds': 1.1}
+  E2 {'n': 8, 'k': 3, 'mode': 'linear', 'systems': 48, 'witness_trees': 13492928512, 'all_covered': True, 'largest_first_good_index': 2, 'seconds': 0.3}
+  E2 {'n': 8, 'k': 3, 'mode': 'uniform', 'systems': 48, 'witness_trees': 13492928512, 'all_covered': True, 'largest_first_good_index': 1, 'seconds': 2.8}
+  E2 {'n': 64, 'k': 2, 'mode': 'linear', 'systems': 48, 'witness_trees': 8193540096, 'all_covered': True, 'largest_first_good_index': 3, 'seconds': 3.1}
+  E2 {'n': 64, 'k': 2, 'mode': 'uniform', 'systems': 48, 'witness_trees': 8193540096, 'all_covered': True, 'largest_first_good_index': 5, 'seconds': 19.5}
+  E2 {'n': 4, 'k': 4, 'mode': 'linear', 'systems': 64, 'witness_trees': 470184984576, 'all_covered': True, 'largest_first_good_index': 0, 'seconds': 0.9}
+  E2 {'n': 4, 'k': 4, 'mode': 'uniform', 'systems': 64, 'witness_trees': 470184984576, 'all_covered': True, 'largest_first_good_index': 0, 'seconds': 0.8}
+E3. Random actual inputs.
+  E3 {'n': 4, 'k': 3, 'mode': 'linear', 'samples': 300, 'W_without_good_system': 0, 'max_bits': 19, 'bound': 26, 'seconds': 0.0}
+  E3 {'n': 4, 'k': 3, 'mode': 'uniform', 'samples': 300, 'W_without_good_system': 0, 'max_bits': 20, 'bound': 26, 'seconds': 0.0}
+  E3 {'n': 8, 'k': 2, 'mode': 'linear', 'samples': 300, 'W_without_good_system': 0, 'max_bits': 19, 'bound': 21, 'seconds': 0.1}
+  E3 {'n': 8, 'k': 2, 'mode': 'uniform', 'samples': 300, 'W_without_good_system': 0, 'max_bits': 21, 'bound': 21, 'seconds': 0.1}
+  E3 {'n': 16, 'k': 2, 'mode': 'linear', 'samples': 300, 'W_without_good_system': 0, 'max_bits': 23, 'bound': 23, 'seconds': 6.5}
+  E3 {'n': 16, 'k': 2, 'mode': 'uniform', 'samples': 300, 'W_without_good_system': 0, 'max_bits': 21, 'bound': 23, 'seconds': 5.6}
+  E3 {'n': 8, 'k': 3, 'mode': 'linear', 'samples': 100, 'W_without_good_system': 0, 'max_bits': 25, 'bound': 30, 'seconds': 0.3}
+  E3 {'n': 8, 'k': 3, 'mode': 'uniform', 'samples': 100, 'W_without_good_system': 0, 'max_bits': 25, 'bound': 30, 'seconds': 0.4}
+ALL ASSERTIONS PASSED IN THE PARTS THAT RAN.  seconds: 52.2
+exit 0

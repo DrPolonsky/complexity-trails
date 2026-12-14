@@ -1,0 +1,114 @@
+SIZE, monotone (exact):
+  Lm(T2_5): |P| = 15 (10 true, 5 false)
+    size 2: 20 new, 25 in all, 0 s
+    size 3: 71 new, 96 in all, 0 s
+    size 4: 145 new, 241 in all, 0 s
+    size 5: 206 new, 447 in all, 0 s
+    size 6: 350 new, 797 in all, 0 s
+    size 7: 360 new, 1157 in all, 0 s
+    size 8: 212 new, 1369 in all, 0 s
+    size 9: 70 new, 1439 in all, 0 s
+    size 10: 10 new, 1449 in all, 0 s
+    size 11: 0 new, 1449 in all, 0 s
+    size 12: 1 new, 1450 in all, 0 s
+  Lm(T2_5) = 12
+  Lm(T2_6): |P| = 21 (15 true, 6 false)
+    size 2: 30 new, 36 in all, 0 s
+    size 3: 141 new, 177 in all, 0 s
+    size 4: 435 new, 612 in all, 0 s
+    size 5: 1016 new, 1628 in all, 0 s
+    size 6: 2507 new, 4135 in all, 0 s
+    size 7: 5010 new, 9145 in all, 0 s
+    size 8: 7412 new, 16557 in all, 0 s
+    size 9: 9612 new, 26169 in all, 0 s
+    size 10: 8260 new, 34429 in all, 0 s
+    size 11: 4130 new, 38559 in all, 1 s
+    size 12: 1338 new, 39897 in all, 1 s
+    size 13: 156 new, 40053 in all, 2 s
+    size 14: 15 new, 40068 in all, 5 s
+    size 15: 0 new, 40068 in all, 9 s
+    size 16: 1 new, 40069 in all, 16 s
+  Lm(T2_6) = 16
+  Lm(T2_7): |P| = 28 (21 true, 7 false)
+    size 2: 42 new, 49 in all, 16 s
+    size 3: 246 new, 295 in all, 16 s
+    size 4: 1015 new, 1310 in all, 16 s
+    size 5: 3311 new, 4621 in all, 16 s
+    size 6: 10969 new, 15590 in all, 16 s
+    size 7: 32047 new, 47637 in all, 16 s
+    size 8: 76447 new, 124084 in all, 16 s
+    size 9: 168595 new, 292679 in all, 17 s
+    size 10: 312844 new, 605523 in all, 20 s
+    size 11: 473630 new, 1079153 in all, 26 s
+    size 12: 551145 new, 1630298 in all, 49 s
+    STOPPED at the time limit during size 13
+  Lm(T2_7) > 12  (complete for sizes <= 12)
+  Lm(T2_8): |P| = 36 (28 true, 8 false)
+    size 2: 56 new, 64 in all, 106 s
+    size 3: 393 new, 457 in all, 106 s
+    size 4: 2030 new, 2487 in all, 106 s
+    size 5: 8512 new, 10999 in all, 106 s
+    size 6: 35616 new, 46615 in all, 106 s
+    size 7: 136256 new, 182871 in all, 107 s
+    size 8: 446756 new, 629627 in all, 108 s
+    size 9: 1372616 new, 2002243 in all, 113 s
+    size 10: 3837596 new, 5839839 in all, 142 s
+    STOPPED at the time limit during size 11
+  Lm(T2_8) > 10  (complete for sizes <= 10)
+SIZE, non-monotone on P (lower bound):
+  L|P(T2_4): |P| = 10 (6 true, 4 false)
+    size 2: 50 new, 58 in all, 197 s
+    size 3: 152 new, 210 in all, 197 s
+    size 4: 152 new, 362 in all, 197 s
+    size 5: 344 new, 706 in all, 197 s
+    size 6: 176 new, 882 in all, 197 s
+    size 7: 96 new, 978 in all, 197 s
+    size 8: 46 new, 1024 in all, 197 s
+  L|P(T2_4) = 8
+  L|P(T2_5): |P| = 15 (10 true, 5 false)
+    size 2: 82 new, 92 in all, 197 s
+    size 3: 380 new, 472 in all, 197 s
+    size 4: 1410 new, 1882 in all, 197 s
+    size 5: 2270 new, 4152 in all, 197 s
+    size 6: 6060 new, 10212 in all, 197 s
+    size 7: 6880 new, 17092 in all, 197 s
+    size 8: 6944 new, 24036 in all, 197 s
+    size 9: 5440 new, 29476 in all, 198 s
+    size 10: 2120 new, 31596 in all, 198 s
+    size 11: 880 new, 32476 in all, 199 s
+    size 12: 292 new, 32768 in all, 202 s
+  L|P(T2_5) = 12
+  L|P(T2_6): |P| = 21 (15 true, 6 false)
+    size 2: 122 new, 134 in all, 202 s
+    size 3: 760 new, 894 in all, 202 s
+    size 4: 4080 new, 4974 in all, 202 s
+    size 5: 17032 new, 22006 in all, 202 s
+    size 6: 39692 new, 61698 in all, 202 s
+    size 7: 120120 new, 181818 in all, 202 s
+    size 8: 223244 new, 405062 in all, 204 s
+    size 9: 331704 new, 736766 in all, 210 s
+    size 10: 450260 new, 1187026 in all, 237 s
+    STOPPED at the time limit during size 11
+  L|P(T2_6) > 10  (complete for sizes <= 10)
+  L|P(T2_7): |P| = 28 (21 true, 7 false)
+    size 2: 170 new, 184 in all, 292 s
+    size 3: 1330 new, 1514 in all, 292 s
+    size 4: 9352 new, 10866 in all, 292 s
+    size 5: 54712 new, 65578 in all, 292 s
+    size 6: 256536 new, 322114 in all, 292 s
+    size 7: 804132 new, 1126246 in all, 294 s
+    size 8: 2729762 new, 3856008 in all, 309 s
+    STOPPED at the time limit during size 9
+  L|P(T2_7) > 8  (complete for sizes <= 8)
+  L|P(T2_8): |P| = 36 (28 true, 8 false)
+    size 2: 226 new, 242 in all, 382 s
+    size 3: 2128 new, 2370 in all, 382 s
+    size 4: 18508 new, 20878 in all, 382 s
+    size 5: 139664 new, 160542 in all, 383 s
+    size 6: 892640 new, 1053182 in all, 384 s
+    size 7: 4682624 new, 5735806 in all, 393 s
+    STOPPED at the time limit during size 8
+  L|P(T2_8) > 7  (complete for sizes <= 7)
+RESULTS {('Lm', 'T2_5'): ('exact', 12), ('Lm', 'T2_6'): ('exact', 16), ('Lm', 'T2_7'): ('>', 12), ('Lm', 'T2_8'): ('>', 10), ('L|P', 'T2_4'): ('lower bound', 8), ('L|P', 'T2_5'): ('lower bound', 12), ('L|P', 'T2_6'): ('>', 10), ('L|P', 'T2_7'): ('>', 8), ('L|P', 'T2_8'): ('>', 7)}
+DONE. seconds: 473.3
+exit 0

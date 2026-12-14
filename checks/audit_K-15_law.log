@@ -1,0 +1,44 @@
+p = 1/2
+  k= 1 E/k=2.0000 med/k=1.000 q90/k=4.000 P[<=4k]=0.937500 P[<=floor(c*k)]=0.937500 P[good]=0.96875000 union=0.03125 1-good<=union: True strictly: False tail=0.0e+00
+  k= 2 E/k=2.3333 med/k=2.000 q90/k=4.000 P[<=4k]=0.941376 P[<=floor(c*k)]=0.941376 P[good]=0.98144341 union=0.02148 1-good<=union: True strictly: True tail=0.0e+00
+  k= 3 E/k=2.6045 med/k=2.333 q90/k=3.667 P[<=4k]=0.944211 P[<=floor(c*k)]=0.966506 P[good]=0.98845626 union=0.01477 1-good<=union: True strictly: True tail=1.1e-16
+  k= 4 E/k=2.8113 med/k=2.750 q90/k=3.750 P[<=4k]=0.945484 P[<=floor(c*k)]=0.966107 P[good]=0.99253102 union=0.01031 1-good<=union: True strictly: True tail=3.3e-16
+  k= 5 E/k=2.9734 med/k=2.800 q90/k=3.800 P[<=4k]=0.945578 P[<=floor(c*k)]=0.978274 P[good]=0.99503055 union=0.007284 1-good<=union: True strictly: True tail=6.7e-16
+  k= 6 E/k=3.1037 med/k=3.000 q90/k=3.833 P[<=4k]=0.944768 P[<=floor(c*k)]=0.977144 P[good]=0.99662554 union=0.005199 1-good<=union: True strictly: True tail=1.4e-15
+  k= 7 E/k=3.2108 med/k=3.143 q90/k=3.857 P[<=4k]=0.943220 P[<=floor(c*k)]=0.975829 P[good]=0.99767304 union=0.003739 1-good<=union: True strictly: True tail=3.0e-15
+  k= 8 E/k=3.3004 med/k=3.250 q90/k=3.875 P[<=4k]=0.941028 P[<=floor(c*k)]=0.983373 P[good]=0.99837600 union=0.002706 1-good<=union: True strictly: True tail=5.9e-15
+  k= 9 E/k=3.3764 med/k=3.333 q90/k=3.889 P[<=4k]=0.938245 P[<=floor(c*k)]=0.982060 P[good]=0.99885567 union=0.001968 1-good<=union: True strictly: True tail=1.2e-14
+  k=10 E/k=3.4419 med/k=3.400 q90/k=3.900 P[<=4k]=0.934894 P[<=floor(c*k)]=0.987339 P[good]=0.99918732 union=0.001437 1-good<=union: True strictly: True tail=2.4e-14
+  k=11 E/k=3.4988 med/k=3.455 q90/k=3.909 P[<=4k]=0.930979 P[<=floor(c*k)]=0.986155 P[good]=0.99941908 union=0.001053 1-good<=union: True strictly: True tail=4.8e-14
+  k=12 E/k=3.5487 med/k=3.500 q90/k=4.000 P[<=4k]=0.926492 P[<=floor(c*k)]=0.984835 P[good]=0.99958246 union=0.0007743 1-good<=union: True strictly: True tail=9.6e-14
+  k=13 E/k=3.5930 med/k=3.538 q90/k=4.000 P[<=4k]=0.921411 P[<=floor(c*k)]=0.989023 P[good]=0.99969848 union=0.0005706 1-good<=union: True strictly: True tail=1.9e-13
+  k=14 E/k=3.6325 med/k=3.571 q90/k=4.000 P[<=4k]=0.915711 P[<=floor(c*k)]=0.987868 P[good]=0.99978138 union=0.0004215 1-good<=union: True strictly: True tail=3.8e-13
+  k=15 E/k=3.6680 med/k=3.667 q90/k=4.000 P[<=4k]=0.909355 P[<=floor(c*k)]=0.991124 P[good]=0.99984093 union=0.0003119 1-good<=union: True strictly: True tail=7.7e-13
+  k=16 E/k=3.7001 med/k=3.688 q90/k=4.000 P[<=4k]=0.902305 P[<=floor(c*k)]=0.990122 P[good]=0.99988390 union=0.0002313 1-good<=union: True strictly: True tail=1.5e-12
+p = 16/30
+  k= 1 E/k=1.8750 med/k=1.000 q90/k=4.000 P[<=4k]=0.952573 P[<=floor(c*k)]=0.952573 P[good]=0.97786733 union=0.03125 1-good<=union: True strictly: True tail=0.0e+00
+  k= 2 E/k=2.1733 med/k=2.000 q90/k=3.500 P[<=4k]=0.961429 P[<=floor(c*k)]=0.961429 P[good]=0.98936263 union=0.02148 1-good<=union: True strictly: True tail=1.1e-16
+  k= 3 E/k=2.4204 med/k=2.333 q90/k=3.333 P[<=4k]=0.967865 P[<=floor(c*k)]=0.982017 P[good]=0.99461175 union=0.01477 1-good<=union: True strictly: True tail=4.4e-16
+  k= 4 E/k=2.6089 med/k=2.500 q90/k=3.500 P[<=4k]=0.972378 P[<=floor(c*k)]=0.984023 P[good]=0.99715651 union=0.01031 1-good<=union: True strictly: True tail=1.1e-15
+  k= 5 E/k=2.7566 med/k=2.600 q90/k=3.600 P[<=4k]=0.975672 P[<=floor(c*k)]=0.991621 P[good]=0.99845636 union=0.007284 1-good<=union: True strictly: True tail=2.2e-15
+  k= 6 E/k=2.8753 med/k=2.833 q90/k=3.500 P[<=4k]=0.978171 P[<=floor(c*k)]=0.992238 P[good]=0.99914487 union=0.005199 1-good<=union: True strictly: True tail=4.1e-15
+  k= 7 E/k=2.9727 med/k=2.857 q90/k=3.571 P[<=4k]=0.980126 P[<=floor(c*k)]=0.992761 P[good]=0.99951908 union=0.003739 1-good<=union: True strictly: True tail=8.3e-15
+  k= 8 E/k=3.0543 med/k=3.000 q90/k=3.625 P[<=4k]=0.981693 P[<=floor(c*k)]=0.995931 P[good]=0.99972637 union=0.002706 1-good<=union: True strictly: True tail=1.6e-14
+  k= 9 E/k=3.1235 med/k=3.111 q90/k=3.667 P[<=4k]=0.982976 P[<=floor(c*k)]=0.996126 P[good]=0.99984287 union=0.001968 1-good<=union: True strictly: True tail=3.2e-14
+  k=10 E/k=3.1830 med/k=3.100 q90/k=3.600 P[<=4k]=0.984043 P[<=floor(c*k)]=0.997770 P[good]=0.99990910 union=0.001437 1-good<=union: True strictly: True tail=6.5e-14
+  k=11 E/k=3.2348 med/k=3.182 q90/k=3.636 P[<=4k]=0.984942 P[<=floor(c*k)]=0.997848 P[good]=0.99994709 union=0.001053 1-good<=union: True strictly: True tail=1.3e-13
+  k=12 E/k=3.2803 med/k=3.250 q90/k=3.667 P[<=4k]=0.985709 P[<=floor(c*k)]=0.997917 P[good]=0.99996904 union=0.0007743 1-good<=union: True strictly: True tail=2.6e-13
+  k=13 E/k=3.3205 med/k=3.308 q90/k=3.692 P[<=4k]=0.986369 P[<=floor(c*k)]=0.998773 P[good]=0.99998181 union=0.0005706 1-good<=union: True strictly: True tail=5.2e-13
+  k=14 E/k=3.3565 med/k=3.357 q90/k=3.714 P[<=4k]=0.986943 P[<=floor(c*k)]=0.998802 P[good]=0.99998927 union=0.0004215 1-good<=union: True strictly: True tail=1.0e-12
+  k=15 E/k=3.3888 med/k=3.333 q90/k=3.733 P[<=4k]=0.987444 P[<=floor(c*k)]=0.999288 P[good]=0.99999365 union=0.0003119 1-good<=union: True strictly: True tail=2.1e-12
+  k=16 E/k=3.4180 med/k=3.375 q90/k=3.688 P[<=4k]=0.987884 P[<=floor(c*k)]=0.999300 P[good]=0.99999623 union=0.0002313 1-good<=union: True strictly: True tail=4.1e-12
+c*(1/2) = 4.4035
+c*(16/30) = 4.0576
+c*(4/6) = 3.0000
+c*(256/510) = 4.3819
+separation probability, n=16, linear: 0.53360 (8/15 = 0.53333, se 0.00079)
+separation probability, n=16, uniform: 0.53348 (8/15 = 0.53333, se 0.00079)
+mean of M_1, n=16, linear, 100000 samples: 1.8673 (law 15/8 = 1.875, se 0.0041)
+mean of M_1, n=16, uniform, 100000 samples: 1.8771 (law 15/8 = 1.875, se 0.0041)
+DONE
+exit 0

@@ -1,0 +1,7 @@
+Formulas written to K-15_composed_formulas.txt
+m=3 k=1: |A|=3 |B|=3 d_A=2 (max 2) d_B=2 (max 2) d_A*d_B=4 (2(m-1))^k=4  |E|^2/(|A||B|)=4 = 4.000  ceil(log2(d_A d_B))=2
+m=3 k=2: |A|=81 |B|=81 d_A=4 (max 4) d_B=4 (max 4) d_A*d_B=16 (2(m-1))^k=16  |E|^2/(|A||B|)=16 = 16.000  ceil(log2(d_A d_B))=4
+m=4 k=1: |A|=4 |B|=6 d_A=3 (max 3) d_B=2 (max 2) d_A*d_B=6 (2(m-1))^k=6  |E|^2/(|A||B|)=6 = 6.000  ceil(log2(d_A d_B))=3
+m=4 k=2: |A|=1536 |B|=3456 d_A=9 (max 9) d_B=4 (max 4) d_A*d_B=36 (2(m-1))^k=36  |E|^2/(|A||B|)=36 = 36.000  ceil(log2(d_A d_B))=6
+DONE
+python3 K-15_composed.py  0.04s user 0.01s system 89% cpu 0.053 total

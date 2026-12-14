@@ -1,0 +1,10 @@
+G1 (n,k)=(3,1): b'=2, t=8, ones 4, zeros 4, distinct W(x) 3, runs 16, max bits 7 <= bound 10; transcripts 5 prefix-free; formula = f on all 8 inputs; depth 3, leaves 5 <= leaf bound 120
+G1 (n,k)=(5,1): b'=3, t=12, ones 26, zeros 6, distinct W(x) 10, runs 156, max bits 11 <= bound 12; transcripts 12 prefix-free; formula = f on all 32 inputs; depth 4, leaves 12 <= leaf bound 300
+G1 (n,k)=(6,1): b'=3, t=12, ones 57, zeros 7, distinct W(x) 15, runs 399, max bits 11 <= bound 12; transcripts 16 prefix-free; formula = f on all 64 inputs; depth 5, leaves 16 <= leaf bound 360
+G1 (n,k)=(7,1): b'=3, t=12, ones 120, zeros 8, distinct W(x) 21, runs 960, max bits 11 <= bound 12; transcripts 21 prefix-free; formula = f on all 128 inputs; depth 6, leaves 21 <= leaf bound 420
+G1 (n,k)=(3,2): b'=2, t=16, ones 256, zeros 256, distinct W(x) 27, runs 65536, max bits 14 <= bound 18; transcripts 25 prefix-free; formula = f on all 512 inputs; depth 6, leaves 25 <= leaf bound 6480
+G2 (n,k)=(5,2): t=24, witness trees 1000 = C(n,2)^(2^k-1), all covered, largest first-good index 0; runs against all 36 Bob sequences: max bits 21 <= bound 21
+G2 (n,k)=(6,2): t=24, witness trees 3375 = C(n,2)^(2^k-1), all covered, largest first-good index 0; runs against all 49 Bob sequences: max bits 21 <= bound 21
+G2 (n,k)=(7,2): t=24, witness trees 9261 = C(n,2)^(2^k-1), all covered, largest first-good index 0; runs against all 64 Bob sequences: max bits 20 <= bound 21
+G2 (n,k)=(3,3): t=32, witness trees 2187 = C(n,2)^(2^k-1), all covered, largest first-good index 0; runs against all 64 Bob sequences: max bits 19 <= bound 26
+ALL ASSERTIONS PASSED
