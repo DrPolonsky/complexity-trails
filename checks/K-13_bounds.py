@@ -15,6 +15,13 @@ Part 3. Identities used in the note, checked on a grid:
   ceil(k log 2(n-1)) = kb + k  iff  (1-1/n)^k > 1/2  (and the seed's range k <= (n-1)/2
   lies inside it);  lower bound <= upper bound of Theorem 27 of K-12
   (kb+6k+ceil(log b)+1; for n = 2^b it is also the bound of Theorem 6.1 of K-12).
+  The "iff" is checked at every point of the grid, n = 2 included (the skip at n = 2 of
+  the first version was removed after the referee's report; it changed no printed line).
+  For b >= 9 the grid k < 200 lies below the threshold, so there part 3 tests one side.
+Part 3b (added after the referee's report). The "iff" on both sides of the threshold:
+  for n = 2^b, 1 <= b <= 14, every k <= min(3n+5, 12000), in exact integers
+  (incremental powers): ceil(k log 2(n-1)) = kb + k  iff  2(n-1)^k > n^k. Prints the
+  threshold (least k where equality fails) and how many k were tested on each side.
 Pure Python, no third-party modules. Sizes are bounded before building (cap below).
 """
 import itertools
@@ -199,7 +206,7 @@ def part3():
             ok = ok and lhs == k * b + d
             eq = (lhs == k * b + k)
             crit = 2 * (n - 1) ** k > n ** k  # (1-1/n)^k > 1/2
-            ok = ok and (eq == crit or n == 2)
+            ok = ok and (eq == crit)
             if n == 2:
                 ok = ok and lhs == k  # 2(n-1)=2
             if 2 * k <= n - 1:
@@ -226,10 +233,44 @@ def part3():
     return ok
 
 
+def part3b():
+    print()
+    print("Part 3b. The iff of Theorem 3.4 on both sides of the threshold, n = 2^b, 1 <= b <= 14")
+    print("b kmax threshold(least k with ceil(k log 2(n-1)) < kb+k) k_tested_equal k_tested_below 1/log2(n/(n-1))")
+    ok = True
+    for b in range(1, 15):
+        n = 2 ** b
+        kmax = min(3 * n + 5, 12000)
+        M = 1  # (2(n-1))^k
+        P = 1  # (n-1)^k
+        thr, n_eq, n_ne = None, 0, 0
+        for k in range(1, kmax + 1):
+            M *= 2 * (n - 1)
+            P *= (n - 1)
+            lhs = ceil_log2_int(M)
+            eq = (lhs == k * b + k)
+            crit = 2 * P > (1 << (b * k))  # 2(n-1)^k > n^k
+            ok = ok and (eq == crit)
+            if eq:
+                n_eq += 1
+            else:
+                n_ne += 1
+                if thr is None:
+                    thr = k
+            if thr is not None and eq:
+                ok = False  # equality must not come back after the threshold
+        side_ok = (n_ne > 0) and (n_eq > 0 or b == 1)
+        ok = ok and side_ok
+        print(b, kmax, thr, n_eq, n_ne, (1 / math.log2(n / (n - 1))) if n > 2 else "n=2")
+    print("part 3b all ok:", ok)
+    return ok
+
+
 if __name__ == "__main__":
     r1 = part1()
     r2 = part2()
     r3 = part3()
+    r3b = part3b()
     print()
-    print("ALL OK" if (r1 and r2 and r3) else "SOME CHECK FAILED")
-    sys.exit(0 if (r1 and r2 and r3) else 1)
+    print("ALL OK" if (r1 and r2 and r3 and r3b) else "SOME CHECK FAILED")
+    sys.exit(0 if (r1 and r2 and r3 and r3b) else 1)
