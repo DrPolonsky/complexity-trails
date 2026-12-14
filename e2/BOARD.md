@@ -45,7 +45,7 @@ the abstract says that the full text qualifies.
 | K-04 | Builder. Seed S-K (N7) in full | Definitions; the proposition with every parameter; the proof; the threshold $\omega(\log m)$ and what $C\log m$ gives; the comparison with K-02; the novelty protocol | K-02 | **proved**, by the chair's ruling `2026-12-09-K-04-chair-2.md`: the numbered statements of `notes/k/K-04-composition-form.md` listed there, on a first audit (run 213), two diff reads (runs 223, 232) and a blind referee (run 227). Lemma 1U and the membership in logspace-uniform $\mathsf{NC}^2$ stay derived, sketch. Three minor defects open, listed in `2026-12-09-K-04-auditor-7.md`. The scout note `notes/k/K-04-prior-art.md`: audited-pass on its third audit (run 220) |
 | K-05 | Builder. Seeds S-K' and N9 | The oracle-gate formulation with its cost conventions; its equivalence with S-K; a lemma saying what the cubic bound charges for; what is proved for two random levels | K-03, K-04, M-06 | **proved**, by the chair's ruling `2026-12-09-K-05-chair-2.md`: the numbered statements of `notes/k/K-05-oracle-gates-and-the-atom.md` listed there, on a second audit (run 250) and a blind referee (run 255). The depth form of the cubic bound stays derived, on a marked reading of one printed bound; the lemma on adversary bounds stays derived. Thirteen minor defects open, listed in the two hand-ins |
 | K-06 | Builder. The note for gate E2-1: "Bridge needed for $\mathsf{NC}^1$ against $\mathsf{P}$" | As 6.2 | K-04, K-05, M-10 | audited-fail on its first audit (run 298; the first attempt at that audit, run 294, was cut by the crash of the machine): six major defects, all in part 6 or by omission, and nineteen minor, listed in `2026-12-13-K-06-auditor-1.md`. Reopened: a second builder run is owed, then a diff read with the page count rerun |
-| K-07 | Scout. Tree evaluation | Cook and others 2012; Cook, Mertz 2024; one exposition; Williams 2025. The conjectured bound that failed; the restricted models where it holds; the cost per level; what is known or conjectured for the formula depth of tree evaluation; whether the method has any analogue for depth | | open |
+| K-07 | Scout. Tree evaluation | Cook and others 2012; Cook, Mertz 2024; one exposition; Williams 2025. The conjectured bound that failed; the restricted models where it holds; the cost per level; what is known or conjectured for the formula depth of tree evaluation; whether the method has any analogue for depth |  | open; moved up by `WP-K1-ADD2.md` (13 Dec): it runs before K-29 |
 | K-08 | Computation. Small cases of composition | A scout run first for published tables. Exact $D$ and $L$ of $f\diamond g$ for small $f,g$ up to symmetry, as far as exact methods reach; say where they stop. The tables of $D(f\diamond g)-D(f)-D(g)$ and of $L(f\diamond g)/(L(f)L(g))$. Script and log in `checks/` | | open |
 | K-09 | Scout. The monotone world | Karchmer, Wigderson 1990; Raz, McKenzie 1999. Where each proof uses monotonicity. One page | K-01 | open |
 
@@ -185,6 +185,10 @@ Proposed by hand-ins, or split off by the chair, and added by the chair.
 | K-25 | Computation. Idempotence checks | `checks/K-25_idempotence_check.py` re-run, log filed; extended to the $3\times3$ grid on $W$ and to $q=3$ on the cycle; the formal part by a second method | | open; the given script ran clean once for the chair at intake, log filed; that is not a builder run and is not audited |
 | K-26 | Computation, on the owner's word only (cost unknown, likely large). Reproduce the Lean check of `strict_inclusions` | The steps of `lean/ComparatorChallenges/README.md` for `ArithmeticHierarchy.json` at the commit of section 0; the toolchain; time and memory used; the verdict of the comparator and the axioms it reports. Before any build: an estimate of the cost from the size of the import closure of `OAI.Hierarchy.Strict` | K-22 | open; not scheduled: only on the owner's word |
 | Z-27 | Scout. Duality for preorders that charge local maps | What is in print on spectral theorems for preordered semirings beyond restriction of tensors; whether any covers Boolean functions under $\diamond$ with projections as the preorder; the hypotheses that fail if none does | | open |
+| K-27 | Builder. The anatomy of a refuter: N47 to N49 | N47, claims 1 to 3, with proofs; N48, claims 1, 2 and 4, with proofs and the exact constants; N49, claims 1 and 2, with the count of kernels and of formulas written out | K-18 | open |
+| K-28 | Builder. The one-bit obstruction: N51 to N55 | N51, claims 1 to 4; N52, claim 1 as a lemma, and claim 4 checked against the lemma on one-sided coins of the package; N53, claims 1 to 3 with the constants; N54, claims 1 to 3; N55, claims 1 to 3 with the rank argument written out, and claim 5 either written out or marked as not obtained | K-27 | open |
+| K-29 | Scout. What is in print for N50, N53 and N56 | The multiplexer relation in Meir 2020 and in Edmonds and others 2001: the definition (are the two functions promised equal), the completeness statement, what is proved; the ceilings of N56, claim 6 (ii), each from its source with the exact statement; the three known cases of N56, claim 5, each with the hypothesis on the inner part; whether the remark of N53, claim 5, on the choice among live rows is in print | K-07, K-21 | open |
+| K-30 | Computation. Tiny squares | (i) The two programs for N57 re-run, logs filed. (ii) The depth of $\mathrm{MAJ}_3\diamond\mathrm{MAJ}_3$ over the basis with negations: depth 5 decided, by the SAT program with longer limits or by records on all 512 inputs with refinement. (iii) The exact number of leaves of the same function. (iv) The same two numbers for every kernel on 3 bits, up to symmetry | K-15 | open |
 
 ## Chair's notes
 
@@ -294,6 +298,74 @@ Proposed by hand-ins, or split off by the chair, and added by the chair.
     of K-22. K-26 runs only on the owner's word.
   - Order: K-22 (scout, then audit) at once. K-25 and Z-27 need nothing and run when a
     place is free. K-23 after K-22; K-24 after K-23.
+- **The second crash of 13 Dec (the chair, 13 Dec, 22:40 EST).** The chair's session
+  ended at about 20:48 EST with one run in flight. The owner's word: it crashed, and
+  memory was the cause. The machine was restarted at about 22:19, by its system reports.
+  A new chair session took over at 22:22 on the owner's word ("our session crashed
+  again. orient yourself, report on the damage, try to pick up the pieces. I dropped 5
+  new files into the repo root, move them where appropriate. then proceed with the
+  work."). Found:
+  - The repository intact: `git fsck` clean, no lock, no merge in progress. One file
+    not committed, in `.wt/r`.
+  - Two hand-ins that the lost session had committed on `team/k` at 20:48 and was
+    writing to the board when it ended: run 297 (the audit of K-14) and run 299 (the
+    scout run of K-22). The board has them now, in the words the lost chair had
+    prepared; the new chair checked those words against the two hand-ins.
+  - Run 300 (the third audit of R-01) cut. Its file is committed as it stood (commit
+    `d3d62f4` on `team/r`): two major defects written down, no verdict, the minor
+    defects not begun. The audit is made anew by a fresh auditor as run 301. That
+    auditor makes its own list first and reads the cut file only afterwards, as a
+    colleague's unreviewed draft.
+  - No job of the lost session was left running.
+  - A text extraction of a paper lay in the repository root (`j2.txt`, written at 15:41
+    by a run of the afternoon). It is moved beside its PDF in `sources/pdf/`, which git
+    ignores.
+  - `main` and the branches `team/k`, `team/m`, `team/r` are ahead of the remote. The
+    session's permission mode refuses `git push`. The push is left to the owner.
+- **Memory (the owner's word of 13 Dec, 22:25 EST).** The owner: memory use crashed the
+  machine; the team held more than 50 GB; keep within 40 GB when possible. The words in
+  full and the chair's reading are in `ops/LOAD.md`. Done by the chair on 13 Dec:
+  - `tools/mem_watch.py`, wired in `.claude/settings.json` beside the usage watch: a
+    line at each prompt, a notice at 30 GB, a cap for each job, a guard that stops the
+    largest job at 40 GB. Its self-test passes.
+  - The rule is `ops/LOAD.md`, section "Memory". The common briefs in `prompts/` and the
+    four role files carry it. Lesson 7 of `ops/LESSONS.md`.
+  - For this board: at most one run of the kind "computation" at a time. An audit of a
+    computation counts as one. The briefs of such runs name a cap and ask for the
+    largest size of each table before a search starts.
+  - The chair's reading of the transcripts, not a measurement: in both crashes a second
+    run of K-15 was in flight, and its closure program ran several cases side by side
+    under time limits only.
+- **Addendum 2 to package K1 (the owner's word of 13 Dec, 22:22 EST).** The owner put
+  `WP-K1-ADD2.md` and four more files in the root and said: move them where
+  appropriate, then proceed with the work. The chair acts as section 0 of the file
+  says, as with the package and its first addendum. This time the owner's word does
+  not name section 0; the chair says so in its report. Done by the chair on 13 Dec:
+  - The five files are committed unchanged (commit `715958a`). The addendum stays in
+    the root, beside `WP-K1.md` and `WP-K1-ADD1.md`. The two programs are
+    `checks/K-30_maj3sq_mono_check.py` and `checks/K-30_tiny_square_depth.py`. The two
+    logs of the analysis session are `checks/K-30_maj3sq_mono_check.analysis-session.log`
+    and `checks/K-30_maj3sq_mono_depth.analysis-session.log`.
+  - **Missing.** The file names three programs. The C program `maj3sq_mono_depth.c`
+    did not arrive; its log did. Reported to the owner. Until it arrives, part (i) of
+    K-30 has one of the two programs of N57 to rerun.
+  - The chair ran none of the programs. They wait for K-30, under the memory rule.
+  - Seeds N47 to N57 are appended to `e2/STATE.md` word for word, with the paragraph
+    "Words" of section 0. A script compared the copy with the committed file.
+  - Issues K-27 to K-30 are in "Follow-up issues", their cells word for word. No number
+    was taken. Nothing is renumbered.
+  - K-07 is moved up: it runs before K-29.
+  - The seeds are claims of the analysis session, like N1 to N46. No hand-in cites
+    `WP-K1-ADD2.md` as a source for a statement in print. Its section 5 lists sources
+    that the analysis session did not read in full: they are leads for K-29.
+  - The file says that K-27 and K-28 need no scout. Rule 2 of "Rules added for
+    expedition 2" asks for a scout run before a builder run on statements of our own.
+    The chair's call, as with K-19 and K-20 under addendum 1: a short scout run comes
+    first for each, unless the owner says that the file's line holds. Put to the owner
+    in the report of 13 Dec.
+  - Order: K-07, then K-29. K-30 takes the computation place after the audit of the
+    second run of K-15, whose open cell it takes up. K-27 after its scout run; K-28
+    after K-27. The work owed for the gates is not displaced.
 
 ## Run log, block 5 (standard; from 8 Dec, 18:05; expedition 2, wave 1)
 
@@ -423,7 +495,7 @@ starts fresh and the usage watch is the limit that binds. Up to 4 agents at once
 | 294 | K-06 | auditor, first | `2026-12-13-K-06-auditor-1.md` | cut by the crash of the machine at about 19:58: a stub of the hand-in saved by the chair on `team/k` (commit 296b7e1); it lists what was read and holds no verdict and no defect. The audit is made anew by a fresh auditor as run 298 |
 | 295 | K-15 | builder, second run continued (a fresh builder, on the run branch of run 292) | `2026-12-13-K-15-builder-2.md` | handed in as `2026-12-13-K-15-builder-2.md`, at 20:46; merged from its run branch: every cell of the table of claim 4 of N39 settled and in agreement with the seed, except two: for parity of 9 bits only 7 or 8 is established where the seed says 7, and for the square of the majority of three the value 4 is excluded, so that 5 or 6 remains; the depth of parity of 5 bits is 6 by a complete search; the files of the cut attempt taken over, read and rerun, two long logs excepted. Not audited yet |
 | 296 | R-01 | builder, third run continued (a fresh builder, on the run branch of run 293), by the ruling | `2026-12-13-R-01-builder-3.md` | handed in as `2026-12-13-R-01-builder-3.md`, at 20:31; merged from its run branch: A1, A2 and B1 to B9 reported fixed, none disputed; Sections 3 and 4 rewritten under item 2 of the ruling, so that no row keeps a named wall or a 'fits'; both readings of 'circuits' carried through every row; a list 'recorded, no row'; of the twelve changes of the cut attempt five kept and seven corrected. Not audited yet |
-| 297 | K-14 | auditor, first | `2026-12-13-K-14-auditor-1.md` | running |
+| 297 | K-14 | auditor, first | `2026-12-13-K-14-auditor-1.md` | fail: three major defects (one claim of N34 under iteration applies the theorem for monotone kernels with a cost taken from the general game, an unmarked gap; the decision that one printed passage is the same device rests on a step that fails and on a page that was not read; the reason given for one 'no' on another printed theorem is false), eighteen minor. The lemmas, the corollary, the theorem for monotone kernels with its constants, the theorem for kernels that are not monotone and the proposition on random families confirmed step by step, every constant recomputed by independent code, the builder's script rerun to an identical log, by the auditor |
 | 298 | K-06 | auditor, first, made anew (a fresh auditor) | `2026-12-13-K-06-auditor-1.md` | fail: six major defects (part 6 claims a proved locality answer for the oracle-gate form, where the proved corollary covers only the composition form; five further groups of facts in part 6 that parts 1 to 5 do not carry, three of them stronger than or contrary to their files; two target rows of the ledger left out of the body), nineteen minor. Parts 1 to 5 and 7 match their files with no status above its ruling, the builder's three derivations check, the page count reruns to four pages, by the auditor |
-| 299 | K-22 | scout | `2026-12-13-K-22-scout-1.md` | running |
-| 300 | R-01 | auditor, third (a fresh auditor: the auditor of run 289 was lost in the crash; the diff, no search) | `2026-12-13-R-01-auditor-3.md` | running |
+| 299 | K-22 | scout | `2026-12-13-K-22-scout-1.md` | handed in as `2026-12-13-K-22-scout-1.md`, at 20:47: status claimed sourced, at the depths the sheet states: the first preprint read in full in its TeX files and its PDF of 21 pages, the companion on pp. 1 to 9 of 86, the Lean files as text; nothing built or run. The hand-in says: the repository, the commit and every named file exist as the draft says, in one version; no DOI and no arXiv number found after the searches listed; thirteen numbered statements; the price theorem of the companion differs from its quotation in nine listed points; several sentences of seed N41 corrected and two not found. Not audited yet |
+| 300 | R-01 | auditor, third (a fresh auditor: the auditor of run 289 was lost in the crash; the diff, no search) | `2026-12-13-R-01-auditor-3.md` | cut when the chair's session ended at about 20:48 (the second crash of the machine): the hand-in in progress saved by the chair on `team/r` (commit d3d62f4), with two major defects written down (C1, C2), no verdict, the minor defects not begun. The auditor cannot be resumed. The audit is made anew by a fresh auditor as run 301 |
