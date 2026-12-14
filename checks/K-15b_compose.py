@@ -58,6 +58,7 @@ out.append(("and16_balanced", "sq_and4", bal("&", [lit(j) for j in range(16)])))
 out.append(("or16_balanced", "sq_or4", bal("|", [lit(j) for j in range(16)])))
 out.append(("xor16_balanced", "sq_xor4", xorbal([lit(j) for j in range(16)])))
 out.append(("xor9_balanced", "sq_xor3", xorbal([lit(j) for j in range(9)])))
+out.append(("xor5_balanced", "xor5", xorbal([lit(j) for j in range(5)])))   # added in run 295
 maj = AND(AND(OR(lit(0), lit(1)), OR(lit(0), lit(2))), OR(lit(1), lit(2)))
 out.append(("maj3_composed", "sq_maj3",
             subst(maj, {i: subst(maj, {j: lit(3 * i + j) for j in range(3)}) for i in range(3)})))

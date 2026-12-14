@@ -29,6 +29,8 @@
  *            | blk:<list> (for sq_ functions: inputs whose every block has a weight in the list)
  *            | khr (for sq_maj3: every block of weight 1 or 2, and 1 or 2 blocks of weight 2;
  *              the sets A_2, B_2 of N25 (b) as computed in the first run, section 4.2)
+ *            | list:FILE (run 295: the inputs listed in FILE, one integer per line; the value
+ *              of each is f of it)
  *   MODE   : dm (De Morgan) | mono (positive literals only)
  *   FULL   : the largest level m built in full; levels m+1, m+2 by meet in the middle.
  *   [dump:FILE] : optional 5th argument: build levels up to m, write the maximal rectangles
@@ -36,6 +38,13 @@
  *   [h]    : optional 5th argument: at level m+2 try only the side H (OR at the top). This is
  *            complete when the AND side is the image of the OR side under a symmetry of the
  *            problem (argued in notes/k/K-15b-tiny-bases.md for xor5 and sq_maj3).
+ * Arrival times (added in run 295): if the environment variable K15B_ARR = "t0,t1,..." is set,
+ *            the literals of variable v enter at level t_v instead of level 0 (variable v then
+ *            stands for a subformula of depth t_v). Level d+1 is then built from the pairs of
+ *            level d and the literals with t_v = d+1; the same argument shows that level d holds
+ *            the maximal rectangles of formulas in which every leaf on v has depth at most
+ *            d - t_v. Use it only with FULL at least the largest depth asked (no meet in the
+ *            middle: the last two levels do not inject literals).
  * Build: cc -O2 -o K-15b_rect K-15b_rect.c
  */
 #include <stdio.h>
@@ -51,6 +60,8 @@ typedef struct { int op, a, b; } Prov;   /* op 0 literal (a var, b neg), 1 copy,
 typedef struct { long cnt; uint64_t *r; int *pc; Prov *pv; } Level;
 static Level LV[32];
 static int nlev;
+static int ARR[32];   /* arrival level of the literals of each variable (run 295); 0 by default */
+static void push_literals(void *c, int lev);
 
 static int base_arity(const char *s) {
   if (!strcmp(s, "maj5")) return 5;
@@ -129,6 +140,7 @@ static void next_level(int d) {
   Level *l = &LV[d]; Cand c = {0};
   uint64_t o[16];
   for (long i = 0; i < l->cnt; i++) cpush(&c, R(l, i), (Prov){1, (int)i, 0});
+  push_literals(&c, d + 1);
   for (long i = 0; i < l->cnt; i++)
     for (long j = i + 1; j < l->cnt; j++)
       for (int a = 0; a < 2; a++) {
@@ -146,6 +158,17 @@ static void pform(int d, long i) {
   printf("( "); pform(d - 1, p.a); printf(p.op == 3 ? " & " : " | "); pform(d - 1, p.b); printf(" )");
 }
 
+static void push_literals(void *cv, int lev) {
+  Cand *c = cv; uint64_t o[16];
+  for (int v = 0; v < n; v++) if (ARR[v] == lev)
+    for (int neg = 0; neg < (monotone ? 1 : 2); neg++) {
+      memset(o, 0, sizeof o);
+      for (int i = 0; i < NP1; i++) { int lv = ((P1[i] >> v) & 1) ^ neg; if (lv) o[i / 64] |= 1ULL << (i % 64); }
+      for (int i = 0; i < NP0; i++) { int lv = ((P0[i] >> v) & 1) ^ neg; if (!lv) o[WA + i / 64] |= 1ULL << (i % 64); }
+      cpush(c, o, (Prov){0, v, neg});
+    }
+}
+
 int main(int argc, char **argv) {
   if (argc < 5) { fprintf(stderr, "usage\n"); return 1; }
   const char *fn = argv[1], *pts = argv[2];
@@ -155,10 +178,18 @@ int main(int argc, char **argv) {
   clock_t t0 = clock();
   NP1 = NP0 = 0;
   int wsel[40] = {0}, usew = 0;
+  static unsigned char inlist[1 << 16]; int uselist = 0;
+  if (!strncmp(pts, "list:", 5)) {
+    FILE *fl = fopen(pts + 5, "r"); unsigned long u; uselist = 1;
+    if (!fl) { fprintf(stderr, "cannot open %s\n", pts + 5); return 1; }
+    while (fscanf(fl, "%lu", &u) == 1) inlist[u] = 1;
+    fclose(fl);
+  }
   if (!strncmp(pts, "w:", 2)) { usew = 1; char *s = strdup(pts + 2); for (char *t = strtok(s, ","); t; t = strtok(NULL, ",")) wsel[atoi(t)] = 1; }
   for (uint32_t x = 0; x < (1u << n); x++) {
     int v = feval(x), keep = 1;
     if (usew) keep = wsel[__builtin_popcount(x)];
+    if (uselist) keep = inlist[x];
     if (!strncmp(pts, "blk:", 4) || !strcmp(pts, "khr")) {
       int okw[40] = {0}; if (!strcmp(pts, "khr")) { okw[1] = okw[2] = 1; } else { char *s2 = strdup(pts + 4); for (char *t = strtok(s2, ","); t; t = strtok(NULL, ",")) okw[atoi(t)] = 1; }
       int c2 = 0; keep = 1;
@@ -183,13 +214,12 @@ int main(int argc, char **argv) {
          fn, n, pts, NP1, NP0, monotone ? "monotone" : "De Morgan", full);
   /* level 0 */
   Cand c = {0}; uint64_t o[16];
-  for (int v = 0; v < n; v++)
-    for (int neg = 0; neg < (monotone ? 1 : 2); neg++) {
-      memset(o, 0, sizeof o);
-      for (int i = 0; i < NP1; i++) { int lv = ((P1[i] >> v) & 1) ^ neg; if (lv) o[i / 64] |= 1ULL << (i % 64); }
-      for (int i = 0; i < NP0; i++) { int lv = ((P0[i] >> v) & 1) ^ neg; if (!lv) o[WA + i / 64] |= 1ULL << (i % 64); }
-      cpush(&c, o, (Prov){0, v, neg});
-    }
+  if (getenv("K15B_ARR")) {
+    char *s3 = strdup(getenv("K15B_ARR")); int v = 0;
+    for (char *t = strtok(s3, ","); t && v < n; t = strtok(NULL, ",")) ARR[v++] = atoi(t);
+    printf("arrival levels of the literals:"); for (int u = 0; u < n; u++) printf(" %d", ARR[u]); printf("\n");
+  }
+  push_literals(&c, 0);
   reduce(&c, &LV[0]); free(c.r); free(c.pc); free(c.pv);
   for (int d = 0;; d++) {
     long ti = -1;

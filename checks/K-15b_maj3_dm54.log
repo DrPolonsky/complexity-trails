@@ -1,0 +1,11 @@
+# run 295: caffeinate -i timeout 840 /usr/bin/time -l rect sq_maj3 minmax dm 3 (binary: cc -O2 checks/K-15b_rect.c as of commit 2bf1155; the later additions to the file do not touch this path)
+function sq_maj3 on n=9 variables; points minmax: |P1|=27 |P0|=27; mode De Morgan; full levels up to 3
+level 0: 18 maximal rectangles; top reached: no  (0.0 s)
+level 1: 308 maximal rectangles; top reached: no  (0.0 s)
+level 2: 13722 maximal rectangles; top reached: no  (0.1 s)
+level 3: 667347 maximal rectangles; top reached: no  (377.4 s)
+RESULT exact depth over P = 4
+FORMULA ( ( ( ( ~x0 & ~x1 ) & ~x2 ) | ( ( ~x5 & ~x4 ) & ~x3 ) ) | ( ( ( ~x0 & ~x1 ) & ~x2 ) | ( ( ~x8 & ~x7 ) & ( ~x6 & ~x7 ) ) ) )
+      523.15 real       298.85 user        78.61 sys
+          5146607616  maximum resident set size
+          8577178104  peak memory footprint

@@ -2,6 +2,7 @@ and16_balanced	sq_and4	N=16	depth=4	leaves=16	monotone=True	CORRECT on all 65536
 or16_balanced	sq_or4	N=16	depth=4	leaves=16	monotone=True	CORRECT on all 65536 inputs
 xor16_balanced	sq_xor4	N=16	depth=8	leaves=256	monotone=False	CORRECT on all 65536 inputs
 xor9_balanced	sq_xor3	N=9	depth=8	leaves=88	monotone=False	CORRECT on all 512 inputs
+xor5_balanced	xor5	N=5	depth=6	leaves=28	monotone=False	CORRECT on all 32 inputs
 maj3_composed	sq_maj3	N=9	depth=6	leaves=36	monotone=True	CORRECT on all 512 inputs
 t24_composed	sq_t24	N=16	depth=6	leaves=64	monotone=True	CORRECT on all 65536 inputs
-6 formulas, 0 wrong
+7 formulas, 0 wrong
