@@ -336,7 +336,8 @@ script, part C (Section 6).
 **Corollary M$^\sharp$.** Let $\mu$ be robust$^\sharp$ with $(\ell,w,q,a)$ from $n_1$. With
 $K(m)$, $W(m)$ as in K-05's Corollary M (the set of $k$ that satisfy the hypotheses of
 Lemma M, and the infimum of $w(m^k)$ over it): (a) if $\mu$ certifies $H'(t)$ with
-threshold $m_0$, then $t(m)\le W(m)$ for every $m\ge\max(m_0,2)$; (b) in N8's case,
+threshold $m_0$, then $t(m)\le W(m)$ for every $m\ge\max(m_0,2)$; (b) in N8's case, if
+$\mu$ certifies $H'(t)$ with threshold $m_0$, then
 $t(m)\le c(1+\log m)\le2c\log m$ for every $m\ge\max(m_0,2,\log n_1)$; (c) as K-05's
 Corollary M (c), with the certified tuple in place of the certified $h$.
 
@@ -491,17 +492,24 @@ memory watch):
 ## 7. What is in print
 
 This run makes no search. From the audited sheet `notes/k/K-05-prior-art.md` (passed
-its third audit; Table A is the scout's comparison, status derived), row A4: the
-nearest statements in print of the logical form of N8's consequence are Chen and others,
-Sect. 1.3, pp. 25:7 to 25:8, "methods that handle oracles of small fan-in 'regardless of
-the function computed by these oracles'", and Chen and others, p. 25:10, a depth-$d$
-bound "cannot be extended to circuits containing a certain number of oracles of fan-in
-$n^\varepsilon$"; the sheet's verdict: "No source found that states the consequence for
-depth methods and $H(t)$, after a search under: S1 to S5; T2 to T4, T8, T9; K-04 search
-Q13 to Q15." Row A5 quotes M-06, Section 1: "There is no formal definition of 'the
-locality barrier'". K-05, 4.3, records from M-06, 1.1, that Definition 11 of Chen and
-others asks the oracle circuits to compute $L$ "for some language $\mathcal O$", one
-function per fan-in.
+its third audit; Table A is the scout's comparison, status derived), row A4, for N8's
+consequence. Among its nearest statements the sheet lists, in its words: "(a) Chen and
+others, Sect. 1.3, pp. 25:7 to 25:8 (M-06 1.2): methods that handle oracles of small
+fan-in "regardless of the function computed by these oracles" cannot prove the bounds
+A1 to D1, since oracle circuits for those problems exist"; "(b) Pich, abstract, Thm
+3.13, p. 28"; and "(h) Chen and others, p. 25:10 (page image): the wire bound
+$\mathrm{Parity}_n\notin\mathsf{TC}^0_d[n^{1+c^{-d}}]$ [28] "cannot be extended to
+circuits containing a certain number of oracles of fan-in $n^{\varepsilon}$, for a large
+enough depth $d$", because the oracle circuits of [3, 14] (row A2 (b)) exist". The
+sheet's comparison: "The logical form of (a), (b) and (h) is the form of N8's
+consequence: a method that is valid in the oracle model cannot prove a bound that the
+oracle model beats. (h) is the nearest in kind". Its verdict: "No source found that
+states the consequence for depth methods and $H(t)$, after a search under: S1 to S5; T2
+to T4, T8, T9; K-04 search Q13 to Q15." Row A5 quotes M-06, Section 1: "There is no
+formal definition of 'the locality barrier'". K-05, 4.3, records from M-06, 1.1, that
+in Definition 11 of Chen and others the oracle circuits "compute $L$ for some language
+$\mathcal O$"; K-05, 4.1, Remark 2, reads this as "one language $\mathcal O$, so one
+function per fan-in".
 For $H'(t)$, for distinct functions per level, and for the selector of Lemma U: not
 searched in this run.
 
