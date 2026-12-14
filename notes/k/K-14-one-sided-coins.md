@@ -178,7 +178,9 @@ has $D(f)>D^*\ge N-\log\log(6N)-1$. For $N\ge16$ this exceeds $2\log N+1$
 ($16-\log\log96-1>12>9$, and the left side grows faster). By Lemma 2.1 of K-12,
 $\mathrm{CC}(\mathrm{KW}_f)\ge D(f)$. $\square$
 
-So the definition must let $G$ see one input only. This is the same phenomenon as the
+The same example defeats a union bound over pairs: with $|X\times Y|$ in place of $|X|$
+the right side is below $\log N+\log(2N\ln2)+1<2\log N+2$, still below $D(f)$. So the
+definition must let $G$ see one input only. This is the same phenomenon as the
 seed's remark on shared coins; the remark's own figures ($O(\log N\log\log N)$,
 $O(\log N)$) are from memory and are **not treated** here (to be sourced).
 
@@ -501,38 +503,85 @@ he is the 1-holder, and so does the other player.
 fixed by $P$'s input alone that contains every path the run can take, of size at most
 $C^{k-1}$. In the monotone case the path stays in $W(x)$. In the general case, at a node
 where $P$ holds 0 the next child is chosen by the other player's coin and certificate,
-which $P$'s input does not fix. Then $P$'s set of paths must contain all $m$ children at
-such nodes: up to $m^{k-1}$ paths. The union bound of Lemma 6.3 then needs
+which $P$'s input does not fix. Then $P$'s set of paths must contain every child that
+some input of the other player can lead to; for a kernel that depends on all its
+variables this can be all $m$ children, and up to $m^{k-1}$ paths. The union bound of Lemma 6.3 then needs
 $s\ge2(k-1)\ln m$, about $1.39\log m$ bits per level, more than the $\log\log m$ that
 iteration is meant to save. So the sketch does not give the claim for a general kernel.
 This refutes the step, not the claim.
 
-**A corrected hypothesis.** A *1-certificate* of $h$ is a pair $(S,\alpha)$,
-$\alpha\in\{0,1\}^S$, with $h\equiv1$ on the subcube $\{u:u|_S=\alpha\}$; a
-0-certificate likewise with $h\equiv0$. A 1-certificate and a 0-certificate disagree at
-some $i\in S\cap S'$ (else a common point has both values). The *certificate game*:
-the 1-holder holds a 1-certificate $(S,\alpha)$, the other a 0-certificate
-$(S',\beta)$; answer $i\in S\cap S'$ with $\alpha_i\ne\beta_i$. Hypothesis
-$\mathrm H^{\pm}(c_0,p)$: the certificate game has a protocol with one-sided coins in
-which the 1-holder vouches, goodness depends on his certificate only, and correctness
-holds against every certificate of the other side, for both assignments of the roles.
-Let $C$ bound the sizes of all certificates used and $M^\pm$ their number.
+**A corrected hypothesis.** $h$ on $m$ bits, not constant. A *1-certificate* is a
+pair $K=(S,\alpha)$, $S\subseteq[m]$, $\alpha\in\{0,1\}^S$, with $h(u)=1$ for every $u$
+with $u|_S=\alpha$; a *0-certificate* likewise with $h(u)=0$; the *type* of $K$ is that
+value. A 1-certificate $(S,\alpha)$ and a 0-certificate $(S',\beta)$ have some
+$i\in S\cap S'$ with $\alpha_i\ne\beta_i$: otherwise a point $u$ with $u|_S=\alpha$,
+$u|_{S'}=\beta$ exists and has both values. Fix maps $\kappa_1$ on $h^{-1}(1)$ and
+$\kappa_0$ on $h^{-1}(0)$ that give each input a certificate of its type consistent with
+it. $\mathcal K$ is the set of certificates in their images, $M^\pm=|\mathcal K|$,
+$C=\max|S|$ over $\mathcal K$.
 
-**Statement (derived in outline; not written out in full).** Under
-$\mathrm H^\pm(c_0,p)$, each player's *certificate tree* (a 1-certificate at his
-1-nodes, a 0-certificate at his 0-nodes, children inside the certificate) is fixed by
-his input, and every run stays in both trees, since the answer lies in $S\cap S'$. Each
-player covers his trees by a family of systems as in Lemmas 6.1 to 6.4, and names his
-system once (Lemma 2.3, two announcements). At a node the 1-holder sends his index and
-both run the coin protocol. Each player's unary parts on a path are at most $s_k-1$, so
-$$D(h^{\diamond k})\le k\bigl(c_0+\lceil\log\tfrac1p\rceil+1\bigr)+2(s_k-1)
+The *certificate game*, in two forms. (A1): Alice holds a 1-certificate in $\mathcal K$,
+Bob a 0-certificate in $\mathcal K$. (B1): the same with the players exchanged. Answer:
+$i\in S\cap S'$ with $\alpha_i\ne\beta_i$. Hypothesis $\mathrm H^\pm(c_0,p)$: (A1) has
+a protocol with one-sided coins with Alice vouching, and (B1) one with Bob vouching, both
+with parameters $(c_0,p)$; in each, goodness is a predicate of the 1-certificate.
+
+*Certificate trees.* For $x$ and a node $v$ put
+$K^x_v=\kappa_{x(v)}\bigl(x(v0),\dots,x(v(m-1))\bigr)=(S^x_v,\alpha^x_v)$. $A(x)$: the
+root is in it; for $v\in A(x)$ of length below $k$, its children in $A(x)$ are $vc$,
+$c\in S^x_v$; every inner node carries the label $K^x_v$. $A(x)$ is a function of $x$.
+For $v\in A(x)$ the value $x(v)$ is the type of $K^x_v$, and $\alpha^x_v(c)=x(vc)$. A
+*certificate tree* is any such labelled tree (a set of nodes closed under parents, inner
+nodes labelled by members of $\mathcal K$ whose sets are their sets of children). By
+the recursion of Lemma 6.1 there are at most $(M^\pm)^{e_k}$ of them; each has at most
+$C^{k-1}$ sets of inner nodes of paths (Lemma 6.2).
+
+*Systems.* Alice's system gives every node a sequence of coin strings of (A1), Bob's of
+(B1), with $e$, $P$, $s_k$, $L$ as in section 6. For Alice's system $\sigma_A$ and a
+certificate tree $\mathcal T$: $i_A(\mathcal T,v)$ is defined at the inner nodes $v$ of
+type 1 (the least $i$ such that the $i$-th string at $v$ is good for the label of $v$);
+$\sigma_A$ is good for $\mathcal T$ if along every root-to-leaf path the sum of
+$q_A(\mathcal T,v)$ over its inner nodes of type 1 is at most $s_k-1$. Bob: the same
+with type 1 for his labels. The proofs of Lemmas 6.3 and 6.4 apply word for word: a path
+now has at most $k$ terms, and $E e^{\tilde q/2}\ge1$, so fewer terms only lower the
+Markov bound. So with $t=\lfloor e_k\log M^\pm\rfloor+1$ there are families
+$\Sigma_A$, $\Sigma_B$ of $t$ systems each, with a good member for every certificate
+tree.
+
+**Theorem 7.1 (N30, general case, corrected).** Let $h$ on $m$ bits be non-constant and
+satisfy $\mathrm H^\pm(c_0,p)$, with $\mathcal K$, $M^\pm\ge2$, $C$ as above. Then for
+every $k\ge1$:
+$$D(h^{\diamond k})\ \le\ k\bigl(c_0+\lceil\log\tfrac1p\rceil+1\bigr)+2(s_k-1)
 +2\bigl\lceil\log\bigl(\lfloor e_k\log M^\pm\rfloor+1\bigr)\bigr\rceil .$$
-The proof is that of Theorem 6.5 run once per player; I did not write it out line by
-line. **Not verified** at the level of section 6. For monotone $h$, the certificate
-game with minterms and maxterms is the monotone game restricted to $\mathbf 1_S$ and
-$\mathbf 1_{[m]\setminus S'}$, and the hypothesis reduces to $\mathrm H(c_0,p)$. For
-which non-monotone kernels $\mathrm H^\pm$ holds with small $C$ is not examined (for
-parity, $C=m$ and the bound gives nothing).
+
+*Proof.* Alice sends the index of the first member of $\Sigma_A$ good for $A(x)$, Bob
+that of $\Sigma_B$ good for $B(y)$, $\lceil\log t\rceil$ bits each. Invariant at the
+current node $v$: $v\in A(x)\cap B(y)$ and $x(v)\ne y(v)$. At the root, $x(v)=1$,
+$y(v)=0$. At $v$ of length below $k$: both know who holds 1 (each knows his own value,
+and the values differ). Say Alice ($x(v)=1$; Bob's case is symmetric, with (B1) and
+$\Sigma_B$). Alice sends $i=i_A(A(x),v)$ in the Rice code; both take the $i$-th string
+$\rho$ at $v$ of her system; they run the (A1) protocol $\Pi_\rho$ with Alice's input
+$K^x_v$ (a 1-certificate) and Bob's input $K^y_v$ (a 0-certificate, as $y(v)=0$).
+$\rho$ is good for $K^x_v$, so the answer is $c\in S^x_v\cap S^y_v$ with
+$\alpha^x_v(c)\ne\beta^y_v(c)$, that is $x(vc)\ne y(vc)$; and $vc\in A(x)\cap B(y)$. At
+length $k$ the node $\ell$ has $x_\ell\ne y_\ell$: output $\ell$. Cost: the nodes met lie
+on one root-to-leaf path of $A(x)$ and of $B(y)$. Alice's unary parts are at her type-1
+nodes of that path, at most $s_k-1$ in all; Bob's likewise. Each node costs one fixed
+part $e+1$ and at most $c_0$ bits of $\Pi_\rho$. Total at most
+$2\lceil\log t\rceil+k(c_0+e+1)+2(s_k-1)$. Lemma 2.1 of K-12 gives the formula.
+$\square$
+
+*Remarks.* (1) Two announcements cost $2\lceil\log t\rceil$ once, and the per-level
+slack doubles; the form $k(c_0+\log\frac1p+O(\log C)+O(1))+2\log\log M^\pm+O(1)$
+remains. (2) For monotone $h$, with minterms as 1-certificates and maxterms as
+0-certificates: if $\mathrm H(c_0,p)$ holds, then (A1) holds (Bob plays with the input
+that is 1 outside $S'$; the answer $i\in S$ has that input 0, so $i\in S'$); and (B1) is
+never used, since in the monotone game Alice holds 1 at every node met. Theorem 6.5 is
+the sharper statement there. (3) Whether $\mathrm H^\pm$ holds with small $C$ and $c_0$
+for a given non-monotone kernel is not examined; for parity every certificate has size
+$m$, and the bound gives nothing. (4) The seed's general case is thus corrected in its
+hypothesis (the certificate game in place of the game of $h$) and in its constants
+(two announcements; $2(s_k-1)$).
 
 ## 8. Threshold $t$ (the test case of N30), and perfect hashing
 
@@ -653,7 +702,7 @@ than $\log m+0.472/k$ per level below $D^1$. **Open.**
 | N30 sketch: $C^{k-1}$ paths | confirmed, for any mix of minterm sizes | Lemma 6.2 |
 | N30 sketch: $M^{(C^k-1)/(C-1)}$ witness trees | confirmed ($e_k$; $C=1$ included) | Lemma 6.1 |
 | N30 sketch: covering as in Lemma 26.2 | confirmed | Lemma 6.4 |
-| N30 general case (kernel not monotone) | the step fails as sketched (paths not fixed by one input); corrected hypothesis $\mathrm H^\pm$ and statement, derived in outline only | §7 |
+| N30 general case (kernel not monotone) | the step fails as sketched (paths not fixed by one input); corrected: hypothesis on the certificate game ($\mathrm H^\pm$), two announcements, Theorem 7.1 | §7 |
 | N30 threshold $t$: $p\ge t!/t^t$, $\log\frac1p\le1.45t$ | confirmed ($1.443t$) | §8, C5 |
 | N30 threshold $t$: protocol and expected bound | confirmed | §8 |
 | N30 threshold $t$: lower bound $\log(t(n-t+1))$; $O(\log t)$ in print | not treated | §8 |
@@ -664,7 +713,9 @@ than $\log m+0.472/k$ per level below $D^1$. **Open.**
 
 ## 11. Not verified
 
-- Section 7, the statement under $\mathrm H^\pm$: outlined, not written line by line.
+- Section 7: Lemmas 6.3 and 6.4 are applied to certificate trees "word for word"; the
+  changes (paths with at most $k$ type-1 terms; labelled trees) are stated, not
+  rewritten in full.
 - Section 5: the readings of the three passages are mine. Lemma 3.7 of Chukhin and
   others is used as stated in the source; its proof and Valiant 1984 were not read.
   BBKW: the ICALP copy p. 6 only; the journal propositions as recorded in the sheet.
