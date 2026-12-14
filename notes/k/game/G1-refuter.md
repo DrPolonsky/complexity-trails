@@ -41,11 +41,9 @@ least the fraction $1/(2C)$ of the leaves of row $i$. So for every distribution 
 live contexts some leaf of row $i$ is kept with probability at least $1/(2C)$: the
 expected number kept is at least $L(g)$, out of at most $2C\,L(g)$.
 
-*Scope.* Prop 6.3 (2) assumes the size floor $L(\Phi)\le C\,m\,L(h)$. A refuter (N47,
-words) has depth $C(m+2\log m)$ at $k=2$, so size up to $2^{Cm}m^{2C}$, while
-$m\,L(h)\le m\,2^{D(h)}\le2m^2\,2^m$ (DNF bound $D(h)\le m+\lceil\log m\rceil$). For
-$C>1$ the ratio may reach $2^{(C-1)m}m^{2C-2}/2$. So GO-4 applies to a refuter only if
-its size is also within a constant factor of $m\,L(h)$.
+*Scope.* A refuter (N47, words) at $k=2$ has size up to $2^{Cm}m^{2C}$, while
+$m\,L(h)\le m\,2^{D(h)}\le2m^2\,2^m$ (DNF bound $D(h)\le m+\lceil\log m\rceil$). So GO-4
+applies to a refuter with $C>1$ only if its size is also within a constant of $m\,L(h)$.
 
 **Broken:** the text of GO-4, read literally ("one set serves all contexts"; "the
 composed formula is the opposite extreme"). Counterexample: $h_m$, $\Phi_m$, a composed
@@ -114,9 +112,8 @@ $\nu_{j^*}\diamond\rho$ with a *partial* inner $\rho$ on $R$. Open: a saving of 
 $D(h)/2$ per level; the partial inner function is the place to look. At $D(h)=2$ the
 road is empty (part 1).
 
-*GO-2.* Closes no class of protocols: it is a statement about inputs (K-28 says so). A
-construction must make its correlations itself, through messages. That road is left
-whole.
+*GO-2.* Closes no class of protocols: it is about inputs (K-28 says so). Correlations
+made by the messages themselves are left whole.
 
 *GO-3.* Closed: guess-and-check formulas of the shape of K-27, Prop 3.3, and the protocol
 that sums all rows. Not closed: anything wider. A coordinate is a linear form, and from a
@@ -131,9 +128,8 @@ at most $m-2$ output bits of depth at most $m-\log m-\log\log m-6$. Open: $\Sigm
 least $m-1$ output bits (claim 5). A refuter needs a formula, not an identity. GO-5
 closes only refuters that factor through such a $\Sigma$.
 
-*GO-6.* Closed: exact self-similarity as a source of structure. An exact tower is
-$\beta^{\diamond2^j}$ itself, and the diagonal fixed point is a constant or a projection.
-Open: everything about rates; GO-6 says nothing on $\delta(\beta)$.
+*GO-6.* Closed: exact self-similarity as a source of structure (an exact tower is
+$\beta^{\diamond2^j}$ itself). Open: everything about rates; nothing on $\delta(\beta)$.
 
 *GO-7.* Closed: one-sided schemes whose lists at the lowest level are fixed by
 $\alpha\le N$ bits of advice of one player. On a generic kernel such a node costs at
@@ -156,8 +152,7 @@ None in this round.
 
 ## 4. Test set
 
-No new item. The counterexample $\Phi_m$ is a composed formula of depth $2D(h_m)$. It
-saves nothing and contradicts none of T1, T2, T4, T7.
+No new item. $\Phi_m$ is a composed formula of depth $2D(h_m)$: no saving; no case hit.
 
 ## 5. Depends on
 
@@ -175,11 +170,9 @@ record is open.
 $m$ variables has formula depth at most $m-\log\log m+O(1)$". N58, claim 4 uses it from
 memory, and GO-7 rests on it.
 
-*Computation (GA-0).* For every kernel $h$ on 2 bits and for $\mathrm{maj}_3$, over all
-formulas for $h\diamond h$ of least size (or of least size plus 2), compute two numbers.
-First, the least $\sum_jo_{1j}/L(h)$, against $\min_Fo^F_1$ over the least formulas $F$
-for $h$. Second, the number of distinct kept sets of row 1. Bound the enumeration before
-the run.
+*Computation (GA-0).* For each kernel $h$ on 2 bits and for $\mathrm{maj}_3$, over the
+formulas for $h\diamond h$ of least size: the least $\sum_jo_{1j}/L(h)$ against
+$\min_Fo^F_1$ ($F$ least for $h$), and the number of distinct kept sets of row 1.
 
 ## 7. Not verified
 
