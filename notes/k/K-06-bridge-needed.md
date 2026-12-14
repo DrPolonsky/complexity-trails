@@ -49,14 +49,9 @@ the ledger (K-12 Lemma 2.1, Annex D).
 $m=m_2(N)=L-\lceil\log L\rceil$, $k=k_2(N)=\max\{j:m^j\le2^{L-1}\}$ (K-04 Lemma P2), $T_N$
 reads tables of $h_1,\dots,h_k$ on $m$ bits and $x\in\{0,1\}^{m^k}$, ignores its other
 bits, and outputs $(h_1\diamond\dots\diamond h_k)(x)$; $T_{m,k}$: the same on
-$n(m,k)=k2^m+m^k$ bits. $T\in\mathsf P$ [proved]; in logspace-uniform $\mathsf{NC}^2$
-[derived, sketch]. **Model:** $D$, non-uniform, any size.
-
-*Hypothesis* $H'(t)$: there is $m_0$ such that for all $m\ge m_0$ and $k\ge1$ some
+$n(m,k)=k2^m+m^k$ bits. $T\in\mathsf P$ [proved]. **Model:** $D$, non-uniform, any size. *Hypothesis* $H'(t)$: there is $m_0$ such that for all $m\ge m_0$ and $k\ge1$ some
 $h_1,\dots,h_k$ on $m$ bits have $D(h_1\diamond\dots\diamond h_k)\ge k\,t(m)$. *Hypothesis*
-$H(t)$: the same with one $h$ per $m$ at all levels. $H(t)$ implies $H'(t)$ (K-04 §1.5).
-
-**Implication** (K-04 Thm 4, Prop. 5) [proved]. $H'(t)$ with $t(m)/\log m\to\infty$ gives
+$H(t)$: the same with one $h$ per $m$ at all levels. $H(t)$ implies $H'(t)$ (K-04 §1.5). **Implication** (K-04 Thm 4, Prop. 5) [proved]. $H'(t)$ with $t(m)/\log m\to\infty$ gives
 $D(T_N)/\log N\to\infty$, so $T\notin\mathsf{NC}^1/\mathrm{poly}$. Exactly: $t\ge C\log m$
 gives $D(T_N)\ge C(\log N-\log\log N-2)$ for large $N$. **Ceiling:** if $t(m)\le C\log m$
 for all $m$, no $T_{m,k}$ fitting in $N$ bits gets more than $C\log N$ this way.
@@ -65,9 +60,7 @@ for all $m$, no $T_{m,k}$ fitting in $N$ bits gets more than $C\log N$ this way.
 [proved]. If for every $m\ge m_0$ some $h$ on $m$ bits has $D(h)\ge t(m)$ and
 $D(h\diamond h^{\diamond j})\ge D(h^{\diamond j})+t(m)$ for all $j\ge1$, then $H(t)$. With
 distinct functions: $D(h_k)\ge t(m)$ and $D(h_i\diamond g_{i+1})\ge D(g_{i+1})+t(m)$,
-$g_i=h_i\diamond\dots\diamond h_k$, give $H'(t)$. Its shape in print: Annex A.
-
-**Oracle form.** $D_{h,w}$ allows gates for $h$ and $\neg h$ at depth charge $w$. For $H$
+$g_i=h_i\diamond\dots\diamond h_k$, give $H'(t)$. Its shape in print: Annex A. **Oracle form.** $D_{h,w}$ allows gates for $h$ and $\neg h$ at depth charge $w$. For $H$
 (K-05 Prop. E) [proved]: $\exists t\,[t/\log m\to\infty\wedge H(t)]$ iff for some
 $\rho\to\infty$, for all large $m$, some $h$ on $m$ bits depending on all variables has
 $D(h^{\diamond k})\ge\rho(m)\,D_{h,\lceil\log m\rceil}(h^{\diamond k})$ for all $k$. For
@@ -82,9 +75,7 @@ $(3-o(1))\log n$, printed as formula size for Andreev's function (Håstad 1998; 
 [derived, audited]. **Status:
 open** for every $t$ with $t(m)/\log m\to\infty$; open too: a per-level gain
 $\omega(\log m)$ with $k\ge3$ hard non-parity levels (M-10 §2.8). **Gap:** per level
-$2\log m$ against $\omega(\log m)$; in total $(2-o(1))\log N$ against $\omega(\log N)$.
-
-**Locality**, for $H$ only (K-05 Lemmas O1, O3, M, Cor. M) [proved]. Under P2 a tree of
+$2\log m$ against $\omega(\log m)$; in total $(2-o(1))\log N$ against $\omega(\log N)$. **Locality**, for $H$ only (K-05 Lemmas O1, O3, M, Cor. M) [proved]. Under P2 a tree of
 $h$-gates gives $D_{h,\lceil\log m\rceil}(h^{\diamond k})<(1+\frac1{\log m})\log N$: oracle
 gates of fan-in $\le\log N$ meet the threshold. Let $\mu\le D$ be *robust*: from some
 $n_1$ on, for $f$ on $n$ bits and each $h$ on $m\le\lfloor\log n\rfloor$ bits, $\mu(f)$ is
@@ -96,9 +87,7 @@ functions, Def. R allows one; the witness is derived, audited (Remark 1); whethe
 extends: **not recorded**. **Robust bounds** (K-05 §4.2): "None of the bounds recorded in
 the sheets is a depth lower bound in the fan-in-2 model ... stated to survive" gates
 charged $O(\log\log n)$; robust are $\log r(f)$ ($r$: relevant variables; $c\ge1$) and
-the least oracle depth over all allowed gates (Lemma R0), neither a method from a source.
-
-**In print** (row LT2) [sourced]: nine sources state composition hypotheses with a
+the least oracle depth over all allowed gates (Lemma R0), neither a method from a source. **In print** (row LT2) [sourced]: nine sources state composition hypotheses with a
 printed step to a separation (KRW; Meir 2020; others: Annex A); M-10 §2.8 lists every
 one as open. **Pudlák's example**, printed without proof (KRW p. 196) [sourced]: for
 $f=g=T_2^n$ (1 iff at least two of $n$ bits are 1),
@@ -165,9 +154,7 @@ one-random-level hypotheses (Koroth, Meir; Gavinsky and others) each imply the
 two-random-level case for their measure (a reading in K-05). Whether Atom$(t)$ implies or
 is implied by $H(t)$ or $H'(t)$: **not argued**. My comparison: the step of Lemma 7 needs
 the gain over the inner iterate $h^{\diamond j}$ (or $g_{i+1}$), for every $j$; Atom asks
-it over an independent uniform $g$, at two levels.
-
-**What methods give.** The cubic bound takes its inner cost from parity, whose iterates
+it over an independent uniform $g$, at two levels. **What methods give.** The cubic bound takes its inner cost from parity, whose iterates
 are parity: no gain for a second hard level [derived, on the Ta-1 reading]. Two adversary
 measures (sumPI, ADV): at most $2\log m$ per level [derived, audited; one definition no
 sheet records]. In the sheets [sourced], with K-05's readings (§§6, 7): Filmus, Meir,
@@ -183,12 +170,10 @@ corrected; one sentence refuted.
 
 ## 5. What is in print; what is ours
 
-**In print** (read depths, versions as the sheets give them). Full text: KRW, Razborov,
-Rudich (author copies of the journal texts), Meir 2020 (ECCC rev. 2), Lipton, Williams
-(V2). Statements in full: Allender, Koucký (J-a; journal page images). Sections: the rest.
-
-**Ours.** No source found after a search under the terms of the audited prior-art notes
-K-04-prior-art (R1, Q) and K-05-prior-art (S, T), for: $T_{m,k}$ with $k$ tables (R1
+**In print**, read depths as the sheets give them (versions: Annex A). Full text: KRW,
+Razborov, Rudich, Meir 2020, Lipton, Williams. Statements in full: Allender, Koucký.
+Sections: the rest. **Ours.** No source found after a search under the terms of the audited notes
+K-04-prior-art (R1, Q) and K-05-prior-art (S, T) for: $T_{m,k}$ with $k$ tables (R1
 names 2, 3; Q1–3, Q8, Q9); $H(t)$ as a hypothesis (R1 names 1, 3, 4; Q4–6, Q10); Lemma 7's
 hypothesis, one level at the top (R1 names 1, 3; Q4–6); Prop. 5 (R1 name 4; Q10–12); a
 depth lower bound valid in the sense of Def. R, K-05's formalization (S1–5; T2–4, T8, T9;
@@ -207,16 +192,10 @@ fall into, or break, that framework. **Relativization:** not recorded for any fo
 Atom(1) as its test case. Its oracle form is derived, audited, its locality limit not
 recorded; both are proved for the stronger $H(t)$. A version for the pairs of P2: some
 $h_1,\dots,h_{k_2(N)}$ on $m_2(N)$ bits with $\limsup_N D(h_1\diamond\dots\diamond h_k)/\log N=\infty$
-gives the target by K-04 Lemma 2 and the last step of the proof of Thm 4 (derived here).
-
-**Why not the others** (tests per form: Annex C). Circuit evaluation: printed
-$\mathsf{NC}\ne\mathsf P$, to the target derived, not audited; no stated model, no bound;
-a local witness. Constant depth: derived, audited once; needs
-$\sup(d-1)\varepsilon_d=\infty$ against $\le1$; parity bounds placed among natural proofs.
-Log depth: printed $\mathsf{NC}^1\ne\mathsf{NL}$ (LT5), to the target derived, audited; no
-bound; LT5's self-reduction below its threshold. Padding: derived, audited once; an
-equivalence. Tests 1 (oracle), 3 (unique witness): recorded
-for no form. **For it:** a proved implication with all parameters and an exact ceiling; a
+gives the target by K-04 Lemma 2 and the last step of the proof of Thm 4 (derived here). **Why not the others** (each test and the status of each step to the target: Annex C):
+circuit evaluation has no stated model and no bound; constant depth needs
+$\sup(d-1)\varepsilon_d=\infty$ against $\le1$; no bound is stated for LT5 to LT7; padding
+is an equivalence. Tests 1 (oracle), 3 (unique witness): recorded for no form. **For it:** a proved implication with all parameters and an exact ceiling; a
 best bound and gap in the same problem and model; a proved per-level condition (Lemma 7);
 for $H$, proved locality.
 
@@ -247,9 +226,7 @@ Razborov, Rudich call plausible; for this route R-02's search is open. Relativiz
 not recorded.
 
 (5) *The less analysed form.* For $H'$ the oracle form is not proved and the locality limit
-is not recorded; a critic would take $H(t)$, or first extend Cor. M to $H'$.
-
-(6) *The test case may not count:* no argument here relates Atom to $H$, $H'$ or the step
+is not recorded; a critic would take $H(t)$, or first extend Cor. M to $H'$. (6) *The test case may not count:* no argument here relates Atom to $H$, $H'$ or the step
 of Lemma 7; and $H'$ asks for all $k$, the route for one $k$ per $N$.
 
 ## Annex A. Statements, files, status (outside the four pages)
@@ -265,7 +242,7 @@ of Lemma 7; and $H'$ asks for all $k$, the route for one $k$ per $N$.
 | 1 | Completeness of circuit evaluation for $\mathsf P$ | none | to be sourced |
 | 2 | $d(f)=C(R_f)$, KRW Thm 2.2, cited | K-02 §1.3, §6 | sourced as a citation; author copy of the journal |
 | 3.1 | $T$, $n(m,k)$, P2, $T\in\mathsf P$, Lemma 2, Thm 4, Prop. 5; $H\Rightarrow H'$ | K-04 §§1.3 to 6, §1.5 | proved; $H\Rightarrow H'$ a line of §1.5 |
-| 3.1 | $T$ in logspace-uniform $\mathsf{NC}^2$ (Lemma 1U) | K-04 §2 | derived, sketch |
+| (annex only) | $T$ in logspace-uniform $\mathsf{NC}^2$ (Lemma 1U; moved from the body) | K-04 §2 | derived, sketch |
 | 3.1, 4, 6 | Lemma 7 and its variant with distinct functions (the per-level sufficient condition) | K-04 §8, l. 529 to 549; M-10 LT1 col. 4, l. 212 to 214 | proved (`ledger/2026-12-09-K-04-chair-2.md`, row "Lemma 7 and its variant") |
 | 3.1 | Lemma 7's shape in print (moved from the body): "KRW 5.2, BKRVV, GMWW (i) and Mihajlin, Smal use the same induction, adding the hard function at the top, with a gain $\varepsilon D(f)$ asked for every inner $g$" | K-04 §11 row 7, l. 687 | sourced as K-04-prior-art records it |
 | 3.1 | $D(h\diamond g)\ge D(h)$ for every $h$ and non-constant $g$, any arities (Lemma T$'$; moved from the body) | K-05 §7, l. 835 | proved |
