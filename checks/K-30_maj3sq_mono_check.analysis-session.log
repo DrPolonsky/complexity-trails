@@ -1,0 +1,7 @@
+signatures: depth<=1: 81  depth<=2: 3165  depth<=3: 2283029  (0.5 s)
+depth<=3 below F: 613 functions, best accepts 4;  top-OR depth<=4 below F: best accepts 8
+top-AND, both parts accept >= 14 ones: 4197 x 805372 candidates, best 12, pairs reaching 14: 0  (4.3 s)
+top-AND, both parts accept >= 13 ones: 5574 x 866500 candidates, best 12, pairs reaching 13: 0  (9.9 s)
+top-AND, both parts accept >= 12 ones: 14304 x 1001572 candidates, best 12, pairs reaching 12: 369  (26.4 s)
+exact maximum for a top-AND depth<=4 function below F: 12
+RESULT: no monotone formula of depth 5 (two parts accept at most 24 < 27)
