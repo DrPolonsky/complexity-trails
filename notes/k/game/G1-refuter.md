@@ -14,7 +14,8 @@ audit). Then GO-5, GO-2, GO-6 (counting or elementary, with full proofs).
 ## 1. Reply
 
 **GO-4 (N54; K-28, section 6).** *Statement.* Props 6.2, 6.3, 6.4 of K-28 read step by
-step; no defect. The text of GO-4 (N54, claim 4: "at the floor one set of leaves serves
+step; no defect (K-28 differs from the seed: the column half of claim 3 needs every row
+live in the column). The text of GO-4 (N54, claim 4: "at the floor one set of leaves serves
 all contexts ... the composed formula is the opposite extreme") is wider than Prop 6.4.
 
 *Counterexample.* For $m\ge3$ let $h_m(y)=y_1\oplus(y_2\wedge\dots\wedge y_m)$ and
@@ -53,7 +54,8 @@ formula at $C=4$ for every $m\ge3$ whose two context classes keep disjoint sets.
 
 **GO-1 (N51; K-28, section 3).** *Statement and proof.* Props 3.1 to 3.3 and Cor 3.4
 read step by step: the substitution of $r^{y_i}$ in (i), the fixed blocks in (ii),
-$D(h)\le D(\rho)+D(\nu)$ in (iii), Cor 3.4 (2) for $k\ge2$. No defect. *Small cases.* At
+$D(h)\le D(\rho)+D(\nu)$ in (iii), Cor 3.4 (2) for $k\ge2$. No defect (K-28 differs from
+the seed: claim 3 needs $h$ not constant, and $\nu_j$ not constant). *Small cases.* At
 $D(h)=2$ no factorization has $D(M)\le1$. Suppose it has. By Prop 3.3
 $D(\rho)=D(\nu)=1$, so some $\nu_j$ is a gate on literals of two variables $y_a\ne y_b$,
 and $M_j=\lambda\rho(r_a)\star\lambda'\rho(r_b)$ on $R^m$. A formula of depth at most 1
@@ -81,7 +83,7 @@ $(2m+2)^{2^d}2^{2^d-1}\le(8m)^{2^d}$; the sum over $d\le2m$ is $(2m+1)2^{-2m}$. 
 2: the arithmetic needs $m\ge2$. It needs "a protocol gives a formula" for a partial
 function ($G$ against $h^{-1}(0)$); K-12, Lemma 2.1 is cited for total $f$ (not checked
 here). (3) Claim 4: the list is not needed. A list with its naming is one protocol on
-$U\times h^{-1}(0)$, $U=\bigcup_jG_j$, and claim 2 applies to it. This also covers names
+$U\times h^{-1}(0)$, $U=\bigcup_jG_j$, and claim 2 applies to it if $\#U\ge4m$. This covers names
 of unequal length, whose cost $\max_j(\mathrm{len}_j+c_j)$ can be below
 $\log\#S+\max_jc_j$. (4) The step $E_A\subseteq\prod_vU^A_v$ needs the lists at the
 lowest level to be fixed by the advice. If they depend on Bob's earlier messages, the
