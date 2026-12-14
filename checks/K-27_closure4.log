@@ -1,0 +1,43 @@
+# K-27_closure4.c, run 340, Mon Dec 14 08:48:53 EST 2026
+# cc -O2 -o closure4 checks/K-27_closure4.c; mem_watch run --gb 8 --minutes 15 -- closure4 table4.bin
+depth level 0: |S_0| = 8, added 50
+depth level 1: |S_1| = 58, added 684
+depth level 2: |S_2| = 742, added 17064
+depth level 3: |S_3| = 17806, added 47634
+depth level 4: |S_4| = 65440, added 96
+depth level 5: |S_5| = 65536, added 0
+functions without depth: 0
+leaf level 2: added 50, left 65478
+leaf level 3: added 256, left 65222
+leaf level 4: added 940, left 64282
+leaf level 5: added 2048, left 62234
+leaf level 6: added 5248, left 56986
+leaf level 7: added 8672, left 48314
+leaf level 8: added 11768, left 36546
+leaf level 9: added 10592, left 25954
+leaf level 10: added 11536, left 14418
+leaf level 11: added 5472, left 8946
+leaf level 12: added 6304, left 2642
+leaf level 13: added 960, left 1682
+leaf level 14: added 1472, left 210
+leaf level 15: added 96, left 114
+leaf level 16: added 114, left 0
+cover level 1: added 81
+cover level 2: added 1804
+cover level 3: added 13472
+cover level 4: added 28904
+cover level 5: added 17032
+cover level 6: added 3704
+cover level 7: added 512
+cover level 8: added 26
+cover level 9: added 0
+functions without cover: 0
+histogram of D over all 65536 functions of 4 variables: D=0:8 D=1:50 D=2:684 D=3:17064 D=4:47634 D=5:96
+histogram of L: L=1:8 L=2:50 L=3:256 L=4:940 L=5:2048 L=6:5248 L=7:8672 L=8:11768 L=9:10592 L=10:11536 L=11:5472 L=12:6304 L=13:960 L=14:1472 L=15:96 L=16:114
+mem_watch: peak 0.00 GB of a cap of 8.0 GB (read about once a second); 2 s; exit 0
+check against K-15/K-15b: xor2 D= 2 L= 4 C1= 2
+check against K-15/K-15b: xor3 D= 4 L= 10 C1= 4
+check against K-15/K-15b: xor4 D= 4 L= 16 C1= 8
+check against K-15/K-15b: maj3 D= 3 L= 5 C1= 3
+check against K-15/K-15b: T2^4 D= 3 L= 8 C1= 6
+check against K-15/K-15b: and4 D= 2 L= 4 C1= 1
