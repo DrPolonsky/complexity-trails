@@ -205,11 +205,34 @@ $|w(X)|=1$ the bound of item 1 is below the bound with $|\mathcal W|\ge2$. Item 
 the proof of item 2 used (a) only for the $x$ it covers; the last bound: Alice first
 says whether $x\in X'$. $\square$
 
-**What differs from the seed.** The seed states, for $|X|\ge3$,
-$D(R)\le D^1(R)+\log\ln|X|+2$. That is true and follows from item 3. The constant 2
-improves to 1, and $|X|\ge3$ to $|X|\ge2$. For $|X|=1$ the seed's formula has
+**What differs from the seed.** The seed defines its $D^1(R)$ with Alice vouching (a
+predicate $G(x,\rho)$ of her input; "the same definition with the players exchanged"
+gives a second measure), and the proof of its Lemma 29.1 has Alice name the index over
+$X$. So the seed's $D^1$ there is $D^1_A$ of Definition 1.1, and its inequality reads, for
+$|X|\ge3$, $D(R)\le D^1_A(R)+\log\ln|X|+2$. That is true and follows from item 3. The
+constant 2 improves to 1, and $|X|\ge3$ to $|X|\ge2$. For $|X|=1$ the seed's formula has
 $\log\ln1=-\infty$ and is false as written; item 1 replaces it. The seed's own proof is
 right for $|X|\ge3$: there $a\ge\ln3>1$ and $\lceil\log t\rceil<\log(a+1)+1\le\log a+2$.
+
+**With the minimum over both players the inequality is false.** Read with
+$D^1=\min(D^1_A,D^1_B)$ of Definition 1.1, the inequality
+$D(R)\le D^1(R)+\log\ln|X|+2$ fails. Example (given by the referee of this note): $q=9$,
+$X=\{0,1,2\}$, $Y=Z=\mathbb F_2^q\setminus\{0\}$, and $(x,y,a)\in R$ iff
+$\langle a,y\rangle=1$ (inner product over $\mathbb F_2$); Alice's input plays no part.
+Bob vouching: coins $a\in Z$, uniform; $\Pi_a$ the tree with one leaf labelled $a$
+($c_0=0$); $G(y,a)$ iff $\langle a,y\rangle=1$. For $y\ne0$ the map
+$a\mapsto\langle a,y\rangle$ is a non-zero linear form, so exactly $2^{q-1}$ vectors give
+1, none of them $0$; hence $p=2^{q-1}/(2^q-1)=\frac{256}{511}$ and
+$D^1(R)\le D^1_B(R)\le\log\frac{511}{256}<0.998$. On the other side, take a protocol tree
+that solves $R$ and fix $x$. The labels of the leaves that the inputs $y$ reach span
+$\mathbb F_2^q$: a non-zero $y$ orthogonal to all of them would reach a wrong label. So at
+least $q=9$ leaves are reached, and $\mathrm{CC}(R)\ge\lceil\log9\rceil=4$. But
+$D^1(R)+\log\ln3+2<0.998+0.136+2<3.14$. **What holds for the minimum:** if
+$\max(|X|,|Y|)\ge2$, then $\mathrm{CC}(R)\le D^1(R)+\log\ln\max(|X|,|Y|)+1$. Proof: by
+items 3 and 4, $\mathrm{CC}(R)\le D^1_A(R)+\log\ln|X|+1$ if $|X|\ge2$ and
+$\mathrm{CC}(R)\le D^1_B(R)+\log\ln|Y|+1$ if $|Y|\ge2$; by item 1 and its exchanged form,
+$\mathrm{CC}(R)\le D^1_A(R)$ if $|X|=1$ and $\mathrm{CC}(R)\le D^1_B(R)$ if $|Y|=1$, which is
+below the bound as $\log\ln2+1>0$; and $\ln$ is increasing.
 
 **Lemma 2.3 (two-sided product coins).** In the setting of Definition 1.3, with
 $|X|,|Y|\ge2$:
@@ -638,7 +661,8 @@ All entries below are the builder's reading (5.1 to 5.3).
   names "advice", "private coins of one player", "one-sided randomness",
   "derandomization by a union bound over one player's inputs" (in Q6, Q7 and in the
   reading, as §4.3 records); for the three items that §4.3 names: the definition of a
-  protocol with one-sided coins as in N29; the bound $D(R)\le D^1(R)+\log\ln|X|+2$ with
+  protocol with one-sided coins as in N29; the bound $D(R)\le D^1(R)+\log\ln|X|+2$ (the
+  seed's $D^1$, that is $D^1_A$ of Definition 1.1) with
   its constants; the ceiling of Corollary 29.2 for $h^{\diamond k}$. This is a search
   record, open at the end (the K-11 ruling, item 5). The witness form, the per-level
   sentence and the reading of N27 were not searched as separate items; for N27 the
@@ -1023,7 +1047,7 @@ $D(h^{\diamond k})$ is. **Open.**
 | --- | --- | --- |
 | N29 definition | corrected: made exact (depth $c_0$ per tree; $G$ a predicate of one input; $D^1$ an infimum; exchanged version; witness form); $G$ depending on $y$ shown to break the lemma | §1, Prop. 2.4 |
 | N29 Lemma 29.1, left inequality | confirmed | Lemma 2.2 (3) |
-| N29 Lemma 29.1, right inequality ($|X|\ge3$, constant 2) | confirmed as stated; sharpened: constant 1, $|X|\ge2$, exact form $c_0+\lceil\log(\ln|X|/p)\rceil^+$; $|X|=1$ treated separately | Lemma 2.2 |
+| N29 Lemma 29.1, right inequality ($|X|\ge3$, constant 2) | confirmed with the seed's $D^1$, which is $D^1_A$ (Alice vouching, the size of her side); false with the minimum $D^1=\min(D^1_A,D^1_B)$ of Definition 1.1 (example in §2); for the minimum, $\mathrm{CC}(R)\le D^1(R)+\log\ln\max(|X|,|Y|)+1$; sharpened: constant 1, $|X|\ge2$, exact form $c_0+\lceil\log(\ln|X|/p)\rceil^+$; $|X|=1$ treated separately | Lemma 2.2 |
 | N29 "$|X|$ may be replaced by $|\mathcal W|$" | confirmed, with $|\mathcal W|\ge2$ or $|w(X)|$ | Lemma 2.2 (5) |
 | N29 Corollary 29.2 | confirmed; constant $-2$ improves to $-0.472$; stated for $\mathrm{CC}$ and $D$; $X=f^{-1}(1)\subseteq\{0,1\}^{m^k}$; $h$ non-constant needed | Cor. 3.2, Lemma 3.1 |
 | N29 "at most $\log m+2/k$ per level" | confirmed, with "however organised" limited to goodness by one input; product coins: $2\log m+1/k$; joint goodness: no ceiling | §3 |
