@@ -1,0 +1,48 @@
+P1 HEAD == da1e1a6: True | 92e61be == 3e1274e: True
+P2 Section 2 == 882d789: True | Recorded, no row == 882d789: True | draft == 3e1274e: True
+P3 M-07          found=True  every time-$t$ problem has LOGTIME-uniform $O(t\log t)$- size circuits [22]
+P3 M-07          found=True  non-constructive and relativizing (pp. 8:2, 8:20)
+P3 Z-06          found=True  linear so far
+P3 Z-06          found=True  $\Sigma^p_2\not\subseteq\mathrm{SIZE}[n^k]$ for each fixed $k$
+P3 B-030         found=True  circuits may also use gates for a fixed oracle language $A$
+P3 B-030         found=True  Lemma: does not survive when $A$ computes the disperser (one gate suffices; deri
+P3 K-05-PA       found=True  every gate has fan-in $k$ and computes an arbitrary function of its inputs
+P3 K-05-PA       found=True  the least number of leaves of a formula of fan-in at most $k$
+P3 K-05-PA       found=True  our methods cannot prove formula lower bounds that are better than cubic
+P3 K-05-PA       found=True  Khrapchenko's method cannot give larger than quadratic
+P3 K-05          found=True  $\beta=\max\big(1,\log\ell(n)/w(n)\big)$
+P3 R-02          found=True  Nechiporuk's quadratic bound for $B_2$ (full binary basis) formulas
+P3 R-02          found=True  Shrinkage bounds for Andreev's function
+P3 R-02          found=True  Håstad's nearly cubic formula bound
+P3 R-02          found=True  Cubic bounds for $U_2$ (De Morgan) formulas [And87; IN93; PZ93; Hås98; Tal14]
+P3 R-02          found=True  bounds of Furst, Saxe, Sipser, Yao, Håstad thesis
+P3 R-02          found=True  the switching-lemma proof for parity
+P3 M-06          found=True  regardless of the function computed by these oracles
+P3 M-06          found=True  (D3$^{\mathcal O}$) Theorem 48 (2)
+P3 M-08-PA       found=True  which implies that $\mathsf{NC}_1$-PRFs of depth $c\log n$ can also be computed
+P3 note          found=True  In unbounded fan-in depth an AND of any fan-in is one level and one gate, so (u)
+P3 note@882d789  found=True  M-06 1.2 records the prose of p. 25:8: the arguments of items A3 to E3 handle or
+P4 changed cells of 1.1 and changed text lines:
+   l.128 row 1, Cost where it stops
+   l.128 row 1, Locality
+   l.129 row 2a, Cost where it stops
+   l.129 row 2a, Naturalness
+   l.132 row 3, Cost where it stops
+   l.132 row 3, Locality
+   l.133 row 4a, Locality
+   l.133 row 4a, Naturalness
+   l.135 row 5, Cost where it stops
+   l.135 row 5, Naturalness
+   l.136 row 6, Locality
+   l.136 row 6, Naturalness
+   l.139 row 8b, Naturalness
+   l.140 row 9, Bounds
+   l.140 row 9, Cost where it stops
+   l.140 row 9, Locality
+   l.140 row 9, Naturalness
+   l.140 row 9, Relativization
+   l.141 row 10, Naturalness
+   l.142 row 11, Locality
+   l.142 row 11, Naturalness
+   l.371 text: what limits it, whether it relativizes. Fills row 9, now empty. (The venue: not
+   l.372 text: recorded, in the sense of 0.1; to be read: the paper. Run 1's "(J. ACM)" was from memory a
