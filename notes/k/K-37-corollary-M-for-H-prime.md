@@ -18,7 +18,10 @@ auditor reruns it. Logarithms are base 2.
   others of its table. Used here: Section 1.1 ($h$-circuits, weighted depth,
   $D_{h,w}$, $D_{\{h_i\},w}$; definitions), Section 4.1 (depth bound, $D^{q,a}_{h,w}$,
   Definition R, N8's case, Remarks 1 and 2 after it, Lemma M, Corollary M and the
-  paragraph "What Corollary M does not say"). The withdrawn statements of run 1 are not
+  paragraph "What Corollary M does not say"). Remarks 1 and 2 after Definition R are
+  not in the table of the ruling; neither is a premise of a proof here: Remark 2 is
+  cited only as the origin of Definition R$^\sharp$, a definition of this note (1.5), and
+  Remark 1 is not cited again. The withdrawn statements of run 1 are not
   used. **Remark 1 of K-05, Section 3** (the oracle form $O'(\rho)$ for $H'$) is not in
   the table of the ruling; K-06 calls it derived, audited. It is **not used** here.
 - `notes/k/K-06-bridge-needed.md` (K-06), parts 3, 4 and 6: derived, audited. Used only
@@ -37,23 +40,45 @@ Nothing is taken from the seeds of `e2/STATE.md`, from the files `WP-K*.md`, or 
    allowed gate fan-in must reach $m+\lceil\log k\rceil$ in place of $m$. In N8's case
    (fan-in $\lfloor\log n\rfloor$, charge $c\log\log n$, no bound on the number of
    oracle gates): a method that certifies $H'(t)$ has
-   $t(m)<c\log(2m+\log m)\le c\log(3m)$ for every $m\ge\max(m_0,2,\frac12\log n_1)$, so
-   $t(m)\le2c\log m$ once also $m\ge3$; it certifies $H'(t)$ for no $t$ with
-   $t(m)/\log m\to\infty$. For $H$ the bound was $c(1+\log m)=c\log(2m)$; the excess is
-   $c\log(1+\frac{\log m}{2m})$, which tends to 0. At the pairs $(m_2(N),k_2(N))$ of
-   K-04's route the price is larger: computed, the gate $\sigma$ fits for 229813 of the
-   1049590 values of $N$ that K-05 checked, where K-05's gate fits for 1033146 (Section
-   4).
+   $t(m)<c\log(2m+\log m)$ for every $m\ge\max(m_0,2,\frac12\log n_1)$; it certifies
+   $H'(t)$ for no $t$ with $t(m)/\log m\to\infty$.
+   **Against the bound for $H$** (K-05, Corollary M (b): $t(m)\le c\log(2m)=c(1+\log m)$
+   for $m\ge\max(m_0,2,\log n_1)$), as the arithmetic gives it:
+   $$c\log(2m+\log m)\;=\;c(1+\log m)\;+\;c\log\Big(1+\frac{\log m}{2m}\Big).$$
+   The leading constant is the same: $c$ in front of $\log m$, the $c$ of the charge. The
+   difference is an additive term $c\log(1+\frac{\log m}{2m})$; over the integers
+   $m\ge2$ it is largest at $m=3$, where it is $c\log(1+\frac{\log3}6)\approx0.338\,c$,
+   and it tends to 0 as $m\to\infty$. The range starts at $\frac12\log n_1$ in place of
+   $\log n_1$. Cruder forms, used in parts (b) and (c) of the corollary:
+   $c\log(2m+\log m)\le c\log(3m)$, and $t(m)\le2c\log m$ for $m\ge3$; the same cruder
+   form $2c\log m$ holds for $H$ from $m\ge2$. They are cruder than the displayed bound,
+   not a larger constant.
+   **K-04's route.** Corollary M$'$ (c): from a certificate of $H'(t)$, the bound on
+   $D(T_N)$ that K-04 Lemma 2 gives is at most $2c\log N$, at every $N$ with
+   $m_2(N)\ge\max(m_0,3,\frac12\log n_1)$. It holds at all those $N$, whether or not the
+   gate $\sigma$ is allowed at the pair $(m_2(N),k_2(N))$ itself, since it bounds $t(m)$
+   through $k^*$ and multiplies by $k$. The count of Section 4 (part D: the fan-in
+   condition of Lemma M$'$ holds at the pair for 229813 of 1049590 values of $N$, that
+   of K-05's Lemma M for 1033146) measures only at how many $N$ Lemma M$'$ applies
+   directly at the pair $(m_2(N),k_2(N))$, the condition $n\ge n_1$ aside. (reading) It bears only on a version of the target that asks for
+   the pairs of P2 alone, as K-06, part 6 states one: some
+   $h_1,\dots,h_{k_2(N)}$ on $m_2(N)$ bits with
+   $\limsup_ND(h_1\diamond\dots\diamond h_{k_2(N)})/\log N=\infty$. It does not bear on
+   $H'(t)$, which asks for every $k$.
 2. **Exactly one step of the proof for $H$ uses that the same function stands at every
-   level:** in Lemma M, "the tree of Lemma O1a is an $h$-circuit for it", together with
+   level** (the table of 3.1 marks three rows: two lines of this step, and the
+   definition of "certifies $H(t)$", which is a definition, replaced by the certificate
+   of $H'(t)$, and not a step of a proof): in Lemma M, "the tree of Lemma O1a is an $h$-circuit for it", together with
    the use of Definition R "with the gate $h$". The tree for $h_1\diamond\dots\diamond h_k$
    needs gates for $k$ functions; Definition R allows one gate function per circuit.
    This is K-05's own remark ("What Corollary M does not say", item 2). The step is
    **repaired, not lost**: Lemma U hardwires the level into one gate function on
    $m+\lceil\log k\rceil$ bits through constant leaves.
 3. For methods robust against gates for several functions in one circuit (Definition
-   R$^\sharp$, Section 1.5), the proof for $H$ goes through verbatim for $H'$, with the
-   same $K(m)$, $W(m)$ and the same bound $c(1+\log m)$ (Corollary M$^\sharp$).
+   R$^\sharp$, Section 1.5), the proof for $H$ goes through for $H'$ unchanged in shape,
+   with two steps replaced: Definition R$^\sharp$ with $r=k$ in place of Definition R,
+   and Lemma T0 for the correctness of the tree. It gives the same $K(m)$, $W(m)$ and
+   the same bound $c(1+\log m)$ (Corollary M$^\sharp$).
 4. **The oracle form of $H'$ is not needed.** The proof of Corollary M uses Lemma M and
    Definition R only; it does not use Proposition E or any oracle form.
 
@@ -183,9 +208,11 @@ at every level:
 | Cor. M (b), l. 445 to 450 | the choice $k=\lceil m/\log m\rceil$ and its arithmetic | no | the fan-in condition changes, so the choice of $k$ changes: $k=\lceil2m/\log m\rceil$ (Corollary M$'$ (b)) |
 | Cor. M (c), l. 451 to 453 | K-04 Lemma 2; $n(m,k)\le N$ under P2 | no: K-04 Lemma 2 is stated for distinct $h_1,\dots,h_k$ | the same |
 
-So two lines use one function at all levels, and both belong to one step: the oracle
-circuit for the composition is a circuit with gates for one function. Section 3.2
-repairs that step.
+So three rows are marked "yes". One of them is the definition of "certifies $H(t)$": a
+definition, which this note replaces by the certificate of $H'(t)$ (1.5); it is not a
+step of a proof. The other two are lines of the proof, and both belong to one step: the
+oracle circuit for the composition is a circuit with gates for one function. Section
+3.2 repairs that step.
 
 ### 3.2 The tree, and the level hardwired
 
@@ -227,8 +254,10 @@ $v$ computes $\sigma(\beta_{|v|+1},\cdot)=h_{|v|+1}$ of its children; by Lemma T
 root computes $h_1\diamond\dots\diamond h_k$. Constants are allowed leaves of an
 $h$-circuit (K-05, 1.1; 1.4 here). Gates: one per word of length $<k$, that is
 $\sum_{i=0}^{k-1}m^i$. A path from the leaf $x_w$ meets the $k$ gates at the prefixes of
-$w$; a path from a constant leaf at node $v$ meets the $k-|v|\le k$ gates at the prefixes
-of $v$ and at $v$. Leaves have weighted depth 0, so every path sum is at most $k\,w$.
+$w$; a path from a constant leaf at node $v$ meets the $|v|+1$ gates at $v$ and at its
+proper prefixes (the words of length $0,\dots,|v|-1$ that begin $v$), and $|v|+1\le k$
+since $|v|\le k-1$. So every path from a leaf to the output meets at most $k$ oracle
+gates. Leaves have weighted depth 0, so every path sum is at most $k\,w$.
 $\square$
 
 *The owner's remark.* The owner's word of 14 Dec, question 2, says: "The second grade
@@ -308,7 +337,8 @@ script, part C (Section 6).
 **Corollary M$^\sharp$.** Let $\mu$ be robust$^\sharp$ with $(\ell,w,q,a)$ from $n_1$. With
 $K(m)$, $W(m)$ as in K-05's Corollary M (the set of $k$ that satisfy the hypotheses of
 Lemma M, and the infimum of $w(m^k)$ over it): (a) if $\mu$ certifies $H'(t)$ with
-threshold $m_0$, then $t(m)\le W(m)$ for every $m\ge\max(m_0,2)$; (b) in N8's case,
+threshold $m_0$, then $t(m)\le W(m)$ for every $m\ge\max(m_0,2)$; (b) in N8's case, if
+$\mu$ certifies $H'(t)$ with threshold $m_0$, then
 $t(m)\le c(1+\log m)\le2c\log m$ for every $m\ge\max(m_0,2,\log n_1)$; (c) as K-05's
 Corollary M (c), with the certified tuple in place of the certified $h$.
 
@@ -326,10 +356,22 @@ functions once the gate is $\sigma$, of fan-in $m+\lceil\log k\rceil$ (Lemma U).
 lemma is missing. What the extension costs, exactly:
 - the fan-in condition $m+\lceil\log k\rceil\le\ell(m^k)$ in place of $m\le\ell(m^k)$;
 - in N8's case, the certificate is used at $k^*=\lceil2m/\log m\rceil$ in place of
-  $\lceil m/\log m\rceil$, and the bound on $t(m)$ is $c\log(2m+\log m)$ in place of
-  $c\log(2m)$;
+  $\lceil m/\log m\rceil$, and the bound on $t(m)$ is $c\log(2m+\log m)$ for
+  $m\ge\max(m_0,2,\frac12\log n_1)$ in place of $c\log(2m)$ for
+  $m\ge\max(m_0,2,\log n_1)$. The leading constant $c$ is the same; the difference is
+  the additive term $c\log(1+\frac{\log m}{2m})$. Over the integers $m\ge2$ it is
+  largest at $m=3$, $c\log(1+\frac{\log3}6)\approx0.338\,c$: at $m=2$ and $m=4$ it is
+  $c\log\frac54\approx0.322\,c$, and for $m\ge3$ it decreases, since $\frac{\ln x}x$
+  decreases for $x>e$. It tends to 0. (Part C of the script reports the largest value
+  over $2\le m\le3000$, 0.3382 at $m=3$, in floating point.)
 - for robust$^\sharp$ methods nothing changes;
-- at the pairs of K-04's route the price is not small. Under P2 the slack
+- Corollary M$'$ (c), the bound on what K-04's route draws from a certificate of
+  $H'(t)$, holds at every $N$ with $m_2(N)\ge\max(m_0,3,\frac12\log n_1)$; nothing below
+  restricts it. What the following count measures is narrower: at how many $N$ the
+  fan-in condition of Lemma M$'$ holds at the pair $(m_2(N),k_2(N))$ itself, that is,
+  at how many $N$ Lemma M$'$, with the tree of Lemma U, applies directly to
+  $h_1\diamond\dots\diamond h_{k_2(N)}$ on $m_2(N)^{k_2(N)}$ bits (the condition
+  $n\ge n_1$ aside; other circuits are not considered). Under P2 the slack
   $\lfloor k\log m\rfloor-m$ is at most $\lceil\log L\rceil-1$, since $m^k\le2^{L-1}$
   and $m=L-\lceil\log L\rceil$; and $\lceil\log k\rceil$ is roughly $\log L-\log\log L$,
   since $k>\frac{L-1}{\log L}-1$ (K-04 Lemma P2, item 4; the word "roughly" is not made
@@ -338,13 +380,19 @@ lemma is missing. What the extension costs, exactly:
   as K-05's log says; the gate $\sigma$ fits ($2^{m+\lceil\log k\rceil}\le m^k$) for
   229813 values. The first $N$ where $\sigma$ does not fit and $h$ does is $N=256$
   ($m=5$, $k=3$: $2^{7}=128>125=5^3$). This does not touch Corollary M$'$, which uses
-  $k^*=\lceil2m/\log m\rceil$, but it changes what the corollary says of K-04's route
-  (Section 5, item 1).
+  $k^*=\lceil2m/\log m\rceil$, nor its part (c). (reading) The count bears only on a
+  version of the target that asks for the pairs of P2 alone, as K-06, part 6 states
+  one: some $h_1,\dots,h_{k_2(N)}$ on $m_2(N)$ bits with
+  $\limsup_ND(h_1\diamond\dots\diamond h_{k_2(N)})/\log N=\infty$. That version asks
+  nothing at other pairs, so a method that certifies it need not certify $H'(t)$, and
+  Corollary M$'$ does not apply to it; Lemma M$'$ applies directly only at the $N$
+  counted (Section 5, item 1). It does not bear on $H'(t)$.
 
 **Not argued here.** Whether Lemma M$'$ holds with the plain fan-in condition
 $m\le\ell(n)$ for one gate function per circuit. The script's part B shows only that the
 tree of K-05's shape with gates for one function of fan-in $m$ (and its negation) does
-not compute $h_1\diamond h_2$ for most pairs on 2 bits; other circuits of small weighted
+not compute $h_1\diamond h_2$ for 120 of the 256 pairs on 2 bits (it does for 136),
+$\mathrm{AND}\diamond\mathrm{XOR}$ among the 120; other circuits of small weighted
 depth are not excluded. Since the price is $\lceil\log k\rceil$ in fan-in and the bound
 changes by $c\log(1+\frac{\log m}{2m})$, I did not pursue it.
 
@@ -363,26 +411,32 @@ the same bound as for $H$ (Corollary M$^\sharp$). (3) (reading) So the limit tha
 proves for $H$ is not an artefact of the one function at all levels: the working target
 $H'(t)$ with $t(m)/\log m\to\infty$, which the owner fixed at gate E2-1, meets the same
 wall, up to a change of $c\log(1+\frac{\log m}{2m})$ in the bound, as long as the
-certificate is asked for every $k$, as $H'$ asks. The rate at which the method is
-stopped is $t(m)=\Theta(\log m)$ with the constant $c$ of the charge. For the pairs of
-P2 alone the wall is thinner: item 1 below.
+certificate is asked for every $k$, as $H'$ asks. The corollaries give an upper bound
+on the rate that such a method can certify, $t(m)<c\log(2m+\log m)$, with the constant
+$c$ of the charge; no lower bound on what a robust method can certify is argued here.
+(reading) For a version of the target that asks for the pairs of P2 alone, see item 1
+below.
 
 *What it does not say.* (1) It uses the certificate only at $k\in K'(m)$; in N8's case
 the proof uses $k^*=\lceil2m/\log m\rceil$, and every $k\in K'(m)$ has
 $m+\lceil\log k\rceil\le\lfloor k\log m\rfloor$, so $k\ge m/\log m$. A method that
 proves $D(h_1\diamond\dots\diamond h_k)\ge k\,t(m)$ only for smaller $k$ is not limited
-by it. (reading) $H'(t)$ asks for every $k$; K-04's route uses one pair
-$(m_2(N),k_2(N))$ per $N$. For that pair the gate $\sigma$ is allowed in N8's case iff
-$2^{m+\lceil\log k\rceil}\le m^k$. Computed (part D): this holds for 229813 of the
-1049590 values of $N$ checked, against 1033146 for the gate $h$ of K-05 (Section 4).
-At an $N$ where it fails, Lemma M$'$ says nothing about the bound that a method robust
-in N8's case gives for $h_1\diamond\dots\diamond h_{k_2(N)}$ on $m_2(N)$ bits. (reading)
-So for a version of the target that asks only for the pairs of P2, such as the one of
-K-06, part 6 ($\limsup_ND(h_1\diamond\dots\diamond h_{k_2(N)})/\log N=\infty$), the limit
-of this note applies at fewer $N$ than K-05's limit does for the same version with one
-function; for robust$^\sharp$ methods it applies at the same $N$ as K-05's. Whether a
-method robust in N8's case can certify that version along the $N$ where $\sigma$ does
-not fit is not argued here. (2) It says nothing on $\mu(T_N)$,
+by it. For a certificate of $H'(t)$, which asks for every $k$, Corollary M$'$ (c)
+bounds what K-04's route draws at every $N$ with
+$m_2(N)\ge\max(m_0,3,\frac12\log n_1)$. (reading) K-04's route uses one pair
+$(m_2(N),k_2(N))$ per $N$. At that pair the fan-in condition of Lemma M$'$ holds in
+N8's case iff $2^{m+\lceil\log k\rceil}\le m^k$ (the condition $n\ge n_1$ aside).
+Computed (part D): this holds for 229813 of the 1049590 values of $N$ checked, against
+1033146 for the gate $h$ of K-05's Lemma M (Section 4). At an $N$ where it fails, Lemma
+M$'$ says nothing directly about the bound that a method robust in N8's case gives for
+$h_1\diamond\dots\diamond h_{k_2(N)}$ on $m_2(N)$ bits. (reading) This matters only for
+a version of the target that asks for the pairs of P2 alone, such as the one of K-06,
+part 6 ($\limsup_ND(h_1\diamond\dots\diamond h_{k_2(N)})/\log N=\infty$): a method that
+certifies that version need not certify $H'(t)$, so Corollary M$'$ does not apply to
+it, and Lemma M$'$ applies directly at fewer $N$ than K-05's Lemma M does for the same
+version with one function; for robust$^\sharp$ methods Lemma M$^\sharp$ applies at the
+same $N$ as K-05's Lemma M. Whether a method robust in N8's case can certify that
+version along the $N$ where the condition fails is not argued here. (2) It says nothing on $\mu(T_N)$,
 for the reason K-05 gives for $H$ (its item 3): whether a method robust in N8's case can
 have $\mu(T_N)=\omega(\log N)$ is not argued; $T_N$ reads its tables as inputs, and the
 limit is about the composed functions with the tables fixed. (3) It is a limit on
@@ -439,17 +493,24 @@ memory watch):
 ## 7. What is in print
 
 This run makes no search. From the audited sheet `notes/k/K-05-prior-art.md` (passed
-its third audit; Table A is the scout's comparison, status derived), row A4: the
-nearest statements in print of the logical form of N8's consequence are Chen and others,
-Sect. 1.3, pp. 25:7 to 25:8, "methods that handle oracles of small fan-in 'regardless of
-the function computed by these oracles'", and Chen and others, p. 25:10, a depth-$d$
-bound "cannot be extended to circuits containing a certain number of oracles of fan-in
-$n^\varepsilon$"; the sheet's verdict: "No source found that states the consequence for
-depth methods and $H(t)$, after a search under: S1 to S5; T2 to T4, T8, T9; K-04 search
-Q13 to Q15." Row A5 quotes M-06, Section 1: "There is no formal definition of 'the
-locality barrier'". K-05, 4.3, records from M-06, 1.1, that Definition 11 of Chen and
-others asks the oracle circuits to compute $L$ "for some language $\mathcal O$", one
-function per fan-in.
+its third audit; Table A is the scout's comparison, status derived), row A4, for N8's
+consequence. Among its nearest statements the sheet lists, in its words: "(a) Chen and
+others, Sect. 1.3, pp. 25:7 to 25:8 (M-06 1.2): methods that handle oracles of small
+fan-in "regardless of the function computed by these oracles" cannot prove the bounds
+A1 to D1, since oracle circuits for those problems exist"; "(b) Pich, abstract, Thm
+3.13, p. 28"; and "(h) Chen and others, p. 25:10 (page image): the wire bound
+$\mathrm{Parity}_n\notin\mathsf{TC}^0_d[n^{1+c^{-d}}]$ [28] "cannot be extended to
+circuits containing a certain number of oracles of fan-in $n^{\varepsilon}$, for a large
+enough depth $d$", because the oracle circuits of [3, 14] (row A2 (b)) exist". The
+sheet's comparison: "The logical form of (a), (b) and (h) is the form of N8's
+consequence: a method that is valid in the oracle model cannot prove a bound that the
+oracle model beats. (h) is the nearest in kind". Its verdict: "No source found that
+states the consequence for depth methods and $H(t)$, after a search under: S1 to S5; T2
+to T4, T8, T9; K-04 search Q13 to Q15." Row A5 quotes M-06, Section 1: "There is no
+formal definition of 'the locality barrier'". K-05, 4.3, records from M-06, 1.1, that
+in Definition 11 of Chen and others the oracle circuits "compute $L$ for some language
+$\mathcal O$"; K-05, 4.1, Remark 2, reads this as "one language $\mathcal O$, so one
+function per fan-in".
 For $H'(t)$, for distinct functions per level, and for the selector of Lemma U: not
 searched in this run.
 
