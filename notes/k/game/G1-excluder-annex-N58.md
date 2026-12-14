@@ -220,8 +220,8 @@ $\square$
   outside $W$, and forcing the worst $P$ of the list there, is a statement about the
   outer game. Not obtained in this run.
 - "For $\alpha\le N$ this is $D(h)-O(1)$, by the bound $D(h)\le m-\log\log m+O(1)$
-  (memory)": proved here only against Corollary A.8: the list cost is at least
-  $D(h)-\lceil\log m\rceil-\log\log m-5-2/m$ for $\alpha\le N$. The $O(1)$ needs the
+  (memory)": proved here only against Corollary A.8 (exact form at the end of this
+  item). The $O(1)$ needs the
   upper bound from memory. `notes/k/K-32-opening-of-the-game.md` (scout note, not
   audited), section 4(a), finds it as cited for the basis $B_2$ of all binary gates
   (Wegener p. 97, Gaskov 1978), primary not read. Depth over $B_2$ is not De Morgan
