@@ -164,10 +164,48 @@ correlations it creates itself is not addressed.
 
 ### 2.2 N52, claim 4, against Lemma 2.2 and Corollary 3.2 of K-14
 
-Taken from `notes/k/K-14-one-sided-coins.md` (proved; ruling
-`ledger/2026-12-14-K-14-chair-3.md`): Definition 1.1 (protocols with one-sided coins,
-cost $c_0+\log\frac1p$, $D^1_A,D^1_B,D^1$); Lemma 2.2; Corollary 3.2. Read in the note
-in full for these statements.
+Taken from `notes/k/K-14-one-sided-coins.md`, read there in full for these statements;
+each is listed as proved by the ruling `ledger/2026-12-14-K-14-chair-3.md`, and is quoted
+here with every hypothesis (repaired after the first audit, D2 and m5).
+
+- *Definition 1.1.* A protocol with one-sided coins for $R\subseteq X\times Y\times Z$,
+  Alice vouching, parameters $(c_0,p)$: coin strings $\mathcal R$, a protocol tree
+  $\Pi_\rho$ of depth at most $c_0$ for each $\rho$, and a predicate $G\subseteq
+  X\times\mathcal R$ of Alice's input and the string, with (a) every $x\in X$ good for
+  at least a fraction $p$ of the strings, (b) $\Pi_\rho$ correct on $(x,y)$ for every
+  $y$ when $G(x,\rho)$. Cost $c_0+\log\frac1p$. $D^1_A(R)$ is the infimum of the cost
+  with Alice vouching; $D^1_B(R)$ the same with the players exchanged
+  ($G\subseteq Y\times\mathcal R$); $D^1(R)=\min(D^1_A(R),D^1_B(R))$.
+- *Lemma 2.1 (covering).* $U$ finite non-empty, $Q_u\subseteq\mathcal R$ with
+  $|Q_u|\ge p|\mathcal R|$: if $|U|\ge2$, $t=\lceil\ln|U|/p\rceil$ strings meet every
+  $Q_u$; if $|U|=1$, $t=1$ suffices. Proved there by a greedy cover; K-14 remarks after
+  it that the seed's random choice (a union bound over $U$) gives the same $t$.
+- *Lemma 2.2*, for a protocol with one-sided coins, **Alice vouching**, parameters
+  $(c_0,p)$: (1) if $|X|=1$, $\mathrm{CC}(R)\le c_0$; (2) if $|X|\ge2$,
+  $\mathrm{CC}(R)\le c_0+\lceil\log\frac{\ln|X|}p\rceil^+$; (3) if $|X|\ge2$,
+  $\mathrm{CC}(R)<c_0+\log\frac1p+\log\ln|X|+1$, hence $D^1_A(R)\le\mathrm{CC}(R)\le
+  D^1_A(R)+\log\ln|X|+1$; (4) the same with the players exchanged and $|Y|$ in place of
+  $|X|$ (so with $D^1_B$).
+- *The minimum over both players* (K-14, section 2, the paragraph "With the minimum over
+  both players the inequality is false", after Lemma 2.2): with $D^1=\min(D^1_A,D^1_B)$
+  the bound with $|X|$ fails (an example there); what holds is: if
+  $\max(|X|,|Y|)\ge2$, then $\mathrm{CC}(R)\le D^1(R)+\log\ln\max(|X|,|Y|)+1$.
+- *Corollary 3.2.* $m\ge1$, $h$ on $m$ bits not constant, $k\ge1$, $f=h^{\diamond k}$,
+  $R=\mathrm{KW}_f$ ($X=f^{-1}(1)$, $Y=f^{-1}(0)$, both non-empty): for every protocol
+  with one-sided coins for $R$, **with either player vouching**, parameters $(c_0,p)$:
+  $c_0+\log\frac1p>\mathrm{CC}(R)-k\log m-0.472\ge D(f)-k\log m-0.472$. Its proof
+  treats $|X|=1$ (or $|Y|=1$) by Lemma 2.2, item 1, and $|X|\ge2$ by item 3 with
+  $\log\ln|X|<k\log m+\log\ln2$.
+- *Lemma 2.3* (two-sided product coins, Definition 1.3), with $|X|,|Y|\ge2$:
+  $\mathrm{CC}(R)<c_0+\log\frac1{p_A}+\log\frac1{p_B}+\log\ln|X|+\log\ln|Y|+2$; if
+  $|X|=1$ the term for $X$ is $0$, likewise for $Y$. The figure $2k\log m+0.95$ is not in
+  Lemma 2.3: it is in K-14's unnumbered paragraph "What the corollary says, and what it
+  does not" after Corollary 3.2, second item, derived there from Lemma 2.3 for
+  $f=h^{\diamond k}$: $D(f)-(c_0+\log\frac1{p_A}+\log\frac1{p_B})<2k\log m+0.95$.
+- *Proposition 2.4.* If $G$ may depend on both inputs, the conclusion of Lemma 2.2, item
+  3, fails: for every $N\ge16$ some $f$ on $N$ bits has such a protocol for its game with
+  $c_0+\log\frac1p=\log N$ while $\mathrm{CC}(\mathrm{KW}_f)>\log N+\log\ln|X|+1$, and
+  $|X|\ge2$.
 
 The seed's claim 4 has four sentences. (a) "This is K1." (b) "It amortizes the union
 bound over the inputs of a node, about $\log m$ per level (the ceiling of the package)."
@@ -175,35 +213,50 @@ bound over the inputs of a node, about $\log m$ per level (the ceiling of the pa
 that is new at every node." (d) "It needs coins whose quality depends on the input of
 one player only."
 
-**What Lemma 2.2 and Corollary 3.2 give.**
+**What follows for sentence (b), case by case.** Let $h$ on $m\ge1$ bits be not
+constant, $k\ge1$, $f=h^{\diamond k}$, $R=\mathrm{KW}_f$; note $|X|,|Y|\le2^{m^k}-1$.
 
-- For every non-constant $h$ on $m\ge1$ bits, every $k\ge1$, $f=h^{\diamond k}$, and
-  every protocol with one-sided coins for $\mathrm{KW}_f$ with either player vouching,
-  parameters $(c_0,p)$: $c_0+\log\frac1p>\mathrm{CC}(\mathrm{KW}_f)-k\log m-0.472\ge
-  D(f)-k\log m-0.472$ (Corollary 3.2). Per level the saving
-  $(D(f)-(c_0+\log\frac1p))/k$ is below $\log m+0.472/k$.
-- The source of the loss is the covering step in the proof of Lemma 2.2, item 2: a
-  family of $\lceil\ln|X|/p\rceil$ coin strings with a good one for every input of the
-  vouching player (K-14, Lemma 2.1, the covering lemma: a union bound over $X$). Its price is
-  $\lceil\log(\ln|X|/p)\rceil$ bits; with $|X|<2^{m^k}$ this is below
-  $\log\frac1p+k\log m+0.472$ (Corollary 3.2, proof).
+1. *Alice vouching, $|X|\ge2$* (Lemma 2.2, item 3): every such protocol has
+   $\mathrm{CC}(R)-(c_0+\log\frac1p)<\log\ln|X|+1<k\log m+0.472$, and
+   $\mathrm{CC}(R)-D^1_A(R)\le\log\ln|X|+1$. The price comes from the covering step
+   (Lemma 2.1 with $U=X$, in the proof of item 2): Alice names one of
+   $\lceil\ln|X|/p\rceil$ strings.
+2. *Alice vouching, $|X|=1$* (Lemma 2.2, item 1): $\mathrm{CC}(R)\le c_0\le
+   c_0+\log\frac1p$, so the gap is at most $0$ and $\mathrm{CC}(R)\le D^1_A(R)$. The
+   expression $\log\ln|X|+1$ is not defined there ($\log\ln1=-\infty$), and the bound of
+   case 1 must not be read at $|X|=1$. The case occurs: $h=\wedge_m$ gives
+   $X=\{1^{m^k}\}$.
+3. *Bob vouching:* cases 1 and 2 with $|Y|$ and $D^1_B$ (Lemma 2.2, item 4); $|Y|=1$
+   occurs for $h=\vee_m$.
+4. *The minimum $D^1$:* $\mathrm{CC}(R)-D^1(R)\le\log\ln\max(|X|,|Y|)+1$ (the paragraph
+   on the minimum; here $\max(|X|,|Y|)\ge2$ as soon as $m^k\ge2$, and for $m^k=1$ the
+   game is that of a literal, $\mathrm{CC}=0$). With $|X|$ alone in place of the maximum
+   the bound for $D^1$ is false in general (the example there).
+5. *In every case* (Corollary 3.2): $c_0+\log\frac1p>\mathrm{CC}(R)-k\log m-0.472$ for
+   every protocol with either player vouching, hence $\mathrm{CC}(R)-D^1(R)\le k\log
+   m+0.472$ (an infimum of costs each above $\mathrm{CC}(R)-k\log m-0.472$), and per
+   level $(D(f)-(c_0+\log\frac1p))/k<\log m+0.472/k$.
 
-So sentence (b) is given in this exact form: **the gap between one-sided coins and
-determinism is at most $\log\ln|X|+1<k\log m+0.472$, that is at most $\log m+0.472/k$
-per level, and it comes from a union bound over the inputs $X$ of the vouching player
-in the whole game**, not "over the inputs of a node". The phrase "per level" is
-arithmetic: $\log\ln|X|\le\log(m^k\ln2)$ because the input has $m^k$ bits. It is an
-upper bound on what any one-sided-coin protocol saves. It does not say that K1, or any
-protocol, saves that much. ("The ceiling of the package": the package's own statement
-was not read in this run; I compare only with K-14.)
+So sentence (b) is given in this form: **the gap between one-sided coins and
+determinism, for any protocol with one-sided coins and either player vouching, is below
+$k\log m+0.472$, that is below $\log m+0.472/k$ per level; when the vouching side has at
+least two inputs, its gap is below $\log\ln(\text{its number of inputs})+1$, and this
+comes from covering that side's inputs in the whole game (a greedy cover; a union bound
+gives the same count), not "the inputs of a node"; when it has one input, the gap is at
+most $0$.** The phrase "per level" is arithmetic: $\log\ln|X|<\log(m^k\ln2)$ because the
+input has $m^k$ bits. It is an upper bound on what any one-sided-coin protocol saves. It
+does not say that K1, or any protocol, saves that much. ("The ceiling of the package":
+the package's own statement was not read in this run or the first; I compare only with
+K-14.)
 
-Sentence (d) is given as a hypothesis of the statement, not as a property of K1:
+**Sentence (d)** is given as a hypothesis of the statement, not as a property of K1:
 Corollary 3.2 holds for coins whose goodness is a predicate of one player's input
-(Definition 1.1, item 3). K-14, Proposition 2.4 (proved by the same ruling) shows that
-without this hypothesis the conclusion of Lemma 2.2, item 3, fails, and K-14, Lemma 2.3
-(proved) gives $2k\log m+0.95$ for two-sided product coins. Whether the package's
-protocol K1 is a protocol with one-sided coins is K-14's section 4 (its reading of N27),
-which I did not reread; I do not use it.
+(Definition 1.1, item 3). Proposition 2.4 shows that without this hypothesis the
+conclusion of Lemma 2.2, item 3, fails. For two-sided product coins, Lemma 2.3 and the
+paragraph after Corollary 3.2 give the weaker ceiling $2k\log m+0.95$ (with the term of a
+side dropped when that side has one input). Whether the package's protocol K1 is a
+protocol with one-sided coins is K-14's section 4 (its reading of N27), which I did not
+reread; I do not use it.
 
 Sentence (c) is **not given**. Lemma 2.2 and Corollary 3.2 bound $\mathrm{CC}-D^1$ from
 above. They give no lower bound on $D^1(\mathrm{KW}_{h^{\diamond k}})$, so nothing about
@@ -213,9 +266,11 @@ claim 1 that is new at every node" passes from Lemma 2.1 of this note (a stateme
 inputs) to a statement about protocols. No step of that passage is written in the seed
 or here. Sentence (a) is a name.
 
-**Verdict on claim 4:** (b) confirmed in the corrected form above (union bound over the
-inputs of the whole game, at most $\log m+0.472/k$ per level, an upper bound on any
-one-sided-coin protocol's saving); (d) confirmed as a hypothesis of the ceiling; (c) not
+**Verdict on claim 4:** (b) confirmed in the corrected form above (for either player
+vouching, gap below $k\log m+0.472$, that is below $\log m+0.472/k$ per level; from a
+cover of the vouching side's inputs in the whole game when that side has at least two
+inputs, gap at most $0$ when it has one; an upper bound on any one-sided-coin
+protocol's saving); (d) confirmed as a hypothesis of the ceiling; (c) not
 obtained: it is a reading, wider than the proof, as the seed's own caution says.
 
 ## 3. N51, claims 1 to 4: the interface map
@@ -787,7 +842,7 @@ Every "no source found" above is a search record with few queries; the record is
 | N51.3 | corrected: needs $h$ not constant (counterexample otherwise); "projection" is a substitution of literals; $D(M_j)\ge D(\rho)$ only for non-constant $\nu_j$ | Prop 3.3 |
 | N51.4 | confirmed as a statement on the bound $B$ of the scheme: $B\ge D(h)+(k-1)D(M)\ge\frac{k+1}2D(h)$, for $k\ge2$ the saving $kD(h)-B$ is at most $(k-1)$ times the additivity defect of one $\nu_{j^*}\diamond\rho$, at $k=1$ there is no saving (Cor 3.4 (3), after the first audit, D1); "circular" is a reading, not a theorem | Cor 3.4 |
 | N52.1 | corrected: bijection and product structure confirmed; "ranges over all of $h^{-1}(b)$" needs $h$ not constant | Lemma 2.1 |
-| N52.4 | partly confirmed: (b) in the form "gap $<k\log m+0.472$, from a union bound over the inputs of the whole game, an upper bound on any one-sided-coin saving"; (d) as a hypothesis of that bound; (c) not obtained | 2.2 |
+| N52.4 | partly confirmed: (b) in the form "for either player vouching, gap $<k\log m+0.472$ (Cor 3.2 of K-14); below $\log\ln\lvert X\rvert+1$ with Alice vouching and $\lvert X\rvert\ge2$, at most $0$ with $\lvert X\rvert=1$ (likewise Bob, $\lvert Y\rvert$); for the minimum $D^1$, $\log\ln\max(\lvert X\rvert,\lvert Y\rvert)+1$; from a cover of the vouching side's inputs in the whole game; an upper bound on any one-sided-coin saving"; (d) as a hypothesis of that bound; (c) not obtained | 2.2 |
 | N53.1 | confirmed as stated (both sentences) | Prop 5.1 |
 | N53.2 | confirmed as stated | Prop 5.2 |
 | N53.3 | confirmed, with one bit to spare: $d\lceil\log(N+1)\rceil+\lceil\log N\rceil$; shortened binary BCH code, syndrome $d\lceil\log(N+1)\rceil$ bits | Prop 5.3 |
