@@ -1,0 +1,5 @@
+Q3: 44253 pairs: n + 2*s0a <= s0 ok; s0(n=6,l=2)=0; s0(n=4,l=2)=-1; smallest n with s0a>=0: l=2: 10, l=3: 11, l=4: 12
+Q4: oracle fan-ins m<=8 with (a)-cost m-1 = 0: [1]; binary gates cost 1: ok
+Q2: 600 random circuits, n=3..7, l=2..4, binary and oracle gates: ok
+Q1: n=2, l=2: 2861952 (circuit, tuple) pairs, all circuits of 1 to 4 oracle gates: ok
+ALL OK
