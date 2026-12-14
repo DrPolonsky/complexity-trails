@@ -77,6 +77,18 @@ D. N55: Lemmas 4.2, 4.3 and the bound of Proposition 4.4
     Sigma=random0 (s=4 bits: value mod 2^s): least rank 32 >= 32
     Sigma=random1 (s=4 bits: value mod 2^s): least rank 32 >= 32
     Sigma=random2 (s=4 bits: value mod 2^s): least rank 32 >= 32
+  Prop 4.7: m=4, s=3, 3 pseudo-random maps Sigma, 2 pairs, both orientations
+    Sigma=random0 (s=3 bits: value mod 2^s): least rank 6 >= 4
+    Sigma=random1 (s=3 bits: value mod 2^s): least rank 5 >= 4
+    Sigma=random2 (s=3 bits: value mod 2^s): least rank 4 >= 4
+  Prop 4.7: m=5, s=4, 3 pseudo-random maps Sigma, 4 pairs, both orientations
+    Sigma=random0 (s=4 bits: value mod 2^s): least rank 9 >= 8
+    Sigma=random1 (s=4 bits: value mod 2^s): least rank 10 >= 8
+    Sigma=random2 (s=4 bits: value mod 2^s): least rank 10 >= 8
+  Prop 4.7: m=6, s=5, 3 pseudo-random maps Sigma, 8 pairs, both orientations
+    Sigma=random0 (s=5 bits: value mod 2^s): least rank 18 >= 16
+    Sigma=random1 (s=5 bits: value mod 2^s): least rank 22 >= 16
+    Sigma=random2 (s=5 bits: value mod 2^s): least rank 21 >= 16
   exact count at m=4: 6 maps sigma x 65536 kernels, each tested until the first failing X
     sigma=random0: 2 kernels satisfy the identity, fraction 0.000031; bound 0.8125
     sigma=random1: 2 kernels satisfy the identity, fraction 0.000031; bound 0.8125
@@ -114,5 +126,10 @@ F. N54: composed formulas, leaf counts, contexts
   composed formulas: 16 pairs (f,g); o_ij = o^f_i o^g_j, row and column sums, and 236 live row contexts checked
   column context with a dead row (f=and2, g=or2): kept leaves 1 < L(and2)=2
 
-all checks passed; time 7.8 s
-mem_watch: peak 0.05 GB of a cap of 8.0 GB (read about once a second); 8 s; exit 0
+F'. N54 (run 364): Lemma 6.1 (2) on live column contexts; the count q of Prop 6.4 (2); its xor2 example; m12
+  116 column contexts with every row live: kept >= L(f), all in the column; 236 live row contexts: kept = q * |leaves(G)|, 1 <= q <= o^f_i
+  Prop 6.4 (2) example: xor2 formula with y2 = 0 simplifies to ('lit', 0, 0) (q = 1, o^f_1 = 2)
+  m12: and3 <> or2, column 0 has 3 leaves = L(and3) <= 2C L(f) at C=1; a context with rows 2, 3 dead keeps 1 leaf: fraction 1/3 < 1/(2C) = 1/2
+
+all checks passed; time 6.8 s
+mem_watch: peak 0.05 GB of a cap of 4.0 GB (read about once a second); 7 s; exit 0
