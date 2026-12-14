@@ -321,7 +321,8 @@ Proposed by hand-ins, or split off by the chair, and added by the chair.
     by a run of the afternoon). It is moved beside its PDF in `sources/pdf/`, which git
     ignores.
   - `main` and the branches `team/k`, `team/m`, `team/r` are ahead of the remote. The
-    session's permission mode refuses `git push`. The push is left to the owner.
+    session's permission mode refuses `git push`. The push is left to the owner, who
+    said on 13 Dec at about 22:48 that the owner pushes.
 - **Memory (the owner's word of 13 Dec, 22:25 EST).** The owner: memory use crashed the
   machine; the team held more than 50 GB; keep within 40 GB when possible. The words in
   full and the chair's reading are in `ops/LOAD.md`. Done by the chair on 13 Dec:
@@ -346,9 +347,11 @@ Proposed by hand-ins, or split off by the chair, and added by the chair.
     `checks/K-30_maj3sq_mono_check.py` and `checks/K-30_tiny_square_depth.py`. The two
     logs of the analysis session are `checks/K-30_maj3sq_mono_check.analysis-session.log`
     and `checks/K-30_maj3sq_mono_depth.analysis-session.log`.
-  - **Missing.** The file names three programs. The C program `maj3sq_mono_depth.c`
-    did not arrive; its log did. Reported to the owner. Until it arrives, part (i) of
-    K-30 has one of the two programs of N57 to rerun.
+  - The file names three programs. The C program `maj3sq_mono_depth.c` was not among
+    the five files; its log was. The chair reported it, and the owner added the program
+    on 13 Dec at about 22:48 ("dropped the file. intake (move) it and i push."). It is
+    committed unchanged as `checks/K-30_maj3sq_mono_depth.c` (commit `383a88f`). Its header
+    asks for a compiler with OpenMP.
   - The chair ran none of the programs. They wait for K-30, under the memory rule.
   - Seeds N47 to N57 are appended to `e2/STATE.md` word for word, with the paragraph
     "Words" of section 0. A script compared the copy with the committed file.
@@ -362,7 +365,8 @@ Proposed by hand-ins, or split off by the chair, and added by the chair.
     expedition 2" asks for a scout run before a builder run on statements of our own.
     The chair's call, as with K-19 and K-20 under addendum 1: a short scout run comes
     first for each, unless the owner says that the file's line holds. Put to the owner
-    in the report of 13 Dec.
+    in the report of 13 Dec. The owner's answer, 13 Dec, about 22:48: "go ahead with
+    short scout runs."
   - Order: K-07, then K-29. K-30 takes the computation place after the audit of the
     second run of K-15, whose open cell it takes up. K-27 after its scout run; K-28
     after K-27. The work owed for the gates is not displaced.
