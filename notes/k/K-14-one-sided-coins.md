@@ -832,9 +832,10 @@ $\square$
 slack doubles; the form $k(c_0+\log\frac1p+O(\log C)+O(1))+2\log\log M^\pm+O(1)$
 remains. (2) For monotone $h$, with minterms as 1-certificates and maxterms as
 0-certificates: if $\mathrm H(c_0,p)$ holds, then (A1) holds (Bob plays with the input
-that is 1 outside $S'$; the answer $i\in S$ has that input 0, so $i\in S'$); and (B1) is
-never used, since in the monotone game Alice holds 1 at every node met. Theorem 6.5 is
-the sharper statement there. (3) Whether $\mathrm H^\pm$ holds with small $C$ and $c_0$
+that is 1 outside $S'$; the answer $i\in S$ has that input 0, so $i\in S'$). In the
+monotone game only (A1) is needed, since Alice holds 1 at every node met, and Theorem 6.5
+is the sharper statement there. For $D(h^{\diamond k})$, the general game, Theorem 7.1
+needs (B1) as well, and $\mathrm H(c_0,p)$ does not give it. (3) Whether $\mathrm H^\pm$ holds with small $C$ and $c_0$
 for a given non-monotone kernel is not examined; for parity every certificate has size
 $m$, and the bound gives nothing. (4) The seed's general case is thus corrected in its
 hypothesis (the certificate game in place of the game of $h$) and in its constants
