@@ -124,3 +124,15 @@ the owner's confirmation of the chair's reading of item 7):
 
 With this the gate is decided. Section "What stops and what goes on" above is
 superseded for R-05: it waits for the weekly reset, not for the owner.
+
+**Done since, on item 1** (14 Dec, runs 377 to 381): issue K-37,
+`notes/k/K-37-corollary-M-for-H-prime.md`: derived, audited twice, not ruled. Corollary
+M holds for $H'$. In the words of its second audit: take a depth bound that stays valid
+with gates for any one function of fan-in at most $\lfloor\log n\rfloor$, each charged
+$c\log\log n$, in any number; if it certifies $H'(t)$ from $m_0$, then
+$t(m)<c\log(2m+\log m)$ for every $m\ge\max(m_0,2,\frac12\log n_1)$; so it certifies
+$H'(t)$ for no $t$ with $t(m)/\log m\to\infty$. Against $H$ (K-05, proved:
+$t(m)\le c(1+\log m)$): the same leading constant, and an added term of at most about
+$0.338c$ that tends to 0. It says nothing about methods that fail with such gates. So
+the sentence of section 1 above, "For $H'$ that limit is not recorded", is superseded:
+it is recorded, with the status derived.
