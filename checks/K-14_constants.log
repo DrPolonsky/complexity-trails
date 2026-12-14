@@ -18,9 +18,12 @@ C3a: PASS (log2 ln|W| < k+1+log2 b for 2<=b<=64, k<=40)
    64 2 8.0449 9.0 148 147 1
    64 10 16.4585 17.0 708 707 1
    64 40 46.4599 47.0 2808 2807 1
-C3b: PASS (Lemma 29.1' via ln|W|/p exceeds Theorem 27 by at most 1)
+C3b: PASS (Lemma 29.1' via ln|W|/p minus Theorem 27 lies in [-1, 1], tested: -1 <= diff <= 1)
 C4a: PASS (E e^(q/2) = 1.606530659713, 1+e^-1/2 = 1.606530659713)
 C4b: PASS (C^(k-1) * tail(s_k) <= 1/2; largest value 0.0561)
 C5: PASS (6 cases (n,t) enumerated; t <= 199 for the last inequality)
 C6: PASS (F(D) <= (6m)^(2^D)/3 for m <= 6, D <= 4)
+C7: PASS (N - log log 6N - 1 > 2 log N + 2 for 16 <= N <= 10^4)
+C8: PASS (identity for r <= 10^5; weighted greedy within t' on 300 random cases)
+C9: PASS (log2(t^t/t!) >= t log2 e - log2 e - log2 t for t <= 199)
 ALL: PASS

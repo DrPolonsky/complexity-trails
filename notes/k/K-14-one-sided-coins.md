@@ -199,17 +199,19 @@ right for $|X|\ge3$: there $a\ge\ln3>1$ and $\lceil\log t\rceil<\log(a+1)+1\le\l
 $|X|,|Y|\ge2$:
 $\mathrm{CC}(R)\le c_0+\lceil\log\frac{\ln|X|}{p_A}\rceil^++\lceil\log\frac{\ln|Y|}{p_B}\rceil^+
 <c_0+\log\frac1{p_A}+\log\frac1{p_B}+\log\ln|X|+\log\ln|Y|+2$.
+If $|X|=1$ the term for $X$ is $0$ (and likewise for $Y$).
 
 *Proof.* Lemma 2.1 twice: $\rho_1,\dots,\rho_{t_A}$ cover $X$, $\tau_1,\dots,\tau_{t_B}$
 cover $Y$. Alice sends $i$, Bob sends $j$, they run $\Pi_{\rho_i,\tau_j}$. The rest as
-in items 2 and 3. $\square$
+in items 2 and 3. If $|X|=1$, one $\rho$ is good for the one $x$ and Alice sends
+nothing. $\square$
 
 **Proposition 2.4 (point 6: $G$ must not depend on $y$).** Drop the requirement that $G$
 depend on $x$ only: let $G\subseteq X\times Y\times\mathcal R$, with (a) for every pair
 and (b) for every good triple. Then the conclusion of Lemma 2.2, item 3, fails: for every
 $N\ge16$ there is $f$ on $N$ bits whose game has such a protocol with
-$c_0+\log\frac1p=\log N$, while $\mathrm{CC}(\mathrm{KW}_f)\ge D(f)>2\log N+1>
-\log N+\log\ln|X|+1$.
+$c_0+\log\frac1p=\log N$, while $\mathrm{CC}(\mathrm{KW}_f)\ge D(f)>2\log N+2>
+\log N+\log\ln|X|+1$, and $|X|\ge2$.
 
 *Proof.* Take $\mathcal R=\{1,\dots,N\}$, $\Pi_\rho$ the tree with one leaf labelled
 $\rho$ ($c_0=0$), $G(x,y,\rho)\iff x_\rho\ne y_\rho$. Every pair has $x\ne y$, so
@@ -220,12 +222,17 @@ induction $F(D)\le(6N)^{2^D}/3$: true at $D=0$; and
 $2N+2(6N)^{2^D}/9\le(6N)^{2^D}/3$ since $(6N)^{2^D}\ge36N^2\ge18N$ for $D\ge1$ (check C6
 on small cases). With $D^*=\lceil N-\log\log(6N)\rceil-1$ we get
 $(6N)^{2^{D^*}}<2^{2^N}$, so $F(D^*)<2^{2^N}-2$ and some non-constant $f$ on $N$ bits
-has $D(f)>D^*\ge N-\log\log(6N)-1$. For $N\ge16$ this exceeds $2\log N+1$
-($16-\log\log96-1>12>9$, and the left side grows faster). By Lemma 2.1 of K-12,
-$\mathrm{CC}(\mathrm{KW}_f)\ge D(f)$. $\square$
+has $D(f)>D^*\ge N-\log\log(6N)-1$. For $N\ge16$ this exceeds $2\log N+2$: put
+$\varphi(N)=N-\log\log(6N)-2\log N-3$ for real $N\ge16$; $\varphi(16)>16-2.72-11>2$, and
+$\varphi'(N)=1-\frac1{N\ln2\,\ln(6N)}-\frac2{N\ln2}\ge1-0.02-0.19>0$ (check C7 on
+$16\le N\le10^4$). By Lemma 2.1 of K-12, $\mathrm{CC}(\mathrm{KW}_f)\ge D(f)$. Finally
+$|X|\ge2$, so item 3 of Lemma 2.2 is the statement compared: if $|X|=1$, $f$ is an
+$\wedge$ of $N$ literals and $D(f)=\lceil\log N\rceil$, below the bound just proved.
+$\square$
 
 The same example defeats a union bound over pairs: with $|X\times Y|$ in place of $|X|$
-the right side is below $\log N+\log(2N\ln2)+1<2\log N+2$, still below $D(f)$. So the
+the right side is below $\log N+\log(2N\ln2)+1<2\log N+2$, still below $D(f)$ by the
+proof above. So the
 definition must let $G$ see one input only. This is the same phenomenon as the
 seed's remark on shared coins; the remark's own figures ($O(\log N\log\log N)$,
 $O(\log N)$) are from memory and are **not treated** here (to be sourced).
@@ -268,13 +275,15 @@ $|Y|$. Then $D(f)\le\mathrm{CC}(R)$ (K-12, Lemma 2.1). $\square$
   re-announcements are all included, provided goodness is a predicate of one player's
   input.
 - It does **not** cover goodness that depends on both inputs. For product coins
-  (Definition 1.3; "two announcements") Lemma 2.3 gives the ceiling
+  (Definition 1.3; "two announcements") Lemma 2.3 (with its last sentence when
+  $|X|=1$ or $|Y|=1$, where that side's term is $0$, below $\log\frac1{p_A}+k\log m+0.472$,
+resp. the same with $p_B$) gives the ceiling
   $D(f)-(c_0+\log\frac1{p_A}+\log\frac1{p_B})<2k\log m+0.95$: at most $2\log m+1/k$ per
   level. For coins whose goodness is a joint predicate, Proposition 2.4 shows that no
   ceiling of this kind holds.
 - It says nothing about how small $D^1(\mathrm{KW}_f)$ itself is. The seed's reading
   ("a kernel that refutes $H(t)$ of N7 for $t=\omega(\log m)$ must lose, per level, more
-  than $O(\log m)$; one-sided coins cannot do this") is correct only in this form: the
+  than $O(\log m)$; one-sided coins cannot do this") is confirmed in this form: the
   part of a saving that comes from passing to one-sided coins and naming a string is at
   most $\log m+0.472/k$ per level (at most $2\log m+1/k$ with two announcements). A
   refuter of $H(t)$ would need $D^1(\mathrm{KW}_{h^{\diamond k}})$ itself to be small; the
@@ -307,7 +316,7 @@ W|<k+1+\log b$" is confirmed (check C3a: all $2\le b\le64$, $k\le40$).
 Lemma 2.2, items 2 and 5, gives
 $D_m(T^{\diamond k})\le kb+5k+\lceil\log(2\ln|\mathcal W|)\rceil$. Check C3b compares
 this with Theorem 27 ($kb+6k+\lceil\log b\rceil+1$) for $2\le b\le64$, $k\le40$: the
-difference is between $-1$ and $+1$. The reason: K-12 covers with
+difference is between $-1$ and $+1$ (C3b tests both sides, in floats). The reason: K-12 covers with
 $t=2^{k+1}b$ strings by the bound $2^{-t}$ for the miss probability of $t$ strings with
 $p=\frac12$; Lemma 2.1 uses $e^{-pt}$, which wastes a factor $2\ln2\approx1.39$ in $t$.
 The sharper $t'$ after Lemma 2.1 recovers K-12's $t$.
@@ -695,8 +704,9 @@ $$\Pr\Bigl[\sum\tilde q_v\ge s_k\Bigr]\le(1+e^{-1/2})^k\,e^{-s_k/2}.$$
 Union over at most $C^{k-1}$ paths (Lemma 6.2):
 $C^{k-1}(1+e^{-1/2})^ke^{-s_k/2}\le\frac12$ by the choice of $s_k$. $\square$
 
-(Check C4b computes the exact negative-binomial tail at $s_k$ for $k\le60$, $C\le64$:
-$C^{k-1}\cdot$tail is at most $0.057$, below the Markov bound.)
+(Check C4b computes the negative-binomial tail at $s_k$ in double-precision floats, for
+$k\le60$ and $C\in\{2,3,4,8,16,64\}$ only: $C^{k-1}\cdot$tail is at most $0.057$, below
+the Markov bound.)
 
 **Lemma 6.4 (covering).** With $t=\lfloor e_k\log M\rfloor+1$ there is a family of $t$
 systems containing a good one for every witness tree of height $k$.
@@ -749,7 +759,10 @@ $C^{k-1}$. In the monotone case the path stays in $W(x)$. In the general case, a
 where $P$ holds 0 the next child is chosen by the other player's coin and certificate,
 which $P$'s input does not fix. Then $P$'s set of paths must contain every child that
 some input of the other player can lead to; for a kernel that depends on all its
-variables this can be all $m$ children, and up to $m^{k-1}$ paths. The union bound of Lemma 6.3 then needs
+variables this can be all $m$ children, and up to $m^{k-1}$ paths. Example: $h$ the
+parity of $m$ bits. At a node where $P$ holds $x'$ with $h(x')=0$, every
+$y'=x'\oplus e_i$ ($e_i$ the $i$-th unit vector) is an input of the other player, and $i$
+is the only answer on $(x',y')$; so every child can be the next node. The union bound of Lemma 6.3 then needs
 $s\ge2(k-1)\ln m$, about $1.39\log m$ bits per level, more than the $\log\log m$ that
 iteration is meant to save. So the sketch does not give the claim for a general kernel.
 This refutes the step, not the claim.
@@ -843,9 +856,13 @@ Minterms: the $t$-sets; $C=t$, $M=\binom nt$.
   that colour (unique, as $\chi$ is injective on $S$) by its rank in the class
   ($\lceil\log r\rceil$ bits). Answer $c\in S$, $y_c=0$. Goodness depends on $S$ only:
   $\mathrm H(c_0,p)$ holds with $c_0=\lceil\log t\rceil+\lceil\log r\rceil$.
-- **One level, by perfect hashing.** Lemma 2.1 with $U$ the $t$-sets gives a family of
+- **One level, by perfect hashing**, for $2\le t<n$ (so $\binom nt\ge2$). Lemma 2.1 with
+  $U$ the $t$-sets gives a family of
   $\lceil\ln\binom nt\,t^t/t!\rceil$ colourings, one injective on every $t$-set: a
-  $t$-perfect family of balanced colourings, obtained by counting. Then
+  $t$-perfect family of balanced colourings, obtained by counting. (For $t=n$,
+  $T_n^n=\wedge_n$, $|X|=1$, $r=1$, $p_{n,n}=1$, and item 1 of Lemma 2.2 gives
+  $D_m(T_n^n)\le\lceil\log n\rceil$; the $k$-level bound below holds as written, with
+  $M=1$.) Then, for $t<n$,
   $D_m(T_t^n)\le\lceil\log t\rceil+\lceil\log r\rceil+\lceil\log(\ln\binom nt/p_{n,t})\rceil
   \le\log n+1.443t+\log t+\log\ln n+O(1)$. Families from the literature (splitters of
   Naor, Schulman, Srinivasan; memory, to be sourced, issue K-17) are not used.
@@ -859,7 +876,10 @@ Minterms: the $t$-sets; $C=t$, $M=\binom nt$.
   bounds of Friedman, Boppana, Radhakrishnan, from memory in the seed). Not with these
   coins and these bounds: Theorem 6.5 charges $\lceil\log\frac1p\rceil$ per level,
   and $\log\frac1{p_{n,t}}\to\log\frac{t^t}{t!}$ as $n\to\infty$ with $t$ fixed,
-  which is $t\log e-O(\log t)$, linear in $t$. Another coin space would be needed.
+  which is at least $t\log e-\log(et)$, linear in $t$: for $i\ge1$,
+  $\ln i\le\int_i^{i+1}\ln x\,dx$, so $\ln t!\le\int_1^t\ln x\,dx+\ln t=t\ln t-t+1+\ln t$,
+  and $\log\frac{t^t}{t!}\ge t\log e-\log e-\log t$ (check C9). Another coin space would
+  be needed.
 
 ## 9. N34, claims 2 to 5
 
@@ -874,13 +894,19 @@ $\Pi$ *all* balanced colourings, as the seed says, the bound is about $n$: true 
 useless. *Corrected*: take $\Pi$ the digit colourings.
 
 **Claim 3 ("a random family of $2^s$ members gives $D(h)\ge s-O(\log m)$ for most
-choices").** As stated it is not a statement: the law of the $g_\pi$ is not given, and
-for some laws it fails. Two facts:
+choices", marked "to check" in the seed).** The seed does not give the law of the family,
+so the claim needs one to be a statement. Three facts:
 
-- *It fails without hypotheses.* If $g_\pi$ are single literals ($d=0$), then $h$ is an
-  $\vee$ of at most $2m$ distinct literals and $D(h)\le\lceil\log2m\rceil$ for every
-  $s$. In general $D(h)\le m+\lceil\log m\rceil$ (a DNF), so $s\le m+O(\log m)$ is
-  needed.
+- *A range is needed.* $D(h)\le m+\lceil\log m\rceil$ for every $h$ on $m$ bits (a DNF),
+  so the bound can hold only for $s\le m+O(\log m)$.
+- *Some laws fail, also with distinct members.* Fix $d\ge1$. Draw $2^{s-1}$ non-constant
+  functions $c$ of $x_2,\dots,x_m$ of depth at most $d-1$, no two equal or complementary
+  (when there are that many), by any law, and
+  let the family be all $x_1\wedge c$ and $x_1\wedge\neg c$ (depth at most $d$, as $\neg c$
+  has a formula of the same depth by De Morgan; $2^s$ distinct members). Then
+  $h=x_1\wedge\bigvee_c(c\vee\neg c)=x_1$ and $D(h)=0$ for every choice. (With literals
+  as members, repeated, $D(h)\le\lceil\log2m\rceil$ for every $s$; that example needs
+  repeats.)
 - **Proposition 9.1 (a version that holds).** Let $m\ge2$ be even, $1\le s\le
   m-\log(m+1)-1$, and let $\Pi$ be a uniformly random set of $2^s$ distinct subsets of
   $[m]$ of size $m/2$, $g_S=\bigwedge_{i\in S}x_i$ ($d=\lceil\log(m/2)\rceil$). Then
@@ -990,9 +1016,9 @@ $D(h^{\diamond k})$ is. **Open.**
 | N29 Corollary 29.2 | confirmed; constant $-2$ improves to $-0.472$; stated for $\mathrm{CC}$ and $D$; $X=f^{-1}(1)\subseteq\{0,1\}^{m^k}$; $h$ non-constant needed | Cor. 3.2, Lemma 3.1 |
 | N29 "at most $\log m+2/k$ per level" | confirmed, with "however organised" limited to goodness by one input; product coins: $2\log m+1/k$; joint goodness: no ceiling | §3 |
 | N29 reading (N27 is the case $h=T$) | confirmed; numbers checked against K-12 | §4, C3 |
-| N29 reading ($H(t)$; "one-sided coins cannot do this") | corrected: it bounds $D-D^1$ only | §3 |
+| N29 reading ($H(t)$; "one-sided coins cannot do this") | confirmed, read as a bound on the saving $D-D^1$ (Cor. 3.2); clarified: it says nothing on how small $D^1$ itself is | §3 |
 | N29 remark (shared coins) | not treated (figures from memory); Prop. 2.4 gives the qualitative point | §2 |
-| N29 "in print: not searched" | passages decided: FKNN p. 5 is the device in a special case ($p=\frac12$); Lemma 3.7 of Chukhin and others implies Lemma 29.1 with hidden constants; the proofs of Theorems 1.2, 1.5 and BBKW Theorem 4 are other devices | §5 |
+| N29 "in print: not searched" | passages decided, **each decision the builder's reading**: the proof of Thm 1.5 of Chukhin and others is the covering-and-naming step of Lemma 29.1 at $p=\frac12$ once their Lemma 3.6 (minimax) is applied, and Lemma 2.1′ with Lemma 3.6 gives Thm 1.5 with its constants; their Lemma 3.7 implies Lemma 29.1 with an unstated constant (gate-set reading); FKNN pp. 5, 6: not the same device (family computed from the input and sent), and Lemma 29.1 with FKNN Lemma 1 gives their upper bounds (Prop. 5.1); proof of Thm 1.2 and BBKW Thm 4: not the same device. For the definition, the constants and the ceiling: no source found after a search under the K-11 record (open at the end) | §5 |
 | N30 claim (monotone) | confirmed, with constants | Theorem 6.5 |
 | N30 "one level costs $c_0+\log\frac1p+\log\ln M+2$" | confirmed (constant 1 suffices); $\ln M\le C\ln m$ confirmed | §6 |
 | N30 sketch: Golomb code tail $\Pr[q\ge s]\le e^{-s}$ | confirmed (Rice parameter $2^{\lceil\log(1/p)\rceil}$) | Lemma 6.3 |
@@ -1004,7 +1030,7 @@ $D(h^{\diamond k})$ is. **Open.**
 | N30 threshold $t$: protocol and expected bound | confirmed | §8 |
 | N30 threshold $t$: lower bound $\log(t(n-t+1))$; $O(\log t)$ in print | not treated | §8 |
 | N34 claim 2 | confirmed; the example corrected (digit colourings) | §9 |
-| N34 claim 3 | corrected: false without hypotheses; a version proved for random antichains, with $s-\log\log(6m)-2$ | Prop. 9.1 |
+| N34 claim 3 | made precise: the seed gives no law; a range $s\le m+O(\log m)$ is needed; some laws fail, also with distinct members; for random antichains of $m/2$-sets a version is derived: $s-\log\log(6m)-1<D(h_\Pi)\le s+\lceil\log(m/2)\rceil$ with probability at least $1-2^{-2^{s-1}}$ | §9, Prop. 9.1 |
 | N34 claim 4 | corrected: one level confirmed with $c_0=\max\mathrm{CC}(\mathrm{KW}_{g_\pi})$ (Prop. 9.2); "paid once" derived only with $c_0^m=\max\mathrm{CC}(\mathrm{KW}^m_{g_\pi})\ge c_0$, for monotone $h$ and $g_\pi$ (Prop. 9.3); **gap**: with $c_0$ under iteration, and for kernels not monotone, not shown; "at most about $\log m$ per level saved": Cor. 3.2 | §9 |
 | N34 claim 5 | open (a question) | §9 |
 
@@ -1013,9 +1039,21 @@ $D(h^{\diamond k})$ is. **Open.**
 - Section 7: Lemmas 6.3 and 6.4 are applied to certificate trees "word for word"; the
   changes (paths with at most $k$ type-1 terms; labelled trees) are stated, not
   rewritten in full.
-- Section 5: the readings of the three passages are mine. Lemma 3.7 of Chukhin and
-  others is used as stated in the source; its proof and Valiant 1984 were not read.
-  BBKW: the ICALP copy p. 6 only; the journal propositions as recorded in the sheet.
+- Section 5: every decision on a printed passage is the builder's reading. Lemma 3.7
+  of Chukhin and others is used as stated in the source, with my reading of its gate set
+  (5.2); its proof and Valiant 1984 were not read. Lemma 3.6 is used as printed; von
+  Neumann's theorem, on which it rests, was not read. Lemma 1 of FKNN is used as
+  printed (Proposition 5.1); its proof (Fredman, Komlós, Szemerédi) was not read. Not read
+  by me: FKNN p. 4 (the function and $C$; taken from the K-11 sheet §4.2) and CKMS printed
+  pp. 11, 12 (taken from the K-11 sheet §4.4). BBKW: the ICALP copy p. 6 only; the
+  journal propositions as recorded in the sheet.
+- From memory, to be sourced, not used in any proof: the classical greedy set-cover
+  bound beside Lemma 2.1 (Lovász 1975, Stein 1974, as the audit recalls them);
+  separations of monotone from general depth (beside the gap of claim 4); splitters of
+  Naor, Schulman, Srinivasan (section 8); the figures of the seed's remark on shared
+  coins (section 2).
+- Section 9, claim 4: "paid once" with the general-game cost $c_0$ is a gap, not shown
+  (Proposition 9.3 has $c_0^m$).
 - No search of my own; the search record is the K-11 sheet's.
 - The checks of `checks/K-14_constants.py` are beside the proofs; C4b uses floating
   point.

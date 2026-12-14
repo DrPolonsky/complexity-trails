@@ -11,16 +11,24 @@ C2  Covering step of Lemma 29.1: for random 0/1 goodness matrices with row densi
 C3  The reading of N27 (section 4 of the note): for n = 2^b, 1 <= b <= 64, 1 <= k <= 40,
     log2 ln |W| < k + 1 + log2 b, with |W| = C(n,2)^(2^k - 1); and the bound of Lemma 29.1'
     (sharp form) against Theorem 27 of K-12.
-C4  Theorem 30: E[e^{q/2}] = 1 + e^{-1/2} for Pr[q >= j] = e^{-j}; and the exact
-    negative-binomial tail times C^(k-1) is at most 1/2 at s = s_k, for 1 <= k <= 60,
-    2 <= C <= 64 (exact tail computed in high precision with fractions-free floats in log
-    space; the Chernoff bound used in the proof is also checked to dominate it).
+C4  Theorem 6.5: E[e^{q/2}] = 1 + e^{-1/2} for Pr[q >= j] = e^{-j}; and the exact
+    negative-binomial tail times C^(k-1) is at most 1/2 at s = s_k, for 1 <= k <= 60 and
+    C in {2, 3, 4, 8, 16, 64} (tail computed with plain double-precision floats; the
+    Markov bound used in the proof is also checked to dominate it).
 C5  Threshold t: the probability that a uniform balanced t-colouring of [n] is injective
     on a fixed t-set equals t! (n/t)^t / n^(t falling), by enumeration for small (n, t);
     and t! (n/t)^t / n^(t falling) >= t!/t^t; log2(t^t/t!) <= t log2 e.
 C6  N34 claim 3: the number of De Morgan formulas (no constants) of depth <= D on m
     variables is at most (6m)^(2^D)/3, by the recursion F(0)=2m, F(D)=2m+2F(D-1)^2
     (exact integers, m <= 6, D <= 4).
+C7  Proposition 2.4: N - log2 log2(6N) - 1 > 2 log2 N + 2 for 16 <= N <= 10^4 (floats;
+    beside the derivative argument of the note).
+C8  Section 5.3: floor(log2 r) + 1 == ceil(log2(r + 1)) for 1 <= r <= 10^5 (exact
+    integers); and Lemma 2.1' (weighted greedy) on random small weighted matrices: the
+    greedy family covers within t' = least j >= 1 with |U|(1-p)^j < 1 (exact rationals).
+C9  Section 8: log2(t^t/t!) >= t log2 e - log2 e - log2 t for 1 <= t <= 199 (floats).
+Revised in the second run of K-14: C3b now tests both sides of the difference
+(-1 <= diff <= 1); C7 to C9 added.
 """
 import itertools
 import math
@@ -109,6 +117,7 @@ def c2():
 def c3():
     ok = True
     worst_gap = None
+    least_gap = None
     rows = []
     # b = 1: n = 2, C(2,2) = 1, |W| = 1, nothing to name; handled in the note.
     for b in range(2, 65):
@@ -126,14 +135,16 @@ def c3():
             k12 = k * b + 6 * k + math.ceil(math.log2(b)) + 1 if b > 1 else k * b + 6 * k + 1
             gap = ours - k12
             worst_gap = gap if worst_gap is None else max(worst_gap, gap)
+            least_gap = gap if least_gap is None else min(least_gap, gap)
             if b in (2, 3, 8, 64) and k in (1, 2, 10, 40):
                 rows.append((b, k, round(lhs, 4), round(rhs, 4), ours, k12, gap))
     report("C3a", ok, "(log2 ln|W| < k+1+log2 b for 2<=b<=64, k<=40)")
     print("  b  k  log2ln|W|  k+1+log2b  Lemma29.1'  Thm27(K-12)  diff")
     for r in rows:
         print("  ", *r)
-    report("C3b", worst_gap is not None and worst_gap <= 1,
-           f"(Lemma 29.1' via ln|W|/p exceeds Theorem 27 by at most {worst_gap})")
+    report("C3b", worst_gap is not None and worst_gap <= 1 and least_gap >= -1,
+           f"(Lemma 29.1' via ln|W|/p minus Theorem 27 lies in [{least_gap}, {worst_gap}], "
+           f"tested: -1 <= diff <= 1)")
 
 
 def negbin_tail(k, s, q=math.exp(-1)):
@@ -207,6 +218,67 @@ def c6():
     report("C6", ok, "(F(D) <= (6m)^(2^D)/3 for m <= 6, D <= 4)")
 
 
+def c7():
+    ok = True
+    for N in range(16, 10001):
+        if not N - math.log2(math.log2(6 * N)) - 1 > 2 * math.log2(N) + 2:
+            ok = False
+    report("C7", ok, "(N - log log 6N - 1 > 2 log N + 2 for 16 <= N <= 10^4)")
+
+
+def c8():
+    ok = True
+    for r in range(1, 100001):
+        floor_log = r.bit_length() - 1
+        # ceil(log2(r+1)): least j with 2^j >= r+1
+        j = 0
+        while (1 << j) < r + 1:
+            j += 1
+        if floor_log + 1 != j:
+            ok = False
+    rng = random.Random(303)
+    trials = 0
+    for _ in range(300):
+        nu = rng.randint(1, 9)
+        nr = rng.randint(1, 8)
+        w = [Fraction(rng.randint(1, 5)) for _ in range(nr)]
+        tot = sum(w)
+        mu = [x / tot for x in w]
+        Q = []
+        for _u in range(nu):
+            k = rng.randint(1, nr)
+            Q.append(set(rng.sample(range(nr), k)))
+        p = min(sum(mu[c] for c in q) for q in Q)
+        tprime = 1
+        while nu * (1 - p) ** tprime >= 1:
+            tprime += 1
+        left = set(range(nu))
+        picks = 0
+        while left:
+            def score(c):
+                return len([u for u in left if c in Q[u]])
+            best = max(range(nr), key=score)
+            if score(best) < p * len(left):
+                ok = False
+            left = {u for u in left if best not in Q[u]}
+            picks += 1
+        trials += 1
+        if picks > tprime:
+            ok = False
+            print("  fail", nu, nr, p, picks, tprime)
+    report("C8", ok, f"(identity for r <= 10^5; weighted greedy within t' on {trials} random cases)")
+
+
+def c9():
+    ok = True
+    for t in range(1, 200):
+        lhs = math.log2(t ** t / math.factorial(t))
+        rhs = t * math.log2(math.e) - math.log2(math.e) - math.log2(t)
+        if not lhs >= rhs - 1e-9:
+            ok = False
+    report("C9", ok, "(log2(t^t/t!) >= t log2 e - log2 e - log2 t for t <= 199)")
+
+
 if __name__ == "__main__":
     c1()
     c2()
@@ -214,4 +286,7 @@ if __name__ == "__main__":
     c4()
     c5()
     c6()
+    c7()
+    c8()
+    c9()
     print("ALL:", "PASS" if ALL_OK else "FAIL")
