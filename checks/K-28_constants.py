@@ -30,6 +30,16 @@ assert ok1
 ok_old = 2 ** (200000 - 41504) >= 3 ** 100000
 log("  first version, (1/8) log2(4/3) >= 0.05188: 2^158496 >= 3^100000:", ok_old, "(false, as the audit found: D3)")
 assert not ok_old
+# run 370 (second audit, N2): the decimal value the note writes, (1/8) log2(4/3) = 0.0518796...,
+# by a proved enclosure: ln(4/3) = 2 artanh(1/7) = 2 sum_{j>=0} 7^-(2j+1)/(2j+1); the tail after J terms
+# is at most 2 * 7^-(2J+1)/(2J+1) * 1/(1 - 1/49); with Lo <= ln 2 <= U from part 0.
+J = 30
+L43 = 2 * sum(Fr(1, (2 * j + 1) * 7 ** (2 * j + 1)) for j in range(J))
+U43 = L43 + 2 * Fr(1, (2 * J + 1) * 7 ** (2 * J + 1)) * Fr(49, 48)
+xlo = L43 / (8 * U); xhi = U43 / (8 * Lo)
+ok3 = xlo >= Fr(518796, 10 ** 7) and xhi < Fr(518797, 10 ** 7)
+log(f"  (1/8) log2(4/3) enclosed in [{float(xlo):.10f}, {float(xhi):.10f}]: 0.0518796 <= value < 0.0518797: {ok3}")
+assert ok3
 a = Fr(3, 256) + Fr(1, 64)
 log("  3/(128*2) + 1/64 =", a, "<= 0.02735 (rounded up):", a <= Fr(2735, 100000))
 assert a == Fr(7, 256) and a <= Fr(2735, 100000)

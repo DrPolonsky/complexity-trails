@@ -3,6 +3,7 @@
 1. Section 4, Props 4.6 and 4.7; section 2.2 (K-14 figures)
   (1/8) log2(4/3) >= 0.05187 (rounded down): 2^158504 >= 3^100000: True
   first version, (1/8) log2(4/3) >= 0.05188: 2^158496 >= 3^100000: False (false, as the audit found: D3)
+  (1/8) log2(4/3) enclosed in [0.0518796874, 0.0518796874]: 0.0518796 <= value < 0.0518797: True
   3/(128*2) + 1/64 = 7/256 <= 0.02735 (rounded up): True
   0.05187 - 0.02735 = 0.02452 >= 0.0245: True
   Prop 4.7: 3/128 + 1/32 = 7/128 < 0.0547 (rounded up): True

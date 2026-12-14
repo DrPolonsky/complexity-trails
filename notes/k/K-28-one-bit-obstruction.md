@@ -57,11 +57,12 @@ and after simplification of no larger depth and no more non-constant leaves.
 **The Karchmer-Wigderson game** $\mathrm{KW}_f$ of a non-constant $f$ on $N$ bits:
 Alice holds $x\in f^{-1}(1)$, Bob holds $y\in f^{-1}(0)$, they must name $i$ with
 $x_i\ne y_i$. $\mathrm{CC}$ is deterministic communication complexity (depth of the
-protocol tree). Taken from `notes/k/K-14-one-sided-coins.md` (status proved, ruling
-`ledger/2026-12-14-K-14-chair-3.md`): Lemma 1.4, $\mathrm{CC}(\mathrm{KW}_f)\le D(f)$;
+protocol tree). Taken from `notes/k/K-14-one-sided-coins.md`: Lemma 1.4 (status
+proved: ruling `ledger/2026-12-14-K-14-chair-3.md`, its table, row "Lemma 1.4"), $\mathrm{CC}(\mathrm{KW}_f)\le D(f)$;
 the reverse inequality $D(f)\le\mathrm{CC}(\mathrm{KW}_f)$ is cited there as K-12,
-Lemma 2.1 (`notes/k/K-12-k-level-protocol.md`, proved by ruling
-`ledger/2026-12-13-K-12-chair-1.md`; I did not reread its proof). In section 5 I prove
+Lemma 2.1 (`notes/k/K-12-k-level-protocol.md`; status proved: ruling
+`ledger/2026-12-13-K-12-chair-1.md`, its table, row "Lemma 2.1"; I did not reread its
+proof). In section 5 I prove
 the form I need for parity leaves directly.
 
 **Words of the seeds** (`e2/STATE.md`, "Origin of N47 to N57"). A *refuter* for a
@@ -125,7 +126,8 @@ $a_i$; there are $n_j(a_i)$ of them (for $j=0$ the child is a leaf and the facto
 
 (3) By (2) the set is non-empty iff $n_j(a_i)>0$ for every $i$. If $h$ is not
 constant, $h^{\diamond j}$ is not constant for every $j\ge1$
-(`notes/k/K-14-one-sided-coins.md`, Lemma 3.1, proved), and $n_0(b)=1$. If $h\equiv c$
+(`notes/k/K-14-one-sided-coins.md`, Lemma 3.1; status proved: ruling
+`ledger/2026-12-14-K-14-chair-3.md`, its table, row "Lemma 3.1"), and $n_0(b)=1$. If $h\equiv c$
 and $j\ge1$, then $n_j(1-c)=0$, so no $a$ with a coordinate $1-c$ occurs, while
 $h^{-1}(b)=\{0,1\}^m$ for $b=c$.
 
@@ -164,52 +166,34 @@ correlations it creates itself is not addressed.
 
 ### 2.2 N52, claim 4, against Lemma 2.2 and Corollary 3.2 of K-14
 
-Taken from `notes/k/K-14-one-sided-coins.md`, read there in full for these statements;
-each is listed as proved by the ruling `ledger/2026-12-14-K-14-chair-3.md`, and is quoted
-here with every hypothesis (repaired after the first audit, D2 and m5).
+The statements of `notes/k/K-14-one-sided-coins.md` that this section uses stand in the
+table below (form set by the chair's ruling `ledger/2026-12-14-K-28-chair-1.md`, item 2,
+after the second audit, N1, N3, N4). Each row gives the place in K-14; the statement in
+the words of K-14, copied from the note with every hypothesis; the measure it speaks of
+and the relations for which it is stated; and the status that the ruling
+`ledger/2026-12-14-K-14-chair-3.md` gives it, in the ruling's word, with the place in the
+ruling. "Table of the ruling" means its section "The statements, where each is written,
+and who read it". In the cells, K-14's $|\cdot|$ is written $\lvert\cdot\rvert$, since a
+table cell cannot hold a bar; nothing else is changed. A row whose status is not
+"proved" is marked again at each use below.
 
-- *Definition 1.1.* A protocol with one-sided coins for $R\subseteq X\times Y\times Z$,
-  Alice vouching, parameters $(c_0,p)$: coin strings $\mathcal R$, a protocol tree
-  $\Pi_\rho$ of depth at most $c_0$ for each $\rho$, and a predicate $G\subseteq
-  X\times\mathcal R$ of Alice's input and the string, with (a) every $x\in X$ good for
-  at least a fraction $p$ of the strings, (b) $\Pi_\rho$ correct on $(x,y)$ for every
-  $y$ when $G(x,\rho)$. Cost $c_0+\log\frac1p$. $D^1_A(R)$ is the infimum of the cost
-  with Alice vouching; $D^1_B(R)$ the same with the players exchanged
-  ($G\subseteq Y\times\mathcal R$); $D^1(R)=\min(D^1_A(R),D^1_B(R))$.
-- *Lemma 2.1 (covering).* $U$ finite non-empty, $Q_u\subseteq\mathcal R$ with
-  $|Q_u|\ge p|\mathcal R|$: if $|U|\ge2$, $t=\lceil\ln|U|/p\rceil$ strings meet every
-  $Q_u$; if $|U|=1$, $t=1$ suffices. Proved there by a greedy cover; K-14 remarks after
-  it that the seed's random choice (a union bound over $U$) gives the same $t$.
-- *Lemma 2.2*, for a protocol with one-sided coins, **Alice vouching**, parameters
-  $(c_0,p)$: (1) if $|X|=1$, $\mathrm{CC}(R)\le c_0$; (2) if $|X|\ge2$,
-  $\mathrm{CC}(R)\le c_0+\lceil\log\frac{\ln|X|}p\rceil^+$; (3) if $|X|\ge2$,
-  $\mathrm{CC}(R)<c_0+\log\frac1p+\log\ln|X|+1$, hence $D^1_A(R)\le\mathrm{CC}(R)\le
-  D^1_A(R)+\log\ln|X|+1$; (4) the same with the players exchanged and $|Y|$ in place of
-  $|X|$ (so with $D^1_B$).
-- *The minimum over both players* (K-14, section 2, the paragraph "With the minimum over
-  both players the inequality is false", after Lemma 2.2): with $D^1=\min(D^1_A,D^1_B)$
-  the bound with $|X|$ fails (an example there); what holds is: if
-  $\max(|X|,|Y|)\ge2$, then $\mathrm{CC}(R)\le D^1(R)+\log\ln\max(|X|,|Y|)+1$. This
-  paragraph is not a numbered statement of the ruling. Its proof there uses only Lemma
-  2.2, items 1, 3 and 4, and I checked it: for each side, item 3 (or item 1 when that
-  side has one input, as $\log\ln2+1>0$) bounds $\mathrm{CC}(R)$ by that side's $D^1$
-  plus at most $\log\ln\max(|X|,|Y|)+1$, and $\ln$ is increasing.
-- *Corollary 3.2.* $m\ge1$, $h$ on $m$ bits not constant, $k\ge1$, $f=h^{\diamond k}$,
-  $R=\mathrm{KW}_f$ ($X=f^{-1}(1)$, $Y=f^{-1}(0)$, both non-empty): for every protocol
-  with one-sided coins for $R$, **with either player vouching**, parameters $(c_0,p)$:
-  $c_0+\log\frac1p>\mathrm{CC}(R)-k\log m-0.472\ge D(f)-k\log m-0.472$. Its proof
-  treats $|X|=1$ (or $|Y|=1$) by Lemma 2.2, item 1, and $|X|\ge2$ by item 3 with
-  $\log\ln|X|<k\log m+\log\ln2$.
-- *Lemma 2.3* (two-sided product coins, Definition 1.3), with $|X|,|Y|\ge2$:
-  $\mathrm{CC}(R)<c_0+\log\frac1{p_A}+\log\frac1{p_B}+\log\ln|X|+\log\ln|Y|+2$; if
-  $|X|=1$ the term for $X$ is $0$, likewise for $Y$. The figure $2k\log m+0.95$ is not in
-  Lemma 2.3: it is in K-14's unnumbered paragraph "What the corollary says, and what it
-  does not" after Corollary 3.2, second item, derived there from Lemma 2.3 for
-  $f=h^{\diamond k}$: $D(f)-(c_0+\log\frac1{p_A}+\log\frac1{p_B})<2k\log m+0.95$.
-- *Proposition 2.4.* If $G$ may depend on both inputs, the conclusion of Lemma 2.2, item
-  3, fails: for every $N\ge16$ some $f$ on $N$ bits has such a protocol for its game with
-  $c_0+\log\frac1p=\log N$ while $\mathrm{CC}(\mathrm{KW}_f)>\log N+\log\ln|X|+1$, and
-  $|X|\ge2$.
+| Row | Place in K-14 | Statement, in the words of K-14 | Measure; relations | Status in the ruling |
+| --- | --- | --- | --- | --- |
+| Q1 | Definition 1.1, section 1 | "Let $R\subseteq X\times Y\times Z$ be a relation, $c_0\ge0$ an integer, $0<p\le1$. A protocol with one-sided coins for $R$, Alice vouching, with parameters $(c_0,p)$, is a triple $(\mathcal R,\Pi,G)$: 1. $\mathcal R$ is a finite non-empty set (the coin strings); 2. $\Pi=(\Pi_\rho)_{\rho\in\mathcal R}$, each $\Pi_\rho$ a protocol tree over $X\times Y$ of depth at most $c_0$ (labels in $Z$); 3. $G\subseteq X\times\mathcal R$, a predicate of $x$ and $\rho$ only ("$\rho$ is good for $x$"); such that (a) every $x\in X$ has $\lvert\{\rho:G(x,\rho)\}\rvert\ge p\,\lvert\mathcal R\rvert$; and (b) if $G(x,\rho)$, then for every $y\in Y$ the run of $\Pi_\rho$ on $(x,y)$ ends at a label $z$ with $(x,y,z)\in R$. The *cost* is $c_0+\log\frac1p$. $D^1_A(R)=\inf\{c_0+\log\frac1p\}$ over all such triples. *Players exchanged*: $G\subseteq Y\times\mathcal R$, (a) for every $y$, (b) for every $x$; the measure is $D^1_B(R)$. $D^1(R)=\min(D^1_A(R),D^1_B(R))$." | defines $D^1_A$ (Alice vouching), $D^1_B$ (Bob vouching), $D^1$ (the minimum); a general relation | a definition: not listed in the ruling (its conventions paragraph, before its table, describes it, without a status) |
+| Q2 | Definition 1.3, section 1 | "$\mathcal R=\mathcal R_A\times\mathcal R_B$, trees $\Pi_{\rho,\tau}$ of depth at most $c_0$, $G_A\subseteq X\times\mathcal R_A$, $G_B\subseteq Y\times\mathcal R_B$, with densities at least $p_A$ and $p_B$, and $\Pi_{\rho,\tau}$ correct on $(x,y)$ whenever $G_A(x,\rho)$ and $G_B(y,\tau)$. This is **not** a protocol with one-sided coins: goodness of $(\rho,\tau)$ depends on both inputs. It is the form of "two announcements" in N30." | both players (two-sided product coins); a general relation | a definition: not listed in the ruling |
+| Q3 | Lemma 2.1, section 2 | "Let $U$ be a finite non-empty set, $\mathcal R$ finite, and for every $u\in U$ let $Q_u\subseteq\mathcal R$ with $\lvert Q_u\rvert\ge p\lvert\mathcal R\rvert$, $0<p\le1$. If $\lvert U\rvert\ge2$, there are $\rho_1,\dots,\rho_t\in\mathcal R$ with $t=\lceil\ln\lvert U\rvert/p\rceil$ such that every $Q_u$ contains some $\rho_i$. If $\lvert U\rvert=1$, $t=1$ suffices." | no measure (a cover of a set $U$) | proved (table of the ruling, row "Lemma 2.1") |
+| Q4 | the remark after the proof of Lemma 2.1, section 2, first sentence | "(The seed's random choice gives the same $t$: a fixed $u$ is missed by $t$ independent uniform strings with probability $(1-p)^t<e^{-pt}\le1/\lvert U\rvert$, and the expected number of missed $u$ is below 1." | no measure | not listed in the ruling |
+| Q5 | Lemma 2.2, preamble and item 1, section 2 | "Let $(\mathcal R,\Pi,G)$ be a protocol with one-sided coins for $R$, Alice vouching, parameters $(c_0,p)$. Write $\lceil r\rceil^+=\max(0,\lceil r\rceil)$. 1. If $\lvert X\rvert=1$: $\mathrm{CC}(R)\le c_0$." | Alice vouching, one protocol; a general relation | proved (table of the ruling, row "Lemma 2.2, items 1 to 6") |
+| Q6 | Lemma 2.2, item 2 (preamble as in Q5) | "2. If $\lvert X\rvert\ge2$: $\mathrm{CC}(R)\le c_0+\bigl\lceil\log\frac{\ln\lvert X\rvert}{p}\bigr\rceil^+$." | Alice vouching, one protocol; a general relation | proved (table of the ruling, row "Lemma 2.2, items 1 to 6") |
+| Q7 | Lemma 2.2, item 3 (preamble as in Q5) | "3. If $\lvert X\rvert\ge2$: $\mathrm{CC}(R)<c_0+\log\frac1p+\log\ln\lvert X\rvert+1$. Hence $D^1_A(R)\le\mathrm{CC}(R)\le D^1_A(R)+\log\ln\lvert X\rvert+1$." | Alice vouching: one protocol, and $D^1_A$; a general relation | proved (table of the ruling, row "Lemma 2.2, items 1 to 6") |
+| Q8 | Lemma 2.2, item 4 (preamble as in Q5) | "4. The same with the players exchanged and $\lvert Y\rvert$ in place of $\lvert X\rvert$." | Bob vouching: one protocol, and $D^1_B$; a general relation | proved (table of the ruling, row "Lemma 2.2, items 1 to 6") |
+| Q9 | section 2, the paragraph "With the minimum over both players the inequality is false", its statement (its proof follows it there) | "Read with $D^1=\min(D^1_A,D^1_B)$ of Definition 1.1, the inequality $D(R)\le D^1(R)+\log\ln\lvert X\rvert+2$ fails. Example (given by the referee of this note): $q=9$, $X=\{0,1,2\}$, $Y=Z=\mathbb F_2^q\setminus\{0\}$, and $(x,y,a)\in R$ iff $\langle a,y\rangle=1$ (inner product over $\mathbb F_2$); Alice's input plays no part." | the minimum $D^1$; one relation, which is not a Karchmer-Wigderson game | derived (the ruling, "What keeps a weaker status", item 2: "the example that shows the seed's inequality false for the minimum") |
+| Q10 | the same paragraph, its last part | "**What holds for the minimum:** if $\max(\lvert X\rvert,\lvert Y\rvert)\ge2$, then $\mathrm{CC}(R)\le D^1(R)+\log\ln\max(\lvert X\rvert,\lvert Y\rvert)+1$." | the minimum $D^1$; a general relation | derived (the ruling, "What keeps a weaker status", item 2: "the bound for the minimum") |
+| Q11 | Lemma 2.3, section 2 | "In the setting of Definition 1.3, with $\lvert X\rvert,\lvert Y\rvert\ge2$: $\mathrm{CC}(R)\le c_0+\lceil\log\frac{\ln\lvert X\rvert}{p_A}\rceil^++\lceil\log\frac{\ln\lvert Y\rvert}{p_B}\rceil^+<c_0+\log\frac1{p_A}+\log\frac1{p_B}+\log\ln\lvert X\rvert+\log\ln\lvert Y\rvert+2$. If $\lvert X\rvert=1$ the term for $X$ is $0$ (and likewise for $Y$)." | both players (product coins), one protocol; a general relation | proved (table of the ruling, row "Lemma 2.3") |
+| Q12 | Proposition 2.4, section 2 | "Drop the requirement that $G$ depend on $x$ only: let $G\subseteq X\times Y\times\mathcal R$, with (a) for every pair and (b) for every good triple. Then the conclusion of Lemma 2.2, item 3, fails: for every $N\ge16$ there is $f$ on $N$ bits whose game has such a protocol with $c_0+\log\frac1p=\log N$, while $\mathrm{CC}(\mathrm{KW}_f)\ge D(f)>2\log N+2>\log N+\log\ln\lvert X\rvert+1$, and $\lvert X\rvert\ge2$." | goodness read from both inputs; the game $\mathrm{KW}_f$ of one $f$ for each $N$ | proved (table of the ruling, row "Proposition 2.4") |
+| Q13 | Corollary 3.2, section 3 | "Let $m\ge1$, let $h$ on $m$ bits be non-constant, $k\ge1$, $f=h^{\diamond k}$. Let $R=\mathrm{KW}_f$: $X=f^{-1}(1)$, $Y=f^{-1}(0)$, both non-empty by Lemma 3.1, $X,Y\subseteq\{0,1\}^{m^k}$. For every protocol with one-sided coins for $R$, with either player vouching, with parameters $(c_0,p)$: $$c_0+\log\tfrac1p\ >\ \mathrm{CC}(R)-k\log m-0.472\ \ge\ D(f)-k\log m-0.472 .$$ The same holds for the monotone game of a monotone non-constant $h$, with $D_m(f)$. Per level: $$\frac{D(f)-(c_0+\log\frac1p)}{k}\ <\ \log m+\frac{0.472}{k}\ \le\ \log m+\frac2k .$$" | either player vouching, each protocol; the game $\mathrm{KW}_{h^{\diamond k}}$ (and the monotone game) | proved (table of the ruling, row "Corollary 3.2") |
+| Q14 | section 3, the paragraph "What the corollary says, and what it does not", second item | "It does **not** cover goodness that depends on both inputs. For product coins (Definition 1.3; "two announcements") Lemma 2.3 (with its last sentence when $\lvert X\rvert=1$ or $\lvert Y\rvert=1$, where that side's term is $0$, below $\log\frac1{p_A}+k\log m+0.472$, resp. the same with $p_B$) gives the ceiling $D(f)-(c_0+\log\frac1{p_A}+\log\frac1{p_B})<2k\log m+0.95$: at most $2\log m+1/k$ per level. For coins whose goodness is a joint predicate, Proposition 2.4 and its proof show at $k=1$ ($h=f$ on $N$ bits, so $m=N$): $D(f)-(c_0+\log\frac1p)>N-\log\log(6N)-1-\log N$, which exceeds $a\log N+b$ for any fixed $a,b$ once $N$ is large. So no ceiling of the form $a\,k\log m+b$ holds at $k=1$. For $k\ge2$ nothing is proved here." | both players (product coins), and joint goodness; $\mathrm{KW}_{h^{\diamond k}}$ | not listed in the ruling |
+| Q15 | the same paragraph, third item | "It says nothing about how small $D^1(\mathrm{KW}_f)$ itself is. The seed's reading ("a kernel that refutes $H(t)$ of N7 for $t=\omega(\log m)$ must lose, per level, more than $O(\log m)$; one-sided coins cannot do this") is confirmed in this form: the part of a saving that comes from passing to one-sided coins and naming a string is at most $\log m+0.472/k$ per level (at most $2\log m+1/k$ with two announcements). A refuter of $H(t)$ would need $D^1(\mathrm{KW}_{h^{\diamond k}})$ itself to be small; the corollary does not speak to that." | the minimum $D^1$; $\mathrm{KW}_{h^{\diamond k}}$ | not listed in the ruling |
 
 The seed's claim 4 has four sentences. (a) "This is K1." (b) "It amortizes the union
 bound over the inputs of a node, about $\log m$ per level (the ceiling of the package)."
@@ -220,23 +204,29 @@ one player only."
 **What follows for sentence (b), case by case.** Let $h$ on $m\ge1$ bits be not
 constant, $k\ge1$, $f=h^{\diamond k}$, $R=\mathrm{KW}_f$; note $|X|,|Y|\le2^{m^k}-1$.
 
-1. *Alice vouching, $|X|\ge2$* (Lemma 2.2, item 3): every such protocol has
+1. *Alice vouching, $|X|\ge2$* (row Q7): every such protocol has
    $\mathrm{CC}(R)-(c_0+\log\frac1p)<\log\ln|X|+1<k\log m+0.472$, and
    $\mathrm{CC}(R)-D^1_A(R)\le\log\ln|X|+1$. The price comes from the covering step
-   (Lemma 2.1 with $U=X$, in the proof of item 2): Alice names one of
+   (row Q3 with $U=X$, in K-14's proof of row Q6): Alice names one of
    $\lceil\ln|X|/p\rceil$ strings.
-2. *Alice vouching, $|X|=1$* (Lemma 2.2, item 1): $\mathrm{CC}(R)\le c_0\le
+2. *Alice vouching, $|X|=1$* (row Q5): $\mathrm{CC}(R)\le c_0\le
    c_0+\log\frac1p$, so the gap is at most $0$ and $\mathrm{CC}(R)\le D^1_A(R)$. The
    expression $\log\ln|X|+1$ is not defined there ($\log\ln1=-\infty$), and the bound of
    case 1 must not be read at $|X|=1$. The case occurs: $h=\wedge_m$ gives
    $X=\{1^{m^k}\}$.
-3. *Bob vouching:* cases 1 and 2 with $|Y|$ and $D^1_B$ (Lemma 2.2, item 4); $|Y|=1$
+3. *Bob vouching:* cases 1 and 2 with $|Y|$ and $D^1_B$ (row Q8); $|Y|=1$
    occurs for $h=\vee_m$.
-4. *The minimum $D^1$:* $\mathrm{CC}(R)-D^1(R)\le\log\ln\max(|X|,|Y|)+1$ (the paragraph
-   on the minimum; here $\max(|X|,|Y|)\ge2$ as soon as $m^k\ge2$, and for $m^k=1$ the
-   game is that of a literal, $\mathrm{CC}=0$). With $|X|$ alone in place of the maximum
-   the bound for $D^1$ is false in general (the example there).
-5. *In every case* (Corollary 3.2): $c_0+\log\frac1p>\mathrm{CC}(R)-k\log m-0.472$ for
+4. *The minimum $D^1$:* $\mathrm{CC}(R)-D^1(R)\le\log\ln\max(|X|,|Y|)+1$. This is row
+   Q10, which the ruling lists as **derived**; so this case is derived at most. The same
+   bound follows from row Q5 (proved), row Q7 (proved) and row Q8 (proved): for each side, Q7 (or Q5 when that
+   side has one input, as $\log\ln2+1>0$) bounds $\mathrm{CC}(R)$ by that side's $D^1$
+   plus at most $\log\ln\max(|X|,|Y|)+1$, and $\ln$ is increasing. Here
+   $\max(|X|,|Y|)\ge2$ as soon as $m^k\ge2$, and for $m^k=1$ the game is that of a
+   literal, $\mathrm{CC}=0$. With $|X|$ alone in place of the maximum the bound for $D^1$
+   is false for general relations: row Q9, which the ruling lists as **derived**. Its
+   relation is not a Karchmer-Wigderson game (Alice's input plays no part), so it shows
+   nothing for $R=\mathrm{KW}_{h^{\diamond k}}$ (second audit, N3).
+5. *In every case* (row Q13): $c_0+\log\frac1p>\mathrm{CC}(R)-k\log m-0.472$ for
    every protocol with either player vouching, hence $\mathrm{CC}(R)-D^1(R)\le k\log
    m+0.472$ (an infimum of costs each above $\mathrm{CC}(R)-k\log m-0.472$), and per
    level $(D(f)-(c_0+\log\frac1p))/k<\log m+0.472/k$.
@@ -247,25 +237,33 @@ $k\log m+0.472$, that is below $\log m+0.472/k$ per level; when the vouching sid
 least two inputs, its gap is below $\log\ln(\text{its number of inputs})+1$, and this
 comes from covering that side's inputs in the whole game (a greedy cover; a union bound
 gives the same count), not "the inputs of a node"; when it has one input, the gap is at
-most $0$.** The phrase "per level" is arithmetic: $\log\ln|X|<\log(m^k\ln2)$ because the
+most $0$.** This form rests on row Q3 (proved), row Q5 (proved), row Q6 (proved), row
+Q7 (proved), row Q8 (proved) and row Q13 (proved), each status as the table gives it.
+The remark that a union bound gives the same count is row Q4, not listed in the
+ruling, and nothing here rests on it. Case 4 (row Q10, derived) is not part of this
+form. The phrase "per level" is arithmetic: $\log\ln|X|<\log(m^k\ln2)$ because the
 input has $m^k$ bits. It is an upper bound on what any one-sided-coin protocol saves. It
 does not say that K1, or any protocol, saves that much. ("The ceiling of the package":
 the package's own statement was not read in this run or the first; I compare only with
 K-14.)
 
 **Sentence (d)** is given as a hypothesis of the statement, not as a property of K1:
-Corollary 3.2 holds for coins whose goodness is a predicate of one player's input
-(Definition 1.1, item 3). Proposition 2.4 shows that without this hypothesis the
-conclusion of Lemma 2.2, item 3, fails. For two-sided product coins, Lemma 2.3 and the
-paragraph after Corollary 3.2 give the weaker ceiling $2k\log m+0.95$ (with the term of a
-side dropped when that side has one input). Whether the package's protocol K1 is a
-protocol with one-sided coins is K-14's section 4 (its reading of N27), which I did not
-reread; I do not use it.
+row Q13 (proved) holds for coins whose goodness is a predicate of one player's input
+(the definition in row Q1, item 3; a definition, not listed in the ruling). Row Q12
+(proved) shows that without this hypothesis the conclusion of row Q7 fails. For
+two-sided product coins (row Q2, a definition, not listed in the ruling), K-14's
+paragraph after Corollary 3.2 (row Q14, not listed in the ruling) derives from Lemma 2.3
+(row Q11, proved) the weaker ceiling $2k\log m+0.95$ (with the term of a side dropped
+when that side has one input). Whether the package's protocol K1 is a protocol with
+one-sided coins is K-14's section 4 (its reading of N27; the ruling lists that reading
+as derived, "What keeps a weaker status", item 2), which I did not reread; I do not use
+it.
 
-Sentence (c) is **not given**. Lemma 2.2 and Corollary 3.2 bound $\mathrm{CC}-D^1$ from
-above. They give no lower bound on $D^1(\mathrm{KW}_{h^{\diamond k}})$, so nothing about
-"information which coin is good" being paid at every node (K-14 says so itself, section
-3, "What the corollary says, and what it does not", third item). The inference "by
+Sentence (c) is **not given**. Row Q7 (proved), row Q8 (proved) and row Q13 (proved)
+bound $\mathrm{CC}-D^1_A$, $\mathrm{CC}-D^1_B$ and the gap of each protocol from above.
+They give no lower bound on $D^1(\mathrm{KW}_{h^{\diamond k}})$, so nothing about
+"information which coin is good" being paid at every node (K-14 says so itself: row Q15,
+not listed in the ruling). The inference "by
 claim 1 that is new at every node" passes from Lemma 2.1 of this note (a statement about
 inputs) to a statement about protocols. No step of that passage is written in the seed
 or here. Sentence (a) is a name.
@@ -393,7 +391,8 @@ every factorization:
    \ge D(h)$. The condition $B\le D(h)-0\cdot\delta$ then says only $B=D(h)$ and
    bounds no composition: for $h=\wedge_2$, $R=\{0,1\}$, $\nu=h$, $\rho=\mathrm{id}$,
    $\delta=1$ it holds ($B=1=D(h)$), while $D(\nu_1\diamond\rho)=D(h)=1>
-   D(\nu_1)+D(\rho)-\delta=0$ (first audit, D1; `checks/K-28_constants.py`, part 5).
+   D(\nu_1)+D(\rho)-\delta=0$ (first audit, D1; log `checks/K-28_constants.log`, part 5,
+   the line "D(and2) = 1, B = 1").
 
 *Proof.* (1): $D(\rho)+D(\nu)\ge D(h)$ (Proposition 3.3 (iii)) and Proposition 3.3.
 (2): the first inequality is (1) rearranged. For the second,
@@ -501,7 +500,9 @@ the revealed values as constants, and the equations with $u\in W$ are dropped.
 *Difference from the seed.* The seed states $m\ge6$; the claim is true as stated, and
 the proof works for every $m\ge3$. The bound $(3/4)^T+2^{-T}$ is below 1 from $m=4$ on
 ($13/16$ at $m=4$); the seed's form $2(3/4)^T$ is below 1 from $m=5$ on ($9/8$ at $m=4$,
-$27/32$ at $m=5$); both exact, `checks/K-28_constants.py`, part 2 (first audit, m1, m2). The seed's sentence "Each $u$ has one equation, and a
+$81/128$ at $m=5$); both exact, log `checks/K-28_constants.log`, part 2, the lines "m=4:"
+and "m=5:" (first audit, m1, m2; the value at $m=5$ was written $27/32$ before the second
+audit, N2). The seed's sentence "Each $u$ has one equation, and a
 cycle loses one" is Lemma 4.3, (b); that a component with a cycle has at least two
 equations, which the seed does not say, is what gives the factor $1/2$. Otherwise
 confirmed.
@@ -531,7 +532,10 @@ $\frac18\log\frac43=0.0518796\ldots\ge0.05187$ (rounded down; exactly:
 $2^{158504}\ge3^{100000}$). So $\log\Pr\le1-(0.05187-0.02735)\,2^m=1-0.02452\cdot2^m\le
 1-0.0245\cdot2^m$. (Repaired after the first audit, D3: the first version wrote
 $\frac18\log\frac43\ge0.05188$, which is false. Each constant is checked in exact
-arithmetic in `checks/K-28_constants.py`, part 1.) $\square$
+arithmetic in `checks/K-28_constants.py`, part 1; the values are those of its log
+`checks/K-28_constants.log`, part 1, the lines "(1/8) log2(4/3) enclosed in",
+"(1/8) log2(4/3) >= 0.05187", "first version", "3/(128*2) + 1/64 = 7/256" and
+"0.05187 - 0.02735 = 0.02452".) $\square$
 
 So claim 3 is confirmed, with the rate. (If the bound on $d$ is negative, the set of
 $\sigma$ is empty and the statement is empty.)
@@ -568,7 +572,8 @@ with $s'\le m-2$ bits in place of $m$, at most $\sum_{s'\le m-2}2^{s'2^d(3+2\log
 m\ge2$, $m2^d(3+2\log m)\le2^m(\frac3{128}+\frac1{32})=\frac7{128}2^m=0.0546875\cdot2^m
 <0.0547\cdot2^m$ (rounded up), and $2^{-2^{m-3}}+2^{-2^{m-1}}\le2\cdot2^{-0.125\cdot2^m}$.
 So the fraction is at most $(m-1)\,2^{1-(0.125-0.0547)2^m}=(m-1)\,2^{1-0.0703\cdot2^m}\le
-(m-1)\,2^{1-0.07\cdot2^m}$ (exact, `checks/K-28_constants.py`, part 1). $\square$
+(m-1)\,2^{1-0.07\cdot2^m}$ (exact; log `checks/K-28_constants.log`, part 1, the lines
+"Prop 4.7: 3/128 + 1/32 = 7/128" and "Prop 4.7: 0.125 - 0.0547 = 0.0703"). $\square$
 
 **Proposition 4.7′ (the range $s=m-1$; added after the first audit, m3).** Let
 $m\ge3$ and $\Sigma\colon\{0,1\}^{m\times m}\to\{0,1\}^{m-1}$ fixed. Then
@@ -585,8 +590,11 @@ $2^{-2^{m-3}}=2^{-0.125\cdot2^m}$. For the second sentence: at most
 $\sum_{s'\le m-1}2^{s'2^d(3+2\log m)}\le m\,2^{m2^d(3+2\log m)}$ maps $\Sigma$, the
 bound of Proposition 4.7 for $s'\le m-2$ and the first sentence for $s'=m-1$; the rest
 as there. $\square$ The first audit checked the count of equations at $s=m-1$ by its own
-code (its part 3: least rank 4, 9, 18 at $m=4,5,6$, against $2^{m-2}=4,8,16$);
-`checks/K-28_small_cases.py`, part D, now checks it too.
+code (log `checks/audit_K-28_constants.log`, part 3, the lines "m=4, s=3:", "m=5, s=4:"
+and "m=6, s=5:": least rank 4, 9, 18 at $m=4,5,6$, against $2^{m-2}=4,8,16$);
+`checks/K-28_small_cases.py`, part D, now checks it too (log
+`checks/K-28_small_cases.log`, the lines "Sigma=random0" to "Sigma=random2" under
+"Prop 4.7': m=4", "Prop 4.7': m=5" and "Prop 4.7': m=6").
 
 What is missing for claim 5 proper ($s\ge m$, where $\kappa$ can be injective and the
 sets $X(r,r';\cdot)$ may give no equation; the first version said $s\ge m-1$, which is
@@ -800,7 +808,8 @@ leaf $X_{21}$, while $L(\wedge_2)=2$. Against the fraction sentence: column 1 ha
 leaves, so $\sum_io_{i1}\le2C\,L(f)$ holds for $C\ge1/2$, and the kept fraction $1/2$ is
 below $1/(2C)$ for $C<1$. At $C=1$: $f=\wedge_m$ with $m\ge3$, $g=\vee_2$, the composed
 formula; column 1 has $m=L(\wedge_m)$ leaves, a context with every row but one dead keeps
-1 leaf, and $1/m<1/2$ (`checks/K-28_small_cases.py`, part F′, at $m=3$). With the
+1 leaf, and $1/m<1/2$ (log `checks/K-28_small_cases.log`, part F′, the line
+"m12: and3 <> or2", at $m=3$). With the
 hypothesis "every row live" claim 3 is confirmed.
 
 ## 7. Small cases (computed; script and log in `checks/`)
@@ -809,34 +818,43 @@ Script `checks/K-28_small_cases.py` (pure Python; it compiles and runs
 `checks/K-28_closure4.c` with `cc` for the depth tables), log
 `checks/K-28_small_cases.log`, extended in run 364 (parts D and F′). The rounded
 constants of the note are checked in exact arithmetic by `checks/K-28_constants.py`,
-log `checks/K-28_constants.log` (run 364, after the first audit, D3). Run through the memory watch: peak 0.05 GB, 7 s. The
-sizes of the searches were fixed before the run and are printed in the log before
-each search.
+log `checks/K-28_constants.log` (run 364, after the first audit, D3). Run through the
+memory watch: peak 0.05 GB, 8 s (the last line of `checks/K-28_small_cases.log`,
+"mem_watch: peak", run 370). The sizes of the searches were fixed before the run and are
+printed in the log before each search. Each number in the table is the number in the
+log; the last column gives the label of each line used (the beginning of the line, in
+quotes), in `checks/K-28_small_cases.log` unless another log is named (second audit, N2;
+ruling `ledger/2026-12-14-K-28-chair-1.md`, item 3). `checks/K-28_note_numbers.py`
+compares each such number of the note with its log (log
+`checks/K-28_note_numbers.log`).
 
-| Part | What | Cases | Result |
-| --- | --- | --- | --- |
-| A | $D$ and $D_\oplus$ of all functions of 4 variables, by full closure | 65536, two leaf sets | depth at most 1 to 5: 58, 742, 17806, 65440, 65536 functions for $D$, as in `checks/K-15b_closure4.log` (the method is in `notes/k/K-15b-tiny-bases.md`, 2.1, audited; reference corrected after the first audit, m11); controls $\wedge_2$ 1, $\oplus_2$ 2, $\oplus_3$ 4, $\oplus_4$ 4, $\mathrm{maj}_3$ 3, $\wedge_4$ 2 agree with its section 3 |
-| B | N51, Props 3.1 to 3.3, Cor 3.4 (1), $m=2$, $c=2$, all $R\subseteq\{0,1\}^2$ with $\lvert R\rvert\ge2$, all $\nu,\rho$ | 14 kernels, 7072 pairs each, 276 to 348 factorizations each | identity of 3.1 (1) at $k=2$ on all inputs; $D(M_j)\ge D(\nu_j)$; $D(M_j)\ge D(\rho)$ for non-constant $\nu_j$; $B\ge D(h\diamond h)$ (exact values from A); $2B\ge3D(h)$: no violation. The least $B$ at $k=2$ equals $D(h\diamond h)$ for every kernel ($2$ for $\wedge_2$-like, $4$ for $\oplus_2$). The hypothesis "$h$ not constant" is needed: $h\equiv0$, $\nu\equiv00$, $\rho=\oplus_2$ gives $D(M)=0<D(\rho)=2$ |
-| C | N52, Lemma 2.1 | every kernel for $(m,k)=(2,2),(2,3),(3,2)$ | bijection; number of consistent labellings $=2^{m^k}$ (full count for $(2,2),(3,2)$); product count $\prod_in_j(a_i)$ and support in 414336 cells: no violation; constant kernel: support fails |
-| D | N55, Lemmas 4.2, 4.3 | $m=4,5,6$, six maps $\sigma$ (three pseudo-random, first column, sum of rows, diagonal), $2^{m-3}$ disjoint pairs each | Lemma 4.2 and $2\,\mathrm{rank}\ge\lvert U\rvert$ (Gaussian elimination, independent of the forest argument); least ranks 8 to 46 against $T=2,4,8$ (the first version said 8 to 37; first audit, m9) |
-| D | N55, Prop 4.7 | $m=4,5,6$, $s=m-2$, three pseudo-random $\Sigma$, both orientations per pair | rank of the class equations at least $2^{m-1}$ (equal to it in every case) |
-| D | N55, Prop 4.7′ (run 364) | $m=4,5,6$, $s=m-1$, three pseudo-random $\Sigma$, both orientations per pair | rank at least $2^{m-2}$; least ranks 4 to 6, 9 to 10, 18 to 22 against 4, 8, 16 |
-| D | N55, exact probability at $m=4$ | six maps, all 65536 kernels | 2 to 6 kernels satisfy the identity (the two constants always do), below the bound $13/16=0.8125$ of Prop 4.4 (that bound is below 1 at $m=4$; the seed's form $2(3/4)^2=9/8$ is not; corrected after the first audit, m2) |
-| E | N53, claim 1 | every difference pattern, $N\le7$ | exact expected cost at most $2\lceil\log N\rceil+4$; every answer correct |
-| E | N53, claim 2 | all functions on $N=2,3,4$ variables | $D_\oplus\le D\le D_\oplus+2\lceil\log N\rceil$, no violation; equality on the right for 2, 2, 10 functions |
-| E | N53, Lemma 5.4 | $(s,d)\in\{(2,1),(3,1),(3,2),(3,3),(4,1),(4,2),(4,3),(5,1),(5,2)\}$ (the first version said $s\le5$, $d\le3$; first audit, m10) | no non-zero vector of weight at most $2d$ has syndrome 0 |
-| F | N54, Prop 6.2, Prop 6.3 (1), Lemma 6.1 (1) | $f,g\in\{\wedge_2,\vee_2,\oplus_2,\mathrm{maj}_3\}$, 16 pairs, optimal formulas ($L$ by a leaf-size closure) | $o_{ij}=o^f_io^g_j$; row and column sums; 236 live row contexts keep at least $L(g)$ leaves, all in the row; a column context with a dead row keeps 1 leaf $<L(\wedge_2)=2$ |
-| F′ (run 364) | N54, Lemma 6.1 (2), Prop 6.4 (2) and its example, the example of the correction | the same 16 pairs; $\wedge_3\diamond\vee_2$ | 116 column contexts with every row live keep at least $L(f)$ leaves, all in the column; in 236 live row contexts the kept leaves are exactly $q$ copies of $G$, $1\le q\le o^f_i$; the $\oplus_2$ example gives $q=1$; the $C=1$ example keeps 1 of 3 column leaves. Prop 6.3 (2) (averaging) is not tested (first audit, m11) |
+| Part | What | Cases | Result | Log lines |
+| --- | --- | --- | --- | --- |
+| A | $D$ and $D_\oplus$ of all functions of 4 variables, by full closure | 65536, two leaf sets | depth at most 1 to 5: 58, 742, 17806, 65440, 65536 functions for $D$, as in `checks/K-15b_closure4.log` (the method is in `notes/k/K-15b-tiny-bases.md`, 2.1, audited, verdict pass: `ledger/2026-12-14-K-15-auditor-2.md`; reference corrected after the first audit, m11); controls $\wedge_2$ 1, $\oplus_2$ 2, $\oplus_3$ 4, $\oplus_4$ 4, $\mathrm{maj}_3$ 3, $\wedge_4$ 2 agree with its section 3 | "mode 0 layer 1:" to "mode 0 layer 5:"; "D(and2) =", "D(xor2) =", "D(xor3) =", "D(xor4) =", "D(and4) =", "D(maj3) ="; in `checks/K-15b_closure4.log`, "layer 1:" to "layer 5:" |
+| B | N51, Props 3.1 to 3.3, Cor 3.4 (1), $m=2$, $c=2$, all $R\subseteq\{0,1\}^2$ with $\lvert R\rvert\ge2$, all $\nu,\rho$ | 14 kernels, 7072 pairs each, 276 to 348 factorizations each | identity of 3.1 (1) at $k=2$ on all inputs; $D(M_j)\ge D(\nu_j)$; $D(M_j)\ge D(\rho)$ for non-constant $\nu_j$; $B\ge D(h\diamond h)$ (exact values from A); $2B\ge3D(h)$: no violation. The least $B$ at $k=2$ equals $D(h\diamond h)$ for every kernel ($2$ for $\wedge_2$-like, $4$ for $\oplus_2$). The hypothesis "$h$ not constant" is needed: $h\equiv0$, $\nu\equiv00$, $\rho=\oplus_2$ gives $D(M)=0<D(\rho)=2$ | "search size:"; the fourteen lines "h=[...]:" (factorizations, least $B$; $\wedge_2$: "h=[0, 0, 0, 1]:", $\oplus_2$: "h=[0, 1, 1, 0]:"); "constant kernel h=0, nu=const 00" |
+| C | N52, Lemma 2.1 | every kernel for $(m,k)=(2,2),(2,3),(3,2)$ | bijection; number of consistent labellings $=2^{m^k}$ (full count for $(2,2),(3,2)$); product count $\prod_in_j(a_i)$ and support in 414336 cells: no violation; constant kernel: support fails | "(m,k)=(2,2):", "(m,k)=(2,3):", "(m,k)=(3,2):"; "product-count and support checks:"; "constant kernel h=0, m=2, k=2:" |
+| D | N55, Lemmas 4.2, 4.3 | $m=4,5,6$, six maps $\sigma$ (three pseudo-random, first column, sum of rows, diagonal), $2^{m-3}$ disjoint pairs each | Lemma 4.2 and $2\,\mathrm{rank}\ge\lvert U\rvert$ (Gaussian elimination, independent of the forest argument); least ranks 8 to 46 against $T=2,4,8$ (the first version said 8 to 37; first audit, m9) | the eighteen lines "sigma=...: least rank over the pairs" under "m=4: T=2", "m=5: T=4", "m=6: T=8" |
+| D | N55, Prop 4.7 | $m=4,5,6$, $s=m-2$, three pseudo-random $\Sigma$, both orientations per pair | rank of the class equations at least $2^{m-1}$ (equal to it in every case) | "Sigma=random0" to "Sigma=random2" under "Prop 4.7: m=4", "Prop 4.7: m=5", "Prop 4.7: m=6" |
+| D | N55, Prop 4.7′ (run 364) | $m=4,5,6$, $s=m-1$, three pseudo-random $\Sigma$, both orientations per pair | rank at least $2^{m-2}$; least ranks 4 to 6, 9 to 10, 18 to 22 against 4, 8, 16 | "Sigma=random0" to "Sigma=random2" under "Prop 4.7': m=4", "Prop 4.7': m=5", "Prop 4.7': m=6" |
+| D | N55, exact probability at $m=4$ | six maps, all 65536 kernels | 2 to 6 kernels satisfy the identity (the two constants always do), below the bound $13/16=0.8125$ of Prop 4.4 (that bound is below 1 at $m=4$; the seed's form $2(3/4)^2=9/8$ is not; corrected after the first audit, m2) | the six lines "sigma=...: ... kernels satisfy the identity" under "exact count at m=4"; in `checks/K-28_constants.log`, part 2, "m=4:" |
+| E | N53, claim 1 | every difference pattern, $N\le7$ | exact expected cost at most $2\lceil\log N\rceil+4$; every answer correct | "N=1: worst expected cost" to "N=7: worst expected cost" |
+| E | N53, claim 2 | all functions on $N=2,3,4$ variables | $D_\oplus\le D\le D_\oplus+2\lceil\log N\rceil$, no violation; equality on the right for 2, 2, 10 functions | "N=2: 16 functions", "N=3: 256 functions", "N=4: 65536 functions" |
+| E | N53, Lemma 5.4 | $(s,d)\in\{(2,1),(3,1),(3,2),(3,3),(4,1),(4,2),(4,3),(5,1),(5,2)\}$ (the first version said $s\le5$, $d\le3$; first audit, m10) | no non-zero vector of weight at most $2d$ has syndrome 0 | the nine lines "s=2, N=3, d=1:" to "s=5, N=31, d=2:" |
+| F | N54, Prop 6.2, Prop 6.3 (1), Lemma 6.1 (1) | $f,g\in\{\wedge_2,\vee_2,\oplus_2,\mathrm{maj}_3\}$, 16 pairs, optimal formulas ($L$ by a leaf-size closure) | $o_{ij}=o^f_io^g_j$; row and column sums; 236 live row contexts keep at least $L(g)$ leaves, all in the row; a column context with a dead row keeps 1 leaf $<L(\wedge_2)=2$ | "L(and2)=L(or2)=2"; "composed formulas: 16 pairs"; "column context with a dead row" |
+| F′ (run 364) | N54, Lemma 6.1 (2), Prop 6.4 (2) and its example, the example of the correction | the same 16 pairs; $\wedge_3\diamond\vee_2$ | 116 column contexts with every row live keep at least $L(f)$ leaves, all in the column; in 236 live row contexts the kept leaves are exactly $q$ copies of $G$, $1\le q\le o^f_i$; the $\oplus_2$ example gives $q=1$; the $C=1$ example keeps 1 of 3 column leaves. Prop 6.3 (2) (averaging) is not tested (first audit, m11) | "116 column contexts"; "Prop 6.4 (2) example:"; "m12: and3 <> or2" |
 
-These are tests beside the proofs, not steps of them. No value of the audited sheets
-K-15 and K-15b contradicts a bound of this note: the only exact values used (part A
-controls, $D(\oplus_4)=4$, $D(\wedge_4)=2$) agree with K-15b, section 3, and the bound
+These are tests beside the proofs, not steps of them. No value of the sheets K-15
+(audited, verdict pass: `ledger/2026-12-13-K-15-auditor-1.md`) and K-15b (audited,
+verdict pass: `ledger/2026-12-14-K-15-auditor-2.md`) contradicts a bound of this note: the only exact values used (part A
+controls, $D(\oplus_4)=4$, $D(\wedge_4)=2$, the lines "D(xor4) =" and "D(and4) =" of
+`checks/K-28_small_cases.log`) agree with K-15b, section 3, and the bound
 $B$ of Proposition 3.1 is at least the exact $D(h\diamond h)$ in every case of part B.
 
 ## 8. What is in print
 
 Taken from the scout's note `notes/k/K-28-prior-art.md` (runs 339 and 343). **That note
-is handed in and not audited**; its second half (N51, N55, N54, N52) rests on few
+is handed in and not audited** (no audit of it is in `ledger/`; the board's row of K-28
+says the audit is owed); its second half (N51, N55, N54, N52) rests on few
 queries (two or three web queries per item). Every row below is quoted from it, at the
 read depth it records; I did not open the sources. Where it records no source, the
 search record stays open.
@@ -881,8 +899,10 @@ search record stays open.
   "inner", "outer" (five web queries in all). Set beside claim 3 by the scout's note
   (added after the first audit, m14): the restriction step (fix all blocks but one) is
   printed for the outer function $\vee_m$ only, GMWW revision 11, Theorem 3.10, p. 22, as
-  recorded in the audited sheet K-03a, row GM-4, and quoted in the unaudited note K-27,
-  item 6a (a special case, for size and $\vee$, not of the bound on $D(M)$). Nearest
+  recorded in the sheet K-03a, row GM-4 (audited, verdict pass:
+  `ledger/2026-12-08-K-03a-auditor-2.md`), and quoted in the note
+  `notes/k/K-27-prior-art.md`, item 6a (not audited: `ledger/2026-12-14-K-27-auditor-1.md`
+  says so) (a special case, for size and $\vee$, not of the bound on $D(M)$). Nearest
   lead for claims 1 to 3: Ignatiev, Mihajlin, Smal, ECCC TR22-016 revision 1, Definitions
   5 and 7 and Conjecture 6 (text layer; an XOR-composition through inner maps with $k$
   output bits, and a game for maps with several output bits); by the scout's reading
@@ -891,11 +911,12 @@ search record stays open.
   "self-reducible", "downward self-reducible", "functional equation", "random Boolean
   function", "composition with itself", "for almost all" (three web queries). The count
   of formulas by size is a lead only (Wegener 1987; Jukna 2012), quoted by the scout
-  from the unaudited note K-27 and not reread; Lemma 4.5 above is argued here and does
+  from the note `notes/k/K-27-prior-art.md` (not audited, as above) and not reread; Lemma 4.5 above is argued here and does
   not use it.
 - **N54.** Claim 1, rows, for the outer function $\vee_m$ only: GMWW revision 11,
-  Theorem 3.10, p. 22, as recorded in the audited sheet
-  `notes/k/K-03a-composition-table-part-1.md`, row GM-4 (a special case). Rows for a
+  Theorem 3.10, p. 22, as recorded in the sheet
+  `notes/k/K-03a-composition-table-part-1.md`, row GM-4 (audited, verdict pass:
+  `ledger/2026-12-08-K-03a-auditor-2.md`) (a special case). Rows for a
   general outer function, columns, claims 2 and 3: no source found after a search
   under: "leaves per variable" or "per block" with "composition"; "formula size" with
   "restriction" and "composition"; "subfunctions" (Nečiporuk) with "block"; "context"
@@ -932,15 +953,16 @@ Every "no source found" above is a search record with few queries; the record is
 
 ## 10. What this note builds on, and what is not verified
 
-Built on: `notes/k/K-14-one-sided-coins.md`, Definition 1.1, Lemma 1.4, Lemma 2.1,
-Lemma 2.2, Lemma 2.3, Proposition 2.4, Lemma 3.1, Corollary 3.2 (proved; ruling
-`ledger/2026-12-14-K-14-chair-3.md`), read in the note in full for these statements;
-and two unnumbered paragraphs of K-14 quoted in section 2.2 with their places (the
-bound for the minimum over both players, re-checked from Lemma 2.2; the figure for
-product coins after Corollary 3.2) (list completed after the first audit, D2, m5);
+Built on: the statements of `notes/k/K-14-one-sided-coins.md` quoted in section 2.2,
+rows Q1 to Q15 of its table, read in K-14 in full; the status of each is the one its row
+gives, row by row. Outside that table: K-14, Lemma 1.4 (section 1 of this note) and K-14,
+Lemma 3.1 (Lemma 2.1 (3) of this note), each with its status at the place where it is
+used (repaired by order of the chair after the third hand-in; ruling
+`ledger/2026-12-14-K-28-chair-1.md`, item 2, read for the whole note);
 K-12, Lemma 2.1 ($D(f)\le\mathrm{CC}(\mathrm{KW}_f)$), as cited by K-14, not reread
-(used only in the comment on Corollary 3.2, not in a proof of this note). The audited
-sheet K-15b, section 3, for controls only.
+(used only in the comment on Corollary 3.2, not in a proof of this note). The sheet
+K-15b, section 3, audited with the verdict pass (`ledger/2026-12-14-K-15-auditor-2.md`),
+for controls only.
 
 Not verified:
 
@@ -952,6 +974,7 @@ Not verified:
   not read (section 2.2; added after the first audit, m13).
 - The root bound for polynomials over a field (Lemma 5.4): standard algebra, not
   sourced (added after the first audit, m8).
-- Section 8 is quoted from an unaudited scout's note; no source was opened in this run.
+- Section 8 is quoted from the scout's note `notes/k/K-28-prior-art.md`, not audited (see
+  the head of section 8); no source was opened in this run.
 - The script tests $m=2$ factorizations with $c=2$ only, and N55 at $m\le6$; larger
   cases rest on the proofs alone.
