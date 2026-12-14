@@ -10,7 +10,8 @@ auditor reruns it. Logarithms are base 2.
 - `notes/k/K-04-composition-form.md` (K-04), ruling `ledger/2026-12-09-K-04-chair-2.md`:
   **proved** for Lemma 0, Lemma R, Lemma 2, Lemma P2, among others. Used here: Section
   1.1 (circuits, $D$), Section 1.2 (composition; definitions), Section 1.3 ($T_{m,k}$,
-  $n(m,k)$), Section 1.5 ($H(t)$, $H'(t)$; definitions), Lemma 2, Lemma P2 item 2.
+  $n(m,k)$), Section 1.4 (P2), Section 1.5 ($H(t)$, $H'(t)$; definitions), Lemma 2,
+  Lemma P2 items 2 and 4 (item 4 only in a remark of Section 4).
 - `notes/k/K-05-oracle-gates-and-the-atom.md` (K-05), ruling
   `ledger/2026-12-09-K-05-chair-2.md`: **proved** for Definition R with Lemma R0
   (l. 330, l. 377), Lemma M (l. 416), Corollary M (l. 427), Lemma O1 (l. 139), and the
@@ -312,10 +313,10 @@ $t(m)\le c(1+\log m)\le2c\log m$ for every $m\ge\max(m_0,2,\log n_1)$; (c) as K-
 Corollary M (c), with the certified tuple in place of the certified $h$.
 
 *Proof.* (a) As in Corollary M$'$ (a), with Lemma M$^\sharp$ in place of Lemma M$'$. (b)
-K-05's proof of Corollary M (b) shows that $k=\lceil m/\log m\rceil\in K(m)$ and
-$w(m^k)\le c(1+\log m)$ for $m\ge\max(2,\log n_1)$ in N8's case; that part of the proof
-is arithmetic and does not involve the functions; Corollary M is proved by the ruling.
-Then (a). (c) As K-05's (c), since K-04 Lemma 2 holds for distinct functions. $\square$
+$K(m)$ and $W(m)$ depend only on $m$ and the parameters, not on $\mu$ or on any
+function; the hypotheses of Lemma M$^\sharp$ are those of Lemma M. The first sentence of
+K-05's Corollary M (b), proved by the ruling, states $W(m)\le c(1+\log m)$ for every
+$m\ge\max(2,\log n_1)$ in N8's case. Then (a). (c) As K-05's (c), since K-04 Lemma 2 holds for distinct functions. $\square$
 
 ## 4. Does a step fail?
 
@@ -328,9 +329,11 @@ lemma is missing. What the extension costs, exactly:
   $\lceil m/\log m\rceil$, and the bound on $t(m)$ is $c\log(2m+\log m)$ in place of
   $c\log(2m)$;
 - for robust$^\sharp$ methods nothing changes;
-- at the pairs of K-04's route the price is not small. Under P2 the slack between
-  $\lfloor k\log m\rfloor$ and $m$ is about $\log L$, and $\lceil\log k\rceil$ is about
-  $\log L-\log\log L$. Computed (part D of the script): over K-05's set of 1049590
+- at the pairs of K-04's route the price is not small. Under P2 the slack
+  $\lfloor k\log m\rfloor-m$ is at most $\lceil\log L\rceil-1$, since $m^k\le2^{L-1}$
+  and $m=L-\lceil\log L\rceil$; and $\lceil\log k\rceil$ is roughly $\log L-\log\log L$,
+  since $k>\frac{L-1}{\log L}-1$ (K-04 Lemma P2, item 4; the word "roughly" is not made
+  exact and nothing rests on it). Computed (part D of the script): over K-05's set of 1049590
   values of $N$, the gate $h$ of fan-in $m_2(N)$ fits ($2^m\le m^k$) for 1033146 values,
   as K-05's log says; the gate $\sigma$ fits ($2^{m+\lceil\log k\rceil}\le m^k$) for
   229813 values. The first $N$ where $\sigma$ does not fit and $h$ does is $N=256$
