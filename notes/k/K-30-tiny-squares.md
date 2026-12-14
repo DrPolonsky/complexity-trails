@@ -1,8 +1,10 @@
 # K-30. Tiny squares
 
-Builder run 341, 14 Dec 2026. Issue K-30 of `e2/BOARD.md` ("Computation. Tiny squares").
-Seed checked: N57 of `e2/STATE.md` (a claim of the analysis session; checked here, not
-used). Nothing here is audited.
+Builder run 341, 14 Dec 2026; revised in builder run 357 after the first audit (run 354,
+`ledger/2026-12-14-K-30-auditor-1.md`, defects D1 to D10; each corrected passage says so).
+Issue K-30 of `e2/BOARD.md` ("Computation. Tiny squares"). Seed checked: N57 of
+`e2/STATE.md` (a claim of the analysis session; checked here, not used). Nothing here is
+audited. Parts (ii) and (iii) are not decided.
 
 ## 0. Definitions
 
@@ -289,7 +291,7 @@ the given `run_batch` runs two instances side by side by default).
      literals). It computes $F^d=F$, has the same depth, the same padding and the same
      leaf counts.
   3. blocks: apply the permutation of $S_3\wr S_3$ that sorts the leaf counts inside each
-     block and the block totals. The new formula computes $F$ (the group fixes $F$).
+     block and the block totals. The permuted formula computes $F$ (the group fixes $F$).
   4. minima and each_var hold for every formula of $F$ (the restrictions above).
   5. lex on the list: for every gate, bottom-up, swap its two children if the value
      vector of the left child on `XS`, in the order of `XS`, is lexicographically greater
@@ -299,9 +301,11 @@ the given `run_batch` runs two instances side by side by default).
      its children; one bottom-up pass leaves every gate ordered. The clauses of lines 132
      to 145 require exactly this: at the first coordinate where the two vectors differ,
      the left is 0 and the right is 1.
-  6. Take the gate types, the leaf literals and the true values of every node on `XS`.
-     This satisfies every clause on `XS`: gate clauses and root constraints because the
-     values are true values of a formula for $F$; the option clauses by steps 2 to 5.
+  6. Take the gate types, the leaf literals and the true values of every node on `XS`;
+     give each auxiliary variable its intended value (the lex variable of a coordinate:
+     "equal on all coordinates so far"; the counters: the true counts). This satisfies
+     every clause on `XS`: gate clauses and root constraints because the values are true
+     values of a formula for $F$; the option clauses by steps 2 to 5.
 
   So "unsat" on any list `XS`, with these options, implies that no formula of depth at
   most $d$ computes $F$. *What rests on this:* nothing in this note. No refinement run
