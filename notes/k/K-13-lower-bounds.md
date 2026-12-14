@@ -477,30 +477,56 @@ Proposition 5.1 for $b\in\{1,\dots,6,8,16\}$, $k\in\{1,\dots,5,8\}$ is in the lo
 
 ## 7. What is in print
 
-Taken only from the audited sheet `notes/k/K-11-prior-art-kernel-K1.md`, section 7, rows
-N24 claim 2 and N25. "SR" is the search record of K-11 §4.1 (Q1 to Q9, R1 to R7, L1, A1 to
-A12, with the reading of the sources of K-11 §0). The rows "no source found" are a search
-record, open at the end.
+Taken only from the audited sheet `notes/k/K-11-prior-art-kernel-K1.md`. "SR" is the sheet's
+search record (K-11 §7, first paragraph): "the search record of §4.1: Q1 to Q9, R1 to R7, L1
+and A1 to A12, all queries of both scout runs and of both audits, with the reading of the
+sources of §0 at the depth given there". The rows "no source found" are a search record,
+open at the end. I made no search of my own.
 
-| Sub-claim | K-11 §7 verdict | Source and place, as in the sheet |
+**K-11 §7, the rows that bear on a statement of this note.** Columns 2 to 5 are quoted
+from the sheet; "my" inside a quotation is the scout's word. A dash: the sheet's cell is
+empty.
+
+| Statement of this note | K-11 §7 row (sub-claim, as in the sheet) | Verdict, in the sheet's words | Source, place, passages set beside it, as in the sheet | Read depth, as in the sheet |
+| --- | --- | --- | --- | --- |
+| Lemma 1.1 | the sheet has no row (searched: K-11 §7, every row; §1, §2) | | | |
+| Lemma 1.2 | N24.2 $a(1)\ge\lceil\log L(T)\rceil$ | found | LLS journal p. 168: "It is clear that $L(f)\le2^{d(f)}$"; DM, general form | text layer |
+| Lemma 1.3 (i) | the sheet has no row (searched: K-11 §7) | | | |
+| Lemma 1.3 (ii) | N24 def.: $a(j+k)\le a(j)+a(k)$ | found | KRW p. 196: "Clearly, $C(R_{f\circ g})\le C(R_f)+C(R_g)$"; DM, general form | page image |
+| Lemma 1.4 | N24 def.: $\delta(T)=\lim a(k)/k=\inf a(k)/k$ exists | not searched (a standard consequence of subadditivity) | — | — |
+| Proposition 2.1 | N25 (a) $L(T^{\diamond k})\ge n\,L(T^{\diamond(k-1)})$ | no source found after a search under: SR | set beside it: Gál, Tal, Trejo Nuñez §4.1 (pdf p. 9), from their Theorem 3.1 ("Let $b,m\in\mathbb N$ and $h\in B_b$ be non-constant"): $L(h\circ\mathrm{Th}_{m,k})\ge L(h)\cdot m\cdot k/\mathrm{polylog}(k,b)$ for non-constant $h$ on $b$ bits; DM; the definition of $\mathrm{Th}_{m,k}$ not read | text layer |
+| Proposition 2.1 (monotone part) | N25 (a) "the same holds for $L_m$" | no source found after a search under: SR | — | — |
+| Corollary 2.2 | N25 (a) $L(T^{\diamond k})\ge n^{k-1}L(T)\ge n^kb$ | no source found after a search under: SR | — | — |
+| Fact 2.3 | N24.2 $L(T)\ge n\log n$ | found | DM: NRW Corollary 3.1, p. 96, all $n$ (via Lemma 3.1 and E1 to E4, not proved there). M: Wegener Theorem 1.2, p. 237, all $n$ | page images |
+| Fact 2.3 (attribution) | N24.2 "The bound on $L$ is Krichevskii's" | found, as cited (with conflicting attributions, §1.7) | NRW pp. 92, 96; Wegener p. 236; Jukna pp. 52, 53; Radhakrishnan p. 2 | page images |
+| Corollary 2.4 | N25 (a) $L(T^{\diamond k})\ge n^{k-1}L(T)\ge n^kb$ | no source found after a search under: SR | — | — |
+| Corollary 2.4 | N25 (a) $a(k)\ge kb+\lceil\log b\rceil$ | no source found after a search under: SR | — | — |
+| Corollary 2.4, $k=1$ | N24.2 $a(1)\ge b+\lceil\log b\rceil$ | no source found after a search under: SR | — | — |
+| Proposition 2.5 | N24.1 $a_m(1)\le b+\lceil\log b\rceil$, with the protocol $P_1$ | no source found after a search under: SR | set beside it: the covering of $K_n$ by $\lceil\log_2n\rceil$ bipartite cliques by binary digits (Churchill, Nagle p. 1, credited to Rényi); Jukna Exercise 1.11 (p. 50, M, leaves, $n=2^m$) | text layer; page image |
+| Proposition 2.5 (the equality) | N24.2 $a(1)=a_m(1)=b+\lceil\log b\rceil$ | no source found after a search under: SR | — | — |
+| Lemma 3.1, Corollary 3.2 | N25 (b) Khrapchenko in the degree form | no source found after a search under: SR | set beside it (§2): $|C|^2/(|A||B|)$ (Wegener Thm 8.1, p. 260, basis $U$; LLS journal Thm 5.1, p. 180, DM, partial $f$); average degrees over the full classes (Jukna p. 6, $\{\wedge,\vee,\neg\}$). The degree form follows in one line (my remark) | page images |
+| Proposition 3.3 | the sheet has no separate row for the sets $A_k$, $B_k$ (searched: K-11 §7, §2) | | | |
+| Theorem 3.4, $n=3$ | N25 (b) $L(T^{\diamond k})\ge(2(n-1))^k$ for $n=3$ | found | LLS journal Thm 7.2, p. 189: $L^\varepsilon(\mathrm{R\text{-}MAJ}_3^h)\ge(1-2\varepsilon)4^h$; $\varepsilon=0$ and $2(3-1)=4$; DM | page image |
+| Theorem 3.4 | N25 (b) $L(T^{\diamond k})\ge(2(n-1))^k$ for general $n$ | no source found after a search under: SR | set beside it: LLS journal Thm 5.1 (p. 180), Lemma 3.5 (p. 174), Thm 4.5 (p. 178); their combination gives the claim (my combination, not printed) | page images |
+| Theorem 3.4 (depth) | N25 (b) $a(k)\ge\lceil k\log(2(n-1))\rceil$, $=kb+k$ for $k\le(n-1)/2$ | no source found after a search under: SR | — | — |
+| Proposition 4.1 | N28.1 the two-sided bound on $a(k)$ | no source found after a search under: SR | — | — |
+| Proposition 4.2 | N28.2 $\varepsilon(n)$ bounded | no source found after a search under: SR | — | — |
+| Section 4, first remark after Proposition 4.2 (the term $\lceil\log b\rceil$ paid once) | N28.3 $\lceil\log\log n\rceil$ paid once under iteration | no source found after a search under: SR | set beside it: FKNN §3, Claim 2 and Thm 1 (p. 6), a direct sum, not a composition | page image; text layer |
+| Proposition 5.1 | N25 open question | no source found after a search under: SR | — | — |
+| Proposition 5.2 | the sheet has no row (searched: K-11 §7, every row; §2) | | | |
+
+The sheet's rows N28.1 and N28.2 are about the two-sided bound and about boundedness; the
+lower ends of section 4 are parts of them. The sheet has no row for a lower end alone.
+
+**K-11 §8 (seed check), the rows on sentences of N24 claim 2 and N25.** Quoted from the
+sheet.
+
+| Seed sentence, as in the sheet | Verdict, in the sheet's words | Where, as in the sheet |
 | --- | --- | --- |
-| N24.2 $L(T)\ge n\log n$ | found | De Morgan: Newman, Ragde, Wigderson 1990, Corollary 3.1, p. 96, all $n$ (proof via their Lemma 3.1 and E1 to E4, not proved there). Monotone: Wegener 1987, Theorem 1.2, p. 237 |
-| N24.2 $a(1)\ge\lceil\log L(T)\rceil$ | found | Laplante, Lee, Szegedy 2006, journal p. 168, "$L(f)\le2^{d(f)}$" |
-| N24.2 $a(1)\ge b+\lceil\log b\rceil$ | no source found after a search under: SR | |
-| N24.2 $a(1)=a_m(1)=b+\lceil\log b\rceil$ | no source found after a search under: SR | |
-| N24.2 "the bound on $L$ is Krichevskii's" | found, as cited, with conflicting attributions (K-11 §1.7) | |
-| N25 (a) $L(T^{\diamond k})\ge nL(T^{\diamond(k-1)})$ | no source found after a search under: SR | |
-| N25 (a) $L(T^{\diamond k})\ge n^{k-1}L(T)\ge n^kb$ | no source found after a search under: SR | |
-| N25 (a) $a(k)\ge kb+\lceil\log b\rceil$ | no source found after a search under: SR | |
-| N25 (a) "the same holds for $L_m$" | no source found after a search under: SR | |
-| N25 (b) the degree form | no source found after a search under: SR | measure form printed: Wegener Theorem 8.1, p. 260; Laplante, Lee, Szegedy journal Theorem 5.1, p. 180 |
-| N25 (b) $L(T^{\diamond k})\ge(2(n-1))^k$, $n=3$ | found | Laplante, Lee, Szegedy journal Theorem 7.2, p. 189 ($4^h$ for the recursive majority of three) |
-| N25 (b) the same for general $n$ | no source found after a search under: SR | |
-| N25 (b) $a(k)\ge\lceil k\log(2(n-1))\rceil$, $=kb+k$ for $k\le(n-1)/2$ | no source found after a search under: SR | |
-| N25 open question | no source found after a search under: SR | |
-
-I made no search of my own. Proposition 5.2 and the statements of section 4 are not rows
-of K-11; they were not searched.
+| N24.2 "$L(T)\ge n\log n$" | confirmed, for $L$ (DM) and for $L_m$ | NRW Cor. 3.1, p. 96; Wegener Thm 1.2, p. 237 |
+| N24.2 "If monotone only, claim 2 and N25 (a) hold for $L_m$ and $a_m$ only" | the condition fails in print: the bound is printed for DM formulas (NRW). The restriction is not needed for want of a source | §1.8 |
+| N25 status: "(a) uses Krichevskii's bound, (b) uses Khrapchenko's bound; both from memory" | corrected: both bounds are in print in sources read here (NRW, Wegener, Jukna for (a); Wegener Thm 8.1, LLS journal Thm 5.1 [arXiv 27] and Jukna p. 6 for (b)); the originals are not read | §1, §2 |
+| N25 (b) "Khrapchenko's bound in degree form: ... then $L(f)\ge d_Ad_B$" | not found in that form; the printed form is $|C|^2/(|A||B|)$ | Wegener p. 260; LLS journal p. 180 |
 
 ## 8. The points of section 4 of `WP-K1.md` that concern N24 claim 2 or N25
 
