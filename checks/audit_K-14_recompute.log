@@ -1,0 +1,33 @@
+A1 1+log2 ln2 < 0.472: OK value 0.47123363
+A2 2+2 log2 ln2 < 0.95: OK value 0.94246725
+A3 log2(m ln2)+1 - log2 m < 0.48: OK
+A4 2 ln2 <= 1.3863: OK value 1.3862944
+A5 2 ln(1+e^-1/2) <= 0.9482: OK value 0.94815397
+A6 2 ln2 + 1 <= 2.39: OK value 2.3862944
+A7 log2 e < 1.443: OK value 1.442695
+A8 (1-e^-1)/(1-e^-1/2) = 1+e^-1/2: OK
+A9 2.3863 <= 2.39 and 2+0.9482 <= 2.95: OK
+B ceiling identity: OK (51192 rationals)
+C1 Lemma 2.1 exhaustive small: OK (57138 systems, |U|<=4, |R|<=4, all greedy tie-breaks)
+C2 Lemma 2.2 item 3 inequality: OK (61608 grid points)
+D1 F(D) <= (6N)^(2^D)/3: OK (N<=20, D<=5, exact integers)
+D2 N-loglog(6N)-1 > 2logN+1, 16<=N<=1e5: OK
+D3 N-loglog(6N)-1 > 2logN+2, 16<=N<=1e5 (needed for the remark after Prop 2.4): OK (least margin 2.281, at N=16)
+D4 (6N)^(2^D*) < 2^(2^N), 16<=N<=3000: OK
+E1 log2 ln|W| < k+1+log2 b: OK (2<=b<=64, k<=40)
+E2 range of Lemma 2.2 bound minus Theorem 27: OK (min -1, max 1; ceilings within 1e-30 of an integer: 0)
+F1 union bound <= 1/2, all 1<=C<=64, 1<=k<=60: OK (largest 0.499958)
+F2 s_k <= 1.3863(k-1)log C + 0.9482k + 2.39: OK
+F3 e_k <= 2C^(k-1) (C>=2): OK
+F4 last term <= (k-1)logC + loglogM + 3 (C>=2, M>=2): OK
+F5 last term <= log k + loglogM + 2 (C=1): OK
+  T_2^3: M=3, C=2, trees at k=1,2,3: [3, 27, 2187], bounds [3, 27, 2187]
+  x0 or (x1 and x2): M=2, C=2, trees at k=1,2,3: [2, 6, 42], bounds [2, 8, 128]
+  maj3 or x3: M=4, C=2, trees at k=1,2,3: [4, 52, 8164], bounds [4, 64, 16384]
+F6 Lemma 6.1 count <= M^(e_k), three kernels, k<=3: OK
+F7 Lemma 6.2 paths <= C^(k-1), three kernels, k<=3: OK
+G1 rainbow probability = t! r^t / n^(t falling) >= t!/t^t: OK (7 cases)
+G2 t^t/t! <= e^t, t<400: OK
+G3 degenerate t=n: the family size formula gives 0 (expected FAIL-free report): OK (ceil(ln C(6,6) t^t/t!) = 0; one colouring is needed)
+H Prop 9.1 counting steps: OK (38448 pairs (m,s))
+ALL: OK

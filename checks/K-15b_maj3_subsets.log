@@ -1,0 +1,82 @@
+# run 295, Sun Dec 13 20:30:14 EST 2026; binaries: cc -O2 checks/K-15b_rect.c, checks/K-15b_table16.c (Apple clang version 21.0.0 (clang-2100.4.1.1))
+### subset mm-0: points [27, 29, 30, 46, 54, 79, 87, 121, 122, 143, 151, 167, 186, 195, 197, 198, 216, 279, 295, 326, 344, 360, 368, 390, 408, 424, 458, 460, 468, 481, 482, 484]
+    function sq_maj3 on n=9 variables; points list:/private/tmp/claude-502/-Users-andrewpolonsky-ai-CT-complexity-trails/f2d6776f-dc17-40a2-b6d8-038eb80b5212/scratchpad/K-15b/sub/pts-mm-0.txt: |P1|=16 |P0|=16; mode De Morgan; full levels up to 3
+    level 3: 7052 maximal rectangles; top reached: no  (3.4 s)
+    top in R_3: no
+    top in R_4: yes (from h), yes (from k)
+    top in R_5: yes; OR at the top, A1 = 0x0000, A2 = 0xffff; AND at the top, B1 = 0x0000, B2 = 0xffff
+    -> top in R_5: yes; OR at the top, A1 = 0x0000, A2 = 0xffff; AND at the top, B1 = 0x0000, B2 = 0xffff
+### subset blk-0: points [85, 101, 118, 149, 162, 164, 203, 209, 210, 211, 217, 226, 233, 243, 246, 275, 278, 289, 293, 298, 301, 306, 310, 348, 370, 374, 393, 395, 402, 413, 427, 438]
+    function sq_maj3 on n=9 variables; points list:/private/tmp/claude-502/-Users-andrewpolonsky-ai-CT-complexity-trails/f2d6776f-dc17-40a2-b6d8-038eb80b5212/scratchpad/K-15b/sub/pts-blk-0.txt: |P1|=16 |P0|=16; mode De Morgan; full levels up to 3
+    level 3: 500 maximal rectangles; top reached: no  (0.1 s)
+    top in R_3: no
+    top in R_4: yes (from h), yes (from k)
+    top in R_5: yes; OR at the top, A1 = 0x0000, A2 = 0xffff; AND at the top, B1 = 0x0000, B2 = 0xffff
+    -> top in R_5: yes; OR at the top, A1 = 0x0000, A2 = 0xffff; AND at the top, B1 = 0x0000, B2 = 0xffff
+### subset all-0: points [84, 103, 115, 118, 134, 160, 201, 212, 219, 224, 242, 254, 255, 256, 257, 258, 277, 284, 317, 332, 358, 385, 393, 399, 409, 434, 437, 458, 490, 496, 497, 499]
+    RESULT exact depth over P = 3
+    -> top in R_5: yes (RESULT exact depth over P = 3)
+### subset mm-1: points [27, 30, 45, 51, 54, 79, 87, 121, 124, 167, 185, 186, 197, 198, 216, 240, 271, 279, 316, 323, 325, 326, 344, 389, 390, 432, 458, 460, 465, 466, 468, 481]
+    function sq_maj3 on n=9 variables; points list:/private/tmp/claude-502/-Users-andrewpolonsky-ai-CT-complexity-trails/f2d6776f-dc17-40a2-b6d8-038eb80b5212/scratchpad/K-15b/sub/pts-mm-1.txt: |P1|=16 |P0|=16; mode De Morgan; full levels up to 3
+    level 3: 19594 maximal rectangles; top reached: no  (11.6 s)
+    top in R_3: no
+    top in R_4: yes (from h), yes (from k)
+    top in R_5: yes; OR at the top, A1 = 0x0000, A2 = 0xffff; AND at the top, B1 = 0x0000, B2 = 0xffff
+    -> top in R_5: yes; OR at the top, A1 = 0x0000, A2 = 0xffff; AND at the top, B1 = 0x0000, B2 = 0xffff
+### subset blk-1: points [84, 91, 99, 106, 150, 172, 177, 178, 202, 212, 229, 230, 244, 245, 269, 270, 273, 297, 298, 301, 307, 340, 346, 348, 373, 396, 398, 411, 412, 426, 436, 437]
+    function sq_maj3 on n=9 variables; points list:/private/tmp/claude-502/-Users-andrewpolonsky-ai-CT-complexity-trails/f2d6776f-dc17-40a2-b6d8-038eb80b5212/scratchpad/K-15b/sub/pts-blk-1.txt: |P1|=16 |P0|=16; mode De Morgan; full levels up to 3
+    level 3: 1124 maximal rectangles; top reached: no  (0.5 s)
+    top in R_3: no
+    top in R_4: yes (from h), yes (from k)
+    top in R_5: yes; OR at the top, A1 = 0x0000, A2 = 0xffff; AND at the top, B1 = 0x0000, B2 = 0xffff
+    -> top in R_5: yes; OR at the top, A1 = 0x0000, A2 = 0xffff; AND at the top, B1 = 0x0000, B2 = 0xffff
+### subset all-1: points [2, 14, 24, 30, 53, 68, 98, 105, 126, 128, 139, 147, 149, 173, 174, 202, 206, 211, 269, 283, 336, 357, 358, 361, 372, 392, 425, 446, 449, 481, 485, 507]
+    function sq_maj3 on n=9 variables; points list:/private/tmp/claude-502/-Users-andrewpolonsky-ai-CT-complexity-trails/f2d6776f-dc17-40a2-b6d8-038eb80b5212/scratchpad/K-15b/sub/pts-all-1.txt: |P1|=16 |P0|=16; mode De Morgan; full levels up to 3
+    level 3: 476 maximal rectangles; top reached: no  (0.2 s)
+    top in R_3: no
+    top in R_4: yes (from h), yes (from k)
+    top in R_5: yes; OR at the top, A1 = 0x0000, A2 = 0xffff; AND at the top, B1 = 0x0000, B2 = 0xffff
+    -> top in R_5: yes; OR at the top, A1 = 0x0000, A2 = 0xffff; AND at the top, B1 = 0x0000, B2 = 0xffff
+### subset mm-2: points [27, 29, 43, 51, 54, 87, 103, 124, 167, 186, 195, 197, 198, 216, 232, 240, 271, 295, 313, 360, 387, 408, 424, 432, 457, 458, 460, 465, 468, 481, 482, 484]
+    function sq_maj3 on n=9 variables; points list:/private/tmp/claude-502/-Users-andrewpolonsky-ai-CT-complexity-trails/f2d6776f-dc17-40a2-b6d8-038eb80b5212/scratchpad/K-15b/sub/pts-mm-2.txt: |P1|=16 |P0|=16; mode De Morgan; full levels up to 3
+    level 3: 7300 maximal rectangles; top reached: no  (5.0 s)
+    top in R_3: no
+    top in R_4: yes (from h), yes (from k)
+    top in R_5: yes; OR at the top, A1 = 0x0000, A2 = 0xffff; AND at the top, B1 = 0x0000, B2 = 0xffff
+    -> top in R_5: yes; OR at the top, A1 = 0x0000, A2 = 0xffff; AND at the top, B1 = 0x0000, B2 = 0xffff
+### subset blk-2: points [83, 116, 139, 140, 146, 148, 149, 155, 158, 178, 201, 219, 237, 243, 244, 267, 285, 297, 301, 307, 308, 310, 329, 338, 355, 358, 366, 396, 404, 405, 414, 429]
+    function sq_maj3 on n=9 variables; points list:/private/tmp/claude-502/-Users-andrewpolonsky-ai-CT-complexity-trails/f2d6776f-dc17-40a2-b6d8-038eb80b5212/scratchpad/K-15b/sub/pts-blk-2.txt: |P1|=16 |P0|=16; mode De Morgan; full levels up to 3
+    level 3: 879 maximal rectangles; top reached: no  (0.3 s)
+    top in R_3: no
+    top in R_4: yes (from h), yes (from k)
+    top in R_5: yes; OR at the top, A1 = 0x0000, A2 = 0xffff; AND at the top, B1 = 0x0000, B2 = 0xffff
+    -> top in R_5: yes; OR at the top, A1 = 0x0000, A2 = 0xffff; AND at the top, B1 = 0x0000, B2 = 0xffff
+### subset all-2: points [0, 4, 25, 82, 92, 93, 119, 149, 161, 162, 204, 224, 237, 252, 257, 271, 309, 323, 337, 342, 350, 389, 401, 408, 422, 432, 438, 454, 460, 468, 473, 491]
+    function sq_maj3 on n=9 variables; points list:/private/tmp/claude-502/-Users-andrewpolonsky-ai-CT-complexity-trails/f2d6776f-dc17-40a2-b6d8-038eb80b5212/scratchpad/K-15b/sub/pts-all-2.txt: |P1|=16 |P0|=16; mode De Morgan; full levels up to 3
+    level 3: 4198 maximal rectangles; top reached: no  (1.8 s)
+    top in R_3: no
+    top in R_4: yes (from h), yes (from k)
+    top in R_5: yes; OR at the top, A1 = 0x0000, A2 = 0xffff; AND at the top, B1 = 0x0000, B2 = 0xffff
+    -> top in R_5: yes; OR at the top, A1 = 0x0000, A2 = 0xffff; AND at the top, B1 = 0x0000, B2 = 0xffff
+### subset mm-3: points [27, 29, 30, 43, 45, 51, 54, 79, 87, 103, 121, 143, 167, 185, 186, 195, 197, 198, 216, 313, 314, 323, 368, 390, 408, 424, 457, 458, 465, 481, 482, 484]
+    function sq_maj3 on n=9 variables; points list:/private/tmp/claude-502/-Users-andrewpolonsky-ai-CT-complexity-trails/f2d6776f-dc17-40a2-b6d8-038eb80b5212/scratchpad/K-15b/sub/pts-mm-3.txt: |P1|=16 |P0|=16; mode De Morgan; full levels up to 3
+    level 3: 13111 maximal rectangles; top reached: no  (7.6 s)
+    top in R_3: no
+    top in R_4: yes (from h), yes (from k)
+    top in R_5: yes; OR at the top, A1 = 0x0000, A2 = 0xffff; AND at the top, B1 = 0x0000, B2 = 0xffff
+    -> top in R_5: yes; OR at the top, A1 = 0x0000, A2 = 0xffff; AND at the top, B1 = 0x0000, B2 = 0xffff
+### subset blk-3: points [81, 85, 94, 137, 142, 148, 154, 164, 173, 182, 201, 204, 229, 236, 244, 266, 267, 275, 291, 294, 298, 307, 345, 346, 348, 354, 355, 358, 398, 410, 426, 428]
+    function sq_maj3 on n=9 variables; points list:/private/tmp/claude-502/-Users-andrewpolonsky-ai-CT-complexity-trails/f2d6776f-dc17-40a2-b6d8-038eb80b5212/scratchpad/K-15b/sub/pts-blk-3.txt: |P1|=16 |P0|=16; mode De Morgan; full levels up to 3
+    level 3: 3135 maximal rectangles; top reached: no  (0.6 s)
+    top in R_3: no
+    top in R_4: yes (from h), yes (from k)
+    top in R_5: yes; OR at the top, A1 = 0x0000, A2 = 0xffff; AND at the top, B1 = 0x0000, B2 = 0xffff
+    -> top in R_5: yes; OR at the top, A1 = 0x0000, A2 = 0xffff; AND at the top, B1 = 0x0000, B2 = 0xffff
+### subset all-3: points [4, 62, 83, 103, 118, 125, 130, 160, 226, 234, 237, 256, 257, 279, 300, 316, 347, 367, 373, 384, 389, 401, 404, 414, 415, 438, 443, 455, 456, 458, 486, 487]
+    function sq_maj3 on n=9 variables; points list:/private/tmp/claude-502/-Users-andrewpolonsky-ai-CT-complexity-trails/f2d6776f-dc17-40a2-b6d8-038eb80b5212/scratchpad/K-15b/sub/pts-all-3.txt: |P1|=16 |P0|=16; mode De Morgan; full levels up to 3
+    level 3: 269 maximal rectangles; top reached: no  (0.3 s)
+    top in R_3: no
+    top in R_4: yes (from h), yes (from k)
+    top in R_5: yes; OR at the top, A1 = 0x0000, A2 = 0xffff; AND at the top, B1 = 0x0000, B2 = 0xffff
+    -> top in R_5: yes; OR at the top, A1 = 0x0000, A2 = 0xffff; AND at the top, B1 = 0x0000, B2 = 0xffff
+subsets with no formula of depth <= 5 agreeing on them: none

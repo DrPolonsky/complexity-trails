@@ -1,0 +1,11 @@
+Sun Dec 13 23:13:10 EST 2026
+command: python3 /Users/andrewpolonsky/ai/CT/complexity-trails/tools/mem_watch.py run --gb 2 --minutes 5 -- python3 checks/audit_K-06_second_derivations.py
+1. m > floor(log2 m^2) iff m >= 5, 2 <= m < 10^6: failures 0 []
+2. (i) t=b+6 within the bound for all k<=2000, b<=10^4: failures 0
+   (ii) t=b+7 exceeds the bound at k=ceil(log b)+2, b<=10^4: failures 0
+3. values of N checked: 33495
+   n(m,k) <= N: failures 0
+   Claim D1 (a): failures 0 ; least margin 0.2049
+   Lemma O3 (b): failures 0 ; least margin 2.1990
+   N=256: L,m,k = (8, 5, 3) ; k*ceil(log m) = 9
+mem_watch: peak 0.02 GB of a cap of 2.0 GB (read about once a second); 2 s; exit 0
