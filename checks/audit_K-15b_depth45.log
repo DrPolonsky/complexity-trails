@@ -1,0 +1,53 @@
+# audit K-15b (run 336), Mon Dec 14 07:46:07 EST 2026; build: cc -O2 -Wall -o audit_depth45 checks/audit_K-15b_depth45.c (Apple clang version 21.0.0 (clang-2100.4.1.1)); each run through tools/mem_watch.py
+## part1
+depth <= 1: 58 functions (added 50)
+depth <= 2: 742 functions (added 684)
+depth <= 3: 17806 functions (added 17064)
+depth <= 4: 65440 functions (added 47634)
+depth <= 5: 65536 functions (added 96)
+depth <= 6: 65536 functions (added 0)
+D(and2) = 1
+D(or2) = 1
+D(and3) = 2
+D(or3) = 2
+D(and4) = 2
+D(or4) = 2
+D(xor2) = 2
+D(xor3) = 4
+D(xor4) = 4
+D(ite(x0;x1,x2)) = 2
+D(maj3) = 3
+D(T2^4) = 3
+D(and2.and2) = 2
+D(or2.or2) = 2
+D(xor2.xor2) = 4
+largest depth of a non-constant function of 4 variables: 5
+balanced functions of 4 variables of depth 5: 64; first: 0x16e9
+mem_watch: peak 0.00 GB of a cap of 8.0 GB (read about once a second); 4 s; exit 0
+## control: parity of x0..x3 read on 5 variables (D = 4)
+f = 0x69966996
+[f, OR at the top] |S_0| = 10, |S_1| = 92, |S_2| = 2592 (functions of 5 variables)
+[f, OR at the top] |S_3| = 695496 (functions of depth <= 3, counted as pairs (A,B))
+[f, OR at the top] top at depth <= 3: no; at depth <= 4: yes; #A with u4 = 65536; depth 5 with OR at the top: yes (A = 0x0000)
+[~f, i.e. AND at the top for f] |S_0| = 10, |S_1| = 92, |S_2| = 2592 (functions of 5 variables)
+[~f, i.e. AND at the top for f] |S_3| = 695496 (functions of depth <= 3, counted as pairs (A,B))
+[~f, i.e. AND at the top for f] top at depth <= 3: no; at depth <= 4: yes; #A with u4 = 65536; depth 5 with OR at the top: yes (A = 0x0000)
+mem_watch: peak 0.50 GB of a cap of 8.0 GB (read about once a second); 1 s; exit 0
+## control: the balanced 4-variable function 0x16e9 of depth 5 (part1), read on 5 variables
+f = 0x16e916e9
+[f, OR at the top] |S_0| = 10, |S_1| = 92, |S_2| = 2592 (functions of 5 variables)
+[f, OR at the top] |S_3| = 695496 (functions of depth <= 3, counted as pairs (A,B))
+[f, OR at the top] top at depth <= 3: no; at depth <= 4: no; #A with u4 = 56788; depth 5 with OR at the top: yes (A = 0x0101)
+[~f, i.e. AND at the top for f] |S_0| = 10, |S_1| = 92, |S_2| = 2592 (functions of 5 variables)
+[~f, i.e. AND at the top for f] |S_3| = 695496 (functions of depth <= 3, counted as pairs (A,B))
+[~f, i.e. AND at the top for f] top at depth <= 3: no; at depth <= 4: no; #A with u4 = 56788; depth 5 with OR at the top: yes (A = 0x0101)
+mem_watch: peak 0.50 GB of a cap of 8.0 GB (read about once a second); 2 s; exit 0
+## parity of 5 bits
+f = 0x96696996
+[f, OR at the top] |S_0| = 10, |S_1| = 92, |S_2| = 2592 (functions of 5 variables)
+[f, OR at the top] |S_3| = 695496 (functions of depth <= 3, counted as pairs (A,B))
+[f, OR at the top] top at depth <= 3: no; at depth <= 4: no; #A with u4 = 4757; depth 5 with OR at the top: no
+[~f, i.e. AND at the top for f] |S_0| = 10, |S_1| = 92, |S_2| = 2592 (functions of 5 variables)
+[~f, i.e. AND at the top for f] |S_3| = 695496 (functions of depth <= 3, counted as pairs (A,B))
+[~f, i.e. AND at the top for f] top at depth <= 3: no; at depth <= 4: no; #A with u4 = 4757; depth 5 with OR at the top: no
+mem_watch: peak 0.50 GB of a cap of 8.0 GB (read about once a second); 4 s; exit 0

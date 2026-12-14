@@ -1,0 +1,62 @@
+k, d, c_printed, holds(c printed), holds(floor c), holds(ceil c), holds(c printed, s=3)
+2 1 0.5 True None True True
+2 16 2.5 False False True True
+2 256 4.5 False False False True
+2 4096 6.5 False False False True
+2 65536 8.5 False False False True
+2 1048576 10.5 False False False True
+2 16777216 12.5 False False False True
+2 268435456 14.5 False False False True
+2 4294967296 16.5 False False False True
+2 68719476736 18.5 False False False True
+2 1099511627776 20.5 False False False True
+4 1 0.333 False None True True
+4 16 1.667 True False True True
+4 256 3.0 False False False True
+4 4096 4.333 False False True True
+4 65536 5.667 False False False True
+4 1048576 7.0 False False False True
+4 16777216 8.333 False False False True
+4 268435456 9.667 False False False True
+4 4294967296 11.0 False False False True
+4 68719476736 12.333 False False False True
+4 1099511627776 13.667 False False False True
+16 2 0.4 False None True True
+16 16 1.0 True True True True
+16 256 1.8 True False True True
+16 4096 2.6 False False True True
+16 65536 3.4 False False True True
+16 1048576 4.2 False False True True
+16 16777216 5.0 False False False True
+16 268435456 5.8 False False False True
+16 4294967296 6.6 False False False True
+16 68719476736 7.4 False False False True
+16 1099511627776 8.2 False False False True
+256 8 0.444 False None True True
+256 16 0.556 False None True True
+256 256 1.0 True True True True
+256 4096 1.444 True False True True
+256 65536 1.889 True False True True
+256 1048576 2.333 False False True True
+256 16777216 2.778 False False True True
+256 268435456 3.222 False False True True
+256 4294967296 3.667 False False True True
+256 68719476736 4.111 False False True True
+256 1099511627776 4.556 False False True True
+65536 128 0.471 False None True True
+65536 256 0.529 False None True True
+65536 4096 0.765 False None True True
+65536 65536 1.0 True True True True
+65536 1048576 1.235 True False True True
+65536 16777216 1.471 True False True True
+65536 268435456 1.706 True False True True
+65536 4294967296 1.941 True False True True
+65536 68719476736 2.176 False False True True
+65536 1099511627776 2.412 False False True True
+
+k = 2 : smallest d = 2^e (e <= 40) with the printed choice failing: 16 ; 2k^2 = 8
+k = 4 : smallest d = 2^e (e <= 40) with the printed choice failing: 1 ; 2k^2 = 32
+k = 16 : smallest d = 2^e (e <= 40) with the printed choice failing: 2 ; 2k^2 = 512
+k = 256 : smallest d = 2^e (e <= 40) with the printed choice failing: 8 ; 2k^2 = 131072
+k = 65536 : smallest d = 2^e (e <= 40) with the printed choice failing: 128 ; 2k^2 = 8589934592
+mem_watch: peak 0.00 GB of a cap of 8.0 GB (read about once a second); 1 s; exit 0

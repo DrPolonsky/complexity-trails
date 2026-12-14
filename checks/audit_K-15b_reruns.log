@@ -1,0 +1,439 @@
+# audit K-15b (run 336), 14 Dec 2026: reruns of the note's programs, built from the files as committed (HEAD of team/k in .wt/k) with cc -O2 (Apple clang version 21.0.0 (clang-2100.4.1.1)) into the scratch folder; every case run alone through tools/mem_watch.py (cap 8 GB; 10 GB for the two majority runs on 54 points). Times differ from the filed logs; every other line was compared by diff.
+
+## 1. K-15b_closure4.c (compare: checks/K-15b_closure4.log; identical except build line and /usr/bin/time lines)
+layer 0: 8 functions
+layer 1: 58 functions of depth <= 1 (added 50)
+layer 2: 742 functions of depth <= 2 (added 684)
+layer 3: 17806 functions of depth <= 3 (added 17064)
+layer 4: 65440 functions of depth <= 4 (added 47634)
+layer 5: 65536 functions of depth <= 5 (added 96)
+layer 6: 65536 functions of depth <= 6 (added 0)
+D(and2) = 1   (truth table 0x8888)
+D(and3) = 2   (truth table 0x8080)
+D(and4) = 2   (truth table 0x8000)
+D(or2) = 1   (truth table 0xeeee)
+D(or3) = 2   (truth table 0xfefe)
+D(or4) = 2   (truth table 0xfffe)
+D(xor2) = 2   (truth table 0x6666)
+D(xor3) = 4   (truth table 0x9696)
+D(xor4) = 4   (truth table 0x6996)
+D(ite) = 2   (truth table 0xd8d8)
+D(maj3) = 3   (truth table 0xe8e8)
+D(t24) = 3   (truth table 0xfee8)
+D(sq_and2) = 2   (truth table 0x8000)
+D(sq_or2) = 2   (truth table 0xfffe)
+D(sq_xor2) = 4   (truth table 0x6996)
+largest depth of a non-constant function of 4 variables: 5
+mem_watch: peak 0.00 GB of a cap of 8.0 GB (read about once a second); 3 s; exit 0
+
+## 2. the cases of K-15b_run_small.sh, one at a time (compare: checks/K-15b_small.log; identical up to times)
+### and2: rect and2 all dm 4 
+function and2 on n=2 variables; points all: |P1|=1 |P0|=3; mode De Morgan; full levels up to 4
+level 0: 2 maximal rectangles; top reached: no  (0.0 s)
+level 1: 1 maximal rectangles; top reached: yes  (0.0 s)
+RESULT exact depth over P = 1
+FORMULA ( x1 & x0 )
+### and3: rect and3 all dm 4 
+function and3 on n=3 variables; points all: |P1|=1 |P0|=7; mode De Morgan; full levels up to 4
+level 0: 6 maximal rectangles; top reached: no  (0.0 s)
+level 1: 4 maximal rectangles; top reached: no  (0.0 s)
+level 2: 1 maximal rectangles; top reached: yes  (0.0 s)
+RESULT exact depth over P = 2
+FORMULA ( ( x2 & x1 ) & ( x2 & x0 ) )
+### and4: rect and4 all dm 4 
+function and4 on n=4 variables; points all: |P1|=1 |P0|=15; mode De Morgan; full levels up to 4
+level 0: 8 maximal rectangles; top reached: no  (0.0 s)
+level 1: 7 maximal rectangles; top reached: no  (0.0 s)
+level 2: 1 maximal rectangles; top reached: yes  (0.0 s)
+RESULT exact depth over P = 2
+FORMULA ( ( x2 & x1 ) & ( x0 & x3 ) )
+### or2: rect or2 all dm 4 
+function or2 on n=2 variables; points all: |P1|=3 |P0|=1; mode De Morgan; full levels up to 4
+level 0: 2 maximal rectangles; top reached: no  (0.0 s)
+level 1: 1 maximal rectangles; top reached: yes  (0.0 s)
+RESULT exact depth over P = 1
+FORMULA ( x0 | x1 )
+### or3: rect or3 all dm 4 
+function or3 on n=3 variables; points all: |P1|=7 |P0|=1; mode De Morgan; full levels up to 4
+level 0: 6 maximal rectangles; top reached: no  (0.0 s)
+level 1: 4 maximal rectangles; top reached: no  (0.0 s)
+level 2: 1 maximal rectangles; top reached: yes  (0.0 s)
+RESULT exact depth over P = 2
+FORMULA ( ( x0 | x1 ) | ( x0 | x2 ) )
+### or4: rect or4 all dm 4 
+function or4 on n=4 variables; points all: |P1|=15 |P0|=1; mode De Morgan; full levels up to 4
+level 0: 8 maximal rectangles; top reached: no  (0.0 s)
+level 1: 7 maximal rectangles; top reached: no  (0.0 s)
+level 2: 1 maximal rectangles; top reached: yes  (0.0 s)
+RESULT exact depth over P = 2
+FORMULA ( ( x1 | x2 ) | ( x0 | x3 ) )
+### xor2: rect xor2 all dm 4 
+function xor2 on n=2 variables; points all: |P1|=2 |P0|=2; mode De Morgan; full levels up to 4
+level 0: 4 maximal rectangles; top reached: no  (0.0 s)
+level 1: 4 maximal rectangles; top reached: no  (0.0 s)
+level 2: 1 maximal rectangles; top reached: yes  (0.0 s)
+RESULT exact depth over P = 2
+FORMULA ( ( x0 & ~x1 ) | ( x1 & ~x0 ) )
+### xor3: rect xor3 all dm 4 
+function xor3 on n=3 variables; points all: |P1|=4 |P0|=4; mode De Morgan; full levels up to 4
+level 0: 6 maximal rectangles; top reached: no  (0.0 s)
+level 1: 32 maximal rectangles; top reached: no  (0.0 s)
+level 2: 38 maximal rectangles; top reached: no  (0.0 s)
+level 3: 28 maximal rectangles; top reached: no  (0.0 s)
+level 4: 1 maximal rectangles; top reached: yes  (0.0 s)
+RESULT exact depth over P = 4
+FORMULA ( ( ( ( ~x1 & x0 ) | ( ~x1 & x2 ) ) & ( ~x2 | ( ~x1 & ~x0 ) ) ) | ( ( x1 & ( ~x2 | x0 ) ) & ( ~x0 | ( x1 & x2 ) ) ) )
+### xor4: rect xor4 all dm 4 
+function xor4 on n=4 variables; points all: |P1|=8 |P0|=8; mode De Morgan; full levels up to 4
+level 0: 8 maximal rectangles; top reached: no  (0.0 s)
+level 1: 58 maximal rectangles; top reached: no  (0.0 s)
+level 2: 468 maximal rectangles; top reached: no  (0.0 s)
+level 3: 1420 maximal rectangles; top reached: no  (0.0 s)
+level 4: 1 maximal rectangles; top reached: yes  (0.2 s)
+RESULT exact depth over P = 4
+FORMULA ( ( ( ( ~x3 | x0 ) & ( x1 | x2 ) ) & ( ( ~x2 | ~x1 ) & ( ~x0 | x3 ) ) ) | ( ( ( ~x3 | ~x0 ) & ( ~x2 | x1 ) ) & ( ( ~x1 | x2 ) & ( x0 | x3 ) ) ) )
+### ite: rect ite all dm 4 
+function ite on n=3 variables; points all: |P1|=4 |P0|=4; mode De Morgan; full levels up to 4
+level 0: 4 maximal rectangles; top reached: no  (0.0 s)
+level 1: 8 maximal rectangles; top reached: no  (0.0 s)
+level 2: 1 maximal rectangles; top reached: yes  (0.0 s)
+RESULT exact depth over P = 2
+FORMULA ( ( x2 & ~x0 ) | ( x1 & x0 ) )
+### maj3: rect maj3 all dm 4 
+function maj3 on n=3 variables; points all: |P1|=4 |P0|=4; mode De Morgan; full levels up to 4
+level 0: 3 maximal rectangles; top reached: no  (0.0 s)
+level 1: 9 maximal rectangles; top reached: no  (0.0 s)
+level 2: 6 maximal rectangles; top reached: no  (0.0 s)
+level 3: 1 maximal rectangles; top reached: yes  (0.0 s)
+RESULT exact depth over P = 3
+FORMULA ( ( ( x1 | x2 ) & ( x0 | x1 ) ) & ( ( x0 | x2 ) & ( x0 | x1 ) ) )
+### t24: rect t24 all dm 4 
+function t24 on n=4 variables; points all: |P1|=11 |P0|=5; mode De Morgan; full levels up to 4
+level 0: 8 maximal rectangles; top reached: no  (0.0 s)
+level 1: 17 maximal rectangles; top reached: no  (0.0 s)
+level 2: 21 maximal rectangles; top reached: no  (0.0 s)
+level 3: 1 maximal rectangles; top reached: yes  (0.0 s)
+RESULT exact depth over P = 3
+FORMULA ( ( ( x0 | x1 ) & ( x2 | x3 ) ) | ( ( x0 | x2 ) & ( x1 | x3 ) ) )
+### sq_and2: rect sq_and2 all dm 4 
+function sq_and2 on n=4 variables; points all: |P1|=1 |P0|=15; mode De Morgan; full levels up to 4
+level 0: 8 maximal rectangles; top reached: no  (0.0 s)
+level 1: 7 maximal rectangles; top reached: no  (0.0 s)
+level 2: 1 maximal rectangles; top reached: yes  (0.0 s)
+RESULT exact depth over P = 2
+FORMULA ( ( x2 & x1 ) & ( x0 & x3 ) )
+### sq_or2: rect sq_or2 all dm 4 
+function sq_or2 on n=4 variables; points all: |P1|=15 |P0|=1; mode De Morgan; full levels up to 4
+level 0: 8 maximal rectangles; top reached: no  (0.0 s)
+level 1: 7 maximal rectangles; top reached: no  (0.0 s)
+level 2: 1 maximal rectangles; top reached: yes  (0.0 s)
+RESULT exact depth over P = 2
+FORMULA ( ( x1 | x2 ) | ( x0 | x3 ) )
+### sq_xor2: rect sq_xor2 all dm 4 
+function sq_xor2 on n=4 variables; points all: |P1|=8 |P0|=8; mode De Morgan; full levels up to 4
+level 0: 8 maximal rectangles; top reached: no  (0.0 s)
+level 1: 58 maximal rectangles; top reached: no  (0.0 s)
+level 2: 468 maximal rectangles; top reached: no  (0.0 s)
+level 3: 1420 maximal rectangles; top reached: no  (0.0 s)
+level 4: 1 maximal rectangles; top reached: yes  (0.2 s)
+RESULT exact depth over P = 4
+FORMULA ( ( ( ( ~x3 | x0 ) & ( x1 | x2 ) ) & ( ( ~x2 | ~x1 ) & ( ~x0 | x3 ) ) ) | ( ( ( ~x3 | ~x0 ) & ( ~x2 | x1 ) ) & ( ( ~x1 | x2 ) & ( x0 | x3 ) ) ) )
+### sq_and3: rect sq_and3 all dm 2 
+function sq_and3 on n=9 variables; points all: |P1|=1 |P0|=511; mode De Morgan; full levels up to 2
+level 0: 18 maximal rectangles; top reached: no  (0.0 s)
+level 1: 37 maximal rectangles; top reached: no  (0.0 s)
+level 2: 127 maximal rectangles; top reached: no  (0.0 s)
+level 3: top not reached (all pairs of level 2 tried)  (0.0 s)
+level 3, B full: 1 maximal rectangles  (0.0 s)
+level 3, A full: 9 maximal rectangles  (0.0 s)
+RESULT exact depth over P = 4
+FORMULA ( ( ( ( x1 & x3 ) & ( x5 & x6 ) ) & ( ( x2 & x4 ) & ( x0 & x7 ) ) ) & ( ( ( x0 & x3 ) & ( x2 & x6 ) ) & ( ( x1 & x4 ) & ( x5 & x8 ) ) ) )
+### sq_or3: rect sq_or3 all dm 2 
+function sq_or3 on n=9 variables; points all: |P1|=511 |P0|=1; mode De Morgan; full levels up to 2
+level 0: 18 maximal rectangles; top reached: no  (0.0 s)
+level 1: 37 maximal rectangles; top reached: no  (0.0 s)
+level 2: 127 maximal rectangles; top reached: no  (0.0 s)
+level 3: top not reached (all pairs of level 2 tried)  (0.0 s)
+level 3, B full: 9 maximal rectangles  (0.0 s)
+RESULT exact depth over P = 4
+FORMULA ( ( ( ( x8 | x7 ) | ( x4 | x0 ) ) | ( ( x6 | x5 ) | ( x1 | x2 ) ) ) | ( ( ( x4 | x0 ) | ( x8 | x1 ) ) | ( ( x7 | x5 ) | ( x6 | x3 ) ) ) )
+### sq_ite: rect sq_ite all dm 2 
+function sq_ite on n=9 variables; points all: |P1|=256 |P0|=256; mode De Morgan; full levels up to 2
+level 0: 18 maximal rectangles; top reached: no  (0.0 s)
+level 1: 308 maximal rectangles; top reached: no  (0.0 s)
+level 2: 43694 maximal rectangles; top reached: no  (0.8 s)
+level 3: top not reached (all pairs of level 2 tried)  (6.6 s)
+level 3, B full: 414 maximal rectangles  (15.0 s)
+RESULT exact depth over P = 4
+FORMULA ( ( ( ( x8 | x6 ) & ( ~x1 | ~x0 ) ) & ( ( x7 | ~x6 ) & ( ~x2 | x0 ) ) ) | ( ( ( x4 | ~x3 ) & ( ~x0 | x1 ) ) & ( ( x5 | x3 ) & ( x0 | x2 ) ) ) )
+### sq_maj3_depth4: rect sq_maj3 all dm 2 
+function sq_maj3 on n=9 variables; points all: |P1|=256 |P0|=256; mode De Morgan; full levels up to 2
+level 0: 18 maximal rectangles; top reached: no  (0.0 s)
+level 1: 308 maximal rectangles; top reached: no  (0.0 s)
+level 2: 45750 maximal rectangles; top reached: no  (0.9 s)
+level 3: top not reached (all pairs of level 2 tried)  (7.0 s)
+level 3, B full: 2259 maximal rectangles  (15.8 s)
+level 3, A full: 2259 maximal rectangles  (24.2 s)
+RESULT depth over P > 4  (24.2 s)
+### sq_maj3_mono_depth4: rect sq_maj3 minmax mono 2 
+function sq_maj3 on n=9 variables; points minmax: |P1|=27 |P0|=27; mode monotone; full levels up to 2
+level 0: 9 maximal rectangles; top reached: no  (0.0 s)
+level 1: 81 maximal rectangles; top reached: no  (0.0 s)
+level 2: 1476 maximal rectangles; top reached: no  (0.0 s)
+level 3: top not reached (all pairs of level 2 tried)  (0.0 s)
+level 3, B full: 126 maximal rectangles  (0.0 s)
+level 3, A full: 126 maximal rectangles  (0.0 s)
+RESULT depth over P > 4  (0.0 s)
+# peaks (mem_watch):
+# and2 0.00 GB
+# and3 0.00 GB
+# and4 0.00 GB
+# or2 0.00 GB
+# or3 0.00 GB
+# or4 0.00 GB
+# xor2 0.00 GB
+# xor3 0.00 GB
+# xor4 0.02 GB
+# ite 0.00 GB
+# maj3 0.00 GB
+# t24 0.00 GB
+# sq_and2 0.00 GB
+# sq_or2 0.00 GB
+# sq_xor2 0.02 GB
+# sq_and3 0.00 GB
+# sq_or3 0.00 GB
+# sq_ite 3.95 GB
+# sq_maj3_depth4 4.66 GB
+# sq_maj3_mono_depth4 0.00 GB
+
+## 3. part 1 of K-15b_run_medium.sh, one job at a time (compare: checks/K-15b_xor5_table.log; identical up to times, paths and time lines)
+## rect xor5 all dm 3 dump:/private/tmp/claude-502/-Users-andrewpolonsky-ai-CT-complexity-trails/f867a5a7-d529-4b3b-95d6-08175257ca7f/scratchpad/audit-K-15b/xor5_L3.bin
+function xor5 on n=5 variables; points all: |P1|=16 |P0|=16; mode De Morgan; full levels up to 3
+level 0: 10 maximal rectangles; top reached: no  (0.0 s)
+level 1: 92 maximal rectangles; top reached: no  (0.0 s)
+level 2: 2592 maximal rectangles; top reached: no  (0.0 s)
+level 3: 261960 maximal rectangles; top reached: no  (16.2 s)
+dumped level 3: 261960 rectangles to /private/tmp/claude-502/-Users-andrewpolonsky-ai-CT-complexity-trails/f867a5a7-d529-4b3b-95d6-08175257ca7f/scratchpad/audit-K-15b/xor5_L3.bin
+mem_watch: peak 0.30 GB of a cap of 8.0 GB (read about once a second); 16 s; exit 0
+## table16 /private/tmp/claude-502/-Users-andrewpolonsky-ai-CT-complexity-trails/f867a5a7-d529-4b3b-95d6-08175257ca7f/scratchpad/audit-K-15b/xor5_L3.bin 3
+read 261960 maximal rectangles of level 3
+|R_3| = 416067877 rectangles (A,B) in the downward closure
+top in R_3: no
+level 4: |{A : (A,P0) in R}| = 4757, |{B : (P1,B) in R}| = 4757
+top in R_4: no (from h), no (from k)
+top in R_5: no
+mem_watch: peak 0.50 GB of a cap of 8.0 GB (read about once a second); 15 s; exit 0
+## rect xor4p5 all dm 2 dump:/private/tmp/claude-502/-Users-andrewpolonsky-ai-CT-complexity-trails/f867a5a7-d529-4b3b-95d6-08175257ca7f/scratchpad/audit-K-15b/c2.bin
+function xor4p5 on n=5 variables; points all: |P1|=16 |P0|=16; mode De Morgan; full levels up to 2
+level 0: 10 maximal rectangles; top reached: no  (0.0 s)
+level 1: 92 maximal rectangles; top reached: no  (0.0 s)
+level 2: 1806 maximal rectangles; top reached: no  (0.0 s)
+dumped level 2: 1806 rectangles to /private/tmp/claude-502/-Users-andrewpolonsky-ai-CT-complexity-trails/f867a5a7-d529-4b3b-95d6-08175257ca7f/scratchpad/audit-K-15b/c2.bin
+mem_watch: peak 0.00 GB of a cap of 8.0 GB (read about once a second); 1 s; exit 0
+## table16 /private/tmp/claude-502/-Users-andrewpolonsky-ai-CT-complexity-trails/f867a5a7-d529-4b3b-95d6-08175257ca7f/scratchpad/audit-K-15b/c2.bin 2
+read 1806 maximal rectangles of level 2
+|R_2| = 40044693 rectangles (A,B) in the downward closure
+top in R_2: no
+level 3: |{A : (A,P0) in R}| = 1411, |{B : (P1,B) in R}| = 1411
+top in R_3: no (from h), no (from k)
+top in R_4: yes; OR at the top, A1 = 0x3c3c, A2 = 0xc3c3; AND at the top, B1 = 0x3c3c, B2 = 0xc3c3
+mem_watch: peak 0.50 GB of a cap of 8.0 GB (read about once a second); 14 s; exit 0
+## rect xor4p5 all dm 3 dump:/private/tmp/claude-502/-Users-andrewpolonsky-ai-CT-complexity-trails/f867a5a7-d529-4b3b-95d6-08175257ca7f/scratchpad/audit-K-15b/c3.bin
+function xor4p5 on n=5 variables; points all: |P1|=16 |P0|=16; mode De Morgan; full levels up to 3
+level 0: 10 maximal rectangles; top reached: no  (0.0 s)
+level 1: 92 maximal rectangles; top reached: no  (0.0 s)
+level 2: 1806 maximal rectangles; top reached: no  (0.0 s)
+level 3: 81148 maximal rectangles; top reached: no  (2.3 s)
+dumped level 3: 81148 rectangles to /private/tmp/claude-502/-Users-andrewpolonsky-ai-CT-complexity-trails/f867a5a7-d529-4b3b-95d6-08175257ca7f/scratchpad/audit-K-15b/c3.bin
+mem_watch: peak 0.16 GB of a cap of 8.0 GB (read about once a second); 3 s; exit 0
+## table16 /private/tmp/claude-502/-Users-andrewpolonsky-ai-CT-complexity-trails/f867a5a7-d529-4b3b-95d6-08175257ca7f/scratchpad/audit-K-15b/c3.bin 3
+read 81148 maximal rectangles of level 3
+|R_3| = 654532361 rectangles (A,B) in the downward closure
+top in R_3: no
+level 4: |{A : (A,P0) in R}| = 65536, |{B : (P1,B) in R}| = 65536
+top in R_4: yes (from h), yes (from k)
+top in R_5: yes; OR at the top, A1 = 0x0000, A2 = 0xffff; AND at the top, B1 = 0x0000, B2 = 0xffff
+mem_watch: peak 0.25 GB of a cap of 8.0 GB (read about once a second); 1 s; exit 0
+
+## 4. part 3 of K-15b_run_medium.sh: sq_maj3 minmax mono 3, cap 10 GB (compare: checks/K-15b_maj3_mono.log; identical up to times)
+function sq_maj3 on n=9 variables; points minmax: |P1|=27 |P0|=27; mode monotone; full levels up to 3
+level 0: 9 maximal rectangles; top reached: no  (0.0 s)
+level 1: 81 maximal rectangles; top reached: no  (0.0 s)
+level 2: 1476 maximal rectangles; top reached: no  (0.0 s)
+level 3: 158223 maximal rectangles; top reached: no  (7.6 s)
+level 4: top not reached (all pairs of level 3 tried)  (34.2 s)
+level 4, B full: 4851 maximal rectangles  (80.3 s)
+level 4, A full: 4851 maximal rectangles  (125.8 s)
+RESULT depth over P > 5  (125.8 s)
+mem_watch: peak 4.70 GB of a cap of 10.0 GB (read about once a second); 127 s; exit 0
+
+## 5. a sample of the shapes of K-15b_xor9_shapes.sh, one at a time (lines of levels 5 to 8 kept). The shape 3,3,1,1,1 is run here by the table T from level 5, not by the meet in the middle as in the filed log.
+### shape 4,4,1, arrivals 4,4,0: rect xor3 all dm 8 
+arrival levels of the literals: 4 4 0
+level 5: 32 maximal rectangles; top reached: no  (0.0 s)
+level 6: 38 maximal rectangles; top reached: no  (0.0 s)
+level 7: 28 maximal rectangles; top reached: no  (0.0 s)
+level 8: 1 maximal rectangles; top reached: yes  (0.0 s)
+RESULT exact depth over P = 8
+mem_watch: peak 0.00 GB of a cap of 8.0 GB (read about once a second); 1 s; exit 0
+### shape 3,2,2,2, arrivals 4,2,2,2: rect xor4 all dm 8 
+arrival levels of the literals: 4 2 2 2
+level 5: 372 maximal rectangles; top reached: no  (0.0 s)
+level 6: 1432 maximal rectangles; top reached: no  (0.0 s)
+level 7: 120 maximal rectangles; top reached: no  (0.2 s)
+level 8: 1 maximal rectangles; top reached: yes  (0.2 s)
+RESULT exact depth over P = 8
+mem_watch: peak 0.04 GB of a cap of 8.0 GB (read about once a second); 1 s; exit 0
+### shape 4,2,2,1, arrivals 4,2,2,0: rect xor4 all dm 8 
+arrival levels of the literals: 4 2 2 0
+level 5: 372 maximal rectangles; top reached: no  (0.0 s)
+level 6: 1432 maximal rectangles; top reached: no  (0.0 s)
+level 7: 120 maximal rectangles; top reached: no  (0.2 s)
+level 8: 1 maximal rectangles; top reached: yes  (0.2 s)
+RESULT exact depth over P = 8
+mem_watch: peak 0.05 GB of a cap of 8.0 GB (read about once a second); 1 s; exit 0
+### shape 5,2,1,1, arrivals 6,2,0,0: rect xor4 all dm 8 
+arrival levels of the literals: 6 2 0 0
+level 5: 256 maximal rectangles; top reached: no  (0.0 s)
+level 6: 258 maximal rectangles; top reached: no  (0.0 s)
+level 7: 200 maximal rectangles; top reached: no  (0.0 s)
+level 8: 1 maximal rectangles; top reached: yes  (0.0 s)
+RESULT exact depth over P = 8
+mem_watch: peak 0.00 GB of a cap of 8.0 GB (read about once a second); 1 s; exit 0
+### shape 7,1,1, arrivals 6,0,0: rect xor3 all dm 8 
+arrival levels of the literals: 6 0 0
+level 5: 16 maximal rectangles; top reached: no  (0.0 s)
+level 6: 18 maximal rectangles; top reached: no  (0.0 s)
+level 7: 8 maximal rectangles; top reached: no  (0.0 s)
+level 8: 1 maximal rectangles; top reached: yes  (0.0 s)
+RESULT exact depth over P = 8
+mem_watch: peak 0.00 GB of a cap of 8.0 GB (read about once a second); 1 s; exit 0
+### shape 3,3,1,1,1, arrivals 4,4,0,0,0: rect xor5 all dm 5 dump:/private/tmp/claude-502/-Users-andrewpolonsky-ai-CT-complexity-trails/f867a5a7-d529-4b3b-95d6-08175257ca7f/scratchpad/audit-K-15b/L5.bin
+arrival levels of the literals: 4 4 0 0 0
+level 5: 2300 maximal rectangles; top reached: no  (0.0 s)
+dumped level 5: 2300 rectangles to /private/tmp/claude-502/-Users-andrewpolonsky-ai-CT-complexity-trails/f867a5a7-d529-4b3b-95d6-08175257ca7f/scratchpad/audit-K-15b/L5.bin
+mem_watch: peak 0.00 GB of a cap of 8.0 GB (read about once a second); 1 s; exit 0
+## table16 from level 5
+read 2300 maximal rectangles of level 5
+|R_5| = 16113341 rectangles (A,B) in the downward closure
+top in R_5: no
+level 6: |{A : (A,P0) in R}| = 61, |{B : (P1,B) in R}| = 61
+top in R_6: no (from h), no (from k)
+top in R_7: no
+mem_watch: peak 0.50 GB of a cap of 8.0 GB (read about once a second); 14 s; exit 0
+### shape 3,2,2,1,1, arrivals 4,2,2,0,0: rect xor5 all dm 5 dump:/private/tmp/claude-502/-Users-andrewpolonsky-ai-CT-complexity-trails/f867a5a7-d529-4b3b-95d6-08175257ca7f/scratchpad/audit-K-15b/L5.bin
+arrival levels of the literals: 4 2 2 0 0
+level 5: 46040 maximal rectangles; top reached: no  (0.5 s)
+dumped level 5: 46040 rectangles to /private/tmp/claude-502/-Users-andrewpolonsky-ai-CT-complexity-trails/f867a5a7-d529-4b3b-95d6-08175257ca7f/scratchpad/audit-K-15b/L5.bin
+mem_watch: peak 0.38 GB of a cap of 8.0 GB (read about once a second); 1 s; exit 0
+## table16 from level 5
+read 46040 maximal rectangles of level 5
+|R_5| = 62911949 rectangles (A,B) in the downward closure
+top in R_5: no
+level 6: |{A : (A,P0) in R}| = 557, |{B : (P1,B) in R}| = 557
+top in R_6: no (from h), no (from k)
+top in R_7: no
+mem_watch: peak 0.50 GB of a cap of 8.0 GB (read about once a second); 14 s; exit 0
+
+## 6. part 4 of K-15b_run_medium.sh: sq_maj3 minmax dm 3, cap 10 GB (compare: checks/K-15b_maj3_dm54.log; identical up to times)
+function sq_maj3 on n=9 variables; points minmax: |P1|=27 |P0|=27; mode De Morgan; full levels up to 3
+level 0: 18 maximal rectangles; top reached: no  (0.0 s)
+level 1: 308 maximal rectangles; top reached: no  (0.0 s)
+level 2: 13722 maximal rectangles; top reached: no  (0.1 s)
+level 3: 667347 maximal rectangles; top reached: no  (241.6 s)
+RESULT exact depth over P = 4
+FORMULA ( ( ( ( ~x0 & ~x1 ) & ~x2 ) | ( ( ~x5 & ~x4 ) & ~x3 ) ) | ( ( ( ~x0 & ~x1 ) & ~x2 ) | ( ( ~x8 & ~x7 ) & ( ~x6 & ~x7 ) ) ) )
+mem_watch: peak 8.67 GB of a cap of 10.0 GB (read about once a second); 243 s; exit 0
+
+## 7. part 2 of K-15b_run_medium.sh: xor5 all dm 3 (meet in the middle), cap 8 GB, limit 3 min. The level-4 line is reproduced; the job was then STOPPED by the watch at 8.32 GB, 114 s, while building side H of level 5. Not started again. Level 5 by this route: not reproduced within the cap.
+function xor5 on n=5 variables; points all: |P1|=16 |P0|=16; mode De Morgan; full levels up to 3
+level 0: 10 maximal rectangles; top reached: no  (0.0 s)
+level 1: 92 maximal rectangles; top reached: no  (0.0 s)
+level 2: 2592 maximal rectangles; top reached: no  (0.0 s)
+level 3: 261960 maximal rectangles; top reached: no  (16.2 s)
+level 4: top not reached (all pairs of level 3 tried)  (89.2 s)
+mem_watch: STOPPED at 8.32 GB: over the cap of 8.0 GB after 114 s. Do not rerun it as it is. Bound the memory (chunks, files on disk, numpy.memmap, a smaller case), or hand in partial with the stopping point and ask the chair for a larger cap.
+
+## 8. K-15b_maj3_subsets.py /private/tmp/claude-502/-Users-andrewpolonsky-ai-CT-complexity-trails/f867a5a7-d529-4b3b-95d6-08175257ca7f/scratchpad/audit-K-15b/bin 0 3 1 (one worker), through the watch (compare: checks/K-15b_maj3_subsets.log; identical up to times and paths)
+### subset mm-0: points [27, 29, 30, 46, 54, 79, 87, 121, 122, 143, 151, 167, 186, 195, 197, 198, 216, 279, 295, 326, 344, 360, 368, 390, 408, 424, 458, 460, 468, 481, 482, 484]
+    function sq_maj3 on n=9 variables; points list:FILE |P1|=16 |P0|=16; mode De Morgan; full levels up to 3
+    level 3: 7052 maximal rectangles; top reached: no  (1.9 s)
+    top in R_3: no
+    top in R_4: yes (from h), yes (from k)
+    top in R_5: yes; OR at the top, A1 = 0x0000, A2 = 0xffff; AND at the top, B1 = 0x0000, B2 = 0xffff
+    -> top in R_5: yes; OR at the top, A1 = 0x0000, A2 = 0xffff; AND at the top, B1 = 0x0000, B2 = 0xffff
+### subset blk-0: points [85, 101, 118, 149, 162, 164, 203, 209, 210, 211, 217, 226, 233, 243, 246, 275, 278, 289, 293, 298, 301, 306, 310, 348, 370, 374, 393, 395, 402, 413, 427, 438]
+    function sq_maj3 on n=9 variables; points list:FILE |P1|=16 |P0|=16; mode De Morgan; full levels up to 3
+    level 3: 500 maximal rectangles; top reached: no  (0.1 s)
+    top in R_3: no
+    top in R_4: yes (from h), yes (from k)
+    top in R_5: yes; OR at the top, A1 = 0x0000, A2 = 0xffff; AND at the top, B1 = 0x0000, B2 = 0xffff
+    -> top in R_5: yes; OR at the top, A1 = 0x0000, A2 = 0xffff; AND at the top, B1 = 0x0000, B2 = 0xffff
+### subset all-0: points [84, 103, 115, 118, 134, 160, 201, 212, 219, 224, 242, 254, 255, 256, 257, 258, 277, 284, 317, 332, 358, 385, 393, 399, 409, 434, 437, 458, 490, 496, 497, 499]
+    RESULT exact depth over P = 3
+    -> top in R_5: yes (RESULT exact depth over P = 3)
+### subset mm-1: points [27, 30, 45, 51, 54, 79, 87, 121, 124, 167, 185, 186, 197, 198, 216, 240, 271, 279, 316, 323, 325, 326, 344, 389, 390, 432, 458, 460, 465, 466, 468, 481]
+    function sq_maj3 on n=9 variables; points list:FILE |P1|=16 |P0|=16; mode De Morgan; full levels up to 3
+    level 3: 19594 maximal rectangles; top reached: no  (5.7 s)
+    top in R_3: no
+    top in R_4: yes (from h), yes (from k)
+    top in R_5: yes; OR at the top, A1 = 0x0000, A2 = 0xffff; AND at the top, B1 = 0x0000, B2 = 0xffff
+    -> top in R_5: yes; OR at the top, A1 = 0x0000, A2 = 0xffff; AND at the top, B1 = 0x0000, B2 = 0xffff
+### subset blk-1: points [84, 91, 99, 106, 150, 172, 177, 178, 202, 212, 229, 230, 244, 245, 269, 270, 273, 297, 298, 301, 307, 340, 346, 348, 373, 396, 398, 411, 412, 426, 436, 437]
+    function sq_maj3 on n=9 variables; points list:FILE |P1|=16 |P0|=16; mode De Morgan; full levels up to 3
+    level 3: 1124 maximal rectangles; top reached: no  (0.3 s)
+    top in R_3: no
+    top in R_4: yes (from h), yes (from k)
+    top in R_5: yes; OR at the top, A1 = 0x0000, A2 = 0xffff; AND at the top, B1 = 0x0000, B2 = 0xffff
+    -> top in R_5: yes; OR at the top, A1 = 0x0000, A2 = 0xffff; AND at the top, B1 = 0x0000, B2 = 0xffff
+### subset all-1: points [2, 14, 24, 30, 53, 68, 98, 105, 126, 128, 139, 147, 149, 173, 174, 202, 206, 211, 269, 283, 336, 357, 358, 361, 372, 392, 425, 446, 449, 481, 485, 507]
+    function sq_maj3 on n=9 variables; points list:FILE |P1|=16 |P0|=16; mode De Morgan; full levels up to 3
+    level 3: 476 maximal rectangles; top reached: no  (0.1 s)
+    top in R_3: no
+    top in R_4: yes (from h), yes (from k)
+    top in R_5: yes; OR at the top, A1 = 0x0000, A2 = 0xffff; AND at the top, B1 = 0x0000, B2 = 0xffff
+    -> top in R_5: yes; OR at the top, A1 = 0x0000, A2 = 0xffff; AND at the top, B1 = 0x0000, B2 = 0xffff
+### subset mm-2: points [27, 29, 43, 51, 54, 87, 103, 124, 167, 186, 195, 197, 198, 216, 232, 240, 271, 295, 313, 360, 387, 408, 424, 432, 457, 458, 460, 465, 468, 481, 482, 484]
+    function sq_maj3 on n=9 variables; points list:FILE |P1|=16 |P0|=16; mode De Morgan; full levels up to 3
+    level 3: 7300 maximal rectangles; top reached: no  (2.2 s)
+    top in R_3: no
+    top in R_4: yes (from h), yes (from k)
+    top in R_5: yes; OR at the top, A1 = 0x0000, A2 = 0xffff; AND at the top, B1 = 0x0000, B2 = 0xffff
+    -> top in R_5: yes; OR at the top, A1 = 0x0000, A2 = 0xffff; AND at the top, B1 = 0x0000, B2 = 0xffff
+### subset blk-2: points [83, 116, 139, 140, 146, 148, 149, 155, 158, 178, 201, 219, 237, 243, 244, 267, 285, 297, 301, 307, 308, 310, 329, 338, 355, 358, 366, 396, 404, 405, 414, 429]
+    function sq_maj3 on n=9 variables; points list:FILE |P1|=16 |P0|=16; mode De Morgan; full levels up to 3
+    level 3: 879 maximal rectangles; top reached: no  (0.2 s)
+    top in R_3: no
+    top in R_4: yes (from h), yes (from k)
+    top in R_5: yes; OR at the top, A1 = 0x0000, A2 = 0xffff; AND at the top, B1 = 0x0000, B2 = 0xffff
+    -> top in R_5: yes; OR at the top, A1 = 0x0000, A2 = 0xffff; AND at the top, B1 = 0x0000, B2 = 0xffff
+### subset all-2: points [0, 4, 25, 82, 92, 93, 119, 149, 161, 162, 204, 224, 237, 252, 257, 271, 309, 323, 337, 342, 350, 389, 401, 408, 422, 432, 438, 454, 460, 468, 473, 491]
+    function sq_maj3 on n=9 variables; points list:FILE |P1|=16 |P0|=16; mode De Morgan; full levels up to 3
+    level 3: 4198 maximal rectangles; top reached: no  (0.7 s)
+    top in R_3: no
+    top in R_4: yes (from h), yes (from k)
+    top in R_5: yes; OR at the top, A1 = 0x0000, A2 = 0xffff; AND at the top, B1 = 0x0000, B2 = 0xffff
+    -> top in R_5: yes; OR at the top, A1 = 0x0000, A2 = 0xffff; AND at the top, B1 = 0x0000, B2 = 0xffff
+### subset mm-3: points [27, 29, 30, 43, 45, 51, 54, 79, 87, 103, 121, 143, 167, 185, 186, 195, 197, 198, 216, 313, 314, 323, 368, 390, 408, 424, 457, 458, 465, 481, 482, 484]
+    function sq_maj3 on n=9 variables; points list:FILE |P1|=16 |P0|=16; mode De Morgan; full levels up to 3
+    level 3: 13111 maximal rectangles; top reached: no  (3.9 s)
+    top in R_3: no
+    top in R_4: yes (from h), yes (from k)
+    top in R_5: yes; OR at the top, A1 = 0x0000, A2 = 0xffff; AND at the top, B1 = 0x0000, B2 = 0xffff
+    -> top in R_5: yes; OR at the top, A1 = 0x0000, A2 = 0xffff; AND at the top, B1 = 0x0000, B2 = 0xffff
+### subset blk-3: points [81, 85, 94, 137, 142, 148, 154, 164, 173, 182, 201, 204, 229, 236, 244, 266, 267, 275, 291, 294, 298, 307, 345, 346, 348, 354, 355, 358, 398, 410, 426, 428]
+    function sq_maj3 on n=9 variables; points list:FILE |P1|=16 |P0|=16; mode De Morgan; full levels up to 3
+    level 3: 3135 maximal rectangles; top reached: no  (0.3 s)
+    top in R_3: no
+    top in R_4: yes (from h), yes (from k)
+    top in R_5: yes; OR at the top, A1 = 0x0000, A2 = 0xffff; AND at the top, B1 = 0x0000, B2 = 0xffff
+    -> top in R_5: yes; OR at the top, A1 = 0x0000, A2 = 0xffff; AND at the top, B1 = 0x0000, B2 = 0xffff
+### subset all-3: points [4, 62, 83, 103, 118, 125, 130, 160, 226, 234, 237, 256, 257, 279, 300, 316, 347, 367, 373, 384, 389, 401, 404, 414, 415, 438, 443, 455, 456, 458, 486, 487]
+    function sq_maj3 on n=9 variables; points list:FILE |P1|=16 |P0|=16; mode De Morgan; full levels up to 3
+    level 3: 269 maximal rectangles; top reached: no  (0.1 s)
+    top in R_3: no
+    top in R_4: yes (from h), yes (from k)
+    top in R_5: yes; OR at the top, A1 = 0x0000, A2 = 0xffff; AND at the top, B1 = 0x0000, B2 = 0xffff
+    -> top in R_5: yes; OR at the top, A1 = 0x0000, A2 = 0xffff; AND at the top, B1 = 0x0000, B2 = 0xffff
+subsets with no formula of depth <= 5 agreeing on them: none
+mem_watch: peak 1.27 GB of a cap of 8.0 GB (read about once a second); 21 s; exit 0
