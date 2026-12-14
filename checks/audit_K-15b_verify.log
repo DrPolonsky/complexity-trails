@@ -1,0 +1,44 @@
+# 1. formulas, own parser and evaluator
+and2             target and2     N= 2 depth=1 leaves=  2 monotone=True agrees on all inputs
+and3             target and3     N= 3 depth=2 leaves=  4 monotone=True agrees on all inputs
+and4             target and4     N= 4 depth=2 leaves=  4 monotone=True agrees on all inputs
+or2              target or2      N= 2 depth=1 leaves=  2 monotone=True agrees on all inputs
+or3              target or3      N= 3 depth=2 leaves=  4 monotone=True agrees on all inputs
+or4              target or4      N= 4 depth=2 leaves=  4 monotone=True agrees on all inputs
+xor2             target xor2     N= 2 depth=2 leaves=  4 monotone=False agrees on all inputs
+xor3             target xor3     N= 3 depth=4 leaves= 13 monotone=False agrees on all inputs
+xor4             target xor4     N= 4 depth=4 leaves= 16 monotone=False agrees on all inputs
+ite              target ite      N= 3 depth=2 leaves=  4 monotone=False agrees on all inputs
+maj3             target maj3     N= 3 depth=3 leaves=  8 monotone=True agrees on all inputs
+t24              target t24      N= 4 depth=3 leaves=  8 monotone=True agrees on all inputs
+sq_and2          target sq_and2  N= 4 depth=2 leaves=  4 monotone=True agrees on all inputs
+sq_or2           target sq_or2   N= 4 depth=2 leaves=  4 monotone=True agrees on all inputs
+sq_xor2          target sq_xor2  N= 4 depth=4 leaves= 16 monotone=False agrees on all inputs
+sq_and3          target sq_and3  N= 9 depth=4 leaves= 16 monotone=True agrees on all inputs
+sq_or3           target sq_or3   N= 9 depth=4 leaves= 16 monotone=True agrees on all inputs
+sq_ite           target sq_ite   N= 9 depth=4 leaves= 16 monotone=False agrees on all inputs
+and16_balanced   target sq_and4  N=16 depth=4 leaves= 16 monotone=True agrees on all inputs
+or16_balanced    target sq_or4   N=16 depth=4 leaves= 16 monotone=True agrees on all inputs
+xor16_balanced   target sq_xor4  N=16 depth=8 leaves=256 monotone=False agrees on all inputs
+xor9_balanced    target sq_xor3  N= 9 depth=8 leaves= 88 monotone=False agrees on all inputs
+xor5_balanced    target xor5     N= 5 depth=6 leaves= 28 monotone=False agrees on all inputs
+maj3_composed    target sq_maj3  N= 9 depth=6 leaves= 36 monotone=True agrees on all inputs
+t24_composed     target sq_t24   N=16 depth=6 leaves= 64 monotone=True agrees on all inputs
+25 formulas, 0 disagree
+dm54 formula: depth=4; |min true|=27, |max false|=27; agrees on the 54 points: True; agrees on all 512: False
+# 2. dependence on every variable (LB1)
+sq_and3: depends on all 9 variables: True
+sq_or3: depends on all 9 variables: True
+sq_ite: depends on all 9 variables: True
+sq_and4: depends on all 16 variables: True
+sq_or4: depends on all 16 variables: True
+sq_maj3: depends on all 9 variables: True
+sq_t24: depends on all 16 variables: True
+sq_xor3: depends on all 9 variables: True
+sq_xor4: depends on all 16 variables: True
+# 3. Khrapchenko measure
+parity of 5: |E|=80 |A|=16 |B|=16 measure=25; 2^D >= measure gives D >= 5
+parity of 9: |E|=2304 |A|=256 |B|=256 measure=81; 2^D >= measure gives D >= 7
+parity of 16: |E|=524288 |A|=32768 |B|=32768 measure=256; 2^D >= measure gives D >= 8
+T_2^4 o T_2^4: |E|=13824 |A|=1536 |B|=3456 measure=36 (> 32: True)
+mem_watch: peak 0.01 GB of a cap of 8.0 GB (read about once a second); 2 s; exit 0

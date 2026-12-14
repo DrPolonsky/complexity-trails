@@ -1,0 +1,29 @@
+# audit K-15b (run 336), Mon Dec 14 07:47:40 EST 2026; build: cc -O2 -Wall -o audit_maj9 checks/audit_K-15b_maj9.c (Apple clang version 21.0.0 (clang-2100.4.1.1)); each run through tools/mem_watch.py --gb 8
+## own_maj9
+f = maj3 o maj3; |P1| = 256, |P0| = 256; De Morgan; OR at the top
+|S_0| = 18, |S_1| = 308, |S_2| = 48092
+functions g <= f of depth <= 3 (distinct parts on P1): 177079
+maximal ones: 2259; depth <= 3: no
+depth <= 4 with OR at the top: no
+mem_watch: peak 0.96 GB of a cap of 8.0 GB (read about once a second); 2 s; exit 0
+## own_maj9_neg
+f = ~maj3 o maj3; |P1| = 256, |P0| = 256; De Morgan; OR at the top (= AND at the top for f)
+|S_0| = 18, |S_1| = 308, |S_2| = 48092
+functions g <= f of depth <= 3 (distinct parts on P1): 177079
+maximal ones: 2259; depth <= 3: no
+depth <= 4 with OR at the top: no
+mem_watch: peak 0.73 GB of a cap of 8.0 GB (read about once a second); 1 s; exit 0
+## own_ite9
+f = ite o ite; |P1| = 256, |P0| = 256; De Morgan; OR at the top
+|S_0| = 18, |S_1| = 308, |S_2| = 48092
+functions g <= f of depth <= 3 (distinct parts on P1): 136531
+maximal ones: 414; depth <= 3: no
+depth <= 4 with OR at the top: yes
+mem_watch: peak 0.89 GB of a cap of 8.0 GB (read about once a second); 2 s; exit 0
+## own_ite9_neg
+f = ~ite o ite; |P1| = 256, |P0| = 256; De Morgan; OR at the top (= AND at the top for f)
+|S_0| = 18, |S_1| = 308, |S_2| = 48092
+functions g <= f of depth <= 3 (distinct parts on P1): 136531
+maximal ones: 414; depth <= 3: no
+depth <= 4 with OR at the top: yes
+mem_watch: peak 0.60 GB of a cap of 8.0 GB (read about once a second); 1 s; exit 0
