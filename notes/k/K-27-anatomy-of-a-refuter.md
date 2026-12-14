@@ -409,3 +409,86 @@ bound 8, $L(\oplus_4)=16$. $\wedge_2\diamond\wedge_2=\wedge_4$: bound 4, $L=4$, 
 By the script, for $m=n=2$ and all 100 pairs $(f,g)$ depending on all inputs, the exact
 $L(f\diamond g)$ satisfies the bound, with equality in 96. No value contradicts it.
 
+## 5. Small cases: scripts, sizes, results
+
+| script | cases (stated before the run) | result | log |
+| --- | --- | --- | --- |
+| `checks/K-27_closure4.c` | all 65536 functions of 4 variables: $D$, $L$, $C_1$ by closure; fixed arrays of 65536 entries | $D\le5$, $L\le16$, $C_1\le8$; $D(\oplus_2)=2$, $D(\oplus_3)=4$, $D(\oplus_4)=4$, $D(\mathrm{maj}_3)=3$, $D(T_2^4)=3$, $L(T_2^4)=8$, $L(\oplus_4)=16$: equal to the values of K-15b and K-15 | `checks/K-27_closure4.log` (peak 0.00 GB, 2 s) |
+| `checks/K-27_small_cases.py` | N49.2: $2^c!$ permutations for $c=1,2,3$ (2, 24, 40320); 200 for $c=4$. N49.1: 9 settings of $(c,k)$, up to 16 input bits. N48.4: all pairs for 6 shapes, at most $2^{18}$ each; strong game for 238 functions $g$. N48.2: 64824 functions. N47.3: 100 pairs | no failure (log line "TOTAL FAILURES: 0") | `checks/K-27_small_cases.log` (peak 0.05 GB, 5 s) |
+
+Rerun: `cc -O2 -o closure4 checks/K-27_closure4.c && closure4 table4.bin && python3 checks/K-27_small_cases.py table4.bin`,
+each through `tools/mem_watch.py`. The table file is not kept in the repository; the C
+program rewrites it in 2 s.
+
+Not tested by a script: Proposition 3.2 (only the three cases of 3.2 by hand against
+K-15b), Proposition 4.2 (no search over formulas and cuts), Proposition 4.1 (c).
+
+## 6. What is in print
+
+Taken from the scout's note `notes/k/K-27-prior-art.md` (run 307), which is **handed in
+and not audited**. I did not reopen any source. I use only rows that the note marks as
+read in the full text at a named page; the note's read depth for all of them is
+"sections" (those pages only), never the whole source. No statement below is a step of a
+proof in this note.
+
+- N49, claim 1. The scout note, section 1a (not audited): carry-save addition in
+  Wegener 1987, Sect. 3.2, pp. 51 to 52 (page images), a different kernel with the same
+  shape (one level costs $\Theta(\log n)$, the iterate $O(\log n)$). For Proposition 2.1
+  as stated: no source found after a search under the queries of section 1b of that note
+  ("KRW conjecture fails for functions with multiple output bits composition depth"; and
+  the others listed there), and of 1c.
+- N49, claim 2. Scout note 2a, 2b (not audited): Wegener 1987, Lemma 3.1, p. 93 and
+  Theorem 4.1, p. 97 (counting formulas; the depth of almost all functions), and Jukna
+  2012, proof of Theorem 1.23, p. 31 (de Morgan formulas of leafsize $t$: at most
+  $4^t(2n+2)^t$). The method of Proposition 2.4 is that method applied to the family of
+  kernels. For Lemma 2.2 (the fibres are cosets of $\mathrm{GL}$): no source opened; the
+  note records one search ("number of distinct group structures on a set of size n
+  isomorphic to a given group G equals n!/|Aut(G)| transported structure") with search
+  extracts only.
+- N48, claim 4. Scout note 3a (not audited): the search by parities for $KW_{\oplus_m}$ in
+  Chukhin, Kulikov, Mihajlin, arXiv 2410.10189 v3, Sect. 1.1, p. 3, and the binary search
+  and Proposition 3.5 of Gavinsky, Meir, Weinstein, Wigderson, ECCC TR13-190 rev. 11
+  (text layer). For the whole protocol of Proposition 3.1: no source found after a search
+  under the queries of section 3c of that note.
+- N48, claims 1 and 2. Scout note 4a, 4b (not audited): Wegener 1987, formula (4.1),
+  p. 98 (case analysis over a block of inputs) and Theorem 4.2, p. 97 (depth
+  $n+\lceil\log n\rceil-1$ of every function, over $B_2$). For Propositions 3.2 and 3.3
+  with their constants: no source found after a search under the queries of sections 4a
+  and 4b of that note.
+- N47, claim 1. Scout note 5a (not audited): Meir, ECCC TR23-078 rev. 5, Definition 1.5,
+  p. 5 (the strong composition). For Proposition 4.1 (a): no source found after a search
+  under the queries of section 5b of that note.
+- N47, claims 2 and 3. Scout note 6a (not audited): Gavinsky and others, rev. 11,
+  Theorem 3.10, p. 22 ($L(\vee_m\diamond f)=m\,L(f)$), and Wegener 1987, Ch. 10,
+  Theorem 2.1, pp. 302 to 303, the special case of an OR on top. For Proposition 4.2 and
+  for the column half of Proposition 4.3: no source found after a search under the
+  queries of section 6b of that note.
+
+Every "no source found" above rests on the queries of the scout's note and on nothing
+else. The record is open at the end.
+
+## 7. Verdict on each claim, and what was not done
+
+| seed, claim | verdict | where |
+| --- | --- | --- |
+| N47, 1: every valid answer lies in a live row; the two games coincide on the family | confirmed (the same relation on $\mathcal H$) | Prop. 4.1 (a) |
+| N47, 1: "a rectangle spanned by inputs of the family contains pairs with mute rows" | refuted as stated; corrected: a rectangle on which the game costs more than $\max(D(g),D(f)+1+\lceil\log n\rceil)$ contains a pair with a mute row | Prop. 4.1 (c) |
+| N47, 1: rows agree exactly where the values agree | confirmed (as a fact; "the refuter can use it" is a reading) | Prop. 4.1 (b) |
+| N47, 2: the cut at depth $\tau$, both parts | confirmed, with 1 to spare; semantic dependence; (b) needs $f$ to depend on the row | Prop. 4.2 |
+| N47, 3: rows carry $L(g)$, columns $L(f)$ leaves | confirmed | Prop. 4.3 |
+| N48, 1: guessing $t$ bits | confirmed, constants as stated | Prop. 3.2 |
+| N48, 2: $\ge C_1(f)$ terms; $\lceil\log C_1\rceil\ge D(f)-\lceil\log m\rceil$; price | confirmed; the price holds for formulas of that syntactic shape only | Prop. 3.3 |
+| N48, 4: the protocol by the sum of rows | confirmed; more: correct for the ordinary game on every pair with an odd column, hard family or not; cost on the promise $n+\lceil\log n\rceil+2\lceil\log m\rceil$ | Prop. 3.1 |
+| N49, 1: identity and depth bound | confirmed; sharper: $2c-2+2\lceil\log c\rceil+2k$ | Prop. 2.1 |
+| N49, 2: count of kernels | confirmed, exactly $2^c!/|\mathrm{GL}(c,2)|$; "differ by a linear map" means $\pi=\rho\circ A$ | Lemma 2.2 |
+| N49, 2: count of formulas | confirmed; the factor $s^c$ is not needed (size = leaves) | Lemma 2.3 |
+| N49, 2: $D(H)\ge c-\log\log c-O(1)$ for almost all $\pi$ | confirmed; sharper: $c-\log\log c-o(1)$, outside a fraction $2^{c^2-(1-\log e/c)2^c}$ | Prop. 2.4 |
+
+Not done in this run (stopping point): scripted tests of Propositions 3.2 and 4.2 over
+many functions and formulas (section 5, last paragraph). Everything else that the issue
+names is written above. The run took longer than its 45 minutes.
+
+Unverified steps: none taken on trust inside the proofs. The prior-art paragraph rests on
+an unaudited note. The bound $C_{s-1}<4^{s-1}$ on Catalan numbers and $M!\ge(M/e)^M$ are
+used without proof here; both follow from one-line estimates ($C_{s-1}\le\binom{2s-2}{s-1}\le4^{s-1}$;
+$e^M=\sum_kM^k/k!\ge M^M/M!$).
