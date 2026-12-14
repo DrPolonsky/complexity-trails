@@ -142,12 +142,13 @@ file of 0.2 speaks to the cell; it is followed by what would have to be read (r2
 Problem; model, basis; size measure; depth; uniformity. "n.s." means "not stated in the
 source" as the file has it. "n.g." means "not given in the quoted file at that place";
 the source was not checked for it (r2: m14). Run 1's heading claimed "every bound"; it
-omitted many (r2: m14). Run 2 adds rows, but claims no completeness: the rows cover the
-lower bounds of column 4, the bounds and thresholds of columns 5 to 7 that carry a size,
-and the oracle constructions of rows 6, 10, 11. The rows for Bogdanov, FLY, GK and BR take
-their fields from R-02 items 6 and 7 (**search record, open at the end**). Run 1's heading claimed "every bound"; it omitted many (r2:
-m14). The rows below now cover every bound and threshold the table states, except those
-listed after the table, whose fields the files give but I did not carry here.
+omitted many (r2: m14). This section claims no completeness (r3: B1; ruling item 4). The
+rows below are those that runs 1 and 2 carried. Bounds that the cells of 1.1 cite and
+that have no row here are listed after the table as **recorded, no row**, with file and
+place. That list is what I found by reading the cells of 1.1 once more; it may miss some.
+The permitted files record further bounds that the table does not cite; they are not
+listed. The rows for Bogdanov, FLY, GK and BR take their fields from R-02 items 6 and 7
+(**search record, open at the end**).
 
 | Row | Bound | Problem | Model, basis | Size measure | Depth | Uniformity |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -186,15 +187,30 @@ listed after the table, whose fields the files give but I did not carry here.
 | 11 | CHOPRS Prop. 51 (E3$^{\mathcal O}$) | parity | $\mathsf{AC}^0$ with oracle gates | polynomial size; total oracle fan-in as a separate condition | constant | n.g. |
 | 11 | CHOPRS Prop. 51 (E1$^{\mathcal O}$) | $(n-k)$-$\mathsf{Clique}$, $k=(\log n)^C$ | $\mathsf{AC}^0_d$ with a single oracle gate of fan-in $O((\log n)^{4C})$ | $m^{1+\varepsilon_d}$, measure not stated in the source | $d$ | n.g. |
 
-Bounds of the table with no row here; their fields are at the file and place cited in
-the cell, and were not carried: CHOPRS Thm 50 (M-06 Section 4); HR Prop. 7 (K-05-PA 2.4);
-CLMZ26, LZ26, PPSZ (M-08-PA 4.1); the upper bounds Hå86 Remark 6 (M-08-PA 4.1), Paturi,
-Saks and Chen, Tell p. 4 (M-02 Sections 1B, 4), MW17's simulation $O(t\log t)$ (M-07);
-the limits of methods GTT, LLS, Schürfeld (K-05-PA 5.1), GHKK Thms 3, 5, Cor. 7 and p. 12
-(Z-06-A2; R-02 item 6), FMT Remark 8.6 (K-05-PA 5.1), Tal Lemma 7.1 (K-03a), Buss,
-Williams Thms 1.1, 5.5 (Z-06 row 4); the Z-06-A2 $d$-form of row 3; CKKSZ Thm 3.6, RR Thm
-4.3, Yao, KW16 (R-02; M-06; M-02); the magnification threshold $n^{1+c^{-d}}$ (M-02
-Section 5; M-06 Table 2B).
+**Recorded, no row** (r3: B1). Bounds that the cells of 1.1 cite, with no row above.
+Their fields are at the file and place named, and were not carried here.
+
+- Row 2a: MW17 Thm 2, the bound for General Circuit $n^{\varepsilon}$-Composition (M-07
+  Section 2.2); MW17's simulation $O(t\log t)$ (M-07 Section 2.2).
+- Row 3: GHKK p. 11, "cannot prove lower bounds better than $O(n)$" (R-02 N20 row,
+  **search record, open at the end**); GHKK Thms 3, 5, Cor. 7 and p. 12 (Z-06-A2; R-02
+  item 6); the Z-06-A2 $d$-form.
+- Row 5: FMT Thm 7.10, $L(f)\ge\mathrm{Khr}(f)$ (K-03b Section 1.3, "as the paper reports;
+  not sourced here"); Lemma L2 (Section 2 of this note); the limits of the measure GTT, LLS,
+  Schürfeld (K-05-PA 5.1 item 6).
+- Row 6: FMT Remark 8.6 (K-05-PA 5.1 item 7); Tal Lemma 7.1 (K-03a, Ta-1); CHOPRS Thm 50
+  (M-06 Section 4).
+- Row 7: K-05 Corollary M (K-05 4.1); Yao's monotone bound (M-06 Section 3).
+- Row 8a: the depth-3 bound $2^{\Omega(n)}$ that Valiant's reduction needs (M-08-PA 3.1a);
+  PPSZ, CLMZ26 (M-08-PA 4.1); HR Prop. 7 (K-05-PA 2.4).
+- Row 8b: GW13 Cor. A.2 in its `R3` version (M-08-PA 3.0b).
+- Row 10: IPS Problem 1, the conditional $\Omega(n^2)$ edges at depth 2 (M-02 Section 4);
+  the upper bounds of Paturi, Saks and of Chen, Tell p. 4 (M-02 Sections 1B, 4); KW16 (M-02
+  Section 5); the magnification threshold $n^{1+c^{-d}}$ (M-02 Section 5; M-06 Table 2B).
+- Row 11: Lemma L2 (ii) (Section 2 of this note); Hå86 Remark 6, CLMZ26, LZ26 (M-08-PA
+  4.1); LSTU's abstract, $2^{n^{c/d}}$ (M-08-PA 3.3); RR Thm 4.3 (R-02 Section 2).
+- Rows 2c, 4b: Buss, Williams Thms 1.1, 5.5 (Z-06 row 4); CKKSZ Thm 3.6 (R-02 item 6,
+  **search record, open at the end**).
 
 ## 2. Four lemmas of this note (derived)
 
@@ -319,13 +335,16 @@ formulas of size $N^{2+O(\beta)}$ over $B_2$ and $N^{3+O(\beta)}$ over $U_2$, wi
 fan-in $N^{O(\beta)}$ and adaptivity 1. For $\beta$ small against $\varepsilon$ these
 sizes are below $N^{2+\varepsilon}$ and $N^{3+\varepsilon}$, the OPS19 thresholds
 $B_2$-$\mathsf{Formula}[N^{2+\varepsilon}]$ and $U_2$-$\mathsf{Formula}[N^{3+\varepsilon}]$
-for $\mathsf{MKtP}[2^{\beta n}]$ (r2: m16, run 1 had "just above"). **Unverified:** that
-the gap problem of Prop. 64 is the problem of the A.1 thresholds
-($\mathsf{MKtP}[2^{\beta n}]$, "(Informal)" in A.1); how A.1's "$\varepsilon$" and Prop.
-64's "$\mathrm{poly}(s)$" compare; that a Formula-XOR leaf is an XOR of distinct inputs
-(this one holds without loss of generality: an XOR of a multiset of inputs is the XOR of
-those that occur an odd number of times; first audit). If it stands, it places a
-locality wall at the quadratic ($B_2$) and cubic ($U_2$) thresholds for this problem.
+for $\mathsf{MKtP}[2^{\beta n}]$ (r2: m16, run 1 had "just above"). **Two points
+unverified** (r3: B2; this count is used in every place of the note): **(P1)** that the
+gap problem of Prop. 64 is the problem of the A.1 thresholds ($\mathsf{MKtP}[2^{\beta n}]$,
+"(Informal)" in A.1); **(P2)** how A.1's "$\varepsilon$" and Prop. 64's
+"$\mathrm{poly}(s)$" compare. A third point of run 1, that a Formula-XOR leaf is an XOR of
+distinct inputs, is settled and not counted: an XOR of a multiset of inputs is the XOR of
+those that occur an odd number of times (first audit). Taken from the file as recorded,
+not a point of the sketch: Prop. 64 is "stated by inspection, no proof" (M-06 Table 2B).
+The sketch itself has not been audited. If it stands, it gives local formulas at the
+quadratic ($B_2$) and cubic ($U_2$) thresholds for this problem.
 
 ## 3. The wall that stops each row
 
