@@ -349,20 +349,25 @@ $kb+\max\bigl(\lceil\log b\rceil,\lceil k\log\tfrac{2(n-1)}{n}\rceil\bigr)\le a(
 
 **Proposition 4.1.** For $n=2^b$, $b\ge1$, and every $k\ge1$:
 $$a_m(k)\ \ge\ a(k)\ \ge\ kb+\max\Bigl(\lceil\log b\rceil,\ \Bigl\lceil k\log\tfrac{2(n-1)}{n}\Bigr\rceil\Bigr).$$
-The term $\lceil\log b\rceil$ rests on Fact 2.3 (sourced); the other term rests on
-nothing outside this note. For general $n\ge2$ and $k\ge1$:
+In this display the first argument of the maximum, $\lceil\log b\rceil$, rests on Fact 2.3
+(with its cautions C1, C2, C3): that is, $a(k)\ge kb+\lceil\log b\rceil$ is proved under
+Fact 2.3. The second argument rests on no source: $a(k)\ge kb+\lceil k\log\frac{2(n-1)}n
+\rceil$ is proved outright. For general $n\ge2$ and $k\ge1$:
 $$a(k)\ \ge\ \max\Bigl(\bigl\lceil\log\bigl(n^{k-1}\lceil n\log n\rceil\bigr)\bigr\rceil,\
 \lceil k\log(2(n-1))\rceil\Bigr).$$
+Here too the first argument rests on Fact 2.3 (C1, C2, C3) and the second on no source.
 
 *Proof.* Corollary 2.4 and Theorem 3.4; $\lceil kb+y\rceil=kb+\lceil y\rceil$ since $kb$ is
 an integer. $\square$
 
-Verdict: **confirmed** for $n=2^b$, $b\ge1$, $k\ge1$, with the dependence on Fact 2.3
-named (cautions C1, C2, C3 under the header table). The seed names no range for $k$. At
+Verdict, in the words of section 9: **confirmed, rests on Fact 2.3** (C1, C2, C3) for the
+term $\lceil\log b\rceil$, and **confirmed** for the term $\lceil k\log\frac{2(n-1)}n\rceil$;
+both for $n=2^b$, $b\ge1$, $k\ge1$. The seed names no range for $k$. At
 the degenerate end $k=0$ its lower end reads $\max(\lceil\log b\rceil,0)\le a(0)=0$,
 which is false for every $b\ge2$ (true for $b=1$); so the range $k\ge1$ is needed. With
-the upper bound of K-12 (Theorem 27, proved) the two-sided statement of item 1
-holds as written for $k\ge1$, under Fact 2.3.
+the upper bound of K-12 (Theorem 27; proved by the chair's ruling
+`ledger/2026-12-13-K-12-chair-1.md`) the two-sided statement of item 1 holds as written
+for $k\ge1$, under Fact 2.3 (C1, C2, C3).
 
 **Item 2, lower end.** The seed: $1-\log\frac n{n-1}\le\varepsilon(n)$.
 
@@ -373,33 +378,41 @@ At $n=2$ both sides are 0 and the bound is attained: $\varepsilon(2)=0$.
 
 *Proof.* Theorem 3.4 gives $a(k)/k\ge\log(2(n-1))$ for every $k\ge1$. By Lemma 1.4
 (with Lemma 1.3 (ii)), $\delta(T)=\inf_{k\ge1}a(k)/k\ge\log(2(n-1))$. Subtract $\log n$:
-$\log\frac{2(n-1)}n=1-\log\frac n{n-1}$, which is $\ge0$ iff $n\ge2$. The monotone case is
-the same with $a_m\ge a$. At $n=2$, $a(k)=k$ (end of section 3), so $\delta=1=\log2$ and
+$\log\frac{2(n-1)}n=1-\log\frac n{n-1}$, which is $\ge0$ iff $n\ge2$. The monotone case:
+$\delta_m$ exists and equals $\inf_{k\ge1}a_m(k)/k$ by Lemma 1.4 with the monotone part
+of Lemma 1.3 (ii) and $a_m(0)=0$ (section 1); and $a_m(k)/k\ge a(k)/k\ge\log(2(n-1))$. At $n=2$, $a(k)=k$ (end of section 3), so $\delta=1=\log2$ and
 $\varepsilon(2)=0$. $\square$
 
 Verdict: **confirmed**, for every $n\ge2$; it rests on Theorem 3.4 only. Remarks:
 
-- Route (a) alone gives only $\varepsilon(n)\ge0$: $a(k)/k\ge\log n+\frac{\log\log n}k\to\log n$.
+- Route (a) alone gives only $\varepsilon(n)\ge0$: $a(k)/k\ge\log n+\frac{\log\log n}k\to\log n$
+  (Corollary 2.4, under Fact 2.3 with C1, C2, C3).
   The term $\lceil\log b\rceil$ of item 1 is paid once and vanishes from $\delta$.
 - As $n\to\infty$, $1-\log\frac n{n-1}=1-\frac{1}{(n-1)\ln 2}+O(n^{-2})$, so the lower end
   tends to 1. This is the "$1-o(1)$" of N28 item 3.
-- The upper end of item 2 is not my half. For the record only: K-12 Theorem 27 (proved)
-  gives $\varepsilon(2^b)\le6$, and K-12 Theorem 6.1 (proved) gives
+- The upper end of item 2 is not my half. For the record only: K-12 Theorem 27 gives
+  $\varepsilon(2^b)\le6$, and K-12 Theorem 6.1 gives
   $\delta(T_2^n)\le\lceil\log n\rceil+6$, so $\varepsilon(n)<7$ for every $n\ge2$ (my
   arithmetic, derived). So "$\varepsilon(n)$ is bounded" holds for every $n\ge2$, with
-  $0\le1-\log\frac n{n-1}\le\varepsilon(n)<7$; the seed's "$\le6$" is for $n=2^b$.
+  $0\le1-\log\frac n{n-1}\le\varepsilon(n)<7$; the seed's "$\le6$" is for $n=2^b$. Both
+  theorems are proved by the chair's ruling `ledger/2026-12-13-K-12-chair-1.md`.
 
 ## 5. Whether (a) and (b) hold together
 
 **Proposition 5.1 (the best lower bound of this note).** For every $n\ge2$ and $k\ge1$:
 $$a_m(k)\ \ge\ a(k)\ \ge\ \Bigl\lceil\max\Bigl(k\log(2(n-1)),\ (k-1)\log n+\log\lceil n\log n\rceil\Bigr)\Bigr\rceil ,$$
 and for $n=2^b$, $b\ge1$: $a(k)\ge kb+\max\bigl(\lceil\log b\rceil,\lceil k\log\frac{2(n-1)}n\rceil\bigr)$.
-The second argument of the maximum rests on Fact 2.3. Without Fact 2.3 the bound is
+In the first display, the first argument of the maximum, $k\log(2(n-1))$, rests on no
+source, and the second, $(k-1)\log n+\log\lceil n\log n\rceil$, rests on Fact 2.3 (with its
+cautions C1, C2, C3). In the display for $n=2^b$ it is the other way round: the first
+argument, $\lceil\log b\rceil$, rests on Fact 2.3 (C1, C2, C3), and the second,
+$\lceil k\log\frac{2(n-1)}n\rceil$, on no source. Without Fact 2.3 the bound is
 $\lceil k\log(2(n-1))\rceil$, from this note alone.
 
 *Proof.* Proposition 4.1. $\square$
 
-Which term wins (table in `checks/K-13_bounds.log`, part 3): for $n=2^b$, (a) is larger
+Which term wins (table in `checks/K-13_bounds.log`, part 3; the term of (a) rests on
+Fact 2.3 with C1, C2, C3): for $n=2^b$, (a) is larger
 exactly when $\lceil\log b\rceil>\lceil k\log\frac{2(n-1)}n\rceil$. For
 $k<1/\log\frac n{n-1}$ the right side is $k$ (Theorem 3.4), so in that range (a) is
 larger exactly when $k<\lceil\log b\rceil$. Examples: $b=8$: (a) wins at $k=1,2$, ties at $k=3$,
@@ -409,13 +422,17 @@ larger exactly when $k<\lceil\log b\rceil$. Examples: $b=8$: (a) wins at $k=1,2$
 note proves only the maximum of the two bounds, not their sum. Why the two proofs do not
 combine as they stand:
 
-1. Proposition 2.1 keeps one top block alive and fixes the others. It sees one block at a
-   time and so gives a factor $n$ per level, never $n\log n$. The factor $\log n$ of Fact
-   2.3 comes from how one formula serves all pairs of inputs at once.
-2. Lemma 3.1 cannot see the factor $\log n$ at all. **Proposition 5.2** below shows that
-   for every choice of $A$ and $B$, Khrapchenko's measure of $T^{\diamond k}$ is at most
-   $(2(n-1))^k$. So Theorem 3.4 is the most that Lemma 3.1 gives, at every $k$; at $k=1$
-   this is $2(n-1)<n\log n$ for $n\ge3$.
+1. Proposition 2.1 keeps one top block alive and fixes the others. As written, its
+   argument gives a factor $n$ per level. A reading, not proved (a heuristic): the factor
+   $\log n$ of Fact 2.3 comes from how one formula serves all pairs of inputs at once, and
+   a restriction to one block does not see it.
+2. **Proposition 5.2** below shows: for every non-empty $A\subseteq(T^{\diamond k})^{-1}(0)$
+   and $B\subseteq(T^{\diamond k})^{-1}(1)$, $\phi(A,B)\le(2(n-1))^k$. So Lemma 3.1, applied
+   once to a formula for $T^{\diamond k}$ with sets inside its zeros and ones, gives at most
+   Theorem 3.4, at every $k$; at $k=1$ this is $2(n-1)<n\log n$ for $n\ge3$. Other ways of
+   applying Lemma 3.1 (to restrictions or to sub-formulas, with the bounds summed as
+   Proposition 2.1 sums over blocks; or a restriction followed by a recursion) are not
+   covered by Proposition 5.2.
 
 One possible route to a combined bound is a composition statement of one of the forms
 $L(T\diamond g)\ge L(T)\cdot\phi(g)$ or $L(f\diamond T)\ge\phi(f)\cdot L(T)$, with
@@ -426,8 +443,8 @@ gives no more than $(2(n-1))^k$. The row of K-13 in `e2/BOARD.md` names other ro
 of these routes is proved or sourced here. They belong to the second half of K-13 (the
 constant per level), which this run does not start.
 
-**Proposition 5.2 (the ceiling of Lemma 3.1 for $T^{\diamond k}$).** For a function $f$,
-let $s_0(f)$ be the largest number of neighbours in $f^{-1}(1)$ of a point of
+**Proposition 5.2 (the ceiling of Lemma 3.1 for $T^{\diamond k}$).** For a non-constant
+function $f$, let $s_0(f)$ be the largest number of neighbours in $f^{-1}(1)$ of a point of
 $f^{-1}(0)$, and $s_1(f)$ the same with 0 and 1 exchanged. Then
 (i) $\phi(A,B)\le s_0(f)s_1(f)$ for all $A\subseteq f^{-1}(0)$, $B\subseteq f^{-1}(1)$;
 (ii) for $T^{\diamond k}$, $n\ge2$, $k\ge0$: $s_0=(n-1)^k$ and $s_1=2^k$. Hence
@@ -446,8 +463,8 @@ heavy blocks. With three or more, one flip leaves two: no flip changes the value
 exactly two, $c_1,c_2$, a flip in a light block leaves both heavy, and a flip in $c_i$
 changes the value iff it makes $c_i$ light: at most $2s_1(T^{\diamond(k-1)})$. So
 $s_1(T^{\diamond k})\le2s_1(T^{\diamond(k-1)})$. By induction $s_0\le(n-1)^k$,
-$s_1\le2^k$; with (i), $\phi\le(2(n-1))^k$. Proposition 3.3 and Corollary 3.2 show that
-$A_k,B_k$ reach it ($|E|=(n-1)^k|A_k|=2^k|B_k|$, so $\phi(A_k,B_k)=(2(n-1))^k$), and then
+$s_1\le2^k$; with (i), $\phi\le(2(n-1))^k$ ($T^{\diamond k}$ is not constant, section 1).
+The exact degrees of Proposition 3.3 (2) show that $A_k,B_k$ reach it ($|E|=(n-1)^k|A_k|=2^k|B_k|$, so $\phi(A_k,B_k)=(2(n-1))^k$), and then
 equality holds in both sensitivity bounds. $\square$
 
 ## 6. Small cases
