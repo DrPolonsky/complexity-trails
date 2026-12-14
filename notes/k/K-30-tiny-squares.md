@@ -20,9 +20,10 @@ used). Nothing here is audited.
 - **Dual.** $f^d(x)=\neg f(\neg x)$. The dual of a formula (swap $\wedge$ and $\vee$, keep
   the literals) computes the dual function and has the same depth and leaves. $F$ is
   self-dual: $\mathrm{MAJ}_3^d=\mathrm{MAJ}_3$ and $(f\diamond g)^d=f^d\diamond g^d$.
-- **Words in the table.** "computed, exact": a complete search and a verified formula
-  meet. "computed, bound": one side only, with its method. "not decided": the interval and
-  the point where the search stopped.
+- **Words in the tables.** "computed, exact": a complete search decides the value.
+  "exact by bounds": an upper and a lower bound meet; the method of each is named.
+  "bound": one side only, with its method. "not decided": the interval and the point where
+  the search stopped.
 
 ## 1. Part (i): the two programs for N57
 
@@ -167,37 +168,209 @@ Program `checks/K-30b_classes3.py` (standard library), log `checks/K-30b_classes
   `notes/k/K-13-lower-bounds.md`; I read the statement and the start of the proof; the
   same bound is sourced in `notes/k/K-18-self-composition-table.md` through Wegener,
   Theorem 8.2), maximized over the 255 product sets $Q=W^3$, $W\subseteq\{0,\dots,7\}$
-  (every block in $W$), with $A,B$ the zeros and ones of $h\diamond h$ in $Q$; and
+  (every block in $W$), with $A,B$ the zeros and ones of $h\diamond h$ in $Q$; the
+  restriction bound of section 4, which holds for every $h$ that depends on all 3
+  variables, with $\ell=L(h)$:
+  $L(h\diamond h)\ge\min\{\sum_i\max(\ell,3m_i): m_i\ge1,\ m_0+m_1+m_2\ge\ell\}$, which is
+  9, 14, 17, 18, 26, 32 for $\ell=3,4,5,6,8,10$; and
   $D\ge\max(4,\lceil\log_2 L_{\mathrm{lower}}\rceil)$, since a formula of depth $d$ has at
   most $2^d$ leaves.
 
 Table of the 10 NPN classes (each row: the $G$-classes in it, by the representative
 number $\sum_x h(x)2^x$ of the program). $D(h)$, $L(h)$: computed, exact. The square:
-the intervals from the bounds just named; "exact" where they meet.
+the intervals from the bounds just named; "exact" where they meet. Where the lower bound
+differs between the $G$-classes of a row, the row gives the range.
 
-| NPN | example | $G$-classes | $D(h)$ | $L(h)$ | $D(h\diamond h)$ | $L(h\diamond h)$ |
-|---|---|---|---|---|---|---|
-| 0 | $x_0\wedge x_1\wedge x_2$ | 1, 2, 8, 128 | 2 | 3 | 4, exact | 9, exact |
-| 2 | $x_0\wedge(x_1\vee x_2)$ | 7, 11, 14, 42, 138, 168 | 2 | 3 | 4, exact | 9, exact |
-| 7 | $\mathrm{ite}(x_0,x_1,x_2)$ | 27, 46, 172 | 2 | 4 | 4, exact | $[9,16]$ |
-| 1 | 5 leaves | 6, 9, 40, 130 | 3 | 5 | $[4,6]$ | $[12,25]$ to $[16,25]$ |
-| 4 | $\mathrm{MAJ}_3$ | 23, 43, 142, 232 | 3 | 5 | $[5,6]$ (see 3) | $[15,25]$ (see 4) |
-| 5 | 6 leaves | 24, 126 | 3 | 6 | $[4,6]$ | $[9,36]$ |
-| 6 | 5 leaves | 25, 26, 44, 62, 110, 152 | 3 | 5 | $[4,6]$ | $[14,25]$ to $[16,25]$ |
-| 8 | 6 leaves | 30, 45, 106, 154 | 3 | 6 | $[5,6]$ | $[22,36]$ |
-| 3 | 8 leaves | 22, 41, 104, 134 | 4 | 8 | $[5,8]$ to $[6,8]$ | $[32,64]$ to $[41,64]$ |
-| 9 | $\oplus_3$ | 105, 150 | 4 | 10 | $[7,8]$ | $[81,100]$ |
+| NPN | example | $G$-classes | $D(h)$ | $L(h)$ | $D(h\diamond h)$ | $L(h\diamond h)$ | best lower bound for $L$ |
+|---|---|---|---|---|---|---|---|
+| 0 | $x_0\wedge x_1\wedge x_2$ | 1, 2, 8, 128 | 2 | 3 | 4, exact by bounds | 9, exact by bounds | 9 variables |
+| 2 | $x_0\wedge(x_1\vee x_2)$ | 7, 11, 14, 42, 138, 168 | 2 | 3 | 4, exact by bounds | 9, exact by bounds | 9 variables |
+| 7 | $\mathrm{ite}(x_0,x_1,x_2)$ | 27, 46, 172 | 2 | 4 | 4, exact by bounds | $[14,16]$ | restriction |
+| 1 | | 6, 9, 40, 130 | 3 | 5 | $[5,6]$ | $[17,25]$ | restriction |
+| 4 | $\mathrm{MAJ}_3$ | 23, 43, 142, 232 | 3 | 5 | $[5,6]$ | $[17,25]$ | restriction |
+| 6 | | 25, 26, 44, 62, 110, 152 | 3 | 5 | $[5,6]$ | $[17,25]$ | restriction |
+| 5 | | 24, 126 | 3 | 6 | $[5,6]$ | $[18,36]$ | restriction |
+| 8 | | 30, 45, 106, 154 | 3 | 6 | $[5,6]$ | $[22,36]$ | Khrapchenko |
+| 3 | | 22, 41, 104, 134 | 4 | 8 | $[5,8]$ to $[6,8]$ | $[32,64]$ to $[41,64]$ | Khrapchenko |
+| 9 | $\oplus_3$ | 105, 150 | 4 | 10 | $[7,8]$ | $[81,100]$ | Khrapchenko |
 
-The per-$G$-class values (the lower bounds differ inside an NPN class) are in the log,
-one line per class. "example" names a member only where I checked it by hand; the truth
-tables are in the log. For the $\mathrm{MAJ}_3$ row the depth interval $[5,6]$ is the
-audited lower bound of K-15b (all 512 inputs) and the half-cover test of section 3; the
-leaf interval is from section 4. For $\oplus_3$: $\oplus_3\diamond\oplus_3=\oplus_9$, and
-$L\ge81$ is Khrapchenko on all inputs; the depth is the open cell "7 or 8" of K-15b,
-section 5.
+The per-$G$-class values, with the truth table of each representative, are in the log,
+one line per class. "example" names a member only where I checked it by hand. Class 7 is
+the class of $\mathrm{ite}$: it is the only class with $D=2$, $L=4$ (log: the 24 functions
+of its three $G$-classes), and $\mathrm{ite}$ depends on all 3 variables with $D=2$, $L=4$.
+For the $\mathrm{MAJ}_3$ row the lower bound 5 on the depth agrees with the audited
+complete search of K-15b on all 512 inputs. For $\oplus_3$:
+$\oplus_3\diamond\oplus_3=\oplus_9$, $L\ge81$ is Khrapchenko on all inputs, and the depth
+is the open cell "7 or 8" of K-15b, section 5.
 
-Status: $D(h)$, $L(h)$ and the class counts are computed, exact. The 13 $G$-classes of
-NPN classes 0, 2 and 7 have $D(h\diamond h)=4$, computed, exact ($2D(h)=4$ meets the
-bound $\lceil\log_29\rceil=4$). The 10 $G$-classes of NPN classes 0 and 2 have
-$L(h\diamond h)=9$, exact. Every other cell is "computed, bound": no complete search on
-the square was run in this run, except for $\mathrm{MAJ}_3$ (section 3).
+Status: $D(h)$, $L(h)$ and the class counts are computed, exact (complete closure). The 13
+$G$-classes of NPN classes 0, 2 and 7 have $D(h\diamond h)=4$, exact by bounds (upper
+$2D(h)=4$ by substitution; lower $\lceil\log_29\rceil=4$ since all 9 variables occur;
+both derived). The 10 $G$-classes of NPN classes 0 and 2 have $L(h\diamond h)=9$, exact
+by bounds (upper $L(h)^2=9$, lower 9 variables). Every other cell is a pair of bounds:
+the Khrapchenko values are computed, the restriction and substitution bounds are
+derived. No complete search on a square was run in this run. Every kernel with $D(h)=3$ has $D(h\diamond h)\in\{5,6\}$
+(the restriction bound gives $L\ge17$, so $D\ge5$); whether any of them reaches 5 is the
+same open question as part (ii).
+
+## 3. Part (ii): is there a De Morgan formula of depth 5 for $F$?
+
+**Answer: not decided.** Known before this run (audited, K-15b, section 6):
+$5\le D(F)\le6$. This run adds no bound; it adds a second proof of $D(F)\ge5$, by hand
+(section 4).
+
+### 3.1 The SAT program, read
+
+`checks/K-30_tiny_square_depth.py` (given; unchanged; run through the wrapper
+`checks/K-30b_run_sat.py`, which imports it and calls its own functions with one worker:
+the given `run_batch` runs two instances side by side by default).
+
+- *Encoding.* A formula of depth at most $d$ is padded to the complete binary tree of
+  depth $d$ (a literal $\ell$ above the bottom becomes $\ell\wedge\ell$; this keeps the
+  function and the depth). Variables: a gate type per inner node, a one-hot literal per
+  leaf, the value of every node on every input in the set used. Gate clauses are the full
+  Tseitin clauses of "$V=A\wedge B$ if AND, $V=A\vee B$ if OR". The root is fixed to the
+  table on every input used. I read every clause of `encode`; I found no error.
+- *lex.* At every gate the value vector of the left child is lexicographically at most
+  that of the right child. It keeps a solution: swap children bottom-up; gates are
+  commutative; a swap changes no leaf count.
+- *root_or.* The root is OR. For a self-dual target only: dualize a solution with an AND
+  root (swap all gates, keep the literals: the dual formula computes $F^d=F$; for the
+  padded tree the swap keeps the padding valid). Leaf counts per variable are unchanged.
+- *blocks (counts).* Leaf counts per variable are sorted inside each block and the block
+  totals are sorted. It keeps a solution: $F$ is invariant under $S_3\wr S_3$; apply the
+  permutation that sorts, then re-sort children by lex (this does not change counts).
+- *minima.* Every variable occurs; every row (block) and every column carries at least 5
+  leaves. The program cites "Proposition 36.4" for this; that proposition is not in the
+  repository. A proof: for block $i$, set one other block to $111$ and the third to $000$;
+  $F$ becomes $\mathrm{MAJ}_3$ of block $i$. Setting variables to constants and
+  simplifying leaves a formula whose leaves are among the leaves on the free variables. So
+  the leaves on block $i$ are at least $L(\mathrm{MAJ}_3)=5$ (computed, exact, section 2).
+  For a column (more generally any choice of one variable $x_{ij_i}$ per block), set the
+  other two variables of each block to 0 and 1: $F$ becomes $\mathrm{MAJ}_3$ of the three
+  chosen variables. These are properties of every formula for $F$, so they cut no solution.
+- *Refinement.* Solve on a subset of inputs; if the formula is wrong somewhere, add up to
+  24 inputs where it is wrong and solve again. "unsat" on a subset implies "unsat" on all
+  inputs (fewer constraints), also with the options, since each option keeps a solution
+  on all inputs and the restriction of that solution is a solution on the subset.
+- *Solver.* CaDiCaL 1.9.5 through python-sat 1.9.dev27. An "unsat" answer is not
+  certified by a proof checker.
+
+### 3.2 Runs
+
+All under the memory watch, one at a time, one worker. Logs: `checks/K-30b_run_sat_sanity.log`,
+`checks/K-30b_run_sat_d5.log`, `checks/K-30b_half_cover.log`.
+
+- *Tests of the encoder* (limit 150 s each). The eight small tests of the program (AND3,
+  MAJ3, XOR3, $T_2^4$ at their depth and one below): all as expected (0.5 s each; each
+  formula found is re-verified on all inputs). A weakness of these tests: three of the four
+  "expect unsat" cases are decided by the leaf minima alone, not by the gate clauses
+  ($\mathrm{MAJ}_3$ at depth 2: 4 leaves against a minimum of 5; $\oplus_3$ at depth 3: 8
+  against 9; $T_2^4$ at depth 2: 4 against 8). Only "AND3 depth 1" tests an unsat answer
+  of the gate clauses. Control C2 of 3.3 is a second such test, of the same encoder at
+  size 9 variables (unsat, as part (i) predicts). The control "$F$ at depth 6, refinement from
+  the 54 min/max points, all options", where a formula exists: **timeout at 150 s**. So
+  the solver did not find a known solution of depth 6 within 150 s. Peak 0.41 GB.
+- *Depth 5* ("d5 general, all options, refinement from 54 points", limit 600 s):
+  **timeout at 600 s** (peak 0.38 GB). The given program reports no round count on a
+  timeout, so the stopping point is: the refinement loop was inside a solver call at
+  600 s; the number of rounds done and inputs added is not known. Nothing is decided.
+
+### 3.3 A method of my own: the half cover (tried; not decisive)
+
+`checks/K-30b_half_cover.py`. *Lemma (derived).* Let $Q\subseteq F^{-1}(1)$ and
+$t=\lceil|Q|/2\rceil$. If no formula $g$ of depth at most 4 is 0 on every zero of $F$ and
+1 on at least $t$ points of $Q$, then $D(F)\ge6$. *Proof.* By self-duality a formula of
+depth at most 5 can be taken as $g_1\vee g_2$ with $D(g_i)\le4$ (a formula of depth at most
+4 is $g\vee g$). Then $g_i\le F$ and $g_1,g_2$ together accept $Q$; one accepts at least
+$t$ points of $Q$. $\square$
+
+The SAT question of the lemma uses the encoder of the given program on the inputs
+$Z\cup Q$ ($Z$ = all 256 zeros, root 0), with the root constraints on $Q$ replaced by a
+totalizer "at least $t$". Options: lex and blocks; both keep a solution because the
+constraint set is invariant under $S_3\wr S_3$ when $Z$ and $Q$ are. Not used: root_or,
+each_var, minima ($g$ need not depend on every variable). Chosen
+$Q=Q_{81}$: every block of weight 1 or 2 and exactly two block majorities 1 (81 points);
+$t=41$. $\mathrm{MAJ}_3(\text{block }0)\wedge\mathrm{MAJ}_3(\text{block }1)$ has depth 4,
+is below $F$, and accepts 27 of $Q_{81}$; the formula
+$\mathrm{MAJ}_3(\text{block }0)\wedge\big((x_{10}\wedge x_{11})\vee(x_{10}\wedge x_{12})\vee
+(x_{20}\wedge x_{21})\vee(x_{20}\wedge x_{22})\big)$ has depth 4, is below $F$, and
+accepts 36. Both counts and both inclusions in $F$ are checked on all 512 inputs in
+`checks/K-30b_classes3.log`.
+
+Controls (limit 150 s each; peak in the log):
+
+- C1: monotone literals, $Z$ = the 27 maximal zeros, $Q$ = the 27 minimal ones, $t=12$:
+  **sat** in 15.6 s; the formula found is below $F$ on all 512 inputs and accepts 12.
+- C2: the same with $t=13$: **unsat** in 88.8 s. With C1 this is a third method for the
+  value 12 of N57, claim 3.
+- C3: De Morgan, $Z$ = all zeros, $Q=Q_{81}$, $t=27$, where a solution is known: **timeout
+  at 150 s**.
+
+So the solver does not find a known solution of this size within 150 s, and the main
+instance ($t=41$) was not run: a timeout there would decide nothing, and the time of the
+run was given to the depth-5 attempt. The lemma stays available; a smaller pair
+$(Z,Q)$ or a records method could test it.
+
+### 3.4 Why the records method of part (i) does not carry over
+
+On the 54 min/max points the De Morgan depth is 4 (K-15b, audited), so records on those
+points cannot give 6. On all 512 inputs the records of depth 3 over 18 literals are far
+too many for the cap (K-15b: level 2 alone has 45750 maximal rectangles; level 3 was out
+of reach). I did not try a records method in this run.
+
+## 4. Part (iii): the number of leaves of $F$
+
+**$17\le L(F)\le25$. Not decided.**
+
+- *Upper 25 (computed).* $\mathrm{MAJ}_3(a,b,c)=(a\wedge b)\vee(c\wedge(a\vee b))$
+  has 5 leaves and depth 3. Substitute it, on block $i$, for each $y_i$ in the same formula
+  of the outer $\mathrm{MAJ}_3$: a monotone formula for $F$ with 25 leaves and depth 6.
+  It computes $F$ on all 512 inputs (`checks/K-30b_classes3.log`, computed). Program A
+  also checks its record against the target (part (i)). The formula of K-15b (`maj3_composed`, audited, verified on
+  512 inputs) has 36 leaves; it uses a 6-leaf formula of $\mathrm{MAJ}_3$.
+- *Lower 17 (derived).* Let $n_{ij}$ be the number of leaves on $x_{3i+j}$ in a formula
+  for $F$, $r_i=\sum_jn_{ij}$, $m_i=\min_jn_{ij}$. By the two restrictions of 3.1
+  ("minima"): $r_i\ge5$ for each block, and $\sum_in_{ij_i}\ge5$ for every choice
+  $j_0,j_1,j_2$; take $j_i$ with $n_{ij_i}=m_i$: $\sum_im_i\ge5$. Also $r_i\ge3m_i$. So
+  $L\ge\sum_i\max(5,3m_i)$ with $m_i\ge1$ integers and $\sum m_i\ge5$. Some $m_i\ge2$ (three
+  ones sum to 3). If one $m_i\ge3$: $L\ge9+5+5=19$. Else at least two $m_i=2$:
+  $L\ge6+6+5=17$. So $L(F)\ge17$. It uses only $L(\mathrm{MAJ}_3)=5$ (computed, exact).
+  Since $17>16=2^4$, it also gives $D(F)\ge5$, the bound of K-15b, by hand.
+- *The same for every kernel (derived).* Let $h$ depend on all 3 variables, $\ell=L(h)$.
+  Block $i$: fix the outer inputs $j,k\ne i$ to constants under which $h$ still depends
+  on $y_i$ (they exist since $h$ depends on $y_i$), and fix blocks $j,k$ to inputs that
+  give those values ($h$ is not constant). Then $h\diamond h$ becomes $h$ or $\neg h$ on
+  block $i$, so block $i$ carries at least $\ell$ leaves ($L(\neg h)=L(h)$ by De Morgan).
+  One variable $x_{ij_i}$ per block: fix the other two variables of block $i$ so that $h$
+  on block $i$ still depends on $x_{ij_i}$; it becomes $x_{ij_i}$ or $\neg x_{ij_i}$, and
+  $h\diamond h$ becomes $h$ of three literals, with $L=\ell$. The count above with $\ell$
+  in place of 5 gives the bound used in section 2.
+- Khrapchenko's bound gives only 9 here (all 255 product sets, section 2); on the sets
+  with every block of weight 1 or 2: $324^2/(108\cdot108)=9$.
+
+## 5. What differs from seed N57
+
+- Claims 1 to 4: every count is reproduced by both programs (1.3). The argument is
+  complete for monotone formulas (1.2). Not a difference, a reading: "369 pairs" in claim 3
+  counts ordered pairs of records under the enumeration rule of the programs (1.3), not
+  functions.
+- Claim 4 calls the formula of depth 6 "the formula of sheet K-15". The formula verified
+  on 512 inputs in the audited K-15b has 36 leaves; the 25-leaf formula of claim 5 is the
+  substitution of section 4, verified here on all 512 inputs.
+- Claim 6: "between 16 and 25" for $L(F)$. The seed gives no proof of 16. The lower
+  bound here is 17 (section 4, derived); 16 is not wrong, only weaker.
+- Claim 6: the SAT search at depth 5 and 6 times out. Confirmed with one worker: depth 6
+  with refinement, 150 s, timeout; depth 5 with refinement, one worker, 600 s, timeout.
+
+## 6. Not verified
+
+- The SAT solver's answers "unsat" (C2) are not certified by a proof checker.
+- The claim that the four $G$-classes of the $\mathrm{MAJ}_3$ family have squares of the
+  same depth (section 2) is argued by hand only.
+- "Proposition 36.4", cited by the SAT program, was not found in the repository; the
+  constraint it names is proved in 3.1 instead.
+- I did not check the K-15b programs again; their results are used as audited.
+- Khrapchenko's bound is used as Lemma 3.1 of `notes/k/K-13-lower-bounds.md`: I read its
+  statement and the start of its proof. The board lists the first half of K-13 (the lower
+  bounds of N25) as audited-pass; I did not check which items that audit covers.

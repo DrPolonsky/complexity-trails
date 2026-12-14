@@ -24,8 +24,14 @@ What it computes.
    L(f) >= |E(A,B)|^2 / (|A||B|) (K-13, Lemma 3.1) for A = f^{-1}(0) n Q, B = f^{-1}(1) n Q,
    where Q runs over the 255 sets W^3 (every block in W, W a non-empty subset of {0..7}).
    Then D >= ceil(log2 L) since a formula of depth d has at most 2^d leaves.
+   A second lower bound by restrictions (argued in notes/k/K-30-tiny-squares.md, section 4):
+   with l = L(h), n_ij the leaves on variable j of block i, every block carries >= l leaves and
+   every choice of one variable per block carries >= l leaves; so
+   L(h<>h) >= min { sum_i max(l, 3 m_i) : m_i >= 1 integers, m_0 + m_1 + m_2 >= l }.
    Upper bounds by substitution: D(h<>h) <= 2 D(h), L(h<>h) <= L(h)^2 (substitute a formula of h,
    or of ~h with the same depth and leaves, for each literal of the outer formula).
+4. For F = MAJ3<>MAJ3: evaluates on all 512 inputs the 25-leaf formula and the two depth-4 formulas
+   of the note, section 3.3.
 Run: python3 K-30b_classes3.py   (writes K-30b_classes3.json in the working directory)
 """
 import json
@@ -164,6 +170,17 @@ def anf_desc(h):
     return "".join(str(ev(h, x)) for x in range(8))
 
 
+def restrict_bound(l):
+    best = None
+    for m0 in range(1, l + 1):
+        for m1 in range(1, l + 1):
+            for m2 in range(1, l + 1):
+                if m0 + m1 + m2 >= l:
+                    v = sum(max(l, 3 * m) for m in (m0, m1, m2))
+                    best = v if best is None else min(best, v)
+    return best
+
+
 rows = []
 for c in classesG:
     tab = square(c)
@@ -174,15 +191,15 @@ for c in classesG:
         phi, e, a, b = khrap(tab, Q)
         if phi > best[0] + 1e-12:
             best = (phi, W, e, a, b)
-    Lk = math.ceil(best[0] - 1e-9)
-    Dk = max(4, math.ceil(math.log2(Lk)) if Lk > 0 else 0)
+    Lk = max(9, math.ceil(best[0] - 1e-9), restrict_bound(L[c]))
+    Dk = max(4, math.ceil(math.log2(Lk)))
     npn = min(orbit_NPN(c))
     rows.append(dict(rep=c, table=anf_desc(c), G_orbit=len(orbit_G(c)), npn_class=classesN.index(npn),
                      D=D[c], L=L[c], monotone=all(ev(c, x) <= ev(c, x | (1 << p)) for x in range(8) for p in range(3)),
                      self_dual=(dual(c) == c),
                      sq_D_upper=2 * D[c], sq_L_upper=L[c] ** 2,
                      sq_khr_phi=round(best[0], 4), sq_khr_W=best[1], sq_khr_edges=best[2], sq_khr_A=best[3], sq_khr_B=best[4],
-                     sq_L_lower=max(9, Lk), sq_D_lower=Dk))
+                     sq_L_restrict=restrict_bound(L[c]), sq_L_lower=Lk, sq_D_lower=Dk))
 
 print("functions on 3 bits: 256; depending on all 3: %d" % len(ALL3))
 print("classes under G (permutations x duality, order 12): %d;  NPN classes: %d" % (len(classesG), len(classesN)))
@@ -190,15 +207,33 @@ print("distribution of D over all 256 functions:", {v: sum(1 for f in D if D[f] 
 print("distribution of L over all 256 functions:", {v: sum(1 for f in L if L[f] == v) for v in sorted(set(L.values()))})
 print("check: D(MAJ3) = %d, L(MAJ3) = %d, D(XOR3) = %d, L(XOR3) = %d" % (D[0b11101000], L[0b11101000], D[0b10010110], L[0b10010110]))
 print()
-print("G-class rep (table h(0)..h(7)), orbit size, NPN class, monotone, self-dual, D(h), L(h); square: D in [lo, hi], L in [lo, hi]; Khrapchenko W (blocks in W), edges, |A|, |B|, phi")
+print("restriction bound by l = L(h):", {l: restrict_bound(l) for l in sorted(set(L[c] for c in classesG))})
+print("G-class rep (table h(0)..h(7)), orbit size, NPN class, monotone, self-dual, D(h), L(h); square: D in [lo, hi], L in [lo, hi]; Khrapchenko W (blocks in W), edges, |A|, |B|, phi; restriction bound")
 for r in rows:
-    print("%3d %s |G|=%2d npn=%2d mono=%d sd=%d  D=%d L=%2d   D(sq) in [%d,%d]  L(sq) in [%d,%d]   W=%s e=%d A=%d B=%d phi=%.3f" % (
+    print("%3d %s |G|=%2d npn=%2d mono=%d sd=%d  D=%d L=%2d   D(sq) in [%d,%d]  L(sq) in [%d,%d]   W=%s e=%d A=%d B=%d phi=%.3f restr=%d" % (
         r["rep"], r["table"], r["G_orbit"], r["npn_class"], r["monotone"], r["self_dual"], r["D"], r["L"],
         r["sq_D_lower"], r["sq_D_upper"], r["sq_L_lower"], r["sq_L_upper"],
-        format(r["sq_khr_W"], "08b")[::-1], r["sq_khr_edges"], r["sq_khr_A"], r["sq_khr_B"], r["sq_khr_phi"]))
+        format(r["sq_khr_W"], "08b")[::-1], r["sq_khr_edges"], r["sq_khr_A"], r["sq_khr_B"], r["sq_khr_phi"], r["sq_L_restrict"]))
 exact = [r for r in rows if r["sq_D_lower"] == r["sq_D_upper"]]
 print()
 print("classes with D(h<>h) exact by these bounds alone: %d of %d" % (len(exact), len(rows)))
+# 4. Checks for F = MAJ3<>MAJ3 used in the note (sections 3.3 and 4), evaluated on all 512 inputs.
+FT = square(0b11101000)
+b = lambda x, i, j: (x >> (3 * i + j)) & 1
+def maj_f(a, b_, c):                       # the 5-leaf formula (a & b) | (c & (a | b))
+    return (a & b_) | (c & (a | b_))
+def M(x, i):
+    return maj_f(b(x, i, 0), b(x, i, 1), b(x, i, 2))
+f25 = [maj_f(M(x, 0), M(x, 1), M(x, 2)) for x in range(512)]
+print()
+print("F: the 25-leaf formula (5-leaf MAJ3 substituted into itself; depth 3+3=6) computes F on all 512 inputs:", f25 == FT)
+wt = lambda x, i: bin((x >> (3 * i)) & 7).count("1")
+Q81 = [x for x in range(512) if all(1 <= wt(x, i) <= 2 for i in range(3)) and sum(wt(x, i) == 2 for i in range(3)) == 2]
+g27 = [M(x, 0) & M(x, 1) for x in range(512)]
+g36 = [M(x, 0) & ((b(x, 1, 0) & b(x, 1, 1)) | (b(x, 1, 0) & b(x, 1, 2)) | (b(x, 2, 0) & b(x, 2, 1)) | (b(x, 2, 0) & b(x, 2, 2))) for x in range(512)]
+for name, g in (("MAJ3(block0) & MAJ3(block1)", g27), ("MAJ3(block0) & ((x10&x11)|(x10&x12)|(x20&x21)|(x20&x22))", g36)):
+    print("F: %s (depth 4): below F on all inputs: %s; accepts %d of the %d points of Q81" % (
+        name, all(g[x] <= FT[x] for x in range(512)), sum(g[x] for x in Q81), len(Q81)))
 json.dump(dict(classesG=rows, nclassesG=len(classesG), nclassesNPN=len(classesN), n_all3=len(ALL3)),
           open("K-30b_classes3.json", "w"), indent=1)
 print("(%.1f s)" % (time.time() - T0))
