@@ -1,0 +1,94 @@
+Mon Dec 14 03:02 EST 2026
+command: python3 /Users/andrewpolonsky/ai/CT/complexity-trails/tools/mem_watch.py run --gb 2 --minutes 5 -- python3 checks/audit_K-06_fourth_quotes.py
+(note at commit fe324f7; file names cut to 12 characters by the script)
+note l. 31 | for every $C$, $L(\mathrm{pad}_CA,N)\ge N^{1+\varepsilon}$ infinitely  | NOT FOUND
+note l. 32 | $A$ has no polynomial-size formulas | NOT FOUND
+note l. 42 | cited from Karchmer and Wigderson | K-02-karchme l. 494
+note l. 43 | the circuit convention [is] not stated in the source | NOT FOUND
+note l. 43 | a formula is a protocol with the same tree | NOT FOUND
+note l. 44 | not found in this paper | K-02-karchme l. 496
+note l. 87 | None of the bounds recorded in the sheets is a depth lower bound in th | K-05-oracle- l. 504
+note l. 91 | every hypothesis | M-10-thresho l. 530
+note l. 103 | The paper reports no lower bound | M-10-thresho l. 686
+note l. 105 | by inspection | K-05-prior-a l. 571; M-10-thresho l. 588
+note l. 108 | is not printed | K-18-self-co l. 262; M-10-thresho l. 684; M-03-lipton- l. 174
+note l. 138 | separate | K-03a-compos l. 337; K-05-prior-a l. 150; K-04-prior-a l. 280; K-12-k-level l. 100; M-10-thresho l. 46; M-08-constan l. 352; M-03-lipton- l. 159; R-02-natural l. 45; 2026-12-13-K l. 26
+note l. 142 | not stated in the source | K-05-oracle- l. 122; K-03b-compos l. 378; K-03a-compos l. 145; K-05-prior-a l. 217; K-04-composi l. 600; K-04-prior-a l. 171; K-02-karchme l. 175; K-18-self-co l. 286; M-10-thresho l. 73; M-03-lipton- l. 221; R-02-natural l. 360
+note l. 152 | the case $k=2$ of the step of K-04 Lemma 7 (variant with distinct func | K-05-oracle- l. 890
+note l. 153 | shows nothing for large $k$ | K-05-oracle- l. 891
+note l. 164 | it gives no gain for a second hard level | K-05-oracle- l. 677; M-10-thresho l. 179
+note l. 180 | does not seem | M-10-thresho l. 275; R-02-natural l. 472
+note l. 181 | not recorded | K-05-oracle- l. 911; K-04-prior-a l. 36; K-18-self-co l. 271; M-10-thresho l. 12; R-02-natural l. 405
+note l. 182 | not stated | K-05-oracle- l. 120; K-03b-compos l. 262; K-03a-compos l. 145; K-05-prior-a l. 201; K-04-composi l. 600; K-04-prior-a l. 171; K-02-karchme l. 96; K-18-self-co l. 57; M-10-thresho l. 73; M-03-lipton- l. 64; R-02-natural l. 360
+note l. 201 | every hypothesis | M-10-thresho l. 530
+note l. 203 | My reading: it gives nothing for two random levels | K-05-oracle- l. 864
+note l. 204 | I derive no depth gain from any of them | K-05-oracle- l. 777
+note l. 205 | None has two random functions | K-05-oracle- l. 870
+note l. 207 | no gain for a second hard level | K-05-oracle- l. 677; M-10-thresho l. 179
+note l. 212 | no gain for a second hard level | K-05-oracle- l. 677; M-10-thresho l. 179
+note l. 218 | No sheet records a value of $D(T_2^m)$ | K-18-self-co l. 153
+note l. 222 | is a depth lower bound in the fan-in-2 model ... stated to survive | K-05-oracle- l. 504
+note l. 227 | not argued | K-05-oracle- l. 465; K-03b-compos l. 425; K-04-composi l. 579
+note l. 245 | Lemma 7 and its variant | 2026-12-09-K l. 54
+note l. 246 | KRW 5.2, BKRVV, GMWW (i) and Mihajlin, Smal use the same induction, ad | K-04-composi l. 687
+note l. 248 | does not seem to translate into a useful statement about *formula* siz | M-10-thresho l. 497
+note l. 249 | the case $k=2$ of the step of K-04 Lemma 7 ... shows nothing for large | K-05-oracle- l. 890
+note l. 252 | does not say | K-05-oracle- l. 455; K-03b-compos l. 173; K-03a-compos l. 462; K-04-prior-a l. 339; K-02-karchme l. 81; M-03-lipton- l. 166; R-02-natural l. 392; 2026-12-09-K l. 70; 2026-12-09-K l. 77
+note l. 256 | Open | K-03b-compos l. 44; K-03a-compos l. 31; K-05-prior-a l. 83; K-04-composi l. 465; K-04-prior-a l. 91; K-02-karchme l. 10; M-10-thresho l. 527; M-03-lipton- l. 17; R-02-natural l. 23; 2026-12-09-K l. 75; 2026-12-09-K l. 71; 2026-12-13-K l. 82
+note l. 258 | one definition that no sheet records | 2026-12-09-K l. 60
+note l. 259 | dR p. 3; Me p. 3; Wu p. 3 | K-03b-compos l. 438; M-10-thresho l. 232
+note l. 259 | as the papers report | M-10-thresho l. 232
+note l. 263 | by inspection | K-05-prior-a l. 571; M-10-thresho l. 588
+note l. 264 | no permitted sheet records $3.1n-o(n)$ | M-10-thresho l. 1074
+note l. 266 | sections | K-03b-compos l. 865; K-03a-compos l. 101; K-04-prior-a l. 119; K-12-k-level l. 477; M-10-thresho l. 24; M-08-constan l. 306; R-02-natural l. 8
+note l. 270 | holds outright | M-10-thresho l. 444
+note l. 270 | separate | K-03a-compos l. 337; K-05-prior-a l. 150; K-04-prior-a l. 280; K-12-k-level l. 100; M-10-thresho l. 46; M-08-constan l. 352; M-03-lipton- l. 159; R-02-natural l. 45; 2026-12-13-K l. 26
+note l. 273 | why both levels random | NOT FOUND
+note l. 278 | not recorded | K-05-oracle- l. 911; K-04-prior-a l. 36; K-18-self-co l. 271; M-10-thresho l. 12; R-02-natural l. 405
+note l. 280 | only the upper half proved | NOT FOUND
+note l. 281 | No sheet records a value of $D(T_2^m)$ | K-18-self-co l. 153
+note l. 292 | The note gives no 'no source found' sentence for this row | NOT FOUND
+note l. 292 | Threshold of the same order ... in Meir 2020 | K-04-composi l. 684; K-04-prior-a l. 696
+note l. 296 | the seed's statement in its words | NOT FOUND
+note l. 296 | the seed's inequality | M-08-constan l. 441
+note l. 301 | bounds nothing | NOT FOUND
+note l. 313 | does not seem | M-10-thresho l. 275; R-02-natural l. 472
+note l. 326 | Not audited | M-10-thresho l. 670; M-03-lipton- l. 393
+note l. 327 | which holds outright for non-uniform $\mathsf{NC}^1$ | M-10-thresho l. 444
+note l. 328 | the second audit found the steps correct | M-10-thresho l. 448
+note l. 330 | Not stated in M-03 | M-10-thresho l. 705
+note l. 339 | No sheet records a value of $D(T_2^m)$ | K-18-self-co l. 153
+note l. 355 | What the sheets record for class (iii). Formula-size bounds with a gen | K-05-oracle- l. 770
+note l. 364 | MS-1, with the equality of depth and the communication complexity of t | K-05-oracle- l. 777
+note l. 368 | For $g$ uniformly random on $m'\ge m$ bits, FMT-1 cannot give one (my  | K-05-oracle- l. 780
+note l. 370 | **No source found** that states a gain $D(h\diamond g)\ge D(g)+\omega( | K-05-oracle- l. 791
+note l. 375 | (ii) *Inner parity of every size* (**Ta-1 reading**, Section 5.3). For | K-05-oracle- l. 749
+note l. 380 | Ta-1 reading | K-05-oracle- l. 43; M-10-thresho l. 32; 2026-12-09-K l. 9
+note l. 382 | inner parity of every size gets $\log L(h)-O(1)$ (Lemma C, Ta-1 readin | K-05-oracle- l. 45
+note l. 384 | It charges for one level, the outer one; it gets the inner level's cos | K-05-oracle- l. 675
+note l. 387 | Formula size. Filmus, Meir, Tal, Thm 8.1, p. 33, with Remark 7.8, p. 3 | K-05-oracle- l. 860
+note l. 393 | Wu-4 ...: outer the universal relation $U_m$, inner a random $f$ on $n | K-05-oracle- l. 866
+note l. 399 | holds when either $f$ or $g$ is the AND or the OR function | K-03b-compos l. 463; K-05-prior-a l. 617; 2026-12-09-K l. 106
+note l. 400 | stated on p. 3 without a theorem number or a citation in that sentence | K-05-prior-a l. 617
+note l. 401 | The note makes no claim about it | 2026-12-09-K l. 107
+note l. 408 | derived here | K-05-oracle- l. 46; K-12-k-level l. 150; M-10-thresho l. 85
+note l. 411 | no $t$ above $\log n+6$ | NOT FOUND
+note l. 417 | In no file of Annex A | NOT FOUND
+note l. 420 | Nine sources | NOT FOUND
+note l. 422 | For it | NOT FOUND
+note l. 423 | not recorded | K-05-oracle- l. 911; K-04-prior-a l. 36; K-18-self-co l. 271; M-10-thresho l. 12; R-02-natural l. 405
+quotations: 76 ; found nowhere: 13
+  note l. 31: for every $C$, $L(\mathrm{pad}_CA,N)\ge N^{1+\varepsilon}$ infinitely often
+  note l. 32: $A$ has no polynomial-size formulas
+  note l. 43: the circuit convention [is] not stated in the source
+  note l. 43: a formula is a protocol with the same tree
+  note l. 273: why both levels random
+  note l. 280: only the upper half proved
+  note l. 292: The note gives no 'no source found' sentence for this row
+  note l. 296: the seed's statement in its words
+  note l. 301: bounds nothing
+  note l. 411: no $t$ above $\log n+6$
+  note l. 417: In no file of Annex A
+  note l. 420: Nine sources
+  note l. 422: For it
+mem_watch: peak 0.01 GB of a cap of 2.0 GB (read about once a second); 1 s; exit 0
