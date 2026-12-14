@@ -71,9 +71,9 @@ with $b$ are for $n=2^b$ only. Sections 2 and 3 state each result for general $n
 **Lemma 1.1 (restriction).** Let $F$ be a formula, possibly with constant leaves, and
 let $\rho$ fix some of the variables to constants. Then there is a formula $F'$ that is
 either a single constant leaf or a formula without constants, such that: $F'$ computes
-the restriction $F|_\rho$; the leaves of $F'$ are some of the leaves of $F$ on variables
-not fixed by $\rho$, each with its literal; the depth of $F'$ is at most that of $F$; and
-$F'$ is monotone if $F$ is.
+the restriction $F|_\rho$; if $F'$ is not a constant leaf, the leaves of $F'$ are some of
+the leaves of $F$ on variables not fixed by $\rho$, each with its literal; the depth of
+$F'$ is at most that of $F$; and $F'$ is monotone if $F$ is.
 
 *Proof.* Replace each leaf on a fixed variable by the constant that its literal takes.
 Then simplify from the leaves up. At a gate with children already simplified to $G'$,
@@ -84,7 +84,8 @@ the function, removes leaves only, never adds a gate on a path, and adds no nega
 $\square$
 
 So if $f$ is not constant and $F$ computes $f$ with constants allowed, Lemma 1.1 with
-$\rho$ empty gives a formula without constants, no larger and no deeper.
+$\rho$ empty gives a formula $F'$ for $f$; $F'$ is not a constant leaf, since $f$ is not
+constant; so $F'$ has no constants, and it is no larger and no deeper than $F$.
 
 **Lemma 1.2 (depth and leaves).** A formula of depth $d$ has at most $2^d$ leaves. Hence
 $D(f)\ge\lceil\log L(f)\rceil$ and $D_m(f)\ge\lceil\log L_m(f)\rceil$.
@@ -98,13 +99,23 @@ $\bar F$ computing $\neg F$, with the same number of leaves and the same depth. 
 $j,k\ge0$: $a(j+k)\le a(j)+a(k)$ and $a_m(j+k)\le a_m(j)+a_m(k)$.
 
 *Proof.* (i) Exchange $\wedge$ and $\vee$ and replace each literal by its negation (De
-Morgan's laws, by induction on $F$). (ii) $T^{\diamond(j+k)}=T^{\diamond j}\diamond
-T^{\diamond k}$: the tree of height $j+k$ is the tree of height $j$ with a tree of height
-$k$ hung below each of its $n^j$ leaves. Take a formula $F$ for $T^{\diamond j}$ of depth
+Morgan's laws, by induction on $F$). (ii) First the identity. For an input $x$ of
+$n^{j+k}$ bits let $x^{[1]},\dots,x^{[n^j]}$ be its consecutive blocks of $n^k$ bits, and
+put $y(x)=\bigl(T^{\diamond k}(x^{[1]}),\dots,T^{\diamond k}(x^{[n^j]})\bigr)$. Claim: for
+all $j,k\ge0$, $T^{\diamond(j+k)}(x)=T^{\diamond j}(y(x))$. Induction on $j$. For $j=0$
+there is one block, $x^{[1]}=x$, and $T^{\diamond0}(y)=y_1=T^{\diamond k}(x)$. Step
+$j\to j+1$: by definition $T^{\diamond(j+1+k)}(x)=T\bigl(T^{\diamond(j+k)}(x^{(1)}),\dots,
+T^{\diamond(j+k)}(x^{(n)})\bigr)$, where $x^{(i)}$ is the $i$-th consecutive block of
+$n^{j+k}$ bits. The $w$-th block of $n^k$ bits of $x^{(i)}$ is the block
+$x^{[(i-1)n^j+w]}$ of $x$. So by the induction hypothesis $T^{\diamond(j+k)}(x^{(i)})=
+T^{\diamond j}(y^{(i)})$, where $y^{(i)}$ is the $i$-th consecutive block of $n^j$ entries
+of $y(x)$ (now $y(x)$ has $n^{j+1}$ entries). Hence $T^{\diamond(j+1+k)}(x)=
+T\bigl(T^{\diamond j}(y^{(1)}),\dots,T^{\diamond j}(y^{(n)})\bigr)=T^{\diamond(j+1)}(y(x))$,
+by the definition of $T^{\diamond(j+1)}$. Now take a formula $F$ for $T^{\diamond j}$ of depth
 $a(j)$ and a formula $G$ for $T^{\diamond k}$ of depth $a(k)$. Replace each leaf $x_v$ of
-$F$ by a copy of $G$ on the $v$-th block of $n^k$ variables, and each leaf $\neg x_v$ by a
-copy of $\bar G$ on that block. The result computes $T^{\diamond(j+k)}$ and has depth at
-most $a(j)+a(k)$. In the monotone case there are no leaves $\neg x_v$. $\square$
+$F$ by a copy of $G$ on the block $x^{[v]}$, and each leaf $\neg x_v$ by a copy of $\bar G$
+on that block. The result computes $T^{\diamond j}(y(x))=T^{\diamond(j+k)}(x)$ and has
+depth at most $a(j)+a(k)$. In the monotone case there are no leaves $\neg x_v$. $\square$
 
 **Lemma 1.4 (Fekete).** If $s(0)=0$, $s(k)\ge0$ and $s(j+k)\le s(j)+s(k)$ for all
 $j,k\ge0$, then $\lim_k s(k)/k$ exists and equals $\inf_{k\ge1}s(k)/k$.
@@ -114,7 +125,9 @@ $0\le r<m$: $s(k)\le q\,s(m)+s(r)\le\frac km s(m)+\max_{r<m}s(r)$. So
 $\limsup_k s(k)/k\le s(m)/m$ for every $m$, hence $\le\sigma$. And
 $\liminf_k s(k)/k\ge\sigma$ by the definition of $\sigma$. $\square$
 
-With Lemma 1.3 (ii), $\delta(T)$ exists and $\delta(T)=\inf_{k\ge1}a(k)/k$. So **every
+With Lemma 1.3 (ii), $\delta(T)$ exists and $\delta(T)=\inf_{k\ge1}a(k)/k$. In the same
+way, with the monotone part of Lemma 1.3 (ii), $a_m(0)=0$ and $a_m\ge0$, the limit
+$\delta_m(T)=\lim_ka_m(k)/k$ exists and equals $\inf_{k\ge1}a_m(k)/k$. So **every
 lower bound $a(k)\ge ck$ that holds for all $k\ge1$ gives $\delta(T)\ge c$.**
 
 ## 2. N25 (a): the recursion by restriction
@@ -132,9 +145,9 @@ $T^{\diamond(k-1)}(x^{(j)})=1$ and $T^{\diamond(k-1)}(x^{(l)})=0$ (section 1). S
 gate $T$ sees the value $1$ from block $j$, the value 0 from every block $l$, and
 $z=T^{\diamond(k-1)}(x^{(i)})$ from block $i$. It is 1 iff $z=1$. So
 $T^{\diamond k}|_\rho=T^{\diamond(k-1)}(x^{(i)})$, a function of block $i$ that is not
-constant. Lemma 1.1 gives a formula $F'$ for it whose leaves are some of the leaves of
-$F$ on block $i$. $F'$ is not a constant leaf, since the function is not constant. So
-$F$ has at least $L(F')\ge L(T^{\diamond(k-1)})$ leaves on block $i$. The blocks have
+constant. Lemma 1.1 gives a formula $F'$ for it. $F'$ is not a constant leaf, since the
+function is not constant; so the leaves of $F'$ are some of the leaves of $F$ on block
+$i$ (the only variables not fixed by $\rho$). So $F$ has at least $L(F')\ge L(T^{\diamond(k-1)})$ leaves on block $i$. The blocks have
 disjoint variables and every leaf carries one variable, so summing over $i$ gives
 $L(F)\ge n\,L(T^{\diamond(k-1)})$. Take $F$ of least size. If $F$ is monotone, so is
 $F'$ (Lemma 1.1), and the same count gives the monotone statement. $\square$
@@ -150,17 +163,20 @@ No source is used up to here. The size of one level now enters.
 (leaves are literals; gates $\wedge,\vee$; size in leaves). Newman, Ragde, Wigderson
 1990, Corollary 3.1, p. 96: "$L(Th_2^n)\ge n\log n$", as "a simple proof of a theorem
 originally due to Krichevskii". Read: K-11 §1.2 (page images; model on p. 94); and in this
-run the statement on the page image of p. 96. *Caveats, all from K-11 §1.2 and §10:* the
-proof in print rests on Lemma 3.1 of that paper, stated and attributed to Krichevskii,
-not proved there; and on properties E1 to E4 of graph entropy, cited, not proved there.
-*Not verified by me:* that $\log$ in Corollary 3.1 is to base 2. My reading: the proof
+run the statement on the page image of p. 96. Its three cautions, defined under the
+header table: *C1, from K-11 §1.2 and §10:* the proof in print rests on Lemma 3.1 of that
+paper, stated and attributed to Krichevskii, not proved there; and on properties E1 to E4
+of graph entropy, cited, not proved there. *C3:* the model named above (literals at the
+leaves, gates $\wedge,\vee$, size in leaves) is K-11's reading of p. 94; I did not read
+p. 94. *C2, not verified by me:* that $\log$ in Corollary 3.1 is to base 2. My reading: the proof
 says $\mu(Th_2^n)=\log n$ by property E3, the entropy of the complete graph, which is
 $\log_2n$ in bits. The exact values of K-15 ($L(T_2^3)=5\ge3\log_23$, and so on) agree
 with base 2 but do not test it. Since $L$ is an integer, Fact 2.3 gives
 $L(T_2^n)\ge\lceil n\log n\rceil$. The monotone case follows ($L_m\ge L$); it is also
 printed with its proof (Wegener 1987, Theorem 1.2, p. 237; K-11 §1.1).
 
-**Corollary 2.4 (N25 (a), consequences).** Assume Fact 2.3. For every $n\ge2$ and
+**Corollary 2.4 (N25 (a), consequences).** Assume Fact 2.3 (with its cautions C1, C2,
+C3). For every $n\ge2$ and
 $k\ge1$:
 $$L_m(T^{\diamond k})\ \ge\ L(T^{\diamond k})\ \ge\ n^{k-1}\lceil n\log n\rceil\ \ge\ n^k\log n,$$
 $$a_m(k)\ \ge\ a(k)\ \ge\ \bigl\lceil\log\bigl(n^{k-1}\lceil n\log n\rceil\bigr)\bigr\rceil\
@@ -173,7 +189,8 @@ integer. $\square$
 
 **Proposition 2.5 (one level, upper bound; for N24 claim 2).** For $n=2^b$, $b\ge1$:
 $a_m(1)\le b+\lceil\log b\rceil$. With Corollary 2.4 at $k=1$:
-$a(1)=a_m(1)=b+\lceil\log b\rceil$ (under Fact 2.3).
+$a(1)=a_m(1)=b+\lceil\log b\rceil$ (the lower bound under Fact 2.3, with its cautions C1,
+C2, C3; the upper bound with no source).
 
 *Proof.* Number the variables $x_0,\dots,x_{n-1}$ and let $\beta_r(i)$ be the $r$-th
 binary digit of $i$, $r=1,\dots,b$. The monotone formula
@@ -186,10 +203,14 @@ the $\wedge$ adds 1; the outer disjunction of $b$ terms is a balanced tree of de
 $\lceil\log b\rceil$. Total depth $b+\lceil\log b\rceil$. (For $b=1$ the formula is
 $x_0\wedge x_1$, depth 1.) $\square$
 
-The same bound is the case $k=1$ of section 5.5 of K-12 (derived, audited once).
+The same bound is the case $k=1$ of section 5.5 of `notes/k/K-12-k-level-protocol.md`,
+whose status is "derived, audited once" by the chair's ruling
+`ledger/2026-12-13-K-12-chair-1.md` ("What keeps a weaker status", item 2). Not used in
+the proof above.
 
 **For which $n$ and $k$.** Proposition 2.1 and Corollary 2.2: every $n\ge2$, $k\ge1$;
-no source. Corollary 2.4: every $n\ge2$, $k\ge1$; rests on Fact 2.3. The form with $b$:
+no source. Corollary 2.4: every $n\ge2$, $k\ge1$; rests on Fact 2.3 (C1, C2, C3). The
+form with $b$:
 $n=2^b$, $b\ge1$, $k\ge1$. Everything holds for $L$ and for $L_m$, for $a$ and for $a_m$.
 
 ## 3. N25 (b): Khrapchenko's bound, composed
