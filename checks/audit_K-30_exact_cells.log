@@ -1,0 +1,28 @@
+$ python3 checks/audit_K-30_exact_cells.py   (Python 3.15.2)
+cases: 13 + 10 representatives; at most 10368 trees per search
+depth  rep   1: substituted formula computes h<>h on all 512 inputs: True; depth 4; leaves 16
+depth  rep   2: substituted formula computes h<>h on all 512 inputs: True; depth 4; leaves 16
+depth  rep   8: substituted formula computes h<>h on all 512 inputs: True; depth 4; leaves 16
+depth  rep 128: substituted formula computes h<>h on all 512 inputs: True; depth 4; leaves 16
+depth  rep   7: substituted formula computes h<>h on all 512 inputs: True; depth 4; leaves 16
+depth  rep  11: substituted formula computes h<>h on all 512 inputs: True; depth 4; leaves 16
+depth  rep  14: substituted formula computes h<>h on all 512 inputs: True; depth 4; leaves 16
+depth  rep  42: substituted formula computes h<>h on all 512 inputs: True; depth 4; leaves 16
+depth  rep 138: substituted formula computes h<>h on all 512 inputs: True; depth 4; leaves 16
+depth  rep 168: substituted formula computes h<>h on all 512 inputs: True; depth 4; leaves 16
+depth  rep  27: substituted formula computes h<>h on all 512 inputs: True; depth 4; leaves 16
+depth  rep  46: substituted formula computes h<>h on all 512 inputs: True; depth 4; leaves 16
+depth  rep 172: substituted formula computes h<>h on all 512 inputs: True; depth 4; leaves 16
+depth: 13 of 13 representatives have a verified formula with depth 4 or less
+leaves rep   1: substituted formula computes h<>h on all 512 inputs: True; depth 4; leaves 9
+leaves rep   2: substituted formula computes h<>h on all 512 inputs: True; depth 4; leaves 9
+leaves rep   8: substituted formula computes h<>h on all 512 inputs: True; depth 4; leaves 9
+leaves rep 128: substituted formula computes h<>h on all 512 inputs: True; depth 4; leaves 9
+leaves rep   7: substituted formula computes h<>h on all 512 inputs: True; depth 4; leaves 9
+leaves rep  11: substituted formula computes h<>h on all 512 inputs: True; depth 4; leaves 9
+leaves rep  14: substituted formula computes h<>h on all 512 inputs: True; depth 4; leaves 9
+leaves rep  42: substituted formula computes h<>h on all 512 inputs: True; depth 4; leaves 9
+leaves rep 138: substituted formula computes h<>h on all 512 inputs: True; depth 4; leaves 9
+leaves rep 168: substituted formula computes h<>h on all 512 inputs: True; depth 4; leaves 9
+leaves: 10 of 10 representatives have a verified formula with 9 leaves or less
+mem_watch: peak 0.01 GB of a cap of 8.0 GB (read about once a second); 1 s; exit 0

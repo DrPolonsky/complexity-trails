@@ -1,0 +1,31 @@
+$ python3 checks/audit_K-30_classes.py checks/K-30b_classes3.log   (Python 3.15.2)
+cases: 256 functions; relaxation sweeps of 65536 ordered pairs x 2 operations; 39 expected G-classes x 255 product sets W^3 for Khrapchenko
+D distribution: {0: 6, 1: 26, 2: 94, 3: 112, 4: 18}
+L distribution: {1: 6, 2: 26, 3: 64, 4: 30, 5: 80, 6: 32, 8: 16, 10: 2}
+D(MAJ3)=3 L(MAJ3)=5 D(XOR3)=4 L(XOR3)=10
+functions depending on all 3 variables: 218
+G-classes: 39 (Burnside 39.000); NPN classes: 10 (Burnside 10.000)
+NPN class of   1: G-classes [1, 2, 8, 128]; D(h)=2 L(h)=3; D(sq) lower [4] upper 4; L(sq) lower [9] upper 9
+NPN class of   7: G-classes [7, 11, 14, 42, 138, 168]; D(h)=2 L(h)=3; D(sq) lower [4] upper 4; L(sq) lower [9] upper 9
+NPN class of  27: G-classes [27, 46, 172]; D(h)=2 L(h)=4; D(sq) lower [4] upper 4; L(sq) lower [14] upper 16
+NPN class of   6: G-classes [6, 9, 40, 130]; D(h)=3 L(h)=5; D(sq) lower [5] upper 6; L(sq) lower [17] upper 25
+NPN class of  23: G-classes [23, 43, 142, 232]; D(h)=3 L(h)=5; D(sq) lower [5] upper 6; L(sq) lower [17] upper 25
+NPN class of  25: G-classes [25, 26, 44, 62, 110, 152]; D(h)=3 L(h)=5; D(sq) lower [5] upper 6; L(sq) lower [17] upper 25
+NPN class of  24: G-classes [24, 126]; D(h)=3 L(h)=6; D(sq) lower [5] upper 6; L(sq) lower [18] upper 36
+NPN class of  30: G-classes [30, 45, 106, 154]; D(h)=3 L(h)=6; D(sq) lower [5] upper 6; L(sq) lower [22] upper 36
+NPN class of  22: G-classes [22, 41, 104, 134]; D(h)=4 L(h)=8; D(sq) lower [5, 6] upper 8; L(sq) lower [32, 35, 38, 41] upper 64
+NPN class of 105: G-classes [105, 150]; D(h)=4 L(h)=10; D(sq) lower [7] upper 8; L(sq) lower [81] upper 100
+example AND3           word 128, NPN class of   1, G-class of 128, D=2 L=3
+example x0&(x1|x2)     word 168, NPN class of   7, G-class of 168, D=2 L=3
+example ite(x0,x1,x2)  word 216, NPN class of  27, G-class of 172, D=2 L=4
+example MAJ3           word 232, NPN class of  23, G-class of 232, D=3 L=5
+example XOR3           word 150, NPN class of 105, G-class of 150, D=4 L=10
+functions with D=2 and L=4 that depend on all 3 variables: 24, in G-classes [27, 46, 172]
+D(h)=3 kernels: restriction bound values [17, 18]
+rows in the builder's log: 39; my G-representatives: 39; rows that differ (D, L, D(sq) lo/hi, L(sq) lo/hi): none
+G-representatives equal as sets: True
+25-leaf formula: leaves 25, depth 6, monotone, equals MAJ3<>MAJ3 on all 512 inputs: True
+square of  23 equals MAJ3<>MAJ3 with the inputs in the masks ['000000000'] negated (bit p of the mask = input p)
+square of  43 equals MAJ3<>MAJ3 with the inputs in the masks ['011100100'] negated (bit p of the mask = input p)
+square of 142 equals MAJ3<>MAJ3 with the inputs in the masks ['001001110'] negated (bit p of the mask = input p)
+mem_watch: peak 0.01 GB of a cap of 8.0 GB (read about once a second); 2 s; exit 0

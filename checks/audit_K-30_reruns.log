@@ -1,0 +1,140 @@
+# audit K-30 (run 354), 14 Dec 2026: reruns of the programs of the note, from copies in the scratch folder compared byte for byte with checks/ (cmp); every job alone through tools/mem_watch.py (cap 8 GB). Times differ from the filed logs.
+
+## 1. Program A: checks/K-30_maj3sq_mono_depth.c, built with cc -O3 -I<scratch>/stub (stub = checks/K-30b_omp_stub.h as omp.h), Apple clang version 21.0.0 (clang-2100.4.1.1), no OpenMP
+$ ./maj3sq_mono_depth 200
+points: 27 minimal ones, 27 maximal zeros, checked against the definition
+signatures: depth<=1: 81   depth<=2: 3165   depth<=3: 2283029   (0.4 s)
+  MAJ3(block 0): in S_3: yes  in S_2: no  accepts 18 ones, 9 zeros
+  MAJ3(block 1): in S_3: yes  in S_2: no  accepts 18 ones, 9 zeros
+  MAJ3(block 2): in S_3: yes  in S_2: no  accepts 18 ones, 9 zeros
+  composed depth-6 formula: signature is the target: yes
+  target in S_3: no
+depth<=3 functions below F (no accepted zero): 613, best accepts 4 of 27 ones
+depth<=4 with top OR below F: best accepts 8 of 27 ones
+threshold T = 14 accepted ones; candidates: 4197 with at most 13 errors, 805372 in all; pair checks: 3.38e+09
+pair search complete after 0.8 s: among candidates accepting at least T = 14 ones, the best top-AND depth-4 function below F accepts 12 of 27; pairs reaching T: 0
+RESULT: no monotone formula of depth 5 for MAJ3<>MAJ3.
+  reason: a depth-5 formula is g1 OR g2 (or dually AND); a top-OR g accepts at most 8 ones,
+  no top-AND g accepts 14 or more (so at most 13); two parts accept at most 26 < 27.
+mem_watch: peak 0.08 GB of a cap of 8.0 GB (read about once a second); 2 s; exit 0
+
+$ ./maj3sq_mono_depth 200 13
+points: 27 minimal ones, 27 maximal zeros, checked against the definition
+signatures: depth<=1: 81   depth<=2: 3165   depth<=3: 2283029   (0.4 s)
+  MAJ3(block 0): in S_3: yes  in S_2: no  accepts 18 ones, 9 zeros
+  MAJ3(block 1): in S_3: yes  in S_2: no  accepts 18 ones, 9 zeros
+  MAJ3(block 2): in S_3: yes  in S_2: no  accepts 18 ones, 9 zeros
+  composed depth-6 formula: signature is the target: yes
+  target in S_3: no
+depth<=3 functions below F (no accepted zero): 613, best accepts 4 of 27 ones
+depth<=4 with top OR below F: best accepts 8 of 27 ones
+threshold T = 13 accepted ones; candidates: 5574 with at most 13 errors, 866500 in all; pair checks: 4.83e+09
+pair search complete after 1.1 s: among candidates accepting at least T = 13 ones, the best top-AND depth-4 function below F accepts 12 of 27; pairs reaching T: 0
+(threshold given on the command line: no verdict printed)
+mem_watch: peak 0.08 GB of a cap of 8.0 GB (read about once a second); 2 s; exit 0
+
+$ ./maj3sq_mono_depth 200 12
+points: 27 minimal ones, 27 maximal zeros, checked against the definition
+signatures: depth<=1: 81   depth<=2: 3165   depth<=3: 2283029   (0.4 s)
+  MAJ3(block 0): in S_3: yes  in S_2: no  accepts 18 ones, 9 zeros
+  MAJ3(block 1): in S_3: yes  in S_2: no  accepts 18 ones, 9 zeros
+  MAJ3(block 2): in S_3: yes  in S_2: no  accepts 18 ones, 9 zeros
+  composed depth-6 formula: signature is the target: yes
+  target in S_3: no
+depth<=3 functions below F (no accepted zero): 613, best accepts 4 of 27 ones
+depth<=4 with top OR below F: best accepts 8 of 27 ones
+threshold T = 12 accepted ones; candidates: 14304 with at most 13 errors, 1001572 in all; pair checks: 1.43e+10
+pair search complete after 3.2 s: among candidates accepting at least T = 12 ones, the best top-AND depth-4 function below F accepts 12 of 27; pairs reaching T: 369
+(threshold given on the command line: no verdict printed)
+mem_watch: peak 0.08 GB of a cap of 8.0 GB (read about once a second); 4 s; exit 0
+
+## 2. Program B: checks/K-30_maj3sq_mono_check.py, uv run --python 3.13 --with numpy (numpy 2.5.5)
+signatures: depth<=1: 81  depth<=2: 3165  depth<=3: 2283029  (0.9 s)
+depth<=3 below F: 613 functions, best accepts 4;  top-OR depth<=4 below F: best accepts 8
+top-AND, both parts accept >= 14 ones: 4197 x 805372 candidates, best 12, pairs reaching 14: 0  (1.7 s)
+top-AND, both parts accept >= 13 ones: 5574 x 866500 candidates, best 12, pairs reaching 13: 0  (2.8 s)
+top-AND, both parts accept >= 12 ones: 14304 x 1001572 candidates, best 12, pairs reaching 12: 369  (6.6 s)
+exact maximum for a top-AND depth<=4 function below F: 12
+RESULT: no monotone formula of depth 5 (two parts accept at most 24 < 27)
+mem_watch: peak 0.77 GB of a cap of 8.0 GB (read about once a second); 7 s; exit 0
+
+## 3. Wrapper checks/K-30b_run_sat.py, stage sanity, limit 20 s per instance (python-sat 1.9.dev27, cadical195)
+=== K-30b wrapper, one worker; stage: sanity limit per instance 20 s 2026-12-14 13:03:34
+  AND3 depth 1 (expect unsat)                  unsat      0.5s  
+  AND3 depth 2 (expect sat)                    sat        0.5s  verified=True leaves=3  (c & (b & a))
+  MAJ3 depth 2 (expect unsat)                  unsat      0.5s  
+  MAJ3 depth 3 (expect sat)                    sat        0.5s  verified=True leaves=6  ((c & (b | a)) | (a & (b | ~a)))
+  XOR3 depth 3 (expect unsat)                  unsat      0.5s  
+  XOR3 depth 4 (expect sat)                    sat        0.5s  verified=True leaves=15  ((((c & ~b) & (b | ~a)) | ((b & ~c) & (c | ~a))) | ((a & (c | ~b)) & ((b | ~c) & (a | ~a))))
+  T2of4 depth 2 (expect unsat)                 unsat      0.5s  
+  T2of4 depth 3 (expect sat)                   sat        0.5s  verified=True leaves=8  (((d | c) & (b | a)) | ((d | b) & (c | a)))
+  d6 general, refinement from 54 points (expect sat) timeout   20.2s
+   sanity: NOT AS EXPECTED: {'d6 general, refinement from 54 points (expect sat)': 'timeout'}
+=== K-30b wrapper finished after 24 s
+mem_watch: peak 0.35 GB of a cap of 8.0 GB (read about once a second); 25 s; exit 0
+
+## 4. checks/K-30b_half_cover.py, stage controls, limit 150 s per instance
+=== K-30b half cover, stage controls, limit 150 s per instance, 2026-12-14 13:04:04
+  C1 monotone, 27 max zeros, 27 min ones, t=12 (expect sat)    {'status': 'sat', 'vars': 3445, 'clauses': 23436, 'solve_s': 16.0, 'below_F_on_all_inputs': True, 'zero_on_Z': True, 'accepted_in_Q': 12, 'accepted_ones_of_F': 156, 'formula': '((((x21 & x20) | (x12 & x10)) | ((x22 & x20) | (x11 & x10))) & (((x02 | x01) & (x01 | x00)) & ((x02 | x00) & (x10 | x20))))', 'wall_s': 16.0}
+  C2 monotone, 27 max zeros, 27 min ones, t=13 (expect unsat)  {'status': 'unsat', 'vars': 3445, 'clauses': 23436, 'solve_s': 90.5, 'wall_s': 90.5}
+  C3 De Morgan, all zeros, Q81, t=27 (expect sat)              {'status': 'timeout', 'wall_s': 150.3}
+  controls: NOT AS EXPECTED
+=== finished after 257 s
+mem_watch: peak 0.30 GB of a cap of 8.0 GB (read about once a second); 257 s; exit 0
+
+## 5. checks/K-30b_classes3.py (diff with checks/K-30b_classes3.log: identical apart from the time lines)
+functions on 3 bits: 256; depending on all 3: 218
+classes under G (permutations x duality, order 12): 39;  NPN classes: 10
+distribution of D over all 256 functions: {0: 6, 1: 26, 2: 94, 3: 112, 4: 18}
+distribution of L over all 256 functions: {1: 6, 2: 26, 3: 64, 4: 30, 5: 80, 6: 32, 8: 16, 10: 2}
+check: D(MAJ3) = 3, L(MAJ3) = 5, D(XOR3) = 4, L(XOR3) = 10
+
+restriction bound by l = L(h): {3: 9, 4: 14, 5: 17, 6: 18, 8: 26, 10: 32}
+G-class rep (table h(0)..h(7)), orbit size, NPN class, monotone, self-dual, D(h), L(h); square: D in [lo, hi], L in [lo, hi]; Khrapchenko W (blocks in W), edges, |A|, |B|, phi; restriction bound
+  1 10000000 |G|= 2 npn= 0 mono=0 sd=0  D=2 L= 3   D(sq) in [4,4]  L(sq) in [9,9]   W=11101000 e=81 A=37 B=27 phi=6.568 restr=9
+  2 01000000 |G|= 6 npn= 0 mono=0 sd=0  D=2 L= 3   D(sq) in [4,4]  L(sq) in [9,9]   W=11010100 e=45 A=55 B=9 phi=4.091 restr=9
+  6 01100000 |G|= 6 npn= 1 mono=0 sd=0  D=3 L= 5   D(sq) in [5,6]  L(sq) in [17,25]   W=11110110 e=384 A=152 B=64 phi=15.158 restr=17
+  7 11100000 |G|= 6 npn= 2 mono=0 sd=0  D=2 L= 3   D(sq) in [4,4]  L(sq) in [9,9]   W=01110110 e=132 A=62 B=63 phi=4.461 restr=9
+  8 00010000 |G|= 6 npn= 0 mono=0 sd=0  D=2 L= 3   D(sq) in [4,4]  L(sq) in [9,9]   W=01110001 e=21 A=61 B=3 phi=2.410 restr=9
+  9 10010000 |G|= 6 npn= 1 mono=0 sd=0  D=3 L= 5   D(sq) in [5,6]  L(sq) in [17,25]   W=11111001 e=408 A=136 B=80 phi=15.300 restr=17
+ 11 11010000 |G|=12 npn= 2 mono=0 sd=0  D=2 L= 3   D(sq) in [4,4]  L(sq) in [9,9]   W=10111001 e=136 A=68 B=57 phi=4.772 restr=9
+ 14 01110000 |G|= 6 npn= 2 mono=0 sd=0  D=2 L= 3   D(sq) in [4,4]  L(sq) in [9,9]   W=11100110 e=136 A=77 B=48 phi=5.004 restr=9
+ 22 01101000 |G|= 2 npn= 3 mono=0 sd=0  D=4 L= 8   D(sq) in [6,8]  L(sq) in [41,64]   W=11111110 e=1080 A=199 B=144 phi=40.703 restr=26
+ 23 11101000 |G|= 1 npn= 4 mono=0 sd=1  D=3 L= 5   D(sq) in [5,6]  L(sq) in [17,25]   W=01111110 e=324 A=108 B=108 phi=9.000 restr=17
+ 24 00011000 |G|= 6 npn= 5 mono=0 sd=0  D=3 L= 6   D(sq) in [5,6]  L(sq) in [18,36]   W=10001110 e=66 A=52 B=12 phi=6.981 restr=18
+ 25 10011000 |G|= 6 npn= 6 mono=0 sd=0  D=3 L= 5   D(sq) in [5,6]  L(sq) in [17,25]   W=11110001 e=230 A=68 B=57 phi=13.648 restr=17
+ 26 01011000 |G|=12 npn= 6 mono=0 sd=0  D=3 L= 5   D(sq) in [5,6]  L(sq) in [17,25]   W=11001110 e=230 A=77 B=48 phi=14.313 restr=17
+ 27 11011000 |G|= 6 npn= 7 mono=0 sd=0  D=2 L= 4   D(sq) in [4,4]  L(sq) in [14,16]   W=01001110 e=72 A=32 B=32 phi=5.062 restr=14
+ 30 01111000 |G|= 6 npn= 8 mono=0 sd=0  D=3 L= 6   D(sq) in [5,6]  L(sq) in [22,36]   W=11101110 e=504 A=108 B=108 phi=21.778 restr=18
+ 40 00010100 |G|= 6 npn= 1 mono=0 sd=0  D=3 L= 5   D(sq) in [5,6]  L(sq) in [17,25]   W=01010101 e=96 A=48 B=16 phi=12.000 restr=17
+ 41 10010100 |G|= 6 npn= 3 mono=0 sd=0  D=4 L= 8   D(sq) in [6,8]  L(sq) in [38,64]   W=11111101 e=1026 A=207 B=136 phi=37.393 restr=26
+ 42 01010100 |G|= 6 npn= 2 mono=0 sd=0  D=2 L= 3   D(sq) in [4,4]  L(sq) in [9,9]   W=00010101 e=26 A=17 B=10 phi=3.977 restr=9
+ 43 11010100 |G|= 3 npn= 4 mono=0 sd=1  D=3 L= 5   D(sq) in [5,6]  L(sq) in [17,25]   W=10111101 e=324 A=108 B=108 phi=9.000 restr=17
+ 44 00110100 |G|=12 npn= 6 mono=0 sd=0  D=3 L= 5   D(sq) in [5,6]  L(sq) in [17,25]   W=01010101 e=112 A=40 B=24 phi=13.067 restr=17
+ 45 10110100 |G|= 6 npn= 8 mono=0 sd=0  D=3 L= 6   D(sq) in [5,6]  L(sq) in [22,36]   W=11011101 e=504 A=108 B=108 phi=21.778 restr=18
+ 46 01110100 |G|=12 npn= 7 mono=0 sd=0  D=2 L= 4   D(sq) in [4,4]  L(sq) in [14,16]   W=11100010 e=72 A=32 B=32 phi=5.062 restr=14
+ 62 01111100 |G|= 6 npn= 6 mono=0 sd=0  D=3 L= 5   D(sq) in [5,6]  L(sq) in [17,25]   W=10101010 e=112 A=24 B=40 phi=13.067 restr=17
+104 00010110 |G|= 2 npn= 3 mono=0 sd=0  D=4 L= 8   D(sq) in [5,8]  L(sq) in [32,64]   W=01111111 e=891 A=235 B=108 phi=31.280 restr=26
+105 10010110 |G|= 1 npn= 9 mono=0 sd=1  D=4 L=10   D(sq) in [7,8]  L(sq) in [81,100]   W=11111111 e=2304 A=256 B=256 phi=81.000 restr=32
+106 01010110 |G|= 6 npn= 8 mono=0 sd=0  D=3 L= 6   D(sq) in [5,6]  L(sq) in [22,36]   W=00111111 e=504 A=108 B=108 phi=21.778 restr=18
+110 01110110 |G|= 6 npn= 6 mono=0 sd=0  D=3 L= 5   D(sq) in [5,6]  L(sq) in [17,25]   W=00011111 e=235 A=47 B=78 phi=15.064 restr=17
+126 01111110 |G|= 2 npn= 5 mono=0 sd=0  D=3 L= 6   D(sq) in [5,6]  L(sq) in [18,36]   W=11101000 e=90 A=28 B=36 phi=8.036 restr=18
+128 00000001 |G|= 2 npn= 0 mono=1 sd=0  D=2 L= 3   D(sq) in [4,4]  L(sq) in [9,9]   W=00010101 e=6 A=26 B=1 phi=1.385 restr=9
+130 01000001 |G|= 6 npn= 1 mono=0 sd=0  D=3 L= 5   D(sq) in [5,6]  L(sq) in [17,25]   W=01010101 e=96 A=48 B=16 phi=12.000 restr=17
+134 01100001 |G|= 6 npn= 3 mono=0 sd=0  D=4 L= 8   D(sq) in [6,8]  L(sq) in [35,64]   W=11110111 e=963 A=220 B=123 phi=34.271 restr=26
+138 01010001 |G|=12 npn= 2 mono=0 sd=0  D=2 L= 3   D(sq) in [4,4]  L(sq) in [9,9]   W=11000111 e=116 A=87 B=38 phi=4.070 restr=9
+142 01110001 |G|= 3 npn= 4 mono=0 sd=1  D=3 L= 5   D(sq) in [5,6]  L(sq) in [17,25]   W=11100111 e=324 A=108 B=108 phi=9.000 restr=17
+150 01101001 |G|= 1 npn= 9 mono=0 sd=1  D=4 L=10   D(sq) in [7,8]  L(sq) in [81,100]   W=11111111 e=2304 A=256 B=256 phi=81.000 restr=32
+152 00011001 |G|= 6 npn= 6 mono=0 sd=0  D=3 L= 5   D(sq) in [5,6]  L(sq) in [17,25]   W=00001111 e=112 A=40 B=24 phi=13.067 restr=17
+154 01011001 |G|= 6 npn= 8 mono=0 sd=0  D=3 L= 6   D(sq) in [5,6]  L(sq) in [22,36]   W=11001111 e=504 A=108 B=108 phi=21.778 restr=18
+168 00010101 |G|= 6 npn= 2 mono=1 sd=0  D=2 L= 3   D(sq) in [4,4]  L(sq) in [9,9]   W=01111100 e=112 A=93 B=32 phi=4.215 restr=9
+172 00110101 |G|= 6 npn= 7 mono=0 sd=0  D=2 L= 4   D(sq) in [4,4]  L(sq) in [14,16]   W=01011100 e=72 A=32 B=32 phi=5.062 restr=14
+232 00010111 |G|= 1 npn= 4 mono=1 sd=1  D=3 L= 5   D(sq) in [5,6]  L(sq) in [17,25]   W=01111110 e=324 A=108 B=108 phi=9.000 restr=17
+
+classes with D(h<>h) exact by these bounds alone: 13 of 39
+
+F: the 25-leaf formula (5-leaf MAJ3 substituted into itself; depth 3+3=6) computes F on all 512 inputs: True
+F: MAJ3(block0) & MAJ3(block1) (depth 4): below F on all inputs: True; accepts 27 of the 81 points of Q81
+F: MAJ3(block0) & ((x10&x11)|(x10&x12)|(x20&x21)|(x20&x22)) (depth 4): below F on all inputs: True; accepts 36 of the 81 points of Q81
+(1.3 s)
+mem_watch: peak 0.01 GB of a cap of 8.0 GB (read about once a second); 2 s; exit 0

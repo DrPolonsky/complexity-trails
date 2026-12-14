@@ -1,0 +1,6 @@
+$ uv run --with python-sat python audit_K-30_sat_tests.py   (python-sat 1.9.dev27; copy of checks/K-30_tiny_square_depth.py as tiny_square_depth.py, compared byte for byte)
+AND3 depth 1   options {'root_or': False, 'lex': True, 'blocks': None, 'minima': None} each_var=default True: full CNF unsat; only the counting clauses (71 of 263 clauses, no value variable): unsat; with each_var=False: unsat
+MAJ3 depth 2   options {'root_or': True, 'lex': True, 'blocks': [[0, 1, 2]], 'minima': [((0, 1, 2), 5)]} each_var=default True: full CNF unsat; only the counting clauses (294 of 758 clauses, no value variable): unsat
+XOR3 depth 3   options {'root_or': True, 'lex': True, 'blocks': [[0, 1, 2]], 'minima': [((0, 1, 2), 9)]} each_var=default True: full CNF unsat; only the counting clauses (854 of 1862 clauses, no value variable): unsat
+T2of4 depth 2  options {'root_or': False, 'lex': True, 'blocks': [[0, 1, 2, 3]], 'minima': [((0, 1, 2, 3), 8)]} each_var=default True: full CNF unsat; only the counting clauses (438 of 1494 clauses, no value variable): unsat
+mem_watch: peak 0.01 GB of a cap of 8.0 GB (read about once a second); 1 s; exit 0

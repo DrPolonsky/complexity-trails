@@ -1,0 +1,9 @@
+$ cc -O3 -Wall -o audit_K-30_mono checks/audit_K-30_mono.c   (Apple clang version 21.0.0 (clang-2100.4.1.1)); ./audit_K-30_mono
+cases: closure up to depth 3 (claimed 2283029 records); pair tests about 3.4e9 + 4.8e9 + 1.4e10
+minimal ones 27, maximal zeros 27
+|S1| = 81, |S2| = 3165, |S3| = 2283029
+records of depth <= 3 with no error: 613; best accepts 4; best top OR (depth 4): 8
+T = 14: candidates 4197 with <= 13 errors, 805372 in all; best top AND 12; ordered pairs reaching T: 0 (p = q: 0; both sides <= 13 errors, p != q: 0, so unordered pairs: 0); distinct sets alpha_p & alpha_q: 0
+T = 13: candidates 5574 with <= 13 errors, 866500 in all; best top AND 12; ordered pairs reaching T: 0 (p = q: 0; both sides <= 13 errors, p != q: 0, so unordered pairs: 0); distinct sets alpha_p & alpha_q: 0
+T = 12: candidates 14304 with <= 13 errors, 1001572 in all; best top AND 12; ordered pairs reaching T: 369 (p = q: 0; both sides <= 13 errors, p != q: 0, so unordered pairs: 369); distinct sets alpha_p & alpha_q: 45
+mem_watch: peak 0.09 GB of a cap of 8.0 GB (read about once a second); 6 s; exit 0

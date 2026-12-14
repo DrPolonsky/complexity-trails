@@ -1,0 +1,11 @@
+$ uv run --with python-sat python K-30b_sat_tests2.py   (python-sat 1.9.dev27, CaDiCaL 1.9.5; copy of checks/K-30_tiny_square_depth.py as tiny_square_depth.py, compared byte for byte with cmp)
+test            expect  (a) full  (b) counting only        (c) each_var=False, minima=None  (d) its counting part
+AND3 depth 1    unsat   unsat     unsat  (  71 of  263 clauses)  unsat                          sat
+AND3 depth 2    sat     sat       sat    ( 187 of  651 clauses)  sat                            sat
+MAJ3 depth 2    unsat   unsat     unsat  ( 294 of  758 clauses)  unsat                          sat
+MAJ3 depth 3    sat     sat       sat    ( 853 of 1861 clauses)  sat                            sat
+XOR3 depth 3    unsat   unsat     unsat  ( 854 of 1862 clauses)  unsat                          sat
+XOR3 depth 4    sat     sat       sat    (2693 of 4789 clauses)  sat                            sat
+T2of4 depth 2   unsat   unsat     unsat  ( 438 of 1494 clauses)  unsat                          sat
+T2of4 depth 3   sat     sat       sat    (1253 of 3525 clauses)  sat                            sat
+mem_watch: peak 0.01 GB of a cap of 8.0 GB (read about once a second); 1 s; exit 0

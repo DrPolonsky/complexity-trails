@@ -1,0 +1,21 @@
+(A) functions on 3 variables by depth <=d: {0: 6, 1: 32, 2: 126, 3: 238, 4: 256}  max depth 4
+(C) d=0: 6 functions <= bound 6: True
+(C) d=1: 32 functions <= bound 72: True
+(C) d=2: 126 functions <= bound 10368: True
+(C) d=3: 238 functions <= bound 214990848: True
+(C) d=4: 256 functions <= bound 92442129447518208: True
+(B) Proposition 3.2 of K-27: 1908 cases, no violation; bound attained in 256
+(D1) sum_(d>=0) 2^(-2^d) = 0.816422 < 0.82: True
+(D2) 1+log(3+log m) <= log log m + 3 for 2<=m<=100000: True
+(D3) m - ceil(log m) >= m/(2 log m) for 2<=m<=100000: True
+(D4) log(1-1/m) >= -2/m for 2<=m<=100000: True
+(D5) m=8: bound on the fraction of non-generic h: 4.502e-01
+(D5) m=16: bound on the fraction of non-generic h: 2.395e-02
+(D5) m=32: bound on the fraction of non-generic h: 2.011e-04
+(D5) m=64: bound on the fraction of non-generic h: 2.018e-08
+(D5) m=128: bound on the fraction of non-generic h: 2.036e-16
+(E) m=4, h=1: depth 0 accepts at most 8 < 13.0: True; depth <=1 at most 16 < 18.0: True; d>=2: 16 < 28.0
+(E) so h = 1 meets (G1) at m = 4; with G = {0,1}^4 (16 = 4m points) the game on G x h^-1(0) is empty,
+    a protocol of cost 0 solves it, and log 16 - log log 4 - 3 = 0.0: cost 0 is not more than that.
+done
+mem_watch: peak 0.01 GB of a cap of 2.0 GB (read about once a second); 1 s; exit 0
