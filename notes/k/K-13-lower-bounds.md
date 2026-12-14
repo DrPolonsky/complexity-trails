@@ -503,6 +503,7 @@ named. "Rests on Fact 2.3" means: the one step taken from print.
 
 | Seed, sub-claim | Verdict | Where |
 | --- | --- | --- |
+| N24 definitions: $a(j+k)\le a(j)+a(k)$; $\delta(T)=\lim_ka(k)/k=\inf_ka(k)/k$ exists | confirmed (used in N28.2) | Lemmas 1.3, 1.4 |
 | N24.2 $L(T)\ge n\log n$ | confirmed as a sourced statement, not proved here; for $L$ and $L_m$, all $n\ge2$ | Fact 2.3 |
 | N24.2 $a(1)\ge\lceil\log L(T)\rceil$ | confirmed | Lemma 1.2 |
 | N24.2 $a(1)\ge b+\lceil\log b\rceil$ | confirmed for $n=2^b$; rests on Fact 2.3 | Corollary 2.4, $k=1$ |
