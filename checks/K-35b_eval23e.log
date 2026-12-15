@@ -1,0 +1,9 @@
+PAIR m=2 n=3 f=1 g=6 mode=H depth=4: ok (288 pairs checked)
+PAIR m=2 n=3 f=1 g=24 mode=H depth=4: ok (288 pairs checked)
+PAIR m=2 n=3 f=1 g=25 mode=H depth=4: ok (375 pairs checked)
+PAIR m=2 n=3 f=1 g=105 mode=H depth=5: ok (384 pairs checked)
+PAIR m=2 n=3 f=2 g=22 mode=H depth=5: ok (345 pairs checked)
+PAIR m=2 n=3 f=2 g=24 mode=H depth=4: ok (240 pairs checked)
+PAIR m=2 n=3 f=2 g=105 mode=H depth=5: ok (384 pairs checked)
+trees verified: 7, failed: 0
+mem_watch: peak 0.00 GB of a cap of 8.0 GB (read about once a second); 1 s; exit 0

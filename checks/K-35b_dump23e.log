@@ -1,0 +1,9 @@
+RES 2 3 1 6 1 4 entries 1030584 lb 4 ub 5
+RES 2 3 1 24 1 4 entries 1215912 lb 4 ub 5
+RES 2 3 1 25 1 4 entries 1283917 lb 4 ub 5
+RES 2 3 1 105 1 5 entries 1505451 lb 5 ub 5
+RES 2 3 2 22 1 5 entries 1100531 lb 5 ub 5
+RES 2 3 2 24 1 4 entries 668888 lb 4 ub 5
+RES 2 3 2 105 1 5 entries 1269249 lb 5 ub 5
+7 trees written to checks/K-35b_trees23e.txt
+mem_watch: peak 0.76 GB of a cap of 8.0 GB (read about once a second); 19 s; exit 0

@@ -1,0 +1,5 @@
+CASES m=2 n=3 f=6 g=1 mode=all: 700 pairs; 510 splits at the root; memo cap 7000000 states
+AUD m=2 n=3 f=6 g=1 mode=all undecided: depths < 4 excluded; states 7000000
+CASES m=2 n=3 f=6 g=1 mode=H: 112 pairs; 510 splits at the root; memo cap 7000000 states
+AUD m=2 n=3 f=6 g=1 mode=H cost 4; states 5985554
+mem_watch: peak 2.01 GB of a cap of 8.0 GB (read about once a second); 35 s; exit 0

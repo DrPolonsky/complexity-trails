@@ -1,0 +1,17 @@
+k=2: max D 2, max L 4; D(and)=1 D(or)=1 D(xor)=2 L(xor)=4
+k=3: max D 4, max L 10; D(and)=2 D(or)=2 D(xor)=4 L(xor)=10
+D(maj3)=3 L(maj3)=5 D(ite)=2 L(ite)=4 L(and3)=3 L(f=22)=8 D(f=22)=4
+against K-30 section 2 (D, L of 39 representatives): mismatches []
+(m,n)=(2,2): 13 orbits of 196 pairs
+  orbits on which D(f), D(g), L(f) are not constant: 0
+  rows of the table checked: 13; mismatches in columns 1 to 11: 0
+(m,n)=(2,3): 59 orbits of 3556 pairs
+  orbits on which D(f), D(g), L(f) are not constant: 0
+  rows of the table checked: 59; mismatches in columns 1 to 11: 0
+(m,n)=(3,2): 89 orbits of 3556 pairs
+  orbits on which D(f), D(g), L(f) are not constant: 0
+  rows of the table checked: 89; mismatches in columns 1 to 11: 0
+  orbits by (D(f), L(f)): [((0, 1), 3), ((1, 2), 7), ((2, 3), 20), ((2, 4), 9), ((3, 5), 26), ((3, 6), 13), ((4, 8), 8), ((4, 10), 3)]
+(m,n)=(3,3): 423 orbits of 64516 pairs
+  orbits on which D(f), D(g), L(f) are not constant: 0
+mem_watch: peak 0.02 GB of a cap of 8.0 GB (read about once a second); 10 s; exit 0

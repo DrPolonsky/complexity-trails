@@ -1,0 +1,12 @@
+m=2 n=3: 59 orbits, 3556 pairs; running 4 pairs x 2 modes
+table: 33554432 entries of 24 bytes = 805.3 MB
+RES 2 3 6 1 1 4 entries 8615957 lb 4 ub 4
+RES 2 3 6 7 1 4 entries 7850922 lb 4 ub 4
+RES 2 3 6 27 1 4 entries 7149856 lb 4 ub 4
+RES 2 3 6 60 1 4 entries 7109289 lb 4 ub 4
+orbits with non-constant costs: 0
+orbit  46 (size  32) f=  6 g=  1 D(f)=2 D(g)=2 L(f)=4 sum=4 all=-9 H=4 GA1A=None GA1B=3.000->3 entries=0,8615957 UNDECIDED lb_all=0 lb_H=4 ub_all=-1 ub_H=4
+orbit  49 (size  96) f=  6 g=  7 D(f)=2 D(g)=2 L(f)=4 sum=4 all=-9 H=4 GA1A=None GA1B=3.000->3 entries=0,7850922 UNDECIDED lb_all=0 lb_H=4 ub_all=-1 ub_H=4
+orbit  55 (size  48) f=  6 g= 27 D(f)=2 D(g)=2 L(f)=4 sum=4 all=-9 H=4 GA1A=None GA1B=3.000->3 entries=0,7149856 UNDECIDED lb_all=0 lb_H=4 ub_all=-1 ub_H=4
+orbit  57 (size  12) f=  6 g= 60 D(f)=2 D(g)=2 L(f)=4 sum=4 all=-9 H=4 GA1A=None GA1B=3.000->3 entries=0,7109289 UNDECIDED lb_all=0 lb_H=4 ub_all=-1 ub_H=4
+mem_watch: peak 0.76 GB of a cap of 8.0 GB (read about once a second); 23 s; exit 0

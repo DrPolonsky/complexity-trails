@@ -1,0 +1,14 @@
+exact values (2, 2): 26 (mode all 13, mode H 13)
+exact values (3, 2): 178 (mode all 89, mode H 89)
+exact values (2, 3): 95 (mode all 44, mode H 51)
+exact values in all: 299
+checks/K-35b_trees22.txt: 26 trees
+checks/K-35b_trees23.txt: 80 trees
+checks/K-35b_trees23c.txt: 8 trees
+checks/K-35b_trees23e.txt: 7 trees
+checks/K-35b_trees32.txt: 178 trees
+trees in all: 299 distinct (pair, mode); duplicates: 0
+exact values with no tree: 0 []
+trees for no exact value: 0 []
+trees whose depth differs from the exact value: 0 []
+mem_watch: peak 0.01 GB of a cap of 8.0 GB (read about once a second); 1 s; exit 0

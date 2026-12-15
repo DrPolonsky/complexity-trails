@@ -1,0 +1,29 @@
+CASES m=3 n=2 f=128 g=6 mode=all: 448 pairs; 87 splits at the root; memo cap 1500000 states
+AUD m=3 n=2 f=128 g=6 mode=all cost 4; states 56076
+CASES m=3 n=2 f=128 g=6 mode=H: 208 pairs; 87 splits at the root; memo cap 1500000 states
+AUD m=3 n=2 f=128 g=6 mode=H cost 4; states 37782
+CASES m=3 n=2 f=254 g=8 mode=all: 999 pairs; 93 splits at the root; memo cap 1500000 states
+AUD m=3 n=2 f=254 g=8 mode=all cost 3; states 1927
+CASES m=3 n=2 f=254 g=8 mode=H: 189 pairs; 93 splits at the root; memo cap 1500000 states
+AUD m=3 n=2 f=254 g=8 mode=H cost 3; states 1840
+CASES m=3 n=2 f=150 g=3 mode=all: 1024 pairs; 56 splits at the root; memo cap 1500000 states
+AUD m=3 n=2 f=150 g=3 mode=all cost 4; states 34039
+CASES m=3 n=2 f=150 g=3 mode=H: 448 pairs; 56 splits at the root; memo cap 1500000 states
+AUD m=3 n=2 f=150 g=3 mode=H cost 4; states 32335
+CASES m=2 n=3 f=8 g=128 mode=all: 63 pairs; 257 splits at the root; memo cap 1500000 states
+AUD m=2 n=3 f=8 g=128 mode=all cost 3; states 31813
+CASES m=2 n=3 f=8 g=128 mode=H: 63 pairs; 257 splits at the root; memo cap 1500000 states
+AUD m=2 n=3 f=8 g=128 mode=H cost 3; states 31813
+CASES m=2 n=3 f=14 g=7 mode=all: 975 pairs; 287 splits at the root; memo cap 1500000 states
+AUD m=2 n=3 f=14 g=7 mode=all cost 3; states 26318
+CASES m=2 n=3 f=14 g=7 mode=H: 375 pairs; 287 splits at the root; memo cap 1500000 states
+AUD m=2 n=3 f=14 g=7 mode=H cost 3; states 23291
+CASES m=2 n=3 f=6 g=15 mode=all: 1024 pairs; 510 splits at the root; memo cap 1500000 states
+AUD m=2 n=3 f=6 g=15 mode=all cost 2; states 526
+CASES m=2 n=3 f=6 g=15 mode=H: 256 pairs; 510 splits at the root; memo cap 1500000 states
+AUD m=2 n=3 f=6 g=15 mode=H cost 2; states 526
+CASES m=2 n=3 f=6 g=3 mode=all: 960 pairs; 510 splits at the root; memo cap 1500000 states
+AUD m=2 n=3 f=6 g=3 mode=all cost 3; states 100522
+CASES m=2 n=3 f=6 g=3 mode=H: 192 pairs; 510 splits at the root; memo cap 1500000 states
+AUD m=2 n=3 f=6 g=3 mode=H cost 3; states 94089
+mem_watch: peak 0.03 GB of a cap of 8.0 GB (read about once a second); 1 s; exit 0

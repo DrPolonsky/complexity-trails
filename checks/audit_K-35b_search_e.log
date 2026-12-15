@@ -1,0 +1,16 @@
+CASES m=3 n=2 f=104 g=14 mode=all: 999 pairs; 60 splits at the root; memo cap 3000000 states
+AUD m=3 n=2 f=104 g=14 mode=all cost 5; states 162947
+CASES m=3 n=2 f=104 g=14 mode=H: 243 pairs; 60 splits at the root; memo cap 3000000 states
+AUD m=3 n=2 f=104 g=14 mode=H cost 5; states 135807
+CASES m=3 n=2 f=128 g=1 mode=all: 63 pairs; 84 splits at the root; memo cap 3000000 states
+AUD m=3 n=2 f=128 g=1 mode=all cost 3; states 1523
+CASES m=3 n=2 f=128 g=1 mode=H: 63 pairs; 84 splits at the root; memo cap 3000000 states
+AUD m=3 n=2 f=128 g=1 mode=H cost 3; states 1523
+CASES m=3 n=2 f=1 g=9 mode=all: 448 pairs; 87 splits at the root; memo cap 3000000 states
+AUD m=3 n=2 f=1 g=9 mode=all cost 4; states 56076
+CASES m=3 n=2 f=1 g=9 mode=H: 208 pairs; 87 splits at the root; memo cap 3000000 states
+AUD m=3 n=2 f=1 g=9 mode=H cost 4; states 37782
+mem_watch: peak 0.06 GB of a cap of 8.0 GB (read about once a second); 1 s; exit 0
+CASES m=2 n=3 f=14 g=6 mode=H: 288 pairs; 319 splits at the root; memo cap 3000000 states
+AUD m=2 n=3 f=14 g=6 mode=H cost 4; states 300729
+mem_watch: peak 0.06 GB of a cap of 8.0 GB (read about once a second); 2 s; exit 0
