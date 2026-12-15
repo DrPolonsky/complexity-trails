@@ -242,21 +242,24 @@ example $f=22$, the function that is 1 exactly on the vectors of weight 1.) The 
 $f\in\{\wedge_3,\vee_3\}$ (column A) are 4: there GA1-A gives $2+D(g)$, and
 $c_{\mathcal H}=2+D(g)$.
 
-### 4.3 $(m,n)=(2,3)$: 40 of 59 orbits exact
+### 4.3 $(m,n)=(2,3)$: 44 of 59 orbits exact
 
 `checks/K-35b_run23.log` (one pair per orbit, both modes, stop at $10^7$ calls of `solve`
 per pair and mode, table $2^{24}$) and `checks/K-35b_run23b.log` (the 28 orbits not
 decided in the first run, again, with $1.5\cdot10^7$ calls, table $2^{25}$ entries of 24
 bytes, 805 MB, and the depth $D(f)+D(g)$ tried first with its own budget). Merged in
-`checks/K-35b_table23.log`: an orbit is exact in a mode when one run decided it; else the
+`checks/K-35b_table23.log`, with two further runs in mode $\mathcal H$ only for the orbits
+with $f=\oplus_2$: `checks/K-35b_run23c.log` (orbits 46, 49, 55, 57; $6\cdot10^7$ calls;
+table $2^{25}$) and `checks/K-35b_run23d.log` (orbits 48, 51 to 54, 56, 58; $10^8$
+calls; table $2^{25}$). An orbit is exact in a mode when one run decided it; else the
 largest lower bound and the least computed upper bound are kept, and $c_{\rm all}\ge
 c_{\mathcal H}$ is used (a protocol legal on all pairs is legal on $\mathcal H$).
 
-Exact in both modes: 40 orbits, each with $c_{\rm all}=c_{\mathcal H}=D(f)+D(g)$: all 13
+Exact in both modes: 44 orbits, each with $c_{\rm all}=c_{\mathcal H}=D(f)+D(g)$: all 13
 orbits with $f$ a literal ($L(f)=1$; $c=D(g)$, equal to GA1-B), 25 orbits with $L(f)=2$
-(gap 0.585), and orbits 47 and 50 with $f=\oplus_2$ (gap 1).
+(gap 0.585), and orbits 46, 47, 49, 50, 55, 57 with $f=\oplus_2$ (gap 1).
 
-Not decided in at least one mode (19 orbits). "(derived)" marks the upper bound
+Not decided in at least one mode (15 orbits). "(derived)" marks the upper bound
 $D(f)+D(g)$ of the composed protocol (`G2-excluder.md`, part 0; not computed here);
 an upper bound without the mark was found by the search.
 
@@ -270,33 +273,33 @@ an upper bound without the mark was found by the search.
 | 25 | 64 | 2 | 22 | no | 1 | 4 | 2 | 5 | - | 4.415; 5 | $\ge5$, $\le5$ (derived) | 5 | GA1-B holds; no saving on $\mathcal H$ |
 | 27 | 32 | 2 | 24 | no | 1 | 3 | 2 | 4 | - | 3.415; 4 | $\ge4$, $\le4$ (derived) | 4 | GA1-B holds; no saving on $\mathcal H$ |
 | 32 | 8 | 2 | 105 | no | 1 | 4 | 2 | 5 | - | 4.415; 5 | $\ge5$, $\le5$ (derived) | 5 | GA1-B holds; no saving on $\mathcal H$ |
-| 46 | 32 | 6 | 1 | no | 2 | 2 | 4 | 4 | - | 3.000; 3 | $\ge3$, $\le4$ | $\ge3$, $\le4$ | GA1-B holds |
-| 48 | 48 | 6 | 6 | no | 2 | 3 | 4 | 5 | - | 4.000; 4 | $\ge3$, $\le5$ (derived) | $\ge3$, $\le5$ | not decided |
-| 49 | 96 | 6 | 7 | no | 2 | 2 | 4 | 4 | - | 3.000; 3 | $\ge3$, $\le4$ | $\ge3$, $\le4$ | GA1-B holds |
-| 51 | 32 | 6 | 22 | no | 2 | 4 | 4 | 6 | - | 5.000; 5 | $\ge3$, $\le6$ (derived) | $\ge3$, $\le6$ | not decided |
-| 52 | 16 | 6 | 23 | no | 2 | 3 | 4 | 5 | - | 4.000; 4 | $\ge3$, $\le5$ (derived) | $\ge3$, $\le5$ | not decided |
-| 53 | 16 | 6 | 24 | no | 2 | 3 | 4 | 5 | - | 4.000; 4 | $\ge3$, $\le5$ (derived) | $\ge3$, $\le5$ | not decided |
-| 54 | 96 | 6 | 25 | no | 2 | 3 | 4 | 5 | - | 4.000; 4 | $\ge3$, $\le5$ (derived) | $\ge3$, $\le5$ | not decided |
-| 55 | 48 | 6 | 27 | no | 2 | 2 | 4 | 4 | - | 3.000; 3 | $\ge3$, $\le4$ | $\ge3$, $\le4$ | GA1-B holds |
-| 56 | 48 | 6 | 30 | no | 2 | 3 | 4 | 5 | - | 4.000; 4 | $\ge3$, $\le5$ (derived) | $\ge3$, $\le5$ | not decided |
-| 57 | 12 | 6 | 60 | no | 2 | 2 | 4 | 4 | - | 3.000; 3 | $\ge3$, $\le4$ | $\ge3$, $\le4$ | GA1-B holds |
-| 58 | 4 | 6 | 105 | no | 2 | 4 | 4 | 6 | - | 5.000; 5 | $\ge3$, $\le6$ (derived) | $\ge3$, $\le6$ (derived) | not decided |
+| 48 | 48 | 6 | 6 | no | 2 | 3 | 4 | 5 | - | 4.000; 4 | $\ge4$, $\le5$ (derived) | $\ge4$, $\le5$ | GA1-B holds; saving not decided |
+| 51 | 32 | 6 | 22 | no | 2 | 4 | 4 | 6 | - | 5.000; 5 | $\ge4$, $\le6$ (derived) | $\ge4$, $\le6$ | not decided |
+| 52 | 16 | 6 | 23 | no | 2 | 3 | 4 | 5 | - | 4.000; 4 | $\ge4$, $\le5$ (derived) | $\ge4$, $\le5$ | GA1-B holds; saving not decided |
+| 53 | 16 | 6 | 24 | no | 2 | 3 | 4 | 5 | - | 4.000; 4 | $\ge4$, $\le5$ (derived) | $\ge4$, $\le5$ | GA1-B holds; saving not decided |
+| 54 | 96 | 6 | 25 | no | 2 | 3 | 4 | 5 | - | 4.000; 4 | $\ge4$, $\le5$ (derived) | $\ge4$, $\le5$ | GA1-B holds; saving not decided |
+| 56 | 48 | 6 | 30 | no | 2 | 3 | 4 | 5 | - | 4.000; 4 | $\ge4$, $\le5$ (derived) | $\ge4$, $\le5$ | GA1-B holds; saving not decided |
+| 58 | 4 | 6 | 105 | no | 2 | 4 | 4 | 6 | - | 5.000; 5 | $\ge4$, $\le6$ (derived) | $\ge4$, $\le6$ | not decided |
 
 Truth tables on 3 bits used here: $105=\neg(x_0\oplus x_1\oplus x_2)$, $150=\oplus_3$,
-$22$: weight exactly 1; $6=(x_0\oplus x_1)\wedge\neg x_2$. The 11 orbits with $f=\oplus_2$
-and $D(g)\ge2$ (orbits 46, 48, 49, 51 to 58) are the hard part: for them the search
-stopped after excluding depth 2, so neither a saving of 1 (which GA1-B allows there, as
-its rounded bound is $D(f)+D(g)-1$) nor its absence is decided. In 7 of them (48, 51, 52,
-53, 54, 56, 58) GA1-B itself is not yet tested (the lower bound 3 is below the rounded
-bound 4 or 5); in the other 4 (46, 49, 55, 57) the lower bound 3 equals the rounded
-bound. In the 8 orbits above them (2 to 32) $c_{\mathcal H}$ is exact or squeezed, and
-equal to $D(f)+D(g)$; $c_{\rm all}$ is squeezed between $c_{\mathcal H}$ and the derived
-upper bound.
+$22$: weight exactly 1; $6=(x_0\oplus x_1)\wedge\neg x_2$.
+
+The orbits with $f=\oplus_2$ are the hard part; there GA1-B allows a saving of 1, as its
+rounded bound is $D(f)+D(g)-1$. The four with $D(g)=2$ (46, 49, 55, 57) are exact after
+`run23c`: $c_{\mathcal H}=4$ (depth 3 excluded in mode $\mathcal H$), $c_{\rm all}=4$
+(trees found in both modes and verified, section 6): no saving; gap 1. They are counted
+in the 44 exact orbits. The seven with $D(g)\ge3$ (48, 51 to 54, 56, 58) stopped in
+`run23d` after excluding depth 3 in mode $\mathcal H$: $c_{\mathcal H}\ge4$. For the five
+with $D(f)+D(g)=5$ this meets the rounded GA1-B (4), so GA1-B holds there, but a saving of
+1 is not decided. For 51 and 58 ($D(g)=4$, rounded GA1-B 5) GA1-B is not yet tested. In
+the 8 orbits 2 to 32 of the table, $c_{\mathcal H}$ is exact or squeezed, and equal to
+$D(f)+D(g)$; $c_{\rm all}$ is squeezed between $c_{\mathcal H}$ and the derived upper
+bound.
 
 ### 4.4 $(m,n)=(3,3)$: not run
 
 Not decided for any of the 423 orbits. The states have up to $2^7\cdot2^{24}$ forms per
-side and up to 511 inputs per side; with the stop that ends $(2,3)$ at depth 3 for
+side and up to 511 inputs per side; with the stops that leave 7 orbits of $(2,3)$ open at
 $f=\oplus_2$, no exact value beyond the easy orbits is to be expected from method 1 as
 it is. Bounds that hold without a run: $c_{\mathcal H}\le c_{\rm all}\le D(f)+D(g)$
 (composed protocol; derived in `G2-excluder.md`, part 0, not audited) and the lower
@@ -308,9 +311,8 @@ Only what the table gives.
 
 1. **No pair contradicts GA1-A or GA1-B among the pairs computed.** GA1-B is tested
    (a computed $c_{\mathcal H}$ or lower bound at least its rounded bound) on all 13
-   orbits of $(2,2)$ (196 pairs), all 89 orbits of $(3,2)$ (3556 pairs), and 52 of the 59
-   orbits of $(2,3)$; it is not yet tested on orbits 48, 51, 52, 53, 54, 56, 58 of
-   $(2,3)$. GA1-A is tested on every orbit of column A: 4 of $(2,2)$, 4 of $(3,2)$, 20 of
+   orbits of $(2,2)$ (196 pairs), all 89 orbits of $(3,2)$ (3556 pairs), and 57 of the 59
+   orbits of $(2,3)$; it is not yet tested on orbits 51 and 58 of $(2,3)$. GA1-A is tested on every orbit of column A: 4 of $(2,2)$, 4 of $(3,2)$, 20 of
    $(2,3)$ (orbits 0 to 19); in each, $c_{\mathcal H}=\lceil\log m\rceil+D(g)$, by a
    computed lower bound and (except orbit 5 of $(2,3)$) a found tree. This is not a proof
    of either lemma; the transfer from a member of an orbit to the pair run rests on the
@@ -318,13 +320,13 @@ Only what the table gives.
 2. **No saving in the arena among the pairs computed.** In every orbit decided,
    $c_{\rm all}=c_{\mathcal H}=D(f)+D(g)$. In the 8 orbits 2, 5, 7, 8, 15, 25, 27, 32 of
    $(2,3)$, $c_{\mathcal H}\ge D(f)+D(g)$ is computed, so there is no saving there either.
-   Not decided: the 11 orbits of $(2,3)$ with $f=\oplus_2$ and $D(g)\ge2$, where the
-   lemmas allow a saving of 1; and all of $(3,3)$. So no protocol tree of a
+   Not decided: the 7 orbits of $(2,3)$ with $f=\oplus_2$ and $D(g)\ge3$ (48, 51 to 54,
+   56, 58), where the lemmas allow a saving of 1; and all of $(3,3)$. So no protocol tree of a
    counterexample or of a saving is to be written out.
 3. **Gap.** Among exact values, $c_{\mathcal H}-\big(\log_2\frac{L(f)+2}3+D(g)\big)$
    is at most 1 on $(2,2)$ and on $(2,3)$, and at most $2.263$ on $(3,2)$ (8 orbits with
    $D(f)=4$, $L(f)=8$). Above the rounded bound: by 1 for $f=\oplus_2$ on $(2,2)$
-   (orbits 10 to 12) and on $(2,3)$ (orbits 47, 50); on $(3,2)$ by 1 for $L(f)\in\{3,4,5,6\}$
+   (orbits 10 to 12) and on $(2,3)$ (orbits 46, 47, 49, 50, 55, 57); on $(3,2)$ by 1 for $L(f)\in\{3,4,5,6\}$
    and by 2 for $L(f)\in\{8,10\}$ (`checks/K-35b_table32.log`). The gap is exactly the
    gap between $D(f)$ and $\log_2\frac{L(f)+2}3$, since $c_{\mathcal H}=D(f)+D(g)$ in
    every decided orbit.
@@ -358,7 +360,8 @@ written (`checks/K-35b_dump.py`) and run on every pair of its domain by the eval
 | --- | --- | --- | --- |
 | $(2,2)$ | 26 (13 orbits, 2 modes) | `K-35b_eval22.log`: 26 verified, 0 failed | `K-35b_dumpcheck22.log`: 26 |
 | $(3,2)$ | 178 (89 orbits, 2 modes) | `K-35b_eval32.log`: 178 verified, 0 failed | `K-35b_dumpcheck32.log`: 178 |
-| $(2,3)$ | 80 (40 exact orbits, 2 modes) | `K-35b_eval23.log`: 80 verified, 0 failed | `K-35b_dumpcheck23.log`: 80 |
+| $(2,3)$ | 80 (the 40 orbits exact before `run23c`, 2 modes) | `K-35b_eval23.log`: 80 verified, 0 failed | `K-35b_dumpcheck23.log`: 80 |
+| $(2,3)$ | 8 (orbits 46, 49, 55, 57, 2 modes; `K-35b_trees23c.txt`, `K-35b_dump23c.log`) | `K-35b_eval23c.log`: 8 verified, 0 failed | `K-35b_dumpcheck23c.log`: 8 |
 
 So every exact value has its upper bound checked by an independent evaluator; its lower
 bound has two methods on $(2,2)$ and on orbits 0 to 39 of $(3,2)$, one method elsewhere.
@@ -372,6 +375,9 @@ There is no counterexample and no saving to put through both methods.
 | method 1, $(3,2)$, 89 orbits (`run32`) | 0.39 GB | 6 s |
 | method 1, $(2,3)$, 59 orbits (`run23`) | 0.39 GB | 52 s |
 | method 1, $(2,3)$, 28 orbits again (`run23b`) | 0.76 GB | 91 s |
+| method 1, $(2,3)$, 4 orbits, mode $\mathcal H$ (`run23c`) | 0.76 GB | 23 s |
+| method 1, $(2,3)$, 7 orbits, mode $\mathcal H$ (`run23d`) | 0.76 GB | 162 s |
+| trees of orbits 46, 49, 55, 57 (`dump23c`) | 0.76 GB | 26 s |
 | method 2, $(2,2)$ | 0.01 GB | 1 s |
 | method 2, $(3,2)$, stopped by the watch at 5 min | 1.92 GB | 5.1 min |
 | trees and evaluator, all | at most 0.38 GB | at most 17 s each |

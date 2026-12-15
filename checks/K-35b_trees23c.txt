@@ -1,0 +1,240 @@
+PAIR 2 3 6 1 0 4
+N A V 2
+N B V 3
+N B R0 2
+N B R0 4,6
+L 0 0
+L 0 2
+L 0 1
+N A R1 2
+N A R1 4,6
+L 1 0
+L 1 2
+L 1 1
+N B V 3
+N B R1 2
+N B R1 4,6
+L 1 0
+L 1 2
+L 1 1
+N A R0 2
+N A R0 4,6
+L 0 0
+L 0 2
+L 0 1
+END
+PAIR 2 3 6 1 1 4
+N A V 2
+N B V 3
+N B R0 2
+N B R0 4,6
+L 0 0
+L 0 2
+L 0 1
+N A R1 2
+N A R1 4,6
+L 1 0
+L 1 2
+L 1 1
+N B V 3
+N B R1 2
+N B R1 4,6
+L 1 0
+L 1 2
+L 1 1
+N A R0 2
+N A R0 4,6
+L 0 0
+L 0 2
+L 0 1
+END
+PAIR 2 3 6 7 0 4
+N A V 2
+N B V 3
+N A R0 1
+N B R0 4,6
+L 0 0
+L 0 2
+N B R0 4,5
+L 0 1
+L 0 2
+N A R1 4,5,6
+N B R1 1
+L 1 0
+L 1 1
+L 1 2
+N B V 3
+N A R1 1
+N B R1 4,6
+L 1 0
+L 1 2
+N B R1 4,5
+L 1 1
+L 1 2
+N A R0 4,5,6
+N B R0 1
+L 0 0
+L 0 1
+L 0 2
+END
+PAIR 2 3 6 7 1 4
+N A V 2
+N B V 3
+N A R0 1
+N B R0 4,6
+L 0 0
+L 0 2
+N B R0 4,5
+L 0 1
+L 0 2
+N A R1 4,5,6
+N B R1 1
+L 1 0
+L 1 1
+L 1 2
+N B V 3
+N A R1 1
+N B R1 4,6
+L 1 0
+L 1 2
+N B R1 4,5
+L 1 1
+L 1 2
+N A R0 4,5,6
+N B R0 1
+L 0 0
+L 0 1
+L 0 2
+END
+PAIR 2 3 6 27 0 4
+N A V 2
+N B V 3
+N A R0 1,3
+N B R0 5
+L 0 1
+L 0 0
+N B R0 5,7
+L 0 0
+L 0 2
+N A R1 5,7
+N B R1 3
+L 1 1
+L 1 0
+N B R1 1,3
+L 1 0
+L 1 2
+N B V 3
+N A R1 1,3
+N B R1 5
+L 1 1
+L 1 0
+N B R1 5,7
+L 1 0
+L 1 2
+N A R0 5,7
+N B R0 3
+L 0 1
+L 0 0
+N B R0 1,3
+L 0 0
+L 0 2
+END
+PAIR 2 3 6 27 1 4
+N A V 2
+N B V 3
+N A R0 1,3
+N B R0 5
+L 0 1
+L 0 0
+N B R0 5,7
+L 0 0
+L 0 2
+N A R1 5,7
+N B R1 3
+L 1 1
+L 1 0
+N B R1 1,3
+L 1 0
+L 1 2
+N B V 3
+N A R1 1,3
+N B R1 5
+L 1 1
+L 1 0
+N B R1 5,7
+L 1 0
+L 1 2
+N A R0 5,7
+N B R0 3
+L 0 1
+L 0 0
+N B R0 1,3
+L 0 0
+L 0 2
+END
+PAIR 2 3 6 60 0 4
+N A V 2
+N B V 3
+N A R0 4,5
+N B R0 6,7
+L 0 1
+L 0 2
+N B R0 6,7
+L 0 2
+L 0 1
+N A R1 6,7
+N B R1 4,5
+L 1 1
+L 1 2
+N B R1 4,5
+L 1 2
+L 1 1
+N B V 3
+N A R1 4,5
+N B R1 6,7
+L 1 1
+L 1 2
+N B R1 6,7
+L 1 2
+L 1 1
+N A R0 6,7
+N B R0 4,5
+L 0 1
+L 0 2
+N B R0 4,5
+L 0 2
+L 0 1
+END
+PAIR 2 3 6 60 1 4
+N A V 2
+N B V 3
+N A R0 4,5
+N B R0 6,7
+L 0 1
+L 0 2
+N B R0 6,7
+L 0 2
+L 0 1
+N A R1 6,7
+N B R1 4,5
+L 1 1
+L 1 2
+N B R1 4,5
+L 1 2
+L 1 1
+N B V 3
+N A R1 4,5
+N B R1 6,7
+L 1 1
+L 1 2
+N B R1 6,7
+L 1 2
+L 1 1
+N A R0 6,7
+N B R0 4,5
+L 0 1
+L 0 2
+N B R0 4,5
+L 0 2
+L 0 1
+END
