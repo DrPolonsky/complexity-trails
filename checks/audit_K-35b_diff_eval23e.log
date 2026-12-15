@@ -1,0 +1,9 @@
+ok   K-35b_trees23e.txt m=2 n=3 f=1 g=6 mode=H depth=4 pairs=288
+ok   K-35b_trees23e.txt m=2 n=3 f=1 g=24 mode=H depth=4 pairs=288
+ok   K-35b_trees23e.txt m=2 n=3 f=1 g=25 mode=H depth=4 pairs=375
+ok   K-35b_trees23e.txt m=2 n=3 f=1 g=105 mode=H depth=5 pairs=384
+ok   K-35b_trees23e.txt m=2 n=3 f=2 g=22 mode=H depth=5 pairs=345
+ok   K-35b_trees23e.txt m=2 n=3 f=2 g=24 mode=H depth=4 pairs=240
+ok   K-35b_trees23e.txt m=2 n=3 f=2 g=105 mode=H depth=5 pairs=384
+auditor evaluator: 7 trees, 7 legal and of the stated depth, 0 failed
+mem_watch: peak 0.00 GB of a cap of 8.0 GB (read about once a second); 1 s; exit 0
