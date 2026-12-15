@@ -213,4 +213,8 @@ assert ok
 par = sum(1 << x for x in range(NV) if bin(x).count('1') % 2)
 maj = sum(1 << x for x in range(NV) if bin(x).count('1') >= 2)
 print(f"(C) parity_3: D={D[par]} Dsel={Ds[par]}; maj_3: D={D[maj]} Dsel={Ds[maj]}")
+and3 = 1 << (NV - 1)
+xor12 = VARS[0] ^ VARS[1]
+print(f"(C) and_3: D={D[and3]} Dsel={Ds[and3]}; z1 xor z2: D={D[xor12]} Dsel={Ds[xor12]}")
+print("(C) functions with D = 4 and their Dsel:", sorted(set(Ds[f] for f in range(1 << NV) if D[f] == 4)))
 print("done")

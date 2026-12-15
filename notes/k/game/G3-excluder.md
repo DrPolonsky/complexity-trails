@@ -34,8 +34,9 @@ most $m<M=2^r-1$, as $2^r\ge m+2$), Claim 3.1 (each child restores every registe
 every content; the sum over $j'$ is $-q_h(y)=h(y)$). Count: $M\le2m+1$, so
 $A=2mM\le4m^2+2m$; $|P_{q_h}|\le2^m\cdot4m^2$ (a leaf at depth $\delta$ of a balanced
 product counts at most $2\cdot2^\delta$, $2^{\lceil\log m\rceil}<2m$);
-$(A^k-1)/(A-1)\le2A^{k-1}$ for $A\ge2$; $A+2B=1360\le4096=2^{9}\cdot8$ at $m=2$, and the
-ratio falls as $m$ grows. My own simulator (part A): $m=2$, $\mathbb F_4$, all 16 kernels,
+$(A^k-1)/(A-1)\le2A^{k-1}$ for $A\ge2$; $A+2B=1360\le4096=2^{9}\cdot8$ at $m=2$; for
+every $m\ge2$ the main term $2(2m+1)2^{m+3}m^2$ is the fraction $(2m+1)/(8m)\le5/16$ of
+$2^{m+7}m^3$, and the rest is smaller. My own simulator (part A): $m=2$, $\mathbb F_4$, all 16 kernels,
 $k=1,2,3$, every input, random initial contents of all 5 registers: 10752 runs, all
 clean and right; longest programs 174, 2250, 27162 against the bounds 4096, 81920,
 1638400. **Stands.**
@@ -117,7 +118,7 @@ protocols, no rate.
 
 - T2 (and, or). GA1-C at $\wedge_m$ is weaker than GA1-A, which stands. The rounding
   protocol for $\wedge_{15}$ is no GA-1 protocol (round 2). GA2-A at
-  $\wedge_3\diamond\wedge_5$: $D_{\mathrm{sel}}(\wedge_3)=2$ (part C), bound
+  $\wedge_3\diamond\wedge_5$: $D_{\mathrm{sel}}(\wedge_3)=2$ (part C, printed), bound
   $1+3=4=D(\wedge_{15})$: it allows rounding even if that protocol were of GA-2. Small:
   $m=1$: $D_{\mathrm{sel}}=0$, bound $D(g)$, attained.
 - T3 (K1). Its protocol begins with advice on the whole input: no protocol of GA-1 or
