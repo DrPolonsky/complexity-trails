@@ -1,0 +1,32 @@
+Part A: the seven open orbits of K-35b at (m,n)=(2,3), f = XOR_2
+  cases: 7 orbits; per orbit 256^2 product choices and a local search of 4000 steps
+    sets (rows written x0x1x2): U1={010,100} U0={000,011,101,110} V1={010,100} V0={000,011,101,110}
+  orbit 48, g = 6, D(g) = 3: product K = 16.2000 (|A'|=16, |B'|=20, |E|=72); after local search K >= 16.2000; depth >= 5; D(f)+D(g) = 5: decided: no saving
+    sets (rows written x0x1x2): U1={001,010,100} U0={000,011,101,110} V1={001,010,100} V0={000,011,101,110}
+  orbit 51, g = 22, D(g) = 4: product K = 26.4600 (|A'|=24, |B'|=25, |E|=126); after local search K >= 26.4600; depth >= 5; D(f)+D(g) = 6: not decided (needs K > 2^5 = 32)
+    sets (rows written x0x1x2): U1={001,010,100} U0={011,101,110} V1={001,010,100} V0={011,101,110}
+  orbit 52, g = 23, D(g) = 3: product K = 16.0000 (|A'|=18, |B'|=18, |E|=72); after local search K >= 16.0000; depth >= 4; D(f)+D(g) = 5: not decided (needs K > 2^4 = 16)
+    sets (rows written x0x1x2): U1={110} U0={010,100,111} V1={110} V0={010,100,111}
+  orbit 53, g = 24, D(g) = 3: product K = 9.6000 (|A'|=6, |B'|=10, |E|=24); after local search K >= 9.6000; depth >= 4; D(f)+D(g) = 5: not decided (needs K > 2^4 = 16)
+    sets (rows written x0x1x2): U1={000,110} U0={010,100,111} V1={000,110} V0={010,100,111}
+  orbit 54, g = 25, D(g) = 3: product K = 16.0256 (|A'|=12, |B'|=13, |E|=50); after local search K >= 16.0256; depth >= 5; D(f)+D(g) = 5: decided: no saving
+    sets (rows written x0x1x2): U1={001,010,100} U0={000,011,101} V1={001,010,100} V0={000,011,101}
+  orbit 56, g = 30, D(g) = 3: product K = 21.7778 (|A'|=18, |B'|=18, |E|=84); after local search K >= 21.7778; depth >= 5; D(f)+D(g) = 5: decided: no saving
+    sets (rows written x0x1x2): U1={000,011,101,110} U0={001,010,100,111} V1={000,011,101,110} V0={001,010,100,111}
+  orbit 58, g = 105, D(g) = 4: product K = 36.0000 (|A'|=32, |B'|=32, |E|=192); after local search K >= 36.0000; depth >= 6; D(f)+D(g) = 6: decided: no saving
+Part B: item R3-1, binary search with one-row (one-path) messages
+  AND_2 <> AND_2: all 15 inputs of Bob; depth used 2 = ceil(log2 4); D(f)+D(g) = 2; saving 0
+  AND_3 <> AND_2: all 63 inputs of Bob; depth used 3 = ceil(log2 6); D(f)+D(g) = 3; saving 0
+  AND_2 <> AND_3: all 63 inputs of Bob; depth used 3 = ceil(log2 6); D(f)+D(g) = 3; saving 0
+  AND_3 <> AND_3: all 511 inputs of Bob; depth used 4 = ceil(log2 9); D(f)+D(g) = 4; saving 0
+  AND_3 <> AND_5: all 32767 inputs of Bob; depth used 4 = ceil(log2 15); D(f)+D(g) = 5; saving 1
+  AND_5 <> AND_3: all 32767 inputs of Bob; depth used 4 = ceil(log2 15); D(f)+D(g) = 5; saving 1
+  AND_3 <> AND_6: all 262143 inputs of Bob; depth used 5 = ceil(log2 18); D(f)+D(g) = 5; saving 0
+  AND_4 <> AND_4: all 65535 inputs of Bob; depth used 4 = ceil(log2 16); D(f)+D(g) = 4; saving 0
+  AND_3^(<>2): 3000 random inputs of Bob; depth used 4 <= 4 = ceil(2 log2 3); k*D(h) = 4; saving 0
+  AND_3^(<>3): 3000 random inputs of Bob; depth used 5 <= 5 = ceil(3 log2 3); k*D(h) = 6; saving 1
+  AND_3^(<>5): 2000 random inputs of Bob; depth used 8 <= 8 = ceil(5 log2 3); k*D(h) = 10; saving 2
+  AND_3^(<>8): 500 random inputs of Bob; depth used 13 <= 13 = ceil(8 log2 3); k*D(h) = 16; saving 3
+  AND_5^(<>3): 500 random inputs of Bob; depth used 7 <= 7 = ceil(3 log2 5); k*D(h) = 9; saving 2
+done
+mem_watch: peak 0.01 GB of a cap of 2.0 GB (read about once a second); 6 s; exit 0
