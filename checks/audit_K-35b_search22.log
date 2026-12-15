@@ -1,0 +1,785 @@
+CASES m=2 n=2 f=1 g=1 mode=all: 63 pairs; 23 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=1 g=1 mode=all cost 2; states 138
+CASES m=2 n=2 f=1 g=1 mode=H: 27 pairs; 23 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=1 g=1 mode=H cost 2; states 106
+CASES m=2 n=2 f=1 g=2 mode=all: 63 pairs; 23 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=1 g=2 mode=all cost 2; states 139
+CASES m=2 n=2 f=1 g=2 mode=H: 27 pairs; 23 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=1 g=2 mode=H cost 2; states 104
+CASES m=2 n=2 f=1 g=3 mode=all: 48 pairs; 19 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=1 g=3 mode=all cost 1; states 5
+CASES m=2 n=2 f=1 g=3 mode=H: 32 pairs; 19 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=1 g=3 mode=H cost 1; states 5
+CASES m=2 n=2 f=1 g=4 mode=all: 63 pairs; 23 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=1 g=4 mode=all cost 2; states 139
+CASES m=2 n=2 f=1 g=4 mode=H: 27 pairs; 23 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=1 g=4 mode=H cost 2; states 104
+CASES m=2 n=2 f=1 g=5 mode=all: 48 pairs; 19 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=1 g=5 mode=all cost 1; states 5
+CASES m=2 n=2 f=1 g=5 mode=H: 32 pairs; 19 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=1 g=5 mode=H cost 1; states 5
+CASES m=2 n=2 f=1 g=6 mode=all: 48 pairs; 19 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=1 g=6 mode=all cost 3; states 299
+CASES m=2 n=2 f=1 g=6 mode=H: 32 pairs; 19 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=1 g=6 mode=H cost 3; states 201
+CASES m=2 n=2 f=1 g=7 mode=all: 15 pairs; 17 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=1 g=7 mode=all cost 2; states 26
+CASES m=2 n=2 f=1 g=7 mode=H: 15 pairs; 17 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=1 g=7 mode=H cost 2; states 26
+CASES m=2 n=2 f=1 g=8 mode=all: 63 pairs; 23 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=1 g=8 mode=all cost 2; states 144
+CASES m=2 n=2 f=1 g=8 mode=H: 27 pairs; 23 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=1 g=8 mode=H cost 2; states 107
+CASES m=2 n=2 f=1 g=9 mode=all: 48 pairs; 19 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=1 g=9 mode=all cost 3; states 357
+CASES m=2 n=2 f=1 g=9 mode=H: 32 pairs; 19 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=1 g=9 mode=H cost 3; states 239
+CASES m=2 n=2 f=1 g=10 mode=all: 48 pairs; 19 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=1 g=10 mode=all cost 1; states 5
+CASES m=2 n=2 f=1 g=10 mode=H: 32 pairs; 19 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=1 g=10 mode=H cost 1; states 5
+CASES m=2 n=2 f=1 g=11 mode=all: 15 pairs; 17 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=1 g=11 mode=all cost 2; states 25
+CASES m=2 n=2 f=1 g=11 mode=H: 15 pairs; 17 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=1 g=11 mode=H cost 2; states 25
+CASES m=2 n=2 f=1 g=12 mode=all: 48 pairs; 19 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=1 g=12 mode=all cost 1; states 5
+CASES m=2 n=2 f=1 g=12 mode=H: 32 pairs; 19 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=1 g=12 mode=H cost 1; states 5
+CASES m=2 n=2 f=1 g=13 mode=all: 15 pairs; 17 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=1 g=13 mode=all cost 2; states 25
+CASES m=2 n=2 f=1 g=13 mode=H: 15 pairs; 17 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=1 g=13 mode=H cost 2; states 25
+CASES m=2 n=2 f=1 g=14 mode=all: 15 pairs; 17 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=1 g=14 mode=all cost 2; states 22
+CASES m=2 n=2 f=1 g=14 mode=H: 15 pairs; 17 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=1 g=14 mode=H cost 2; states 22
+CASES m=2 n=2 f=2 g=1 mode=all: 39 pairs; 20 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=2 g=1 mode=all cost 2; states 87
+CASES m=2 n=2 f=2 g=1 mode=H: 21 pairs; 20 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=2 g=1 mode=H cost 2; states 71
+CASES m=2 n=2 f=2 g=2 mode=all: 39 pairs; 20 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=2 g=2 mode=all cost 2; states 88
+CASES m=2 n=2 f=2 g=2 mode=H: 21 pairs; 20 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=2 g=2 mode=H cost 2; states 69
+CASES m=2 n=2 f=2 g=3 mode=all: 48 pairs; 19 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=2 g=3 mode=all cost 1; states 6
+CASES m=2 n=2 f=2 g=3 mode=H: 32 pairs; 19 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=2 g=3 mode=H cost 1; states 6
+CASES m=2 n=2 f=2 g=4 mode=all: 39 pairs; 20 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=2 g=4 mode=all cost 2; states 88
+CASES m=2 n=2 f=2 g=4 mode=H: 21 pairs; 20 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=2 g=4 mode=H cost 2; states 69
+CASES m=2 n=2 f=2 g=5 mode=all: 48 pairs; 19 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=2 g=5 mode=all cost 1; states 6
+CASES m=2 n=2 f=2 g=5 mode=H: 32 pairs; 19 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=2 g=5 mode=H cost 1; states 6
+CASES m=2 n=2 f=2 g=6 mode=all: 48 pairs; 19 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=2 g=6 mode=all cost 3; states 333
+CASES m=2 n=2 f=2 g=6 mode=H: 32 pairs; 19 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=2 g=6 mode=H cost 3; states 235
+CASES m=2 n=2 f=2 g=7 mode=all: 39 pairs; 20 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=2 g=7 mode=all cost 2; states 95
+CASES m=2 n=2 f=2 g=7 mode=H: 21 pairs; 20 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=2 g=7 mode=H cost 2; states 76
+CASES m=2 n=2 f=2 g=8 mode=all: 39 pairs; 20 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=2 g=8 mode=all cost 2; states 92
+CASES m=2 n=2 f=2 g=8 mode=H: 21 pairs; 20 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=2 g=8 mode=H cost 2; states 73
+CASES m=2 n=2 f=2 g=9 mode=all: 48 pairs; 19 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=2 g=9 mode=all cost 3; states 335
+CASES m=2 n=2 f=2 g=9 mode=H: 32 pairs; 19 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=2 g=9 mode=H cost 3; states 238
+CASES m=2 n=2 f=2 g=10 mode=all: 48 pairs; 19 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=2 g=10 mode=all cost 1; states 6
+CASES m=2 n=2 f=2 g=10 mode=H: 32 pairs; 19 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=2 g=10 mode=H cost 1; states 6
+CASES m=2 n=2 f=2 g=11 mode=all: 39 pairs; 20 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=2 g=11 mode=all cost 2; states 91
+CASES m=2 n=2 f=2 g=11 mode=H: 21 pairs; 20 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=2 g=11 mode=H cost 2; states 72
+CASES m=2 n=2 f=2 g=12 mode=all: 48 pairs; 19 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=2 g=12 mode=all cost 1; states 6
+CASES m=2 n=2 f=2 g=12 mode=H: 32 pairs; 19 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=2 g=12 mode=H cost 1; states 6
+CASES m=2 n=2 f=2 g=13 mode=all: 39 pairs; 20 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=2 g=13 mode=all cost 2; states 91
+CASES m=2 n=2 f=2 g=13 mode=H: 21 pairs; 20 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=2 g=13 mode=H cost 2; states 72
+CASES m=2 n=2 f=2 g=14 mode=all: 39 pairs; 20 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=2 g=14 mode=all cost 2; states 90
+CASES m=2 n=2 f=2 g=14 mode=H: 21 pairs; 20 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=2 g=14 mode=H cost 2; states 71
+CASES m=2 n=2 f=3 g=1 mode=all: 48 pairs; 19 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=3 g=1 mode=all cost 1; states 10
+CASES m=2 n=2 f=3 g=1 mode=H: 30 pairs; 19 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=3 g=1 mode=H cost 1; states 10
+CASES m=2 n=2 f=3 g=2 mode=all: 48 pairs; 19 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=3 g=2 mode=all cost 1; states 11
+CASES m=2 n=2 f=3 g=2 mode=H: 30 pairs; 19 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=3 g=2 mode=H cost 1; states 11
+CASES m=2 n=2 f=3 g=3 mode=all: 64 pairs; 18 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=3 g=3 mode=all cost 0; states 1
+CASES m=2 n=2 f=3 g=3 mode=H: 48 pairs; 18 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=3 g=3 mode=H cost 0; states 1
+CASES m=2 n=2 f=3 g=4 mode=all: 48 pairs; 19 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=3 g=4 mode=all cost 1; states 11
+CASES m=2 n=2 f=3 g=4 mode=H: 30 pairs; 19 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=3 g=4 mode=H cost 1; states 11
+CASES m=2 n=2 f=3 g=5 mode=all: 64 pairs; 18 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=3 g=5 mode=all cost 0; states 1
+CASES m=2 n=2 f=3 g=5 mode=H: 48 pairs; 18 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=3 g=5 mode=H cost 0; states 1
+CASES m=2 n=2 f=3 g=6 mode=all: 64 pairs; 18 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=3 g=6 mode=all cost 2; states 106
+CASES m=2 n=2 f=3 g=6 mode=H: 48 pairs; 18 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=3 g=6 mode=H cost 2; states 98
+CASES m=2 n=2 f=3 g=7 mode=all: 48 pairs; 19 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=3 g=7 mode=all cost 1; states 17
+CASES m=2 n=2 f=3 g=7 mode=H: 30 pairs; 19 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=3 g=7 mode=H cost 1; states 17
+CASES m=2 n=2 f=3 g=8 mode=all: 48 pairs; 19 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=3 g=8 mode=all cost 1; states 10
+CASES m=2 n=2 f=3 g=8 mode=H: 30 pairs; 19 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=3 g=8 mode=H cost 1; states 10
+CASES m=2 n=2 f=3 g=9 mode=all: 64 pairs; 18 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=3 g=9 mode=all cost 2; states 106
+CASES m=2 n=2 f=3 g=9 mode=H: 48 pairs; 18 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=3 g=9 mode=H cost 2; states 98
+CASES m=2 n=2 f=3 g=10 mode=all: 64 pairs; 18 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=3 g=10 mode=all cost 0; states 1
+CASES m=2 n=2 f=3 g=10 mode=H: 48 pairs; 18 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=3 g=10 mode=H cost 0; states 1
+CASES m=2 n=2 f=3 g=11 mode=all: 48 pairs; 19 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=3 g=11 mode=all cost 1; states 18
+CASES m=2 n=2 f=3 g=11 mode=H: 30 pairs; 19 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=3 g=11 mode=H cost 1; states 18
+CASES m=2 n=2 f=3 g=12 mode=all: 64 pairs; 18 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=3 g=12 mode=all cost 0; states 1
+CASES m=2 n=2 f=3 g=12 mode=H: 48 pairs; 18 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=3 g=12 mode=H cost 0; states 1
+CASES m=2 n=2 f=3 g=13 mode=all: 48 pairs; 19 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=3 g=13 mode=all cost 1; states 18
+CASES m=2 n=2 f=3 g=13 mode=H: 30 pairs; 19 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=3 g=13 mode=H cost 1; states 18
+CASES m=2 n=2 f=3 g=14 mode=all: 48 pairs; 19 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=3 g=14 mode=all cost 1; states 17
+CASES m=2 n=2 f=3 g=14 mode=H: 30 pairs; 19 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=3 g=14 mode=H cost 1; states 17
+CASES m=2 n=2 f=4 g=1 mode=all: 39 pairs; 20 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=4 g=1 mode=all cost 2; states 90
+CASES m=2 n=2 f=4 g=1 mode=H: 21 pairs; 20 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=4 g=1 mode=H cost 2; states 71
+CASES m=2 n=2 f=4 g=2 mode=all: 39 pairs; 20 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=4 g=2 mode=all cost 2; states 91
+CASES m=2 n=2 f=4 g=2 mode=H: 21 pairs; 20 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=4 g=2 mode=H cost 2; states 72
+CASES m=2 n=2 f=4 g=3 mode=all: 48 pairs; 19 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=4 g=3 mode=all cost 1; states 6
+CASES m=2 n=2 f=4 g=3 mode=H: 32 pairs; 19 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=4 g=3 mode=H cost 1; states 6
+CASES m=2 n=2 f=4 g=4 mode=all: 39 pairs; 20 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=4 g=4 mode=all cost 2; states 91
+CASES m=2 n=2 f=4 g=4 mode=H: 21 pairs; 20 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=4 g=4 mode=H cost 2; states 72
+CASES m=2 n=2 f=4 g=5 mode=all: 48 pairs; 19 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=4 g=5 mode=all cost 1; states 6
+CASES m=2 n=2 f=4 g=5 mode=H: 32 pairs; 19 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=4 g=5 mode=H cost 1; states 6
+CASES m=2 n=2 f=4 g=6 mode=all: 48 pairs; 19 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=4 g=6 mode=all cost 3; states 335
+CASES m=2 n=2 f=4 g=6 mode=H: 32 pairs; 19 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=4 g=6 mode=H cost 3; states 238
+CASES m=2 n=2 f=4 g=7 mode=all: 39 pairs; 20 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=4 g=7 mode=all cost 2; states 92
+CASES m=2 n=2 f=4 g=7 mode=H: 21 pairs; 20 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=4 g=7 mode=H cost 2; states 73
+CASES m=2 n=2 f=4 g=8 mode=all: 39 pairs; 20 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=4 g=8 mode=all cost 2; states 95
+CASES m=2 n=2 f=4 g=8 mode=H: 21 pairs; 20 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=4 g=8 mode=H cost 2; states 76
+CASES m=2 n=2 f=4 g=9 mode=all: 48 pairs; 19 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=4 g=9 mode=all cost 3; states 333
+CASES m=2 n=2 f=4 g=9 mode=H: 32 pairs; 19 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=4 g=9 mode=H cost 3; states 235
+CASES m=2 n=2 f=4 g=10 mode=all: 48 pairs; 19 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=4 g=10 mode=all cost 1; states 6
+CASES m=2 n=2 f=4 g=10 mode=H: 32 pairs; 19 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=4 g=10 mode=H cost 1; states 6
+CASES m=2 n=2 f=4 g=11 mode=all: 39 pairs; 20 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=4 g=11 mode=all cost 2; states 88
+CASES m=2 n=2 f=4 g=11 mode=H: 21 pairs; 20 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=4 g=11 mode=H cost 2; states 69
+CASES m=2 n=2 f=4 g=12 mode=all: 48 pairs; 19 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=4 g=12 mode=all cost 1; states 6
+CASES m=2 n=2 f=4 g=12 mode=H: 32 pairs; 19 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=4 g=12 mode=H cost 1; states 6
+CASES m=2 n=2 f=4 g=13 mode=all: 39 pairs; 20 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=4 g=13 mode=all cost 2; states 88
+CASES m=2 n=2 f=4 g=13 mode=H: 21 pairs; 20 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=4 g=13 mode=H cost 2; states 69
+CASES m=2 n=2 f=4 g=14 mode=all: 39 pairs; 20 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=4 g=14 mode=all cost 2; states 87
+CASES m=2 n=2 f=4 g=14 mode=H: 21 pairs; 20 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=4 g=14 mode=H cost 2; states 71
+CASES m=2 n=2 f=5 g=1 mode=all: 48 pairs; 19 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=5 g=1 mode=all cost 1; states 4
+CASES m=2 n=2 f=5 g=1 mode=H: 30 pairs; 19 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=5 g=1 mode=H cost 1; states 4
+CASES m=2 n=2 f=5 g=2 mode=all: 48 pairs; 19 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=5 g=2 mode=all cost 1; states 5
+CASES m=2 n=2 f=5 g=2 mode=H: 30 pairs; 19 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=5 g=2 mode=H cost 1; states 5
+CASES m=2 n=2 f=5 g=3 mode=all: 64 pairs; 18 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=5 g=3 mode=all cost 0; states 1
+CASES m=2 n=2 f=5 g=3 mode=H: 48 pairs; 18 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=5 g=3 mode=H cost 0; states 1
+CASES m=2 n=2 f=5 g=4 mode=all: 48 pairs; 19 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=5 g=4 mode=all cost 1; states 5
+CASES m=2 n=2 f=5 g=4 mode=H: 30 pairs; 19 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=5 g=4 mode=H cost 1; states 5
+CASES m=2 n=2 f=5 g=5 mode=all: 64 pairs; 18 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=5 g=5 mode=all cost 0; states 1
+CASES m=2 n=2 f=5 g=5 mode=H: 48 pairs; 18 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=5 g=5 mode=H cost 0; states 1
+CASES m=2 n=2 f=5 g=6 mode=all: 64 pairs; 18 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=5 g=6 mode=all cost 2; states 46
+CASES m=2 n=2 f=5 g=6 mode=H: 48 pairs; 18 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=5 g=6 mode=H cost 2; states 46
+CASES m=2 n=2 f=5 g=7 mode=all: 48 pairs; 19 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=5 g=7 mode=all cost 1; states 11
+CASES m=2 n=2 f=5 g=7 mode=H: 30 pairs; 19 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=5 g=7 mode=H cost 1; states 11
+CASES m=2 n=2 f=5 g=8 mode=all: 48 pairs; 19 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=5 g=8 mode=all cost 1; states 4
+CASES m=2 n=2 f=5 g=8 mode=H: 30 pairs; 19 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=5 g=8 mode=H cost 1; states 4
+CASES m=2 n=2 f=5 g=9 mode=all: 64 pairs; 18 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=5 g=9 mode=all cost 2; states 46
+CASES m=2 n=2 f=5 g=9 mode=H: 48 pairs; 18 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=5 g=9 mode=H cost 2; states 46
+CASES m=2 n=2 f=5 g=10 mode=all: 64 pairs; 18 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=5 g=10 mode=all cost 0; states 1
+CASES m=2 n=2 f=5 g=10 mode=H: 48 pairs; 18 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=5 g=10 mode=H cost 0; states 1
+CASES m=2 n=2 f=5 g=11 mode=all: 48 pairs; 19 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=5 g=11 mode=all cost 1; states 12
+CASES m=2 n=2 f=5 g=11 mode=H: 30 pairs; 19 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=5 g=11 mode=H cost 1; states 12
+CASES m=2 n=2 f=5 g=12 mode=all: 64 pairs; 18 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=5 g=12 mode=all cost 0; states 1
+CASES m=2 n=2 f=5 g=12 mode=H: 48 pairs; 18 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=5 g=12 mode=H cost 0; states 1
+CASES m=2 n=2 f=5 g=13 mode=all: 48 pairs; 19 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=5 g=13 mode=all cost 1; states 12
+CASES m=2 n=2 f=5 g=13 mode=H: 30 pairs; 19 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=5 g=13 mode=H cost 1; states 12
+CASES m=2 n=2 f=5 g=14 mode=all: 48 pairs; 19 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=5 g=14 mode=all cost 1; states 11
+CASES m=2 n=2 f=5 g=14 mode=H: 30 pairs; 19 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=5 g=14 mode=H cost 1; states 11
+CASES m=2 n=2 f=6 g=1 mode=all: 60 pairs; 30 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=6 g=1 mode=all cost 3; states 319
+CASES m=2 n=2 f=6 g=1 mode=H: 24 pairs; 30 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=6 g=1 mode=H cost 3; states 286
+CASES m=2 n=2 f=6 g=2 mode=all: 60 pairs; 30 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=6 g=2 mode=all cost 3; states 313
+CASES m=2 n=2 f=6 g=2 mode=H: 24 pairs; 30 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=6 g=2 mode=H cost 3; states 256
+CASES m=2 n=2 f=6 g=3 mode=all: 64 pairs; 30 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=6 g=3 mode=all cost 2; states 34
+CASES m=2 n=2 f=6 g=3 mode=H: 32 pairs; 30 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=6 g=3 mode=H cost 2; states 34
+CASES m=2 n=2 f=6 g=4 mode=all: 60 pairs; 30 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=6 g=4 mode=all cost 3; states 313
+CASES m=2 n=2 f=6 g=4 mode=H: 24 pairs; 30 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=6 g=4 mode=H cost 3; states 256
+CASES m=2 n=2 f=6 g=5 mode=all: 64 pairs; 30 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=6 g=5 mode=all cost 2; states 34
+CASES m=2 n=2 f=6 g=5 mode=H: 32 pairs; 30 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=6 g=5 mode=H cost 2; states 34
+CASES m=2 n=2 f=6 g=6 mode=all: 64 pairs; 30 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=6 g=6 mode=all cost 4; states 1284
+CASES m=2 n=2 f=6 g=6 mode=H: 32 pairs; 30 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=6 g=6 mode=H cost 4; states 1052
+CASES m=2 n=2 f=6 g=7 mode=all: 60 pairs; 30 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=6 g=7 mode=all cost 3; states 322
+CASES m=2 n=2 f=6 g=7 mode=H: 24 pairs; 30 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=6 g=7 mode=H cost 3; states 264
+CASES m=2 n=2 f=6 g=8 mode=all: 60 pairs; 30 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=6 g=8 mode=all cost 3; states 322
+CASES m=2 n=2 f=6 g=8 mode=H: 24 pairs; 30 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=6 g=8 mode=H cost 3; states 264
+CASES m=2 n=2 f=6 g=9 mode=all: 64 pairs; 30 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=6 g=9 mode=all cost 4; states 1284
+CASES m=2 n=2 f=6 g=9 mode=H: 32 pairs; 30 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=6 g=9 mode=H cost 4; states 1052
+CASES m=2 n=2 f=6 g=10 mode=all: 64 pairs; 30 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=6 g=10 mode=all cost 2; states 34
+CASES m=2 n=2 f=6 g=10 mode=H: 32 pairs; 30 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=6 g=10 mode=H cost 2; states 34
+CASES m=2 n=2 f=6 g=11 mode=all: 60 pairs; 30 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=6 g=11 mode=all cost 3; states 313
+CASES m=2 n=2 f=6 g=11 mode=H: 24 pairs; 30 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=6 g=11 mode=H cost 3; states 256
+CASES m=2 n=2 f=6 g=12 mode=all: 64 pairs; 30 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=6 g=12 mode=all cost 2; states 34
+CASES m=2 n=2 f=6 g=12 mode=H: 32 pairs; 30 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=6 g=12 mode=H cost 2; states 34
+CASES m=2 n=2 f=6 g=13 mode=all: 60 pairs; 30 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=6 g=13 mode=all cost 3; states 313
+CASES m=2 n=2 f=6 g=13 mode=H: 24 pairs; 30 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=6 g=13 mode=H cost 3; states 256
+CASES m=2 n=2 f=6 g=14 mode=all: 60 pairs; 30 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=6 g=14 mode=all cost 3; states 319
+CASES m=2 n=2 f=6 g=14 mode=H: 24 pairs; 30 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=6 g=14 mode=H cost 3; states 286
+CASES m=2 n=2 f=7 g=1 mode=all: 15 pairs; 17 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=7 g=1 mode=all cost 2; states 22
+CASES m=2 n=2 f=7 g=1 mode=H: 15 pairs; 17 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=7 g=1 mode=H cost 2; states 22
+CASES m=2 n=2 f=7 g=2 mode=all: 15 pairs; 17 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=7 g=2 mode=all cost 2; states 25
+CASES m=2 n=2 f=7 g=2 mode=H: 15 pairs; 17 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=7 g=2 mode=H cost 2; states 25
+CASES m=2 n=2 f=7 g=3 mode=all: 48 pairs; 19 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=7 g=3 mode=all cost 1; states 3
+CASES m=2 n=2 f=7 g=3 mode=H: 32 pairs; 19 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=7 g=3 mode=H cost 1; states 3
+CASES m=2 n=2 f=7 g=4 mode=all: 15 pairs; 17 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=7 g=4 mode=all cost 2; states 25
+CASES m=2 n=2 f=7 g=4 mode=H: 15 pairs; 17 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=7 g=4 mode=H cost 2; states 25
+CASES m=2 n=2 f=7 g=5 mode=all: 48 pairs; 19 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=7 g=5 mode=all cost 1; states 3
+CASES m=2 n=2 f=7 g=5 mode=H: 32 pairs; 19 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=7 g=5 mode=H cost 1; states 3
+CASES m=2 n=2 f=7 g=6 mode=all: 48 pairs; 19 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=7 g=6 mode=all cost 3; states 153
+CASES m=2 n=2 f=7 g=6 mode=H: 32 pairs; 19 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=7 g=6 mode=H cost 3; states 140
+CASES m=2 n=2 f=7 g=7 mode=all: 63 pairs; 23 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=7 g=7 mode=all cost 2; states 36
+CASES m=2 n=2 f=7 g=7 mode=H: 27 pairs; 23 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=7 g=7 mode=H cost 2; states 33
+CASES m=2 n=2 f=7 g=8 mode=all: 15 pairs; 17 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=7 g=8 mode=all cost 2; states 26
+CASES m=2 n=2 f=7 g=8 mode=H: 15 pairs; 17 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=7 g=8 mode=H cost 2; states 26
+CASES m=2 n=2 f=7 g=9 mode=all: 48 pairs; 19 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=7 g=9 mode=all cost 3; states 134
+CASES m=2 n=2 f=7 g=9 mode=H: 32 pairs; 19 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=7 g=9 mode=H cost 3; states 121
+CASES m=2 n=2 f=7 g=10 mode=all: 48 pairs; 19 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=7 g=10 mode=all cost 1; states 3
+CASES m=2 n=2 f=7 g=10 mode=H: 32 pairs; 19 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=7 g=10 mode=H cost 1; states 3
+CASES m=2 n=2 f=7 g=11 mode=all: 63 pairs; 23 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=7 g=11 mode=all cost 2; states 38
+CASES m=2 n=2 f=7 g=11 mode=H: 27 pairs; 23 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=7 g=11 mode=H cost 2; states 35
+CASES m=2 n=2 f=7 g=12 mode=all: 48 pairs; 19 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=7 g=12 mode=all cost 1; states 3
+CASES m=2 n=2 f=7 g=12 mode=H: 32 pairs; 19 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=7 g=12 mode=H cost 1; states 3
+CASES m=2 n=2 f=7 g=13 mode=all: 63 pairs; 23 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=7 g=13 mode=all cost 2; states 38
+CASES m=2 n=2 f=7 g=13 mode=H: 27 pairs; 23 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=7 g=13 mode=H cost 2; states 35
+CASES m=2 n=2 f=7 g=14 mode=all: 63 pairs; 23 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=7 g=14 mode=all cost 2; states 39
+CASES m=2 n=2 f=7 g=14 mode=H: 27 pairs; 23 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=7 g=14 mode=H cost 2; states 36
+CASES m=2 n=2 f=8 g=1 mode=all: 15 pairs; 17 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=8 g=1 mode=all cost 2; states 22
+CASES m=2 n=2 f=8 g=1 mode=H: 15 pairs; 17 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=8 g=1 mode=H cost 2; states 22
+CASES m=2 n=2 f=8 g=2 mode=all: 15 pairs; 17 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=8 g=2 mode=all cost 2; states 25
+CASES m=2 n=2 f=8 g=2 mode=H: 15 pairs; 17 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=8 g=2 mode=H cost 2; states 25
+CASES m=2 n=2 f=8 g=3 mode=all: 48 pairs; 19 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=8 g=3 mode=all cost 1; states 5
+CASES m=2 n=2 f=8 g=3 mode=H: 32 pairs; 19 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=8 g=3 mode=H cost 1; states 5
+CASES m=2 n=2 f=8 g=4 mode=all: 15 pairs; 17 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=8 g=4 mode=all cost 2; states 25
+CASES m=2 n=2 f=8 g=4 mode=H: 15 pairs; 17 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=8 g=4 mode=H cost 2; states 25
+CASES m=2 n=2 f=8 g=5 mode=all: 48 pairs; 19 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=8 g=5 mode=all cost 1; states 5
+CASES m=2 n=2 f=8 g=5 mode=H: 32 pairs; 19 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=8 g=5 mode=H cost 1; states 5
+CASES m=2 n=2 f=8 g=6 mode=all: 48 pairs; 19 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=8 g=6 mode=all cost 3; states 357
+CASES m=2 n=2 f=8 g=6 mode=H: 32 pairs; 19 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=8 g=6 mode=H cost 3; states 239
+CASES m=2 n=2 f=8 g=7 mode=all: 63 pairs; 23 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=8 g=7 mode=all cost 2; states 144
+CASES m=2 n=2 f=8 g=7 mode=H: 27 pairs; 23 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=8 g=7 mode=H cost 2; states 107
+CASES m=2 n=2 f=8 g=8 mode=all: 15 pairs; 17 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=8 g=8 mode=all cost 2; states 26
+CASES m=2 n=2 f=8 g=8 mode=H: 15 pairs; 17 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=8 g=8 mode=H cost 2; states 26
+CASES m=2 n=2 f=8 g=9 mode=all: 48 pairs; 19 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=8 g=9 mode=all cost 3; states 299
+CASES m=2 n=2 f=8 g=9 mode=H: 32 pairs; 19 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=8 g=9 mode=H cost 3; states 201
+CASES m=2 n=2 f=8 g=10 mode=all: 48 pairs; 19 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=8 g=10 mode=all cost 1; states 5
+CASES m=2 n=2 f=8 g=10 mode=H: 32 pairs; 19 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=8 g=10 mode=H cost 1; states 5
+CASES m=2 n=2 f=8 g=11 mode=all: 63 pairs; 23 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=8 g=11 mode=all cost 2; states 139
+CASES m=2 n=2 f=8 g=11 mode=H: 27 pairs; 23 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=8 g=11 mode=H cost 2; states 104
+CASES m=2 n=2 f=8 g=12 mode=all: 48 pairs; 19 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=8 g=12 mode=all cost 1; states 5
+CASES m=2 n=2 f=8 g=12 mode=H: 32 pairs; 19 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=8 g=12 mode=H cost 1; states 5
+CASES m=2 n=2 f=8 g=13 mode=all: 63 pairs; 23 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=8 g=13 mode=all cost 2; states 139
+CASES m=2 n=2 f=8 g=13 mode=H: 27 pairs; 23 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=8 g=13 mode=H cost 2; states 104
+CASES m=2 n=2 f=8 g=14 mode=all: 63 pairs; 23 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=8 g=14 mode=all cost 2; states 138
+CASES m=2 n=2 f=8 g=14 mode=H: 27 pairs; 23 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=8 g=14 mode=H cost 2; states 106
+CASES m=2 n=2 f=9 g=1 mode=all: 60 pairs; 30 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=9 g=1 mode=all cost 3; states 369
+CASES m=2 n=2 f=9 g=1 mode=H: 24 pairs; 30 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=9 g=1 mode=H cost 3; states 323
+CASES m=2 n=2 f=9 g=2 mode=all: 60 pairs; 30 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=9 g=2 mode=all cost 3; states 267
+CASES m=2 n=2 f=9 g=2 mode=H: 24 pairs; 30 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=9 g=2 mode=H cost 3; states 227
+CASES m=2 n=2 f=9 g=3 mode=all: 64 pairs; 30 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=9 g=3 mode=all cost 2; states 34
+CASES m=2 n=2 f=9 g=3 mode=H: 32 pairs; 30 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=9 g=3 mode=H cost 2; states 34
+CASES m=2 n=2 f=9 g=4 mode=all: 60 pairs; 30 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=9 g=4 mode=all cost 3; states 267
+CASES m=2 n=2 f=9 g=4 mode=H: 24 pairs; 30 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=9 g=4 mode=H cost 3; states 227
+CASES m=2 n=2 f=9 g=5 mode=all: 64 pairs; 30 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=9 g=5 mode=all cost 2; states 34
+CASES m=2 n=2 f=9 g=5 mode=H: 32 pairs; 30 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=9 g=5 mode=H cost 2; states 34
+CASES m=2 n=2 f=9 g=6 mode=all: 64 pairs; 30 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=9 g=6 mode=all cost 4; states 1284
+CASES m=2 n=2 f=9 g=6 mode=H: 32 pairs; 30 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=9 g=6 mode=H cost 4; states 1052
+CASES m=2 n=2 f=9 g=7 mode=all: 60 pairs; 30 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=9 g=7 mode=all cost 3; states 275
+CASES m=2 n=2 f=9 g=7 mode=H: 24 pairs; 30 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=9 g=7 mode=H cost 3; states 232
+CASES m=2 n=2 f=9 g=8 mode=all: 60 pairs; 30 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=9 g=8 mode=all cost 3; states 275
+CASES m=2 n=2 f=9 g=8 mode=H: 24 pairs; 30 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=9 g=8 mode=H cost 3; states 232
+CASES m=2 n=2 f=9 g=9 mode=all: 64 pairs; 30 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=9 g=9 mode=all cost 4; states 1284
+CASES m=2 n=2 f=9 g=9 mode=H: 32 pairs; 30 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=9 g=9 mode=H cost 4; states 1052
+CASES m=2 n=2 f=9 g=10 mode=all: 64 pairs; 30 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=9 g=10 mode=all cost 2; states 34
+CASES m=2 n=2 f=9 g=10 mode=H: 32 pairs; 30 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=9 g=10 mode=H cost 2; states 34
+CASES m=2 n=2 f=9 g=11 mode=all: 60 pairs; 30 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=9 g=11 mode=all cost 3; states 267
+CASES m=2 n=2 f=9 g=11 mode=H: 24 pairs; 30 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=9 g=11 mode=H cost 3; states 227
+CASES m=2 n=2 f=9 g=12 mode=all: 64 pairs; 30 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=9 g=12 mode=all cost 2; states 34
+CASES m=2 n=2 f=9 g=12 mode=H: 32 pairs; 30 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=9 g=12 mode=H cost 2; states 34
+CASES m=2 n=2 f=9 g=13 mode=all: 60 pairs; 30 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=9 g=13 mode=all cost 3; states 267
+CASES m=2 n=2 f=9 g=13 mode=H: 24 pairs; 30 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=9 g=13 mode=H cost 3; states 227
+CASES m=2 n=2 f=9 g=14 mode=all: 60 pairs; 30 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=9 g=14 mode=all cost 3; states 369
+CASES m=2 n=2 f=9 g=14 mode=H: 24 pairs; 30 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=9 g=14 mode=H cost 3; states 323
+CASES m=2 n=2 f=10 g=1 mode=all: 48 pairs; 19 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=10 g=1 mode=all cost 1; states 11
+CASES m=2 n=2 f=10 g=1 mode=H: 30 pairs; 19 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=10 g=1 mode=H cost 1; states 11
+CASES m=2 n=2 f=10 g=2 mode=all: 48 pairs; 19 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=10 g=2 mode=all cost 1; states 12
+CASES m=2 n=2 f=10 g=2 mode=H: 30 pairs; 19 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=10 g=2 mode=H cost 1; states 12
+CASES m=2 n=2 f=10 g=3 mode=all: 64 pairs; 18 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=10 g=3 mode=all cost 0; states 1
+CASES m=2 n=2 f=10 g=3 mode=H: 48 pairs; 18 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=10 g=3 mode=H cost 0; states 1
+CASES m=2 n=2 f=10 g=4 mode=all: 48 pairs; 19 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=10 g=4 mode=all cost 1; states 12
+CASES m=2 n=2 f=10 g=4 mode=H: 30 pairs; 19 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=10 g=4 mode=H cost 1; states 12
+CASES m=2 n=2 f=10 g=5 mode=all: 64 pairs; 18 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=10 g=5 mode=all cost 0; states 1
+CASES m=2 n=2 f=10 g=5 mode=H: 48 pairs; 18 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=10 g=5 mode=H cost 0; states 1
+CASES m=2 n=2 f=10 g=6 mode=all: 64 pairs; 18 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=10 g=6 mode=all cost 2; states 46
+CASES m=2 n=2 f=10 g=6 mode=H: 48 pairs; 18 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=10 g=6 mode=H cost 2; states 46
+CASES m=2 n=2 f=10 g=7 mode=all: 48 pairs; 19 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=10 g=7 mode=all cost 1; states 4
+CASES m=2 n=2 f=10 g=7 mode=H: 30 pairs; 19 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=10 g=7 mode=H cost 1; states 4
+CASES m=2 n=2 f=10 g=8 mode=all: 48 pairs; 19 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=10 g=8 mode=all cost 1; states 11
+CASES m=2 n=2 f=10 g=8 mode=H: 30 pairs; 19 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=10 g=8 mode=H cost 1; states 11
+CASES m=2 n=2 f=10 g=9 mode=all: 64 pairs; 18 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=10 g=9 mode=all cost 2; states 46
+CASES m=2 n=2 f=10 g=9 mode=H: 48 pairs; 18 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=10 g=9 mode=H cost 2; states 46
+CASES m=2 n=2 f=10 g=10 mode=all: 64 pairs; 18 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=10 g=10 mode=all cost 0; states 1
+CASES m=2 n=2 f=10 g=10 mode=H: 48 pairs; 18 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=10 g=10 mode=H cost 0; states 1
+CASES m=2 n=2 f=10 g=11 mode=all: 48 pairs; 19 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=10 g=11 mode=all cost 1; states 5
+CASES m=2 n=2 f=10 g=11 mode=H: 30 pairs; 19 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=10 g=11 mode=H cost 1; states 5
+CASES m=2 n=2 f=10 g=12 mode=all: 64 pairs; 18 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=10 g=12 mode=all cost 0; states 1
+CASES m=2 n=2 f=10 g=12 mode=H: 48 pairs; 18 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=10 g=12 mode=H cost 0; states 1
+CASES m=2 n=2 f=10 g=13 mode=all: 48 pairs; 19 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=10 g=13 mode=all cost 1; states 5
+CASES m=2 n=2 f=10 g=13 mode=H: 30 pairs; 19 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=10 g=13 mode=H cost 1; states 5
+CASES m=2 n=2 f=10 g=14 mode=all: 48 pairs; 19 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=10 g=14 mode=all cost 1; states 4
+CASES m=2 n=2 f=10 g=14 mode=H: 30 pairs; 19 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=10 g=14 mode=H cost 1; states 4
+CASES m=2 n=2 f=11 g=1 mode=all: 39 pairs; 20 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=11 g=1 mode=all cost 2; states 48
+CASES m=2 n=2 f=11 g=1 mode=H: 21 pairs; 20 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=11 g=1 mode=H cost 2; states 48
+CASES m=2 n=2 f=11 g=2 mode=all: 39 pairs; 20 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=11 g=2 mode=all cost 2; states 43
+CASES m=2 n=2 f=11 g=2 mode=H: 21 pairs; 20 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=11 g=2 mode=H cost 2; states 43
+CASES m=2 n=2 f=11 g=3 mode=all: 48 pairs; 19 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=11 g=3 mode=all cost 1; states 4
+CASES m=2 n=2 f=11 g=3 mode=H: 32 pairs; 19 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=11 g=3 mode=H cost 1; states 4
+CASES m=2 n=2 f=11 g=4 mode=all: 39 pairs; 20 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=11 g=4 mode=all cost 2; states 43
+CASES m=2 n=2 f=11 g=4 mode=H: 21 pairs; 20 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=11 g=4 mode=H cost 2; states 43
+CASES m=2 n=2 f=11 g=5 mode=all: 48 pairs; 19 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=11 g=5 mode=all cost 1; states 4
+CASES m=2 n=2 f=11 g=5 mode=H: 32 pairs; 19 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=11 g=5 mode=H cost 1; states 4
+CASES m=2 n=2 f=11 g=6 mode=all: 48 pairs; 19 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=11 g=6 mode=all cost 3; states 199
+CASES m=2 n=2 f=11 g=6 mode=H: 32 pairs; 19 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=11 g=6 mode=H cost 3; states 177
+CASES m=2 n=2 f=11 g=7 mode=all: 39 pairs; 20 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=11 g=7 mode=all cost 2; states 41
+CASES m=2 n=2 f=11 g=7 mode=H: 21 pairs; 20 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=11 g=7 mode=H cost 2; states 41
+CASES m=2 n=2 f=11 g=8 mode=all: 39 pairs; 20 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=11 g=8 mode=all cost 2; states 44
+CASES m=2 n=2 f=11 g=8 mode=H: 21 pairs; 20 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=11 g=8 mode=H cost 2; states 44
+CASES m=2 n=2 f=11 g=9 mode=all: 48 pairs; 19 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=11 g=9 mode=all cost 3; states 194
+CASES m=2 n=2 f=11 g=9 mode=H: 32 pairs; 19 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=11 g=9 mode=H cost 3; states 172
+CASES m=2 n=2 f=11 g=10 mode=all: 48 pairs; 19 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=11 g=10 mode=all cost 1; states 4
+CASES m=2 n=2 f=11 g=10 mode=H: 32 pairs; 19 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=11 g=10 mode=H cost 1; states 4
+CASES m=2 n=2 f=11 g=11 mode=all: 39 pairs; 20 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=11 g=11 mode=all cost 2; states 40
+CASES m=2 n=2 f=11 g=11 mode=H: 21 pairs; 20 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=11 g=11 mode=H cost 2; states 40
+CASES m=2 n=2 f=11 g=12 mode=all: 48 pairs; 19 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=11 g=12 mode=all cost 1; states 4
+CASES m=2 n=2 f=11 g=12 mode=H: 32 pairs; 19 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=11 g=12 mode=H cost 1; states 4
+CASES m=2 n=2 f=11 g=13 mode=all: 39 pairs; 20 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=11 g=13 mode=all cost 2; states 40
+CASES m=2 n=2 f=11 g=13 mode=H: 21 pairs; 20 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=11 g=13 mode=H cost 2; states 40
+CASES m=2 n=2 f=11 g=14 mode=all: 39 pairs; 20 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=11 g=14 mode=all cost 2; states 45
+CASES m=2 n=2 f=11 g=14 mode=H: 21 pairs; 20 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=11 g=14 mode=H cost 2; states 45
+CASES m=2 n=2 f=12 g=1 mode=all: 48 pairs; 19 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=12 g=1 mode=all cost 1; states 17
+CASES m=2 n=2 f=12 g=1 mode=H: 30 pairs; 19 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=12 g=1 mode=H cost 1; states 17
+CASES m=2 n=2 f=12 g=2 mode=all: 48 pairs; 19 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=12 g=2 mode=all cost 1; states 18
+CASES m=2 n=2 f=12 g=2 mode=H: 30 pairs; 19 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=12 g=2 mode=H cost 1; states 18
+CASES m=2 n=2 f=12 g=3 mode=all: 64 pairs; 18 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=12 g=3 mode=all cost 0; states 1
+CASES m=2 n=2 f=12 g=3 mode=H: 48 pairs; 18 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=12 g=3 mode=H cost 0; states 1
+CASES m=2 n=2 f=12 g=4 mode=all: 48 pairs; 19 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=12 g=4 mode=all cost 1; states 18
+CASES m=2 n=2 f=12 g=4 mode=H: 30 pairs; 19 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=12 g=4 mode=H cost 1; states 18
+CASES m=2 n=2 f=12 g=5 mode=all: 64 pairs; 18 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=12 g=5 mode=all cost 0; states 1
+CASES m=2 n=2 f=12 g=5 mode=H: 48 pairs; 18 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=12 g=5 mode=H cost 0; states 1
+CASES m=2 n=2 f=12 g=6 mode=all: 64 pairs; 18 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=12 g=6 mode=all cost 2; states 106
+CASES m=2 n=2 f=12 g=6 mode=H: 48 pairs; 18 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=12 g=6 mode=H cost 2; states 98
+CASES m=2 n=2 f=12 g=7 mode=all: 48 pairs; 19 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=12 g=7 mode=all cost 1; states 10
+CASES m=2 n=2 f=12 g=7 mode=H: 30 pairs; 19 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=12 g=7 mode=H cost 1; states 10
+CASES m=2 n=2 f=12 g=8 mode=all: 48 pairs; 19 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=12 g=8 mode=all cost 1; states 17
+CASES m=2 n=2 f=12 g=8 mode=H: 30 pairs; 19 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=12 g=8 mode=H cost 1; states 17
+CASES m=2 n=2 f=12 g=9 mode=all: 64 pairs; 18 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=12 g=9 mode=all cost 2; states 106
+CASES m=2 n=2 f=12 g=9 mode=H: 48 pairs; 18 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=12 g=9 mode=H cost 2; states 98
+CASES m=2 n=2 f=12 g=10 mode=all: 64 pairs; 18 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=12 g=10 mode=all cost 0; states 1
+CASES m=2 n=2 f=12 g=10 mode=H: 48 pairs; 18 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=12 g=10 mode=H cost 0; states 1
+CASES m=2 n=2 f=12 g=11 mode=all: 48 pairs; 19 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=12 g=11 mode=all cost 1; states 11
+CASES m=2 n=2 f=12 g=11 mode=H: 30 pairs; 19 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=12 g=11 mode=H cost 1; states 11
+CASES m=2 n=2 f=12 g=12 mode=all: 64 pairs; 18 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=12 g=12 mode=all cost 0; states 1
+CASES m=2 n=2 f=12 g=12 mode=H: 48 pairs; 18 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=12 g=12 mode=H cost 0; states 1
+CASES m=2 n=2 f=12 g=13 mode=all: 48 pairs; 19 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=12 g=13 mode=all cost 1; states 11
+CASES m=2 n=2 f=12 g=13 mode=H: 30 pairs; 19 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=12 g=13 mode=H cost 1; states 11
+CASES m=2 n=2 f=12 g=14 mode=all: 48 pairs; 19 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=12 g=14 mode=all cost 1; states 10
+CASES m=2 n=2 f=12 g=14 mode=H: 30 pairs; 19 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=12 g=14 mode=H cost 1; states 10
+CASES m=2 n=2 f=13 g=1 mode=all: 39 pairs; 20 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=13 g=1 mode=all cost 2; states 45
+CASES m=2 n=2 f=13 g=1 mode=H: 21 pairs; 20 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=13 g=1 mode=H cost 2; states 45
+CASES m=2 n=2 f=13 g=2 mode=all: 39 pairs; 20 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=13 g=2 mode=all cost 2; states 40
+CASES m=2 n=2 f=13 g=2 mode=H: 21 pairs; 20 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=13 g=2 mode=H cost 2; states 40
+CASES m=2 n=2 f=13 g=3 mode=all: 48 pairs; 19 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=13 g=3 mode=all cost 1; states 4
+CASES m=2 n=2 f=13 g=3 mode=H: 32 pairs; 19 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=13 g=3 mode=H cost 1; states 4
+CASES m=2 n=2 f=13 g=4 mode=all: 39 pairs; 20 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=13 g=4 mode=all cost 2; states 40
+CASES m=2 n=2 f=13 g=4 mode=H: 21 pairs; 20 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=13 g=4 mode=H cost 2; states 40
+CASES m=2 n=2 f=13 g=5 mode=all: 48 pairs; 19 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=13 g=5 mode=all cost 1; states 4
+CASES m=2 n=2 f=13 g=5 mode=H: 32 pairs; 19 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=13 g=5 mode=H cost 1; states 4
+CASES m=2 n=2 f=13 g=6 mode=all: 48 pairs; 19 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=13 g=6 mode=all cost 3; states 194
+CASES m=2 n=2 f=13 g=6 mode=H: 32 pairs; 19 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=13 g=6 mode=H cost 3; states 172
+CASES m=2 n=2 f=13 g=7 mode=all: 39 pairs; 20 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=13 g=7 mode=all cost 2; states 44
+CASES m=2 n=2 f=13 g=7 mode=H: 21 pairs; 20 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=13 g=7 mode=H cost 2; states 44
+CASES m=2 n=2 f=13 g=8 mode=all: 39 pairs; 20 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=13 g=8 mode=all cost 2; states 41
+CASES m=2 n=2 f=13 g=8 mode=H: 21 pairs; 20 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=13 g=8 mode=H cost 2; states 41
+CASES m=2 n=2 f=13 g=9 mode=all: 48 pairs; 19 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=13 g=9 mode=all cost 3; states 199
+CASES m=2 n=2 f=13 g=9 mode=H: 32 pairs; 19 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=13 g=9 mode=H cost 3; states 177
+CASES m=2 n=2 f=13 g=10 mode=all: 48 pairs; 19 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=13 g=10 mode=all cost 1; states 4
+CASES m=2 n=2 f=13 g=10 mode=H: 32 pairs; 19 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=13 g=10 mode=H cost 1; states 4
+CASES m=2 n=2 f=13 g=11 mode=all: 39 pairs; 20 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=13 g=11 mode=all cost 2; states 43
+CASES m=2 n=2 f=13 g=11 mode=H: 21 pairs; 20 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=13 g=11 mode=H cost 2; states 43
+CASES m=2 n=2 f=13 g=12 mode=all: 48 pairs; 19 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=13 g=12 mode=all cost 1; states 4
+CASES m=2 n=2 f=13 g=12 mode=H: 32 pairs; 19 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=13 g=12 mode=H cost 1; states 4
+CASES m=2 n=2 f=13 g=13 mode=all: 39 pairs; 20 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=13 g=13 mode=all cost 2; states 43
+CASES m=2 n=2 f=13 g=13 mode=H: 21 pairs; 20 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=13 g=13 mode=H cost 2; states 43
+CASES m=2 n=2 f=13 g=14 mode=all: 39 pairs; 20 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=13 g=14 mode=all cost 2; states 48
+CASES m=2 n=2 f=13 g=14 mode=H: 21 pairs; 20 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=13 g=14 mode=H cost 2; states 48
+CASES m=2 n=2 f=14 g=1 mode=all: 63 pairs; 23 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=14 g=1 mode=all cost 2; states 39
+CASES m=2 n=2 f=14 g=1 mode=H: 27 pairs; 23 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=14 g=1 mode=H cost 2; states 36
+CASES m=2 n=2 f=14 g=2 mode=all: 63 pairs; 23 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=14 g=2 mode=all cost 2; states 38
+CASES m=2 n=2 f=14 g=2 mode=H: 27 pairs; 23 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=14 g=2 mode=H cost 2; states 35
+CASES m=2 n=2 f=14 g=3 mode=all: 48 pairs; 19 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=14 g=3 mode=all cost 1; states 3
+CASES m=2 n=2 f=14 g=3 mode=H: 32 pairs; 19 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=14 g=3 mode=H cost 1; states 3
+CASES m=2 n=2 f=14 g=4 mode=all: 63 pairs; 23 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=14 g=4 mode=all cost 2; states 38
+CASES m=2 n=2 f=14 g=4 mode=H: 27 pairs; 23 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=14 g=4 mode=H cost 2; states 35
+CASES m=2 n=2 f=14 g=5 mode=all: 48 pairs; 19 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=14 g=5 mode=all cost 1; states 3
+CASES m=2 n=2 f=14 g=5 mode=H: 32 pairs; 19 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=14 g=5 mode=H cost 1; states 3
+CASES m=2 n=2 f=14 g=6 mode=all: 48 pairs; 19 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=14 g=6 mode=all cost 3; states 134
+CASES m=2 n=2 f=14 g=6 mode=H: 32 pairs; 19 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=14 g=6 mode=H cost 3; states 121
+CASES m=2 n=2 f=14 g=7 mode=all: 15 pairs; 17 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=14 g=7 mode=all cost 2; states 26
+CASES m=2 n=2 f=14 g=7 mode=H: 15 pairs; 17 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=14 g=7 mode=H cost 2; states 26
+CASES m=2 n=2 f=14 g=8 mode=all: 63 pairs; 23 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=14 g=8 mode=all cost 2; states 36
+CASES m=2 n=2 f=14 g=8 mode=H: 27 pairs; 23 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=14 g=8 mode=H cost 2; states 33
+CASES m=2 n=2 f=14 g=9 mode=all: 48 pairs; 19 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=14 g=9 mode=all cost 3; states 153
+CASES m=2 n=2 f=14 g=9 mode=H: 32 pairs; 19 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=14 g=9 mode=H cost 3; states 140
+CASES m=2 n=2 f=14 g=10 mode=all: 48 pairs; 19 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=14 g=10 mode=all cost 1; states 3
+CASES m=2 n=2 f=14 g=10 mode=H: 32 pairs; 19 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=14 g=10 mode=H cost 1; states 3
+CASES m=2 n=2 f=14 g=11 mode=all: 15 pairs; 17 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=14 g=11 mode=all cost 2; states 25
+CASES m=2 n=2 f=14 g=11 mode=H: 15 pairs; 17 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=14 g=11 mode=H cost 2; states 25
+CASES m=2 n=2 f=14 g=12 mode=all: 48 pairs; 19 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=14 g=12 mode=all cost 1; states 3
+CASES m=2 n=2 f=14 g=12 mode=H: 32 pairs; 19 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=14 g=12 mode=H cost 1; states 3
+CASES m=2 n=2 f=14 g=13 mode=all: 15 pairs; 17 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=14 g=13 mode=all cost 2; states 25
+CASES m=2 n=2 f=14 g=13 mode=H: 15 pairs; 17 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=14 g=13 mode=H cost 2; states 25
+CASES m=2 n=2 f=14 g=14 mode=all: 15 pairs; 17 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=14 g=14 mode=all cost 2; states 22
+CASES m=2 n=2 f=14 g=14 mode=H: 15 pairs; 17 splits at the root; memo cap 2000000 states
+AUD m=2 n=2 f=14 g=14 mode=H cost 2; states 22
+mem_watch: peak 0.01 GB of a cap of 8.0 GB (read about once a second); 1 s; exit 0

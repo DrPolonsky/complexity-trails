@@ -1,0 +1,13 @@
+builds: cc -O2 -Wall -DW=1 -DLOGT=22|24|25 -o BUILD/arena_w1[_24|_25] checks/K-35b_arena.c (Apple cc), BUILD = auditor's scratch folder
+run22: 392 lines 'RES' rerun; identical to checks/K-35b_run22.log
+run32: 178 lines 'RES' rerun; identical to checks/K-35b_run32.log
+run23: 118 lines 'RES' rerun; identical to checks/K-35b_run23.log
+run23c: 4 lines 'RES' rerun; identical to checks/K-35b_run23c.log
+run23b, 17 orbits: 34 lines 'RES' rerun; identical to checks/K-35b_run23b.log (each rerun line found in the filed log)
+run23d, orbit 48: 1 lines 'RES' rerun; identical to checks/K-35b_run23d.log (each rerun line found in the filed log)
+second22: 13 lines 'SECOND' rerun; identical to checks/K-35b_second22.log
+second32, orbits 0 to 11: 12 lines 'SECOND' rerun; identical to checks/K-35b_second32.log (each rerun line found in the filed log)
+table22: rebuilt from the filed logs; identical
+table32: rebuilt from the filed logs; identical
+table23: rebuilt from the filed logs; identical
+mem_watch: peak 0.77 GB of a cap of 8.0 GB (read about once a second); 206 s; exit 0
