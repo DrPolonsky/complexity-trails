@@ -1005,3 +1005,9 @@ corrected (run 169); the second audit of A-11 passed with three minor defects (r
   3. Sources with no open copy found, as before: Gaskov 1978, Khrapchenko 1978, Raz
      and Wigderson 1989; the journal text of the paper of Williams. They block nothing.
   4. The push is the owner's.
+- **Added at 20:39.** Item 1 of the order is done: the scout note of K-28 was repaired
+  (run 395) and passed its diff read (run 396); it is on `main`. For N53, claim 3, at
+  distance exactly $d$ a source is now on record (arXiv 2609.01759v1, Theorem 4.2);
+  the part for distance at most $d$ stays "no source found". Item 2 is next: section 8
+  of the builder note K-28. Usage: 94 percent of the window (resets 23:10), 81 percent
+  of the week. No run is in flight.
