@@ -25,3 +25,4 @@ PAIR m=2 n=2 f=6 g=3 mode=H depth=2: ok (32 pairs checked)
 PAIR m=2 n=2 f=6 g=6 mode=all depth=4: ok (64 pairs checked)
 PAIR m=2 n=2 f=6 g=6 mode=H depth=4: ok (32 pairs checked)
 trees verified: 26, failed: 0
+mem_watch: peak 0.00 GB of a cap of 8.0 GB (read about once a second); 1 s; exit 0
