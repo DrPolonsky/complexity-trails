@@ -1,0 +1,33 @@
+E3: exact longest length (h = 1) against the bound, m = 2..60, k = 1..40, two bracketings
+  all within the bound; largest ratio length/bound 0.0658
+  m=2: |P_q| for h=1 by the builder 24; bound 2^m*4m^2 = 64
+  m=3: |P_q| for h=1 by the builder 120; bound 2^m*4m^2 = 288
+  m=4: |P_q| for h=1 by the builder 384; bound 2^m*4m^2 = 1024
+  m=5: |P_q| for h=1 by the builder 1344; bound 2^m*4m^2 = 3200
+Run 1: m=2, r=2, field of 4 elements, primitive element 2, s=5 registers
+  k=1: 16 kernels x 4 inputs x 1024 initial contents (all) = 65536 runs
+  k=2: 16 kernels x 16 inputs x 1024 initial contents (all) = 262144 runs
+  k=3: 16 kernels x 256 inputs (all) x 16 random initial contents = 65536 runs
+  k=1: clean on all: True; lengths min 30 max 174; bound 4096
+  k=2: clean on all: True; lengths min 378 max 2250; bound 81920
+  k=3: clean on all: True; lengths min 4554 max 27162; bound 1638400
+Run 2: m=3, r=3, field of 8 elements, s=6; k=1: 256 kernels x 8 inputs x 64 random initial contents = 131072 runs
+  clean on all: True; lengths min 98 max 1778; bound 27648
+Run 3: m=3, k=2: 4 kernels x 512 inputs (all) x 4 random initial contents = 8192 runs
+  maj3: clean True; length 34272; bound 1161216
+  xor3: clean True; length 40292; bound 1161216
+  or3: clean True; length 64372; bound 1161216
+  code 0b01111110: clean True; length 58352; bound 1161216
+Run 4: m=4, r=3, field of 8 elements, s=7; k=1: 6 kernels x 16 inputs x 32 random initial contents = 3072 runs
+  and4: clean True; length 350; bound 131072
+  xor4: clean True; length 2814; bound 131072
+  one: clean True; length 5502; bound 131072
+  zero: clean True; length 126; bound 131072
+  rand1: clean True; length 2422; bound 131072
+  rand2: clean True; length 3150; bound 131072
+TOTAL runs 535552; all clean and right: True
+E4: annex chain A+2B <= 4m^2+2m+2(2m+1)(2m+2+2^(m+3)m^2) <= 2^(m+7)m^3, m = 2..300
+  holds for every m in 2..300
+E5: mutations of the m=2, k=1 program for h = and2 (must all be caught)
+  8 of 8 single-instruction deletions caught
+mem_watch: peak 0.01 GB of a cap of 4.0 GB (read about once a second); 2 s; exit 0
