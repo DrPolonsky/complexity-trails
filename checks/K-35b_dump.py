@@ -2,17 +2,19 @@
 in the format read by checks/K-35b_eval.py.
 
 Usage: python3 K-35b_dump.py BINARY OUT m n dmax f g [f g ...]
-For every pair and both modes it runs the search up to dmax and writes the tree of
+For every pair and both modes (mode H only if the environment variable K35B_ONLY_H is
+set) it runs the search up to dmax and writes the tree of
 least depth as a block "PAIR m n f g mode depth" ... "END".
 """
-import subprocess, sys
+import os, subprocess, sys
 
 
 def main():
     binary, outp = sys.argv[1], sys.argv[2]
     m, n, dmax = map(int, sys.argv[3:6])
     args = list(map(int, sys.argv[6:]))
-    inp = "".join(f"{m} {n} {f} {g} {mode} {dmax} 1\n" for f, g in zip(args[0::2], args[1::2]) for mode in (0, 1))
+    modes = (1,) if os.environ.get("K35B_ONLY_H") else (0, 1)  # K35B_ONLY_H: mode H only (run 383)
+    inp = "".join(f"{m} {n} {f} {g} {mode} {dmax} 1\n" for f, g in zip(args[0::2], args[1::2]) for mode in modes)
     r = subprocess.run([binary], input=inp, capture_output=True, text=True)
     blocks, cur, hdr = [], None, None
     for ln in r.stdout.splitlines():
