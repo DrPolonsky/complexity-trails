@@ -31,6 +31,14 @@ chair's reading of the record; the record itself is `BOARD.md` and `ledger/`.
   auditor obeyed it, and the run came back "unclear" with the annexes of the page
   unread (run 350). Past 90 percent dispatch only a run that can end before the stop
   mark, or say in the message that the notice is for the chair.
+- The chair's first turn after a pause longer than one hour reads its whole context
+  again at full price. Measured on 14 Dec: about 2 percent of the week for one such
+  turn at half to three quarters of a context (and 10 percent of a window, at 16:57).
+  So a wake-up must be worth its price. Before a long pause: finish and commit
+  everything, and stop the background tasks whose end would wake the chair (the memory
+  guard ends by itself after twelve hours and wakes it). Do not set a timer to wake a
+  chair with a large context for one small job: leave the job to the next session,
+  which starts with a small context from the read-first files.
 
 ## 2. Pace
 

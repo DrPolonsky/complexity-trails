@@ -341,8 +341,12 @@ number here.
 - Measured on 14 Dec: the window of 12:50 to 17:50 took the week from 55 to 67 percent
   with the team at work (24 runs). Between 14:11 and 17:00, with no run of the team in
   flight, the window went from 89 to 100 percent and the week from 67 to 69. The
-  chair's reading: other sessions on the same account. So the figure of the week can
-  move without the team, and the chair reads it before every wave.
+  chair first read this as other sessions on the same account. That reading was
+  wrong, as the same thing showed at 23:11 with nothing else in play: the cause is the
+  chair's own first turn after a pause longer than the life of its cache (one hour).
+  That turn reads the whole context again at full price: about 8 dollars at half a
+  context, about 12 at three quarters, which was 2 percent of the week each time. The
+  rule that follows is in `ops/LESSONS.md`, section 1.
 
 ## Teams with their own chair
 
