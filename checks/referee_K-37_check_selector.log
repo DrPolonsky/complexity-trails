@@ -1,0 +1,23 @@
+own check of Lemma T0 and Lemma U; python 3.15.2
+m=1 k=1: all 4 tuples, all 2 inputs: OK; const-path (max,min) []
+m=1 k=2: all 16 tuples, all 2 inputs: OK; const-path (max,min) [(2, 1)]
+m=1 k=3: all 64 tuples, all 2 inputs: OK; const-path (max,min) [(3, 1)]
+m=1 k=4: all 256 tuples, all 2 inputs: OK; const-path (max,min) [(4, 1)]
+m=1 k=5: all 1024 tuples, all 2 inputs: OK; const-path (max,min) [(5, 1)]
+m=1 k=6: all 4096 tuples, all 2 inputs: OK; const-path (max,min) [(6, 1)]
+m=1 k=7: all 16384 tuples, all 2 inputs: OK; const-path (max,min) [(7, 1)]
+m=2 k=1: all 16 tuples, all 4 inputs: OK; const-path (max,min) shared [] private []
+m=2 k=2: all 256 tuples, all 16 inputs: OK; const-path (max,min) shared [(2, 1)] private [(2, 1)]
+m=2 k=3: all 4096 tuples, all 256 inputs: OK; const-path (max,min) shared [(3, 1)] private [(3, 1)]
+m=3 k=1: all 256 tuples, all 8 inputs: OK
+m=3 k=2: all 65536 tuples, all 512 inputs: OK
+m=2 k=4: all 65536 tuples, all 65536 inputs: OK (55 s)
+m=3 k=3: 1500 random tuples, 4096 random inputs each: OK
+m=2 k=5: 400 random tuples, 4096 random inputs each: OK
+m=2 k=6: 200 random tuples, 4096 random inputs each: OK
+m=2 k=7: 100 random tuples, 2048 random inputs each: OK
+m=2 k=8: 40 random tuples, 1024 random inputs each: OK
+m=2 k=9: 20 random tuples, 512 random inputs each: OK
+m=4 k=2: 300 random tuples, 4096 random inputs each: OK
+m=3 k=4: 60 random tuples, 1024 random inputs each: OK
+mem_watch: STOPPED at 9.40 GB: over the cap of 4.0 GB after 68 s. Do not rerun it as it is. Bound the memory (chunks, files on disk, numpy.memmap, a smaller case), or hand in partial with the stopping point and ask the chair for a larger cap.

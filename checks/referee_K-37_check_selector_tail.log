@@ -1,0 +1,8 @@
+own check of Lemma T0 and Lemma U; python 3.15.2
+tail only: the random cases from m=5, k=2 on (the rest ran in the first run)
+m=5 k=2: 40 random tuples, 2048 random inputs each: OK
+  sigma for [(0, 0, 0, 1), (0, 1, 1, 0)]: table over (s,y1,y2) = [0, 0, 0, 1, 0, 1, 1, 0]
+  sigma for [(0, 1, 1, 0), (0, 0, 0, 1)]: table over (s,y1,y2) = [0, 1, 1, 0, 0, 0, 0, 1]
+  sigma for [(0, 1, 1, 1), (0, 0, 0, 1)]: table over (s,y1,y2) = [0, 1, 1, 1, 0, 0, 0, 1]
+done in 0.0 s
+mem_watch: peak 0.01 GB of a cap of 1.0 GB (read about once a second); 1 s; exit 0
