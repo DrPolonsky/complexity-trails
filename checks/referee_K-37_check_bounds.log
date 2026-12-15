@@ -1,0 +1,39 @@
+own check of the bounds; python 3.15.2
+Cor. M' (b): all integer assertions hold for 2 <= m <= 4000
+  least k in K'(m) gives c log(k log m) > c(1+log m) at m in [3] (1 values)
+  ... and < c(1+log m) at 3997 values of m; largest m with '>' : 3
+  m=2: k*=4, k_min(K')=4, k_H(K-05)=2; in units of c: log(k* log m)=2.000, log(k_min log m)=2.000, bound H' 2.322, K-05 stated 1+log m=2.000, K-05 log(k_H log m)=1.000
+  m=3: k*=4, k_min(K')=4, k_H(K-05)=2; in units of c: log(k* log m)=2.664, log(k_min log m)=2.664, bound H' 2.923, K-05 stated 1+log m=2.585, K-05 log(k_H log m)=1.664
+  m=4: k*=4, k_min(K')=3, k_H(K-05)=2; in units of c: log(k* log m)=3.000, log(k_min log m)=2.585, bound H' 3.322, K-05 stated 1+log m=3.000, K-05 log(k_H log m)=2.000
+  m=5: k*=5, k_min(K')=4, k_H(K-05)=3; in units of c: log(k* log m)=3.537, log(k_min log m)=3.215, bound H' 3.623, K-05 stated 1+log m=3.322, K-05 log(k_H log m)=2.800
+  m=8: k*=6, k_min(K')=4, k_H(K-05)=3; in units of c: log(k* log m)=4.170, log(k_min log m)=3.585, bound H' 4.248, K-05 stated 1+log m=4.000, K-05 log(k_H log m)=3.170
+  m=10: k*=7, k_min(K')=4, k_H(K-05)=4; in units of c: log(k* log m)=4.539, log(k_min log m)=3.732, bound H' 4.544, K-05 stated 1+log m=4.322, K-05 log(k_H log m)=3.732
+  m=16: k*=8, k_min(K')=5, k_H(K-05)=4; in units of c: log(k* log m)=5.000, log(k_min log m)=4.322, bound H' 5.170, K-05 stated 1+log m=5.000, K-05 log(k_H log m)=4.000
+  m=20: k*=10, k_min(K')=6, k_H(K-05)=5; in units of c: log(k* log m)=5.434, log(k_min log m)=4.697, bound H' 5.470, K-05 stated 1+log m=5.322, K-05 log(k_H log m)=4.434
+  m=50: k*=18, k_min(K')=10, k_H(K-05)=9; in units of c: log(k* log m)=6.667, log(k_min log m)=5.819, bound H' 6.723, K-05 stated 1+log m=6.644, K-05 log(k_H log m)=5.667
+  m=100: k*=31, k_min(K')=16, k_H(K-05)=16; in units of c: log(k* log m)=7.686, log(k_min log m)=6.732, bound H' 7.691, K-05 stated 1+log m=7.644, K-05 log(k_H log m)=6.732
+  m=1000: k*=201, k_min(K')=102, k_H(K-05)=101; in units of c: log(k* log m)=10.968, log(k_min log m)=9.989, bound H' 10.973, K-05 stated 1+log m=10.966, K-05 log(k_H log m)=9.975
+  additive term largest at m=3 over 2<=m<5000 (exact comparison m^3 < 3^m): OK; value 0.3382, at m=2,4: 0.3219
+
+Part B (own): trees of K-05's shape, one gate function g on 2 bits, m=k=2
+  functions computed by such trees: 136
+  distinct compositions h1<>h2: 100
+  pairs whose composition is computed by such a tree: 136 of 256
+  AND<>XOR computed: False
+  (with constant leaves also allowed: 336 functions, 224 pairs)
+
+Part D (own): P2 counts
+  size of the set: 1049590
+  N with 2^m <= m^k: 1033146;  N with 2^(m+ceil log k) <= m^k: 229813
+  weights: L=7..19 -> 2^L each; L=20 -> 3; L=21..399 -> 3; L=400 -> 2
+  L in 7..20 where sigma fits: [7, 15, 16, 17]; share of N <= 2^20 in the count: 229504
+  L in 21..400 where sigma fits: 103 of 380; where h fits: 360 of 380
+  first N where sigma does not fit and h does: (256, 8, 5, 3)
+  L where sigma fails (count 287): first ones [8, 9, 10, 11, 12, 13, 14, 18, 19, 20, 23, 24]
+  L in [7,100): sigma fits for 27 of 93; h fits for 88
+  L in [100,400): sigma fits for 80 of 300; h fits for 284
+  L in [400,1000): sigma fits for 138 of 600; h fits for 561
+  L in [1000,3000): sigma fits for 477 of 2000; h fits for 1919
+
+done in 9.9 s
+mem_watch: peak 0.10 GB of a cap of 2.0 GB (read about once a second); 10 s; exit 0
