@@ -277,4 +277,86 @@ print(f"  values of L = floor(log N) where sigma does not fit: {sorted(fail_L)}"
 for (N, L, m, k, cH) in fail_Hp_examples:
     print(f"    e.g. N={N}: L={L}, m={m}, k={k}, K-05's gate fits: {cH}")
 assert cntH == 1033146
+
+# ---------------------------------------------------------------- Part D2 (run 3)
+# What the count of Part D is made of: both conditions depend on L only.
+print("\nPart D2 (added in run 3): the count of Part D by L = floor(log N)")
+weight = {}
+for N in Ns:
+    L = N.bit_length() - 1
+    weight[L] = weight.get(L, 0) + 1
+assert sum(weight.values()) == len(Ns)
+assert all(weight[L] == 2 ** L for L in range(7, 20))
+assert all(weight[L] == 3 for L in range(20, 400)) and weight[400] == 2
+print("  weights: 2^L for 7 <= L <= 19; 3 for 20 <= L <= 399; 2 for L = 400")
+small_Hp = [L for L in range(7, 21) if cache[L][3]]
+small_H = [L for L in range(7, 21) if cache[L][2]]
+print(f"  7 <= L <= 20: sigma condition holds at L in {small_Hp}; "
+      f"K-05's at L in {small_H}")
+from_small = sum(weight[L] for L in small_Hp)
+print(f"  of the {cntHp} values of N, {from_small} come from L in {small_Hp}, "
+      f"{cntHp - from_small} from L >= 21")
+assert from_small + sum(weight[L] for L in range(21, 401) if cache[L][3]) == cntHp
+nHp = sum(1 for L in range(21, 401) if cache[L][3])
+nH = sum(1 for L in range(21, 401) if cache[L][2])
+print(f"  21 <= L <= 400 (380 values of L): sigma condition at {nHp}, K-05's at {nH}")
+
+
+def p2_L(L):
+    Lam = clog2(L)
+    m = L - Lam
+    k = 0
+    while m ** (k + 1) <= 2 ** (L - 1):
+        k += 1
+    return m, k
+
+
+nHp2 = nH2 = 0
+for L in range(1000, 3000):
+    m, k = p2_L(L)
+    nH2 += (2 ** m <= m ** k)
+    nHp2 += (2 ** (m + clog2(k)) <= m ** k)
+print(f"  1000 <= L < 3000 (2000 values of L): sigma condition at {nHp2}, K-05's at {nH2}")
+
+# ---------------------------------------------------------------- Part E (run 3)
+# Corollary M' (d): k_m = least k with m^k >= 2^(m + ceil log m) lies in K'(m)
+# (N8's case, m >= log n_1) and m^(k_m) <= 4^m, so W'(m) <= c log(2m) = c(1 + log m).
+print("\nPart E (added in run 3): Corollary M' (d), exact integers")
+for m in range(4, 3001):
+    lam = clog2(m)
+    k = 1
+    while m ** k < 2 ** (m + lam):
+        k += 1
+    assert m ** (k - 1) < 2 ** (m + lam) <= m ** k          # k = k_m, least
+    assert k <= m <= 2 ** lam                                # so ceil(log k) <= lam
+    assert clog2(k) <= lam
+    assert 2 ** (m + clog2(k)) <= m ** k                     # fan-in: m + b <= floor(log m^k)
+    assert m ** k >= 2 ** m and m ** k >= 64                 # size: >= n_1 if m >= log n_1
+    assert m ** k <= 4 ** m                                  # k log m <= 2m
+    if m in (4, 5, 6):
+        print(f"  m={m}: k_m={k}, m^k_m={m ** k} <= 4^m={4 ** m}; "
+              f"m+ceil(log k_m)={m + clog2(k)} <= floor(log m^k_m)={(m ** k).bit_length() - 1}")
+    if m >= 7:
+        assert 2 * m * m <= 2 ** m                           # 2 log m + 1 <= m
+print("  4 <= m <= 3000: k_m <= m, fan-in, m^k_m >= 2^m, m^k_m <= 4^m: all hold")
+# m = 2: k = 4 lies in K'(2) when n_1 <= 16; w = c log log 16 = 2c = c(1 + log 2)
+assert 2 + clog2(4) <= (2 ** 4).bit_length() - 1 == 4
+print("  m=2: k=4: 2+ceil(log 4)=4 <= floor(log 16)=4; log log 16 = 2 = 1 + log 2")
+# m = 3: no k <= 3 lies in K'(3); k = 4 does; 3^4 = 81 > 64 = 2^(1 + log 3 + ... ) i.e. 4 log 3 > 6
+for k in (1, 2, 3):
+    assert 3 + clog2(k) > (3 ** k).bit_length() - 1
+assert 3 + clog2(4) <= (3 ** 4).bit_length() - 1 and 3 ** 4 > 2 ** 6
+print("  m=3: k=1,2,3 not in K'(3); k=4 is; 3^4=81 > 64, so c log(4 log 3) > c log 6 = c(1+log 3)")
+# where the least k of K'(m) equals the least k of K(m) (N8's case, n_1 <= 2^m):
+same = 0
+for m in range(2, 3001):
+    kH = 1
+    while (m ** kH).bit_length() - 1 < m:
+        kH += 1
+    kHp = 1
+    while (m ** kHp).bit_length() - 1 < m + clog2(kHp):
+        kHp += 1
+    assert kHp >= kH
+    same += (kHp == kH)
+print(f"  2 <= m <= 3000: least k of K'(m) equals least k of K(m) (n_1 small) for {same} values of m")
 print(f"\nall checks done in {time.time() - T0:.1f} s")
