@@ -942,3 +942,66 @@ corrected (run 169); the second audit of A-11 passed with three minor defects (r
   25 values recomputed by a method of the auditor's own. The monotone depth is the sum
   of the two depths in every one of the 25 pairs. No run is in flight. The timer to
   the reset ends at 17:51.
+
+## Checkpoint 21, 14 Dec 2026, 20:22 EST: the owner's decision table applied; rounds 2 and 3 of the game; gate E2-K2 open; K-37 ruled proved; the week at its checkpoint mark (block 5)
+
+- **Profile.** `standard`. Usage watch now: 85 percent of the five-hour window (resets
+  23:10), 80 percent of the week. The stop mark of the week is 85 percent, by the
+  owner's word of 14 Dec (`ops/LOAD.md`). No run in flight. Memory watch: largest peak
+  of a job in this stretch 2.01 GB; the guard is on.
+- **The owner's word of 14 Dec, 16:57** (`notes/gates/e2-owner-word-2026-12-14-b.md`):
+  a decision table of eleven items, recorded word for word with the chair's reading,
+  two readings confirmed by the owner, and applied: the weekly stop; four rules of the
+  game (`notes/k/game/RULES.md`, section 10); gate E2-1 decided; R-05 after the weekly
+  reset; no trail wakes; the findings of K-31 and K-36 stay held, one independent
+  check each before anything leaves; missing sources do not block.
+- **Runs.** 375 to 394, as the run log of `e2/BOARD.md` lists them.
+- **Ruled.** K-37, Corollary M extended to $H'$: **proved**, for the statements that
+  `ledger/2026-12-14-K-37-chair-1.md` lists. Three audits and a blind referee. For
+  $H'$ the limit on methods is the one that K-05 proves for $H$, on the same range but
+  for $m=3$. The owner's order at gate E2-1 is carried out.
+- **Gate E2-1: decided** by the owner (`notes/gates/e2-gate-1.md`, last sections): aim
+  at $H'(t)$; tools for $H(t)$; rung L1 of N59 as the test case, in place of Atom(1).
+- **Gate E2-K2: open** (`notes/gates/e2-gate-K2.md`). The game rests. Rounds 2 and 3
+  are played (runs 375, 376, 384, 385). Judge audits after round 3: GA1-A and GA1-B,
+  the excluder's two lemmas on separated messages, passed (run 387); R2-1, the
+  refuter's register construction, is struck on one sentence about memory and entered
+  again without it as R2-1a (run 388). The open question did not move. 19 runs.
+- **Audited-pass in this stretch, on `main`.** K-37 (three audits). The second run of
+  K-35, the least costs in arena GA-1 on small cases, as partial (run 386). The scout
+  note of K-27 (run 392).
+- **Audited-fail, open.** The scout note `notes/k/K-28-prior-art.md` (run 391): four
+  major defects; a preprint that it missed states N53, claim 3, for the game (arXiv
+  2609.01759v1, by the audit's reading). Until its repair, section 8 of the builder
+  note K-28 is not to be quoted for what is in print.
+- **The order of the work that is left** (the owner's word, item 1). It holds for what
+  the budget still allows before the stop, and after the weekly reset of Sunday 20
+  Dec, 09:00.
+  1. The scout note of K-28: a second scout run, with the missed source read in the
+     full text and every query word for word; then a diff read.
+  2. Section 8 of the builder note K-28 brought in line with the repaired scout note:
+     a short builder run and a diff read.
+  3. R-05, the first-principles memo, after the weekly reset: a scout run first; the
+     test case is rung L1 of N59.
+  4. The game, if the owner says go on at gate E2-K2: the answer on R2-2; round 4; the
+     computation that both lines asked (the least costs in arena GA-2 on small cases);
+     the four scout questions on record.
+  5. The audits owed since 9 Dec: M-11, M-12, M-13, K-10.
+  6. A diff read of the lines of K-14 changed after its last audit.
+  7. The heads of the ruled notes brought up to date with their rulings (K-12, K-13,
+     K-15, K-37): one mechanical run, the changes checked by a script.
+  8. K-37a, K-37b; K-30a (depth 5 with negations for the square of the majority of
+     three); K-21, then K-29, which wakes arena GA-4; K-19, K-20; K-25; Z-27; K-22a;
+     R-04; R-06; R-07.
+  9. K-31 and K-36: one independent check of each held finding.
+  10. A pass over the minor defects on record: K-13, K-16, K-27, K-28, K-30, K-32,
+      K-35, K-37.
+- **For the owner.**
+  1. Gate E2-K2: go on as it is, narrow, change the briefs, or stop. The chair
+     proposes: go on after the weekly reset, one arena for each line named by the
+     owner for each round, one judge audit for each line and one computation after a
+     round.
+  2. After the weekly reset: whether the stop mark of the week is 85 or 95.
+  3. Sources with no open copy found, as before: Gaskov 1978, Khrapchenko 1978, Raz
+     and Wigderson 1989; the journal text of the paper of Williams. They block nothing.
+  4. The push is the owner's.
