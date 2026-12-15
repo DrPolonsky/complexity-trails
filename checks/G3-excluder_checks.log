@@ -1,0 +1,10 @@
+(A) m=2 k=1: longest program 174, bound 4096, within: True
+(A) m=2 k=2: longest program 2250, bound 81920, within: True
+(A) m=2 k=3: longest program 27162, bound 1638400, within: True
+(A) runs 10752, not clean or wrong: 0
+(B) the program R_1 <- 1*R_1 (length 1) computes f = 0 cleanly; ceil(log 1) = 0; D(0) = 1 without constants
+(C) 3 variables: Dsel <= D <= Dsel + ceil(log(Dsel+1)) for all 256 functions: True
+(C) number of functions by (D, Dsel): {(0, 0): 6, (1, 1): 26, (2, 1): 30, (2, 2): 64, (3, 2): 112, (4, 2): 18}
+(C) parity_3: D=4 Dsel=2; maj_3: D=3 Dsel=2
+done
+mem_watch: peak 0.01 GB of a cap of 2.0 GB (read about once a second); 13 s; exit 0
