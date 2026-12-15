@@ -6,6 +6,17 @@ and logs in `checks/`, named at each place), unless marked "derived" (an argumen
 here, not audited) or "bound". Nothing here is audited. The lemmas GA1-A and GA1-B are
 tested here, not used.
 
+**Scope** (added in run 383). One pair per orbit of the group of section 3 is run; the
+values of the other pairs of an orbit rest on the claim of section 3 (derived). Exact in
+both modes: all 13 orbits of $(2,2)$ (all 196 pairs run), all 89 orbits of $(3,2)$, 44 of
+the 59 orbits of $(2,3)$. Not decided in at least one mode: 15 orbits of $(2,3)$, with
+computed bounds (section 4.3); among them 7 in which a saving of 1 is open. Not run:
+$(3,3)$. Every verdict below holds only on the orbits it names. The repair of run 383
+(audit `ledger/2026-12-14-K-35-auditor-2.md`, defects D1 to D9) changed no value and no
+class. It added seven checked trees (D1), removed one wrong argument (D2), reworded one
+step of the normalisation (D8), and narrowed or corrected the claims named there; the
+places it changed say so.
+
 ## 0. Conventions
 
 - $\log=\log_2$. Formulas: De Morgan formulas, gates $\wedge,\vee$ of fan-in 2,
@@ -84,9 +95,13 @@ that has no $Y\in\mathcal B$ with $(X,Y)\in\mathcal H$, then from $\mathcal B$ e
 with no partner left in $\mathcal A$, and repeat until nothing changes. The pairs of
 $(\mathcal A\times\mathcal B)\cap\mathcal H$ are unchanged, and so are those below any
 node (the rectangles there are subsets). Every partition of the large set restricts to a
-partition of the small one, and every partition of the small one extends (put the
-deleted inputs anywhere: by values of $a$ or of $X_k$). So $c$ is unchanged. The search
-normalises every state.
+partition of the small one, and every partition of the small one extends: a partition of
+the small set by a bit $\beta(a)$ (or $\beta(X_k)$) is extended by the same $\beta$, so a
+deleted input goes with the kept inputs of the same value of $a$ (or of $X_k$), and a
+deleted input whose value no kept input has may go to either part (wording corrected in
+run 383, defect D8 of `ledger/2026-12-14-K-35-auditor-2.md`). So $c$ is unchanged. A
+shorter reason: the least depth depends only on the set of pairs that must be legal, and
+normalisation does not change that set. The search normalises every state.
 
 **Programs.**
 
@@ -129,7 +144,12 @@ what limits the run).
 | $(3,2)$ | 3556 | 89 | $2^7\cdot2^{12}\approx5.2\cdot10^5$ | $2.7\cdot10^{11}$ | $2^{24}$ entries, 403 MB | as $(2,3)$ |
 | $(3,3)$ | 64516 | 423 | $2^7\cdot2^{24}\approx2.1\cdot10^9$ | $4.6\cdot10^{18}$ | not run (section 4.4) | |
 
-For $(2,2)$ the table can hold every pair of states, so no stop can occur. For the
+For $(2,2)$ no argument here shows that a stop cannot occur. (Run 379 gave one; it was
+wrong, defect D2 of the audit: the stop comes at 3/4 of $2^{22}$, that is 3,145,728
+entries, below the count $4.2\cdot10^6$; and the normalised states of mode $\mathcal H$
+are not of the form counted.) What the log shows: no search of $(2,2)$ reached a stop;
+the largest number of entries used by one search is 1412 (`checks/K-35b_run22.log`,
+field "entries"; corrected in run 383). For the
 larger cases a pair whose search reaches a stop is reported as "not decided", with the
 depths excluded before the stop (a lower bound) and $D(f)+D(g)$ as the upper bound
 (section 4.3). The stop is a property of the run, not of the pair.
@@ -190,6 +210,14 @@ $D(\mathrm{maj}_3)=3$. $L(\mathrm{maj}_3)=5$ agrees with the value quoted from
 reread in this run). Here also $L(\oplus_3)=10$, $L(\wedge_3)=3$, and on 3 bits the
 largest $D$ is 4 and the largest $L$ is 10.
 
+Added in run 383 (defect D5): `notes/k/K-30-tiny-squares.md`, section 2 (audited, pass;
+its table of the 10 NPN classes read in full), gives $D$ and $L$ for the 39
+representatives of its classes of the functions on 3 bits that depend on all 3 variables.
+`checks/K-35b_k30.py` (the 39 rows transcribed by hand from that table) compares them with
+the values of `checks/K-35b_driver.py`: 39 of 39 agree in $D$ and in $L$
+(`checks/K-35b_k30.log`). The functions on 3 bits that depend on fewer variables, and the
+functions on 2 bits, are compared with no audited sheet for $L$.
+
 **$D(f\diamond g)$ from an audited sheet**, `K-15b`, section 3: $D(\wedge_2\diamond\wedge_2)
 =D(\vee_2\diamond\vee_2)=2$ (orbit 3 of $(2,2)$) and $D(\oplus_2\diamond\oplus_2)=4$ (orbit
 12 of $(2,2)$). In both, $c_{\rm all}=D(f\diamond g)$. No other pair of this run has
@@ -219,7 +247,7 @@ $2=a_0\wedge\neg a_1$, $3=\neg a_1$, $6=a_0\oplus a_1$, $7=\neg(a_0\wedge a_1)$.
 
 In every orbit $c_{\rm all}=c_{\mathcal H}=D(f)+D(g)$.
 
-### 4.2 $(m,n)=(3,2)$: exact, all 89 orbits (3556 pairs)
+### 4.2 $(m,n)=(3,2)$: exact, all 89 orbits (one pair run per orbit; the 3556 pairs through section 3)
 
 `checks/K-35b_run32.log` (method 1, one pair per orbit, both modes; no stop was reached),
 full table in `checks/K-35b_table32.log`. In every one of the 89 orbits
@@ -236,8 +264,10 @@ $c_{\rm all}=c_{\mathcal H}=D(f)+D(g)$. Grouped by $L(f)$ (from the full table):
 | 4, 8 | 1.737 | 2.263 | 8 |
 | 4, 10 | 2 | 2 | 3 |
 
-(The rows are read off `checks/K-35b_table32.log` by a short script run by hand, not
-filed; each gap value there occurs with one pair $(D(f),L(f))$ only. The largest gap, 2.263, is at $D(f)=4$, $L(f)=8$, for
+(The rows are computed from `checks/K-35b_table32.log` by `checks/K-35b_group.py`, log
+`checks/K-35b_group32.log`, filed in run 383, defect D4; in run 379 a script typed by
+hand and not filed was used. Each pair $(D(f),L(f))$ has one gap value, and the 8 rows
+hold the 89 orbits. The largest gap, 2.263, is at $D(f)=4$, $L(f)=8$, for
 example $f=22$, the function that is 1 exactly on the vectors of weight 1.) The orbits with
 $f\in\{\wedge_3,\vee_3\}$ (column A) are 4: there GA1-A gives $2+D(g)$, and
 $c_{\mathcal H}=2+D(g)$.
@@ -261,7 +291,10 @@ orbits with $f$ a literal ($L(f)=1$; $c=D(g)$, equal to GA1-B), 25 orbits with $
 
 Not decided in at least one mode (15 orbits). "(derived)" marks the upper bound
 $D(f)+D(g)$ of the composed protocol (`G2-excluder.md`, part 0; not computed here);
-an upper bound without the mark was found by the search.
+an upper bound without the mark was found by the search. Of the latter, the bounds of
+$c_{\rm all}$ for orbits 46, 49, 55, 57 (now exact) have checked trees
+(`K-35b_trees23c.txt`); the bounds of $c_{\mathcal H}$ for orbits 48, 51 to 54, 56, 58
+have no written tree (added in run 383, defect D7).
 
 | orbit | size | $f$ | $g$ | A | $D(f)$ | $D(g)$ | $L(f)$ | $D(f)+D(g)$ | GA1-A | GA1-B | $c_{\rm all}$ | $c_{\mathcal H}$ | what is decided |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -314,7 +347,9 @@ Only what the table gives.
    orbits of $(2,2)$ (196 pairs), all 89 orbits of $(3,2)$ (3556 pairs), and 57 of the 59
    orbits of $(2,3)$; it is not yet tested on orbits 51 and 58 of $(2,3)$. GA1-A is tested on every orbit of column A: 4 of $(2,2)$, 4 of $(3,2)$, 20 of
    $(2,3)$ (orbits 0 to 19); in each, $c_{\mathcal H}=\lceil\log m\rceil+D(g)$, by a
-   computed lower bound and (except orbit 5 of $(2,3)$) a found tree. This is not a proof
+   computed lower bound and, except for orbit 5 of $(2,3)$ (whose upper bound is the
+   derived one), a tree checked by the evaluator (section 6; for orbits 2, 7, 8, 15 of
+   $(2,3)$ the tree was written in run 383). This is not a proof
    of either lemma; the transfer from a member of an orbit to the pair run rests on the
    claim of section 3 (derived).
 2. **No saving in the arena among the pairs computed.** In every orbit decided,
@@ -352,9 +387,15 @@ normalisation, explicit leaf test; compared by `checks/K-35b_compare.py`):
   the lower bound.
 - $(2,3)$: none. Every value of $(2,3)$ has one method for the lower bound.
 
-**Upper bounds by trees.** For every exact value of method 1 a tree of that depth was
-written (`checks/K-35b_dump.py`) and run on every pair of its domain by the evaluator
-(`checks/K-35b_eval.py`, no code shared with either search):
+**Upper bounds by trees.** The exact values (one pair per orbit and mode) are 26 on
+$(2,2)$, 178 on $(3,2)$ and 95 on $(2,3)$ ($c_{\rm all}$ in 44 orbits, $c_{\mathcal H}$ in
+51). For each of these 299 values a tree of that depth was written
+(`checks/K-35b_dump.py`) and run on every pair of its domain by the evaluator
+(`checks/K-35b_eval.py`, no code shared with either search). In run 379 the seven values
+$c_{\mathcal H}$ of orbits 2, 7, 8, 15, 25, 27, 32 of $(2,3)$ had no tree, though this
+section said that every exact value had one (defect D1 of the audit,
+`ledger/2026-12-14-K-35-auditor-2.md`); their trees were written and checked in run 383
+(last row of the table).
 
 | $(m,n)$ | trees | evaluator | depth equal to the table |
 | --- | --- | --- | --- |
@@ -362,9 +403,14 @@ written (`checks/K-35b_dump.py`) and run on every pair of its domain by the eval
 | $(3,2)$ | 178 (89 orbits, 2 modes) | `K-35b_eval32.log`: 178 verified, 0 failed | `K-35b_dumpcheck32.log`: 178 |
 | $(2,3)$ | 80 (the 40 orbits exact before `run23c`, 2 modes) | `K-35b_eval23.log`: 80 verified, 0 failed | `K-35b_dumpcheck23.log`: 80 |
 | $(2,3)$ | 8 (orbits 46, 49, 55, 57, 2 modes; `K-35b_trees23c.txt`, `K-35b_dump23c.log`) | `K-35b_eval23c.log`: 8 verified, 0 failed | `K-35b_dumpcheck23c.log`: 8 |
+| $(2,3)$ | 7 (orbits 2, 7, 8, 15, 25, 27, 32, mode $\mathcal H$; `K-35b_trees23e.txt`, `K-35b_dump23e.log`; run 383) | `K-35b_eval23e.log`: 7 verified, 0 failed | `K-35b_dumpcheck23e.log`: 7 |
 
-So every exact value has its upper bound checked by an independent evaluator; its lower
-bound has two methods on $(2,2)$ and on orbits 0 to 39 of $(3,2)$, one method elsewhere.
+Total: 299 trees, 299 verified, for the 299 exact values. So each exact value has its
+upper bound checked by the evaluator. Its lower bound has two methods on $(2,2)$ (26
+values) and on orbits 0 to 39 of $(3,2)$ (80 values), one method for the other 193.
+Upper bounds with no tree: the bounds "$\le5$" and "$\le6$" of $c_{\mathcal H}$ found by
+the search for orbits 48, 51 to 54, 56, 58 of $(2,3)$, and the upper bounds marked
+"(derived)" in 4.3.
 There is no counterexample and no saving to put through both methods.
 
 ## 7. Memory and time
@@ -380,7 +426,9 @@ There is no counterexample and no saving to put through both methods.
 | trees of orbits 46, 49, 55, 57 (`dump23c`) | 0.76 GB | 26 s |
 | method 2, $(2,2)$ | 0.01 GB | 1 s |
 | method 2, $(3,2)$, stopped by the watch at 5 min | 1.92 GB | 5.1 min |
-| trees and evaluator, all | at most 0.38 GB | at most 17 s each |
+| trees and evaluator for $(2,2)$, $(3,2)$ and the 40 orbits of `K-35b_trees23.txt` | at most 0.38 GB | at most 17 s each |
+| trees of the seven values of D1 (`dump23e`, run 383) | 0.76 GB | 19 s |
+| evaluator on those seven trees (`eval23e`, run 383) | 0.00 GB | 1 s |
 | first attempt at $(2,3)$ without a budget per pair, stopped by me after about 6 min of processor time; its output was lost and is not used | 0.39 GB | about 6 min |
 
 The largest peak: 1.92 GB (method 2 on $(3,2)$). No job is left running.
@@ -388,8 +436,20 @@ The largest peak: 1.92 GB (method 2 on $(3,2)$). No job is left running.
 The logs `run22` and `run23` were first made by the program before the fields "ub" and
 the option `K35B_TOPFIRST` were added (the search itself was not changed). Both were made
 again with the final program; for `run23` the costs and bounds of every orbit equal those
-of the first log (compared by `diff`, by hand), and the table built from it is the same.
-`checks/K-35b_rerun.sh` lists every command; it was not run as a whole.
+of the first log (compared by `diff`, by hand; the first log is not filed), and the table
+built from it is the same. `checks/K-35b_eval22.log` was made in run 379 without the
+watch; in run 383 it was made again through the watch (same lines, and the line of the
+watch) and filed again (defect D3 (c)); it was not edited by hand.
+
+`checks/K-35b_rerun.sh` lists the commands. Corrected in run 383 (defect D3): it now
+writes `K-35b_trees23.txt` for the fixed list of the 40 orbits filed (in run 379 it built
+the list from the final table, which would give 44 orbits and 88 trees), and it runs
+method 2 on $(3,2)$ as it was run (all 89 orbits under a limit of 5 minutes, stopped by
+the watch). That one file it cannot reproduce line for line: how many orbits finish
+before the stop depends on the machine and its load; the filed `K-35b_second32.log`
+holds 40. The other time limits of run 379 (3 to 9 minutes) differ from the 10 minutes of
+the script; a limit shows in a log only when it is reached. The script was not run as a
+whole; the audit of run 382 reran parts of it (`checks/audit_K-35b_rerun.log`).
 
 ## 8. Not verified
 
@@ -397,13 +457,23 @@ of the first log (compared by `diff`, by hand), and the table built from it is t
   recursion, the normalisation, the equivalence of method 2) and section 3 (the
   symmetries) are derived, not audited. The search is correct only if they are.
 - The values for one pair per orbit stand for the whole orbit through the claim of
-  section 3. It is checked by computation on $(2,2)$ only (all 196 pairs).
+  section 3. It is checked by computation of mine on $(2,2)$ only (all 196 pairs); the
+  audit of run 382 compared two members of each of three further orbits.
 - The upper bound $D(f)+D(g)$ marked "(derived)" in 4.3 is the composed protocol of
   `G2-excluder.md`, part 0: not computed here, not audited.
-- $L(f)$ is from my own search only; no audited sheet with $L$ of all functions on 3
-  bits was read. $D$ agrees with `K-15b`, section 3, on the six functions listed there.
-- The grouping table of 4.2 was read off the full table by a short script typed by hand
-  and not filed; the full table is filed.
+- The upper bounds "$\le5$", "$\le6$" of $c_{\mathcal H}$ for orbits 48, 51 to 54, 56, 58
+  of $(2,3)$ were found by the search; no tree was written or evaluated for them (added
+  in run 383, defect D7).
+- The seven values $c_{\mathcal H}$ of orbits 2, 7, 8, 15, 25, 27, 32 of $(2,3)$ had no
+  checked tree in run 379, though section 6 said so (defect D1). Since run 383 they have
+  one (`K-35b_eval23e.log`); their lower bounds rest on method 1 alone.
+- $L(f)$: on 3 bits, for the 39 class representatives of the functions that depend on
+  all 3 variables, it agrees with the audited sheet `K-30`, section 2
+  (`checks/K-35b_k30.log`, run 383); for the other functions (fewer variables, and all
+  of 2 bits) it rests on my own search only. $D$ agrees with `K-15b`, section 3, on the
+  seven functions listed in section 4 ($\wedge_2$, $\vee_2$, $\wedge_3$, $\oplus_2$,
+  $\oplus_3$, ite, $\mathrm{maj}_3$; corrected from "six" in run 383, defect D9) and with
+  `K-30` as just said.
 - Lower bounds on $(2,3)$ and on orbits 40 to 88 of $(3,2)$ rest on one program.
 - The lemmas GA1-A and GA1-B were not read in their proofs; only their statements
   (`G2-excluder.md`, part 3, read in full) are tested.
