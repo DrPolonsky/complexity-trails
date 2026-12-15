@@ -1011,8 +1011,7 @@ corrected (run 169); the second audit of A-11 passed with three minor defects (r
   the part for distance at most $d$ stays "no source found". Item 2 is next: section 8
   of the builder note K-28. Usage: 94 percent of the window (resets 23:10), 81 percent
   of the week. No run is in flight.
-- **Added at 01:11, 14 Dec (by the clock already 15 Dec is near): the team is stopped
-  for the week.** After the reset of the window the weekly figure read 83 percent, of
+- **Added at 01:11 on 15 Dec: the team is stopped for the week.** After the reset of the window the weekly figure read 83 percent, of
   which 2 came from the chair's own waking turn (`ops/LESSONS.md`, section 1; the
   reading in `ops/LOAD.md` is corrected). Item 2 of the order needs more than the 2
   percent that are left before the stop mark of 85, so it is not started. No run is
