@@ -12,8 +12,11 @@ Status claimed: see the hand-in `ledger/2026-12-13-K-27-scout-1.md`.
 - "Found in print" names the source, the version read, the place, and the statement in
   our notation with its hypotheses and its model. The relation to the seed is one of:
   the same; the same in another model; weaker; stronger; a special case. Where none of
-  these fits, the row says so. Each relation has its reason in one line and is the
-  scout's reading.
+  these fits, the row says so. Since run 2, each of these five words stands with the
+  printed statement and the seed's claim in one notation and the one line that shows
+  it; where I cannot show it, the row says "set beside, relation not determined" or
+  marks the word as my reading. The lines are my arithmetic, unaudited until the next
+  audit.
 - A row "no source found after a search under: ..." is a search record. It is open at
   the end. It says nothing about what is in print beyond the queries listed.
 - A passage taken from an audited sheet of this repository is quoted with the sheet's
@@ -33,20 +36,20 @@ Status claimed: see the hand-in `ledger/2026-12-13-K-27-scout-1.md`.
 
 | Source | Identifier | Resolved | Version read; copy | Read depth |
 | --- | --- | --- | --- | --- |
-| Wegener, *The Complexity of Boolean Functions*, Wiley–Teubner 1987 | no DOI; ISBN 0 471 91555 6 (printed on the copyright page of the copy). The repository cites it the same way (`notes/k/K-11-prior-art-kernel-K1.md`, Sect. 0) | not applicable (book); title, author and year checked on the title and copyright pages of the copy | ECCC online edition, `sources/pdf/Wegener-1987-complexity-of-Boolean-functions-ECCC-cobf.pdf` (held before this run). One edition known to me | page images: pp. 51 to 52 (Sect. 3.2), p. 93 (Sect. 4.3), p. 97 (Sect. 4.4); text layer: p. 94, p. 96 |
-| Mertz, *The Complexity of Composition: New Approaches to Depth and Space*, PhD thesis, University of Toronto, 2022 | no DOI and no arXiv identifier sought in this run; author page `https://iuuk.mff.cuni.cz/~iwmertz/notes/m22.complexity_of_composition.pdf` | title, author, year and kind read on its title page and abstract (text layer) | the author-page copy, fetched in this run; saved as `sources/pdf/Mertz-2022-complexity-of-composition-PhD-thesis-Toronto-authorpage-iuuk-m22.pdf` | abstract and a term search of the text layer |
-| Chukhin, Kulikov, Mihajlin, Smal, "Solving one of many instances is almost as hard as solving one" | arXiv 2611.36230 v1 (as in the file name of the held copy; not resolved again in this run) | not resolved in this run | `sources/pdf/Chukhin-Kulikov-Mihajlin-Smal-2026-solving-one-of-many-instances-arXiv2611.36230v1.pdf`, text layer | two passages (Sect. 1, Sect. 7) |
+| Wegener, *The Complexity of Boolean Functions*, Wiley–Teubner 1987 | no DOI; ISBN 0 471 91555 6 (printed on the copyright page of the copy). The repository cites it the same way (`notes/k/K-11-prior-art-kernel-K1.md`, Sect. 0) | not applicable (book); title, author and year checked on the title and copyright pages of the copy | ECCC online edition, `sources/pdf/Wegener-1987-complexity-of-Boolean-functions-ECCC-cobf.pdf` (held before this run). One edition known to me | page images: pp. 51 to 52 (Sect. 3.2), p. 93 (Sect. 4.3), p. 97 and p. 98 (Sect. 4.4), p. 303 (Sect. 10.2); p. 96 (Sect. 4.4, in run 2). Text layer: pp. 40 to 41 (Sect. 3.1), p. 302 (Sect. 10.2). (Run 2, audit D11: run 1 listed p. 94, which no row uses, and omitted pp. 40 to 41, 98, 302, 303) |
+| Mertz, *The Complexity of Composition: New Approaches to Depth and Space*, PhD thesis, University of Toronto, 2022 | author page `https://iuuk.mff.cuni.cz/~iwmertz/notes/m22.complexity_of_composition.pdf`. No DOI, arXiv identifier or repository handle found in run 2 (audit D10) after: one web search, word for word "Mertz "The Complexity of Composition: New Approaches to Depth and Space" thesis University of Toronto TSpace handle" (it returned no record of the thesis), and one query of the search interface of the Toronto repository TSpace (no parseable reply). Used only as a nearest passage | title, author, year and kind read on its title page and abstract (text layer) | the author-page copy, fetched in this run; saved as `sources/pdf/Mertz-2022-complexity-of-composition-PhD-thesis-Toronto-authorpage-iuuk-m22.pdf` | abstract and a term search of the text layer |
+| Chukhin, Kulikov, Mihajlin, Smal, "Solving one of many instances is almost as hard as solving one" | arXiv 2611.36230 v1 | resolved in `notes/k/K-11-prior-art-kernel-K1.md`, Sect. 0, row Chukhin and others 2026 (audited-pass): that title, first author Nikolai Chukhin, submitted 26 Nov 2026, only v1 listed (run 2, audit D10; not resolved again here). Used only as a nearest passage | `sources/pdf/Chukhin-Kulikov-Mihajlin-Smal-2026-solving-one-of-many-instances-arXiv2611.36230v1.pdf`, text layer | two passages (Sect. 1, Sect. 7) |
 | Jukna, *Boolean Function Complexity*, Springer 2012 | doi 10.1007/978-3-642-24508-4 | Crossref, this run: "Boolean Function Complexity", Jukna, 2012, book, Springer. Matches | chapter 1 on the author's page, `sources/pdf/Jukna-2012-Boolean-Function-Complexity-chapter1-authorpage.pdf` (held). Whether it equals the printed chapter: not determined | page images pp. 31 to 32 |
-| Gavinsky, Meir, Weinstein, Wigderson | ECCC TR13-190 rev. 11; SICOMP doi 10.1137/15m1018319 (listed by the Crossref query of this run with that title) | versions as in `notes/k/K-03a-composition-table-part-1.md`, Sect. 0 | held ECCC rev. 11 | text layer: Thm 1.11 (p. 9); passages on pp. 19 to 22 (after Thm 3.3; Prop. 3.5 and its proof; Thm 3.10 and its proof); Sect. 4.1 (p. 24) |
+| Gavinsky, Meir, Weinstein, Wigderson | ECCC TR13-190 rev. 11; SICOMP doi 10.1137/15m1018319 (listed by the Crossref query of this run with that title) | versions as in `notes/k/K-03a-composition-table-part-1.md`, Sect. 0.4: rev. 11 (23 Oct 2017) is the latest open version. Caution carried from K-03a, Sect. 0.4 (run 2, audit D4): Conjecture 1.10, Theorem 1.11 and Theorem 3.10 are in rev. 11 and not in the journal file (SICOMP 46(1), pp. 114 to 131); K-03a saw both files. This note uses Thm 1.11 (Sect. 3b) and Thm 3.10 (Sect. 6a) | held ECCC rev. 11 | text layer: Thm 1.11 (p. 9); passages on pp. 19 to 22 (after Thm 3.3; Prop. 3.5 and its proof; Thm 3.10 and its proof); Sect. 4.1 (p. 24) |
 | Meir, "Toward better depth lower bounds: a KRW-like theorem for strong composition" | ECCC TR23-078 rev. 5 | versions as in `notes/k/K-03b-composition-table-part-2.md`, Sect. 0 | held rev. 5 | text layer: pp. 4 to 5, Sect. 1 after Lemma 1.8 |
 | Chukhin, Kulikov, Mihajlin, "... strong composition of XOR and a random function" | arXiv 2410.10189 v3 | versions as in `notes/k/K-04-prior-art.md`, Sect. 0 | held v3 | text layer: pp. 2 to 3 |
 | Dinur, Meir, "Toward the KRW composition conjecture: cubic formula lower bounds via communication complexity" | ECCC TR16-035 rev. 2 | versions as in `notes/k/K-03a-composition-table-part-1.md`, Sect. 0 | held rev. 2 | text layer: one paragraph of Sect. 7.1 |
-| Ignatiev, Mihajlin, Smal, "Super-cubic lower bound for generalized Karchmer–Wigderson games" | ECCC TR22-016 rev. 1 (title page) | not resolved in this run | held rev. 1 | text layer: pp. 1 to 4 |
+| Ignatiev, Mihajlin, Smal, "Super-cubic lower bound for generalized Karchmer–Wigderson games" | ECCC TR22-016 rev. 1 (title page, 6 Dec 2022); conference version doi 10.4230/LIPIcs.ISAAC.2022.66 | run 2 (audit D10): DataCite, "Super-Cubic Lower Bound for Generalized Karchmer-Wigderson Games", Ignatiev, Mihajlin, Smal, 2022. Matches. Crossref holds no record (one bibliographic query). The ISAAC version was not opened; whether it differs from rev. 1: not determined; which is later: not determined. Used only as a nearest passage | held rev. 1 | text layer: pp. 1 to 4 |
 | Håstad, Wigderson, "Composition of the universal relation" | doi 10.1090/dimacs/013/07 | Crossref, this run: that title, Hastad, Wigderson, 1993. Matches | author copy dated 26 Sep 1997 from the KTH page, saved as `sources/pdf/Hastad-Wigderson-1997-composition-universal-relation-authorcopy-KTH-universal.pdf`; the printed DIMACS text was not opened | text layer: Sect. 1, the statement of the main results; term search of the rest |
 | Tal, "Properties and applications of Boolean function composition" | ECCC TR12-163 (title page) | not resolved further | original report, saved as `sources/pdf/Tal-2012-properties-applications-Boolean-function-composition-ECCC-TR12-163-original.pdf` | abstract; term search |
 | Wu, "A nearly-$4\log n$ depth lower bound for formulas with restriction on top" | arXiv 2404.15613 | arXiv API, this run: that title, Hao Wu, 2024. Matches | not opened | abstract (API) |
 | He, Rossman, "Symmetric formulas for products of permutations" | arXiv 2211.15520 | arXiv API, this run: that title, William He, 2022. Matches | not opened | abstract (API) |
-| Mihajlin, Sofronova, "A better-than-$3\log n$ depth lower bound for De Morgan formulas with restrictions on top gates" | doi 10.4230/LIPIcs.CCC.2022.13 | doi.org redirects to the Dagstuhl page of that DOI; title and authors read on p. 13:1 of the copy; year 2022 (CCC 2022). Matches | LIPIcs copy, saved as `sources/pdf/Mihajlin-Sofronova-2022-better-than-3logn-depth-restrictions-on-top-CCC-LIPIcs.CCC.2022.13.pdf`; ECCC TR22-033 not opened | page image p. 13:3; text layer pp. 13:1 to 13:4 |
+| Mihajlin, Sofronova, "A better-than-$3\log n$ depth lower bound for De Morgan formulas with restrictions on top gates" | doi 10.4230/LIPIcs.CCC.2022.13 | doi.org redirects to the Dagstuhl page of that DOI; title and authors read on p. 13:1 of the copy; year 2022 (CCC 2022). Matches | Versions (run 2, audit D5; list taken from `notes/k/K-32-opening-of-the-game.md`, row Mihajlin, Sofronova, which fetched the ECCC record on 14 Dec 2026): ECCC TR22-033 original (1 Mar 2022, published 6 Mar 2022); CCC 2022 (LIPIcs); ECCC rev. 1 and rev. 2, both 4 Jan 2023; rev. 2 is the latest. Read: run 1 the LIPIcs copy (held); run 2 rev. 2, `sources/pdf/Mihajlin-Sofronova-2023-better-than-3logn-depth-restrictions-on-top-ECCC-TR22-033-rev2.pdf` (held; title page "Revision 2 of Report No. 33 (2022)", dated January 4, 2023). The original report and rev. 1 not opened | LIPIcs: page image p. 13:3, text layer pp. 13:1 to 13:4. Rev. 2: page image p. 3 (Thm 1), text layer pp. 1 to 3 and the restatement on p. 7 |
 
 ## 1. N49, claims 1 and 3: a wide interface whose iterate is shallow
 
@@ -78,9 +81,10 @@ carry-save adders as "the classical relative", from memory.
   a different kernel (addition, with a redundant code that is not a bijection) with the
   same shape of statement: one level costs $\Theta(\log n)$, a tree of
   $\Theta(\log n)$ levels costs $O(\log n)$ and not $\Theta(\log^2n)$, because the
-  levels pass a recoded value. It confirms the seed's sentence "the classical relative
-  is addition by carry-save adders" as a statement that is in print (Wegener), not the
-  seed's claim 1.
+  levels pass a recoded value. What is in print (Wegener) is carry-save addition and
+  its depth. That it is a "relative" of the kernel $H$ is the seed's comparison and
+  mine; Wegener makes no such comparison (run 2, audit D7: run 1 put this comparison
+  "in print").
 - Also seen, not read: Paterson, Pippenger, Zwick, "Optimal carry save networks", in
   *Boolean Function Complexity*, LMS Lecture Note Series 169 (1992), pp. 174 to 201;
   Warwick research report CS-RR-166 (1990). Search extracts only (Warwick report page,
@@ -104,13 +108,33 @@ copy); Mihajlin, Smal (ECCC rev. 2); Koroth, Meir (APPROX-RANDOM 2018); Dinur, M
 (ECCC rev. 2); Håstad 1998; Tal 2014; Chukhin, Kulikov, Mihajlin (arXiv v3); Ignatiev,
 Mihajlin, Smal; Meir 2020 (multiplexor, rev. 2); Filmus, Meir, Tal (arXiv v3); Gál,
 Tal, Trejo Nuñez; Koroth's lecture 1; Mihajlin's slides; Hrubeš, Rao 2015; Chukhin,
-Kulikov, Mihajlin, Smal 2026; Mertz 2022. Every statement of the conjecture that these
-searches showed takes $f$ and $g$ Boolean (one output bit). Scout's remark: a term
-search of a text layer can miss a passage worded otherwise.
+Kulikov, Mihajlin, Smal 2026; Mertz 2022. Every statement of the KRW conjecture itself
+that these searches showed takes $f$ and $g$ Boolean (one output bit). A variant with a
+multi-output inner map is in print: the XOR-KRW conjecture, the first of the nearest
+passages below (added in run 2, audit D6; run 1 read its page and left it out). Scout's
+remark: a term search of a text layer can miss a passage worded otherwise.
 
-Nearest passages, and how each differs (none is a composition of multi-output maps in
-formula depth):
+Nearest passages, and how each differs:
 
+- The XOR-KRW conjecture: a composition statement in formula depth with a multi-output
+  inner map. Mihajlin, Smal: versions as in `notes/k/K-03b-composition-table-part-2.md`,
+  Sect. 0.3 (audited-pass; not resolved again): ECCC TR20-116 report, rev. 1, rev. 2 (19
+  May 2021), and CCC 2021, doi 10.4230/LIPIcs.CCC.2021.38 (DataCite; available 8 Jul
+  2021, the latest by date). Read in run 2, text layer: rev. 2, Definition 10 (p. 4) and
+  Conjecture 11 (p. 5); CCC 2021, Conjecture 11 (p. 38:5), worded the same. For $k\mid n$,
+  $f\colon\{0,1\}^n\to\{0,1\}$ and $g\colon\{0,1\}^k\to\{0,1\}^k$, the XOR-composition
+  $(f\boxplus_mg)(x_{1,1},\dots,x_{n/k,m})=f\big(g(x_{1,1})\oplus\dots\oplus
+  g(x_{1,m}),\dots,g(x_{n/k,1})\oplus\dots\oplus g(x_{n/k,m})\big)$, with $\oplus$
+  bitwise. Conjecture 11: there exist $m\in\mathbb N$ and $\epsilon>0$ such that for all
+  $n,k$ with $k\mid n$ and every non-constant $f$ there is $g$ with
+  $D(f\boxplus_mg)\ge D(f)+\epsilon k$; the authors call it "the following
+  generalization of the KRW conjecture"; Theorem 12: it implies
+  $\mathsf P\ne\mathsf{NC}^1$. Ignatiev, Mihajlin, Smal, rev. 1, Conjecture 6, p. 4
+  (text layer) restates it with "$-O(1)$" added on the right. Relation to N49, claims 1
+  and 3: set beside, relation not determined. Scout's reading: the conjecture asks for
+  some inner map that makes depth grow, under an outer Boolean $f$; the seed exhibits one
+  multi-output kernel whose iterated block composition does not; as worded, the two do
+  not contradict each other.
 - Direct sum of relations, communication. Sheet K-02 (audited-pass), item H, Open
   Question 3.3, p. 4 of the author copy of Karchmer, Raz, Wigderson: $C(R\otimes
   R')\le C(R)+C(R')$, and Feder, Kushilevitz, Naor give an example with $C(R\otimes
@@ -130,7 +154,8 @@ formula depth):
   circuit of about the size of one copy. Read depth: one sentence of the introduction;
   Uhlig not opened. Differs: circuit size and copies side by side, not depth and
   composition.
-- Multi-output functions inside KW games. Ignatiev, Mihajlin, Smal, "Super-cubic lower
+- Multi-output functions inside KW games (none of these passages states a
+  composition bound for multi-output maps in formula depth). Ignatiev, Mihajlin, Smal, "Super-cubic lower
   bound for generalized Karchmer–Wigderson games", ECCC TR22-016 rev. 1 (held copy; title
   page dated 6 Dec 2022; identifier not resolved again in this run), Sect. 1.1, pp. 3 to
   4 (text layer, found by a search made for item 5). Definition 5 quotes the
@@ -202,15 +227,38 @@ $2^{cs\log(32c)+c\log s}$ tuples of $c$ formulas of size $s$ on $2c$ variables.
   formula over $\{\wedge,\vee,\neg\}$. P. 32 cites Riordan, Shannon (1942) for
   $\mathsf L(n)>(1-\delta_n)2^n/\log n$ with $\delta_n=O(1/\log n)$, and Lupanov (1960),
   Lozhkin (1996) for the upper bound. Those papers were not opened.
-- Relation to the seed: weaker (a count for one formula, not for tuples of $c$
-  formulas). Scout's reading: the seed's count of tuples is the $c$-th power of a count
-  of this kind; the seed's constant $32c$ for formulas on $2c$ variables is not printed
-  in either text and is for the builder to derive.
+- Relation to the seed, for Jukna's count: **stronger** (it gives the seed's count).
+  Corrected in run 2 (audit `ledger/2026-12-14-K-27-auditor-2.md`, D1); run 1 wrote
+  "weaker", which was wrong. One notation: $N_{dM}(t,n)$ is the number of de Morgan
+  formulas on $n$ variables with at most $t$ leaves; the seed's quantity is the number
+  $T(s,c)$ of $c$-tuples of formulas of size $s$ on $2c$ variables, size read as leaves
+  (the convention of this note, Sect. 0; the seed does not say).
+  - Printed (Jukna, p. 31, page image, checked again in run 2): $N_{dM}(t,n)\le4^t(2n+2)^t$.
+  - Seed (N49, claim 2): $T(s,c)\le2^{cs\log(32c)+c\log s}$.
+  - The line: with $n=2c$, $t=s$ and $c\ge1$, $N_{dM}(s,2c)\le(16c+8)^s\le(32c)^s$, so
+    $T(s,c)\le N_{dM}(s,2c)^c\le2^{cs\log(32c)}\le2^{cs\log(32c)+c\log s}$ for $s\ge1$.
+    The printed count gives the seed's count; the factor $s^c=2^{c\log s}$ of the seed
+    is not needed.
+  - If the seed's size counts gates (scout's arithmetic, not printed): $s$ gates means
+    $s+1$ leaves, so $T(s,c)\le(16c+8)^{c(s+1)}\le2^{c(s+1)\log(24c)}$, and this is at
+    most the seed's bound iff $\log(24c)\le s\log\frac43+\log s$; it holds for all
+    $s\ge3\log(24c)$, not for every $s$.
+  - What the reader should do: take the seed's count of tuples from Jukna's printed
+    count by the substitution above. Nothing is left to derive but that line. The words
+    "is for the builder to derive" of run 1 are withdrawn.
+- Relation to the seed, for Wegener's count: set beside, relation not determined.
+  Printed (p. 93): at most $F(b,n)=(n+2)^{b+1}64^b$ functions of $B_n$ have
+  $B_2$-formulas with $b$ gates. With $n=2c$, $b=s$:
+  $F(s,2c)=(2c+2)(128c+128)^s>(32c)^s\,s$, since $(128c+128)^s\ge4^s(32c)^s\ge
+  s\,(32c)^s$. So its $c$-th power exceeds the seed's bound: the printed count does not
+  give the seed's count. Neither statement gives the other as written: Wegener counts
+  functions over the basis $B_2$ by gates, the seed counts tuples of formulas.
 
 **2b. The depth of almost all functions.** Found in print.
 
-- Wegener 1987, Sect. 4.4, pp. 96 to 97. Lemma 4.1 (p. 96, text layer):
-  $D(f)\ge\log(L(f)+1)$ for every Boolean function. Theorem 3.1 (p. 93, page image): for
+- Wegener 1987, Sect. 4.4, pp. 96 to 97. Lemma 4.1 (p. 96, page image, run 2):
+  $D(f)\ge\lceil\log(L(f)+1)\rceil$ for all Boolean functions (run 1 lost the ceiling;
+  audit D2). Theorem 3.1 (p. 93, page image): for
   large $n$, at least $|B_n|(1-2^{-s(n)})$ of the functions in $B_n$, with
   $s(n)=2^n\log^{-1}n$, have formula size at least $2^n\log^{-1}n\,(1-(\log\log
   n)^{-1})$. Theorem 4.1 (p. 97, page image): "The depth of almost all $f\in B_n$ is at
@@ -223,7 +271,8 @@ $2^{cs\log(32c)+c\log s}$ tuples of $c$ formulas of size $s$ on $2c$ variables.
   Wegener's theorem is for a uniformly random $f\in B_n$; the seed's claim is for one
   output bit of $H$ for a random $\pi$, a family of about $2^{c2^c}$ maps on $2c$ input
   bits, far smaller than $|B_{2c}|=2^{2^{2c}}$. The printed method (count of formulas
-  against count of functions, then $D\ge\log(L+1)$) is the seed's method. The seed's
+  against count of functions, then $D\ge\lceil\log(L+1)\rceil$) is the seed's method
+  (scout's reading of the seed). The seed's
   bound $c-\log\log c-O(1)$ has the shape of Theorem 4.1 with $n=c$, not $n=2c$; it is
   not printed for this family.
 - The number of distinct kernels $H$, that is, the number of group structures on
@@ -269,17 +318,35 @@ costs at most $n+\lceil\log n\rceil+2\lceil\log m\rceil$, for every $f$ and $g$.
   there "by transmitting at most $2\log n$ bits using binary search"; expected cost at
   most $2\log n+4$. Model: public-coin randomized protocol, expected cost, for the KW
   relation of any $f$ on $n$ bits.
-- Relation to the seed: a special case (the seed's last step is the KW protocol of
-  $\oplus_m$ on one column). Scout's reading: GMWW's Proposition 3.5 has the same shape
-  as the seed's protocol (compare parities, then search by parities where they differ),
-  with random parities of one string in place of the column sums of a matrix, and
-  randomness in place of the seed's restriction to a subfamily.
+- Relation to the last step of the seed's protocol: **the same**, up to rounding.
+  Corrected in run 2 (audit D3); run 1 wrote "a special case", with the direction
+  reversed. One notation: column $j$ gives Alice $X^{(j)}=(X_{1j},\dots,X_{mj})$ and Bob
+  $Y^{(j)}$, with $\bigoplus_iX_{ij}\ne\bigoplus_iY_{ij}$.
+  - Printed (Chukhin, Kulikov, Mihajlin, p. 3): $CC(KW_{\mathrm{XOR}_m})\le2\log m$.
+  - Seed's step: find $i$ with $X_{ij}\ne Y_{ij}$ in $2\lceil\log m\rceil$ bits.
+  - The line: the pair $(X^{(j)},Y^{(j)})$ is an input of $KW_{\mathrm{XOR}_m}$ (or of
+    $KW_{\neg\mathrm{XOR}_m}$, the same game with the players' roles exchanged), and an
+    answer of that game is an $i$ with $X_{ij}\ne Y_{ij}$. So the step is the printed
+    protocol run on one column. The rounding to $2\lceil\log m\rceil$ is not stated in
+    the source.
+- Relation to claim 4 as a whole: set beside, relation not determined. The printed
+  statement is one step of the seed's protocol; the claim's first two steps ($n$ bits,
+  then $\lceil\log n\rceil$ bits) and its restriction to a subfamily are not in it.
+- GMWW, Proposition 3.5, against claim 4: set beside, relation not determined. Scout's
+  reading (a comparison of mine, not printed): the proof has the shape of the seed's
+  protocol (compare parities, then search by parities where they differ), with random
+  parities of one string in place of the column sums of a matrix, expected cost in
+  place of worst case, and randomness in place of the seed's restriction to a
+  subfamily.
 
-**3b. The same costs, as a lower bound for parity composed with the universal
-relation.** Found in print.
+**3b. A lower bound for parity composed with the universal relation.** Found in print.
+(Run 2: the heading of run 1, "The same costs, ...", put a comparison of mine in a
+heading; removed.)
 
 - Gavinsky and others, rev. 11, Theorem 1.11 (p. 9; restated in Sect. 4.1, p. 24; text
-  layer, read in this run) and sheet K-03a, row GM-3 (audited-pass): for every
+  layer, read in run 1) and sheet K-03a, row GM-3 (audited-pass). Not in the journal
+  version (K-03a, Sect. 0.4 and row GM-3; run 2, audit D4); rev. 11 is the latest open
+  version: for every
   $m,n\in\mathbb N$, $C(R_{\oplus_m\diamond U_n})\ge\log L(R_{\oplus_m\diamond
   U_n})\ge2\log m+n-O(\log\log m)$. The relation (Sect. 4.1, p. 24): Alice gets
   $X\in\{0,1\}^{m\times n}$ and $a\in\{0,1\}^m$ of even weight, Bob gets $Y$ and $b$ of
@@ -324,21 +391,34 @@ least $C_1(f)$ terms, and $\lceil\log C_1(f)\rceil\ge D(f)-\lceil\log m\rceil$.
   variables into an $m$-element set $Z$ and an $(n-m)$-element set $Y$,
   $f(y,z)=\bigvee_{c\in\{0,1\}^m}m_c(z)\wedge f(y,c)=\bigwedge_{c\in\{0,1\}^m}(s_c(z)\vee
   f(y,c))$, with $m_c$ the minterm and $s_c$ the maxterm of $c$ (scout's reading of the
-  symbols; Wegener defines them earlier, not read in this run). Wegener presents it as
-  the idea of McColl and Paterson (77), who "smuggled" the computation of $m_c(z)$ into
-  that of $f(y,c)$. No depth bound is stated with (4.1) on p. 98. Theorem 4.2 (p. 97,
+  symbols; Wegener defines them earlier, not read in this run). Wegener introduces
+  (4.1) as a generalization of his own (2.5), while he discusses "some ideas of the
+  construction of McColl and Paterson" (77); they "smuggled" the computation of
+  "$m_c(z)$ or $s_c(z)$" into that of $f(y,c)$ (page image p. 98, as read in run 1;
+  run 1 dropped "or $s_c(z)$" and credited (4.1) itself to McColl and Paterson, audit
+  D8). No depth bound is stated with (4.1) on p. 98. Theorem 4.2 (p. 97,
   page image) uses the case $m=n$: depth at most $n+\lceil\log n\rceil-1$ from the DNF of
   minterms (minterms in depth $\lceil\log n\rceil$, their OR in depth $n-1$).
 - Wegener 1987, Sect. 3.1, pp. 40 to 41 (text layer): the Conditional Sum Adder of
-  Sklansky (60): "we compute the sum under the condition that the carry bits have
+  Sklansky "(60 a) and (60 b)" (run 1 wrote "(60)", audit D8): "we compute the sum under the condition that the carry bits have
   certain values. Afterwards we select the right output." Theorem 1.2 (p. 41, text
   layer): for $n=2^k$ it has depth $2\log n+1$ and size $3n\log n+10n-6$. Model:
   circuits over $B_2$; the $n$-bit addition function.
-- Relation to claim 1: weaker (scout's reading: (4.1) is the identity that claim 1
-  instantiates with $z=(g(X_1),\dots,g(X_t))$; the depth count
-  $t+\lceil\log(t+1)\rceil+\max(\dots)$ is not printed in what was read). The
-  conditional sum adder is a special case in another setting (one guessed carry bit per
-  block).
+- Relation of (4.1) to claim 1: set beside, relation not determined. Run 1 wrote
+  "weaker"; (4.1) is an identity and claim 1 a depth bound, so neither is an instance
+  of the other (run 2, item 2 of the dispatch).
+  - Printed (p. 98): $f(y,z)=\bigvee_{c\in\{0,1\}^t}m_c(z)\wedge f(y,c)$, here with $m=t$.
+  - Seed: $D\big(f(g(X_1),\dots,g(X_t),y)\big)\le t+\lceil\log(t+1)\rceil+\max\big(D(g),\max_cD(f_c)\big)$.
+  - The line (scout's derivation, not printed): put $z=(g(X_1),\dots,g(X_t))$ and
+    $f(y,c)=f_c(y)$; each term $m_c(z)\wedge f_c(y)$ is an AND of $t+1$ formulas of depth
+    at most $\max(D(g),D(f_c))$, so of depth at most $\lceil\log(t+1)\rceil+\max(\dots)$,
+    and the OR of $2^t$ terms adds $t$. This is a proof of claim 1 from (4.1), for the
+    builder to check; Wegener prints no depth bound with (4.1).
+- Relation of the Conditional Sum Adder (Theorem 1.2) to claim 1: set beside, relation
+  not determined. Run 1 wrote "a special case in another setting". Printed: one
+  addition function, depth $2\log n+1$ for $n=2^k$. Scout's reading: it uses the
+  technique of claim 1 (compute under each value of a guessed carry bit, then select),
+  applied recursively; Theorem 1.2 is not an instance of the inequality of claim 1.
 - Claim 1 with its constants: no source found after a search under: "circuit depth
   guess intermediate values "all possible values" select parallel composition depth t +
   log t Shannon expansion block of variables depth of f(g(x),y)"; and the names
@@ -352,10 +432,18 @@ least $C_1(f)$ terms, and $\lceil\log C_1(f)\rceil\ge D(f)-\lceil\log m\rceil$.
   that states it after a search under: "formula depth at most log of DNF size plus log n
   "cover number" subcubes f^{-1}(1) depth lower bound composition "log m""; and the
   terms "DNF" with "depth" in the text layers of Wegener and of Jukna, Chapter 1. The
-  nearest printed statement: Wegener, Theorem 4.2 (p. 97, page image), the special case
-  of the DNF of all minterms (scout's reading: a DNF with $s$ terms of at most $m$
-  literals gives depth $\lceil\log s\rceil+\lceil\log m\rceil$ by the same two-stage
-  count; the theorem prints only the minterm case).
+  nearest printed statement: Wegener, Theorem 4.2 (p. 97, page image). Relation:
+  **weaker** (run 1 wrote "the special case"; run 2 gives the line).
+  - Printed: every $f\in B_m$ has depth at most $m+\lceil\log m\rceil-1$ (over $B_2$; the
+    proof on p. 97 uses only $\wedge,\vee$ and literals, scout's reading).
+  - Seed (the depth half of claim 2): $D(f)\le\lceil\log C_1(f)\rceil+\lceil\log m\rceil$.
+  - The line: $C_1(f)\le|f^{-1}(1)|$ (one subcube per point); if
+    $|f^{-1}(1)|\le2^{m-1}$ the seed's inequality gives
+    $D(f)\le(m-1)+\lceil\log m\rceil$; otherwise apply it to $\neg f$, which has the same
+    de Morgan depth. A de Morgan formula is a $B_2$-formula of the same depth. So the
+    seed's inequality gives Theorem 4.2. Not conversely: for $f=\bigwedge_m$,
+    $C_1(f)=1$ and the seed's inequality gives $\lceil\log m\rceil$, Theorem 4.2 only
+    $m+\lceil\log m\rceil-1$.
 - The lower bound on the number of terms of a formula "OR of ANDs of $g$ or $\neg g$ on
   rows": no source found after the searches above.
 - Scout's remark on notation, for the builder: in `notes/k/K-05-prior-art.md`, Sect. 2.6
@@ -393,8 +481,11 @@ a statement with a printed counterpart; it was not searched.
   that a solution even exists".
 - Relation to the seed: none of the five relation words fits; the seed's sentence
   restricts these definitions to a subfamily of inputs. Scout's reading: on pairs with $X_i=Y_i$ whenever $a_i=b_i$, the
-  set of legal answers of the two games is the same, by Definition 1.5 alone; no source
-  read in this run prints that sentence.
+  set of legal answers of the two games is the same, by Definition 1.5 alone. The line
+  (mine, run 2): an answer of $KW_f\diamond KW_g$ is $(i,j)$ with $X_{ij}\ne Y_{ij}$; on
+  the family, $X_i\ne Y_i$ forces $a_i\ne b_i$ (the contrapositive of its condition), so
+  the answer is legal in $KW_f\circledast KW_g$; the converse holds on every input (Meir,
+  p. 5). No source read prints that sentence.
 
 **5b. Where printed sources make the two games agree.** Found in print; each differs.
 
@@ -418,7 +509,8 @@ a statement with a printed counterpart; it was not searched.
   b_i$; the original property asks $X_i=Y_i$ for every $i$. Differs: a condition on
   graphs of inner functions in Meir's proof, not on the inputs of one game.
 - Dinur, Meir, ECCC TR16-035 rev. 2 (held copy; identifiers in sheet K-03a), in the
-  proof for $f\diamond\oplus_m$ (text layer, Sect. 7.1, "Basic idea" of the proof of the
+  proof for $KW_{f\diamond\oplus_n}$, inner parity on $n$ bits (run 2, audit D9; run 1
+  wrote $f\diamond\oplus_m$) (text layer, Sect. 7.1, "Basic idea" of the proof of the
   Main Lemma): the "revealed rows" $R$ are made to
   satisfy $X_i=Y_i$ for every $i\in R$, by choosing $a,b$ that agree on $R$. Differs: a
   step inside one proof, for parity as inner function. Read depth: one paragraph.
@@ -447,7 +539,8 @@ leaves, so $L(f\diamond g)\ge\max(m\,L(g),\,n\,L(f))$.
 for special outer functions.
 
 - Gavinsky, Meir, Weinstein, Wigderson, ECCC TR13-190 rev. 11, Sect. 3.2.1, Theorem
-  3.10, p. 22 (text layer read in this run; sheet K-03a, row GM-4, audited-pass):
+  3.10, p. 22 (text layer read in run 1; sheet K-03a, row GM-4, audited-pass; not in the
+  journal version, K-03a, Sect. 0.4; run 2, audit D4):
   $L(\vee_m\diamond f)=m\cdot L(f)=L(\vee_m)\cdot L(f)$ for $f\colon\{0,1\}^n\to\{0,1\}$,
   called "well known (see, e.g., [Weg87, Chapter 10])". Proof on the page: assume
   $f(0)=0$; fixing every instance but the first to $0$ turns a formula for
@@ -462,9 +555,21 @@ for special outer functions.
   (ii): fix $x=a\in f^{-1}(0)$; the formula then computes $g$, so it has at least
   $L_\Omega(g)+1$ leaves labelled by $y$-variables; the same for $x$. Wegener's $L$
   counts gates, so $L+1$ is the number of leaves.
-- Relation to the seed: a special case of the row half of claim 3 (the outer function
-  $\vee$, where fixing the other blocks to a 0-input of the inner function leaves the
-  block in control). Scout's reading: for a general outer $f$ depending on all inputs,
+- Relation of GMWW, Theorem 3.10, to the row half of claim 3: its lower-bound half is
+  **a special case** (run 2 gives the line).
+  - Printed: $L(\vee_m\diamond h)\ge m\,L(h)$ (with equality) for
+    $h\colon\{0,1\}^n\to\{0,1\}$.
+  - Seed: $L(f\diamond g)\ge m\,L(g)$ for every $f$ on $m$ bits and $g$ on $n$ bits that
+    depend on all their inputs.
+  - The line: $f=\vee_m$ depends on all its inputs; put $g=h$. The equality of Theorem
+    3.10 (the upper bound) is not part of the seed's claim.
+- Relation of Wegener, Ch. 10, Theorem 2.1 (ii), to the row half of claim 3: set beside,
+  relation not determined in general. Printed: $L_\Omega(\vee(f\times
+  g))=L_\Omega(f)+L_\Omega(g)+1$ (gates) for two non-constant functions on disjoint
+  variables. For $f=g$ it reads $L(\vee_2\diamond f)=2L(f)+1$ gates, that is
+  $2(L(f)+1)$ leaves: then it is the case $m=2$, outer $\vee_2$, of the seed's row half
+  (with equality). For $f\ne g$ the seed's claim (one inner function) does not cover it.
+- Scout's reading on both: for a general outer $f$ depending on all inputs,
   the seed fixes the other rows so that row $i$ decides; this general form, and the
   bound $L(f\diamond g)\ge m\,L(g)$ for every such $f$, was not found printed.
 - The column half ($n\,L(f)$, by restricting each row to two strings that differ in one
@@ -489,9 +594,19 @@ differing in one position". Nearest, by abstract only:
   part below the cut depends on.
 - Mihajlin, Sofronova, "A better-than-$3\log n$ depth lower bound for De Morgan formulas
   with restrictions on top gates", CCC 2022, doi 10.4230/LIPIcs.CCC.2022.13 (printed on
-  p. 13:1; doi.org redirects to the Dagstuhl page of that DOI, checked in this run; the
-  page names ECCC TR22-033 as the previous version, not opened). Opened in this run, the
-  LIPIcs copy, saved. Theorem 7 (Main lemma), p. 13:3 (page image): for any
+  p. 13:1; doi.org redirects to the Dagstuhl page of that DOI, checked in run 1).
+  Versions: see Sect. 0; the latest is ECCC TR22-033 rev. 2 of 4 Jan 2023, read in run 2
+  (audit D5). **Rev. 2, Theorem 1 (Main lemma), p. 3 (page image, run 2):** with
+  probability $1-o(1)$ for a random $f\colon\{0,1\}^n\to\{0,1\}$ there is
+  $g\colon\{0,1\}^n\to\{0,1\}^n$ such that $f\boxplus g$ (Definition 4, p. 3:
+  $(f\boxplus g)(x,y)=f(g(x)\oplus y)$) is not computable by an AND (or OR) of
+  $2^{(2\alpha-\varepsilon)n}$ formulas of size at most $2^{(1-\alpha-\varepsilon)n}$,
+  "for constant $0<\alpha<\frac15$ and constant $0<\varepsilon<\alpha$" (the quantifier
+  on $\alpha,\varepsilon$ stands last in rev. 2; restated on p. 7, text layer). The
+  earlier CCC version, read in run 1, states the same bound as Theorem 7 (p. 13:3, page
+  image), with the quantifier on $\alpha,\varepsilon$ first and "AND" only; p. 13:4
+  (text layer) adds that AND could be replaced by OR. The CCC wording, for the record:
+  Theorem 7 (Main lemma), p. 13:3: for any
   $0<\alpha<\frac15$ and any constant $0<\varepsilon<\alpha$, with probability $1-o(1)$
   for a random $f\colon\{0,1\}^n\to\{0,1\}$ there is $g\colon\{0,1\}^n\to\{0,1\}^n$ such
   that $f\boxplus g$, with $(f\boxplus g)(x,y)=f(g(x)\oplus y)$ (Definition 6, p. 13:3),
@@ -505,7 +620,10 @@ differing in one position". Nearest, by abstract only:
   on how many rows a part depends on. Scout's remark: the inner $g$ has $n$ output bits,
   so this is also a multi-output composition (item 1), in which a lower bound holds.
 - The fact the seed uses: Wegener 1987, Theorem 4.2, p. 97 (page image): every $f\in
-  B_n$ has depth at most $n+\lceil\log n\rceil-1$ (over $B_2$). Relation: stronger than
+  B_n$ has depth at most $n+\lceil\log n\rceil-1$ (over $B_2$). Relation (the line:
+  $n+\lceil\log n\rceil-1<t+\lceil\log t\rceil$ at $n=t$; the transfer to the de Morgan
+  basis is the reading below, since a $B_2$ bound alone does not bound de Morgan
+  depth): stronger than
   the seed's "$t+\lceil\log t\rceil$" by 1, over the basis $B_2$; for the de Morgan basis
   the count of the proof (minterms in depth $\lceil\log n\rceil$, OR of at most
   $2^{n-1}$ of them in depth $n-1$) also uses only $\wedge,\vee$ and literals (scout's
@@ -526,19 +644,19 @@ sections above. "Search record" rows are open at the end.
 
 | Seed, claim | Nearest printed statement | Relation (scout's reading) | Row status |
 | --- | --- | --- | --- |
-| N49, 1 (iterate of $H$ shallow) | Wegener, Sect. 3.2, Lemma 2.1, Lemma 2.2, Thm 2.1, pp. 51 to 52: carry-save adders, iterated addition in depth $O(\log n)$ against $O(\log^2n)$ | none fits: a different kernel, same shape | sourced (page images) for Wegener's statements; search record for the claim |
-| N49, 1 (depth fails to add up for multi-output maps, as a statement) | none; nearest: K-02 item H (direct sum of relations), K-18 row 12 and Mertz 2022 (space), Ignatiev and others Defs 5, 7 (multi-output functions in KW games) | differs (each in Sect. 1b) | search record |
+| N49, 1 (iterate of $H$ shallow) | Wegener, Sect. 3.2, Lemma 2.1, Lemma 2.2, Thm 2.1, pp. 51 to 52: carry-save adders, iterated addition in depth $O(\log n)$ against $O(\log^2n)$ | none fits; scout's reading (not printed): a different kernel with the same shape of statement | sourced (page images) for Wegener's statements; search record for the claim |
+| N49, 1 (depth fails to add up for multi-output maps, as a statement) | none; nearest: K-02 item H (direct sum of relations), K-18 row 12 and Mertz 2022 (space), Ignatiev and others Defs 5, 7 and the XOR-KRW conjecture (Ignatiev and others Conj. 6; Mihajlin, Smal Conj. 11: depth is expected to grow, for a multi-output inner map) | differs (each in Sect. 1b) | search record |
 | N49, 3 (telescoping of encodings) | He, Rossman, abstract (invariance under $M_i\mapsto\pi_{i-1}M_i\pi_i^{-1}$) | none fits | search record; He, Rossman at abstract depth |
-| N49, 2 (count of formulas) | Wegener, Lemma 3.1, p. 93; Jukna, proof of Thm 1.23, p. 31 | weaker (one formula, not $c$-tuples) | sourced (page images) |
-| N49, 2 (depth of almost all) | Wegener, Thm 4.1, p. 97; Lemma 4.1, p. 96 | none fits: random $f\in B_n$, not the family of kernels | sourced (page image p. 97; text layer p. 96) |
+| N49, 2 (count of formulas) | Jukna, proof of Thm 1.23, p. 31: $N_{dM}(t,n)\le4^t(2n+2)^t$; Wegener, Lemma 3.1, p. 93: $F(b,n)=(n+2)^{b+1}64^b$ | Jukna: stronger, it gives the seed's count: $N_{dM}(s,2c)^c\le(32c)^{cs}\le2^{cs\log(32c)+c\log s}$ (size read as leaves; Sect. 2a; run 2, D1). Wegener: set beside, relation not determined ($B_2$, gates, functions) | sourced (page images) |
+| N49, 2 (depth of almost all) | Wegener, Thm 4.1, p. 97; Lemma 4.1, p. 96 | none fits: random $f\in B_n$, not the family of kernels | sourced (page images pp. 96, 97; p. 96 in run 2, audit D2) |
 | N49, 2 (number of kernels) | none opened (OEIS A034383 by search extract) | — | search record |
-| N48, 4 (last step: search by parities) | Chukhin and others, Sect. 1.1, p. 3; GMWW rev. 11, Sect. 3.1.1 and Prop. 3.5 | special case; Prop. 3.5 same shape | sourced (text layer) |
-| N48, 4 (cost $n+\lceil\log n\rceil+2\lceil\log m\rceil$) | GMWW rev. 11, Thm 1.11, p. 9 and Sect. 4.1, p. 24: $C(R_{\oplus_m\diamond U_n})\ge2\log m+n-O(\log\log m)$ | none fits: a lower bound for another relation | sourced (text layer); search record for the protocol |
-| N48, 1 (guessing $t$ bits) | Wegener (4.1), p. 98; Conditional Sum Adder, Thm 1.2, p. 41 | weaker; special case in another setting | sourced (page image p. 98; text layer p. 41); search record for the constants |
-| N48, 2 (DNF terms; $\lceil\log C_1\rceil\ge D-\lceil\log m\rceil$) | Wegener, Thm 4.2, p. 97 (minterm DNF) | special case of the depth count only | search record |
-| N47, 1 (composition = strong composition on the family) | Meir rev. 5, Def. 1.5, p. 5; p. 5 (monotone equivalence); K-03b dR-2; K-02 Lemma 8.1 | restriction of the definitions; the monotone passages differ | sourced (text layer; K-03b read Def. 1.5 on the image); search record for the sentence |
-| N47, 2 (the cut at depth $\tau$) | Mihajlin, Sofronova 2022, Thm 7, p. 13:3 (formulas with an AND on top); Wu 2024 (abstract); Wegener Thm 4.2 for the fact used | none fits | search record; Thm 7 sourced (page image) |
-| N47, 3 (rows carry $L(g)$ leaves) | GMWW rev. 11, Thm 3.10, p. 22 ($\vee_m\diamond f$); Wegener Ch. 10, Thm 2.1, pp. 302 to 303 | special case ($f=\vee$) | sourced (text layer; Wegener proof on page image) |
+| N48, 4 (last step: search by parities) | Chukhin and others, Sect. 1.1, p. 3; GMWW rev. 11, Sect. 3.1.1 and Prop. 3.5 | the step: the same, up to rounding ($CC(KW_{\mathrm{XOR}_m})\le2\log m$ run on one column; run 2, D3); claim 4 as a whole: set beside, relation not determined; Prop. 3.5: set beside (its shape is my reading) | sourced (text layer) |
+| N48, 4 (cost $n+\lceil\log n\rceil+2\lceil\log m\rceil$) | GMWW rev. 11, Thm 1.11, p. 9 and Sect. 4.1, p. 24: $C(R_{\oplus_m\diamond U_n})\ge2\log m+n-O(\log\log m)$ | none fits: a lower bound for another relation | sourced (text layer; rev. 11 only, not in the journal version, D4); search record for the protocol |
+| N48, 1 (guessing $t$ bits) | Wegener (4.1), p. 98; Conditional Sum Adder, Thm 1.2, p. 41 | (4.1): set beside, relation not determined (an identity; claim 1 follows from it by a depth count of mine, Sect. 4a); Thm 1.2: set beside, relation not determined | sourced (page image p. 98; text layer p. 41); search record for the constants |
+| N48, 2 (DNF terms; $\lceil\log C_1\rceil\ge D-\lceil\log m\rceil$) | Wegener, Thm 4.2, p. 97 (minterm DNF) | Thm 4.2 is weaker than the depth half of claim 2: $C_1(f)\le|f^{-1}(1)|$ turns the seed's inequality into $D(f)\le m+\lceil\log m\rceil-1$ (Sect. 4b) | search record |
+| N47, 1 (composition = strong composition on the family) | Meir rev. 5, Def. 1.5, p. 5; p. 5 (monotone equivalence); K-03b dR-2; K-02 Lemma 8.1 | none fits; scout's reading: the seed's sentence restricts Def. 1.5 to a subfamily; the monotone passages differ | sourced (text layer; K-03b read Def. 1.5 on the image); search record for the sentence |
+| N47, 2 (the cut at depth $\tau$) | Mihajlin, Sofronova, ECCC TR22-033 rev. 2 (latest), Thm 1, p. 3 (= CCC 2022 Thm 7, p. 13:3; formulas with an AND or OR on top); Wu 2024 (abstract); Wegener Thm 4.2 for the fact used | none fits; Wegener Thm 4.2 against the fact used: stronger by 1 (Sect. 6b) | search record; rev. 2 Thm 1 sourced (page image p. 3, run 2, D5) |
+| N47, 3 (rows carry $L(g)$ leaves) | GMWW rev. 11, Thm 3.10, p. 22 ($\vee_m\diamond f$; rev. 11 only, not in the journal version, D4); Wegener Ch. 10, Thm 2.1, pp. 302 to 303 | the lower-bound half of Thm 3.10 is a special case (outer $f=\vee_m$); Wegener Thm 2.1 (ii): for equal inner functions the special case $m=2$, otherwise set beside (Sect. 6a) | sourced (text layer; Wegener proof on page image) |
 | N47, 3 (columns carry $L(f)$ leaves) | none | — | search record |
 
 Claims of the seeds that the dispatch did not list, and that this run did not search:
@@ -550,10 +668,13 @@ seeds (N51, N53).
 - Text-layer readings (formulas not checked on a page image): GMWW rev. 11, pp. 9, 20
   to 22, 24; Chukhin and others, p. 3; Meir rev. 5, pp. 4, 5 and Sect. 1 after Lemma
   1.8; Dinur, Meir rev. 2, Sect. 7.1; Ignatiev and others, pp. 3 to 4; Wegener,
-  pp. 40 to 41, 94, 96, 302; Mertz 2022, abstract; Chukhin, Kulikov, Mihajlin, Smal
+  pp. 40 to 41, 302; Mertz 2022, abstract; Chukhin, Kulikov, Mihajlin, Smal
   2026, Sects 1 and 7. Subscripts and exponents there were read from extracted text.
 - Versions: for every held copy I used the version named in the audited sheet that
-  cites it; I did not list versions again. For Wegener and Jukna one edition is known
+  cites it; I did not list versions again. Run 2 added two cautions: GMWW Thm 1.11 and
+  Thm 3.10 are in ECCC rev. 11 and not in the journal version (K-03a, Sect. 0.4; audit
+  D4); Mihajlin, Sofronova is now read in its latest version, ECCC TR22-033 rev. 2
+  (Thm 1, p. 3), the original report and rev. 1 not opened (audit D5). For Wegener and Jukna one edition is known
   to me. Whether later versions of Ignatiev and others (ECCC TR22-016) exist was not
   checked.
 - Sources named by the sources read and not opened: Paterson, Pippenger, Zwick 1992
