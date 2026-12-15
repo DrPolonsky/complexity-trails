@@ -1,0 +1,28 @@
+RES 2 2 1 1 0 2 entries 139 lb 2 ub -1
+RES 2 2 1 1 1 2 entries 107 lb 2 ub -1
+RES 2 2 1 3 0 1 entries 5 lb 1 ub -1
+RES 2 2 1 3 1 1 entries 5 lb 1 ub -1
+RES 2 2 1 6 0 3 entries 256 lb 3 ub -1
+RES 2 2 1 6 1 3 entries 177 lb 3 ub -1
+RES 2 2 1 7 0 2 entries 27 lb 2 ub -1
+RES 2 2 1 7 1 2 entries 27 lb 2 ub -1
+RES 2 2 2 1 0 2 entries 89 lb 2 ub -1
+RES 2 2 2 1 1 2 entries 73 lb 2 ub -1
+RES 2 2 2 3 0 1 entries 6 lb 1 ub -1
+RES 2 2 2 3 1 1 entries 6 lb 1 ub -1
+RES 2 2 2 6 0 3 entries 330 lb 3 ub -1
+RES 2 2 2 6 1 3 entries 232 lb 3 ub -1
+RES 2 2 3 1 0 1 entries 11 lb 1 ub -1
+RES 2 2 3 1 1 1 entries 11 lb 1 ub -1
+RES 2 2 3 3 0 0 entries 1 lb 0 ub -1
+RES 2 2 3 3 1 0 entries 1 lb 0 ub -1
+RES 2 2 3 6 0 2 entries 106 lb 2 ub -1
+RES 2 2 3 6 1 2 entries 98 lb 2 ub -1
+RES 2 2 6 1 0 3 entries 418 lb 3 ub -1
+RES 2 2 6 1 1 3 entries 383 lb 3 ub -1
+RES 2 2 6 3 0 2 entries 35 lb 2 ub -1
+RES 2 2 6 3 1 2 entries 35 lb 2 ub -1
+RES 2 2 6 6 0 4 entries 1274 lb 4 ub -1
+RES 2 2 6 6 1 4 entries 1035 lb 4 ub -1
+26 trees written to checks/K-35b_trees22.txt
+mem_watch: peak 0.01 GB of a cap of 8.0 GB (read about once a second); 1 s; exit 0

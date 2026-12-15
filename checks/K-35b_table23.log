@@ -1,0 +1,63 @@
+| orbit | size | $f$ | $g$ | A | $D(f)$ | $D(g)$ | $L(f)$ | $D(f)+D(g)$ | GA1-A | GA1-B | $c_{\rm all}$ | $c_{\mathcal H}$ | verdict |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 0 | 32 | 1 | 1 | yes | 1 | 2 | 2 | 3 | 3 | 2.415; 3 | 3 | 3 | equal to the rounded GA1-B; gap 0.585 |
+| 1 | 48 | 1 | 3 | yes | 1 | 1 | 2 | 2 | 2 | 1.415; 2 | 2 | 2 | equal to the rounded GA1-B; gap 0.585 |
+| 2 | 48 | 1 | 6 | yes | 1 | 3 | 2 | 4 | 4 | 3.415; 4 | $\ge4$, $\le4$ (derived) | 4 | not decided (bounds); GA1-B holds here; no saving |
+| 3 | 96 | 1 | 7 | yes | 1 | 2 | 2 | 3 | 3 | 2.415; 3 | 3 | 3 | equal to the rounded GA1-B; gap 0.585 |
+| 4 | 24 | 1 | 15 | yes | 1 | 0 | 2 | 1 | 1 | 0.415; 1 | 1 | 1 | equal to the rounded GA1-B; gap 0.585 |
+| 5 | 32 | 1 | 22 | yes | 1 | 4 | 2 | 5 | 5 | 4.415; 5 | $\ge5$, $\le5$ (derived) | $\ge5$, $\le5$ (derived) | not decided (bounds); GA1-B holds here; no saving |
+| 6 | 32 | 1 | 23 | yes | 1 | 3 | 2 | 4 | 4 | 3.415; 4 | 4 | 4 | equal to the rounded GA1-B; gap 0.585 |
+| 7 | 16 | 1 | 24 | yes | 1 | 3 | 2 | 4 | 4 | 3.415; 4 | $\ge4$, $\le4$ (derived) | 4 | not decided (bounds); GA1-B holds here; no saving |
+| 8 | 96 | 1 | 25 | yes | 1 | 3 | 2 | 4 | 4 | 3.415; 4 | $\ge4$, $\le4$ (derived) | 4 | not decided (bounds); GA1-B holds here; no saving |
+| 9 | 96 | 1 | 27 | yes | 1 | 2 | 2 | 3 | 3 | 2.415; 3 | 3 | 3 | equal to the rounded GA1-B; gap 0.585 |
+| 10 | 96 | 1 | 30 | yes | 1 | 3 | 2 | 4 | 4 | 3.415; 4 | 4 | 4 | equal to the rounded GA1-B; gap 0.585 |
+| 11 | 96 | 1 | 31 | yes | 1 | 2 | 2 | 3 | 3 | 2.415; 3 | 3 | 3 | equal to the rounded GA1-B; gap 0.585 |
+| 12 | 24 | 1 | 60 | yes | 1 | 2 | 2 | 3 | 3 | 2.415; 3 | 3 | 3 | equal to the rounded GA1-B; gap 0.585 |
+| 13 | 96 | 1 | 61 | yes | 1 | 3 | 2 | 4 | 4 | 3.415; 4 | 4 | 4 | equal to the rounded GA1-B; gap 0.585 |
+| 14 | 48 | 1 | 63 | yes | 1 | 1 | 2 | 2 | 2 | 1.415; 2 | 2 | 2 | equal to the rounded GA1-B; gap 0.585 |
+| 15 | 8 | 1 | 105 | yes | 1 | 4 | 2 | 5 | 5 | 4.415; 5 | $\ge5$, $\le5$ (derived) | 5 | not decided (bounds); GA1-B holds here; no saving |
+| 16 | 32 | 1 | 107 | yes | 1 | 4 | 2 | 5 | 5 | 4.415; 5 | 5 | 5 | equal to the rounded GA1-B; gap 0.585 |
+| 17 | 48 | 1 | 111 | yes | 1 | 3 | 2 | 4 | 4 | 3.415; 4 | 4 | 4 | equal to the rounded GA1-B; gap 0.585 |
+| 18 | 16 | 1 | 126 | yes | 1 | 3 | 2 | 4 | 4 | 3.415; 4 | 4 | 4 | equal to the rounded GA1-B; gap 0.585 |
+| 19 | 32 | 1 | 127 | yes | 1 | 2 | 2 | 3 | 3 | 2.415; 3 | 3 | 3 | equal to the rounded GA1-B; gap 0.585 |
+| 20 | 64 | 2 | 1 | no | 1 | 2 | 2 | 3 | - | 2.415; 3 | 3 | 3 | equal to the rounded GA1-B; gap 0.585 |
+| 21 | 96 | 2 | 3 | no | 1 | 1 | 2 | 2 | - | 1.415; 2 | 2 | 2 | equal to the rounded GA1-B; gap 0.585 |
+| 22 | 96 | 2 | 6 | no | 1 | 3 | 2 | 4 | - | 3.415; 4 | 4 | 4 | equal to the rounded GA1-B; gap 0.585 |
+| 23 | 192 | 2 | 7 | no | 1 | 2 | 2 | 3 | - | 2.415; 3 | 3 | 3 | equal to the rounded GA1-B; gap 0.585 |
+| 24 | 24 | 2 | 15 | no | 1 | 0 | 2 | 1 | - | 0.415; 1 | 1 | 1 | equal to the rounded GA1-B; gap 0.585 |
+| 25 | 64 | 2 | 22 | no | 1 | 4 | 2 | 5 | - | 4.415; 5 | $\ge5$, $\le5$ (derived) | 5 | not decided (bounds); GA1-B holds here; no saving |
+| 26 | 32 | 2 | 23 | no | 1 | 3 | 2 | 4 | - | 3.415; 4 | 4 | 4 | equal to the rounded GA1-B; gap 0.585 |
+| 27 | 32 | 2 | 24 | no | 1 | 3 | 2 | 4 | - | 3.415; 4 | $\ge4$, $\le4$ (derived) | 4 | not decided (bounds); GA1-B holds here; no saving |
+| 28 | 192 | 2 | 25 | no | 1 | 3 | 2 | 4 | - | 3.415; 4 | 4 | 4 | equal to the rounded GA1-B; gap 0.585 |
+| 29 | 96 | 2 | 27 | no | 1 | 2 | 2 | 3 | - | 2.415; 3 | 3 | 3 | equal to the rounded GA1-B; gap 0.585 |
+| 30 | 96 | 2 | 30 | no | 1 | 3 | 2 | 4 | - | 3.415; 4 | 4 | 4 | equal to the rounded GA1-B; gap 0.585 |
+| 31 | 24 | 2 | 60 | no | 1 | 2 | 2 | 3 | - | 2.415; 3 | 3 | 3 | equal to the rounded GA1-B; gap 0.585 |
+| 32 | 8 | 2 | 105 | no | 1 | 4 | 2 | 5 | - | 4.415; 5 | $\ge5$, $\le5$ (derived) | 5 | not decided (bounds); GA1-B holds here; no saving |
+| 33 | 64 | 3 | 1 | no | 0 | 2 | 1 | 2 | - | 2.000; 2 | 2 | 2 | equal to GA1-B |
+| 34 | 96 | 3 | 3 | no | 0 | 1 | 1 | 1 | - | 1.000; 1 | 1 | 1 | equal to GA1-B |
+| 35 | 96 | 3 | 6 | no | 0 | 3 | 1 | 3 | - | 3.000; 3 | 3 | 3 | equal to GA1-B |
+| 36 | 192 | 3 | 7 | no | 0 | 2 | 1 | 2 | - | 2.000; 2 | 2 | 2 | equal to GA1-B |
+| 37 | 24 | 3 | 15 | no | 0 | 0 | 1 | 0 | - | 0.000; 0 | 0 | 0 | equal to GA1-B |
+| 38 | 64 | 3 | 22 | no | 0 | 4 | 1 | 4 | - | 4.000; 4 | 4 | 4 | equal to GA1-B |
+| 39 | 32 | 3 | 23 | no | 0 | 3 | 1 | 3 | - | 3.000; 3 | 3 | 3 | equal to GA1-B |
+| 40 | 32 | 3 | 24 | no | 0 | 3 | 1 | 3 | - | 3.000; 3 | 3 | 3 | equal to GA1-B |
+| 41 | 192 | 3 | 25 | no | 0 | 3 | 1 | 3 | - | 3.000; 3 | 3 | 3 | equal to GA1-B |
+| 42 | 96 | 3 | 27 | no | 0 | 2 | 1 | 2 | - | 2.000; 2 | 2 | 2 | equal to GA1-B |
+| 43 | 96 | 3 | 30 | no | 0 | 3 | 1 | 3 | - | 3.000; 3 | 3 | 3 | equal to GA1-B |
+| 44 | 24 | 3 | 60 | no | 0 | 2 | 1 | 2 | - | 2.000; 2 | 2 | 2 | equal to GA1-B |
+| 45 | 8 | 3 | 105 | no | 0 | 4 | 1 | 4 | - | 4.000; 4 | 4 | 4 | equal to GA1-B |
+| 46 | 32 | 6 | 1 | no | 2 | 2 | 4 | 4 | - | 3.000; 3 | 4 | 4 | above the rounded GA1-B by 1; gap 1.000 |
+| 47 | 48 | 6 | 3 | no | 2 | 1 | 4 | 3 | - | 2.000; 2 | 3 | 3 | above the rounded GA1-B by 1; gap 1.000 |
+| 48 | 48 | 6 | 6 | no | 2 | 3 | 4 | 5 | - | 4.000; 4 | $\ge4$, $\le5$ (derived) | $\ge4$, $\le5$ | not decided (bounds); GA1-B holds here |
+| 49 | 96 | 6 | 7 | no | 2 | 2 | 4 | 4 | - | 3.000; 3 | 4 | 4 | above the rounded GA1-B by 1; gap 1.000 |
+| 50 | 12 | 6 | 15 | no | 2 | 0 | 4 | 2 | - | 1.000; 1 | 2 | 2 | above the rounded GA1-B by 1; gap 1.000 |
+| 51 | 32 | 6 | 22 | no | 2 | 4 | 4 | 6 | - | 5.000; 5 | $\ge4$, $\le6$ (derived) | $\ge4$, $\le6$ | not decided (bounds) |
+| 52 | 16 | 6 | 23 | no | 2 | 3 | 4 | 5 | - | 4.000; 4 | $\ge4$, $\le5$ (derived) | $\ge4$, $\le5$ | not decided (bounds); GA1-B holds here |
+| 53 | 16 | 6 | 24 | no | 2 | 3 | 4 | 5 | - | 4.000; 4 | $\ge4$, $\le5$ (derived) | $\ge4$, $\le5$ | not decided (bounds); GA1-B holds here |
+| 54 | 96 | 6 | 25 | no | 2 | 3 | 4 | 5 | - | 4.000; 4 | $\ge4$, $\le5$ (derived) | $\ge4$, $\le5$ | not decided (bounds); GA1-B holds here |
+| 55 | 48 | 6 | 27 | no | 2 | 2 | 4 | 4 | - | 3.000; 3 | 4 | 4 | above the rounded GA1-B by 1; gap 1.000 |
+| 56 | 48 | 6 | 30 | no | 2 | 3 | 4 | 5 | - | 4.000; 4 | $\ge4$, $\le5$ (derived) | $\ge4$, $\le5$ | not decided (bounds); GA1-B holds here |
+| 57 | 12 | 6 | 60 | no | 2 | 2 | 4 | 4 | - | 3.000; 3 | 4 | 4 | above the rounded GA1-B by 1; gap 1.000 |
+| 58 | 4 | 6 | 105 | no | 2 | 4 | 4 | 6 | - | 5.000; 5 | $\ge4$, $\le6$ (derived) | $\ge4$, $\le6$ | not decided (bounds) |
+
+orbits in the log: 59 of 59; exact: 44; not decided: 15; below a lemma: 0; with a saving: 0; largest gap: 1.000

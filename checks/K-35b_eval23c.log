@@ -1,0 +1,9 @@
+PAIR m=2 n=3 f=6 g=1 mode=all depth=4: ok (700 pairs checked)
+PAIR m=2 n=3 f=6 g=1 mode=H depth=4: ok (112 pairs checked)
+PAIR m=2 n=3 f=6 g=7 mode=all depth=4: ok (1020 pairs checked)
+PAIR m=2 n=3 f=6 g=7 mode=H depth=4: ok (240 pairs checked)
+PAIR m=2 n=3 f=6 g=27 mode=all depth=4: ok (1024 pairs checked)
+PAIR m=2 n=3 f=6 g=27 mode=H depth=4: ok (256 pairs checked)
+PAIR m=2 n=3 f=6 g=60 mode=all depth=4: ok (1024 pairs checked)
+PAIR m=2 n=3 f=6 g=60 mode=H depth=4: ok (256 pairs checked)
+trees verified: 8, failed: 0
