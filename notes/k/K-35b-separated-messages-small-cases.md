@@ -95,7 +95,12 @@ normalises every state.
   recursion above, with a table that keeps for every state met a lower and an upper
   bound on $c$ (both valid for every $d$, as $c$ depends on the state only). Iterative
   deepening from $d=0$ up to $D(f)+D(g)+1$. Every split is tried once: the part that holds
-  the first value present goes to bit 0.
+  the first value present goes to bit 0. Two stops end a pair as "not decided": the
+  table at 3/4 of its entries, or a budget of calls of `solve` (environment variable
+  `K35B_BUDGET`); the depths excluded before the stop are printed ("lb"). With
+  `K35B_TOPFIRST` the depth $D(f)+D(g)$ is tried first, with its own budget; a tree
+  found there is printed as an upper bound ("ub"). The table keeps only facts about a
+  state that hold for every depth, so it stays valid across these phases.
 - `checks/K-35b_second.py` (method 2). States are the tuples $(S,T_0,\dots,T_{m-1})$
   themselves; a bit of type $V$ splits $S$, of type $R_k$ splits $T_k$; no
   normalisation; the leaf test lists the pairs. A split of $S$ or $T_k$ may separate
@@ -299,16 +304,100 @@ bounds of GA1-A and GA1-B themselves (derived, not audited; not used here).
 
 ## 5. Verdicts
 
-TABLE_VERDICTS
+Only what the table gives.
 
-## 6. Second method
+1. **No pair contradicts GA1-A or GA1-B among the pairs computed.** GA1-B is tested
+   (a computed $c_{\mathcal H}$ or lower bound at least its rounded bound) on all 13
+   orbits of $(2,2)$ (196 pairs), all 89 orbits of $(3,2)$ (3556 pairs), and 52 of the 59
+   orbits of $(2,3)$; it is not yet tested on orbits 48, 51, 52, 53, 54, 56, 58 of
+   $(2,3)$. GA1-A is tested on every orbit of column A: 4 of $(2,2)$, 4 of $(3,2)$, 20 of
+   $(2,3)$ (orbits 0 to 19); in each, $c_{\mathcal H}=\lceil\log m\rceil+D(g)$, by a
+   computed lower bound and (except orbit 5 of $(2,3)$) a found tree. This is not a proof
+   of either lemma; the transfer from a member of an orbit to the pair run rests on the
+   claim of section 3 (derived).
+2. **No saving in the arena among the pairs computed.** In every orbit decided,
+   $c_{\rm all}=c_{\mathcal H}=D(f)+D(g)$. In the 8 orbits 2, 5, 7, 8, 15, 25, 27, 32 of
+   $(2,3)$, $c_{\mathcal H}\ge D(f)+D(g)$ is computed, so there is no saving there either.
+   Not decided: the 11 orbits of $(2,3)$ with $f=\oplus_2$ and $D(g)\ge2$, where the
+   lemmas allow a saving of 1; and all of $(3,3)$. So no protocol tree of a
+   counterexample or of a saving is to be written out.
+3. **Gap.** Among exact values, $c_{\mathcal H}-\big(\log_2\frac{L(f)+2}3+D(g)\big)$
+   is at most 1 on $(2,2)$ and on $(2,3)$, and at most $2.263$ on $(3,2)$ (8 orbits with
+   $D(f)=4$, $L(f)=8$). Above the rounded bound: by 1 for $f=\oplus_2$ on $(2,2)$
+   (orbits 10 to 12) and on $(2,3)$ (orbits 47, 50); on $(3,2)$ by 1 for $L(f)\in\{3,4,5,6\}$
+   and by 2 for $L(f)\in\{8,10\}$ (`checks/K-35b_table32.log`). The gap is exactly the
+   gap between $D(f)$ and $\log_2\frac{L(f)+2}3$, since $c_{\mathcal H}=D(f)+D(g)$ in
+   every decided orbit.
+4. **Against $D(f\diamond g)$.** Where an audited sheet gives it ($\wedge_2\diamond\wedge_2$,
+   $\vee_2\diamond\vee_2$, $\oplus_2\diamond\oplus_2$), the arena costs as much as the
+   unrestricted game: no loss from the restriction there.
 
-TABLE_SECOND
+The trees: for every orbit of $(2,2)$ and both modes one tree of least depth was written
+(`checks/K-35b_trees22.txt`, 26 trees) and run by the evaluator on every pair of its
+domain (`checks/K-35b_eval22.log`: 26 verified, 0 failed). Further trees: section 6.
+
+## 6. Second method, and the trees
+
+**Lower and upper bounds by method 2** (`checks/K-35b_second.py`, other states, no
+normalisation, explicit leaf test; compared by `checks/K-35b_compare.py`):
+
+- $(2,2)$: all 13 orbits, both modes: `checks/K-35b_second22.log`,
+  `checks/K-35b_compare22.log`: 13 of 13 agree with method 1 in both modes.
+- $(3,2)$: the first 40 of the 89 orbits in the order of the driver (orbits 0 to 39),
+  both modes: `checks/K-35b_second32.log`, `checks/K-35b_compare32.log`: 40 of 40 agree.
+  The job was stopped by the watch at its limit of 5 minutes (peak 1.92 GB) during the
+  41st orbit; it was not started again. Orbits 40 to 88 of $(3,2)$ have one method for
+  the lower bound.
+- $(2,3)$: none. Every value of $(2,3)$ has one method for the lower bound.
+
+**Upper bounds by trees.** For every exact value of method 1 a tree of that depth was
+written (`checks/K-35b_dump.py`) and run on every pair of its domain by the evaluator
+(`checks/K-35b_eval.py`, no code shared with either search):
+
+| $(m,n)$ | trees | evaluator | depth equal to the table |
+| --- | --- | --- | --- |
+| $(2,2)$ | 26 (13 orbits, 2 modes) | `K-35b_eval22.log`: 26 verified, 0 failed | `K-35b_dumpcheck22.log`: 26 |
+| $(3,2)$ | 178 (89 orbits, 2 modes) | `K-35b_eval32.log`: 178 verified, 0 failed | `K-35b_dumpcheck32.log`: 178 |
+| $(2,3)$ | 80 (40 exact orbits, 2 modes) | `K-35b_eval23.log`: 80 verified, 0 failed | `K-35b_dumpcheck23.log`: 80 |
+
+So every exact value has its upper bound checked by an independent evaluator; its lower
+bound has two methods on $(2,2)$ and on orbits 0 to 39 of $(3,2)$, one method elsewhere.
+There is no counterexample and no saving to put through both methods.
 
 ## 7. Memory and time
 
-TABLE_MEM
+| job | peak | time |
+| --- | --- | --- |
+| method 1, $(2,2)$, 196 pairs (`run22`) | 0.01 GB | 1 s |
+| method 1, $(3,2)$, 89 orbits (`run32`) | 0.39 GB | 6 s |
+| method 1, $(2,3)$, 59 orbits (`run23`) | 0.39 GB | 52 s |
+| method 1, $(2,3)$, 28 orbits again (`run23b`) | 0.76 GB | 91 s |
+| method 2, $(2,2)$ | 0.01 GB | 1 s |
+| method 2, $(3,2)$, stopped by the watch at 5 min | 1.92 GB | 5.1 min |
+| trees and evaluator, all | at most 0.38 GB | at most 17 s each |
+| first attempt at $(2,3)$ without a budget per pair, stopped by me after about 6 min of processor time; its output was lost and is not used | 0.39 GB | about 6 min |
+
+The largest peak: 1.92 GB (method 2 on $(3,2)$). No job is left running.
+
+The logs `run22` and `run23` were first made by the program before the fields "ub" and
+the option `K35B_TOPFIRST` were added (the search itself was not changed). Both were made
+again with the final program; for `run23` the costs and bounds of every orbit equal those
+of the first log (compared by `diff`, by hand), and the table built from it is the same.
+`checks/K-35b_rerun.sh` lists every command; it was not run as a whole.
 
 ## 8. Not verified
 
-TABLE_NOTVER
+- Section 1 (the comparison of the two texts), section 2 (the state space, the
+  recursion, the normalisation, the equivalence of method 2) and section 3 (the
+  symmetries) are derived, not audited. The search is correct only if they are.
+- The values for one pair per orbit stand for the whole orbit through the claim of
+  section 3. It is checked by computation on $(2,2)$ only (all 196 pairs).
+- The upper bound $D(f)+D(g)$ marked "(derived)" in 4.3 is the composed protocol of
+  `G2-excluder.md`, part 0: not computed here, not audited.
+- $L(f)$ is from my own search only; no audited sheet with $L$ of all functions on 3
+  bits was read. $D$ agrees with `K-15b`, section 3, on the six functions listed there.
+- The grouping table of 4.2 was read off the full table by a short script typed by hand
+  and not filed; the full table is filed.
+- Lower bounds on $(2,3)$ and on orbits 40 to 88 of $(3,2)$ rest on one program.
+- The lemmas GA1-A and GA1-B were not read in their proofs; only their statements
+  (`G2-excluder.md`, part 3, read in full) are tested.
