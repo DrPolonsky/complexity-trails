@@ -146,3 +146,13 @@ Corollary M' (a) gives $t(m)\le c(1+\log m)$ for every $m\ge\max(m_0,4,\log n_1)
 the bound that K-05 states for $H$. If the revision and its diff read confirm this, the
 limit for $H'$ is the limit for $H$, with no excess. The revision, the diff read and a
 ruling are owed first after the weekly reset.
+
+**Confirmed and ruled** (14 Dec, runs 393 and 394; `ledger/2026-12-14-K-37-chair-1.md`):
+the referee's reading holds. The builder added part (d) to Corollary M', and the
+auditor read it as new text. The numbered statements of the note K-37 are **proved**.
+For $H'$ the limit is the one that K-05 proves for $H$: $t(m)\le c(1+\log m)$ for every
+$m\ge\max(m_0,\log n_1)$ with $m=2$ or $m\ge4$. The one value $m=3$ is a true
+exception of this proof: there its bound is higher by less than $0.34c$. The earlier
+bound, $t(m)<c\log(2m+\log m)$, holds from $\frac12\log n_1$ on and is the weaker
+where both hold. So the paragraph "Done since, on item 1" above gives the weaker of the
+two bounds; this paragraph supersedes it.
