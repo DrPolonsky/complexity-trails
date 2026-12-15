@@ -19,9 +19,10 @@ auditor reruns it. Logarithms are base 2.
   $D_{h,w}$, $D_{\{h_i\},w}$; definitions), Section 4.1 (depth bound, $D^{q,a}_{h,w}$,
   Definition R, N8's case, Remarks 1 and 2 after it, Lemma M, Corollary M and the
   paragraph "What Corollary M does not say"). Remarks 1 and 2 after Definition R are
-  not in the table of the ruling; neither is a premise of a proof here: Remark 2 is
-  cited only as the origin of Definition R$^\sharp$, a definition of this note (1.5), and
-  Remark 1 is not cited again. The withdrawn statements of run 1 are not
+  not in the table of the ruling; neither is a premise of a proof here. Remark 2 is
+  cited in 1.5, beside Definition R$^\sharp$ (a definition of this note), and in
+  Section 7, for its reading of Definition 11 of Chen and others. Remark 1 is not cited
+  again. The withdrawn statements of run 1 are not
   used. **Remark 1 of K-05, Section 3** (the oracle form $O'(\rho)$ for $H'$) is not in
   the table of the ruling; K-06 calls it derived, audited. It is **not used** here.
 - `notes/k/K-06-bridge-needed.md` (K-06), parts 3, 4 and 6: derived, audited. Used only
@@ -164,9 +165,13 @@ $n\ge4$, with a constant $c>0$.
 $n_1$** if for every $n\ge n_1$, every $f$ on $n$ bits, every $m$ with $1\le m\le\ell(n)$,
 every $r\ge1$ and all $h_1,\dots,h_r$ on $m$ bits:
 $\mu(f)\le D^{q(n),a(n)}_{\{h_j\},w(n)}(f)$. With $r=1$ it is Definition R, so
-robust$^\sharp$ implies robust. This is K-05's Remark 2 after Definition R ("Validity
-against gates for several functions in one circuit ... is a stronger requirement"),
-written out, with one fan-in per circuit. In the grades of the owner's word of 14 Dec,
+robust$^\sharp$ implies robust. K-05's Remark 2 after Definition R says: "Validity
+against gates for several functions in one circuit (N8's "arbitrary gates"; Def. 11 with
+one language $\mathcal O$, so one function per fan-in) is a stronger requirement."
+Definition R$^\sharp$ is one form of that requirement, fixed here: several functions,
+all of one fan-in, in one circuit. It is neither of the two examples that the remark
+names in parentheses; it lies between Definition R and validity against N8's
+"arbitrary gates". (Changed in run 3: run 2 called it "Remark 2 ... written out".) In the grades of the owner's word of 14 Dec,
 question 2, robust$^\sharp$ is the grade "a function per gate" restricted to one fan-in,
 and Definition R is close to the grade "one oracle language, for every language", with
 one fan-in per circuit (my reading of the grades).
@@ -562,9 +567,18 @@ the memory watch. Parts:
   $21\le j\le400$ (the set of K-05, 1049590 values): the number of $N$ with $2^m\le m^k$
   (the condition of K-05; K-05's log gives 1033146) and with
   $2^{m+\lceil\log k\rceil}\le m^k$ (the condition here).
+- **D2** (added in run 3). The same two conditions by $L=\lfloor\log N\rfloor$: the
+  weight of each $L$ in the set; the $L$ in $[7,20]$ where each holds; how much of the
+  count of D comes from which $L$; the number of $L$ in $[21,400]$ and in $[1000,3000)$
+  where each holds.
+- **E** (added in run 3). Corollary M$'$ (d) in exact integers: for $4\le m\le3000$,
+  $k_m\le m\le2^{\lceil\log m\rceil}$, the fan-in condition, $m^{k_m}\ge2^m$,
+  $m^{k_m}\le4^m$, and $2m^2\le2^m$ from $m=7$; the cases $m=2$ and $m=3$; and the
+  number of $m\in[2,3000]$ where the least elements of $K'(m)$ and $K(m)$ agree.
 
-**Results** (log `checks/K-37_selector_tree.log`; 10.3 s; peak 0.01 GB under the
-memory watch):
+**Results** (log `checks/K-37_selector_tree.log`; rerun in run 3: 11.9 s; peak
+0.11 GB under the memory watch; every line of the log of run 1 is reproduced, except
+the time and the peak):
 - A: all assertions hold. $k=1$ is the degenerate case: $b=0$, $\sigma=h_1$, one gate.
   $k=2$, $m=2$, all 256 pairs: $\sigma$ on 3 bits, 3 gates, 2 on every path from a
   variable. $k=3$, $m=2$, all 4096 triples: $\sigma$ on 4 bits, 7 gates. Also $k=5$
@@ -580,6 +594,15 @@ memory watch):
   reproduced by an independent implementation of P2); the condition for $\sigma$ holds
   for 229813. It fails for $L=\lfloor\log N\rfloor\in\{8,\dots,14,18,19,20\}$ and for
   most $L\le400$ above (the list is in the log).
+- D2: weights $2^L$ for $7\le L\le19$, 3 for $20\le L\le399$, 2 for $L=400$. For
+  $7\le L\le20$ the condition for $\sigma$ holds at $L\in\{7,15,16,17\}$, K-05's at
+  every $L$ but 14. Of the 229813, 229504 come from $L\in\{7,15,16,17\}$, 309 from
+  $L\ge21$. For $21\le L\le400$: 103 and 360 of 380 values of $L$; for
+  $1000\le L<3000$: 477 and 1919 of 2000.
+- E: all assertions hold. $k_m=3,4,4$ at $m=4,5,6$, with $m^{k_m}=64,625,1296$ and
+  fan-in $6\le6$, $7\le9$, $8\le10$. At $m=2$, $k=4$ fits ($4\le4$). At $m=3$, $k=1,2,3$
+  do not fit and $3^4=81>64$. The least elements of $K'(m)$ and $K(m)$ agree for 860 of
+  the values $2\le m\le3000$.
 
 ## 7. What is in print
 
@@ -617,17 +640,22 @@ searched in this run.
 | Lemma U | 3.2 | derived; computed on small cases once rerun (part A) |
 | Lemma M$'$ | 3.3 | derived (from Lemma U and K-05's Definition R) |
 | Lemma M$^\sharp$ | 3.3 | derived |
-| Corollary M$'$ (a), (b), (c) | 3.4 | derived; (b) arithmetic computed once rerun (part C); (c) uses K-04 Lemma 2 and Lemma P2 item 2, proved (`ledger/2026-12-09-K-04-chair-2.md`) |
+| Corollary M$'$ (a), (b), (c) | 3.4 | derived; (b) arithmetic computed once rerun (part C); (c) uses K-04 Lemma 2 and Lemma P2 items 1 and 2, proved (`ledger/2026-12-09-K-04-chair-2.md`) |
+| Corollary M$'$ (d), added in run 3: $t(m)\le c(1+\log m)$ for $m\ge\max(m_0,\log n_1)$, $m=2$ or $m\ge4$; $t(m)<c\log(m+2\log m+1)$ for $m\ge\max(m_0,4,\log n_1)$ | 3.4 | derived; $m=4,5,6$ and the arithmetic for $4\le m\le3000$ computed once rerun (part E) |
+| Remark on $m=3$, added in run 3: $W'(3)>c(1+\log3)$ in N8's case | 3.4 | derived; computed once rerun (part E) |
+| How (b) and (d) stand to each other, and against K-05's bound for $H$, added in run 3 | 3.4 | derived; the count 860 computed once rerun (part E) |
 | Corollary M$^\sharp$ | 3.4 | derived; (b) rests on the arithmetic of K-05's Corollary M (b), proved (`ledger/2026-12-09-K-05-chair-2.md`) |
-| No step fails; the cost of the extension | 4 | derived; the counts under P2 computed once rerun (part D) |
+| One step fails as written and is replaced by Lemma U; what this proof needs beyond the proof for $H$; what the count of part D measures | 4 | derived; the counts under P2 computed once rerun (parts D, D2) |
 | Part B: the one-function tree of K-05's shape misses $\mathrm{AND}\diamond\mathrm{XOR}$; 136 of 256 pairs | 6 | computed once rerun |
 | Whether Lemma M$'$ holds with fan-in $m$ for one gate function | 4 | not argued |
 | What the limit says and does not say | 5 | derived; the sentences marked (reading) are readings |
 | What is in print | 7 | quoted from an audited sheet; nothing searched |
 
 **Not verified.** (1) My reading of "the same definition" for $D_{\{h_i\},w}$ in K-05,
-1.1 (gates for $\bar h_j$ included); Corollary M$^\sharp$ uses it, Corollary M$'$ does
-not. (2) My reading of the owner's grades in 1.5. (3) The unfolding of K-04, 1.2 is a
+1.1 (gates for $\bar h_j$ included). It matters only for the sentence "robust$^\sharp$
+implies robust" in 1.5, which no proof uses. Lemma M$^\sharp$ and Corollary M$^\sharp$
+use $h_j$-gates only and the definitions of this note. (Changed in run 3: run 2 said
+that Corollary M$^\sharp$ uses the reading.) (2) My reading of the owner's grades in 1.5. (3) The unfolding of K-04, 1.2 is a
 description in a definitions section; I proved it as Lemma T0 rather than cite it.
 (4) Part D of the script reimplements P2; its first count is checked against K-05's
 log, not against K-04's script.
