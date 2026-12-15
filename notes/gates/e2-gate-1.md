@@ -136,3 +136,13 @@ $t(m)\le c(1+\log m)$): the same leading constant, and an added term of at most 
 $0.338c$ that tends to 0. It says nothing about methods that fail with such gates. So
 the sentence of section 1 above, "For $H'$ that limit is not recorded", is superseded:
 it is recorded, with the status derived.
+
+**A referee's reading, not yet confirmed** (14 Dec, run 389;
+`ledger/2026-12-14-K-37-referee-1.md`): a referee who knew nothing of the history holds
+every numbered statement of the note K-37 true and proved, and reports that the note
+states its own result too weakly. The added term above, $c\log(1+\frac{\log m}{2m})$,
+comes from one choice of the number of levels. With a smaller choice the note's own
+Corollary M' (a) gives $t(m)\le c(1+\log m)$ for every $m\ge\max(m_0,4,\log n_1)$:
+the bound that K-05 states for $H$. If the revision and its diff read confirm this, the
+limit for $H'$ is the limit for $H$, with no excess. The revision, the diff read and a
+ruling are owed first after the weekly reset.
