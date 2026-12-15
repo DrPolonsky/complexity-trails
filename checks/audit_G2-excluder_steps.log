@@ -1,0 +1,116 @@
+Part A: (R1), (R2), Lemma B.1 on all partial functions
+ m=2: 16 functions, max L 4, max D 2; 50 pairs (S,T); (R2) failures 0; (R1) splits checked 60, failures 0; Lemma B.1 cases (S,T,k) with L>=2: 36, failures 0
+   tightest B.1 ratio (L'+2)/(L+2) = 0.5000 at S=0x6, T=0x9, k=0, L=4, L'=1
+ m=3: 256 functions, max L 10, max D 4; 6050 pairs (S,T); (R2) failures 0; (R1) splits checked 46620, failures 0; Lemma B.1 cases (S,T,k) with L>=2: 14400, failures 0
+   tightest B.1 ratio (L'+2)/(L+2) = 0.5000 at S=0x6, T=0x99, k=0, L=4, L'=1
+   AND3: L=3, D=2
+   OR3: L=3, D=2
+   XOR3: L=10, D=4
+   MAJ3: L=5, D=3
+   AND2: L=2, D=1; XOR2: L=4, D=2
+Part B: one-zero family of AND_m <> AND_n (row-count states)
+   (m,n) in [1..8]^2: least depth == ceil(log m)+ceil(log n) except at 0 sizes
+   (2,2): 2
+   (2,3): 3
+   (3,3): 4
+   (3,5): 5
+   (5,3): 5
+   (3,6): 5
+   (4,4): 4
+Part C: the family of the proof of Proposition A, f = AND_m
+   m=2 n=2 g= 1 w1=0 D(g)=1: least depth 2, ceil(log m)+D(g)=2, states 35
+   m=2 n=2 g= 1 w1=0 D(g)=1: least depth 2, ceil(log m)+D(g)=2, states 35
+   m=2 n=2 g= 2 w1=1 D(g)=1: least depth 2, ceil(log m)+D(g)=2, states 35
+   m=2 n=2 g= 2 w1=1 D(g)=1: least depth 2, ceil(log m)+D(g)=2, states 35
+   m=2 n=2 g= 3 w1=0 D(g)=0: least depth 1, ceil(log m)+D(g)=1, states 30
+   m=2 n=2 g= 3 w1=1 D(g)=0: least depth 1, ceil(log m)+D(g)=1, states 30
+   m=2 n=2 g= 4 w1=2 D(g)=1: least depth 2, ceil(log m)+D(g)=2, states 35
+   m=2 n=2 g= 4 w1=2 D(g)=1: least depth 2, ceil(log m)+D(g)=2, states 35
+   m=2 n=2 g= 5 w1=0 D(g)=0: least depth 1, ceil(log m)+D(g)=1, states 30
+   m=2 n=2 g= 5 w1=2 D(g)=0: least depth 1, ceil(log m)+D(g)=1, states 30
+   m=2 n=2 g= 6 w1=1 D(g)=2: least depth 3, ceil(log m)+D(g)=3, states 30
+   m=2 n=2 g= 6 w1=2 D(g)=2: least depth 3, ceil(log m)+D(g)=3, states 30
+   m=2 n=2 g= 7 w1=0 D(g)=1: least depth 2, ceil(log m)+D(g)=2, states 17
+   m=2 n=2 g= 7 w1=2 D(g)=1: least depth 2, ceil(log m)+D(g)=2, states 17
+   m=2 n=2 g= 8 w1=3 D(g)=1: least depth 2, ceil(log m)+D(g)=2, states 35
+   m=2 n=2 g= 8 w1=3 D(g)=1: least depth 2, ceil(log m)+D(g)=2, states 35
+   m=2 n=2 g= 9 w1=0 D(g)=2: least depth 3, ceil(log m)+D(g)=3, states 30
+   m=2 n=2 g= 9 w1=3 D(g)=2: least depth 3, ceil(log m)+D(g)=3, states 30
+   m=2 n=2 g=10 w1=1 D(g)=0: least depth 1, ceil(log m)+D(g)=1, states 30
+   m=2 n=2 g=10 w1=3 D(g)=0: least depth 1, ceil(log m)+D(g)=1, states 30
+   m=2 n=2 g=11 w1=0 D(g)=1: least depth 2, ceil(log m)+D(g)=2, states 17
+   m=2 n=2 g=11 w1=3 D(g)=1: least depth 2, ceil(log m)+D(g)=2, states 17
+   m=2 n=2 g=12 w1=2 D(g)=0: least depth 1, ceil(log m)+D(g)=1, states 30
+   m=2 n=2 g=12 w1=3 D(g)=0: least depth 1, ceil(log m)+D(g)=1, states 30
+   m=2 n=2 g=13 w1=0 D(g)=1: least depth 2, ceil(log m)+D(g)=2, states 17
+   m=2 n=2 g=13 w1=3 D(g)=1: least depth 2, ceil(log m)+D(g)=2, states 17
+   m=2 n=2 g=14 w1=1 D(g)=1: least depth 2, ceil(log m)+D(g)=2, states 17
+   m=2 n=2 g=14 w1=3 D(g)=1: least depth 2, ceil(log m)+D(g)=2, states 17
+   m=3 n=2 g= 1 w1=0 D(g)=1: least depth 3, ceil(log m)+D(g)=3, states 119
+   m=3 n=2 g= 1 w1=0 D(g)=1: least depth 3, ceil(log m)+D(g)=3, states 119
+   m=3 n=2 g= 2 w1=1 D(g)=1: least depth 3, ceil(log m)+D(g)=3, states 119
+   m=3 n=2 g= 2 w1=1 D(g)=1: least depth 3, ceil(log m)+D(g)=3, states 119
+   m=3 n=2 g= 3 w1=0 D(g)=0: least depth 2, ceil(log m)+D(g)=2, states 86
+   m=3 n=2 g= 3 w1=1 D(g)=0: least depth 2, ceil(log m)+D(g)=2, states 86
+   m=3 n=2 g= 4 w1=2 D(g)=1: least depth 3, ceil(log m)+D(g)=3, states 119
+   m=3 n=2 g= 4 w1=2 D(g)=1: least depth 3, ceil(log m)+D(g)=3, states 119
+   m=3 n=2 g= 5 w1=0 D(g)=0: least depth 2, ceil(log m)+D(g)=2, states 86
+   m=3 n=2 g= 5 w1=2 D(g)=0: least depth 2, ceil(log m)+D(g)=2, states 86
+   m=3 n=2 g= 6 w1=1 D(g)=2: least depth 4, ceil(log m)+D(g)=4, states 86
+   m=3 n=2 g= 6 w1=2 D(g)=2: least depth 4, ceil(log m)+D(g)=4, states 86
+   m=3 n=2 g= 7 w1=0 D(g)=1: least depth 3, ceil(log m)+D(g)=3, states 37
+   m=3 n=2 g= 7 w1=2 D(g)=1: least depth 3, ceil(log m)+D(g)=3, states 37
+   m=3 n=2 g= 8 w1=3 D(g)=1: least depth 3, ceil(log m)+D(g)=3, states 119
+   m=3 n=2 g= 8 w1=3 D(g)=1: least depth 3, ceil(log m)+D(g)=3, states 119
+   m=3 n=2 g= 9 w1=0 D(g)=2: least depth 4, ceil(log m)+D(g)=4, states 86
+   m=3 n=2 g= 9 w1=3 D(g)=2: least depth 4, ceil(log m)+D(g)=4, states 86
+   m=3 n=2 g=10 w1=1 D(g)=0: least depth 2, ceil(log m)+D(g)=2, states 86
+   m=3 n=2 g=10 w1=3 D(g)=0: least depth 2, ceil(log m)+D(g)=2, states 86
+   m=3 n=2 g=11 w1=0 D(g)=1: least depth 3, ceil(log m)+D(g)=3, states 37
+   m=3 n=2 g=11 w1=3 D(g)=1: least depth 3, ceil(log m)+D(g)=3, states 37
+   m=3 n=2 g=12 w1=2 D(g)=0: least depth 2, ceil(log m)+D(g)=2, states 86
+   m=3 n=2 g=12 w1=3 D(g)=0: least depth 2, ceil(log m)+D(g)=2, states 86
+   m=3 n=2 g=13 w1=0 D(g)=1: least depth 3, ceil(log m)+D(g)=3, states 37
+   m=3 n=2 g=13 w1=3 D(g)=1: least depth 3, ceil(log m)+D(g)=3, states 37
+   m=3 n=2 g=14 w1=1 D(g)=1: least depth 3, ceil(log m)+D(g)=3, states 37
+   m=3 n=2 g=14 w1=3 D(g)=1: least depth 3, ceil(log m)+D(g)=3, states 37
+   m=4 n=2 g= 1 w1=0 D(g)=1: least depth 3, ceil(log m)+D(g)=3, states 329
+   m=4 n=2 g= 1 w1=0 D(g)=1: least depth 3, ceil(log m)+D(g)=3, states 329
+   m=4 n=2 g= 2 w1=1 D(g)=1: least depth 3, ceil(log m)+D(g)=3, states 329
+   m=4 n=2 g= 2 w1=1 D(g)=1: least depth 3, ceil(log m)+D(g)=3, states 329
+   m=4 n=2 g= 3 w1=0 D(g)=0: least depth 2, ceil(log m)+D(g)=2, states 212
+   m=4 n=2 g= 3 w1=1 D(g)=0: least depth 2, ceil(log m)+D(g)=2, states 212
+   m=4 n=2 g= 4 w1=2 D(g)=1: least depth 3, ceil(log m)+D(g)=3, states 329
+   m=4 n=2 g= 4 w1=2 D(g)=1: least depth 3, ceil(log m)+D(g)=3, states 329
+   m=4 n=2 g= 5 w1=0 D(g)=0: least depth 2, ceil(log m)+D(g)=2, states 212
+   m=4 n=2 g= 5 w1=2 D(g)=0: least depth 2, ceil(log m)+D(g)=2, states 212
+   m=4 n=2 g= 6 w1=1 D(g)=2: least depth 4, ceil(log m)+D(g)=4, states 212
+   m=4 n=2 g= 6 w1=2 D(g)=2: least depth 4, ceil(log m)+D(g)=4, states 212
+   m=4 n=2 g= 7 w1=0 D(g)=1: least depth 3, ceil(log m)+D(g)=3, states 72
+   m=4 n=2 g= 7 w1=2 D(g)=1: least depth 3, ceil(log m)+D(g)=3, states 72
+   m=4 n=2 g= 8 w1=3 D(g)=1: least depth 3, ceil(log m)+D(g)=3, states 329
+   m=4 n=2 g= 8 w1=3 D(g)=1: least depth 3, ceil(log m)+D(g)=3, states 329
+   m=4 n=2 g= 9 w1=0 D(g)=2: least depth 4, ceil(log m)+D(g)=4, states 212
+   m=4 n=2 g= 9 w1=3 D(g)=2: least depth 4, ceil(log m)+D(g)=4, states 212
+   m=4 n=2 g=10 w1=1 D(g)=0: least depth 2, ceil(log m)+D(g)=2, states 212
+   m=4 n=2 g=10 w1=3 D(g)=0: least depth 2, ceil(log m)+D(g)=2, states 212
+   m=4 n=2 g=11 w1=0 D(g)=1: least depth 3, ceil(log m)+D(g)=3, states 72
+   m=4 n=2 g=11 w1=3 D(g)=1: least depth 3, ceil(log m)+D(g)=3, states 72
+   m=4 n=2 g=12 w1=2 D(g)=0: least depth 2, ceil(log m)+D(g)=2, states 212
+   m=4 n=2 g=12 w1=3 D(g)=0: least depth 2, ceil(log m)+D(g)=2, states 212
+   m=4 n=2 g=13 w1=0 D(g)=1: least depth 3, ceil(log m)+D(g)=3, states 72
+   m=4 n=2 g=13 w1=3 D(g)=1: least depth 3, ceil(log m)+D(g)=3, states 72
+   m=4 n=2 g=14 w1=1 D(g)=1: least depth 3, ceil(log m)+D(g)=3, states 72
+   m=4 n=2 g=14 w1=3 D(g)=1: least depth 3, ceil(log m)+D(g)=3, states 72
+   m=2 n=3 g=128 w1=7 D(g)=2: least depth 3, bound 3, states 8255
+   m=2 n=3 g=232 w1=3 D(g)=3: least depth 4, bound 4, states 7485
+   m=2 n=3 g=150 w1=1 D(g)=4: least depth 5, bound 5, states 7485
+   m=2 n=3 g=105 w1=0 D(g)=4: least depth 5, bound 5, states 7485
+   m=2 n=3 g= 22 w1=1 D(g)=4: least depth 5, bound 5, states 7967
+   m=2 n=3 g=  6 w1=1 D(g)=3: least depth 4, bound 4, states 8190
+   m=2 n=3 g= 23 w1=0 D(g)=3: least depth 4, bound 4, states 7485
+   m=2 n=3 g= 24 w1=3 D(g)=3: least depth 4, bound 4, states 8190
+   m=2 n=3 g= 25 w1=0 D(g)=3: least depth 4, bound 4, states 7967
+   m=2 n=3 g= 30 w1=1 D(g)=3: least depth 4, bound 4, states 7485
+Part C: cases below the bound of GA1-A: 0
+mem_watch: peak 0.01 GB of a cap of 4.0 GB (read about once a second); 4 s; exit 0
