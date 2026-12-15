@@ -11,7 +11,8 @@ auditor reruns it. Logarithms are base 2.
   **proved** for Lemma 0, Lemma R, Lemma 2, Lemma P2, among others. Used here: Section
   1.1 (circuits, $D$), Section 1.2 (composition; definitions), Section 1.3 ($T_{m,k}$,
   $n(m,k)$), Section 1.4 (P2), Section 1.5 ($H(t)$, $H'(t)$; definitions), Lemma 2,
-  Lemma P2 items 2 and 4 (item 4 only in a remark of Section 4).
+  Lemma P2 items 1, 2 and 4 (item 1 in Corollary M$'$ (c); item 4 only in a remark of
+  Section 4).
 - `notes/k/K-05-oracle-gates-and-the-atom.md` (K-05), ruling
   `ledger/2026-12-09-K-05-chair-2.md`: **proved** for Definition R with Lemma R0
   (l. 330, l. 377), Lemma M (l. 416), Corollary M (l. 427), Lemma O1 (l. 139), and the
@@ -171,8 +172,8 @@ one language $\mathcal O$, so one function per fan-in) is a stronger requirement
 Definition R$^\sharp$ is one form of that requirement, fixed here: several functions,
 all of one fan-in, in one circuit. It is neither of the two examples that the remark
 names in parentheses; it lies between Definition R and validity against N8's
-"arbitrary gates". (Changed in run 3: run 2 called it "Remark 2 ... written out".) In the grades of the owner's word of 14 Dec,
-question 2, robust$^\sharp$ is the grade "a function per gate" restricted to one fan-in,
+"arbitrary gates". (Changed in run 3: run 2 called it "Remark 2 ... written out".)
+In the grades of the owner's word of 14 Dec, question 2, robust$^\sharp$ is the grade "a function per gate" restricted to one fan-in,
 and Definition R is close to the grade "one oracle language, for every language", with
 one fan-in per circuit (my reading of the grades).
 
@@ -208,7 +209,7 @@ at every level:
 | --- | --- | --- | --- |
 | Lemma M, hypotheses | $n=m^k\ge n_1$, $m\le\ell(n)$, $q(n)\ge\frac{m^k-1}{m-1}$, $a(n)\ge k$ | no | the same, except that the fan-in condition becomes $m+\lceil\log k\rceil\le\ell(n)$ (Lemma M$'$); unchanged for robust$^\sharp$ (Lemma M$^\sharp$) |
 | Lemma M, proof, l. 421 | "$h^{\diamond k}$ is a function on $n=m^k$ bits" | no | $h_1\diamond\dots\diamond h_k$ is on $m^k$ bits (K-04, 1.2) |
-| l. 421 to 422 | "The tree of Lemma O1a is an $h$-circuit for it with one $h$-gate at each inner node" | **yes** | the tree has an $h_{|v|+1}$-gate at node $v$ (Lemma T0); it is an $\{h_1,\dots,h_k\}$-circuit, and an $h$-circuit for a single $h$ only when the levels agree. **Fails as written.** Repaired by Lemma U: a $\sigma$-circuit of the same shape, $\sigma$ one function on $m+\lceil\log k\rceil$ bits |
+| l. 421 to 422 | "The tree of Lemma O1a is an $h$-circuit for it with one $h$-gate at each inner node" | **yes** | the tree has an $h_{|v|+1}$-gate at node $v$ (Lemma T0); it is an $\{h_1,\dots,h_k\}$-circuit, and an $h$-circuit for a single $h$ only when the levels agree. **Fails as written.** Replaced by Lemma U: a $\sigma$-circuit of the same shape, $\sigma$ one function on $m+\lceil\log k\rceil$ bits |
 | l. 422 to 424 | $\frac{m^k-1}{m-1}$ oracle gates, $k$ on every path, weighted depth $k\,w(n)$ | no (shape of the tree only) | the same (Lemma U) |
 | l. 424 to 425 | "Definition R with $f=h^{\diamond k}$ and the gate $h$, allowed since $m\le\ell(n)$" | **yes**: one gate function | Definition R with the gate $\sigma$, allowed iff $m+\lceil\log k\rceil\le\ell(n)$; for robust$^\sharp$, Definition R$^\sharp$ with $r=k$ and the gates $h_1,\dots,h_k$, allowed iff $m\le\ell(n)$ |
 | Cor. M, the definition of "certifies" | one $h$ for all $k$ | **yes**, by definition | replaced by the certificate of $H'(t)$ (1.5) |
