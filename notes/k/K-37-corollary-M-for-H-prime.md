@@ -308,8 +308,12 @@ $t(m)\ge c\log(3m)$ for infinitely many $m$.
 (c) In N8's case, if $\mu$ certifies $H'(t)$ with threshold $m_0$, then for every
 $m\ge\max(m_0,3,\frac12\log n_1)$ and every $k\ge1$, the bound
 $D(T_{m,k})\ge k\,t(m)$ that K-04 Lemma 2 gives from the certified tuple
-$h_1,\dots,h_k$ is at most $2c\log n(m,k)$. For $T_N$ under P2, with
-$m_2(N)\ge\max(m_0,3,\frac12\log n_1)$, it is at most $2c\log N$.
+$h_1,\dots,h_k$ is at most $2c\log n(m,k)$. For $T_N$ under P2, that is for $N\ge128$
+(K-04, 1.4), with $m_2(N)\ge\max(m_0,3,\frac12\log n_1)$, it is at most $2c\log N$.
+(There $m_2(N)\ge4$ by K-04 Lemma P2, item 1, so the 3 in the maximum is met.)
+(d) (Added in run 3.) In N8's case, if $\mu$ certifies $H'(t)$ with threshold $m_0$,
+then $t(m)\le c(1+\log m)$ for every $m\ge\max(m_0,\log n_1)$ with $m=2$ or $m\ge4$.
+Moreover $t(m)<c\log(m+2\log m+1)$ for every $m\ge\max(m_0,4,\log n_1)$.
 
 *Proof.* (a) Let $m\ge\max(m_0,2)$. If $K'(m)$ is empty there is nothing to prove. For
 $k\in K'(m)$ the certificate gives $h_1,\dots,h_k$ on $m$ bits with
@@ -329,10 +333,63 @@ $m\ge3$: $3m\le m^2$, so $c\log(3m)\le2c\log m$. If $t(m)/\log m\to\infty$ then
 $t(m)>2c\log m$ for all large $m$, against the bound.
 (c) $k\,t(m)\le2c\,k\log m=2c\log m^k\le2c\log n(m,k)$, by (b) and
 $m^k\le n(m,k)=k2^m+m^k$ (K-04, 1.3). Under P2, $n(m_2(N),k_2(N))\le N$ (K-04 Lemma P2,
-item 2; proved). $\square$
+item 2; proved).
+(d) (Added in run 3.) All in N8's case: $\ell(n)=\lfloor\log n\rfloor$,
+$w(n)=c\log\log n$ for $n\ge4$, $q=a=\infty$. Let $m\ge\max(m_0,\log n_1)$.
+*The case $m\ge4$.* Let $\lambda=\lceil\log m\rceil$ and let $k_m$ be the least integer
+with $k_m\log m\ge m+\lambda$, that is, the least $k$ with $m^k\ge2^{m+\lambda}$.
+(i) $k_m\le m$. By minimality $k_m-1<\frac{m+\lambda}{\log m}\le\frac{m+\lambda}2$, as
+$\log m\ge2$. So $k_m<\frac{m+\lambda}2+1\le m$, since $\lambda\le m-2$: indeed
+$\log m\le m-2$, as $m\le2^{m-2}$ for $m\ge4$ (equality at $m=4$; from $m$ to $m+1$ the
+left side grows by 1, the right by $2^{m-2}\ge4$), and $m-2$ is an integer.
+(ii) *Fan-in.* $k_m\le m\le2^\lambda$, so $\lceil\log k_m\rceil\le\lambda$. And
+$\lfloor\log m^{k_m}\rfloor=\lfloor k_m\log m\rfloor\ge m+\lambda$, as $m+\lambda$ is an
+integer. So $m+\lceil\log k_m\rceil\le m+\lambda\le\ell(m^{k_m})$.
+(iii) *Size, number and charge.* $m^{k_m}\ge2^{m+\lambda}\ge2^m\ge n_1$, as
+$m\ge\log n_1$; and $m^{k_m}\ge2^6\ge4$, so $w(m^{k_m})=c\log\log m^{k_m}$. $q=a=\infty$
+meet $q\ge\frac{m^{k_m}-1}{m-1}$ and $a\ge k_m$. With $m\ge2$, $k_m\ge1$: $k_m\in K'(m)$.
+(iv) *The value.* By (a), $t(m)\le W'(m)\le w(m^{k_m})=c\log(k_m\log m)$. By
+minimality $(k_m-1)\log m<m+\lambda$, so $k_m\log m<m+\lambda+\log m<m+2\log m+1$, as
+$\lambda<\log m+1$. This is the second claim. For $m\ge7$: $2\log m+1\le m$, that is
+$2m^2\le2^m$ (at $m=7$: $98\le128$; from $m$ to $m+1$ the left side is multiplied by
+$(1+\frac1m)^2\le\frac{64}{49}<2$, the right by 2). So $k_m\log m<2m$ and
+$t(m)<c\log(2m)=c(1+\log m)$. For $m=4,5,6$: $k_m=3,4,4$ and
+$m^{k_m}=64,625,1296\le4^m=256,1024,4096$, so $k_m\log m\le2m$ and
+$t(m)\le c(1+\log m)$.
+*The case $m=2$.* $k=4$: $n=2^4=16\ge n_1$, as $n_1\le2^m=4$; the fan-in
+$2+\lceil\log4\rceil=4\le\lfloor\log16\rfloor=4$. So $4\in K'(2)$, and
+$t(2)\le w(16)=c\log4=2c=c(1+\log2)$. $\square$
 
 *Computed check* of the arithmetic of (b) for $2\le m\le3000$ in exact integers: the
-script, part C (Section 6).
+script, part C (Section 6). Of (d), for $4\le m\le3000$ ($k_m\le m$, the fan-in,
+$m^{k_m}\ge2^m$, $m^{k_m}\le4^m$, and $2m^2\le2^m$ from $m=7$) and for $m=2,3$: part E.
+
+*Remark on $m=3$ (added in run 3).* In N8's case no $k\le3$ lies in $K'(3)$:
+$3+\lceil\log k\rceil>\lfloor\log3^k\rfloor$ for $k=1,2,3$ ($4>1$, $4>3$, $5>4$). For
+$k\ge4$, $w(3^k)=c\log(k\log3)\ge c\log(4\log3)$, and $4\log3=\log81>\log64=6$. So
+$W'(3)>c\log6=c(1+\log3)$: part (a) does not give $t(3)\le c(1+\log3)$. Part (b) gives
+$t(3)<c\log(6+\log3)$. Whether another circuit gives more at $m=3$ is not argued.
+
+**How (b) and (d) stand to each other, and against K-05's bound for $H$** (added in
+run 3; all in N8's case, for a $\mu$ that certifies $H'(t)$ with threshold $m_0$).
+- (b) holds for every $m\ge\max(m_0,2,\frac12\log n_1)$: $t(m)<c\log(2m+\log m)$.
+- (d) holds for every $m\ge\max(m_0,\log n_1)$ with $m=2$ or $m\ge4$:
+  $t(m)\le c(1+\log m)=c\log(2m)$; and from $m\ge\max(m_0,4,\log n_1)$ also
+  $t(m)<c\log(m+2\log m+1)$.
+- Where both hold, (d) is the stronger: $c\log(2m)<c\log(2m+\log m)$ for $m\ge2$, and
+  $c\log(m+2\log m+1)\le c\log(2m)$ for $m\ge7$. Only (b) holds for
+  $\frac12\log n_1\le m<\log n_1$ (when $m\ge\max(m_0,2)$), and at $m=3$. The two differ
+  in their choice of $k\in K'(m)$: (b) uses $k^*=\lceil2m/\log m\rceil$, which needs only
+  $m\ge\frac12\log n_1$; (d) uses the smaller $k_m$, which needs $m\ge\log n_1$ in the
+  proof above.
+- K-05's Corollary M (b) states, for $H$: $t(m)\le c(1+\log m)$ for every
+  $m\ge\max(m_0,2,\log n_1)$. Part (d) states the same bound for $H'$ on the same range,
+  except at $m=3$. At $m=3$ part (a) gives no bound as low (the remark above).
+- What Lemma M$'$ itself gives, against Lemma M: $K'(m)\subseteq K(m)$, since the fan-in
+  condition of Lemma M$'$ implies that of Lemma M and the other hypotheses are the same;
+  and $w(m^k)=c\log(k\log m)$ grows with $k$. So in N8's case $W'(m)\ge W(m)$, with
+  equality iff the least elements of $K'(m)$ and $K(m)$ agree. Computed (part E), with
+  $n_1\le2^m$: they agree for 860 of the values $2\le m\le3000$.
 
 **Corollary M$^\sharp$.** Let $\mu$ be robust$^\sharp$ with $(\ell,w,q,a)$ from $n_1$. With
 $K(m)$, $W(m)$ as in K-05's Corollary M (the set of $k$ that satisfy the hypotheses of
@@ -346,7 +403,11 @@ Corollary M (c), with the certified tuple in place of the certified $h$.
 $K(m)$ and $W(m)$ depend only on $m$ and the parameters, not on $\mu$ or on any
 function; the hypotheses of Lemma M$^\sharp$ are those of Lemma M. The first sentence of
 K-05's Corollary M (b), proved by the ruling, states $W(m)\le c(1+\log m)$ for every
-$m\ge\max(2,\log n_1)$ in N8's case. Then (a). (c) As K-05's (c), since K-04 Lemma 2 holds for distinct functions. $\square$
+$m\ge\max(2,\log n_1)$ in N8's case. Then (a). (c) By (b) of this corollary,
+$t(m)\le2c\log m$ for every $m\ge\max(m_0,2,\log n_1)$. Then as in K-05's proof of its
+(c): $k\,t(m)\le2c\log m^k\le2c\log n(m,k)$, where $D(T_{m,k})\ge k\,t(m)$ comes from
+K-04 Lemma 2, which holds for distinct functions; and $n(m_2(N),k_2(N))\le N$ by K-04
+Lemma P2, item 2. $\square$
 
 ## 4. Does a step fail?
 
