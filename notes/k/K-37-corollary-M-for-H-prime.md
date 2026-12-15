@@ -36,44 +36,47 @@ Nothing is taken from the seeds of `e2/STATE.md`, from the files `WP-K*.md`, or 
 ## 0. The answer in short
 
 1. **Corollary M holds for $H'(t)$** (Corollary M$'$, Section 3.4), for methods robust
-   in the sense of K-05's Definition R, with the same parameters, at one price: the
-   allowed gate fan-in must reach $m+\lceil\log k\rceil$ in place of $m$. In N8's case
-   (fan-in $\lfloor\log n\rfloor$, charge $c\log\log n$, no bound on the number of
-   oracle gates): a method that certifies $H'(t)$ has
-   $t(m)<c\log(2m+\log m)$ for every $m\ge\max(m_0,2,\frac12\log n_1)$; it certifies
-   $H'(t)$ for no $t$ with $t(m)/\log m\to\infty$.
-   **Against the bound for $H$** (K-05, Corollary M (b): $t(m)\le c\log(2m)=c(1+\log m)$
-   for $m\ge\max(m_0,2,\log n_1)$), as the arithmetic gives it:
-   $$c\log(2m+\log m)\;=\;c(1+\log m)\;+\;c\log\Big(1+\frac{\log m}{2m}\Big).$$
-   The leading constant is the same: $c$ in front of $\log m$, the $c$ of the charge. The
-   difference is an additive term $c\log(1+\frac{\log m}{2m})$; over the integers
-   $m\ge2$ it is largest at $m=3$, where it is $c\log(1+\frac{\log3}6)\approx0.338\,c$,
-   and it tends to 0 as $m\to\infty$. The range starts at $\frac12\log n_1$ in place of
-   $\log n_1$. Cruder forms, used in parts (b) and (c) of the corollary:
-   $c\log(2m+\log m)\le c\log(3m)$, and $t(m)\le2c\log m$ for $m\ge3$; the same cruder
-   form $2c\log m$ holds for $H$ from $m\ge2$. They are cruder than the displayed bound,
-   not a larger constant.
+   in the sense of K-05's Definition R, with the same robustness parameters. Lemma M$'$
+   asks the allowed gate fan-in to reach $m+\lceil\log k\rceil$ in place of $m$. That is
+   a sufficient condition of this proof; whether it is needed is not argued (Section 4).
+   In N8's case (fan-in $\lfloor\log n\rfloor$, charge $c\log\log n$, no bound on the
+   number of oracle gates), a method that certifies $H'(t)$ with threshold $m_0$ has:
+   - $t(m)\le c(1+\log m)$ for every $m\ge\max(m_0,\log n_1)$ with $m=2$ or $m\ge4$
+     (part (d), added in run 3);
+   - $t(m)<c\log(2m+\log m)$ for every $m\ge\max(m_0,2,\frac12\log n_1)$ (part (b)).
+
+   So it certifies $H'(t)$ for no $t$ with $t(m)/\log m\to\infty$.
+   **Against the bound for $H$.** K-05's Corollary M (b) states $t(m)\le c(1+\log m)$
+   for every $m\ge\max(m_0,2,\log n_1)$. Part (d) states the same bound for $H'$, on
+   the same range, except at $m=3$. At $m=3$, part (a) gives no bound as low (Section
+   3.4, the remark on $m=3$). Part (b) holds from $\frac12\log n_1$ on, below
+   $\log n_1$. Where (b) and (d) both hold, (d) is the stronger. Section 3.4, "How (b)
+   and (d) stand to each other", states all this with the ranges. (Changed in run 3.
+   Runs 1 and 2 set only (b) against K-05's bound and called the difference
+   $c\log(1+\frac{\log m}{2m})$ the price of the extension. That difference comes
+   from the choice of $k$ in (b), not from the extension.)
    **K-04's route.** Corollary M$'$ (c): from a certificate of $H'(t)$, the bound on
-   $D(T_N)$ that K-04 Lemma 2 gives is at most $2c\log N$, at every $N$ with
-   $m_2(N)\ge\max(m_0,3,\frac12\log n_1)$. It holds at all those $N$, whether or not the
-   gate $\sigma$ is allowed at the pair $(m_2(N),k_2(N))$ itself, since it bounds $t(m)$
-   through $k^*$ and multiplies by $k$. The count of Section 4 (part D: the fan-in
-   condition of Lemma M$'$ holds at the pair for 229813 of 1049590 values of $N$, that
-   of K-05's Lemma M for 1033146) measures only at how many $N$ Lemma M$'$ applies
-   directly at the pair $(m_2(N),k_2(N))$, the condition $n\ge n_1$ aside. (reading) It bears only on a version of the target that asks for
-   the pairs of P2 alone, as K-06, part 6 states one: some
+   $D(T_N)$ that K-04 Lemma 2 gives is at most $2c\log N$. This holds at every
+   $N\ge128$ with $m_2(N)\ge\max(m_0,3,\frac12\log n_1)$. It holds whether or not the
+   gate $\sigma$ is allowed at the pair $(m_2(N),k_2(N))$ itself: it bounds $t(m)$
+   through $k^*$ and multiplies by $k$. Part D of the script counts something else: the
+   $N$ of one fixed finite set at which the fan-in condition of Lemma M$'$ holds at the
+   pair itself. That condition depends on $L=\lfloor\log N\rfloor$ only; Section 4
+   gives the count by $L$. (reading) It bears only on a version of the target that asks
+   for the pairs of P2 alone, as K-06, part 6 states one: some
    $h_1,\dots,h_{k_2(N)}$ on $m_2(N)$ bits with
-   $\limsup_ND(h_1\diamond\dots\diamond h_{k_2(N)})/\log N=\infty$. It does not bear on
-   $H'(t)$, which asks for every $k$.
+   $\limsup_ND(h_1\diamond\dots\diamond h_{k_2(N)})/\log N=\infty$. It does not bear
+   on $H'(t)$, which asks for every $k$.
 2. **Exactly one step of the proof for $H$ uses that the same function stands at every
-   level** (the table of 3.1 marks three rows: two lines of this step, and the
-   definition of "certifies $H(t)$", which is a definition, replaced by the certificate
-   of $H'(t)$, and not a step of a proof): in Lemma M, "the tree of Lemma O1a is an $h$-circuit for it", together with
-   the use of Definition R "with the gate $h$". The tree for $h_1\diamond\dots\diamond h_k$
-   needs gates for $k$ functions; Definition R allows one gate function per circuit.
-   This is K-05's own remark ("What Corollary M does not say", item 2). The step is
-   **repaired, not lost**: Lemma U hardwires the level into one gate function on
-   $m+\lceil\log k\rceil$ bits through constant leaves.
+   level.** It is in Lemma M: "the tree of Lemma O1a is an $h$-circuit for it", together
+   with the use of Definition R "with the gate $h$". The table of 3.1 marks three rows
+   "yes": the two lines of this step, and the definition of "certifies $H(t)$". That
+   definition is replaced by the certificate of $H'(t)$; it is not a step of a proof.
+   The tree for $h_1\diamond\dots\diamond h_k$ needs gates for $k$ functions;
+   Definition R allows one gate function per circuit. This is K-05's own remark ("What
+   Corollary M does not say", item 2). The step fails as written and is **replaced**:
+   Lemma U hardwires the level into one gate function on $m+\lceil\log k\rceil$ bits
+   through constant leaves.
 3. For methods robust against gates for several functions in one circuit (Definition
    R$^\sharp$, Section 1.5), the proof for $H$ goes through for $H'$ unchanged in shape,
    with two steps replaced: Definition R$^\sharp$ with $r=k$ in place of Definition R,
